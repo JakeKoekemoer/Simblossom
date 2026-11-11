@@ -51,8 +51,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 3.3 | Content model + JSON (crops, fences, items), ContentValidator | done | 29717c8 | 257/257 | Extra file content/farming.json for the B4-B8 numbers (DECISIONS 11) |
 | 3.4 | Plot state machine | done | 41de87c | 281/281 |  |
 | 3.5 | WaterService | done | a2bf2a0 | 303/303 |  |
-| 3.6 | GrowthService | done | (pending) | 339/339 |  |
-| 3.7 | SoilService, QualityService, YieldService, nibbling | | | | |
+| 3.6 | GrowthService | done | 4fb4646 | 339/339 |  |
+| 3.7 | SoilService, QualityService, YieldService, nibbling | done | (pending) | 407/407 |  |
 | 3.8 | InventoryService | | | | |
 | 3.9 | StaminaService | | | | |
 | 3.10 | PricingService, transactions | | | | |
