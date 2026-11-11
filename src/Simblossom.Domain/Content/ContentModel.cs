@@ -1,0 +1,200 @@
+using Simblossom.Domain.Calendar;
+
+namespace Simblossom.Domain.Content;
+
+/// <summary>How easily a crop loses quality: shifts the quality thresholds (Appendix B7).</summary>
+public enum Sensitivity
+{
+    Low,
+    Medium,
+    High,
+}
+
+/// <summary>What the market crowd may prefer on a day (Appendix B10).</summary>
+public enum MarketCategory
+{
+    None,
+    Vegetables,
+    Fruit,
+    Flowers,
+    Preserves,
+}
+
+public enum ItemKind
+{
+    /// <summary>Harvested from a crop.</summary>
+    Produce,
+    /// <summary>Eggs, honey, apples, mushrooms.</summary>
+    Gathered,
+    /// <summary>Made in the kitchen or the mill.</summary>
+    Crafted,
+    /// <summary>Timber, stone, paint, iron, wicker, crop scrap.</summary>
+    Material,
+    /// <summary>Compost, fence panels and other store goods.</summary>
+    Goods,
+}
+
+public enum Quality
+{
+    Standard,
+    Fresh,
+    Exceptional,
+}
+
+public enum Pace
+{
+    Relaxed,
+    Classic,
+}
+
+/// <summary>One crop (content/crops.json, Appendix B3). The harvested item has the same id as the crop.</summary>
+public sealed record CropDef(
+    string Id,
+    string Name,
+    IReadOnlyList<Season> Seasons,
+    int SeedCost,
+    int GrowthDays,
+    int WaterPerDay,
+    int YieldMin,
+    int YieldMax,
+    int BasePrice,
+    int Wholesale,
+    int MarketBase,
+    int RegrowDays,
+    Sensitivity Sensitivity,
+    MarketCategory Category,
+    int StoreLevel = 1,
+    string? SeedName = null)
+{
+    public bool Regrows => RegrowDays > 0;
+
+    public bool InSeason(Season season) => Seasons.Contains(season);
+
+    /// <summary>What the store calls the seed ("Blueberry bush", otherwise "{Name} seeds").</summary>
+    public string SeedLabel => SeedName ?? $"{Name} seeds";
+
+    /// <summary>The picture stage 0–4 for a progress value (Appendix B3).</summary>
+    public int StageFor(int progress) => Math.Clamp(4 * progress / GrowthDays, 0, 4);
+}
+
+/// <summary>One fence level (content/fences.json, Appendix B6). Bonuses stack upward.</summary>
+public sealed record FenceDef(int Level, string Name, string Bonus, int CostPerPlot);
+
+/// <summary>Anything that can sit in the satchel or the shed (content/items.json plus one entry per crop).</summary>
+public sealed record ItemDef(
+    string Id,
+    string Name,
+    ItemKind Kind,
+    int Wholesale,
+    int Market,
+    MarketCategory Category = MarketCategory.None,
+    int BuyPrice = 0,
+    int StoreLevel = 1,
+    string? Asset = null)
+{
+    public bool CanBeSold => Wholesale > 0;
+
+    public bool SoldByStore => BuyPrice > 0;
+}
+
+public sealed record WaterRules(int Full, int EmptyPlotThreshold, int Drain, int DrainBehindFence, int FenceDrainLevel, int HotExtraDrain);
+
+public sealed record GrowthRules(int FenceBonusLevel, int FenceBonus);
+
+/// <summary>Quality numbers in thousandths, so no floating point is needed (0.90 = 900).</summary>
+public sealed record QualityRules(
+    int CareBase,
+    int CareFertility,
+    int CareInSeason,
+    int DrySpellPenalty,
+    int WalledGardenBonus,
+    int WalledGardenLevel,
+    int FreshThreshold,
+    int ExceptionalThreshold,
+    int SensitivityShift);
+
+public sealed record SoilRules(
+    int NewPlot,
+    int HarvestLoss,
+    int RegrowLoss,
+    int Minimum,
+    int RotationBonus,
+    int CompostFloor,
+    int PoorBelow,
+    int FairBelow,
+    int GoodBelow);
+
+public sealed record NibbleRules(int ChancePercent, int MaxFenceLevel, int YieldLoss);
+
+public sealed record YieldRules(int RichBonus, int WalledGardenBonus, int WalledGardenLevel, int BeehiveBonus, int GreenhouseBonus, int PoorSoilPenalty);
+
+/// <summary>The farming numbers of Appendix B4–B8 and B14 (content/farming.json).</summary>
+public sealed record FarmingRules(WaterRules Water, GrowthRules Growth, QualityRules Quality, SoilRules Soil, NibbleRules Nibbling, YieldRules Yield);
+
+/// <summary>Stamina numbers (content/stamina.json, Appendix B12). Costs are the Classic values.</summary>
+public sealed record StaminaRules(
+    int BaseMax,
+    int MaxPerFarmhouseLevel,
+    int Water,
+    int WaterCanLevel2,
+    int WaterRowCanLevel3,
+    int ClearWeeds,
+    int ClearDebris,
+    int Plant,
+    int Harvest,
+    int DigUp,
+    int Collect,
+    int BenchRefillPerSecond,
+    string WornOutMessage);
+
+/// <summary>Price multipliers in percent (content/market.json, Appendix B7, B9, B10).</summary>
+public sealed record PricingRules(
+    int StandardPercent,
+    int FreshPercent,
+    int ExceptionalPercent,
+    int LowPricePercent,
+    int FairPricePercent,
+    int HighPricePercent,
+    int AnnexBonusPercent,
+    int AnnexStoreLevel)
+{
+    public int QualityPercent(Quality quality) => quality switch
+    {
+        Quality.Exceptional => ExceptionalPercent,
+        Quality.Fresh => FreshPercent,
+        _ => StandardPercent,
+    };
+}
+
+/// <summary>Satchel and storage sizes (content/items.json "inventory", Appendix B15).</summary>
+public sealed record InventoryRules(
+    IReadOnlyList<int> SatchelSpaces,
+    IReadOnlyList<int> StorageSpaces,
+    int StorageShedBonus,
+    int HarvestCratesBonus);
+
+/// <summary>Everything the rules read. Built once at start by the ContentLoader and never changed.</summary>
+public sealed record GameContent
+{
+    public required IReadOnlyDictionary<string, CropDef> Crops { get; init; }
+    public required IReadOnlyList<FenceDef> Fences { get; init; }
+    /// <summary>All items, including one produce item per crop.</summary>
+    public required IReadOnlyDictionary<string, ItemDef> Items { get; init; }
+    public required WeatherTable Weather { get; init; }
+    public required FarmingRules Farming { get; init; }
+    public required StaminaRules Stamina { get; init; }
+    public required PricingRules Pricing { get; init; }
+    public required InventoryRules Inventory { get; init; }
+
+    public CropDef Crop(string id) =>
+        Crops.TryGetValue(id, out var crop) ? crop : throw new KeyNotFoundException($"Unknown crop '{id}'.");
+
+    public ItemDef Item(string id) =>
+        Items.TryGetValue(id, out var item) ? item : throw new KeyNotFoundException($"Unknown item '{id}'.");
+
+    public FenceDef Fence(int level) => Fences[Math.Clamp(level, 1, Fences.Count) - 1];
+
+    /// <summary>The produce item for each crop: same id, sold at the crop's prices.</summary>
+    public static ItemDef ProduceItem(CropDef crop) =>
+        new(crop.Id, crop.Name, ItemKind.Produce, crop.Wholesale, crop.MarketBase, crop.Category, Asset: $"produce/{crop.Id}");
+}

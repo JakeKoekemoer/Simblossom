@@ -1,0 +1,13 @@
+{
+  "_comment": "Appendix B7, B9, B10. Percent multipliers. The market-day simulation numbers are added in Phase 7.",
+  "pricing": {
+    "standardPercent": 100,
+    "freshPercent": 125,
+    "exceptionalPercent": 160,
+    "lowPricePercent": 85,
+    "fairPricePercent": 100,
+    "highPricePercent": 120,
+    "annexBonusPercent": 10,
+    "annexStoreLevel": 3
+  }
+}

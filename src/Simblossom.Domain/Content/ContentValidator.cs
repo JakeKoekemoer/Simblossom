@@ -1,0 +1,182 @@
+using Simblossom.Domain.Calendar;
+
+namespace Simblossom.Domain.Content;
+
+/// <summary>
+/// Checks the content definitions and says exactly what is wrong and where (V2 §6.2: "report a useful error if a
+/// definition is invalid"). An empty list means the content is good.
+/// </summary>
+public static class ContentValidator
+{
+    public static IReadOnlyList<string> Validate(GameContent content)
+    {
+        var errors = new List<string>();
+
+        ValidateCrops(content, errors);
+        ValidateFences(content, errors);
+        ValidateItems(content, errors);
+        ValidateWeather(content.Weather, errors);
+        ValidateFarming(content.Farming, errors);
+        ValidateStamina(content.Stamina, errors);
+        ValidatePricing(content.Pricing, errors);
+        ValidateInventory(content.Inventory, errors);
+
+        return errors;
+    }
+
+    private static void ValidateCrops(GameContent content, List<string> errors)
+    {
+        if (content.Crops.Count == 0) errors.Add("crops.json: no crops are defined.");
+
+        foreach (var (key, crop) in content.Crops)
+        {
+            string where = $"crops.json: crop '{key}'";
+            CheckId(crop.Id, where, errors);
+            if (crop.Id != key) errors.Add($"{where}: its id is '{crop.Id}', which does not match its key.");
+            if (string.IsNullOrWhiteSpace(crop.Name)) errors.Add($"{where}: name is empty.");
+            if (crop.Seasons.Count == 0) errors.Add($"{where}: it has no seasons, so it could never grow outdoors.");
+            if (crop.Seasons.Distinct().Count() != crop.Seasons.Count) errors.Add($"{where}: a season is listed twice.");
+            if (crop.SeedCost <= 0) errors.Add($"{where}: seedCost must be above 0 (is {crop.SeedCost}).");
+            if (crop.GrowthDays <= 0) errors.Add($"{where}: growthDays must be above 0 (is {crop.GrowthDays}).");
+            if (crop.WaterPerDay is <= 0 or > 100) errors.Add($"{where}: waterPerDay must be 1 to 100 (is {crop.WaterPerDay}).");
+            if (crop.YieldMin < 1) errors.Add($"{where}: yieldMin must be at least 1 (is {crop.YieldMin}).");
+            if (crop.YieldMax < crop.YieldMin) errors.Add($"{where}: yieldMax ({crop.YieldMax}) is below yieldMin ({crop.YieldMin}).");
+            if (crop.BasePrice <= 0 || crop.Wholesale <= 0 || crop.MarketBase <= 0) errors.Add($"{where}: basePrice, wholesale and marketBase must all be above 0.");
+            if (crop.Wholesale > crop.MarketBase) errors.Add($"{where}: wholesale ({crop.Wholesale}) is above marketBase ({crop.MarketBase}); the market should never pay less than the store.");
+            if (crop.RegrowDays < 0) errors.Add($"{where}: regrowDays cannot be negative.");
+            if (crop.RegrowDays >= crop.GrowthDays && crop.GrowthDays > 0) errors.Add($"{where}: regrowDays ({crop.RegrowDays}) must be below growthDays ({crop.GrowthDays}).");
+            if (crop.Category == MarketCategory.None) errors.Add($"{where}: category is missing (Vegetables, Fruit, Flowers or Preserves).");
+            if (crop.StoreLevel is < 1 or > 5) errors.Add($"{where}: storeLevel must be 1 to 5 (is {crop.StoreLevel}).");
+        }
+    }
+
+    private static void ValidateFences(GameContent content, List<string> errors)
+    {
+        if (content.Fences.Count != 5) errors.Add($"fences.json: there must be exactly 5 fence levels (found {content.Fences.Count}).");
+        for (int i = 0; i < content.Fences.Count; i++)
+        {
+            var fence = content.Fences[i];
+            if (fence.Level != i + 1) errors.Add($"fences.json: entry {i + 1} has level {fence.Level}; levels must run 1, 2, 3… in order.");
+            if (string.IsNullOrWhiteSpace(fence.Name)) errors.Add($"fences.json: level {fence.Level}: name is empty.");
+            if (fence.CostPerPlot < 0) errors.Add($"fences.json: level {fence.Level}: costPerPlot cannot be negative.");
+            if (i > 0 && fence.CostPerPlot < content.Fences[i - 1].CostPerPlot) errors.Add($"fences.json: level {fence.Level} costs less per plot than level {fence.Level - 1}.");
+        }
+        if (content.Fences.Count > 0 && content.Fences[0].CostPerPlot != 0) errors.Add("fences.json: level 1 (the starting hedgerow) must cost 0.");
+    }
+
+    private static void ValidateItems(GameContent content, List<string> errors)
+    {
+        foreach (var (key, item) in content.Items)
+        {
+            string where = $"items.json: item '{key}'";
+            CheckId(item.Id, where, errors);
+            if (item.Id != key) errors.Add($"{where}: its id is '{item.Id}', which does not match its key.");
+            if (string.IsNullOrWhiteSpace(item.Name)) errors.Add($"{where}: name is empty.");
+            if (item.Wholesale < 0 || item.Market < 0 || item.BuyPrice < 0) errors.Add($"{where}: prices cannot be negative.");
+            if (item.Wholesale > item.Market) errors.Add($"{where}: wholesale ({item.Wholesale}) is above market ({item.Market}).");
+            if (item.SoldByStore && item.Wholesale >= item.BuyPrice) errors.Add($"{where}: the store would buy it back for {item.Wholesale}, which is not below its price of {item.BuyPrice}.");
+            if (item.StoreLevel is < 1 or > 5) errors.Add($"{where}: storeLevel must be 1 to 5 (is {item.StoreLevel}).");
+        }
+
+        foreach (var crop in content.Crops.Values)
+        {
+            if (!content.Items.TryGetValue(crop.Id, out var produce))
+                errors.Add($"items: crop '{crop.Id}' has no produce item.");
+            else if (produce.Kind != ItemKind.Produce)
+                errors.Add($"items.json: item '{crop.Id}' has the same id as a crop but is not produce; rename one of them.");
+        }
+    }
+
+    private static void ValidateWeather(WeatherTable weather, List<string> errors)
+    {
+        foreach (Season season in Enum.GetValues<Season>())
+        {
+            if (!weather.Seasons.TryGetValue(season, out var s))
+            {
+                errors.Add($"weather.json: season '{season}' is missing.");
+                continue;
+            }
+            if (s.Sunny < 0 || s.Cloudy < 0 || s.Rain < 0) errors.Add($"weather.json: {season}: chances cannot be negative.");
+            int sum = s.Sunny + s.Cloudy + s.Rain;
+            if (sum != 100) errors.Add($"weather.json: {season}: sunny + cloudy + rain must add up to 100 (is {sum}).");
+            if (s.HotShare is < 0 or > 100) errors.Add($"weather.json: {season}: hotShare must be 0 to 100 (is {s.HotShare}).");
+        }
+        if (weather.FirstRainNotBeforeDay is < 1 or > GameDate.DaysPerSeason)
+            errors.Add($"weather.json: firstRainNotBeforeDay must be 1 to {GameDate.DaysPerSeason} (is {weather.FirstRainNotBeforeDay}).");
+    }
+
+    private static void ValidateFarming(FarmingRules f, List<string> errors)
+    {
+        const string file = "farming.json";
+        if (f.Water.Full is <= 0 or > 100) errors.Add($"{file}: water.full must be 1 to 100.");
+        if (f.Water.Drain <= 0 || f.Water.DrainBehindFence <= 0) errors.Add($"{file}: water drains must be above 0.");
+        if (f.Water.DrainBehindFence > f.Water.Drain) errors.Add($"{file}: water.drainBehindFence ({f.Water.DrainBehindFence}) should not be more than water.drain ({f.Water.Drain}).");
+        if (f.Water.HotExtraDrain < 0) errors.Add($"{file}: water.hotExtraDrain cannot be negative.");
+        if (f.Water.FenceDrainLevel is < 1 or > 5 || f.Growth.FenceBonusLevel is < 1 or > 5 || f.Quality.WalledGardenLevel is < 1 or > 5 || f.Yield.WalledGardenLevel is < 1 or > 5)
+            errors.Add($"{file}: fence levels must be 1 to 5.");
+        if (f.Growth.FenceBonus < 0) errors.Add($"{file}: growth.fenceBonus cannot be negative.");
+        if (f.Quality.FreshThreshold >= f.Quality.ExceptionalThreshold) errors.Add($"{file}: quality.freshThreshold ({f.Quality.FreshThreshold}) must be below quality.exceptionalThreshold ({f.Quality.ExceptionalThreshold}).");
+        if (f.Quality.CareBase + f.Quality.CareFertility + f.Quality.CareInSeason != 1000) errors.Add($"{file}: quality.careBase + careFertility + careInSeason must add up to 1000 (a perfect night scores 1.0).");
+        if (f.Soil.Minimum < 0 || f.Soil.NewPlot is < 0 or > 100) errors.Add($"{file}: soil values must be 0 to 100.");
+        if (!(f.Soil.PoorBelow < f.Soil.FairBelow && f.Soil.FairBelow < f.Soil.GoodBelow)) errors.Add($"{file}: soil labels must rise: poorBelow < fairBelow < goodBelow.");
+        if (f.Soil.CompostFloor < f.Soil.GoodBelow) errors.Add($"{file}: soil.compostFloor ({f.Soil.CompostFloor}) must reach Rich (at least {f.Soil.GoodBelow}).");
+        if (f.Nibbling.ChancePercent is < 0 or > 100) errors.Add($"{file}: nibbling.chancePercent must be 0 to 100.");
+    }
+
+    private static void ValidateStamina(StaminaRules s, List<string> errors)
+    {
+        const string file = "stamina.json";
+        if (s.BaseMax <= 0) errors.Add($"{file}: baseMax must be above 0.");
+        if (s.MaxPerFarmhouseLevel < 0) errors.Add($"{file}: maxPerFarmhouseLevel cannot be negative.");
+        int[] costs = [s.Water, s.WaterCanLevel2, s.WaterRowCanLevel3, s.ClearWeeds, s.ClearDebris, s.Plant, s.Harvest, s.DigUp, s.Collect];
+        if (costs.Any(c => c < 0)) errors.Add($"{file}: costs cannot be negative.");
+        if (costs.Any(c => c > s.BaseMax)) errors.Add($"{file}: a cost is larger than baseMax ({s.BaseMax}), so the action could never be done.");
+        if (s.BenchRefillPerSecond <= 0) errors.Add($"{file}: benchRefillPerSecond must be above 0.");
+        if (string.IsNullOrWhiteSpace(s.WornOutMessage)) errors.Add($"{file}: wornOutMessage is empty.");
+    }
+
+    private static void ValidatePricing(PricingRules p, List<string> errors)
+    {
+        const string file = "market.json";
+        if (!(p.StandardPercent <= p.FreshPercent && p.FreshPercent <= p.ExceptionalPercent)) errors.Add($"{file}: pricing quality percents must rise from standard to exceptional.");
+        if (!(p.LowPricePercent < p.FairPricePercent && p.FairPricePercent < p.HighPricePercent)) errors.Add($"{file}: pricing price settings must rise: low < fair < high.");
+        if (p.StandardPercent <= 0 || p.LowPricePercent <= 0) errors.Add($"{file}: pricing percents must be above 0.");
+        if (p.AnnexBonusPercent < 0) errors.Add($"{file}: pricing.annexBonusPercent cannot be negative.");
+    }
+
+    private static void ValidateInventory(InventoryRules inv, List<string> errors)
+    {
+        const string file = "items.json";
+        if (inv.SatchelSpaces.Count == 0 || inv.StorageSpaces.Count == 0) errors.Add($"{file}: inventory needs at least one satchel size and one storage size.");
+        if (!IsRising(inv.SatchelSpaces)) errors.Add($"{file}: inventory.satchelSpaces must rise with each level.");
+        if (!IsRising(inv.StorageSpaces)) errors.Add($"{file}: inventory.storageSpaces must rise with each level.");
+        if (inv.StorageShedBonus < 0 || inv.HarvestCratesBonus < 0) errors.Add($"{file}: inventory bonuses cannot be negative.");
+    }
+
+    private static bool IsRising(IReadOnlyList<int> values)
+    {
+        for (int i = 0; i < values.Count; i++)
+        {
+            if (values[i] <= 0) return false;
+            if (i > 0 && values[i] <= values[i - 1]) return false;
+        }
+        return true;
+    }
+
+    private static void CheckId(string id, string where, List<string> errors)
+    {
+        if (string.IsNullOrEmpty(id))
+        {
+            errors.Add($"{where}: id is empty.");
+            return;
+        }
+        foreach (char c in id)
+        {
+            if (!(c is >= 'a' and <= 'z' || c is >= '0' and <= '9' || c == '_'))
+            {
+                errors.Add($"{where}: id '{id}' may only use lower-case letters, digits and '_'.");
+                return;
+            }
+        }
+    }
+}

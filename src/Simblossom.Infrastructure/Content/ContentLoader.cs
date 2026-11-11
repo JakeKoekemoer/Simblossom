@@ -1,0 +1,155 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Content;
+
+namespace Simblossom.Infrastructure.Content;
+
+/// <summary>Where content files come from: the app package at run time, the repo folder in tests.</summary>
+public interface IContentSource
+{
+    /// <summary>Opens a content file by its name inside the content folder ("crops.json", "story/chapters.json"), or null.</summary>
+    Stream? Open(string name);
+}
+
+/// <summary>Thrown when content cannot be loaded. The message lists every problem, one per line.</summary>
+public sealed class ContentException(IReadOnlyList<string> problems)
+    : Exception("The game content has problems:\n- " + string.Join("\n- ", problems))
+{
+    public IReadOnlyList<string> Problems { get; } = problems;
+}
+
+/// <summary>
+/// Reads the JSON content files once at start and checks them (SPEC §4.6). Any problem — a missing file, bad JSON,
+/// a rule the validator rejects — ends in one <see cref="ContentException"/> that names the file and the reason.
+/// </summary>
+public static class ContentLoader
+{
+    public static GameContent Load(IContentSource source)
+    {
+        var problems = new List<string>();
+
+        var crops = Read(source, "crops.json", ContentJson.Default.CropsFile, problems);
+        var fences = Read(source, "fences.json", ContentJson.Default.FencesFile, problems);
+        var items = Read(source, "items.json", ContentJson.Default.ItemsFile, problems);
+        var weather = Read(source, "weather.json", ContentJson.Default.WeatherFile, problems);
+        var farming = Read(source, "farming.json", ContentJson.Default.FarmingRules, problems);
+        var stamina = Read(source, "stamina.json", ContentJson.Default.StaminaRules, problems);
+        var market = Read(source, "market.json", ContentJson.Default.MarketFile, problems);
+
+        Require(crops?.Crops, "crops.json", "crops", problems);
+        Require(fences?.Fences, "fences.json", "fences", problems);
+        Require(items?.Items, "items.json", "items", problems);
+        Require(items?.Inventory, "items.json", "inventory", problems);
+        Require(weather?.Seasons, "weather.json", "seasons", problems);
+        Require(market?.Pricing, "market.json", "pricing", problems);
+        if (farming is not null)
+        {
+            Require(farming.Water, "farming.json", "water", problems);
+            Require(farming.Growth, "farming.json", "growth", problems);
+            Require(farming.Quality, "farming.json", "quality", problems);
+            Require(farming.Soil, "farming.json", "soil", problems);
+            Require(farming.Nibbling, "farming.json", "nibbling", problems);
+            Require(farming.Yield, "farming.json", "yield", problems);
+        }
+        if (problems.Count > 0) throw new ContentException(problems);
+
+        var cropMap = ToMap(crops!.Crops!, c => c.Id, "crops.json", "crop", problems);
+        var itemMap = ToMap(items!.Items!, i => i.Id, "items.json", "item", problems);
+        foreach (var crop in cropMap.Values)
+        {
+            if (itemMap.ContainsKey(crop.Id))
+                problems.Add($"items.json: item '{crop.Id}' has the same id as a crop; produce items come from crops.json.");
+            else
+                itemMap[crop.Id] = GameContent.ProduceItem(crop);
+        }
+
+        var content = new GameContent
+        {
+            Crops = cropMap,
+            Fences = fences!.Fences!,
+            Items = itemMap,
+            Weather = new WeatherTable(weather!.Seasons!, weather.FirstRainNotBeforeDay),
+            Farming = farming!,
+            Stamina = stamina!,
+            Pricing = market!.Pricing!,
+            Inventory = items.Inventory!,
+        };
+
+        problems.AddRange(ContentValidator.Validate(content));
+        if (problems.Count > 0) throw new ContentException(problems);
+        return content;
+    }
+
+    private static T? Read<T>(IContentSource source, string name, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> type, List<string> problems)
+        where T : class
+    {
+        using var stream = source.Open(name);
+        if (stream is null)
+        {
+            problems.Add($"{name}: the file is missing.");
+            return null;
+        }
+        try
+        {
+            var value = JsonSerializer.Deserialize(stream, type);
+            if (value is null) problems.Add($"{name}: the file is empty.");
+            return value;
+        }
+        catch (JsonException e)
+        {
+            string where = e.LineNumber is { } line ? $" (line {line + 1}, at {e.Path})" : "";
+            problems.Add($"{name}: not valid JSON for this file{where}: {FirstLine(e.Message)}");
+            return null;
+        }
+    }
+
+    private static void Require(object? value, string file, string property, List<string> problems)
+    {
+        if (value is null && !problems.Any(p => p.StartsWith(file + ":", StringComparison.Ordinal)))
+            problems.Add($"{file}: \"{property}\" is missing.");
+    }
+
+    private static Dictionary<string, T> ToMap<T>(IReadOnlyList<T> list, Func<T, string> id, string file, string what, List<string> problems)
+    {
+        var map = new Dictionary<string, T>(list.Count, StringComparer.Ordinal);
+        foreach (var entry in list)
+        {
+            string key = id(entry) ?? "";
+            if (!map.TryAdd(key, entry)) problems.Add($"{file}: {what} id '{key}' is used twice.");
+        }
+        return map;
+    }
+
+    private static string FirstLine(string message)
+    {
+        int cut = message.IndexOf(" Path:", StringComparison.Ordinal);
+        return cut > 0 ? message[..cut] : message;
+    }
+}
+
+// The shapes of the JSON files. Lists and sections are nullable so a missing one can be reported by name.
+public sealed record CropsFile(IReadOnlyList<CropDef>? Crops);
+
+public sealed record FencesFile(IReadOnlyList<FenceDef>? Fences);
+
+public sealed record ItemsFile(InventoryRules? Inventory, IReadOnlyList<ItemDef>? Items);
+
+public sealed record WeatherFile(int FirstRainNotBeforeDay, IReadOnlyDictionary<Season, SeasonWeather>? Seasons);
+
+public sealed record MarketFile(PricingRules? Pricing);
+
+[JsonSourceGenerationOptions(
+    PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+    UseStringEnumConverter = true,
+    ReadCommentHandling = JsonCommentHandling.Skip,
+    AllowTrailingCommas = true,
+    PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(CropsFile))]
+[JsonSerializable(typeof(FencesFile))]
+[JsonSerializable(typeof(ItemsFile))]
+[JsonSerializable(typeof(WeatherFile))]
+[JsonSerializable(typeof(FarmingRules))]
+[JsonSerializable(typeof(StaminaRules))]
+[JsonSerializable(typeof(MarketFile))]
+internal sealed partial class ContentJson : JsonSerializerContext;

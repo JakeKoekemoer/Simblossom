@@ -1,0 +1,50 @@
+{
+  "_comment": "Appendix B4-B8 and B14. Quality numbers are thousandths (900 = 0.90) so the rules need no floating point.",
+  "water": {
+    "full": 100,
+    "emptyPlotThreshold": 25,
+    "drain": 50,
+    "drainBehindFence": 25,
+    "fenceDrainLevel": 3,
+    "hotExtraDrain": 15
+  },
+  "growth": {
+    "fenceBonusLevel": 4,
+    "fenceBonus": 1
+  },
+  "quality": {
+    "careBase": 500,
+    "careFertility": 300,
+    "careInSeason": 200,
+    "drySpellPenalty": 50,
+    "walledGardenBonus": 100,
+    "walledGardenLevel": 5,
+    "freshThreshold": 700,
+    "exceptionalThreshold": 900,
+    "sensitivityShift": 50
+  },
+  "soil": {
+    "newPlot": 60,
+    "harvestLoss": 8,
+    "regrowLoss": 3,
+    "minimum": 10,
+    "rotationBonus": 5,
+    "compostFloor": 85,
+    "poorBelow": 30,
+    "fairBelow": 50,
+    "goodBelow": 85
+  },
+  "nibbling": {
+    "chancePercent": 4,
+    "maxFenceLevel": 1,
+    "yieldLoss": 1
+  },
+  "yield": {
+    "richBonus": 1,
+    "walledGardenBonus": 1,
+    "walledGardenLevel": 5,
+    "beehiveBonus": 1,
+    "greenhouseBonus": 1,
+    "poorSoilPenalty": 1
+  }
+}

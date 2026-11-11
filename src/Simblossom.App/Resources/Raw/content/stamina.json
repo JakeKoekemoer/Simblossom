@@ -1,0 +1,16 @@
+{
+  "_comment": "Appendix B12. Costs are the Classic values; Relaxed pays half, rounded up. Walking, talking, buying, selling, menus, the market, deliveries and crafting are free.",
+  "baseMax": 100,
+  "maxPerFarmhouseLevel": 10,
+  "water": 2,
+  "waterCanLevel2": 1,
+  "waterRowCanLevel3": 2,
+  "clearWeeds": 4,
+  "clearDebris": 6,
+  "plant": 1,
+  "harvest": 1,
+  "digUp": 1,
+  "collect": 1,
+  "benchRefillPerSecond": 15,
+  "wornOutMessage": "You're worn out. Sit on the bench for a moment, or go to bed."
+}

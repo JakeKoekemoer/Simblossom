@@ -12,3 +12,6 @@
 | 8 | P2.6 | The painter places art with canvas Translate + Scale, not ICanvas.ConcatenateTransform. | On Android (MAUI 10.0.110) ConcatenateTransform applied the scale twice; seen in the first gallery screenshot. It is kept only for matrices with rotation or skew, which placement never uses. |
 | 9 | P2.6 | Debug commands (DebugReceiver, DebugCommandBus) and a minimal UiProbe arrive now instead of P6.1. | The gallery and the P2.7 timing run need adb control; P6.1 extends them. |
 | 10 | P3.1 | Scripts read and write repo text with System.IO.File (UTF-8, no BOM), never Get-Content/Set-Content. | Windows PowerShell 5.1 re-encoded non-ASCII characters in PROGRESS.md; found and repaired in the same step. |
+| 11 | P3.3 | Added content/farming.json (water, growth, quality, soil, nibbling, yield numbers); pricing multipliers sit in market.json and satchel/storage sizes in items.json. | SPEC 4.6 lists no file for these numbers, and Appendix B says every number lives in JSON. |
+| 12 | P3.3 | Quality scores are whole thousandths (0.90 = 900). | Determinism rule: integers for stats, no floating point in Domain. |
+| 13 | P3.3 | A first ContentLoader (Infrastructure) arrives with the content model so rule tests run on the real JSON; P4.5 extends it. | Tests the balance data and the rules together. |
