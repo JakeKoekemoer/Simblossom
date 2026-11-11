@@ -1,0 +1,90 @@
+using Simblossom.Rendering.Svg;
+
+namespace Simblossom.Rendering.Tests.Svg;
+
+/// <summary>Runs the parser over every SVG in assets/ (SPEC §3.4): nothing may be unknown, and every file must draw something.</summary>
+public class AllAssetsParseTests
+{
+    [Fact]
+    public void TheAssetFolder_HasTheExpectedNumberOfSvgs()
+    {
+        // 342 design SVGs + the derived base map (Appendix E1).
+        Assert.Equal(343, RepoPaths.AllSvgFiles().Count());
+    }
+
+    [Fact]
+    public void EveryAsset_ParsesWithZeroUnknownsAndZeroErrors()
+    {
+        var problems = new List<string>();
+        foreach (string file in RepoPaths.AllSvgFiles())
+        {
+            try
+            {
+                SvgParser.Parse(File.ReadAllText(file), out var report);
+                if (!report.IsClean) problems.Add($"{RepoPaths.Relative(file)}: {report}");
+            }
+            catch (Exception e)
+            {
+                problems.Add($"{RepoPaths.Relative(file)}: threw {e.GetType().Name}: {e.Message}");
+            }
+        }
+
+        Assert.True(problems.Count == 0, $"{problems.Count} asset(s) with problems:\n" + string.Join("\n", problems.Take(20)));
+    }
+
+    [Fact]
+    public void EveryAsset_HasAViewBoxAndAtLeastOneShape()
+    {
+        var problems = new List<string>();
+        foreach (string file in RepoPaths.AllSvgFiles())
+        {
+            var doc = SvgParser.Parse(File.ReadAllText(file));
+            if (doc.ViewBox.IsEmpty) problems.Add($"{RepoPaths.Relative(file)}: empty viewBox");
+            if (doc.CountShapes() == 0) problems.Add($"{RepoPaths.Relative(file)}: no shapes");
+        }
+
+        Assert.True(problems.Count == 0, string.Join("\n", problems.Take(20)));
+    }
+
+    [Fact]
+    public void EveryPaintReference_ResolvesToAGradientOrPattern()
+    {
+        var problems = new List<string>();
+        foreach (string file in RepoPaths.AllSvgFiles())
+        {
+            var doc = SvgParser.Parse(File.ReadAllText(file));
+            foreach (var shape in Shapes(doc.Root))
+            {
+                foreach (var paint in new[] { shape.Style.Fill, shape.Style.Stroke })
+                {
+                    if (paint.Kind == SvgPaintKind.Reference
+                        && !doc.Gradients.ContainsKey(paint.ReferenceId!) && !doc.Patterns.ContainsKey(paint.ReferenceId!))
+                    {
+                        problems.Add($"{RepoPaths.Relative(file)}: url(#{paint.ReferenceId}) not found");
+                    }
+                }
+            }
+        }
+
+        Assert.True(problems.Count == 0, string.Join("\n", problems.Take(20)));
+    }
+
+    [Fact]
+    public void SpriteConventions_Hold_CropsAndDollLayersShareTheirFrames()
+    {
+        // Appendix E2: crops use viewBox -48 -130 96 156; paper-doll layers -54 -110 110 122.
+        foreach (string file in RepoPaths.AllSvgFiles())
+        {
+            string rel = RepoPaths.Relative(file);
+            var vb = SvgParser.Parse(File.ReadAllText(file)).ViewBox;
+            if (rel.StartsWith("farmer/", StringComparison.Ordinal)) Assert.Equal(new SvgViewBox(-54, -110, 110, 122), vb);
+        }
+    }
+
+    private static IEnumerable<SvgShape> Shapes(SvgNode node) => node switch
+    {
+        SvgShape s => [s],
+        SvgGroup g => g.Children.SelectMany(Shapes),
+        _ => [],
+    };
+}

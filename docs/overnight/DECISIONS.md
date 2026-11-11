@@ -7,3 +7,5 @@
 | 3 | P0 | End check for "nothing pushed" uses `git log origin/live..development`. | `origin/development` doesn't exist and `git remote`/`fetch` are denied. |
 | 4 | P0.3 | Emulator starts with `-no-snapshot-save -no-boot-anim`. | Faster, repeatable boots. |
 | 5 | P2.1 | TDD is done as: write the test file first, then the code, then run. The separate "watch it fail" run is skipped when the failure would only be a compile error. | Keeps the night moving; every rule still has its tests written before its code. |
+| 6 | P2.2 | Group opacity is multiplied into each child's opacity instead of compositing the group off-screen. | No overlapping translucent children in the assets that would show the difference; far cheaper. |
+| 7 | P2.2 | The parser also accepts S/T path commands, skew/matrix transforms, rgb() colours, fill-rule and percentages, though the assets don't use them. | Authored art (E5) may; unknown things are still counted, never silently dropped. |
