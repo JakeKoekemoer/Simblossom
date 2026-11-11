@@ -6,3 +6,4 @@
 | 2 | P0.5 | Commit trailer is `Co-Authored-By: Claude <noreply@anthropic.com>` as written in SPEC §5.0. | Repo instructions win over the tool default. |
 | 3 | P0 | End check for "nothing pushed" uses `git log origin/live..development`. | `origin/development` doesn't exist and `git remote`/`fetch` are denied. |
 | 4 | P0.3 | Emulator starts with `-no-snapshot-save -no-boot-anim`. | Faster, repeatable boots. |
+| 5 | P2.1 | TDD is done as: write the test file first, then the code, then run. The separate "watch it fail" run is skipped when the failure would only be a compile error. | Keeps the night moving; every rule still has its tests written before its code. |
