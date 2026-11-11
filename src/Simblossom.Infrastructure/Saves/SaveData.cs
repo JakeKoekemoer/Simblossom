@@ -1,0 +1,176 @@
+using System.Text.Json.Serialization;
+
+namespace Simblossom.Infrastructure.Saves;
+
+// The save file's shape, schema version 1 (SPEC §3.8). Plain data only; SaveMapper turns it into game state and back.
+// New optional parts may be added without a version bump as long as old files still load; anything else needs an
+// ISaveMigration.
+
+public sealed class SaveData
+{
+    public const int CurrentSchemaVersion = 1;
+
+    public int SchemaVersion { get; set; } = CurrentSchemaVersion;
+    public ulong Seed { get; set; }
+    public Dictionary<string, RngStateData> RngStates { get; set; } = [];
+    public CalendarData? Calendar { get; set; }
+    public PlayerData? Player { get; set; }
+    public FarmData? Farm { get; set; }
+    public InventoryData? Inventory { get; set; }
+    public EconomyData? Economy { get; set; }
+    public VillageData? Village { get; set; }
+    public StoryData? Story { get; set; }
+    public ResidentsData? Residents { get; set; }
+    public Dictionary<string, string> Settings { get; set; } = [];
+}
+
+public sealed class RngStateData
+{
+    public ulong State { get; set; }
+    public ulong Increment { get; set; }
+}
+
+public sealed class CalendarData
+{
+    public int Year { get; set; } = 1;
+    public string Season { get; set; } = "Spring";
+    public int Day { get; set; } = 1;
+    public string Pace { get; set; } = "Relaxed";
+    /// <summary>Today and the next seven days, e.g. "Sunny", "Sunny!" (hot), "Cloudy", "Rain".</summary>
+    public List<string> Forecast { get; set; } = [];
+}
+
+public sealed class LookData
+{
+    public int Skin { get; set; } = 1;
+    public string Face { get; set; } = "woman";
+    public string HairStyle { get; set; } = "short";
+    public int HairColor { get; set; }
+    public string Top { get; set; } = "oat";
+    public string Legs { get; set; } = "olive";
+    public string Shoes { get; set; } = "boots";
+    public string? Hat { get; set; }
+}
+
+public sealed class PlayerData
+{
+    public string Name { get; set; } = "Farmer";
+    public string FarmName { get; set; } = "Hedgerow Farm";
+    public string Pronouns { get; set; } = "they";
+    public LookData Look { get; set; } = new();
+    public int Stamina { get; set; }
+    public int StaminaMax { get; set; }
+    public float X { get; set; }
+    public float Y { get; set; }
+}
+
+public sealed class CropData
+{
+    public string CropId { get; set; } = "";
+    public int Progress { get; set; }
+    public int CareDays { get; set; }
+    public int CareSum { get; set; }
+    public int DrySpells { get; set; }
+    public bool Nibbled { get; set; }
+    public int? RolledYield { get; set; }
+}
+
+public sealed class PlotData
+{
+    public string Id { get; set; } = "";
+    public string State { get; set; } = "Overgrown";
+    public int Water { get; set; }
+    public int Fertility { get; set; }
+    public string? LastHarvestedCrop { get; set; }
+    public bool RichBonus { get; set; }
+    public CropData? Crop { get; set; }
+}
+
+public sealed class FieldData
+{
+    public string Id { get; set; } = "";
+    public string Name { get; set; } = "";
+    public bool Indoor { get; set; }
+    public int FenceLevel { get; set; } = 1;
+    public List<PlotData> Plots { get; set; } = [];
+}
+
+public sealed class FarmData
+{
+    public List<FieldData> Fields { get; set; } = [];
+    public int StorageSheds { get; set; }
+    public int HarvestCrates { get; set; }
+}
+
+public sealed class StackData
+{
+    public string Item { get; set; } = "";
+    public string Quality { get; set; } = "Standard";
+    public int Quantity { get; set; }
+}
+
+public sealed class ToolsData
+{
+    public int Can { get; set; } = 1;
+    public int Hoe { get; set; } = 1;
+    public int Basket { get; set; } = 1;
+    public int Satchel { get; set; } = 1;
+    public string Selected { get; set; } = "Hoe";
+    public string? SelectedSeed { get; set; }
+}
+
+public sealed class InventoryData
+{
+    public List<StackData> Satchel { get; set; } = [];
+    public int SatchelCapacity { get; set; }
+    public List<StackData> Storage { get; set; } = [];
+    public int StorageCapacity { get; set; }
+    public Dictionary<string, int> Seeds { get; set; } = [];
+    public ToolsData Tools { get; set; } = new();
+}
+
+public sealed class EconomyData
+{
+    public int Coins { get; set; }
+}
+
+public sealed class VillageData
+{
+    public Dictionary<string, int> BuildingLevels { get; set; } = [];
+}
+
+public sealed class StoryData
+{
+    /// <summary>Flags and counters: chapter, objectives, scenes seen, lots owned, and other one-off facts.</summary>
+    public Dictionary<string, int> Flags { get; set; } = [];
+    /// <summary>Text facts that later systems keep (jobs, slips, placed objects), each as its own small JSON string.</summary>
+    public Dictionary<string, string> Notes { get; set; } = [];
+}
+
+public sealed class ResidentsData
+{
+    public Dictionary<string, int> Points { get; set; } = [];
+    public Dictionary<string, int> LastChat { get; set; } = [];
+    public Dictionary<string, int> LastGift { get; set; } = [];
+}
+
+/// <summary>What the title screen shows for a slot without opening the save itself.</summary>
+public sealed class SaveMetadata
+{
+    public string FarmName { get; set; } = "";
+    public string PlayerName { get; set; } = "";
+    public string DateText { get; set; } = "";
+    public string Chapter { get; set; } = "";
+    public int Coins { get; set; }
+    /// <summary>ISO time of the last save, given by the App (the simulation never reads a clock).</summary>
+    public string LastPlayed { get; set; } = "";
+}
+
+[JsonSourceGenerationOptions(
+    PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
+    WriteIndented = true,
+    DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+    PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(SaveData))]
+[JsonSerializable(typeof(SaveMetadata))]
+internal sealed partial class SaveJson : JsonSerializerContext;

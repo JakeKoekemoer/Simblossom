@@ -1,0 +1,223 @@
+using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Content;
+using Simblossom.Domain.Economy;
+using Simblossom.Domain.Farming;
+using Simblossom.Domain.Inventory;
+using Simblossom.Domain.Player;
+using Simblossom.Domain.Rng;
+using Simblossom.Domain.State;
+
+namespace Simblossom.Infrastructure.Saves;
+
+/// <summary>Thrown when a save file's contents cannot be a real farm (unknown crop, missing part, wrong version).</summary>
+public sealed class SaveFormatException(string message) : Exception(message);
+
+/// <summary>Turns game state into save data and back, checking everything on the way in.</summary>
+public static class SaveMapper
+{
+    public static SaveData ToSave(GameState s)
+    {
+        var data = new SaveData
+        {
+            Seed = s.Seed,
+            Calendar = new CalendarData
+            {
+                Year = s.Date.Year,
+                Season = s.Date.Season.ToString(),
+                Day = s.Date.Day,
+                Pace = s.Pace.ToString(),
+                Forecast = s.Forecast.Days.Select(d => d.Hot ? $"{d.Kind}!" : d.Kind.ToString()).ToList(),
+            },
+            Player = new PlayerData
+            {
+                Name = s.Player.Name,
+                FarmName = s.Player.FarmName,
+                Pronouns = s.Player.Pronouns,
+                Look = new LookData
+                {
+                    Skin = s.Player.Look.Skin, Face = s.Player.Look.Face, HairStyle = s.Player.Look.HairStyle,
+                    HairColor = s.Player.Look.HairColor, Top = s.Player.Look.Top, Legs = s.Player.Look.Legs,
+                    Shoes = s.Player.Look.Shoes, Hat = s.Player.Look.Hat,
+                },
+                Stamina = s.Player.Stamina.Current,
+                StaminaMax = s.Player.Stamina.Max,
+                X = MathF.Round(s.Player.X, 2),
+                Y = MathF.Round(s.Player.Y, 2),
+            },
+            Farm = new FarmData { StorageSheds = s.StorageSheds, HarvestCrates = s.HarvestCrates },
+            Inventory = new InventoryData
+            {
+                Satchel = s.Inventory.Satchel.Stacks.Select(ToStack).ToList(),
+                SatchelCapacity = s.Inventory.Satchel.Capacity,
+                Storage = s.Inventory.Storage.Stacks.Select(ToStack).ToList(),
+                StorageCapacity = s.Inventory.Storage.Capacity,
+                Seeds = Sorted(s.Inventory.Seeds),
+                Tools = new ToolsData
+                {
+                    Can = s.Tools.CanLevel, Hoe = s.Tools.HoeLevel, Basket = s.Tools.BasketLevel, Satchel = s.Tools.SatchelLevel,
+                    Selected = s.Tools.Selected.ToString(), SelectedSeed = s.Tools.SelectedSeed,
+                },
+            },
+            Economy = new EconomyData { Coins = s.Wallet.Coins },
+            Village = new VillageData { BuildingLevels = Sorted(s.BuildingLevels) },
+            Story = new StoryData { Flags = Sorted(s.Flags), Notes = new SortedDictionary<string, string>(s.Notes, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value) },
+            Residents = new ResidentsData(),
+        };
+
+        foreach (var (name, rng) in s.Rng.Export().OrderBy(p => p.Key, StringComparer.Ordinal))
+            data.RngStates[name] = new RngStateData { State = rng.State, Increment = rng.Increment };
+
+        foreach (var field in s.Fields.Values.OrderBy(f => f.Id, StringComparer.Ordinal))
+        {
+            data.Farm.Fields.Add(new FieldData
+            {
+                Id = field.Id, Name = field.Name, Indoor = field.Indoor, FenceLevel = field.FenceLevel,
+                Plots = field.Plots.Select(p => new PlotData
+                {
+                    Id = p.Id, State = p.State.ToString(), Water = p.Water, Fertility = p.Fertility,
+                    LastHarvestedCrop = p.LastHarvestedCrop, RichBonus = p.RichBonus,
+                    Crop = p.Crop is null ? null : new CropData
+                    {
+                        CropId = p.Crop.CropId, Progress = p.Crop.Progress, CareDays = p.Crop.CareDays, CareSum = p.Crop.CareSum,
+                        DrySpells = p.Crop.DrySpells, Nibbled = p.Crop.Nibbled, RolledYield = p.Crop.RolledYield,
+                    },
+                }).ToList(),
+            });
+        }
+        return data;
+    }
+
+    public static GameState FromSave(SaveData data, GameContent content)
+    {
+        if (data.SchemaVersion != SaveData.CurrentSchemaVersion)
+            throw new SaveFormatException($"The save is schema version {data.SchemaVersion}; this game reads version {SaveData.CurrentSchemaVersion}.");
+
+        var calendar = data.Calendar ?? throw Missing("calendar");
+        var player = data.Player ?? throw Missing("player");
+        var farm = data.Farm ?? throw Missing("farm");
+        var inventory = data.Inventory ?? throw Missing("inventory");
+        var economy = data.Economy ?? throw Missing("economy");
+
+        var season = ParseEnum<Season>(calendar.Season, "calendar.season");
+        GameDate date;
+        try
+        {
+            date = new GameDate(calendar.Year, season, calendar.Day);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            throw new SaveFormatException($"The save's date (year {calendar.Year}, day {calendar.Day}) is not a real date.");
+        }
+
+        if (calendar.Forecast.Count != Forecast.Length)
+            throw new SaveFormatException($"The save's forecast has {calendar.Forecast.Count} days, not {Forecast.Length}.");
+        var forecast = Forecast.Restore(date, calendar.Forecast.Select(text =>
+        {
+            bool hot = text.EndsWith('!');
+            return new DayWeather(ParseEnum<WeatherKind>(hot ? text[..^1] : text, "calendar.forecast"), hot);
+        }));
+
+        if (economy.Coins < 0) throw new SaveFormatException("The save has a negative number of coins.");
+        if (inventory.SatchelCapacity <= 0 || inventory.StorageCapacity < 0) throw new SaveFormatException("The save's satchel or storage size is not valid.");
+        if (player.StaminaMax <= 0) throw new SaveFormatException("The save's stamina maximum is not valid.");
+
+        var state = new GameState
+        {
+            Seed = data.Seed,
+            Rng = RngStreams.Import(data.Seed, data.RngStates.ToDictionary(p => p.Key, p => new RngState(p.Value.State, p.Value.Increment), StringComparer.Ordinal)),
+            Date = date,
+            Forecast = forecast,
+            Pace = ParseEnum<Pace>(calendar.Pace, "calendar.pace"),
+            Player = new PlayerState
+            {
+                Name = player.Name,
+                FarmName = player.FarmName,
+                Pronouns = player.Pronouns,
+                Look = new FarmerLook(player.Look.Skin, player.Look.Face, player.Look.HairStyle, player.Look.HairColor,
+                    player.Look.Top, player.Look.Legs, player.Look.Shoes, player.Look.Hat),
+                Stamina = new Stamina(player.Stamina, player.StaminaMax),
+                X = player.X,
+                Y = player.Y,
+            },
+            Inventory = new PlayerInventory(inventory.SatchelCapacity, inventory.StorageCapacity),
+            Wallet = new Wallet(economy.Coins),
+        };
+
+        state.Inventory.Satchel.Restore(inventory.Satchel.Select(s => FromStack(s, content)));
+        state.Inventory.Storage.Restore(inventory.Storage.Select(s => FromStack(s, content)));
+        foreach (var (cropId, count) in inventory.Seeds)
+        {
+            if (!content.Crops.ContainsKey(cropId)) throw new SaveFormatException($"The save has seeds for an unknown crop '{cropId}'.");
+            if (count > 0) state.Inventory.Seeds[cropId] = count;
+        }
+
+        state.Tools.CanLevel = inventory.Tools.Can;
+        state.Tools.HoeLevel = inventory.Tools.Hoe;
+        state.Tools.BasketLevel = inventory.Tools.Basket;
+        state.Tools.SatchelLevel = inventory.Tools.Satchel;
+        state.Tools.Selected = ParseEnum<ToolKind>(inventory.Tools.Selected, "inventory.tools.selected");
+        state.Tools.SelectedSeed = inventory.Tools.SelectedSeed is { } seed && content.Crops.ContainsKey(seed) ? seed : null;
+
+        state.StorageSheds = farm.StorageSheds;
+        state.HarvestCrates = farm.HarvestCrates;
+        if (farm.Fields.Count == 0) throw new SaveFormatException("The save has no fields.");
+        foreach (var f in farm.Fields)
+        {
+            if (string.IsNullOrEmpty(f.Id)) throw new SaveFormatException("The save has a field without an id.");
+            var field = new FieldState { Id = f.Id, Name = f.Name, Indoor = f.Indoor, FenceLevel = Math.Clamp(f.FenceLevel, 1, 5) };
+            foreach (var p in f.Plots)
+            {
+                var plotState = ParseEnum<PlotState>(p.State, $"plot {p.Id}");
+                if (plotState == PlotState.Planted && p.Crop is null) throw new SaveFormatException($"Plot {p.Id} is planted but has no crop.");
+                if (p.Crop is not null && !content.Crops.ContainsKey(p.Crop.CropId)) throw new SaveFormatException($"Plot {p.Id} grows an unknown crop '{p.Crop.CropId}'.");
+                field.Plots.Add(new Plot
+                {
+                    Id = p.Id,
+                    FieldId = f.Id,
+                    Indoor = f.Indoor,
+                    State = plotState,
+                    Water = Math.Clamp(p.Water, 0, 100),
+                    Fertility = Math.Clamp(p.Fertility, 0, 100),
+                    LastHarvestedCrop = p.LastHarvestedCrop,
+                    RichBonus = p.RichBonus,
+                    Crop = plotState != PlotState.Planted || p.Crop is null ? null : new CropInstance
+                    {
+                        CropId = p.Crop.CropId, Progress = Math.Max(0, p.Crop.Progress), CareDays = p.Crop.CareDays, CareSum = p.Crop.CareSum,
+                        DrySpells = p.Crop.DrySpells, Nibbled = p.Crop.Nibbled, RolledYield = p.Crop.RolledYield,
+                    },
+                });
+            }
+            state.Fields[f.Id] = field;
+        }
+
+        foreach (string building in Buildings.All) state.BuildingLevels[building] = 1;
+        if (data.Village is not null)
+            foreach (var (key, level) in data.Village.BuildingLevels) state.BuildingLevels[key] = Math.Max(1, level);
+        if (data.Story is not null)
+        {
+            foreach (var (key, value) in data.Story.Flags) state.Flags[key] = value;
+            foreach (var (key, value) in data.Story.Notes) state.Notes[key] = value;
+        }
+
+        return state;
+    }
+
+    private static StackData ToStack(ItemStack s) => new() { Item = s.ItemId, Quality = s.Quality.ToString(), Quantity = s.Quantity };
+
+    private static ItemStack FromStack(StackData s, GameContent content)
+    {
+        if (!content.Items.ContainsKey(s.Item)) throw new SaveFormatException($"The save holds an unknown item '{s.Item}'.");
+        if (s.Quantity < 0) throw new SaveFormatException($"The save holds a negative number of '{s.Item}'.");
+        return new ItemStack(s.Item, ParseEnum<Quality>(s.Quality, $"item {s.Item}"), s.Quantity);
+    }
+
+    private static Dictionary<string, int> Sorted(Dictionary<string, int> source) =>
+        source.OrderBy(p => p.Key, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value, StringComparer.Ordinal);
+
+    private static T ParseEnum<T>(string text, string where) where T : struct, Enum =>
+        Enum.TryParse<T>(text, ignoreCase: false, out var value) && Enum.IsDefined(value)
+            ? value
+            : throw new SaveFormatException($"The save has an unknown value '{text}' for {where}.");
+
+    private static SaveFormatException Missing(string part) => new($"The save has no \"{part}\" part.");
+}

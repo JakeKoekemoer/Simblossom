@@ -64,8 +64,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 4.1 | GameSession, commands, events, snapshots | done | d5bf4b3 | 549/549 |  |
 | 4.2 | NightRunner + golden master | done | 2ee8b8c | 571/571 | Determinism checked with a state digest here; save-JSON golden master follows in 4.5 |
 | 4.3 | Movement: nav grid, A*, walking | done | d09b4f7 | 618/618 | All 84 targets reachable through the gates. The debug nav overlay is drawn with the farm screen (P5.1) |
-| 4.4 | Targets and hit-testing | done | (pending) | 644/644 |  |
-| 4.5 | ContentLoader, SaveRepository, migrations | | | | |
+| 4.4 | Targets and hit-testing | done | 215716c | 644/644 |  |
+| 4.5 | ContentLoader, SaveRepository, migrations | done | (pending) | 680/680 | Includes the save-JSON golden master. ContentLoader arrived in P3.3; the farm layout loader in P4.3 |
 | 4.6 | Integration tests | | | | |
 | 4.E | Emulator check: app still launches | | | | |
 

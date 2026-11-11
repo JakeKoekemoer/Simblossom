@@ -101,6 +101,9 @@ public sealed class GameState
     /// <summary>Free-form flags and counters for story and one-off facts (kept in the save).</summary>
     public Dictionary<string, int> Flags { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>Small text facts later systems keep in the save (jobs, slips, placed objects), each under its own key.</summary>
+    public Dictionary<string, string> Notes { get; } = new(StringComparer.Ordinal);
+
     /// <summary>Storage sheds built on lots and harvest crates crafted: both add shed space.</summary>
     public int StorageSheds { get; set; }
     public int HarvestCrates { get; set; }

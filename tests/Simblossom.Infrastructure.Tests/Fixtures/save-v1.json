@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "seed": 2026,
+  "rngStates": {
+    "events": {
+      "state": 10439392818454830491,
+      "increment": 16127532881031606389
+    },
+    "market": {
+      "state": 4036707039724543968,
+      "increment": 1613139840969770945
+    },
+    "orders": {
+      "state": 1626274341219629731,
+      "increment": 7304849157755140743
+    },
+    "weather": {
+      "state": 1584620879010385213,
+      "increment": 16559596384995807363
+    },
+    "yield": {
+      "state": 14786572349535570728,
+      "increment": 2743718893763961145
+    }
+  },
+  "calendar": {
+    "year": 1,
+    "season": "Spring",
+    "day": 7,
+    "pace": "Classic",
+    "forecast": [
+      "Rain",
+      "Rain",
+      "Rain",
+      "Sunny",
+      "Sunny",
+      "Cloudy",
+      "Cloudy",
+      "Sunny"
+    ]
+  },
+  "player": {
+    "name": "Sam",
+    "farmName": "Bramble Farm",
+    "pronouns": "he",
+    "look": {
+      "skin": 3,
+      "face": "woman",
+      "hairStyle": "curly",
+      "hairColor": 0,
+      "top": "oat",
+      "legs": "olive",
+      "shoes": "boots",
+      "hat": "straw"
+    },
+    "stamina": 100,
+    "staminaMax": 100,
+    "x": 1180,
+    "y": 640
+  },
+  "farm": {
+    "fields": [
+      {
+        "id": "field",
+        "name": "Home field",
+        "indoor": false,
+        "fenceLevel": 1,
+        "plots": [
+          {
+            "id": "A1",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 52,
+            "lastHarvestedCrop": "lettuce",
+            "richBonus": false
+          },
+          {
+            "id": "B1",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 52,
+            "lastHarvestedCrop": "turnip",
+            "richBonus": false
+          },
+          {
+            "id": "C1",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 52,
+            "lastHarvestedCrop": "lettuce",
+            "richBonus": false
+          },
+          {
+            "id": "D1",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 52,
+            "lastHarvestedCrop": "turnip",
+            "richBonus": false
+          },
+          {
+            "id": "A2",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 52,
+            "lastHarvestedCrop": "lettuce",
+            "richBonus": false
+          },
+          {
+            "id": "B2",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 52,
+            "lastHarvestedCrop": "turnip",
+            "richBonus": false
+          },
+          {
+            "id": "C2",
+            "state": "Planted",
+            "water": 100,
+            "fertility": 60,
+            "richBonus": false,
+            "crop": {
+              "cropId": "lettuce",
+              "progress": 0,
+              "careDays": 0,
+              "careSum": 0,
+              "drySpells": 6,
+              "nibbled": true
+            }
+          },
+          {
+            "id": "D2",
+            "state": "Planted",
+            "water": 100,
+            "fertility": 60,
+            "richBonus": false,
+            "crop": {
+              "cropId": "turnip",
+              "progress": 0,
+              "careDays": 0,
+              "careSum": 0,
+              "drySpells": 6,
+              "nibbled": false
+            }
+          },
+          {
+            "id": "A3",
+            "state": "Planted",
+            "water": 100,
+            "fertility": 60,
+            "richBonus": false,
+            "crop": {
+              "cropId": "lettuce",
+              "progress": 0,
+              "careDays": 0,
+              "careSum": 0,
+              "drySpells": 6,
+              "nibbled": true
+            }
+          },
+          {
+            "id": "B3",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 60,
+            "richBonus": false
+          },
+          {
+            "id": "C3",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 85,
+            "richBonus": true
+          },
+          {
+            "id": "D3",
+            "state": "Empty",
+            "water": 100,
+            "fertility": 60,
+            "richBonus": false
+          },
+          {
+            "id": "A4",
+            "state": "Overgrown",
+            "water": 100,
+            "fertility": 0,
+            "richBonus": false
+          },
+          {
+            "id": "B4",
+            "state": "Overgrown",
+            "water": 100,
+            "fertility": 0,
+            "richBonus": false
+          },
+          {
+            "id": "C4",
+            "state": "Overgrown",
+            "water": 100,
+            "fertility": 0,
+            "richBonus": false
+          },
+          {
+            "id": "D4",
+            "state": "Overgrown",
+            "water": 100,
+            "fertility": 0,
+            "richBonus": false
+          }
+        ]
+      }
+    ],
+    "storageSheds": 0,
+    "harvestCrates": 0
+  },
+  "inventory": {
+    "satchel": [
+      {
+        "item": "lettuce",
+        "quality": "Fresh",
+        "quantity": 8
+      },
+      {
+        "item": "crop_scrap",
+        "quality": "Standard",
+        "quantity": 6
+      },
+      {
+        "item": "turnip",
+        "quality": "Exceptional",
+        "quantity": 7
+      },
+      {
+        "item": "compost",
+        "quality": "Standard",
+        "quantity": 1
+      }
+    ],
+    "satchelCapacity": 40,
+    "storage": [
+      {
+        "item": "egg",
+        "quality": "Standard",
+        "quantity": 3
+      }
+    ],
+    "storageCapacity": 60,
+    "seeds": {
+      "lettuce": 7,
+      "potato": 3,
+      "turnip": 2
+    },
+    "tools": {
+      "can": 1,
+      "hoe": 1,
+      "basket": 1,
+      "satchel": 1,
+      "selected": "Hoe",
+      "selectedSeed": "lettuce"
+    }
+  },
+  "economy": {
+    "coins": 84
+  },
+  "village": {
+    "buildingLevels": {
+      "bus": 1,
+      "cafe": 1,
+      "coop": 1,
+      "cottage": 1,
+      "depot": 1,
+      "greenhouse": 1,
+      "mill": 1,
+      "shed": 2,
+      "stall": 1,
+      "store": 1,
+      "workshop": 1
+    }
+  },
+  "story": {
+    "flags": {
+      "chapter": 1
+    },
+    "notes": {
+      "job.workshop": "{\u0022recipe\u0022:\u0022can2\u0022,\u0022nights\u0022:1}"
+    }
+  },
+  "residents": {
+    "points": {},
+    "lastChat": {},
+    "lastGift": {}
+  },
+  "settings": {}
+}
