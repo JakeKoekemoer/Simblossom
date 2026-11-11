@@ -1,0 +1,18 @@
+<Project>
+
+  <!-- The approved package list (SPEC §3.2). Adding anything else is forbidden. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Same MAUI version the workload resolves on this machine (PopBlocks builds with it). -->
+    <SimblossomMauiVersion>10.0.110</SimblossomMauiVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Maui.Graphics" Version="$(SimblossomMauiVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.0.0" />
+  </ItemGroup>
+
+</Project>
