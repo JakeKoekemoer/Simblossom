@@ -9,7 +9,14 @@ namespace Simblossom.Rendering.Svg;
 /// </summary>
 public static class SvgPainter
 {
-    public static void Draw(ICanvas canvas, DrawList list, in Matrix3x2 transform)
+    public static void Draw(ICanvas canvas, DrawList list, in Matrix3x2 transform) =>
+        Draw(canvas, list, transform, null);
+
+    /// <summary>
+    /// Draws the list, leaving out every op whose bounds miss <paramref name="cull"/> (document coordinates).
+    /// Map tiles use this so a tile only pays for the shapes that touch it.
+    /// </summary>
+    public static void Draw(ICanvas canvas, DrawList list, in Matrix3x2 transform, RectF? cull)
     {
         canvas.SaveState();
         ApplyTransform(canvas, transform);
@@ -18,6 +25,11 @@ public static class SvgPainter
         for (int i = 0; i < ops.Count; i++)
         {
             var op = ops[i];
+            if (cull is { } box)
+            {
+                var b = op.Bounds;
+                if (b.Right < box.Left || b.Left > box.Right || b.Bottom < box.Top || b.Top > box.Bottom) continue;
+            }
             if (op.StrokeFirst)
             {
                 if (op.HasStroke) Stroke(canvas, op);

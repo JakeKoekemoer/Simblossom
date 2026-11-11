@@ -212,6 +212,20 @@ public class DrawListTests
     }
 
     [Fact]
+    public void Painter_WithACullBox_SkipsOpsOutsideIt()
+    {
+        var list = Compile("<circle cx=\"10\" cy=\"10\" r=\"5\" fill=\"#f00\"/><circle cx=\"90\" cy=\"90\" r=\"5\" fill=\"#0f0\"/><circle cx=\"52\" cy=\"10\" r=\"5\" fill=\"#00f\"/>");
+        var canvas = new RecordingCanvas();
+
+        SvgPainter.Draw(canvas, list, Matrix3x2.Identity, new RectF(0, 0, 50, 50));
+
+        // The first circle is inside, the second is far away, the third pokes in over the right edge.
+        Assert.Equal(2, canvas.Calls.Count);
+        AssertColor(Color.FromArgb("#FF0000"), canvas.Calls[0].Color);
+        AssertColor(Color.FromArgb("#0000FF"), canvas.Calls[1].Color);
+    }
+
+    [Fact]
     public void Bounds_CoverEveryOp_IncludingStrokeWidth()
     {
         var list = Compile("<circle cx=\"10\" cy=\"10\" r=\"5\" fill=\"#000\" stroke=\"#000\" stroke-width=\"2\"/><rect x=\"40\" y=\"40\" width=\"10\" height=\"10\" fill=\"#000\"/>");

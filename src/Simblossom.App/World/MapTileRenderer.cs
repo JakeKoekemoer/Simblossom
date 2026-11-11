@@ -1,0 +1,98 @@
+using Simblossom.Rendering.Assets;
+using Simblossom.Rendering.Cache;
+using Simblossom.Rendering.Svg;
+
+namespace Simblossom.App.World;
+
+/// <summary>
+/// Draws a big map (the farm, the village) from 512 px tiles kept in the bitmap cache (SPEC §3.4).
+/// Only the tiles in view are drawn; a missing tile is rendered once and then reused. It reads; it changes no game state.
+/// </summary>
+public sealed class MapTileRenderer
+{
+    private readonly BitmapCache _cache;
+    private readonly DrawList _map;
+    private readonly string _key;
+    private readonly RectF _mapRect;
+    private readonly Dictionary<int, MapTileGrid> _grids = new();
+
+    public MapTileRenderer(AssetCatalog catalog, BitmapCache cache, string mapKey)
+    {
+        _cache = cache;
+        _key = mapKey;
+        _map = catalog.GetDrawList(mapKey);
+        var vb = _map.ViewBox;
+        _mapRect = new RectF(vb.X, vb.Y, vb.Width, vb.Height);
+    }
+
+    /// <summary>The map's rectangle in its own SVG coordinates.</summary>
+    public RectF MapRect => _mapRect;
+
+    /// <summary>Halve the bitmap resolution at these zoom steps (the §3.13 fallback). Empty by default.</summary>
+    public HashSet<int> HalfResolutionSteps { get; } = [];
+
+    /// <summary>Tiles rendered (not served from the cache) during the last <see cref="Draw"/>.</summary>
+    public int LastRendered { get; private set; }
+
+    public int LastDrawn { get; private set; }
+
+    /// <summary>The most new tiles one frame may render; the rest follow on later frames. 0 = no limit.</summary>
+    public int RenderBudgetPerFrame { get; set; }
+
+    /// <summary>True when the last frame skipped tiles because of the budget: draw again to finish.</summary>
+    public bool Unfinished { get; private set; }
+
+    /// <summary>
+    /// Draws the part of the map inside <paramref name="view"/> (map coordinates) with one map unit shown as
+    /// <paramref name="zoom"/> canvas units. The view's top-left lands on the canvas origin.
+    /// </summary>
+    public void Draw(ICanvas canvas, RectF view, float zoom, int zoomStepIndex, float density)
+    {
+        bool half = HalfResolutionSteps.Contains(zoomStepIndex);
+        float pixelScale = ScaleBuckets.PixelScale(zoomStepIndex, density, half);
+        int bucket = ScaleBuckets.Bucket(pixelScale);
+        if (!_grids.TryGetValue(bucket, out var grid))
+        {
+            grid = new MapTileGrid(_mapRect, pixelScale);
+            _grids[bucket] = grid;
+        }
+
+        LastRendered = 0;
+        LastDrawn = 0;
+        Unfinished = false;
+        var range = grid.VisibleRange(view);
+        if (range.IsEmpty) return;
+
+        for (int row = range.FirstRow; row <= range.LastRow; row++)
+        {
+            for (int col = range.FirstColumn; col <= range.LastColumn; col++)
+            {
+                var key = new BitmapKey(_key, bucket, grid.Index(col, row));
+                var source = grid.SourceRect(col, row);
+                var image = _cache.TryGet(key);
+                if (image is null)
+                {
+                    if (RenderBudgetPerFrame > 0 && LastRendered >= RenderBudgetPerFrame)
+                    {
+                        Unfinished = true;
+                        continue;
+                    }
+                    var (pw, ph) = grid.PixelSize(col, row);
+                    image = _cache.GetOrRender(key, _map, source, pw, ph);
+                    LastRendered++;
+                }
+
+                // A hair of overlap hides the seams that rounding would otherwise leave between tiles.
+                canvas.DrawImage(image, (source.X - view.X) * zoom, (source.Y - view.Y) * zoom,
+                    source.Width * zoom + 0.5f, source.Height * zoom + 0.5f);
+                LastDrawn++;
+            }
+        }
+    }
+
+    /// <summary>Drops this map's tiles for every scale except the given bucket (call after the zoom settles).</summary>
+    public int ReleaseOtherScales(int keepBucket) =>
+        _cache.RemoveWhere(k => k.AssetKey == _key && k.Tile >= 0 && k.ScaleBucket != keepBucket);
+
+    public int ReleaseAll() => _cache.RemoveWhere(k => k.AssetKey == _key && k.Tile >= 0);
+}

@@ -21,7 +21,7 @@ public sealed class AndroidBitmapFactory : IBitmapFactory
 
         var canvas = context.Canvas;
         canvas.Antialias = true;
-        SvgPainter.Draw(canvas, list, transform);
+        SvgPainter.Draw(canvas, list, transform, source); // shapes outside the region are skipped
         return context.Image;
     }
 }

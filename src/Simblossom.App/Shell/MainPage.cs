@@ -16,6 +16,7 @@ public sealed class MainPage : ContentPage
     private readonly BitmapCache _cache;
     private readonly View _boot;
     private AssetGalleryView? _gallery;
+    private MapPerfView? _mapPerf;
 
     public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache)
     {
@@ -74,6 +75,13 @@ public sealed class MainPage : ContentPage
                 break;
             case "gallery" when words.Length > 1 && int.TryParse(words[1], out int row):
                 ShowGallery().ShowRow(row);
+                break;
+            case "mapperf":
+                _mapPerf ??= new MapPerfView(_catalog, _cache);
+                Content = _mapPerf;
+                UiProbe.Screen("debug.mapperf");
+                bool half = words.Length > 1 && words[1] == "half";
+                Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), () => _mapPerf.Run(half));
                 break;
             case "asset":
                 ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);
