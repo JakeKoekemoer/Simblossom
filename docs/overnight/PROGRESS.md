@@ -52,8 +52,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 3.4 | Plot state machine | done | 41de87c | 281/281 |  |
 | 3.5 | WaterService | done | a2bf2a0 | 303/303 |  |
 | 3.6 | GrowthService | done | 4fb4646 | 339/339 |  |
-| 3.7 | SoilService, QualityService, YieldService, nibbling | done | (pending) | 407/407 |  |
-| 3.8 | InventoryService | | | | |
+| 3.7 | SoilService, QualityService, YieldService, nibbling | done | 9bea4f8 | 407/407 |  |
+| 3.8 | InventoryService | done | (pending) | 438/438 |  |
 | 3.9 | StaminaService | | | | |
 | 3.10 | PricingService, transactions | | | | |
 | 3.E | Emulator check: app still launches | | | | |
