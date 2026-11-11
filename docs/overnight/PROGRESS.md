@@ -26,8 +26,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 1.1 | global.json, Directory.Build.props, Directory.Packages.props, .editorconfig | done | f5aeec2 | – | |
 | 1.2 | Projects, references, solution, App csproj, asset/font links | done | 94d396f | – | MAUI + central package management needs an explicit `Microsoft.Maui.Controls` reference |
 | 1.3 | MainActivity, MauiProgram, logo page | done | 34c1453 | – | |
-| 1.4 | Test projects + architecture test | done | (filled in by the next commit) | 10/10 | |
-| 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | | | | |
+| 1.4 | Test projects + architecture test | done | 5e70a65 | 10/10 | |
+| 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | done | (filled in by the next commit) | 10/10 | Debug APK embeds its assemblies so plain `adb install` works |
 | 1.6 | README, v2 spec in docs/reference | | | | |
 | 1.E | Emulator check: logo screen | | | | |
 

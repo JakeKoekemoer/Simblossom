@@ -18,6 +18,9 @@
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
 
+    <!-- Debug APKs carry their assemblies, so a plain "adb install" of the file works (scripts/install.ps1). -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+
     <!-- Release builds produce a directly installable .apk. -->
     <AndroidPackageFormat Condition="'$(Configuration)' == 'Release'">apk</AndroidPackageFormat>
   </PropertyGroup>

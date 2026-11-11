@@ -1,5 +1,6 @@
-# Machine paths discovered in Phase 0 (11 Nov 2026). Dot-source this from other scripts:  . "$PSScriptRoot\env.ps1"
-$ErrorActionPreference = 'Stop'
+﻿# Machine paths discovered in Phase 0 (11 Nov 2026). Dot-source this from other scripts:  . "$PSScriptRoot\env.ps1"
+# 'Continue': adb writes progress to stderr, which Windows PowerShell 5.1 would turn into a terminating error under 'Stop'.
+$ErrorActionPreference = 'Continue'
 
 $script:RepoRoot = Split-Path -Parent $PSScriptRoot
 
