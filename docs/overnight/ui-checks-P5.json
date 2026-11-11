@@ -1,0 +1,247 @@
+[
+    {
+        "check":  "farm screen is showing",
+        "status":  "pass",
+        "detail":  "screen=farm"
+    },
+    {
+        "check":  "control farm.hud.date is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.task is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.coins is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.stamina is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.map is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.satchel is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.menu is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.overview is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.zoomin is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.hud.zoomout is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.dock.can is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.dock.hoe is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.dock.seeds is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.dock.basket is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.action is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.moon is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "control farm.tag.sign.field is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "coins pill shows 150",
+        "status":  "pass",
+        "detail":  "150"
+    },
+    {
+        "check":  "stamina pill shows numbers",
+        "status":  "pass",
+        "detail":  "Stamina 100 / 100"
+    },
+    {
+        "check":  "+ zooms in to step 5",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "- zooms out to step 4",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overview map opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overview map closes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "dragging moves the view",
+        "status":  "pass",
+        "detail":  "plot x 1030 -\u003e 722"
+    },
+    {
+        "check":  "plot card opens after the walk",
+        "status":  "pass",
+        "detail":  "farm.card.plot"
+    },
+    {
+        "check":  "plot card says what it is",
+        "status":  "pass",
+        "detail":  "B2 · Overgrown"
+    },
+    {
+        "check":  "Clear: the plot becomes empty soil",
+        "status":  "pass",
+        "detail":  "B2 · Empty soil"
+    },
+    {
+        "check":  "Seeds: the button says Plant and the seed chip shows",
+        "status":  "pass",
+        "detail":  "Plant"
+    },
+    {
+        "check":  "seed chip steps to the next seed",
+        "status":  "pass",
+        "detail":  "Turnip × 6"
+    },
+    {
+        "check":  "Plant: lettuce is in the plot",
+        "status":  "pass",
+        "detail":  "B2 · Lettuce"
+    },
+    {
+        "check":  "Water: the card says watered",
+        "status":  "pass",
+        "detail":  "Just planted · watered"
+    },
+    {
+        "check":  "watering again is refused in words",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "Dig up asks first",
+        "status":  "pass",
+        "detail":  "Tap again to dig up"
+    },
+    {
+        "check":  "x closes the card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "the moon asks whether to end the day",
+        "status":  "pass",
+        "detail":  "farm.card.endofday"
+    },
+    {
+        "check":  "sleeping moves to Monday",
+        "status":  "pass",
+        "detail":  "Mon · Spring 2"
+    },
+    {
+        "check":  "Harvest: lettuce is picked",
+        "status":  "pass",
+        "detail":  "Picked 2 lettuce · Fresh"
+    },
+    {
+        "check":  "at zero stamina the tool is refused in words",
+        "status":  "pass",
+        "detail":  "You\u0027re worn out. Sit on the bench for a moment, or go to bed."
+    },
+    {
+        "check":  "the bench opens the rest overlay",
+        "status":  "pass",
+        "detail":  "farm.rest"
+    },
+    {
+        "check":  "resting refills stamina and the farmer stands up",
+        "status":  "pass",
+        "detail":  "Stamina 100 / 100"
+    },
+    {
+        "check":  "the field sign opens the upgrades sheet",
+        "status":  "pass",
+        "detail":  "farm.sheet"
+    },
+    {
+        "check":  "level 2 offers Upgrade for 240",
+        "status":  "pass",
+        "detail":  "Upgrade for 240"
+    },
+    {
+        "check":  "a level out of order says why",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "the fence is upgraded and coins go down",
+        "status":  "pass",
+        "detail":  "760 / Home field · Lv 2 ↑"
+    },
+    {
+        "check":  "the tool shed card offers Open storage and Upgrades",
+        "status":  "pass",
+        "detail":  "farm.card.building"
+    },
+    {
+        "check":  "the cottage card offers Go to bed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "an empty lot offers Build here",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "land for sale shows its size and price",
+        "status":  "pass",
+        "detail":  "Room for 12 plots · 600 coins"
+    }
+]

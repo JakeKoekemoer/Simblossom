@@ -1,0 +1,58 @@
+# Helpers shared by the per-phase UI check scripts. Dot-source it:  . "$PSScriptRoot\Common.ps1"
+. "$PSScriptRoot\..\..\env.ps1"
+
+$script:CheckResults = New-Object System.Collections.Generic.List[object]
+$script:UiDir = Split-Path -Parent $PSScriptRoot
+
+# Restarts the app and waits until its first screen is up, so every check script starts from the same place.
+function Restart-App([int]$TimeoutSeconds = 60) {
+    & $SbAdb shell am force-stop $SbAppId | Out-Null
+    & $SbAdb logcat -c
+    & $SbAdb shell am start -n $SbActivity | Out-Null
+    $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Milliseconds 700
+        if (@(& $SbAdb logcat -d -v raw -s SBUI:V) -match '^screen=') { Start-Sleep -Milliseconds 800; return }
+    }
+    throw 'The app did not reach its first screen in time.'
+}
+
+function Send-Debug([string]$Command, [int]$WaitMs = 500) { & "$UiDir\Send-Debug.ps1" $Command -WaitMs $WaitMs }
+
+function Shot([string]$Name) { & "$UiDir\Screenshot.ps1" -Name $Name | Out-Null }
+
+# The current UI map, after asking the app to report again (positions change when the camera moves).
+function Get-Map {
+    & $SbAdb logcat -c
+    Send-Debug 'probe' 700
+    & "$UiDir\Get-UiMap.ps1"
+}
+
+# Taps a control by id. Returns $false when it is not on screen.
+function Tap-Id([string]$Id, [int]$WaitMs = 600) {
+    $map = Get-Map
+    $c = $map.Controls[$Id]
+    if (-not $c) { return $false }
+    # Tap inside the screen even when the control is partly off it.
+    $x = [Math]::Min(2390, [Math]::Max(10, $c.X + [int]($c.W / 2)))
+    $y = [Math]::Min(1070, [Math]::Max(10, $c.Y + [int]($c.H / 2)))
+    & $SbAdb shell input tap $x $y
+    Start-Sleep -Milliseconds $WaitMs
+    return $true
+}
+
+# All toast texts since the log was last cleared.
+function Get-Toasts { (& "$UiDir\Get-UiMap.ps1").Toasts }
+
+function Check([string]$Name, [bool]$Ok, [string]$Detail = '') {
+    $script:CheckResults.Add([pscustomobject]@{ check = $Name; status = $(if ($Ok) { 'pass' } else { 'fail' }); detail = $Detail })
+    Write-Host ("{0}  {1}  {2}" -f $(if ($Ok) { 'PASS' } else { 'FAIL' }), $Name, $Detail)
+}
+
+function Finish-Checks([string]$Phase) {
+    $out = Join-Path $SbRepoRoot "docs\overnight\ui-checks-$Phase.json"
+    [System.IO.File]::WriteAllText($out, ($script:CheckResults | ConvertTo-Json -Depth 4), (New-Object System.Text.UTF8Encoding($false)))
+    $pass = @($script:CheckResults | Where-Object { $_.status -eq 'pass' }).Count
+    Write-Host "$Phase UI checks: $pass / $($script:CheckResults.Count) passed. Results: $out"
+    if ($pass -ne $script:CheckResults.Count) { exit 1 }
+}

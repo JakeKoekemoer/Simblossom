@@ -73,13 +73,13 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 5.1 | FarmCanvasView + FarmDrawable | done | cdad073 | 709/709 | Committed together with 5.3. Looked at P5-farm-first, P5-farm-zoom1, P5-farm-walking |
-| 5.2 | Camera, zoom, overview map | | | | |
-| 5.3 | The farmer (DollRenderer, walk, sit) | | | | |
-| 5.4 | Tap → walk → arrive → cards | | | | |
-| 5.5 | HUD | partial | (pending) | 717/717 | HUD, cards, tags, effects and fence upgrades are built and compile; emulator checks of P5.2 and P5.4 to P5.7 still to do |
-| 5.6 | Effects | | | | |
-| 5.7 | Stamina flow | | | | |
-| 5.E | Emulator check: farm loop by tapping | | | | |
+| 5.2 | Camera, zoom, overview map | done | cdad073 + 2e4459c | 717/717 | Drag, pinch and camera in cdad073; + / − and the overview map in 2e4459c. Checked: 5 zoom steps, overview opens and closes, drag moves the view |
+| 5.3 | The farmer (DollRenderer, walk, sit) | done | cdad073 | 709/709 | The doll is drawn inside FarmDrawable (no separate DollRenderer class yet; the wardrobe preview adds one in P6.4) |
+| 5.4 | Tap → walk → arrive → cards | done | 2e4459c | 717/717 | Plot, building, lot, for-sale cards and the field upgrades sheet. Build menu, storage, upgrades, buy land open from P6/P8; until then they say so in a toast |
+| 5.5 | HUD | done | 2e4459c | 717/717 | Date and weather, task chip, coins, stamina, Map, Satchel, Menu, overview, zoom, tool dock, seed chip, action button, moon. Map/Satchel/Menu/Calendar/Journal screens arrive in P6–P9 |
+| 5.6 | Effects | done | 2e4459c | 717/717 | Dirt puff, water sparkle, harvest pop, crop plop, toast; Reduced-effects variants are coded, switched on from Settings in P6.5 |
+| 5.7 | Stamina flow | done | 2e4459c | 717/717 | Costs, refusal at 0 in words, bench rest overlay with refill and automatic stand-up |
+| 5.E | Emulator check: farm loop by tapping | done | (pending) | 717/717 | 49/49 checks in ui-checks-P5.json; screenshots P5-01 to P5-16 saved, seven looked at |
 
 ## Phase 6 — Shell, start, day cycle and personal screens
 | Step | What | Status | Commit | Tests | Notes |

@@ -26,6 +26,19 @@ public sealed class FarmDrawable : IDrawable
     private static readonly Color Ink = Color.FromArgb("#5A4334");
     private static readonly Color Page = Color.FromArgb("#FBF5E8");
     private static readonly float[] DashPattern = [3f, 2.2f];
+    private static readonly Color WetSoil = Color.FromRgba(46, 30, 20, 92);
+    private static readonly PathF UnitDiamond = MakeUnitDiamond();
+
+    private static PathF MakeUnitDiamond()
+    {
+        var path = new PathF();
+        path.MoveTo(0, -1);
+        path.LineTo(1, 0);
+        path.LineTo(0, 1);
+        path.LineTo(-1, 0);
+        path.Close();
+        return path;
+    }
 
     private enum SpriteKind : byte { Crop, Building, Prop, Farmer, Built }
 
@@ -126,7 +139,7 @@ public sealed class FarmDrawable : IDrawable
             if (spot is null || !cull.Contains(spot.X, spot.Y)) continue;
 
             if (plot.Status != PlotStatus.Overgrown && plot.Watered)
-                _sprites.DrawSprite(canvas, camera, "tiles/watered_soil", spot.X, spot.Y - FarmLayout.GridStepY, TileScale);
+                DrawWetSoil(canvas, spot);
 
             if (plot.Status == PlotStatus.Overgrown) Add(SpriteKind.Crop, "farm/plot_overgrown", spot.X, spot.Y, CropScale, spot.Y);
             else if (plot.CropId is not null) Add(SpriteKind.Crop, CropKey(plot.CropId, plot.Stage), spot.X, spot.Y, CropScale * (Effects?.PlopScale(plot.Id) ?? 1f), spot.Y);
@@ -283,6 +296,20 @@ public sealed class FarmDrawable : IDrawable
         canvas.StrokeDashPattern = DashPattern;
         canvas.DrawPath(path);
         canvas.StrokeDashPattern = null!;
+    }
+
+    /// <summary>The design's watered look: a darker diamond over the plot's soil.</summary>
+    private void DrawWetSoil(ICanvas canvas, PlotSpot spot)
+    {
+        var c = Camera.WorldToScreen(new Vector2(spot.X, spot.Y));
+        float hw = (FarmLayout.GridStepX - 3.5f) * Camera.Zoom, hh = (FarmLayout.GridStepY - 1.8f) * Camera.Zoom;
+        // One shared unit diamond, moved and scaled: nothing is allocated per plot.
+        canvas.SaveState();
+        canvas.Translate(c.X, c.Y);
+        canvas.Scale(hw, hh);
+        canvas.FillColor = WetSoil;
+        canvas.FillPath(UnitDiamond);
+        canvas.RestoreState();
     }
 
     private void DrawLotOutline(ICanvas canvas, LotLayout lot, bool forSale)

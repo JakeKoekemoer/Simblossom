@@ -21,4 +21,7 @@ while ((Get-Date) -lt $deadline) {
 if ("$booted".Trim() -ne '1') { throw "Emulator did not finish booting in $TimeoutSeconds s." }
 
 & $SbAdb shell input keyevent 82 | Out-Null
+# The game runs full screen. Android shows a one-time "Viewing full screen" notice over it, which would cover
+# every UI check; mark it as already seen on this emulator.
+& $SbAdb shell settings put secure immersive_mode_confirmations confirmed | Out-Null
 Write-Host "Emulator ready: $((& $SbAdb devices | Select-String 'emulator-').Line)"

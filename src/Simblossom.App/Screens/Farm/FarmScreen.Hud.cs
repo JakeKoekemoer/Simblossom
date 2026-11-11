@@ -134,7 +134,7 @@ public sealed partial class FarmScreen
 
         // Hint, toast, card, sheet, rest overlay: created hidden.
         _hint = Ui.Pill("farm.hint", Ui.Text("Drag to look around · + and − zoom · tap anything", 12, Fonts.NunitoBold, Palette.Page), dark: true, height: 30);
-        Place(_hint, 300, 22);
+        Place(_hint, 306, 62);
 
         _toastLabel = Ui.Text("", 13, Fonts.NunitoBold, Palette.Page);
         _toastLabel.LineBreakMode = LineBreakMode.TailTruncation;
@@ -152,7 +152,7 @@ public sealed partial class FarmScreen
 
         _sheet = Ui.Panel("farm.sheet", new Grid(), radius: 22, padding: new Thickness(16, 12));
         _sheet.IsVisible = false;
-        Place(_sheet, 230, 70, 456, 262);
+        Place(_sheet, 230, 52, 456, 296);
 
         _restLabel = Ui.Text("Resting…", 15, Fonts.FrauncesBold);
         _restBarHost = new Grid();
@@ -211,7 +211,7 @@ public sealed partial class FarmScreen
         _dateLabel.Text = $"{hud.Weekday[..3]} · {hud.ShortDateText}";
         var tomorrow = _session.State.Forecast.Days[1];
         _tomorrowIcon.Key = Simblossom.Engine.SnapshotBuilder.WeatherIcon(tomorrow);
-        _weatherLabel.Text = $"{hud.WeatherWords} · {tomorrow.ToWords()} tomorrow";
+        _weatherLabel.Text = $"{tomorrow.ToWords()} tomorrow";
         _taskLabel.Text = hud.TaskText;
         _coinsLabel.Text = hud.Coins.ToString("N0", CultureInfo.InvariantCulture);
         _staminaLabel.Text = $"Stamina {hud.Stamina} / {hud.StaminaMax}";
@@ -500,7 +500,7 @@ public sealed partial class FarmScreen
 
         foreach (var level in field.Levels)
         {
-            var row = new Grid { ColumnSpacing = 8, HeightRequest = 34 };
+            var row = new Grid { ColumnSpacing = 8, HeightRequest = 36 };
             row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
             row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
             var name = Ui.Text($"Lv {level.Level} · {level.Name}", 12.5, Fonts.NunitoExtraBold);

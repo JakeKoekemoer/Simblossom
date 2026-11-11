@@ -25,3 +25,7 @@
 | 21 | P5.1 | Crops and weeds are drawn at 0.78 of their frame, soil tiles at 0.778, the farmer at 0.5, the bench at 0.62. | A plot diamond is 73.6 x 36.8 units and the tile art is 94.6 wide; checked on the emulator against the design screenshot. |
 | 22 | P5.1 | P5.1 and P5.3 are one commit; P5.2's + / - buttons and overview map arrive with the HUD (P5.5). | The canvas, the camera gestures and the farmer are one drawable and could not be built or checked apart. |
 | 23 | P5.1 | The order box is the mailbox already painted on the base map; no extra sprite is drawn for it. | It sits exactly at the nav file's order-box point. |
+| 24 | P5 | The game runs full screen (system bars hidden, swipe to show) and draws into the display cutout; HUD controls keep the design's 26-30 dp margins. | A status bar over the HUD's top row looked wrong; D1 asks that controls stay in the safe area and backgrounds bleed. |
+| 25 | P5 | The watered look is a darker diamond drawn over the soil, not the tiles/watered_soil art. | That tile is a raised block and read as a box on the field; the design describes "a darker diamond". |
+| 26 | P5 | The moon button shows an End-the-day card on the farm and sleeps directly until the End of day screen exists (P6.3). | The spec's "sleep stub" for Phase 5. |
+| 27 | P5 | Per-phase UI checks live in scripts/ui/checks/P<n>-*.ps1 and write docs/overnight/ui-checks-P<n>.json. | Repeatable adb checks per phase; Invoke-UiSweep covers the full control list in P13. |
