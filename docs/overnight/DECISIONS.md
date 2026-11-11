@@ -16,3 +16,5 @@
 | 12 | P3.3 | Quality scores are whole thousandths (0.90 = 900). | Determinism rule: integers for stats, no floating point in Domain. |
 | 13 | P3.3 | A first ContentLoader (Infrastructure) arrives with the content model so rule tests run on the real JSON; P4.5 extends it. | Tests the balance data and the rules together. |
 | 14 | P3.9 | A tool action is refused only at 0 stamina; with less than its cost left it still happens and takes what remains. | B12 says actions are refused "at 0"; this keeps stamina a pause, not a punishment (owner D16). |
+| 15 | P4.2 | The determinism test of P4.2 compares a full text digest of the state; the same script is compared again as save JSON in P4.5 once the save format exists. | The save repository is a later step; the digest covers every saved field and the random streams. |
+| 16 | P4.2 | Night steps 4-7 and 10 (animals, jobs, passive sales, story, morning jobs) are named hooks on the session that later phases fill. | Keeps the B2 order in one method from the start. |
