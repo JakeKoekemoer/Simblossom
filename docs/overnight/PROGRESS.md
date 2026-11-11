@@ -48,8 +48,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 3.1 | Pcg32 + named streams | done | 61cbe5e | 164/164 | Matches the pcg32 reference vector |
 | 3.2 | Calendar, WeatherService | done | c7a2ee9 | 200/200 |  |
-| 3.3 | Content model + JSON (crops, fences, items), ContentValidator | done | (pending) | 257/257 | Extra file content/farming.json for the B4-B8 numbers (DECISIONS 11) |
-| 3.4 | Plot state machine | | | | |
+| 3.3 | Content model + JSON (crops, fences, items), ContentValidator | done | 29717c8 | 257/257 | Extra file content/farming.json for the B4-B8 numbers (DECISIONS 11) |
+| 3.4 | Plot state machine | done | (pending) | 281/281 |  |
 | 3.5 | WaterService | | | | |
 | 3.6 | GrowthService | | | | |
 | 3.7 | SoilService, QualityService, YieldService, nibbling | | | | |
