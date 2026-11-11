@@ -36,8 +36,8 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 |---|---|---|---|---|---|
 | 2.1 | Path tokenizer/parser, arc â†’ cubic | | | | |
 | 2.2 | SvgParser â†’ SvgDocument; parse report over all assets | | | | |
-| 2.3 | DrawList + SvgPainter | done | `git log --grep "^P2.3"` | 97/97 | |
-| 2.4 | IBitmapFactory, AndroidBitmapFactory, BitmapCache, MapTiles | | | | |
+| 2.3 | DrawList + SvgPainter | done | c29851c | 97/97 | |
+| 2.4 | IBitmapFactory, AndroidBitmapFactory, BitmapCache, MapTiles | done | `git log --grep "^P2.4"` | 127/127 | |
 | 2.5 | AssetCatalog + FallbackArt | | | | |
 | 2.6 | Debug asset gallery | | | | |
 | 2.7 | Performance gate (map tiles) | | | | |
