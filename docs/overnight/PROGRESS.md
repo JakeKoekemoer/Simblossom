@@ -23,8 +23,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 1 — Solution skeleton and build gate
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 1.1 | global.json, Directory.Build.props, Directory.Packages.props, .editorconfig | done | P1.1 | – | Hashes: `git log --oneline --grep "^P1.1"` (each row's commit is named by its step id) |
-| 1.2 | Projects, references, solution, App csproj, asset/font links | | | | |
+| 1.1 | global.json, Directory.Build.props, Directory.Packages.props, .editorconfig | done | f5aeec2 | – | |
+| 1.2 | Projects, references, solution, App csproj, asset/font links | done | see `git log --grep "^P1.2"` | – | MAUI + central package management needs an explicit `Microsoft.Maui.Controls` reference |
 | 1.3 | MainActivity, MauiProgram, logo page | | | | |
 | 1.4 | Test projects + architecture test | | | | |
 | 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | | | | |

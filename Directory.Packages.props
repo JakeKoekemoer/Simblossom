@@ -8,6 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- With central package management MAUI does not add its packages by itself, so the app names it. -->
+    <PackageVersion Include="Microsoft.Maui.Controls" Version="$(SimblossomMauiVersion)" />
     <PackageVersion Include="Microsoft.Maui.Graphics" Version="$(SimblossomMauiVersion)" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />

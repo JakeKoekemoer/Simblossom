@@ -1,0 +1,4 @@
+﻿{
+  "_comment": "Feature flags. A feature that could not be finished ships hidden behind a false flag (SPEC 5.0 rule 1).",
+  "flags": {}
+}
