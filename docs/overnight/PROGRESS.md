@@ -47,7 +47,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 3.1 | Pcg32 + named streams | done | 61cbe5e | 164/164 | Matches the pcg32 reference vector |
-| 3.2 | Calendar, WeatherService | | | | |
+| 3.2 | Calendar, WeatherService | done | (pending) | 200/200 |  |
 | 3.3 | Content model + JSON (crops, fences, items), ContentValidator | | | | |
 | 3.4 | Plot state machine | | | | |
 | 3.5 | WaterService | | | | |
