@@ -132,6 +132,9 @@ public sealed partial class GameSession
         var plot = Find(plotId, out _, out var notFound);
         if (plot is null) return notFound;
 
+        // Not next to the plot yet: walk there first, then do the job on arrival (SPEC §3.5).
+        if (TryWalkFirst(TargetId.ForPlot(plotId), new UseTool(plotId), out var walking)) return walking;
+
         return State.Tools.Selected switch
         {
             ToolKind.Hoe => plot.State == PlotState.Overgrown ? DoClear(plotId) : CommandResult.Refused("There is nothing here for the hoe. Use the plot card to dig a crop up."),

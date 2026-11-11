@@ -20,6 +20,10 @@ public sealed partial class GameSession
     private partial CommandResult DispatchMore(ICommand command) => command switch
     {
         Sleep => DoSleep(),
+        WalkTo c => DoWalkTo(c.Target),
+        WalkToPoint c => DoWalkToPoint(c.X, c.Y),
+        Sit => DoSit(),
+        StandUp => DoStandUp(),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 

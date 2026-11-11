@@ -1,0 +1,202 @@
+using System.Numerics;
+using Simblossom.Contracts;
+using Simblossom.Domain.Player;
+using Simblossom.Engine.Movement;
+
+namespace Simblossom.Engine;
+
+/// <summary>Where the farmer is and what they are doing right now. Read every frame; not part of the cached snapshot.</summary>
+public readonly record struct FarmerPose(float X, float Y, bool FacingLeft, bool Walking, bool Sitting);
+
+public sealed partial class GameSession
+{
+    /// <summary>World units per second (SPEC §3.5).</summary>
+    public const float WalkSpeed = 180f;
+
+    private List<Vector2>? _path;
+    private int _pathIndex;
+    private TargetId _walkTarget;
+    private ICommand? _onArrival;
+    private bool _facingLeft;
+
+    /// <summary>The farm as a place to walk. Null in rule tests that need no walking: commands then act at once.</summary>
+    public FarmWorld? World { get; private set; }
+
+    public bool IsWalking => _path is not null;
+
+    public FarmerPose Farmer => new(State.Player.X, State.Player.Y, _facingLeft, IsWalking, State.Player.Sitting);
+
+    /// <summary>The rest of the current path, for the debug nav overlay.</summary>
+    public IReadOnlyList<Vector2> CurrentPath => _path is null ? [] : _path.Skip(Math.Max(0, _pathIndex - 1)).ToList();
+
+    public void AttachWorld(FarmLayout layout)
+    {
+        World = new FarmWorld(layout, State);
+    }
+
+    private Vector2 Position => new(State.Player.X, State.Player.Y);
+
+    /// <summary>Is the farmer standing where this target is used from?</summary>
+    public bool IsNear(TargetId target)
+    {
+        if (World is null) return true;
+        var stand = World.StandPoint(target, State);
+        return stand is not null && Vector2.Distance(stand.Value, Position) <= FarmWorld.ArriveDistance;
+    }
+
+    /// <summary>
+    /// When the farmer is not at the target yet, starts the walk and remembers the command for arrival.
+    /// Returns false when the command should simply run now.
+    /// </summary>
+    private bool TryWalkFirst(TargetId target, ICommand then, out CommandResult result)
+    {
+        result = default;
+        if (World is null || IsNear(target)) return false;
+        result = StartWalk(target, then);
+        return true;
+    }
+
+    private CommandResult StartWalk(TargetId target, ICommand? then)
+    {
+        if (World is null) return CommandResult.Refused("There is nowhere to walk yet.");
+
+        var stand = World.StandPoint(target, State);
+        if (stand is null) return CommandResult.Refused("That isn't on the farm.");
+        return StartWalkTo(stand.Value, target, then);
+    }
+
+    private CommandResult StartWalkTo(Vector2 destination, TargetId target, ICommand? then)
+    {
+        if (State.Player.Sitting) StandNow();
+
+        // Tapping during a walk re-targets from where the farmer is now.
+        var path = World!.FindPath(Position, destination);
+        if (path is null) return CommandResult.Refused("There's no way to get there.");
+
+        _path = path;
+        _pathIndex = 1;
+        _walkTarget = target;
+        _onArrival = then;
+        Raise(new WalkStarted(target));
+        if (path.Count < 2 || Pathfinder.Length(path) < 0.5f) Arrive();
+        return CommandResult.Done;
+    }
+
+    private CommandResult DoWalkTo(TargetId target) => StartWalk(target, null);
+
+    private CommandResult DoWalkToPoint(float x, float y)
+    {
+        if (World is null) return CommandResult.Refused("There is nowhere to walk yet.");
+        x = Math.Clamp(x, 0, World.Layout.Width - 1);
+        y = Math.Clamp(y, 0, World.Layout.Height - 1);
+        return StartWalkTo(new Vector2(x, y), new TargetId(TargetId.Ground), null);
+    }
+
+    private CommandResult DoSit()
+    {
+        var bench = new TargetId(TargetId.Bench);
+        if (TryWalkFirst(bench, new Sit(), out var walking)) return walking;
+        if (State.Player.Sitting) return CommandResult.Refused("You're already sitting.");
+
+        State.Player.Sitting = true;
+        State.Player.Stamina.RefillRemainderMs = 0;
+        Raise(new SatDown());
+        return CommandResult.Done;
+    }
+
+    private CommandResult DoStandUp()
+    {
+        if (!State.Player.Sitting) return CommandResult.Refused("You're not sitting.");
+        StandNow();
+        return CommandResult.Done;
+    }
+
+    private void StandNow()
+    {
+        State.Player.Sitting = false;
+        Raise(new StoodUp());
+    }
+
+    /// <summary>
+    /// Moves the walk and the bench rest forward by real elapsed time (from the App's animation clock).
+    /// The game date never moves here. Returns true while something is still animating.
+    /// </summary>
+    public bool Tick(TimeSpan dt)
+    {
+        float seconds = (float)Math.Clamp(dt.TotalSeconds, 0, 0.25); // a long stall never teleports the farmer
+        if (seconds <= 0) return IsWalking || State.Player.Sitting;
+
+        if (State.Player.Sitting)
+        {
+            int before = State.Player.Stamina.Current;
+            bool full = StaminaService.BenchRefill(State.Player.Stamina, (int)MathF.Round(seconds * 1000f), Content);
+            if (State.Player.Stamina.Current != before)
+            {
+                Touch();
+                RaiseStamina();
+            }
+            if (full)
+            {
+                // Stands up by itself when full.
+                StandNow();
+                Touch();
+            }
+            return State.Player.Sitting;
+        }
+
+        if (_path is null) return false;
+
+        float budget = WalkSpeed * seconds;
+        var position = Position;
+        while (budget > 0 && _pathIndex < _path.Count)
+        {
+            var next = _path[_pathIndex];
+            float distance = Vector2.Distance(position, next);
+            if (distance <= budget)
+            {
+                Face(next.X - position.X);
+                position = next;
+                budget -= distance;
+                _pathIndex++;
+            }
+            else
+            {
+                Face(next.X - position.X);
+                position += (next - position) / distance * budget;
+                budget = 0;
+            }
+        }
+        State.Player.X = position.X;
+        State.Player.Y = position.Y;
+
+        if (_pathIndex >= _path.Count) Arrive();
+        return IsWalking || State.Player.Sitting;
+    }
+
+    private void Face(float dx)
+    {
+        if (dx < -0.01f) _facingLeft = true;
+        else if (dx > 0.01f) _facingLeft = false;
+    }
+
+    private void Arrive()
+    {
+        var target = _walkTarget;
+        var then = _onArrival;
+        _path = null;
+        _onArrival = null;
+        Touch();
+        Raise(new Arrived(target));
+        if (then is not null) Execute(then);
+    }
+
+    /// <summary>Puts the farmer somewhere at once (new farm, loading, debug teleport).</summary>
+    public void PlaceFarmer(float x, float y)
+    {
+        _path = null;
+        _onArrival = null;
+        State.Player.X = x;
+        State.Player.Y = y;
+        Touch();
+    }
+}

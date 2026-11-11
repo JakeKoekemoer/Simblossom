@@ -62,8 +62,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 4.1 | GameSession, commands, events, snapshots | done | d5bf4b3 | 549/549 |  |
-| 4.2 | NightRunner + golden master | done | (pending) | 571/571 | Determinism checked with a state digest here; save-JSON golden master follows in 4.5 |
-| 4.3 | Movement: nav grid, A*, walking | | | | |
+| 4.2 | NightRunner + golden master | done | 2ee8b8c | 571/571 | Determinism checked with a state digest here; save-JSON golden master follows in 4.5 |
+| 4.3 | Movement: nav grid, A*, walking | done | (pending) | 618/618 | All 84 targets reachable through the gates. The debug nav overlay is drawn with the farm screen (P5.1) |
 | 4.4 | Targets and hit-testing | | | | |
 | 4.5 | ContentLoader, SaveRepository, migrations | | | | |
 | 4.6 | Integration tests | | | | |

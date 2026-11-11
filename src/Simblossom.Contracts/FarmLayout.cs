@@ -1,0 +1,90 @@
+namespace Simblossom.Contracts;
+
+public readonly record struct Pt(float X, float Y);
+
+public readonly record struct Box(float X, float Y, float W, float H)
+{
+    public float Right => X + W;
+    public float Bottom => Y + H;
+    public Pt Centre => new(X + W / 2, Y + H / 2);
+    public bool Contains(float x, float y) => x >= X && x <= Right && y >= Y && y <= Bottom;
+}
+
+/// <summary>Where a plot's centre is, in farm-world units (1480 × 700).</summary>
+public sealed record PlotSpot(string Id, float X, float Y);
+
+/// <summary>A picture placed on the farm: the asset key and the world rectangle it fills.</summary>
+public sealed record PlacedArt(string Asset, Box Rect);
+
+public sealed record FenceLevelArt(PlacedArt Back, PlacedArt Front);
+
+/// <summary>A field: the home field ("field") or the field a lot becomes when farm land is built on it.</summary>
+public sealed record FieldLayout(
+    string Id,
+    string Name,
+    Pt Sign,
+    Pt Centre,
+    IReadOnlyList<PlotSpot> Plots,
+    IReadOnlyDictionary<int, FenceLevelArt> Fences);
+
+/// <summary>A build lot: an empty home lot, or a parcel that is for sale first.</summary>
+public sealed record LotLayout(
+    string Key,
+    string Name,
+    bool IsParcel,
+    Pt Centre,
+    Box Box,
+    IReadOnlyList<Pt> Polygon,
+    int Price,
+    Pt? Sign,
+    string? OverlayAsset,
+    PlacedArt Farmland);
+
+public sealed record BuildingLayout(string Id, string Name, Box HitBox, Pt Origin, float Scale, Pt Sparkle);
+
+public sealed record BuildItemLayout(string Key, string Name, string Effect, int Cost, float W, float H, float AnchorX, float AnchorY, string? Asset);
+
+/// <summary>Something that blocks walking: an ellipse (circle) or a rectangle, in world units.</summary>
+public sealed record Blocker(string Label, bool IsEllipse, float X, float Y, float W, float H)
+{
+    public static Blocker Ellipse(string label, float cx, float cy, float rx, float ry) => new(label, true, cx, cy, rx, ry);
+    public static Blocker Rect(string label, float x, float y, float w, float h) => new(label, false, x, y, w, h);
+}
+
+/// <summary>The farm screen's data from the approved design (content/farm-layout.json + farm-nav.json).</summary>
+public sealed record FarmLayout(
+    float Width,
+    float Height,
+    IReadOnlyList<float> ZoomSteps,
+    IReadOnlyDictionary<string, FieldLayout> Fields,
+    IReadOnlyList<LotLayout> Lots,
+    IReadOnlyDictionary<string, BuildingLayout> Buildings,
+    IReadOnlyList<BuildItemLayout> BuildMenu,
+    IReadOnlyList<Blocker> Blockers,
+    int CellSize,
+    Pt Spawn,
+    Pt Bench,
+    Pt OrderBox)
+{
+    public const string HomeField = "field";
+
+    /// <summary>Half the size of a plot's tap diamond (SPEC §3.5).</summary>
+    public const float PlotHalfWidth = 18.4f, PlotHalfHeight = 9.2f;
+
+    /// <summary>The step between neighbouring plots along a row and along a column of the iso grid.</summary>
+    public const float GridStepX = 36.8f, GridStepY = 18.4f;
+
+    public LotLayout? Lot(string key)
+    {
+        foreach (var lot in Lots) if (lot.Key == key) return lot;
+        return null;
+    }
+
+    public PlotSpot? FindPlot(string plotId)
+    {
+        foreach (var field in Fields.Values)
+            foreach (var p in field.Plots)
+                if (p.Id == plotId) return p;
+        return null;
+    }
+}
