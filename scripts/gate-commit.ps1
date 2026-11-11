@@ -1,4 +1,4 @@
-# The gate before every commit (SPEC §5.0 rule 4): build Debug, run all tests, and only then commit.
+﻿# The gate before every commit (SPEC Â§5.0 rule 4): build Debug, run all tests, and only then commit.
 # The message file may contain {TESTS}; it is replaced with "<passed>/<total>".
 #   .\scripts\gate-commit.ps1 -MessageFile <path>      build + test + commit
 #   .\scripts\gate-commit.ps1                          build + test only

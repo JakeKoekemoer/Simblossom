@@ -40,7 +40,7 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 2.4 | IBitmapFactory, AndroidBitmapFactory, BitmapCache, MapTiles | done | f1f607c | 127/127 | |
 | 2.5 | AssetCatalog + FallbackArt | done | 23d863a | 143/143 | No asset needs fallback art |
 | 2.6 | Debug asset gallery | done | b263a93 | 143/143 | Looked at 5 screenshots: art matches the design, 0 fallbacks. Fixed a double-scale bug found on the emulator |
-| 2.7 | Performance gate (map tiles) | done | `git log --grep "^P2.7"` | 144/144 | Cached redraw 1.1–3.8 ms avg (gate 8 ms): no fallback needed. See PERFORMANCE.md |
+| 2.7 | Performance gate (map tiles) | done | a6dcca5 | 144/144 | Cached redraw 1.1–3.8 ms avg (gate 8 ms): no fallback needed. See PERFORMANCE.md |
 | 2.E | Emulator check: gallery | done | b263a93 | 144/144 | `screens/P2-gallery-*.png`, `P2-asset-farm-map.png`, `P2-mapperf.png` looked at |
 
 ## Phase 3 â€” Domain core
