@@ -1,0 +1,162 @@
+# Simblossom — overnight progress
+
+## Summary
+_Run in progress. Started 11 Nov 2026. This summary is rewritten at the end (P13.2)._
+
+- **Done:** Phase 0.
+- **Not done:** Phases 1–13.
+- **Tests:** none yet.
+- **Top blockers:** computer use for the emulator window was not granted → adb only (BLOCKERS B1).
+
+Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/BLOCKERS.md`) · blank = not started.
+
+## Phase 0 — Pre-flight and permissions
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 0.1 | Read rules; create overnight docs | done | (P0) | – | |
+| 0.2 | Tool check; `scripts/env.ps1` | done | (P0) | – | .NET 10.0.403; workloads android 36.1.118 + maui-windows; SDK in `C:\Program Files (x86)\Android\android-sdk`; AVD `pixel_7_-_api_36_0` |
+| 0.3 | Boot emulator, unlock | done | (P0) | – | `emulator-5554` |
+| 0.4 | Computer-use request | done | (P0) | – | Prompt shown; **not granted** → adb only |
+| 0.5 | Commit hand-off pack | done | 070439e | not run | |
+| 0.6 | Report to owner | done | (P0) | – | |
+
+## Phase 1 — Solution skeleton and build gate
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 1.1 | global.json, Directory.Build.props, Directory.Packages.props, .editorconfig | | | | |
+| 1.2 | Projects, references, solution, App csproj, asset/font links | | | | |
+| 1.3 | MainActivity, MauiProgram, logo page | | | | |
+| 1.4 | Test projects + architecture test | | | | |
+| 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | | | | |
+| 1.6 | README, v2 spec in docs/reference | | | | |
+| 1.E | Emulator check: logo screen | | | | |
+
+## Phase 2 — Asset pipeline and SVG renderer
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 2.1 | Path tokenizer/parser, arc → cubic | | | | |
+| 2.2 | SvgParser → SvgDocument; parse report over all assets | | | | |
+| 2.3 | DrawList + SvgPainter | | | | |
+| 2.4 | IBitmapFactory, AndroidBitmapFactory, BitmapCache, MapTiles | | | | |
+| 2.5 | AssetCatalog + FallbackArt | | | | |
+| 2.6 | Debug asset gallery | | | | |
+| 2.7 | Performance gate (map tiles) | | | | |
+| 2.E | Emulator check: gallery | | | | |
+
+## Phase 3 — Domain core
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 3.1 | Pcg32 + named streams | | | | |
+| 3.2 | Calendar, WeatherService | | | | |
+| 3.3 | Content model + JSON (crops, fences, items), ContentValidator | | | | |
+| 3.4 | Plot state machine | | | | |
+| 3.5 | WaterService | | | | |
+| 3.6 | GrowthService | | | | |
+| 3.7 | SoilService, QualityService, YieldService, nibbling | | | | |
+| 3.8 | InventoryService | | | | |
+| 3.9 | StaminaService | | | | |
+| 3.10 | PricingService, transactions | | | | |
+| 3.E | Emulator check: app still launches | | | | |
+
+## Phase 4 — Engine and saving
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 4.1 | GameSession, commands, events, snapshots | | | | |
+| 4.2 | NightRunner + golden master | | | | |
+| 4.3 | Movement: nav grid, A*, walking | | | | |
+| 4.4 | Targets and hit-testing | | | | |
+| 4.5 | ContentLoader, SaveRepository, migrations | | | | |
+| 4.6 | Integration tests | | | | |
+| 4.E | Emulator check: app still launches | | | | |
+
+## Phase 5 — The farm screen
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 5.1 | FarmCanvasView + FarmDrawable | | | | |
+| 5.2 | Camera, zoom, overview map | | | | |
+| 5.3 | The farmer (DollRenderer, walk, sit) | | | | |
+| 5.4 | Tap → walk → arrive → cards | | | | |
+| 5.5 | HUD | | | | |
+| 5.6 | Effects | | | | |
+| 5.7 | Stamina flow | | | | |
+| 5.E | Emulator check: farm loop by tapping | | | | |
+
+## Phase 6 — Shell, start, day cycle and personal screens
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 6.1 | ScreenHost, panels, back, toasts, styles, UiProbe, DebugReceiver | | | | |
+| 6.2 | Title, New farm | | | | |
+| 6.3 | End of day, Morning summary, Calendar | | | | |
+| 6.4 | Satchel, Tool shed storage, Plot details, Wardrobe | | | | |
+| 6.5 | Menu, Settings | | | | |
+| 6.E | Emulator check: all rows of these screens | | | | |
+
+## Phase 7 — Village, store and market
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 7.1 | Village map | | | | |
+| 7.2 | General store | | | | |
+| 7.3 | Store counter | | | | |
+| 7.4 | Market stall, MarketSimulator, market scene, results | | | | |
+| 7.5 | Resident chat, schedules, gifts, friendship | | | | |
+| 7.E | Emulator check: weekday sale, Saturday market | | | | |
+
+## Phase 8 — Building, crafting and animals
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 8.1 | Buildings & upgrades, ConstructionService | | | | |
+| 8.2 | Build menu, land, lots, polytunnel, shed, farm stand | | | | |
+| 8.3 | Fences per field, gates | | | | |
+| 8.4 | Materials, debris | | | | |
+| 8.5 | Workshop, tool levels, compost bay | | | | |
+| 8.6 | Kitchen, mill | | | | |
+| 8.7 | Animals, bees, orchard, farmhand | | | | |
+| 8.8 | Café restoration | | | | |
+| 8.E | Emulator check | | | | |
+
+## Phase 9 — Story system and first chapters
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 9.1 | Story model, ObjectiveEvaluator, StoryRunner | | | | |
+| 9.2 | Dialogue presentation | | | | |
+| 9.3 | Journal | | | | |
+| 9.4 | Order slips, order box, Deliver screen | | | | |
+| 9.5 | Intro storybook | | | | |
+| 9.6 | Prologue, Chapters 1–2 content | | | | |
+| 9.E | Emulator check: New farm → end of Chapter 2 | | | | |
+
+## Phase 10 — Chapters 3–5, finale, endings, post-game
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 10.1 | Chapter 3 | | | | |
+| 10.2 | Chapter 4 | | | | |
+| 10.3 | Chapter 5 + finale | | | | |
+| 10.4 | Endings, credits, post-game | | | | |
+| 10.5 | Everyday lines, birthdays, thank-yous | | | | |
+| 10.E | Emulator check: each chapter, both endings | | | | |
+
+## Phase 11 — Audio
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 11.1 | Port PopBlocks audio engine + tests | | | | |
+| 11.2 | Profiles, SFX, hooks, ducking, settings | | | | |
+| 11.E | Emulator check: audio output started | | | | |
+
+## Phase 12 — Accessibility, backup, performance, release
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 12.1 | Accessibility options live | | | | |
+| 12.2 | Back up / restore, damaged-save message | | | | |
+| 12.3 | Performance pass, PERFORMANCE.md | | | | |
+| 12.4 | Release build, no-INTERNET check, dependency list | | | | |
+| 12.E | Emulator check | | | | |
+
+## Phase 13 — Full UI sweep, fixes and hand-over
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 13.1 | controls.json complete; Invoke-UiSweep; fixes | | | | |
+| 13.2 | Appendix F §F6; PROGRESS summary | | | | |
+| 13.3 | Final docs pass | | | | |
+
+## Unfinished
+_None yet._

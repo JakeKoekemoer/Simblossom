@@ -1,0 +1,8 @@
+# Decisions made without the owner (one line each)
+
+| # | Step | Decision | Why |
+|---|---|---|---|
+| 1 | P0.4 | Computer use not granted → every UI check runs through adb; system dialogs adb can't show go to the morning checklist. | Spec §3.13: computer use is optional. |
+| 2 | P0.5 | Commit trailer is `Co-Authored-By: Claude <noreply@anthropic.com>` as written in SPEC §5.0. | Repo instructions win over the tool default. |
+| 3 | P0 | End check for "nothing pushed" uses `git log origin/live..development`. | `origin/development` doesn't exist and `git remote`/`fetch` are denied. |
+| 4 | P0.3 | Emulator starts with `-no-snapshot-save -no-boot-anim`. | Faster, repeatable boots. |
