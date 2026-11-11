@@ -29,14 +29,46 @@ public sealed partial class FarmScreen
     private string? _cardKind;
     private bool _digUpArmed;
 
+    private bool _hudBuiltOnce, _leftHanded;
+    private GraphicsView? _overviewMap;
+
+    /// <summary>Settings changed: effects, outlines and the handed layout apply at once; text size rebuilds the HUD.</summary>
+    public void ApplySettings(bool reducedEffects, bool strongOutlines, bool leftHanded, bool rebuild)
+    {
+        _effects.Reduced = reducedEffects;
+        Canvas.Scene.ReducedEffects = reducedEffects;
+        Canvas.Scene.StrongOutlines = strongOutlines;
+        if (rebuild || leftHanded != _leftHanded)
+        {
+            _leftHanded = leftHanded;
+            Children.Remove(_hud);
+            Children.Remove(_tags);
+            _tagViews.Clear();
+            _toolButtons.Clear();
+            _cardKind = null;
+            BuildHud();
+            if (Width > 0 && Height > 0) _hud.Scale = Math.Min(Width / DesignWidth, Height / DesignHeight);
+            RefreshHud();
+        }
+        Canvas.Wake();
+    }
+
     /// <summary>Another screen is wanted: "calendar", "journal", "map", "satchel", "menu", "endofday", "plotdetails:A1", "storage", "upgrades", "build:north".</summary>
     public event Action<string>? Navigate;
 
     private void BuildHud()
     {
-        Canvas.Scene.Effects = _effects;
-        Canvas.AnimateEffects = _effects.Advance;
-        Canvas.CameraChanged += PositionTags;
+        if (!_hudBuiltOnce)
+        {
+            _hudBuiltOnce = true;
+            Canvas.Scene.Effects = _effects;
+            Canvas.AnimateEffects = _effects.Advance;
+            Canvas.CameraChanged += PositionTags;
+            Canvas.CameraChanged += () =>
+            {
+                if (_overviewPanel is { IsVisible: true }) _overviewMap?.Invalidate();
+            };
+        }
 
         // World tags (field signs, for-sale and build tags) follow the camera; they sit in screen units.
         _tags = new AbsoluteLayout { InputTransparent = true, CascadeInputTransparent = false, SafeAreaEdges = SafeAreaEdges.None };
@@ -104,15 +136,15 @@ public sealed partial class FarmScreen
             _toolButtons[tool] = button;
             dock.Children.Add(button);
         }
-        Place(Ui.Panel("farm.dock", dock, radius: 30, padding: new Thickness(8, 6)), 26, 340);
+        Place(Ui.Panel("farm.dock", dock, radius: 30, padding: new Thickness(8, 6)), _leftHanded ? 665 : 26, 340);
 
         _seedIcon = new AssetIcon("produce/lettuce", 22) { VerticalOptions = LayoutOptions.Center };
         _seedLabel = Ui.Text("", 12.5, Fonts.NunitoBold);
         _seedChip = Ui.Pill("farm.dock.seedchip", Row(6, _seedIcon, _seedLabel, Ui.Text("›", 14, Fonts.NunitoExtraBold)), onTap: () => Do(new NextSeed()), height: 34);
-        Place(_seedChip, 30, 298);
+        Place(_seedChip, _leftHanded ? 700 : 30, 298);
 
         // Bottom right: the moon and the green action button.
-        Place(Ui.RoundButton("farm.moon", "ui/icons/sleep", AskEndOfDay, size: 44, fill: Palette.DarkInk), 752, 350);
+        Place(Ui.RoundButton("farm.moon", "ui/icons/sleep", AskEndOfDay, size: 44, fill: Palette.DarkInk), _leftHanded ? 119 : 752, 350);
 
         _actionIcon = new AssetIcon("ui/icons/hoe", 30) { HorizontalOptions = LayoutOptions.Center };
         _actionLabel = Ui.Text("Clear", 12.5, Fonts.NunitoExtraBold, Palette.Page);
@@ -130,7 +162,7 @@ public sealed partial class FarmScreen
             Content = new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { _actionIcon, _actionLabel } },
         };
         action.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(UseAction) });
-        Place(action, 806, 316);
+        Place(action, _leftHanded ? 29 : 806, 316);
 
         // Hint, toast, card, sheet, rest overlay: created hidden.
         _hint = Ui.Pill("farm.hint", Ui.Text("Drag to look around · + and − zoom · tap anything", 12, Fonts.NunitoBold, Palette.Page), dark: true, height: 30);
@@ -148,7 +180,7 @@ public sealed partial class FarmScreen
 
         _card = Ui.Panel("farm.card", new Grid(), radius: 20, padding: new Thickness(14, 8));
         _card.IsVisible = false;
-        Place(_card, 262, 344, 478, 56);
+        Place(_card, _leftHanded ? 175 : 262, 344, 478, 56);
 
         _sheet = Ui.Panel("farm.sheet", new Grid(), radius: 22, padding: new Thickness(16, 12));
         _sheet.IsVisible = false;
@@ -274,6 +306,12 @@ public sealed partial class FarmScreen
     private void AskEndOfDay()
     {
         if (_session is null) return;
+        if (NavigateHandles("endofday"))
+        {
+            CloseCards();
+            Navigate?.Invoke("endofday");
+            return;
+        }
         var tomorrow = _session.State.Date.Next();
         ShowCard("endofday", "End the day?", "Sleeping moves the farm on to the morning.",
             ("farm.card.sleep", $"Sleep until {tomorrow.Weekday}", ButtonKind.Main, () =>
@@ -554,10 +592,7 @@ public sealed partial class FarmScreen
         _overviewPanel = Ui.Panel("farm.overview", map, radius: 14, padding: new Thickness(6));
         _overviewPanel.IsVisible = false;
         Place(_overviewPanel, 598, 104);
-        Canvas.CameraChanged += () =>
-        {
-            if (_overviewPanel.IsVisible) map.Invalidate();
-        };
+        _overviewMap = map;
     }
 
     private void ToggleOverview()
@@ -669,8 +704,16 @@ public sealed partial class FarmScreen
 
     // ---- toast ----
 
+    /// <summary>When the farm sits inside the screen host, toasts go to the host's toast.</summary>
+    public Action<string>? ToastOverride { get; set; }
+
     private void ShowToast(string text)
     {
+        if (ToastOverride is not null)
+        {
+            ToastOverride(text);
+            return;
+        }
         UiProbe.Toast(text);
         if (_toast is null) return;
         _toastLabel.Text = text;

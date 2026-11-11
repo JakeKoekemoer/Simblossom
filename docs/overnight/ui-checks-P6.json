@@ -1,0 +1,312 @@
+[
+    {
+        "check":  "title: the app opens on the title screen",
+        "status":  "pass",
+        "detail":  "screen=title"
+    },
+    {
+        "check":  "title: three empty slots offer New farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: Settings opens the quick settings panel",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: a switch turns on and says On",
+        "status":  "pass",
+        "detail":  "On"
+    },
+    {
+        "check":  "title: the switch turns off again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: Done closes the panel",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: New farm opens step 1",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: Man sets he/him",
+        "status":  "pass",
+        "detail":  "he/him"
+    },
+    {
+        "check":  "new farm: the Hair tab shows styles and colour swatches",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: Next goes to step 2",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: \u003c goes back to step 1 with choices kept",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: Begin opens day one on the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: the menu opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: Resume closes it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: Settings opens the settings screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "settings: the music switch changes straight away",
+        "status":  "pass",
+        "detail":  "On -\u003e Off"
+    },
+    {
+        "check":  "settings: the sound switch changes straight away",
+        "status":  "pass",
+        "detail":  "On -\u003e Off"
+    },
+    {
+        "check":  "settings: the largetext switch changes straight away",
+        "status":  "pass",
+        "detail":  "Off -\u003e On"
+    },
+    {
+        "check":  "settings: the reducedeffects switch changes straight away",
+        "status":  "pass",
+        "detail":  "Off -\u003e On"
+    },
+    {
+        "check":  "settings: the haptics switch changes straight away",
+        "status":  "pass",
+        "detail":  "On -\u003e Off"
+    },
+    {
+        "check":  "settings: the lefthanded switch changes straight away",
+        "status":  "pass",
+        "detail":  "Off -\u003e On"
+    },
+    {
+        "check":  "settings: the strongoutlines switch changes straight away",
+        "status":  "pass",
+        "detail":  "Off -\u003e On"
+    },
+    {
+        "check":  "settings: Pace switches to Classic",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "settings: \u003c goes back to the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "settings: left-handed swaps the dock and the action button",
+        "status":  "pass",
+        "detail":  "action x=78 dock x=1744"
+    },
+    {
+        "check":  "wardrobe: opens from the menu",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: Undo changes puts the look back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: Done returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "calendar: the date pill opens the calendar",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "calendar: tapping a day shows that day",
+        "status":  "pass",
+        "detail":  "Before the farm"
+    },
+    {
+        "check":  "calendar: x closes it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "satchel: opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "satchel: shows the spaces used",
+        "status":  "pass",
+        "detail":  "13 / 40 spaces"
+    },
+    {
+        "check":  "satchel: selecting an item shows its details",
+        "status":  "pass",
+        "detail":  "Lettuce · Standard ×6"
+    },
+    {
+        "check":  "satchel: Store moves the stack to the shed",
+        "status":  "pass",
+        "detail":  "7 / 40 spaces"
+    },
+    {
+        "check":  "satchel: the Seeds tab offers Plant on farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "satchel: the Tools tab offers Upgrade at workshop",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "satchel: Plant on farm returns with the Seeds tool and that seed",
+        "status":  "pass",
+        "detail":  "Plant"
+    },
+    {
+        "check":  "storage: opens from the menu",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "storage: the shed holds the stored lettuce",
+        "status":  "pass",
+        "detail":  "6 / 60"
+    },
+    {
+        "check":  "storage: tapping a shed stack moves it back",
+        "status":  "pass",
+        "detail":  "0 / 60"
+    },
+    {
+        "check":  "storage: Store all produce empties the satchel produce",
+        "status":  "pass",
+        "detail":  "9 / 60 / 4 / 40"
+    },
+    {
+        "check":  "storage: x closes it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "plot details: Details opens the panel",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "plot details: names the crop",
+        "status":  "pass",
+        "detail":  "Turnip"
+    },
+    {
+        "check":  "plot details: Compost uses one compost",
+        "status":  "pass",
+        "detail":  "Compost × 2"
+    },
+    {
+        "check":  "plot details: a greyed Harvest says why",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "plot details: a ready crop says so",
+        "status":  "pass",
+        "detail":  "Ready to pick"
+    },
+    {
+        "check":  "plot details: Harvest picks it",
+        "status":  "pass",
+        "detail":  "Empty soil"
+    },
+    {
+        "check":  "end of day: the moon opens Call it a day?",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "end of day: the button names tomorrow",
+        "status":  "pass",
+        "detail":  "Sleep until Monday"
+    },
+    {
+        "check":  "end of day: Keep working stays on the same day",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "morning summary: sleeping shows Good morning",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "morning summary: Start the day opens the farm on Monday",
+        "status":  "pass",
+        "detail":  "Mon · Spring 2"
+    },
+    {
+        "check":  "menu: Save \u0026 quit returns to the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: the saved farm shows a Continue card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: Continue loads the save on the same day",
+        "status":  "pass",
+        "detail":  "Mon · Spring 2"
+    },
+    {
+        "check":  "back button on the farm asks to save and quit",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: Delete asks first",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: Cancel keeps the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: Delete empties the slot",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: a backup copy of the deleted farm is kept",
+        "status":  "pass",
+        "detail":  "Bramble-Farm-2026-11-11-2.json Bramble-Farm-2026-11-11-3.json Bramble-Farm-2026-11-11.json"
+    }
+]

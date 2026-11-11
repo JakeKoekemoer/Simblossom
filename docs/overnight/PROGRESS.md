@@ -79,17 +79,17 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 5.5 | HUD | done | 2e4459c | 717/717 | Date and weather, task chip, coins, stamina, Map, Satchel, Menu, overview, zoom, tool dock, seed chip, action button, moon. Map/Satchel/Menu/Calendar/Journal screens arrive in P6–P9 |
 | 5.6 | Effects | done | 2e4459c | 717/717 | Dirt puff, water sparkle, harvest pop, crop plop, toast; Reduced-effects variants are coded, switched on from Settings in P6.5 |
 | 5.7 | Stamina flow | done | 2e4459c | 717/717 | Costs, refusal at 0 in words, bench rest overlay with refill and automatic stand-up |
-| 5.E | Emulator check: farm loop by tapping | done | (pending) | 717/717 | 49/49 checks in ui-checks-P5.json; screenshots P5-01 to P5-16 saved, seven looked at |
+| 5.E | Emulator check: farm loop by tapping | done | edeef12 | 717/717 | 49/49 checks in ui-checks-P5.json; screenshots P5-01 to P5-16 saved, seven looked at |
 
 ## Phase 6 — Shell, start, day cycle and personal screens
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 6.1 | ScreenHost, panels, back, toasts, styles, UiProbe, DebugReceiver | | | | |
-| 6.2 | Title, New farm | | | | |
-| 6.3 | End of day, Morning summary, Calendar | | | | |
-| 6.4 | Satchel, Tool shed storage, Plot details, Wardrobe | | | | |
-| 6.5 | Menu, Settings | | | | |
-| 6.E | Emulator check: all rows of these screens | | | | |
+| 6.1 | ScreenHost, panels, back, toasts, styles, UiProbe, DebugReceiver | done | (same commit as 6.E) | 719/719 | Steps 6.1–6.5 are one commit: the screens could only be built and checked through the host. The Debug menu behind the version label is still to do (P12) |
+| 6.2 | Title, New farm | done | (same commit as 6.E) | 719/719 | Three slots, Continue, New farm, Delete with a kept backup, quick settings; two-step New farm with the paper-doll editor |
+| 6.3 | End of day, Morning summary, Calendar | done | (same commit as 6.E) | 719/719 | Morning rows come from the night report; shortcuts to screens that don't exist yet say so |
+| 6.4 | Satchel, Tool shed storage, Plot details, Wardrobe | done | (same commit as 6.E) | 719/719 | "To market" and "Upgrade at workshop" lead to Phase 7/8 screens |
+| 6.5 | Menu, Settings | done | (same commit as 6.E) | 719/719 | All switches live. Language row hidden. Back up, Restore and Credits buttons lead to P12/P10 screens. Music and sound switches are stored; audio arrives in P11 |
+| 6.E | Emulator check: all rows of these screens | done | (pending) | 734/734 | 62/62 in ui-checks-P6.json; P5 re-run 49/49. Looked at title, new farm (both steps), calendar, plot details |
 
 ## Phase 7 — Village, store and market
 | Step | What | Status | Commit | Tests | Notes |

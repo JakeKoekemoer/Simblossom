@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Simblossom.App.Services;
 using Simblossom.App.Shell;
 
 namespace Simblossom.App;
@@ -23,6 +24,12 @@ public partial class SimblossomApp : Application
     protected override Window CreateWindow(IActivationState? activationState)
     {
         Diagnostics.Crumb("App.CreateWindow");
-        return new Window(_services.GetRequiredService<MainPage>());
+        var window = new Window(_services.GetRequiredService<MainPage>());
+
+        // Autosave whenever the app leaves the foreground (SPEC §3.8).
+        var game = _services.GetRequiredService<GameServices>();
+        window.Stopped += (_, _) => game.Save("app stopped");
+        window.Deactivated += (_, _) => game.Save("app deactivated");
+        return window;
     }
 }

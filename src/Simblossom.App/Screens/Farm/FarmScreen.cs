@@ -93,7 +93,8 @@ public sealed partial class FarmScreen : Grid
                 break;
             case DayEnded ended:
                 CloseCards();
-                ShowToast($"{ended.Summary.DateText} · {ended.Summary.Rows[0].Text}");
+                if (NavigateHandles("morning")) Navigate?.Invoke("morning");
+                else ShowToast($"{ended.Summary.DateText} · {ended.Summary.Rows[0].Text}");
                 break;
         }
         RefreshHud();

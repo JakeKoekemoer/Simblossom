@@ -3,6 +3,8 @@
 . "$PSScriptRoot\Common.ps1"
 
 Restart-App
+Send-Debug 'setting lefthanded off' 300
+Send-Debug 'setting largetext off' 300
 Send-Debug 'newfarm' 6000
 Send-Debug 'look 640 400' 1500
 Shot 'P5-01-farm'
@@ -81,10 +83,11 @@ Check 'x closes the card' (-not ((Get-Map).Panels -contains 'farm.card.plot'))
 # Sleep (stub end of day), grow, harvest.
 [void](Tap-Id 'farm.moon')
 $map = Get-Map
-Check 'the moon asks whether to end the day' ($map.Panels -contains 'farm.card.endofday') ($map.Panels -join ',')
+Check 'the moon asks whether to end the day' ($map.Panels -contains 'endofday') ($map.Panels -join ',')
 Shot 'P5-08-endofday'
 & $SbAdb logcat -c
-[void](Tap-Id 'farm.card.sleep' 1500)
+[void](Tap-Id 'endofday.sleep' 2500)
+[void](Tap-Id 'morning.start' 1500)
 Check 'sleeping moves to Monday' ((Get-Map).Controls['farm.hud.date'].Label -like 'Mon*') (Get-Map).Controls['farm.hud.date'].Label
 Send-Debug 'grow' 600
 Send-Debug 'look 640 400' 800

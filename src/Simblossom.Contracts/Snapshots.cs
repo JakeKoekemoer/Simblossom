@@ -45,7 +45,12 @@ public sealed record PlotSnapshot(
     bool Nibbled,
     bool RichBonus,
     string YieldWords,
-    int NightsLeft);
+    int NightsLeft,
+    int Progress = 0,
+    int GrowthDays = 0,
+    string QualityWords = "",
+    bool Regrows = false,
+    int RegrowDays = 0);
 
 /// <summary>One fence level as the field upgrades sheet shows it.</summary>
 public sealed record FenceLevelSnapshot(int Level, string Name, string Bonus, int Cost, bool Built, bool IsNext);
@@ -66,9 +71,19 @@ public sealed record InventorySnapshot(
     IReadOnlyList<StackSnapshot> Storage,
     int StorageUsed,
     int StorageCapacity,
-    IReadOnlyList<SeedSnapshot> Seeds);
+    IReadOnlyList<SeedSnapshot> Seeds,
+    ToolLevelsSnapshot Tools,
+    int CompostCount);
+
+public sealed record ToolLevelsSnapshot(int WateringCan, int Hoe, int Basket, int Satchel);
 
 public sealed record SeedSnapshot(string CropId, string Name, int Count);
+
+/// <summary>One day of the calendar's week. Weather is null for past days and days beyond the forecast.</summary>
+public sealed record CalendarDay(int Day, string Weekday, bool IsPast, bool IsToday, string? WeatherWords, string? WeatherIcon, string Tag, string DetailTitle, string DetailText, string? ActionLabel, string? ActionScreen);
+
+/// <summary>The week the Calendar screen shows (Monday to Sunday).</summary>
+public sealed record CalendarSnapshot(string Title, string Subtitle, IReadOnlyList<CalendarDay> Days, int TodayIndex);
 
 /// <summary>The whole published state. Views and view models read this and nothing else.</summary>
 public sealed record GameSnapshot(

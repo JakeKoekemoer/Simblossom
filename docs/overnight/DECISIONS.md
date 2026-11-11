@@ -29,3 +29,9 @@
 | 25 | P5 | The watered look is a darker diamond drawn over the soil, not the tiles/watered_soil art. | That tile is a raised block and read as a box on the field; the design describes "a darker diamond". |
 | 26 | P5 | The moon button shows an End-the-day card on the farm and sleeps directly until the End of day screen exists (P6.3). | The spec's "sleep stub" for Phase 5. |
 | 27 | P5 | Per-phase UI checks live in scripts/ui/checks/P<n>-*.ps1 and write docs/overnight/ui-checks-P<n>.json. | Repeatable adb checks per phase; Invoke-UiSweep covers the full control list in P13. |
+| 28 | P6 | Phase 6's steps 6.1 to 6.5 are one commit. | The screens are only reachable and checkable through the screen host; splitting would have meant committing screens nobody could open. |
+| 29 | P6 | Engine events are held back until the command has marked the state as changed. | A UI check found the HUD showing yesterday's date after sleeping: listeners were reading the snapshot from before the command. Covered by two new tests. |
+| 30 | P6 | No layout adds safe-area padding (a handler mapping sets SafeAreaEdges.None everywhere). | The game is full screen with its own margins; .NET 10 otherwise pads every nested layout near the cutout. |
+| 31 | P6 | Settings live in MAUI Preferences (per device), not in the save; Pace stays in the save. | They must work on the title screen before any farm is loaded. |
+| 32 | P6 | The farmer's look gains an optional held Item (wardrobe's Item tab); on the farm the hand shows the active tool instead. | Appendix E2 lists the item layer and the design has an Item tab. |
+| 33 | P6 | docs/reference/design-screen-text.md holds the text of all 22 design screens, read from the export. | Wording reference for the remaining phases; the browser pane could not take screenshots while hidden. |

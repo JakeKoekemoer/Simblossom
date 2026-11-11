@@ -109,7 +109,12 @@ public static class SnapshotBuilder
             Nibbled: plot.Crop?.Nibbled ?? false,
             RichBonus: plot.RichBonus,
             YieldWords: yieldWords,
-            NightsLeft: GrowthService.NightsLeft(plot, content, field.FenceLevel));
+            NightsLeft: GrowthService.NightsLeft(plot, content, field.FenceLevel),
+            Progress: plot.Crop?.Progress ?? 0,
+            GrowthDays: crop?.GrowthDays ?? 0,
+            QualityWords: plot.Crop is null ? "" : QualityService.Words(QualityService.Evaluate(plot.Crop, content, state.Pace, field.FenceLevel, plot.Indoor)),
+            Regrows: crop?.Regrows ?? false,
+            RegrowDays: crop?.RegrowDays ?? 0);
     }
 
     public static FieldSnapshot BuildField(FieldState field, GameContent content)
@@ -142,6 +147,8 @@ public static class SnapshotBuilder
         return new InventorySnapshot(
             Stacks(state.Inventory.Satchel), state.Inventory.Satchel.Used, state.Inventory.Satchel.Capacity,
             Stacks(state.Inventory.Storage), state.Inventory.Storage.Used, state.Inventory.Storage.Capacity,
-            seeds);
+            seeds,
+            new ToolLevelsSnapshot(state.Tools.CanLevel, state.Tools.HoeLevel, state.Tools.BasketLevel, state.Tools.SatchelLevel),
+            state.Inventory.CountEverywhere("compost"));
     }
 }

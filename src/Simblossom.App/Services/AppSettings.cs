@@ -1,0 +1,67 @@
+namespace Simblossom.App.Services;
+
+/// <summary>
+/// The player's settings (Appendix D "Settings", SPEC §3.12). Kept on the device with MAUI Preferences so they
+/// also apply on the title screen, before any farm is loaded. Every change takes effect straight away.
+/// </summary>
+public sealed class AppSettings
+{
+    private const string Prefix = "settings.";
+
+    public event Action? Changed;
+
+    public bool Music { get => Get(nameof(Music), true); set => Set(nameof(Music), value); }
+
+    public bool SoundEffects { get => Get(nameof(SoundEffects), true); set => Set(nameof(SoundEffects), value); }
+
+    /// <summary>0–100.</summary>
+    public int MusicVolume { get => Get(nameof(MusicVolume), 70); set => Set(nameof(MusicVolume), Math.Clamp(value, 0, 100)); }
+
+    /// <summary>0–100.</summary>
+    public int SoundVolume { get => Get(nameof(SoundVolume), 80); set => Set(nameof(SoundVolume), Math.Clamp(value, 0, 100)); }
+
+    public bool LargeText { get => Get(nameof(LargeText), false); set => Set(nameof(LargeText), value); }
+
+    public bool ReducedEffects { get => Get(nameof(ReducedEffects), false); set => Set(nameof(ReducedEffects), value); }
+
+    public bool Haptics { get => Get(nameof(Haptics), true); set => Set(nameof(Haptics), value); }
+
+    public bool LeftHanded { get => Get(nameof(LeftHanded), false); set => Set(nameof(LeftHanded), value); }
+
+    public bool StrongOutlines { get => Get(nameof(StrongOutlines), false); set => Set(nameof(StrongOutlines), value); }
+
+    /// <summary>The slot that was played last, so Continue on the title screen can point at it.</summary>
+    public int LastSlot { get => Get(nameof(LastSlot), 0); set => Set(nameof(LastSlot), value); }
+
+    /// <summary>A short buzz, when haptics are on and the device can do it.</summary>
+    public void Buzz(bool strong = false)
+    {
+        if (!Haptics) return;
+        try
+        {
+            HapticFeedback.Default.Perform(strong ? HapticFeedbackType.LongPress : HapticFeedbackType.Click);
+        }
+        catch (Exception e) when (e is FeatureNotSupportedException or InvalidOperationException)
+        {
+            // No vibrator: stay quiet.
+        }
+    }
+
+    private static bool Get(string key, bool fallback) => Preferences.Default.Get(Prefix + key, fallback);
+
+    private static int Get(string key, int fallback) => Preferences.Default.Get(Prefix + key, fallback);
+
+    private void Set(string key, bool value)
+    {
+        if (Get(key, !value) == value) return;
+        Preferences.Default.Set(Prefix + key, value);
+        Changed?.Invoke();
+    }
+
+    private void Set(string key, int value)
+    {
+        if (Get(key, int.MinValue) == value) return;
+        Preferences.Default.Set(Prefix + key, value);
+        Changed?.Invoke();
+    }
+}

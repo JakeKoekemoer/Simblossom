@@ -25,7 +25,8 @@ public sealed record FarmerLook(
     string Top = "oat",
     string Legs = "olive",
     string Shoes = "boots",
-    string? Hat = null);
+    string? Hat = null,
+    string? Item = null);
 
 public sealed class PlayerState
 {

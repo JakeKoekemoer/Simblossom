@@ -1,0 +1,341 @@
+using Simblossom.App.Controls;
+using Simblossom.App.Debugging;
+using Simblossom.App.Screens.Farm;
+using Simblossom.App.Services;
+
+namespace Simblossom.App.Shell;
+
+/// <summary>
+/// A full screen or an overlay panel. Laid out in the design's 915 × 412 units on <see cref="Surface"/>, which is
+/// scaled uniformly to the device and centred; the background bleeds to the edges (Appendix D1).
+/// </summary>
+public abstract class GameScreen : Grid
+{
+    public const double DesignWidth = 915, DesignHeight = 412;
+
+    protected GameScreen(string id, ScreenHost host, bool isPanel)
+    {
+        ScreenId = id;
+        Host = host;
+        IsPanel = isPanel;
+        SafeAreaEdges = SafeAreaEdges.None;
+
+        if (isPanel)
+        {
+            // A scrim under the panel: tapping outside closes it.
+            var scrim = new BoxView { Color = Palette.Scrim, AutomationId = id + ".scrim" };
+            scrim.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { if (CloseOnOutsideTap) Host.ClosePanel(); }) });
+            Children.Add(scrim);
+        }
+        else
+        {
+            Children.Add(new ParchmentBackground());
+        }
+
+        Surface = new AbsoluteLayout
+        {
+            WidthRequest = DesignWidth,
+            HeightRequest = DesignHeight,
+            HorizontalOptions = LayoutOptions.Center,
+            VerticalOptions = LayoutOptions.Center,
+            SafeAreaEdges = SafeAreaEdges.None,
+        };
+        if (isPanel)
+        {
+            Surface.InputTransparent = true;
+            Surface.CascadeInputTransparent = false;
+        }
+        Children.Add(Surface);
+        SizeChanged += (_, _) =>
+        {
+            if (Width > 0 && Height > 0) Surface.Scale = Math.Min(Width / DesignWidth, Height / DesignHeight);
+        };
+    }
+
+    public string ScreenId { get; }
+
+    public bool IsPanel { get; }
+
+    protected ScreenHost Host { get; }
+
+    protected GameServices Game => Host.Game;
+
+    protected AbsoluteLayout Surface { get; }
+
+    /// <summary>Panels close when the scrim is tapped, unless a choice must be made.</summary>
+    protected virtual bool CloseOnOutsideTap => true;
+
+    /// <summary>Called each time the screen is shown, with the argument after the colon in "id:arg".</summary>
+    public virtual void OnShown(string? argument)
+    {
+    }
+
+    /// <summary>The Android back button. Return true when the screen handled it itself.</summary>
+    public virtual bool OnBack() => false;
+
+    protected T Place<T>(T view, double x, double y, double width = -1, double height = -1) where T : View
+    {
+        AbsoluteLayout.SetLayoutBounds(view, new Rect(x, y, width < 0 ? AbsoluteLayout.AutoSize : width, height < 0 ? AbsoluteLayout.AutoSize : height));
+        Surface.Children.Add(view);
+        return view;
+    }
+
+    protected static HorizontalStackLayout Row(double spacing, params View[] children)
+    {
+        var row = new HorizontalStackLayout { Spacing = spacing, VerticalOptions = LayoutOptions.Center };
+        foreach (var child in children)
+        {
+            child.VerticalOptions = LayoutOptions.Center;
+            row.Children.Add(child);
+        }
+        return row;
+    }
+
+    /// <summary>The × that closes a panel, or the ‹ that goes back a screen.</summary>
+    protected Border CloseButton(string id, bool back = false) =>
+        Ui.RoundButton(id, null, () => { if (IsPanel) Host.ClosePanel(); else Host.Back(); }, size: 38, glyph: back ? "‹" : "×");
+}
+
+/// <summary>Parchment with a 1.2-unit dot every 20 units (SPEC §3.6).</summary>
+public sealed class ParchmentBackground : GraphicsView, IDrawable
+{
+    public ParchmentBackground()
+    {
+        Drawable = this;
+        InputTransparent = true;
+    }
+
+    public void Draw(ICanvas canvas, RectF rect)
+    {
+        canvas.FillColor = Palette.Parchment;
+        canvas.FillRectangle(rect);
+        canvas.FillColor = Palette.ParchmentDot;
+        for (float y = 10; y < rect.Height; y += 20)
+            for (float x = 10; x < rect.Width; x += 20)
+                canvas.FillEllipse(x - 1.2f, y - 1.2f, 2.4f, 2.4f);
+    }
+}
+
+/// <summary>
+/// The stack of screens and panels (SPEC §4.4). The farm stays alive underneath so its bitmap cache survives;
+/// one full screen shows at a time; panels stack on top. Every change is reported to the UI probe.
+/// </summary>
+public sealed class ScreenHost : Grid
+{
+    public const string Farm = "farm", Title = "title";
+
+    private readonly Dictionary<string, Func<GameScreen>> _factories = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, GameScreen> _instances = new(StringComparer.Ordinal);
+    private readonly Grid _screenLayer = new() { SafeAreaEdges = SafeAreaEdges.None };
+    private readonly Grid _panelLayer = new() { SafeAreaEdges = SafeAreaEdges.None, InputTransparent = true, CascadeInputTransparent = false };
+    private readonly List<GameScreen> _panels = [];
+    private readonly Stack<string> _history = new();
+    private readonly Border _toast;
+    private readonly Label _toastLabel;
+    private int _toastToken;
+
+    public ScreenHost(GameServices game, AppSettings settings, FarmScreen farm)
+    {
+        Game = game;
+        Settings = settings;
+        FarmScreen = farm;
+        SafeAreaEdges = SafeAreaEdges.None;
+        BackgroundColor = Palette.Parchment;
+
+        Children.Add(farm);
+        Children.Add(_screenLayer);
+        Children.Add(_panelLayer);
+
+        _toastLabel = Ui.Text("", 13, Fonts.NunitoBold, Palette.Page);
+        _toastLabel.LineBreakMode = LineBreakMode.TailTruncation;
+        _toastLabel.MaximumWidthRequest = 520;
+        _toast = Ui.Pill("toast", new HorizontalStackLayout { Spacing = 8, VerticalOptions = LayoutOptions.Center, Children = { Ui.Text("✓", 14, Fonts.NunitoExtraBold, Palette.Sage), _toastLabel } }, dark: true, height: 36);
+        _toast.HorizontalOptions = LayoutOptions.Center;
+        _toast.VerticalOptions = LayoutOptions.End;
+        _toast.Margin = new Thickness(0, 0, 0, 22);
+        _toast.IsVisible = false;
+        _toast.InputTransparent = true;
+        Children.Add(_toast);
+
+        farm.IsVisible = false;
+        farm.NavigateHandles = Knows;
+        farm.Navigate += target => Go(target);
+        farm.ToastOverride = Toast;
+    }
+
+    public GameServices Game { get; }
+
+    public AppSettings Settings { get; }
+
+    public FarmScreen FarmScreen { get; }
+
+    public string CurrentScreen { get; private set; } = "";
+
+    public IReadOnlyList<GameScreen> Panels => _panels;
+
+    public void Register(string id, Func<GameScreen> factory) => _factories[id] = factory;
+
+    public bool Knows(string id) => id == Farm || _factories.ContainsKey(id);
+
+    /// <summary>Opens a screen or a panel by id; "id:argument" passes an argument. Unknown ids say so in a toast.</summary>
+    public void Go(string target)
+    {
+        string id = target, argument = "";
+        int colon = target.IndexOf(':');
+        if (colon > 0)
+        {
+            id = target[..colon];
+            argument = target[(colon + 1)..];
+        }
+
+        if (id == Farm)
+        {
+            ShowFarm();
+            return;
+        }
+        if (!_factories.ContainsKey(id))
+        {
+            Toast("That part of the game opens in a later step.");
+            return;
+        }
+
+        var screen = Instance(id);
+        if (screen.IsPanel) OpenPanel(screen, argument);
+        else ShowScreen(screen, argument);
+    }
+
+    public void ShowFarm()
+    {
+        CloseAllPanels();
+        _screenLayer.Children.Clear();
+        _history.Clear();
+        FarmScreen.IsVisible = true;
+        CurrentScreen = Farm;
+        FarmScreen.Canvas.Wake();
+        Report();
+    }
+
+    private void ShowScreen(GameScreen screen, string argument)
+    {
+        CloseAllPanels();
+        if (CurrentScreen.Length > 0 && CurrentScreen != screen.ScreenId) _history.Push(CurrentScreen);
+        _screenLayer.Children.Clear();
+        _screenLayer.Children.Add(screen);
+        FarmScreen.IsVisible = false; // kept alive, not drawn
+        CurrentScreen = screen.ScreenId;
+        screen.OnShown(argument.Length == 0 ? null : argument);
+        FadeIn(screen);
+        Report();
+    }
+
+    private void OpenPanel(GameScreen panel, string argument)
+    {
+        if (_panels.Contains(panel)) _panels.Remove(panel);
+        else _panelLayer.Children.Add(panel);
+        _panels.Add(panel);
+        panel.OnShown(argument.Length == 0 ? null : argument);
+        FadeIn(panel);
+        Report();
+    }
+
+    /// <summary>Closes the top panel.</summary>
+    public void ClosePanel()
+    {
+        if (_panels.Count == 0) return;
+        var top = _panels[^1];
+        _panels.RemoveAt(_panels.Count - 1);
+        _panelLayer.Children.Remove(top);
+        if (CurrentScreen == Farm) FarmScreen.Canvas.Wake();
+        Report();
+    }
+
+    public void CloseAllPanels()
+    {
+        _panels.Clear();
+        _panelLayer.Children.Clear();
+    }
+
+    /// <summary>
+    /// Back: closes the top panel, else goes back a screen, else on the farm asks to save and quit.
+    /// Returns false when there is nothing to go back to (the title screen): Android then leaves the app.
+    /// </summary>
+    public bool Back()
+    {
+        if (_panels.Count > 0)
+        {
+            if (!_panels[^1].OnBack()) ClosePanel();
+            return true;
+        }
+        if (CurrentScreen == Farm)
+        {
+            Go("quit");
+            return true;
+        }
+        if (CurrentScreen == Title || CurrentScreen.Length == 0) return false;
+        if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen current && current.OnBack()) return true;
+
+        string previous = _history.Count > 0 ? _history.Pop() : Farm;
+        if (previous == Farm) ShowFarm();
+        else
+        {
+            var screen = Instance(previous);
+            _screenLayer.Children.Clear();
+            _screenLayer.Children.Add(screen);
+            CurrentScreen = previous;
+            screen.OnShown(null);
+            Report();
+        }
+        return true;
+    }
+
+    /// <summary>Forgets cached screens so they are rebuilt (after Large text or Strong outlines change).</summary>
+    public void RebuildScreens()
+    {
+        _instances.Clear();
+    }
+
+    public void Toast(string text)
+    {
+        UiProbe.Toast(text);
+        _toastLabel.Text = text;
+        _toast.IsVisible = true;
+        int token = ++_toastToken;
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(2600), () =>
+        {
+            if (token == _toastToken) _toast.IsVisible = false;
+        });
+    }
+
+    private GameScreen Instance(string id)
+    {
+        if (!_instances.TryGetValue(id, out var screen))
+        {
+            screen = _factories[id]();
+            _instances[id] = screen;
+        }
+        return screen;
+    }
+
+    private void FadeIn(View view)
+    {
+        if (Settings.ReducedEffects) return;
+        view.Opacity = 0;
+        _ = view.FadeToAsync(1, 150);
+    }
+
+    /// <summary>Tells the UI probe what is on screen, once the layout has settled.</summary>
+    public void Report()
+    {
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(350), () =>
+        {
+            string[] panels = _panels.Select(p => p.ScreenId).ToArray();
+            if (CurrentScreen == Farm && panels.Length == 0)
+            {
+                FarmScreen.ReportProbe();
+                return;
+            }
+            UiProbe.Screen(CurrentScreen, panels);
+            UiProbe.Controls(_panels.Count > 0 ? _panels[^1] : _screenLayer);
+        });
+    }
+}

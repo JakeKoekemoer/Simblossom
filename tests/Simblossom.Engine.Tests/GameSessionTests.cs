@@ -482,6 +482,44 @@ public class GameSessionStoreTests
 public class SnapshotTests
 {
     [Fact]
+    public void Listeners_SeeTheNewSnapshot_WhenAnEventArrives()
+    {
+        // The HUD refreshes on events: it must never read the snapshot from before the command.
+        var farm = new Farm();
+        var seen = new List<(string Event, string Date, int Coins, PlotStatus A1)>();
+        farm.Session.EventRaised += e =>
+        {
+            var s = farm.Session.Snapshot;
+            seen.Add((e.GetType().Name, s.Hud.ShortDateText, s.Hud.Coins, s.Plot("A1")!.Status));
+        };
+
+        farm.Do(new ClearPlot("A1"));
+        farm.Do(new BuyItems([new BasketEntry("potato", true, 1)]));
+        farm.Do(new Sleep());
+
+        Assert.Contains(seen, x => x.Event == nameof(PlotCleared) && x.A1 == PlotStatus.Empty);
+        Assert.Contains(seen, x => x.Event == nameof(Bought) && x.Coins == 138);
+        Assert.Contains(seen, x => x.Event == nameof(DayEnded) && x.Date == "Spring 2");
+    }
+
+    [Fact]
+    public void ACommandSentFromAnEventHandler_StillRaisesItsEventsInOrder()
+    {
+        var farm = new Farm();
+        var names = new List<string>();
+        farm.Session.EventRaised += e =>
+        {
+            names.Add(e.GetType().Name);
+            if (e is PlotCleared) farm.Session.Execute(new WaterPlot("A1"));
+        };
+
+        farm.Do(new ClearPlot("A1"));
+
+        Assert.Equal([nameof(PlotCleared), nameof(Watered), nameof(StaminaChanged), nameof(StaminaChanged)], names);
+        Assert.Equal(100, farm.Plot("A1").Water);
+    }
+
+    [Fact]
     public void Snapshot_IsCachedUntilSomethingChanges()
     {
         var farm = new Farm();

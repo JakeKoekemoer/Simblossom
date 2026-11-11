@@ -50,6 +50,7 @@ public sealed class LookData
     public string Legs { get; set; } = "olive";
     public string Shoes { get; set; } = "boots";
     public string? Hat { get; set; }
+    public string? Item { get; set; }
 }
 
 public sealed class PlayerData

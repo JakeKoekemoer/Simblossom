@@ -1,7 +1,10 @@
 using Microsoft.Extensions.Logging;
 using Simblossom.App.Debugging;
+using Simblossom.App.Screens.Day;
 using Simblossom.App.Screens.Farm;
 using Simblossom.App.Screens.Gallery;
+using Simblossom.App.Screens.Start;
+using Simblossom.App.Screens.System;
 using Simblossom.App.Services;
 using Simblossom.Engine;
 using Simblossom.Rendering.Assets;
@@ -10,66 +13,81 @@ using Simblossom.Rendering.Cache;
 namespace Simblossom.App.Shell;
 
 /// <summary>
-/// The single page of the app. For now it shows the logo, then the farm; the ScreenHost with the title screen
-/// takes over in Phase 6.
+/// The single page of the app: it holds the <see cref="ScreenHost"/>, registers every screen, and passes the
+/// Android back button and the debug set-up commands on.
 /// </summary>
 public sealed class MainPage : ContentPage
 {
     private readonly AssetCatalog _catalog;
     private readonly BitmapCache _cache;
     private readonly GameServices _game;
-    private readonly View _boot;
+    private readonly AppSettings _settings;
+    private readonly ScreenHost _host;
     private AssetGalleryView? _gallery;
     private MapPerfView? _mapPerf;
-    private FarmScreen? _farm;
 
-    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache, GameServices game)
+    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache, GameServices game, AppSettings settings)
     {
         _catalog = catalog;
         _cache = cache;
         _game = game;
+        _settings = settings;
         BackgroundColor = (Color)Application.Current!.Resources["Parchment"];
         // Backgrounds bleed to the screen edges; each screen keeps its own controls inside the safe area (D1).
         SafeAreaEdges = SafeAreaEdges.None;
 
-        _boot = new VerticalStackLayout
-        {
-            VerticalOptions = LayoutOptions.Center,
-            HorizontalOptions = LayoutOptions.Center,
-            Spacing = 14,
-            Children =
-            {
-                new Image
-                {
-                    Source = "brand_logo.png",
-                    WidthRequest = 338,
-                    HeightRequest = 80,
-                    Aspect = Aspect.AspectFit,
-                    AutomationId = "boot.logo",
-                },
-                new Label
-                {
-                    Text = "A little farm, a long road home.",
-                    FontFamily = Fonts.FrauncesItalic,
-                    FontSize = 16,
-                    TextColor = (Color)Application.Current.Resources["MutedText"],
-                    HorizontalTextAlignment = TextAlignment.Center,
-                    AutomationId = "boot.tagline",
-                },
-            },
-        };
-        Content = _boot;
+        var farm = new FarmScreen(game, catalog, cache);
+        _host = new ScreenHost(game, settings, farm);
+        RegisterScreens();
+        Content = _host;
+
+        settings.Changed += () => SettingsApplier.Apply(settings, _host);
+        SettingsApplier.Apply(settings, _host);
+        game.LoadMessage += _host.Toast;
 
         Loaded += (_, _) =>
         {
             log.LogInformation("MainPage loaded (first frame); {Count} assets in the catalog", catalog.Entries.Count);
-            UiProbe.Screen("boot");
+            _host.Go(ScreenHost.Title);
         };
 
         DebugCommandBus.Command += OnDebugCommand;
     }
 
-    /// <summary>Debug set-up commands: screen boot|gallery|farm, newfarm [seed], gallery &lt;row&gt;, asset &lt;key&gt;, mapperf; the rest go to the farm.</summary>
+    private void RegisterScreens()
+    {
+        _host.Register("title", () => new TitleScreen(_host));
+        _host.Register("newfarm", () => new NewFarmScreen(_host));
+        _host.Register("deletefarm", () => new DeleteFarmPanel(_host));
+        _host.Register("quicksettings", () => new SettingsScreen(_host, quick: true));
+        _host.Register("endofday", () => new EndOfDayPanel(_host));
+        _host.Register("morning", () => new MorningSummaryScreen(_host));
+        _host.Register("calendar", () => new CalendarPanel(_host));
+        _host.Register("plotdetails", () => new PlotDetailsPanel(_host));
+        _host.Register("satchel", () => new SatchelPanel(_host));
+        _host.Register("storage", () => new StoragePanel(_host));
+        _host.Register("wardrobe", () => new WardrobeScreen(_host));
+        _host.Register("menu", () => new MenuPanel(_host));
+        _host.Register("settings", () => new SettingsScreen(_host, quick: false));
+        _host.Register("quit", () => new QuitPanel(_host));
+    }
+
+    /// <summary>The Android back button: close the top panel, else go back a screen, else ask to quit (SPEC §3.5).</summary>
+    protected override bool OnBackButtonPressed()
+    {
+        if (Content != _host)
+        {
+            Content = _host;
+            _host.Report();
+            return true;
+        }
+        return _host.Back() || base.OnBackButtonPressed();
+    }
+
+    /// <summary>
+    /// Debug set-up commands (Debug builds only): screen &lt;id&gt;[:arg], newfarm [seed], back, gallery &lt;row&gt;,
+    /// asset &lt;key&gt;, mapperf, setting &lt;name&gt; on|off; everything else goes to the farm.
+    /// </summary>
     private void OnDebugCommand(string[] words)
     {
         switch (words[0])
@@ -77,17 +95,30 @@ public sealed class MainPage : ContentPage
             case "screen" when words.Length > 1 && words[1] == "gallery":
                 ShowGallery();
                 break;
-            case "screen" when words.Length > 1 && words[1] == "boot":
-                Content = _boot;
-                UiProbe.Screen("boot");
-                break;
-            case "screen" when words.Length > 1 && words[1] == "farm":
-                ShowFarm();
+            case "screen" when words.Length > 1:
+                Content = _host;
+                if (words[1] == "farm" && _game.Session is null && !_game.Load(1)) _game.StartNew(new NewGameOptions(2026), slot: 1);
+                _host.Go(words[1]);
                 break;
             case "newfarm":
                 ulong seed = words.Length > 1 && ulong.TryParse(words[1], out ulong s) ? s : 2026;
-                _game.StartNew(new NewGameOptions(seed), slot: 1);
-                ShowFarm();
+                Content = _host;
+                _game.StartNew(new NewGameOptions(seed), slot: words.Length > 2 && int.TryParse(words[2], out int slot) ? slot : 1);
+                _host.ShowFarm();
+                break;
+            case "back":
+                OnBackButtonPressed();
+                break;
+            case "closepanels":
+                _host.CloseAllPanels();
+                _host.Report();
+                break;
+            case "setting" when words.Length > 2:
+                SetSetting(words[1], words[2] == "on");
+                break;
+            case "deleteslots":
+                for (int i = 1; i <= 3; i++) _game.Saves.Delete(i, "debug");
+                _host.Go(ScreenHost.Title);
                 break;
             case "gallery" when words.Length > 1 && int.TryParse(words[1], out int row):
                 ShowGallery().ShowRow(row);
@@ -102,18 +133,28 @@ public sealed class MainPage : ContentPage
             case "asset":
                 ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);
                 break;
+            case "probe" when _host.CurrentScreen != ScreenHost.Farm || _host.Panels.Count > 0:
+                _host.Report();
+                break;
             default:
-                _farm?.OnDebugCommand(words);
+                _host.FarmScreen.OnDebugCommand(words);
                 break;
         }
     }
 
-    private void ShowFarm()
+    private void SetSetting(string name, bool on)
     {
-        if (_game.Session is null && !_game.Load(1)) _game.StartNew(new NewGameOptions(2026), slot: 1);
-        _farm ??= new FarmScreen(_game, _catalog, _cache);
-        Content = _farm;
-        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(500), _farm.ReportProbe);
+        switch (name)
+        {
+            case "music": _settings.Music = on; break;
+            case "sound": _settings.SoundEffects = on; break;
+            case "largetext": _settings.LargeText = on; break;
+            case "reducedeffects": _settings.ReducedEffects = on; break;
+            case "haptics": _settings.Haptics = on; break;
+            case "lefthanded": _settings.LeftHanded = on; break;
+            case "strongoutlines": _settings.StrongOutlines = on; break;
+        }
+        _host.Report();
     }
 
     private AssetGalleryView ShowGallery()

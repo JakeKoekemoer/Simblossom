@@ -39,19 +39,46 @@ public sealed partial class GameSession
 
     public long Version => _version;
 
+    private readonly List<IGameEvent> _pendingEvents = [];
+    private int _executing;
+
     public CommandResult Execute(ICommand command)
     {
-        var result = Dispatch(command);
+        // Events raised while the command runs are held back until the state is marked as changed, so that
+        // anything listening sees the new snapshot, never the one from before the command.
+        _executing++;
+        CommandResult result;
+        try
+        {
+            result = Dispatch(command);
+        }
+        finally
+        {
+            _executing--;
+        }
+
         if (result.Ok)
         {
             Touch();
-            if (result.Note is not null) Raise(new ToastEvent(result.Note));
+            if (result.Note is not null) _pendingEvents.Add(new ToastEvent(result.Note));
         }
         else if (result.Reason is not null && !result.NeedsConfirmation)
         {
-            Raise(new ErrorEvent(result.Reason));
+            _pendingEvents.Add(new ErrorEvent(result.Reason));
         }
+
+        if (_executing == 0) FlushEvents();
         return result;
+    }
+
+    private void FlushEvents()
+    {
+        while (_pendingEvents.Count > 0)
+        {
+            var batch = _pendingEvents.ToArray();
+            _pendingEvents.Clear();
+            foreach (var e in batch) EventRaised?.Invoke(e);
+        }
     }
 
     private CommandResult Dispatch(ICommand command) => command switch
@@ -84,7 +111,11 @@ public sealed partial class GameSession
         _snapshot = null;
     }
 
-    internal void Raise(IGameEvent e) => EventRaised?.Invoke(e);
+    internal void Raise(IGameEvent e)
+    {
+        if (_executing > 0) _pendingEvents.Add(e);
+        else EventRaised?.Invoke(e);
+    }
 
     internal void RequestAutosave(string why) => AutosaveRequested?.Invoke(why);
 
@@ -311,6 +342,7 @@ public sealed partial class GameSession
         var sale = TransactionService.SellStack(State.Wallet, State.Inventory, itemId, quality, State.Date, State.Level(Buildings.Store), Content);
         if (!sale.Result.Ok) return From(sale.Result);
 
+        AddEarnings(sale.Coins);
         Raise(new Sold(itemId, sale.Quantity, sale.Coins));
         Raise(new CoinsChanged(State.Wallet.Coins));
         return new CommandResult(true, Note: $"Sold {sale.Quantity} · +{sale.Coins} coins");

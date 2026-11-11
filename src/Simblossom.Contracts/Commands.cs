@@ -90,6 +90,11 @@ public sealed record SellStack(string ItemId, QualityLevel Quality) : ICommand;
 /// <summary>Builds the next fence level round a field (one level at a time).</summary>
 public sealed record UpgradeFence(string FieldId) : ICommand;
 
+// Farmer
+/// <summary>The wardrobe's choices. Face is "woman", "man" or "nb"; pronouns follow it unless given.</summary>
+public sealed record LookChoice(int Skin, string Face, string HairStyle, int HairColor, string Top, string Legs, string Shoes, string? Hat, string? Item = null);
+public sealed record ChangeLook(LookChoice Look, string? Pronouns = null) : ICommand;
+
 // Day
 public sealed record Sleep : ICommand;
 public sealed record SetPace(PaceSetting Pace) : ICommand;

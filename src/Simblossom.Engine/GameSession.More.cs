@@ -25,6 +25,7 @@ public sealed partial class GameSession
         Sit => DoSit(),
         StandUp => DoStandUp(),
         UpgradeFence c => DoUpgradeFence(c.FieldId),
+        ChangeLook c => DoChangeLook(c.Look, c.Pronouns),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 
@@ -49,6 +50,9 @@ public sealed partial class GameSession
     /// <summary>The day ends only when the player says so. Runs the night and publishes the Morning summary.</summary>
     private CommandResult DoSleep()
     {
+        // Today's takings become "yesterday you earned N" on the Morning summary.
+        State.Flags[EarnedYesterdayFlag] = EarnedToday;
+        State.Flags.Remove(EarnedTodayFlag);
         var report = NightRunner.Run(this);
         var summary = NightRunner.BuildSummary(this, report);
         LastNight = report;

@@ -37,7 +37,7 @@ public static class SaveMapper
                 {
                     Skin = s.Player.Look.Skin, Face = s.Player.Look.Face, HairStyle = s.Player.Look.HairStyle,
                     HairColor = s.Player.Look.HairColor, Top = s.Player.Look.Top, Legs = s.Player.Look.Legs,
-                    Shoes = s.Player.Look.Shoes, Hat = s.Player.Look.Hat,
+                    Shoes = s.Player.Look.Shoes, Hat = s.Player.Look.Hat, Item = s.Player.Look.Item,
                 },
                 Stamina = s.Player.Stamina.Current,
                 StaminaMax = s.Player.Stamina.Max,
@@ -134,7 +134,7 @@ public static class SaveMapper
                 FarmName = player.FarmName,
                 Pronouns = player.Pronouns,
                 Look = new FarmerLook(player.Look.Skin, player.Look.Face, player.Look.HairStyle, player.Look.HairColor,
-                    player.Look.Top, player.Look.Legs, player.Look.Shoes, player.Look.Hat),
+                    player.Look.Top, player.Look.Legs, player.Look.Shoes, player.Look.Hat, player.Look.Item),
                 Stamina = new Stamina(player.Stamina, player.StaminaMax),
                 X = player.X,
                 Y = player.Y,
