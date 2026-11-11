@@ -1,0 +1,91 @@
+namespace Simblossom.Contracts;
+
+/// <summary>Something the player asks for. Every state change goes through a command (SPEC §3.7).</summary>
+public interface ICommand;
+
+/// <summary>The answer to a command: done, or refused with words the player can read.</summary>
+public readonly record struct CommandResult(bool Ok, string? Reason = null, bool NeedsConfirmation = false, string? Note = null)
+{
+    public static readonly CommandResult Done = new(true);
+
+    public static CommandResult Refused(string reason) => new(false, reason);
+}
+
+/// <summary>What a tap on the world can land on. Kind + key, e.g. ("plot", "A1"), ("building", "cottage"), ("bench", "").</summary>
+public readonly record struct TargetId(string Kind, string Key = "")
+{
+    public const string Plot = "plot";
+    public const string Building = "building";
+    public const string Lot = "lot";
+    public const string Sign = "sign";
+    public const string Debris = "debris";
+    public const string Bench = "bench";
+    public const string OrderBox = "orderbox";
+    public const string Ground = "ground";
+
+    public static TargetId ForPlot(string plotId) => new(Plot, plotId);
+
+    public override string ToString() => Key.Length == 0 ? Kind : $"{Kind}:{Key}";
+
+    public static TargetId Parse(string text)
+    {
+        int colon = text.IndexOf(':');
+        return colon < 0 ? new TargetId(text) : new TargetId(text[..colon], text[(colon + 1)..]);
+    }
+}
+
+public enum Tool
+{
+    WateringCan,
+    Hoe,
+    Seeds,
+    Basket,
+}
+
+public enum QualityLevel
+{
+    Standard,
+    Fresh,
+    Exceptional,
+}
+
+public enum PaceSetting
+{
+    Relaxed,
+    Classic,
+}
+
+// Tools and seeds
+public sealed record SelectTool(Tool Tool) : ICommand;
+public sealed record SelectSeed(string CropId) : ICommand;
+/// <summary>Cycles the seed chip to the next owned seed.</summary>
+public sealed record NextSeed : ICommand;
+
+// Plots
+/// <summary>The green action button: does the selected tool's job on the plot.</summary>
+public sealed record UseTool(string PlotId) : ICommand;
+public sealed record ClearPlot(string PlotId) : ICommand;
+public sealed record PlantSeed(string PlotId, string? CropId = null) : ICommand;
+public sealed record WaterPlot(string PlotId) : ICommand;
+public sealed record HarvestPlot(string PlotId) : ICommand;
+public sealed record DigUp(string PlotId, bool Confirmed) : ICommand;
+public sealed record CompostPlot(string PlotId) : ICommand;
+
+// Movement
+public sealed record WalkTo(TargetId Target) : ICommand;
+public sealed record WalkToPoint(float X, float Y) : ICommand;
+public sealed record Sit : ICommand;
+public sealed record StandUp : ICommand;
+
+// Inventory
+public sealed record MoveStack(bool FromSatchel, string ItemId, QualityLevel Quality) : ICommand;
+public sealed record StoreAllProduce : ICommand;
+
+// Store
+public sealed record BasketEntry(string Id, bool IsSeed, int Quantity);
+public sealed record BuyItems(IReadOnlyList<BasketEntry> Basket) : ICommand;
+public sealed record SellStack(string ItemId, QualityLevel Quality) : ICommand;
+
+// Day
+public sealed record Sleep : ICommand;
+public sealed record SetPace(PaceSetting Pace) : ICommand;

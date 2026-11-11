@@ -56,12 +56,12 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 3.8 | InventoryService | done | 5528495 | 438/438 |  |
 | 3.9 | StaminaService | done | cbe2da9 | 467/467 |  |
 | 3.10 | PricingService, transactions | done | 4200721 | 513/513 |  |
-| 3.E | Emulator check: app still launches | done | (pending) | 513/513 | Installs and launches; screens/P3-boot.png looked at (boot screen, unchanged) |
+| 3.E | Emulator check: app still launches | done | dec772a | 513/513 | Installs and launches; screens/P3-boot.png looked at (boot screen, unchanged) |
 
 ## Phase 4 — Engine and saving
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 4.1 | GameSession, commands, events, snapshots | | | | |
+| 4.1 | GameSession, commands, events, snapshots | done | (pending) | 549/549 |  |
 | 4.2 | NightRunner + golden master | | | | |
 | 4.3 | Movement: nav grid, A*, walking | | | | |
 | 4.4 | Targets and hit-testing | | | | |

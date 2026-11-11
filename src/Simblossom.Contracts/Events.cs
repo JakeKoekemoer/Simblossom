@@ -1,0 +1,29 @@
+namespace Simblossom.Contracts;
+
+/// <summary>Something that happened. The App reacts to events (toasts, sounds, opening cards); it never changes state itself.</summary>
+public interface IGameEvent;
+
+public sealed record ToastEvent(string Text) : IGameEvent;
+public sealed record PlotCleared(string PlotId) : IGameEvent;
+public sealed record Planted(string PlotId, string CropId) : IGameEvent;
+public sealed record Watered(string PlotId) : IGameEvent;
+public sealed record Harvested(string PlotId, string ItemId, QualityLevel Quality, int Quantity) : IGameEvent;
+public sealed record DugUp(string PlotId) : IGameEvent;
+public sealed record Composted(string PlotId) : IGameEvent;
+public sealed record Sold(string ItemId, int Quantity, int Coins) : IGameEvent;
+public sealed record Bought(int Coins) : IGameEvent;
+public sealed record CoinsChanged(int Coins) : IGameEvent;
+public sealed record StaminaChanged(int Current, int Max) : IGameEvent;
+public sealed record ToolSelected(Tool Tool) : IGameEvent;
+public sealed record WalkStarted(TargetId Target) : IGameEvent;
+public sealed record Arrived(TargetId Target) : IGameEvent;
+public sealed record SatDown : IGameEvent;
+public sealed record StoodUp : IGameEvent;
+public sealed record ErrorEvent(string Text) : IGameEvent;
+
+/// <summary>One row of the Morning summary, with the screen its shortcut opens (may be empty).</summary>
+public sealed record MorningRow(string Icon, string Text, string Shortcut = "");
+
+public sealed record MorningSummary(string DateText, string WeatherWords, IReadOnlyList<MorningRow> Rows);
+
+public sealed record DayEnded(MorningSummary Summary) : IGameEvent;
