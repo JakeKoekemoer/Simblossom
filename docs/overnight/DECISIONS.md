@@ -22,3 +22,6 @@
 | 18 | P4.3 | A building blocks the lower middle of its hit box (its plinth); the farmer stands just below the bottom-centre. | farm-nav.json asks for the sprite plinth; this is the simple reading, tunable after the overlay check. |
 | 19 | P4.3 | The engine walks at a constant 180 units a second; the 0.1 s ease in and out is left to the renderer. | Keeps Tick(dt) exact and testable. |
 | 20 | P4.3 | The farmer's live position is read from GameSession.Farmer every frame and is not part of the cached snapshot. | Rebuilding the whole snapshot 60 times a second while walking would cost frames. |
+| 21 | P5.1 | Crops and weeds are drawn at 0.78 of their frame, soil tiles at 0.778, the farmer at 0.5, the bench at 0.62. | A plot diamond is 73.6 x 36.8 units and the tile art is 94.6 wide; checked on the emulator against the design screenshot. |
+| 22 | P5.1 | P5.1 and P5.3 are one commit; P5.2's + / - buttons and overview map arrive with the HUD (P5.5). | The canvas, the camera gestures and the farmer are one drawable and could not be built or checked apart. |
+| 23 | P5.1 | The order box is the mailbox already painted on the base map; no extra sprite is drawn for it. | It sits exactly at the nav file's order-box point. |

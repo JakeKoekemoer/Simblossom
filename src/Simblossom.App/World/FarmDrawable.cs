@@ -1,0 +1,349 @@
+using System.Numerics;
+using Simblossom.Contracts;
+using Simblossom.Domain.State;
+using Simblossom.Engine;
+using Simblossom.Engine.Movement;
+using Simblossom.Rendering;
+
+namespace Simblossom.App.World;
+
+/// <summary>
+/// Draws the farm from the session's snapshot (SPEC §5 step 5.1, Appendix E2 draw order):
+/// base map → fence back halves → farmland and lot overlays → soil tints → crops, buildings, props and the
+/// farmer sorted by ground y → fence front halves → outlines → effects.
+/// It reads; it never changes game state. Nothing is allocated per frame.
+/// </summary>
+public sealed class FarmDrawable : IDrawable
+{
+    public const float CropScale = 0.78f;
+    public const float TileScale = 0.778f;
+    public const float FarmerScale = 0.5f;
+    public const float BenchScale = 0.62f;
+    private const float CullMargin = 64f;
+    private const int MaxSprites = 256;
+
+    private static readonly Color Meadow = Color.FromArgb("#A5BF7A");
+    private static readonly Color Ink = Color.FromArgb("#5A4334");
+    private static readonly Color Page = Color.FromArgb("#FBF5E8");
+    private static readonly float[] DashPattern = [3f, 2.2f];
+
+    private enum SpriteKind : byte { Crop, Building, Prop, Farmer, Built }
+
+    private struct Sprite
+    {
+        public float SortY, X, Y, Scale;
+        public string Key;
+        public SpriteKind Kind;
+    }
+
+    private readonly SpriteStore _sprites;
+    private readonly MapTileRenderer _tiles;
+    private readonly Sprite[] _batch = new Sprite[MaxSprites];
+    private int _count;
+
+    public FarmDrawable(SpriteStore sprites, MapTileRenderer tiles, Camera camera, FarmLayout layout)
+    {
+        _sprites = sprites;
+        _tiles = tiles;
+        Camera = camera;
+        Layout = layout;
+        _tiles.RenderBudgetPerFrame = 3;
+    }
+
+    public Camera Camera { get; }
+
+    public FarmLayout Layout { get; }
+
+    public GameSession? Session { get; set; }
+
+    /// <summary>The plot with the dashed selection outline, or null.</summary>
+    public string? SelectedPlotId { get; set; }
+
+    /// <summary>Seconds of animation time, driven by the view's clock (walk bob, breathing).</summary>
+    public float Time { get; set; }
+
+    public bool ReducedEffects { get; set; }
+
+    public bool StrongOutlines { get; set; }
+
+    /// <summary>Debug builds: draw the blocked cells and the current path over the farm.</summary>
+    public bool ShowNavOverlay { get; set; }
+
+    /// <summary>Extra drawing after the sprites (effects, placed objects), supplied by the view.</summary>
+    public Action<ICanvas, Camera>? DrawEffects { get; set; }
+
+    /// <summary>Things built on lots, drawn with the sorted sprites: (asset key, anchor x, anchor y, scale).</summary>
+    public Func<IReadOnlyList<(string Key, float X, float Y, float Scale)>>? BuiltObjects { get; set; }
+
+    /// <summary>True when the last frame left work for the next one (tiles or sprites still to render).</summary>
+    public bool NeedsAnotherFrame { get; private set; }
+
+    public long LastDrawTicks { get; private set; }
+
+    public void Draw(ICanvas canvas, RectF dirtyRect)
+    {
+        long started = System.Diagnostics.Stopwatch.GetTimestamp();
+        _sprites.RendersThisFrame = 0;
+
+        canvas.FillColor = Meadow;
+        canvas.FillRectangle(dirtyRect);
+
+        var session = Session;
+        if (session is null) return;
+
+        var camera = Camera;
+        var visible = camera.VisibleWorld;
+        var cull = new RectF(visible.X - CullMargin, visible.Y - CullMargin, visible.Width + CullMargin * 2, visible.Height + CullMargin * 2);
+
+        // 1. Base map from cached tiles. The map SVG's origin is (-760, -200) in world terms.
+        var map = _tiles.MapRect;
+        var mapView = new RectF(visible.X + map.X, visible.Y + map.Y, visible.Width, visible.Height);
+        _tiles.Draw(canvas, mapView, camera.Zoom, camera.ZoomIndex, _sprites.Density);
+
+        var state = session.State;
+        var snapshot = session.Snapshot;
+
+        // 2. Farmland for built fields, overlays for land that is still for sale, outlines for empty lots.
+        foreach (var lot in Layout.Lots)
+        {
+            if (!Intersects(cull, lot.Box)) continue;
+            if (state.Fields.ContainsKey(lot.Key)) _sprites.DrawArt(canvas, camera, lot.Farmland);
+            else if (state.Flags.GetValueOrDefault($"lot.built.{lot.Key}") == 0) DrawLotOutline(canvas, lot, forSale: lot.IsParcel && state.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0);
+        }
+
+        // 3. Fence back halves.
+        foreach (var field in state.Fields.Values)
+        {
+            if (!field.Indoor && Layout.Fields.TryGetValue(field.Id, out var fl) && fl.Fences.TryGetValue(field.FenceLevel, out var fence) && Intersects(cull, fence.Back.Rect))
+                _sprites.DrawArt(canvas, camera, fence.Back);
+        }
+
+        // 4. Soil: a darker, wet tile under watered plots (never colour alone: the card says "Watered" too).
+        _count = 0;
+        foreach (var plot in snapshot.Plots)
+        {
+            var spot = Layout.FindPlot(plot.Id);
+            if (spot is null || !cull.Contains(spot.X, spot.Y)) continue;
+
+            if (plot.Status != PlotStatus.Overgrown && plot.Watered)
+                _sprites.DrawSprite(canvas, camera, "tiles/watered_soil", spot.X, spot.Y - FarmLayout.GridStepY, TileScale);
+
+            if (plot.Status == PlotStatus.Overgrown) Add(SpriteKind.Crop, "farm/plot_overgrown", spot.X, spot.Y, CropScale, spot.Y);
+            else if (plot.CropId is not null) Add(SpriteKind.Crop, CropKey(plot.CropId, plot.Stage), spot.X, spot.Y, CropScale, spot.Y);
+        }
+
+        // 5. Buildings at their level, the bench, things built on lots, and the farmer: sorted by ground y.
+        foreach (var building in Layout.Buildings.Values)
+        {
+            if (!Intersects(cull, building.HitBox)) continue;
+            Add(SpriteKind.Building, _sprites.BuildingKey(building.Id, state.Level(building.Id)), building.Origin.X, building.Origin.Y, building.Scale, building.Origin.Y + 20);
+        }
+        if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, "props/bench", Layout.Bench.X, Layout.Bench.Y, BenchScale, Layout.Bench.Y);
+        if (BuiltObjects is not null)
+        {
+            foreach (var (key, x, y, scale) in BuiltObjects())
+                if (cull.Contains(x, y)) Add(SpriteKind.Built, key, x, y, scale, y);
+        }
+
+        var farmer = session.Farmer;
+        Add(SpriteKind.Farmer, "", farmer.X, farmer.Y, FarmerScale, farmer.Y + 0.5f);
+
+        SortBatch();
+        for (int i = 0; i < _count; i++)
+        {
+            ref var s = ref _batch[i];
+            if (s.Kind == SpriteKind.Farmer) DrawFarmer(canvas, state, farmer);
+            else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale);
+        }
+
+        // 6. Fence front halves, over the crops.
+        foreach (var field in state.Fields.Values)
+        {
+            if (!field.Indoor && Layout.Fields.TryGetValue(field.Id, out var fl) && fl.Fences.TryGetValue(field.FenceLevel, out var fence) && Intersects(cull, fence.Front.Rect))
+                _sprites.DrawArt(canvas, camera, fence.Front);
+        }
+
+        // 7. Selection outline, effects, debug overlay.
+        if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
+        DrawEffects?.Invoke(canvas, camera);
+        if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
+
+        NeedsAnotherFrame = _tiles.Unfinished;
+        LastDrawTicks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
+    }
+
+    private static string CropKey(string cropId, int stage) => stage switch
+    {
+        0 => string.Concat("crops/", cropId, "_stage0"),
+        1 => string.Concat("crops/", cropId, "_stage1"),
+        2 => string.Concat("crops/", cropId, "_stage2"),
+        3 => string.Concat("crops/", cropId, "_stage3"),
+        _ => string.Concat("crops/", cropId, "_stage4"),
+    };
+
+    private void Add(SpriteKind kind, string key, float x, float y, float scale, float sortY)
+    {
+        if (_count >= MaxSprites) return;
+        ref var s = ref _batch[_count++];
+        s.Kind = kind;
+        s.Key = key;
+        s.X = x;
+        s.Y = y;
+        s.Scale = scale;
+        s.SortY = sortY;
+    }
+
+    /// <summary>Insertion sort by ground y: the list is small and nearly sorted, and this allocates nothing.</summary>
+    private void SortBatch()
+    {
+        for (int i = 1; i < _count; i++)
+        {
+            var item = _batch[i];
+            int j = i - 1;
+            while (j >= 0 && _batch[j].SortY > item.SortY)
+            {
+                _batch[j + 1] = _batch[j];
+                j--;
+            }
+            _batch[j + 1] = item;
+        }
+    }
+
+    private static bool Intersects(RectF a, Box b) => b.X <= a.Right && b.Right >= a.X && b.Y <= a.Bottom && b.Bottom >= a.Y;
+
+    // ---- the farmer (paper doll, Appendix E2) ----
+
+    private void DrawFarmer(ICanvas canvas, GameState state, FarmerPose pose)
+    {
+        var look = state.Player.Look;
+        float x = pose.X, y = pose.Y;
+
+        // Walk cycle in code: a 2.5-unit bob at 3.2 Hz. Sitting: drawn 6 units lower on the bench.
+        float bob = 0;
+        if (pose.Walking && !ReducedEffects) bob = MathF.Abs(MathF.Sin(Time * MathF.PI * 3.2f)) * 2.5f;
+        if (pose.Sitting) y += 6;
+        bool mirror = pose.FacingLeft;
+
+        Layer(canvas, "farmer/shadow", x, y, mirror);
+        y -= bob;
+        if (look.HairStyle is "long" or "pony") Layer(canvas, HairKey("hairb", look.HairStyle, look.HairColor), x, y, mirror);
+        Layer(canvas, string.Concat("farmer/legs_", look.Legs), x, y, mirror);
+        Layer(canvas, string.Concat("farmer/shoes_", look.Shoes), x, y, mirror);
+        Layer(canvas, string.Concat("farmer/top_", look.Top), x, y, mirror);
+        Layer(canvas, SkinKey(look.Skin), x, y, mirror);
+        Layer(canvas, string.Concat("farmer/face_", look.Face), x, y, mirror);
+        Layer(canvas, HairKey("hairf", look.HairStyle, look.HairColor), x, y, mirror);
+        if (look.Hat is not null) Layer(canvas, string.Concat("farmer/hat_", look.Hat), x, y, mirror);
+
+        string? item = state.Tools.Selected switch
+        {
+            ToolKind.WateringCan => "farmer/item_can",
+            ToolKind.Hoe => "farmer/item_hoe",
+            ToolKind.Basket => "farmer/item_basket",
+            _ => null,
+        };
+        if (item is not null && !pose.Sitting) Layer(canvas, item, x, y, mirror);
+    }
+
+    private void Layer(ICanvas canvas, string key, float x, float y, bool mirror) =>
+        _sprites.DrawSprite(canvas, Camera, key, x, y, FarmerScale, mirror);
+
+    private static readonly string[] SkinKeys = ["farmer/skin_0", "farmer/skin_1", "farmer/skin_2", "farmer/skin_3", "farmer/skin_4"];
+    private readonly Dictionary<(string, string, int), string> _hairKeys = new();
+
+    private static string SkinKey(int skin) => SkinKeys[Math.Clamp(skin, 0, 4)];
+
+    private string HairKey(string part, string style, int colour)
+    {
+        var id = (part, style, colour);
+        if (!_hairKeys.TryGetValue(id, out var key))
+        {
+            key = $"farmer/{part}_{style}_{Math.Clamp(colour, 0, 4)}";
+            _hairKeys[id] = key;
+        }
+        return key;
+    }
+
+    // ---- outlines ----
+
+    private void DrawPlotOutline(ICanvas canvas, PlotSpot spot)
+    {
+        var c = Camera.WorldToScreen(new Vector2(spot.X, spot.Y));
+        float hw = FarmLayout.GridStepX * Camera.Zoom, hh = FarmLayout.GridStepY * Camera.Zoom;
+        var path = new PathF();
+        path.MoveTo(c.X, c.Y - hh);
+        path.LineTo(c.X + hw, c.Y);
+        path.LineTo(c.X, c.Y + hh);
+        path.LineTo(c.X - hw, c.Y);
+        path.Close();
+
+        canvas.StrokeColor = Page;
+        canvas.StrokeSize = (StrongOutlines ? 2.5f : 1.8f) * MathF.Max(1f, Camera.Zoom);
+        canvas.StrokeLineJoin = LineJoin.Round;
+        canvas.StrokeDashPattern = DashPattern;
+        canvas.DrawPath(path);
+        canvas.StrokeDashPattern = null!;
+    }
+
+    private void DrawLotOutline(ICanvas canvas, LotLayout lot, bool forSale)
+    {
+        if (forSale) return; // land for sale shows its overlay tag instead; the meadow itself is the base map
+        var path = new PathF();
+        for (int i = 0; i < lot.Polygon.Count; i++)
+        {
+            var p = Camera.WorldToScreen(new Vector2(lot.Polygon[i].X, lot.Polygon[i].Y));
+            if (i == 0) path.MoveTo(p.X, p.Y);
+            else path.LineTo(p.X, p.Y);
+        }
+        path.Close();
+        canvas.StrokeColor = Page;
+        canvas.StrokeSize = (StrongOutlines ? 2.5f : 1.6f) * MathF.Max(1f, Camera.Zoom);
+        canvas.StrokeDashPattern = DashPattern;
+        canvas.StrokeLineJoin = LineJoin.Round;
+        canvas.DrawPath(path);
+        canvas.StrokeDashPattern = null!;
+    }
+
+    // ---- debug ----
+
+    private void DrawNavOverlay(ICanvas canvas, GameSession session, RectF visible)
+    {
+        var world = session.World;
+        if (world is null) return;
+        var grid = world.Grid;
+        float cell = grid.CellSize * Camera.Zoom;
+
+        canvas.FillColor = Color.FromRgba(196, 85, 63, 110);
+        var (c0, r0) = grid.CellAt(visible.Left, visible.Top);
+        var (c1, r1) = grid.CellAt(visible.Right, visible.Bottom);
+        for (int r = Math.Max(0, r0); r <= Math.Min(grid.Rows - 1, r1); r++)
+        {
+            for (int c = Math.Max(0, c0); c <= Math.Min(grid.Columns - 1, c1); c++)
+            {
+                if (!grid.IsBlocked(c, r)) continue;
+                var p = Camera.WorldToScreen(new Vector2(c * grid.CellSize, r * grid.CellSize));
+                canvas.FillRectangle(p.X, p.Y, cell - 0.5f, cell - 0.5f);
+            }
+        }
+
+        canvas.FillColor = Color.FromRgba(246, 227, 174, 220);
+        foreach (var gate in world.Gates.Values)
+        {
+            var p = Camera.WorldToScreen(gate);
+            canvas.FillEllipse(p.X - 4, p.Y - 4, 8, 8);
+        }
+
+        var path = session.CurrentPath;
+        if (path.Count > 1)
+        {
+            canvas.StrokeColor = Colors.White;
+            canvas.StrokeSize = 2;
+            for (int i = 1; i < path.Count; i++)
+            {
+                var a = Camera.WorldToScreen(path[i - 1]);
+                var b = Camera.WorldToScreen(path[i]);
+                canvas.DrawLine(a.X, a.Y, b.X, b.Y);
+            }
+        }
+    }
+}

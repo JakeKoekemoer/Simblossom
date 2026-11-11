@@ -26,7 +26,9 @@ public static class MauiProgram
 #endif
 
         // Art: the catalog reads the package, the cache keeps bitmaps of whatever has been drawn.
-        builder.Services.AddSingleton<IAssetSource, PackageAssetSource>();
+        builder.Services.AddSingleton<PackageAssetSource>();
+        builder.Services.AddSingleton<IAssetSource>(sp => sp.GetRequiredService<PackageAssetSource>());
+        builder.Services.AddSingleton<Services.GameServices>();
         builder.Services.AddSingleton(sp =>
         {
             var catalog = AssetCatalog.Load(sp.GetRequiredService<IAssetSource>());

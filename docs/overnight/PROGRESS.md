@@ -66,13 +66,13 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 4.3 | Movement: nav grid, A*, walking | done | d09b4f7 | 618/618 | All 84 targets reachable through the gates. The debug nav overlay is drawn with the farm screen (P5.1) |
 | 4.4 | Targets and hit-testing | done | 215716c | 644/644 |  |
 | 4.5 | ContentLoader, SaveRepository, migrations | done | a5ef27c | 680/680 | Includes the save-JSON golden master. ContentLoader arrived in P3.3; the farm layout loader in P4.3 |
-| 4.6 | Integration tests | done | (pending) | 689/689 | Market-day and upgrade integration tests are added with those systems (P7, P8) |
+| 4.6 | Integration tests | done | 3e5e56d | 689/689 | Market-day and upgrade integration tests are added with those systems (P7, P8) |
 | 4.E | Emulator check: app still launches | | | | |
 
 ## Phase 5 — The farm screen
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 5.1 | FarmCanvasView + FarmDrawable | | | | |
+| 5.1 | FarmCanvasView + FarmDrawable | done | (pending) | 709/709 | Committed together with 5.3. Looked at P5-farm-first, P5-farm-zoom1, P5-farm-walking |
 | 5.2 | Camera, zoom, overview map | | | | |
 | 5.3 | The farmer (DollRenderer, walk, sit) | | | | |
 | 5.4 | Tap → walk → arrive → cards | | | | |

@@ -166,14 +166,14 @@ public static class NightRunner
         else if (report.ReadyInTheMorning > 0)
             rows.Add(new MorningRow("ui/icons/basket", Plural(report.ReadyInTheMorning, "crop is", "crops are") + " waiting to be picked.", "farm"));
         if (report.Grew - report.BecameReady.Count > 0)
-            rows.Add(new MorningRow("ui/icons/leaf", Plural(report.Grew - report.BecameReady.Count, "crop", "crops") + " grew in the night.", "farm"));
+            rows.Add(new MorningRow("ui/icons/seeds", Plural(report.Grew - report.BecameReady.Count, "crop", "crops") + " grew in the night.", "farm"));
         if (report.NeedWaterInTheMorning > 0)
-            rows.Add(new MorningRow("ui/icons/can", Plural(report.NeedWaterInTheMorning, "plot needs", "plots need") + " water.", "farm"));
+            rows.Add(new MorningRow("ui/icons/watering_can", Plural(report.NeedWaterInTheMorning, "plot needs", "plots need") + " water.", "farm"));
         if (report.Nibbled.Count > 0)
-            rows.Add(new MorningRow("ui/icons/rabbit", $"Rabbits nibbled {Plural(report.Nibbled.Count, "crop", "crops")}. A rail fence keeps them out.", "field"));
+            rows.Add(new MorningRow("props/hedge_bush", $"Rabbits nibbled {Plural(report.Nibbled.Count, "crop", "crops")}. A rail fence keeps them out.", "field"));
         rows.AddRange(report.ExtraRows);
-        if (state.Date.IsMarketDay) rows.Add(new MorningRow("ui/icons/stall", "It's market day in the village.", "market"));
-        if (rows.Count == 0) rows.Add(new MorningRow("ui/icons/sun", "A quiet night. The farm is as you left it.", ""));
+        if (state.Date.IsMarketDay) rows.Add(new MorningRow("ui/icons/market", "It's market day in the village.", "market"));
+        if (rows.Count == 0) rows.Add(new MorningRow("ui/icons/sunny", "A quiet night. The farm is as you left it.", ""));
 
         return new MorningSummary(state.Date.ToLongText(), state.Forecast.Today.ToWords(), rows);
     }

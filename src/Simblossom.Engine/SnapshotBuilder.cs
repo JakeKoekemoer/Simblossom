@@ -40,8 +40,8 @@ public static class SnapshotBuilder
     public static string WeatherIcon(DayWeather weather) => weather.Kind switch
     {
         WeatherKind.Rain => "ui/icons/rain",
-        WeatherKind.Cloudy => "ui/icons/cloud",
-        _ => "ui/icons/sun",
+        WeatherKind.Cloudy => "ui/icons/cloudy",
+        _ => "ui/icons/sunny",
     };
 
     private static HudSnapshot BuildHud(GameSession session)

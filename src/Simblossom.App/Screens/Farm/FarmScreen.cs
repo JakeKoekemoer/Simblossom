@@ -1,0 +1,162 @@
+using System.Numerics;
+using Simblossom.App.Debugging;
+using Simblossom.App.Services;
+using Simblossom.App.World;
+using Simblossom.Contracts;
+using Simblossom.Engine;
+using Simblossom.Rendering.Assets;
+using Simblossom.Rendering.Cache;
+
+namespace Simblossom.App.Screens.Farm;
+
+/// <summary>
+/// The home screen: the farm you drag and zoom, with the HUD at the edges (Appendix D "Farm").
+/// The view turns touches into commands; every rule lives in the Engine and Domain.
+/// </summary>
+public sealed partial class FarmScreen : Grid
+{
+    private readonly GameServices _game;
+    private GameSession? _session;
+
+    public FarmScreen(GameServices game, AssetCatalog catalog, BitmapCache cache)
+    {
+        _game = game;
+        SafeAreaEdges = SafeAreaEdges.None;
+        Canvas =new FarmCanvasView(catalog, cache, game.Layout) { AutomationId = "farm.canvas" };
+        Children.Add(Canvas);
+
+        Canvas.WorldTapped += OnWorldTapped;
+        BuildHud();
+        game.SessionChanged += () => Attach(game.Session);
+        Attach(game.Session);
+    }
+
+    public FarmCanvasView Canvas { get; }
+
+    private void Attach(GameSession? session)
+    {
+        if (_session is not null) _session.EventRaised -= OnGameEvent;
+        _session = session;
+        Canvas.Attach(session);
+        if (session is not null) session.EventRaised += OnGameEvent;
+        RefreshHud();
+    }
+
+    /// <summary>A tap on the world: walk to what was tapped; its card opens on arrival (Appendix D2).</summary>
+    private void OnWorldTapped(Vector2 world, WorldTarget? target)
+    {
+        if (_session is null) return;
+        if (target is null)
+        {
+            CloseCards();
+            _session.Execute(new WalkToPoint(world.X, world.Y));
+        }
+        else
+        {
+            if (target.Id.Kind == TargetId.Plot) SelectPlot(target.Id.Key);
+            _session.Execute(new WalkTo(target.Id));
+        }
+        Canvas.Wake();
+    }
+
+    private void OnGameEvent(IGameEvent e)
+    {
+        switch (e)
+        {
+            case Arrived arrived:
+                OnArrived(arrived.Target);
+                break;
+            case ToastEvent toast:
+                ShowToast(toast.Text);
+                break;
+            case ErrorEvent error:
+                ShowToast(error.Text);
+                break;
+        }
+        RefreshHud();
+        Canvas.Wake();
+    }
+
+    /// <summary>Debug set-up commands for the farm (Debug builds only reach here).</summary>
+    public void OnDebugCommand(string[] words)
+    {
+        if (_session is null) return;
+        switch (words[0])
+        {
+            case "zoom" when words.Length > 1 && int.TryParse(words[1], out int step):
+                while (Canvas.Camera.ZoomIndex < step - 1) Canvas.ZoomIn();
+                while (Canvas.Camera.ZoomIndex > step - 1) Canvas.ZoomOut();
+                break;
+            case "nav":
+                Canvas.Scene.ShowNavOverlay = words.Length < 2 || words[1] != "off";
+                break;
+            case "look" when words.Length > 2 && float.TryParse(words[1], out float x) && float.TryParse(words[2], out float y):
+                Canvas.JumpTo(new Vector2(x, y));
+                break;
+            case "teleport" when words.Length > 1:
+            {
+                var stand = _session.World?.StandPoint(TargetId.Parse(words[1]), _session.State);
+                if (stand is not null) _session.PlaceFarmer(stand.Value.X, stand.Value.Y);
+                Canvas.JumpTo(new Vector2(_session.Farmer.X, _session.Farmer.Y));
+                break;
+            }
+            case "walk" when words.Length > 1:
+                _session.Execute(new WalkTo(TargetId.Parse(words[1])));
+                break;
+            case "coins" when words.Length > 1 && int.TryParse(words[1], out int coins):
+                _session.State.Wallet.Coins = coins;
+                _session.Touch();
+                break;
+            case "item" when words.Length > 2 && int.TryParse(words[2], out int n):
+                Simblossom.Domain.Inventory.InventoryService.Add(_session.State.Inventory, words[1], Simblossom.Domain.Content.Quality.Standard, n);
+                _session.Touch();
+                break;
+            case "seeds" when words.Length > 2 && int.TryParse(words[2], out int seeds):
+                Simblossom.Domain.Inventory.InventoryService.AddSeeds(_session.State.Inventory, words[1], seeds);
+                _session.Touch();
+                break;
+            case "day" when words.Length > 1 && int.TryParse(words[1], out int days):
+                for (int i = 0; i < days; i++) _session.Execute(new Sleep());
+                break;
+            case "level" when words.Length > 2 && int.TryParse(words[2], out int level):
+                _session.State.BuildingLevels[words[1]] = level;
+                _session.Touch();
+                break;
+            case "fence" when words.Length > 2 && int.TryParse(words[2], out int fence):
+                if (_session.State.Fields.TryGetValue(words[1], out var field)) field.FenceLevel = Math.Clamp(fence, 1, 5);
+                _session.World?.Rebuild(_session.State);
+                _session.Touch();
+                break;
+            case "grow":
+                foreach (var (_, plot) in _session.State.AllPlots())
+                    if (plot.Crop is not null) plot.Crop.Progress = _game.Content.Crop(plot.Crop.CropId).GrowthDays;
+                _session.Touch();
+                break;
+            case "stamina" when words.Length > 1 && int.TryParse(words[1], out int stamina):
+                _session.State.Player.Stamina.Current = stamina;
+                _session.Touch();
+                break;
+            case "probe":
+                ReportProbe();
+                break;
+        }
+        RefreshHud();
+        Canvas.Wake();
+    }
+
+    /// <summary>Writes the farm's controls and world targets to logcat for the UI scripts (device pixels).</summary>
+    public void ReportProbe()
+    {
+        UiProbe.Screen("farm", OpenPanels());
+        double density = DeviceDisplay.MainDisplayInfo.Density;
+        ReportControls(density);
+        if (_session is null) return;
+        foreach (var target in _session.Targets)
+        {
+            var a = Canvas.Camera.WorldToScreen(new Vector2(target.Bounds.X, target.Bounds.Y));
+            var b = Canvas.Camera.WorldToScreen(new Vector2(target.Bounds.Right, target.Bounds.Bottom));
+            if (b.X < 0 || b.Y < 0 || a.X > Canvas.Width || a.Y > Canvas.Height) continue;
+            UiProbe.Control($"farm.world.{target.Id}", a.X * density, a.Y * density, (b.X - a.X) * density, (b.Y - a.Y) * density, true, target.Label);
+        }
+    }
+}
