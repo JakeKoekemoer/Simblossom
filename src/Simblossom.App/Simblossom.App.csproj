@@ -28,6 +28,9 @@
               ForegroundFile="..\..\assets\brand\app_icon_foreground.svg" />
     <MauiSplashScreen Include="..\..\assets\brand\logo.svg" Link="Resources\Splash\splash_logo.svg" Color="#F7EEDB" BaseSize="338,80" />
 
+    <!-- The logo as a bitmap for the boot page (everything else is drawn by our renderer). -->
+    <MauiImage Include="..\..\assets\brand\logo.svg" Link="Resources\Images\brand_logo.svg" BaseSize="338,80" />
+
     <!-- Every design asset ships inside the package under assets/… and is drawn by our own SVG renderer. -->
     <MauiAsset Include="..\..\assets\**\*.svg;..\..\assets\**\*.webp;..\..\assets\asset-manifest.json"
                LogicalName="assets/%(RecursiveDir)%(Filename)%(Extension)" Link="Resources\Raw\assets\%(RecursiveDir)%(Filename)%(Extension)" />

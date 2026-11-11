@@ -24,8 +24,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 1.1 | global.json, Directory.Build.props, Directory.Packages.props, .editorconfig | done | f5aeec2 | – | |
-| 1.2 | Projects, references, solution, App csproj, asset/font links | done | see `git log --grep "^P1.2"` | – | MAUI + central package management needs an explicit `Microsoft.Maui.Controls` reference |
-| 1.3 | MainActivity, MauiProgram, logo page | | | | |
+| 1.2 | Projects, references, solution, App csproj, asset/font links | done | 94d396f | – | MAUI + central package management needs an explicit `Microsoft.Maui.Controls` reference |
+| 1.3 | MainActivity, MauiProgram, logo page | done | (next row's commit lists it) | – | |
 | 1.4 | Test projects + architecture test | | | | |
 | 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | | | | |
 | 1.6 | README, v2 spec in docs/reference | | | | |
