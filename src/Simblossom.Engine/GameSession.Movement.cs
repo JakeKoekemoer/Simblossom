@@ -34,6 +34,30 @@ public sealed partial class GameSession
         World = new FarmWorld(layout, State);
     }
 
+    private List<WorldTarget>? _targets;
+    private long _targetsVersion = -1;
+
+    /// <summary>Tappable targets added by later systems (debris, sparkles, built objects).</summary>
+    public Func<IEnumerable<WorldTarget>>? ExtraTargets { get; set; }
+
+    /// <summary>What can be tapped on the farm right now, in draw order. Rebuilt when the state changes.</summary>
+    public IReadOnlyList<WorldTarget> Targets
+    {
+        get
+        {
+            if (World is null) return [];
+            if (_targets is null || _targetsVersion != _version)
+            {
+                _targets = TargetBuilder.Build(World.Layout, State, ExtraTargets?.Invoke());
+                _targetsVersion = _version;
+            }
+            return _targets;
+        }
+    }
+
+    /// <summary>The top-most target under a world point, or null for open ground.</summary>
+    public WorldTarget? TargetAt(float worldX, float worldY) => HitTest.Pick(Targets, worldX, worldY);
+
     private Vector2 Position => new(State.Player.X, State.Player.Y);
 
     /// <summary>Is the farmer standing where this target is used from?</summary>
