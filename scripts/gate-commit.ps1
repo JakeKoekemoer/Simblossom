@@ -1,14 +1,20 @@
-﻿# The gate before every commit (SPEC Â§5.0 rule 4): build Debug, run all tests, and only then commit.
+﻿# The gate before every commit (SPEC 5.0 rule 4): build Debug, run all tests, and only then commit.
 # The message file may contain {TESTS}; it is replaced with "<passed>/<total>".
-#   .\scripts\gate-commit.ps1 -MessageFile <path>      build + test + commit
-#   .\scripts\gate-commit.ps1                          build + test only
+#   .\scripts\gate-commit.ps1 -MessageFile <path> -Step 3.2 -Notes "..."   build + test + PROGRESS row + commit
+#   .\scripts\gate-commit.ps1                                               build + test only
+# Files are read and written with System.IO.File (UTF-8, no BOM). Never use Get-Content/Set-Content on repo
+# text here: Windows PowerShell 5.1 would re-encode the non-ASCII characters.
 param(
     [string]$MessageFile,
+    [string]$Step,
+    [string]$Notes = '',
+    [string]$Status = 'done',
     [switch]$SkipBuild
 )
 $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
+$utf8 = New-Object System.Text.UTF8Encoding($false)
 
 if (-not $SkipBuild) {
     $build = & dotnet build Simblossom.sln -c Debug -v q -nologo 2>&1
@@ -40,14 +46,36 @@ if ($hasTests) {
 $summary = if ($hasTests) { "$passed/$total" } else { 'not run: no test projects yet' }
 Write-Host "Tests: $summary"
 
+if ($Step) {
+    # PROGRESS.md: the previous step's "(pending)" becomes its commit hash; this step's row is marked,
+    # and its own hash is filled in by the next commit.
+    $progress = Join-Path $root 'docs\overnight\PROGRESS.md'
+    $text = [System.IO.File]::ReadAllText($progress)
+    $head = (& git rev-parse --short HEAD).Trim()
+    $text = $text.Replace('(pending)', $head)
+    $pattern = '(?m)^\| ' + [regex]::Escape($Step) + ' \| ([^|]*) \|.*$'
+    $tests = if ($hasTests) { $summary } else { '-' }
+    $row = [regex]::Match($text, $pattern)
+    if ($row.Success) {
+        $what = $row.Groups[1].Value.Trim()
+        $newRow = "| $Step | $what | $Status | (pending) | $tests | $Notes |"
+        $text = $text.Substring(0, $row.Index) + $newRow + $text.Substring($row.Index + $row.Length).TrimStart("`r")
+        # keep the line ending that followed the old row
+        if ($row.Value.EndsWith("`r")) { $text = $text.Substring(0, $row.Index + $newRow.Length) + "`r" + $text.Substring($row.Index + $newRow.Length) }
+    } else {
+        Write-Host "PROGRESS.md has no row for step $Step" -ForegroundColor Yellow
+    }
+    [System.IO.File]::WriteAllText($progress, $text, $utf8)
+}
+
 if ($MessageFile) {
-    $msg = (Get-Content -Raw $MessageFile).Replace('{TESTS}', $summary)
+    $msg = [System.IO.File]::ReadAllText($MessageFile).Replace('{TESTS}', $summary)
     $tmp = Join-Path $env:TEMP "sb-commit-$PID.txt"
-    [System.IO.File]::WriteAllText($tmp, $msg, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($tmp, $msg, $utf8)
     & git add -A 2>$null
     & git commit -q -F $tmp
-    Remove-Item $tmp -ErrorAction SilentlyContinue
     if ($LASTEXITCODE -ne 0) { Write-Host 'Commit failed (nothing to commit?)' -ForegroundColor Yellow }
+    Remove-Item $tmp -ErrorAction SilentlyContinue
     & git log --oneline -1
     & git status --short
 }

@@ -1,52 +1,52 @@
-﻿# Simblossom â€” overnight progress
+# Simblossom — overnight progress
 
 ## Summary
 _Run in progress. Started 11 Nov 2026. This summary is rewritten at the end (P13.2)._
 
-- **Done:** Phases 0–2.
-- **Not done:** Phases 1â€“13.
+- **Done:** Phases 0�2.
+- **Not done:** Phases 1–13.
 - **Tests:** 144 passing.
-- **Top blockers:** computer use for the emulator window was not granted â†’ adb only (BLOCKERS B1).
+- **Top blockers:** computer use for the emulator window was not granted → adb only (BLOCKERS B1).
 
-Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `docs/BLOCKERS.md`) Â· blank = not started.
+Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/BLOCKERS.md`) · blank = not started.
 
-## Phase 0 â€” Pre-flight and permissions
+## Phase 0 — Pre-flight and permissions
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 0.1 | Read rules; create overnight docs | done | (P0) | â€“ | |
-| 0.2 | Tool check; `scripts/env.ps1` | done | (P0) | â€“ | .NET 10.0.403; workloads android 36.1.118 + maui-windows; SDK in `C:\Program Files (x86)\Android\android-sdk`; AVD `pixel_7_-_api_36_0` |
-| 0.3 | Boot emulator, unlock | done | (P0) | â€“ | `emulator-5554` |
-| 0.4 | Computer-use request | done | (P0) | â€“ | Prompt shown; **not granted** â†’ adb only |
+| 0.1 | Read rules; create overnight docs | done | (P0) | – | |
+| 0.2 | Tool check; `scripts/env.ps1` | done | (P0) | – | .NET 10.0.403; workloads android 36.1.118 + maui-windows; SDK in `C:\Program Files (x86)\Android\android-sdk`; AVD `pixel_7_-_api_36_0` |
+| 0.3 | Boot emulator, unlock | done | (P0) | – | `emulator-5554` |
+| 0.4 | Computer-use request | done | (P0) | – | Prompt shown; **not granted** → adb only |
 | 0.5 | Commit hand-off pack | done | 070439e | not run | |
-| 0.6 | Report to owner | done | (P0) | â€“ | |
+| 0.6 | Report to owner | done | (P0) | – | |
 
-## Phase 1 â€” Solution skeleton and build gate
+## Phase 1 — Solution skeleton and build gate
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 1.1 | global.json, Directory.Build.props, Directory.Packages.props, .editorconfig | done | f5aeec2 | â€“ | |
-| 1.2 | Projects, references, solution, App csproj, asset/font links | done | 94d396f | â€“ | MAUI + central package management needs an explicit `Microsoft.Maui.Controls` reference |
-| 1.3 | MainActivity, MauiProgram, logo page | done | 34c1453 | â€“ | |
+| 1.1 | global.json, Directory.Build.props, Directory.Packages.props, .editorconfig | done | f5aeec2 | – | |
+| 1.2 | Projects, references, solution, App csproj, asset/font links | done | 94d396f | – | MAUI + central package management needs an explicit `Microsoft.Maui.Controls` reference |
+| 1.3 | MainActivity, MauiProgram, logo page | done | 34c1453 | – | |
 | 1.4 | Test projects + architecture test | done | 5e70a65 | 10/10 | |
 | 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | done | cb54d8c | 10/10 | Debug APK embeds its assemblies so plain `adb install` works |
 | 1.6 | README, v2 spec in docs/reference | done | e71198a | 10/10 | |
 | 1.E | Emulator check: logo screen | done | cb54d8c | 10/10 | `screens/P1-logo.png`: logo + tagline on parchment, fonts load. Status-bar icons are white on parchment (fix with safe areas in P6.1) |
 
-## Phase 2 â€” Asset pipeline and SVG renderer
+## Phase 2 — Asset pipeline and SVG renderer
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 2.1 | Path tokenizer/parser, arc â†’ cubic | | | | |
-| 2.2 | SvgParser â†’ SvgDocument; parse report over all assets | | | | |
+| 2.1 | Path tokenizer/parser, arc → cubic | done | bd6d6d1 | 34/34 | |
+| 2.2 | SvgParser → SvgDocument; parse report over all assets | done | cff46c4 | 76/76 | All 343 SVGs: zero unknown elements/attributes, zero errors |
 | 2.3 | DrawList + SvgPainter | done | c29851c | 97/97 | |
 | 2.4 | IBitmapFactory, AndroidBitmapFactory, BitmapCache, MapTiles | done | f1f607c | 127/127 | |
 | 2.5 | AssetCatalog + FallbackArt | done | 23d863a | 143/143 | No asset needs fallback art |
 | 2.6 | Debug asset gallery | done | b263a93 | 143/143 | Looked at 5 screenshots: art matches the design, 0 fallbacks. Fixed a double-scale bug found on the emulator |
-| 2.7 | Performance gate (map tiles) | done | a6dcca5 | 144/144 | Cached redraw 1.1–3.8 ms avg (gate 8 ms): no fallback needed. See PERFORMANCE.md |
+| 2.7 | Performance gate (map tiles) | done | a6dcca5 | 144/144 | Cached redraw 1.1 to 3.8 ms avg (gate 8 ms): no fallback needed. See PERFORMANCE.md |
 | 2.E | Emulator check: gallery | done | b263a93 | 144/144 | `screens/P2-gallery-*.png`, `P2-asset-farm-map.png`, `P2-mapperf.png` looked at |
 
-## Phase 3 â€” Domain core
+## Phase 3 — Domain core
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 3.1 | Pcg32 + named streams | | | | |
+| 3.1 | Pcg32 + named streams | done | 61cbe5e | 164/164 | Matches the pcg32 reference vector |
 | 3.2 | Calendar, WeatherService | | | | |
 | 3.3 | Content model + JSON (crops, fences, items), ContentValidator | | | | |
 | 3.4 | Plot state machine | | | | |
@@ -58,7 +58,7 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 3.10 | PricingService, transactions | | | | |
 | 3.E | Emulator check: app still launches | | | | |
 
-## Phase 4 â€” Engine and saving
+## Phase 4 — Engine and saving
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 4.1 | GameSession, commands, events, snapshots | | | | |
@@ -69,19 +69,19 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 4.6 | Integration tests | | | | |
 | 4.E | Emulator check: app still launches | | | | |
 
-## Phase 5 â€” The farm screen
+## Phase 5 — The farm screen
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 5.1 | FarmCanvasView + FarmDrawable | | | | |
 | 5.2 | Camera, zoom, overview map | | | | |
 | 5.3 | The farmer (DollRenderer, walk, sit) | | | | |
-| 5.4 | Tap â†’ walk â†’ arrive â†’ cards | | | | |
+| 5.4 | Tap → walk → arrive → cards | | | | |
 | 5.5 | HUD | | | | |
 | 5.6 | Effects | | | | |
 | 5.7 | Stamina flow | | | | |
 | 5.E | Emulator check: farm loop by tapping | | | | |
 
-## Phase 6 â€” Shell, start, day cycle and personal screens
+## Phase 6 — Shell, start, day cycle and personal screens
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 6.1 | ScreenHost, panels, back, toasts, styles, UiProbe, DebugReceiver | | | | |
@@ -91,7 +91,7 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 6.5 | Menu, Settings | | | | |
 | 6.E | Emulator check: all rows of these screens | | | | |
 
-## Phase 7 â€” Village, store and market
+## Phase 7 — Village, store and market
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 7.1 | Village map | | | | |
@@ -101,7 +101,7 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 7.5 | Resident chat, schedules, gifts, friendship | | | | |
 | 7.E | Emulator check: weekday sale, Saturday market | | | | |
 
-## Phase 8 â€” Building, crafting and animals
+## Phase 8 — Building, crafting and animals
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 8.1 | Buildings & upgrades, ConstructionService | | | | |
@@ -111,10 +111,10 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 8.5 | Workshop, tool levels, compost bay | | | | |
 | 8.6 | Kitchen, mill | | | | |
 | 8.7 | Animals, bees, orchard, farmhand | | | | |
-| 8.8 | CafÃ© restoration | | | | |
+| 8.8 | Café restoration | | | | |
 | 8.E | Emulator check | | | | |
 
-## Phase 9 â€” Story system and first chapters
+## Phase 9 — Story system and first chapters
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 9.1 | Story model, ObjectiveEvaluator, StoryRunner | | | | |
@@ -122,10 +122,10 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 9.3 | Journal | | | | |
 | 9.4 | Order slips, order box, Deliver screen | | | | |
 | 9.5 | Intro storybook | | | | |
-| 9.6 | Prologue, Chapters 1â€“2 content | | | | |
-| 9.E | Emulator check: New farm â†’ end of Chapter 2 | | | | |
+| 9.6 | Prologue, Chapters 1–2 content | | | | |
+| 9.E | Emulator check: New farm → end of Chapter 2 | | | | |
 
-## Phase 10 â€” Chapters 3â€“5, finale, endings, post-game
+## Phase 10 — Chapters 3–5, finale, endings, post-game
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 10.1 | Chapter 3 | | | | |
@@ -135,14 +135,14 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 10.5 | Everyday lines, birthdays, thank-yous | | | | |
 | 10.E | Emulator check: each chapter, both endings | | | | |
 
-## Phase 11 â€” Audio
+## Phase 11 — Audio
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 11.1 | Port PopBlocks audio engine + tests | | | | |
 | 11.2 | Profiles, SFX, hooks, ducking, settings | | | | |
 | 11.E | Emulator check: audio output started | | | | |
 
-## Phase 12 â€” Accessibility, backup, performance, release
+## Phase 12 — Accessibility, backup, performance, release
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 12.1 | Accessibility options live | | | | |
@@ -151,11 +151,11 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 12.4 | Release build, no-INTERNET check, dependency list | | | | |
 | 12.E | Emulator check | | | | |
 
-## Phase 13 â€” Full UI sweep, fixes and hand-over
+## Phase 13 — Full UI sweep, fixes and hand-over
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 13.1 | controls.json complete; Invoke-UiSweep; fixes | | | | |
-| 13.2 | Appendix F Â§F6; PROGRESS summary | | | | |
+| 13.2 | Appendix F §F6; PROGRESS summary | | | | |
 | 13.3 | Final docs pass | | | | |
 
 ## Unfinished

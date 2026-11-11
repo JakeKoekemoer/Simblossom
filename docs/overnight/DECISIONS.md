@@ -11,3 +11,4 @@
 | 7 | P2.2 | The parser also accepts S/T path commands, skew/matrix transforms, rgb() colours, fill-rule and percentages, though the assets don't use them. | Authored art (E5) may; unknown things are still counted, never silently dropped. |
 | 8 | P2.6 | The painter places art with canvas Translate + Scale, not ICanvas.ConcatenateTransform. | On Android (MAUI 10.0.110) ConcatenateTransform applied the scale twice; seen in the first gallery screenshot. It is kept only for matrices with rotation or skew, which placement never uses. |
 | 9 | P2.6 | Debug commands (DebugReceiver, DebugCommandBus) and a minimal UiProbe arrive now instead of P6.1. | The gallery and the P2.7 timing run need adb control; P6.1 extends them. |
+| 10 | P3.1 | Scripts read and write repo text with System.IO.File (UTF-8, no BOM), never Get-Content/Set-Content. | Windows PowerShell 5.1 re-encoded non-ASCII characters in PROGRESS.md; found and repaired in the same step. |
