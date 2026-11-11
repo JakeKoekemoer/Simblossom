@@ -54,8 +54,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 3.6 | GrowthService | done | 4fb4646 | 339/339 |  |
 | 3.7 | SoilService, QualityService, YieldService, nibbling | done | 9bea4f8 | 407/407 |  |
 | 3.8 | InventoryService | done | 5528495 | 438/438 |  |
-| 3.9 | StaminaService | done | (pending) | 467/467 |  |
-| 3.10 | PricingService, transactions | | | | |
+| 3.9 | StaminaService | done | cbe2da9 | 467/467 |  |
+| 3.10 | PricingService, transactions | done | (pending) | 513/513 |  |
 | 3.E | Emulator check: app still launches | | | | |
 
 ## Phase 4 — Engine and saving

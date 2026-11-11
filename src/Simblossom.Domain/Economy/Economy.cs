@@ -1,0 +1,165 @@
+using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Content;
+using Simblossom.Domain.Farming;
+using Simblossom.Domain.Inventory;
+
+namespace Simblossom.Domain.Economy;
+
+public enum PriceSetting
+{
+    Low,
+    Fair,
+    High,
+}
+
+/// <summary>The player's coins. Whole numbers only.</summary>
+public sealed class Wallet(int coins)
+{
+    public int Coins { get; set; } = coins;
+}
+
+/// <summary>
+/// Prices (Appendix B7, B9, B10). Percentages are applied in one go and rounded half away from zero at the very
+/// end, never in the middle of a calculation.
+/// </summary>
+public static class PricingService
+{
+    /// <summary>What the store pays for one item: wholesale × quality, +10% once the store has its produce annex.</summary>
+    public static int Wholesale(ItemDef item, Quality quality, int storeLevel, GameContent content)
+    {
+        var p = content.Pricing;
+        int annex = storeLevel >= p.AnnexStoreLevel ? 100 + p.AnnexBonusPercent : 100;
+        return RoundDivide((long)item.Wholesale * p.QualityPercent(quality) * annex, 100 * 100);
+    }
+
+    /// <summary>What a market visitor pays for one item: market base × quality × the stall's price setting.</summary>
+    public static int Market(ItemDef item, Quality quality, PriceSetting setting, GameContent content)
+    {
+        var p = content.Pricing;
+        return RoundDivide((long)item.Market * p.QualityPercent(quality) * SettingPercent(setting, p), 100 * 100);
+    }
+
+    public static int SettingPercent(PriceSetting setting, PricingRules p) => setting switch
+    {
+        PriceSetting.Low => p.LowPricePercent,
+        PriceSetting.High => p.HighPricePercent,
+        _ => p.FairPricePercent,
+    };
+
+    /// <summary>Whole-number division, rounding halves away from zero.</summary>
+    public static int RoundDivide(long numerator, long denominator)
+    {
+        long half = denominator / 2;
+        return (int)(numerator >= 0 ? (numerator + half) / denominator : (numerator - half) / denominator);
+    }
+}
+
+/// <summary>One line of the store basket: seeds of a crop, or a store item.</summary>
+public readonly record struct BasketLine(string Id, bool IsSeed, int Quantity);
+
+/// <summary>What the store has on its shelves today (Appendix B9).</summary>
+public static class StoreCatalog
+{
+    /// <summary>Seeds for crops that are in season and that this store level stocks.</summary>
+    public static IReadOnlyList<CropDef> Seeds(Season season, int storeLevel, GameContent content) =>
+        content.Crops.Values
+            .Where(c => c.InSeason(season) && c.StoreLevel <= storeLevel)
+            .OrderBy(c => c.SeedCost).ThenBy(c => c.Id, StringComparer.Ordinal)
+            .ToList();
+
+    public static IReadOnlyList<ItemDef> Goods(int storeLevel, GameContent content) =>
+        content.Items.Values
+            .Where(i => i.SoldByStore && i.StoreLevel <= storeLevel)
+            .OrderBy(i => i.Kind).ThenBy(i => i.BuyPrice).ThenBy(i => i.Id, StringComparer.Ordinal)
+            .ToList();
+
+    /// <summary>The price of one unit of a basket line, or null when the store does not sell it today.</summary>
+    public static int? UnitPrice(BasketLine line, Season season, int storeLevel, GameContent content, IReadOnlyDictionary<string, int>? priceOverrides = null)
+    {
+        if (line.IsSeed)
+        {
+            return content.Crops.TryGetValue(line.Id, out var crop) && crop.InSeason(season) && crop.StoreLevel <= storeLevel
+                ? crop.SeedCost
+                : null;
+        }
+
+        if (!content.Items.TryGetValue(line.Id, out var item) || !item.SoldByStore || item.StoreLevel > storeLevel) return null;
+        return priceOverrides is not null && priceOverrides.TryGetValue(item.Id, out int price) ? price : item.BuyPrice;
+    }
+}
+
+public readonly record struct SaleOutcome(ActionResult Result, int Coins, int Quantity);
+
+/// <summary>Buying and selling at the store counter. Money is whole numbers; a refusal always says why.</summary>
+public static class TransactionService
+{
+    public const string WeekendSelling = "The store buys produce on weekdays";
+    public const string EmptyBasket = "Your basket is empty.";
+    public const string NotForSale = "The store doesn't buy that.";
+
+    public static int BasketTotal(IReadOnlyList<BasketLine> basket, Season season, int storeLevel, GameContent content, IReadOnlyDictionary<string, int>? priceOverrides = null)
+    {
+        int total = 0;
+        foreach (var line in basket)
+            total += (StoreCatalog.UnitPrice(line, season, storeLevel, content, priceOverrides) ?? 0) * line.Quantity;
+        return total;
+    }
+
+    /// <summary>"Buy for N": all or nothing. Seeds go to the seed pouch; goods to the satchel, overflowing to the shed.</summary>
+    public static ActionResult Buy(Wallet wallet, PlayerInventory inventory, IReadOnlyList<BasketLine> basket, Season season,
+        int storeLevel, GameContent content, IReadOnlyDictionary<string, int>? priceOverrides = null)
+    {
+        if (basket.Count == 0 || basket.All(l => l.Quantity <= 0)) return ActionResult.Refused(EmptyBasket);
+
+        int total = 0, spaces = 0;
+        foreach (var line in basket)
+        {
+            if (line.Quantity <= 0) continue;
+            int? price = StoreCatalog.UnitPrice(line, season, storeLevel, content, priceOverrides);
+            if (price is null) return ActionResult.Refused("The store doesn't have that today.");
+            total += price.Value * line.Quantity;
+            if (!line.IsSeed) spaces += line.Quantity;
+        }
+
+        if (total > wallet.Coins) return ActionResult.Refused($"You need {total - wallet.Coins} more coins.");
+        if (spaces > inventory.Satchel.Free + inventory.Storage.Free) return ActionResult.Refused(InventoryService.BothFull);
+
+        string? note = null;
+        foreach (var line in basket)
+        {
+            if (line.Quantity <= 0) continue;
+            if (line.IsSeed) InventoryService.AddSeeds(inventory, line.Id, line.Quantity);
+            else note = InventoryService.Add(inventory, line.Id, Quality.Standard, line.Quantity).Result.Note ?? note;
+        }
+        wallet.Coins -= total;
+        return note is null ? ActionResult.Done : ActionResult.DoneWithNote(note);
+    }
+
+    /// <summary>What "Sell all · +N" would pay for a stack.</summary>
+    public static int SaleValue(ItemStack stack, int storeLevel, GameContent content) =>
+        PricingService.Wholesale(content.Item(stack.ItemId), stack.Quality, storeLevel, content) * stack.Quantity;
+
+    /// <summary>"Sell all" for one stack in the satchel. Weekdays only; no daily limit.</summary>
+    public static SaleOutcome SellStack(Wallet wallet, PlayerInventory inventory, string itemId, Quality quality, GameDate date,
+        int storeLevel, GameContent content)
+    {
+        if (!date.IsStoreBuyingDay) return new SaleOutcome(ActionResult.Refused(WeekendSelling), 0, 0);
+        if (!content.Items.TryGetValue(itemId, out var item) || !item.CanBeSold) return new SaleOutcome(ActionResult.Refused(NotForSale), 0, 0);
+
+        int quantity = inventory.Satchel.Count(itemId, quality);
+        if (quantity == 0) return new SaleOutcome(ActionResult.Refused("You have none of that in your satchel."), 0, 0);
+
+        int coins = SaleValue(new ItemStack(itemId, quality, quantity), storeLevel, content);
+        inventory.Satchel.Remove(itemId, quality, quantity);
+        wallet.Coins += coins;
+        return new SaleOutcome(ActionResult.Done, coins, quantity);
+    }
+
+    /// <summary>Pays a fixed cost (an upgrade, land, a build). Refused with the missing amount when short.</summary>
+    public static ActionResult Pay(Wallet wallet, int cost)
+    {
+        if (cost > wallet.Coins) return ActionResult.Refused($"You need {cost - wallet.Coins} more coins.");
+        wallet.Coins -= Math.Max(0, cost);
+        return ActionResult.Done;
+    }
+}
