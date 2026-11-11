@@ -1,0 +1,312 @@
+# Appendix B — Game rules, formulas and balance numbers
+
+Every number here goes into JSON content files under `src/Simblossom.App/Resources/Raw/content/` (SPEC §4.6), **not** into C# constants. The C# rules read them. Each rule below gets unit tests written **before** the code (TDD, SPEC §3.10). Where the approved design shows a number, it is used and marked **(DES)**. Everything else is chosen here and may be re-tuned later by editing JSON.
+
+Integers only for money ("coins"). Percentages are applied with `Math.Round(x, MidpointRounding.AwayFromZero)` at the end of a calculation, never in the middle.
+
+## B1. Starting state (new farm)
+
+| Item | Value |
+|---|---|
+| Date | Year 1, Spring, Day 1 (a Sunday) |
+| Coins | 150 |
+| Satchel | 12 Lettuce seeds, 6 Turnip seeds (gift from the shopkeeper, given in the Prologue) |
+| Tools | Watering can Lv1, Hoe Lv1, Harvest basket Lv1 |
+| Farmhouse | Lv1 Tumbledown shack |
+| Storage (tool shed) | Lv1 Leaky shed (60 spaces) |
+| Greenhouse | Lv1 Polytunnel (3 beds) — locked until Chapter 1 task "Patch the polytunnel" completes (costs nothing, it is a story beat) |
+| Chicken coop | Lv1 Hutch, 0 hens. First hen arrives in Chapter 2 (gift from the School cook). |
+| Market stall | Lv1 Trestle table (4 spaces) |
+| Home field | 16 plots, all overgrown (weeds), fence Lv1 Wild hedgerow |
+| Other fields | Not present. Home lots "north" and "road" are empty build lots. Parcels "east" (600), "west" (900), "south" (1500) are for sale **(DES)**. |
+| Debris | 8 debris spots (B11) start filled |
+| Village | Store Lv1 Struggling, Café Lv1 Closed up, Workshop Lv1 Disused, Mill Lv1 Derelict (locked to Ch3), Co-op depot Lv1 Abandoned (locked to Ch4), Bus stop Lv1 Sign post |
+| Pace | Chosen on New farm (Relaxed default) **(DES)** |
+| Stamina | 100 / 100 |
+
+## B2. Calendar and the night
+
+- 4 seasons in order Spring, Summer, Autumn, Winter; 28 days each; then the year number goes up.
+- Weekday of day *d* (1–28): `Sunday` when `(d-1) % 7 == 0`, then Monday, Tuesday… So Day 1, 8, 15, 22 are Sundays and Day 12 is a Thursday **(DES)**.
+- Store buys produce Monday–Friday. Seeds and goods can be bought every day.
+- Market opens Saturday and Sunday. The stall can be set up any day; "Open the stall" works once per market day.
+- The day ends only when the player confirms **Sleep** (End of day screen). No real-world clock is ever read by the simulation.
+
+**Night pipeline (in this exact order, deterministic):**
+1. **Growth** for every planted plot and bed (B5).
+2. **Water drain** (B4).
+3. **Nibbling** check (B6, fence Lv1 fields only, Classic pace only).
+4. **Animals and trees**: eggs, honey, apples (B13).
+5. **Jobs**: workshop jobs finish; compost bays turn scraps to compost; construction counters go down by 1 and buildings finish at 0 (B17).
+6. **Passive sales**: farm stand, egg stand, store produce annex (B9).
+7. **Story and orders**: evaluate objective triggers; deliver new order slips into the order box; queue morning notes (Appendix C).
+8. **Date** moves forward; on day 1 of a season, run the season change (B5.4) and the "harvest supper" (Farmhouse Lv9).
+9. **Weather** of the new day is taken from the forecast; if it is Rain, every outdoor plot's water becomes 100.
+10. **Morning jobs**: farmhand waters the Home field (Farmhouse Lv7); debris respawns on Mondays (B11); kitchen garden compost on Mondays (Farmhouse Lv5).
+11. **Stamina** set to max.
+12. **Save** (atomic, SPEC §3.8). Build the Morning summary from the events raised in steps 1–11.
+
+## B3. Crops (10)
+
+| Id | Name | Seasons | Seed cost | Growth days | Water/day | Yield | Base price | Wholesale | Market base | Regrow days | Sensitivity |
+|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---|
+| lettuce | Lettuce | Spring, Autumn | 10 (DES) | 4 (DES) | 25 (DES) | 2–3 | 12 (DES) | 11 (DES) | 14 (DES) | 0 | High |
+| potato | Potato | Spring, Autumn | 12 (DES) | 6 (DES) | 20 (DES) | 3–5 | 13 (DES) | 10 (DES) | 13 (DES) | 0 | Low |
+| strawberry | Strawberry | Spring, Summer | 30 (DES) | 8 (DES) | 25 (DES) | 2–3 (DES) | 28 (DES) | 24 (DES) | 32 (DES) | 4 (DES) | Medium |
+| sunflower | Sunflower | Spring, Summer | 24 (DES) | 9 (DES) | 20 (DES) | 1–2 | 38 (DES) | 32 | 44 (DES) | 0 | Low |
+| blueberry | Blueberry | Spring, Summer | 40 (DES) | 11 (DES) | 25 (DES) | 2–4 | 32 (DES) | 30 (DES) | 40 (DES) | 5 | Medium |
+| turnip | Turnip | Spring, Autumn, Winter | 8 | 5 (DES) | 20 (DES) | 2–4 | 11 (DES) | 9 (DES) | 12 | 0 | Low |
+| carrot | Carrot | Spring, Autumn, Winter | 12 (DES) | 6 (DES) | 20 (DES) | 2–4 | 15 (DES) | 11 (DES) | 15 (DES) | 0 | Low |
+| tomato | Tomato | Summer | 20 | 10 (DES) | 25 (DES) | 2–4 | 18 (DES) | 15 | 21 | 4 | Medium |
+| pumpkin | Pumpkin | Autumn | 45 | 13 (DES) | 30 (DES) | 1–2 | 60 (DES) | 51 | 69 | 0 | Medium |
+| corn | Corn | Summer, Autumn | 18 | 12 (DES) | 25 (DES) | 2–4 | 22 (DES) | 19 | 25 | 0 | Low |
+
+- The design satchel labels Lettuce, Potato, Strawberry, Sunflower and Blueberry as "Spring crop" **(DES)**. All 10 have Spring or a later season as shown.
+- The store's seed range depends on the store level and the season (B9).
+- **Stage** shown = `min(4, floor(4 × progress / growthDays))`; ready when `progress ≥ growthDays`. Asset key `crops/{id}_stage{n}`.
+- **Regrow** crops (strawberry, blueberry, tomato) **(DES)**: after harvest, `progress = growthDays − regrowDays`. For strawberry that is stage 2, matching the design.
+- Crop scraps: harvesting a non-regrowing crop or digging up any crop gives 1 `crop_scrap` (used by the compost bay).
+
+## B4. Water and weather
+
+- Plot water: 0–100. Watering sets it to **100** (DES).
+- A plot counts as **watered** when `water ≥ waterPerDay` of its crop (an empty plot uses 25). The farm card shows "watered" / "needs water" in words.
+- **Nightly drain:** `water = max(0, water − drain)`, `drain = 50`, or `25` on a field with fence Lv3+ ("holds water an extra day", DES). Add `+15` drain if today was hot.
+- **Rain** (new day's weather): outdoor plots' water = 100. Greenhouse/polytunnel beds are indoor: rain never waters them; the building card's "Water beds" waters all its beds in one action (DES).
+- **Forecast:** the next 7 days are always known (Calendar). Weather is drawn from the `weather` RNG stream when a day is added to the forecast.
+
+| Season | Sunny | Cloudy | Rain | Hot (share of sunny days) |
+|---|---:|---:|---:|---:|
+| Spring | 50% | 25% | 25% | 0% |
+| Summer | 60% | 25% | 15% | 35% |
+| Autumn | 40% | 30% | 30% | 0% |
+| Winter | 45% | 35% | 20% | 0% |
+
+Forced weather: Spring Day 1 is Sunny. The first Rain cannot come before Day 3.
+
+## B5. Growth
+
+### B5.1 Each night, for each planted plot or bed
+1. If the crop is out of season and the plot is outdoors → no growth, no quality change ("resting until {season}"). **Never destroyed** (OWN D18).
+2. Else if watered → `progress += 1` (+1 more on a fence Lv4+ field, "grows a day faster", DES, but never more than reaching ready). Record a **care day** for quality (B7).
+3. Else (dry):
+   - **Relaxed:** no growth, no penalty ("Crops never wilt", DES).
+   - **Classic:** no growth and `drySpells += 1` ("slow down and lose freshness", DES).
+4. If `progress ≥ growthDays` → ready (stays ready forever until harvested).
+
+### B5.2 Indoor beds
+Greenhouse/polytunnel beds grow any crop in any season. Greenhouse Lv4 "Potting yard": newly planted crops in its beds start at `progress = 2` (capped at `growthDays − 1`). Greenhouse Lv5: tomato, corn and pumpkin get +1 yield in its beds.
+
+### B5.3 Planting rules
+Plant only on cleared, empty soil. Out-of-season seeds can be planted outdoors (the card warns "Out of season: it will rest until {season}") — they simply don't grow until their season. Indoors always fine.
+
+### B5.4 Season change
+Nothing is removed. Out-of-season crops show the "resting" label. Store seed list refreshes. Debris refills.
+
+## B6. Fences (DES, 5 levels per field)
+
+| Level | Name | Bonus | Cost per plot |
+|---|---|---|---:|
+| 1 | Wild hedgerow | none | 0 |
+| 2 | Rail fence | No nibbling | 15 |
+| 3 | Picket fence | Water drain halved (25) | 30 |
+| 4 | Dry-stone wall | +1 growth per watered night | 50 |
+| 5 | Walled garden | +1 yield; quality score +0.10 | 80 |
+
+Price = plots in that field × cost per plot (DES). Bonuses stack upward (Lv5 has all of them). Upgrades go one level at a time and finish instantly with a "plop" (DES: "Upgrade builds the next level with a plop").
+
+**Fences block walking at every level, including the Lv1 hedgerow (OWN Q2).** **Gates (checked against the art, 11 Nov):** in the design, levels 3–5 already have a gate on each field's front-left (south-west) edge: a post gap in the picket fence and the dry-stone wall, and an iron gate in the walled garden. Levels 1–2 (hedgerow, rail fence) have none. Use the art's gate position for levels 3–5. For levels 1–2, add a gap with a small authored gate in the same spot, so the gate never moves when the fence is upgraded. Leave a 3-cell gap in the nav blocker at the gate. Check every field's art (home, north, road, east, pond corner, south); if one field's gate sits elsewhere, follow its art. The owner's fallback was "the side nearest a path" for gates the art lacks, but the art does define the spot, so keeping one position across all levels wins. Log this in DECISIONS.
+
+**Nibbling** (Classic pace only, fence Lv1 only): each night each ready-or-growing crop has a 4% chance (`events` stream) to be nibbled: yield −1 at harvest (minimum 1). Shown on the plot card as "Nibbled by rabbits". Max once per crop.
+
+Fields (DES): Home 16 plots; North 9; Road 9; East 12; Pond corner ("west") 9; South 12. A field exists once Farm land is built on its lot (home field exists from the start).
+
+## B7. Quality (Standard, Fresh, Exceptional)
+
+For each crop instance keep `careDays` (watered growth nights) and `careSum`.
+On each watered growth night: `careSum += 0.5 + 0.3 × (fertility / 100) + 0.2 × (inSeason ? 1 : 0)` (indoors counts as in season).
+
+At harvest:
+- `score = careSum / max(1, careDays)`
+- `score −= 0.05 × drySpells` (Classic only)
+- `score += 0.10` on a fence Lv5 field
+- thresholds: Exceptional `≥ 0.90`, Fresh `≥ 0.70`, else Standard. Sensitivity shifts both thresholds: High `+0.05`, Low `−0.05`.
+
+No randomness in quality. Price multipliers: Standard ×1.00, Fresh ×1.25, Exceptional ×1.60. Quality is always shown as a word plus its icon (DES `ui/icons/standard|fresh|exceptional`).
+
+Inventory stacks are per (item, quality).
+
+## B8. Soil
+
+- Fertility 0–100. Newly cleared plot: 60. Labels (words, DES "Soil · Good/Rich"): Poor < 30 ≤ Fair < 50 ≤ Good < 85 ≤ Rich.
+- Harvest of a non-regrowing crop: −8. Regrow harvest: −3. Minimum 10.
+- Rotation: planting a crop different from the plot's last harvested crop: +5.
+- **Compost** (DES "Compost ×3", "soil becomes Rich (+1 berry next harvest)"): sets fertility to `max(fertility, 85)` and marks `richBonus` = next harvest +1 yield. Can't use on a plot already Rich with the bonus pending.
+- Fertility < 30 → yield −1 (minimum 1). Low fertility never blocks planting.
+
+## B9. Selling and buying
+
+### Store counter (DES)
+- **Sell** tab (Mon–Fri only; on weekends it says "The store buys produce on weekdays"): each row "Sell all · +N" sells that stack at `wholesale × qualityMultiplier` per item. No daily limit (OWN D17).
+- **Buy** tab (every day): seeds by season and store level; goods: Compost 15 (DES), Fence panel 20 (DES, decoration), Timber 6, Stone 8, Paint 25; from Store Lv2 also Iron 30 and Wicker 10 (Workshop Lv3: Timber 4).
+- Store Lv1 seed range: lettuce, turnip, potato, carrot (whatever is in season). Lv2+: all crops in season. Blueberry is sold as "Blueberry bush" (DES).
+- Store Lv3 "Produce annex": wholesale prices +10% at the counter.
+- Basket rules (DES): tap item adds 1, "−" removes 1, "Buy for N" pays; greyed with reason when empty or too costly.
+
+### Passive sales (night step 6)
+- **Farm stand** (build menu, 300, DES): holds up to 8 items the player puts in it (card "Stock the stand"). Sells up to 4 per night at wholesale × quality.
+- **Egg stand** (Coop Lv5): sells all eggs in the coop's tray each night at wholesale.
+
+## B10. Market day simulation (DES screen, numbers here)
+
+Inputs: stall spaces (Lv1 4, Lv2 6, Lv3 8, Lv4 8, Lv5 10), each space holds one stack (item + quality + quantity); price setting Low/Fair/High (DES ×0.85 / ×1.00 / ×1.20); weather; crowd preference; bus stop level; residents.
+
+1. **Crowd preference** of the day (`market` stream): Fruit, Vegetables, Flowers or Preserves. Shown as "Crowd wants {x} today" (DES).
+2. **Visitors** `V = 14 + bus + stallLinger + regular + farmhouseGuests + café`
+   - bus: Lv2 +6 on Saturday; Lv3 +4 both days; Lv4 +6 on Sunday; Lv5 +6 both days (cumulative)
+   - stallLinger: Lv2+ +3
+   - regular: +1 per heart of the Market regular
+   - farmhouseGuests: +4 on Saturday at Farmhouse Lv8+
+   - café: +4 when the café is open (Lv2+)
+   - weather: Rain × 0.6 (no reduction at Market stall Lv4+, DES "rain no longer thins the crowd"); Sunny × 1.1
+   - variety: ×1.10 when 4+ different items are on the stall
+3. Each visitor makes up to 2 purchase attempts. For each attempt pick a stack weighted by `appeal = 1.0 (+0.5 if in the preferred category) × priceFactor` where priceFactor Low 1.3, Fair 1.0, High 0.7. Buy if a `market` roll < `0.55 × priceFactor`. Exceptional items of the same crop sell before Fresh, Fresh before Standard (DES "Exceptional quality sold first").
+4. Price paid per item = `marketBase × quality × priceSetting`.
+5. **Market scene (OWN Q4):** after "Open the stall" the simulation result is computed first (steps 1–4), then played back as a ~30 s animated scene on the market-square backdrop (`scenes/market_square`): visitors (simple doll figures built from the farmer layers with random looks) walk in, stop at the stall, and each purchase shows a small item icon and a coin pop with the price; stall stacks count down. A **Skip** button (top right) jumps straight to the results. Reduced effects: a 5 s fade summary instead. The scene only plays back the computed result — it never changes it.
+6. Results screen (DES): per row "sold N of M · +coins", total takings, best seller, one line of feedback, unsold count "went back to the shed". Unsold → storage (overflow to satchel if storage full; never lost).
+
+Categories: Vegetables = lettuce, potato, turnip, carrot, tomato, pumpkin, corn. Fruit = strawberry, blueberry, apple. Flowers = sunflower, flower bundle. Preserves = jam, pickles, honey, bread. Eggs count as Vegetables for preference purposes.
+
+## B11. Materials and debris
+
+| Material | Sources |
+|---|---|
+| Timber | Clear a stump (2–3), store 6 (4 with Workshop Lv3) |
+| Stone | Clear a rock (2–3), store 8 |
+| Paint | Store 25 |
+| Iron | Store 30; 1 iron from each rock with 10% chance |
+| Wicker | Store 10; clearing a hedge bush on a newly bought parcel (2) |
+| Crop scrap | Harvests/dig-ups (B3) |
+| Compost | Store 15; compost bay (5 scraps → 1 compost after 2 nights); kitchen garden (Farmhouse Lv5) 1 every Monday |
+
+**Debris spots**: 8 fixed spots on the farm meadow (listed in `content/farm-debris.json`, coordinates chosen in Phase 8 on open grass away from paths and fields: 4 rocks, 3 stumps, 1 mushroom patch). Clearing uses the hoe (stamina B12). Cleared spots refill every Monday morning. Mushrooms: 2–3 "Wild mushrooms" (forage, wholesale 10, market 12). Newly bought parcels arrive overgrown: buying turns the parcel into an empty lot with 2 hedge bushes to clear (wicker) — the lot can be built on immediately (DES "Buy turns it into an empty lot you can build on").
+
+## B12. Stamina (OWN D16)
+
+| Rule | Value |
+|---|---|
+| Max | 100 + 10 per farmhouse level above 1 (Lv10 = 190) |
+| Costs (Classic) | Water a plot 2 (Can Lv2: 1; Lv3 row of 3: 2 total) · Clear weeds 4 · Clear rock/stump/hedge 6 · Plant 1 · Harvest 1 per plot · Dig up 1 · Collect eggs/honey/apples 1 |
+| Costs (Relaxed) | Half, rounded up |
+| Free | Walking, talking, buying, selling, menus, market, deliveries, crafting |
+| At 0 | Tool actions are refused with a word message: "You're worn out. Sit on the bench for a moment, or go to bed." Everything free still works. |
+| Bench | Farm bench next to the cottage (fixed spot in farm layout). Tap → farmer walks there and sits. Rest overlay shows "Resting…" and a filling bar; refills 15 stamina per real second while sitting (empty to 100 in under 7 s). Tap anywhere or "Get up" to stand; stands automatically when full. The game date never moves while resting. |
+| Sleep | Refills to max |
+| UI | HUD pill "Stamina 64 / 100" with a small leaf bar; colour is never the only cue |
+
+The bench also exists on the village map (market square bench) for the same purpose.
+
+## B13. Animals, bees, orchard
+
+- **Hens**: coop capacity Lv1 1, Lv2 2, Lv3 4, Lv4 4 hens + 2 ducks, Lv5 same as Lv4 + egg stand. Each Chicken hutch built on a lot adds 1 hen (DES "One more hen: an extra egg each morning"). Hens are not bought: they arrive with coop/hutch upgrades ("A neighbour's hen needs a home").
+- Visiting the coop (card "Collect eggs", DES) collects the tray and feeds the hens. A hen fed today lays 1 egg the next morning (duck: 1 duck egg). A day without a visit: no egg tomorrow, nothing else happens. Animals never die or get sick.
+- Egg: wholesale 9, market 10 (DES egg "about 9 coins"). Duck egg: 14 / 16.
+- **Beehives** (build, 220, DES): 1 honey jar every 4 nights (tray of max 3). Honey 30 / 36. Plots within 140 world units of the hive anchor get +1 yield (DES "Bees help nearby crops (+1 yield)").
+- **Orchard** (build, 350, DES "Five fruit trees. Apples in autumn."): in Autumn, every 3 nights the trees fill to 5 apples (max 5 waiting). Apple 12 / 14. Spring: blossom (cosmetic). Farmhouse Lv6 adds 3 apple trees by the cottage (same rule, max 3).
+
+## B14. Yield
+
+`yield = rngInRange(min, max, "yield" stream) + richBonus + walledGarden + beehive + greenhouseLv5 − nibbled − poorSoil`, minimum 1. Shown on the plot card as a range before harvest ("Yields 2–3 · about 32 coins each", DES wording).
+
+## B15. Inventory and storage
+
+- Satchel: 40 spaces (DES). Produce, goods, materials and crafted items use 1 space per item. Seeds and tools use no space. Satchel upgrades at the Workshop: Lv2 60 (Wicker 6, Coins 200), Lv3 80 (Wicker 10, Iron 2, Coins 500).
+- Storage (tool shed) capacity by level **(DES)**: 60 / 120 / 200 / 320 / 500. +60 per Storage shed built on a lot (DES). +20 per Harvest crates crafted (DES).
+- Harvest when the satchel is full: items go to storage automatically ("Satchel full · 3 sent to the shed"). If both are full: harvest is refused with a message and the crop stays ready (never lost).
+- Moving stacks (DES): tap a stack moves the whole stack to the other side; "Store all produce".
+
+## B16. Workshop, kitchen and mill recipes
+
+| Where | Recipe | Needs | Time | Effect |
+|---|---|---|---|---|
+| Workshop Lv1+ | Harvest crates | Timber 8 (DES) | now | +20 storage |
+| Workshop Lv1+ | Rail fence ×4 | Timber 4 (DES) | now | Decoration piece ×4 |
+| Workshop Lv2+ | Watering can Lv2 | Iron 2, Timber 2, Coins 150 | 1 night | Water 1 plot for 1 stamina |
+| Workshop Lv2+ | Watering can Lv3 | Iron 3, Timber 4, Coins 300 (DES) | 1 night (DES) | Waters a row of 3 (DES) |
+| Workshop Lv2+ | Hoe Lv2 | Iron 2, Timber 2 (DES) | 1 night (DES) | Clears/tills 2 plots at once (DES) — the selected plot and the next in its row |
+| Workshop Lv2+ | Harvest basket Lv2 | Wicker 6, Coins 150 (DES) | 1 night (DES) | Picks every ripe plot in the selected plot's row (DES) |
+| Workshop Lv2+ | Satchel Lv2 / Lv3 | B15 | 1 night | B15 |
+| Workshop Lv2+ | Compost bay | Timber 10, Stone 4 | now | Placed by the tool shed (fixed spot); turns 5 scraps → 1 compost over 2 nights |
+| Workshop Lv4+ | Planter box | Timber 3, Sunflower 1 (DES) | now | Decoration by the cottage door; market visitors +1 |
+| Workshop Lv4+ | Garden bench | Timber 6, Iron 1 (DES) | now | Second rest bench (by the fields) |
+| Kitchen (Farmhouse Lv4+) | Strawberry jam / Blueberry jam | 3 strawberries / 3 blueberries | now | Jam: wholesale 90, market 110 |
+| Kitchen | Pickles | 4 carrots or 4 turnips | now | 55 / 66 |
+| Kitchen | Flower bundle | 3 sunflowers | now | 130 / 160 |
+| Mill Lv2+ (Ch3) | Flour | 3 corn | 1 night | 40 / 48 |
+| Mill Lv4+ | Bread | 2 flour, 1 egg | 1 night | 110 / 130; the café orders 2 bread a week at Café Lv3+ |
+
+A recipe's ingredient quality does not matter; products are Standard unless all ingredients are Exceptional (then Exceptional). The craft screen lists exactly what is missing (DES).
+
+## B17. Buildings, levels, costs and effects
+
+Construction: farm buildings and village projects take **2 nights** (DES "ready in 2 days"); Workshop Lv5 makes it 1 night. One construction at a time per building. Fields and build-menu items finish instantly with a plop (DES).
+
+### Farmhouse (10 levels, DES names)
+| Lv | Name | Cost | Effect (words on the upgrade screen) |
+|---|---|---|---|
+| 1 | Tumbledown shack | — | Where it all starts. Max stamina 100. |
+| 2 | Mended shack | 250 coins, Timber 10 | Max stamina 110. |
+| 3 | Repaired cottage | 600, Timber 20, Stone 10 | Max stamina 120. |
+| 4 | Family home | 1,200, Timber 30, Stone 20, Paint 4 | Max stamina 130. Kitchen: jam, pickles, flower bundles. |
+| 5 | Farmstead | 2,000, Timber 40, Stone 30, Paint 6 | Max stamina 140. Kitchen garden: 1 compost every Monday. |
+| 6 | Orchard cottage | 3,200, Timber 50, Stone 40, Paint 8 | Max stamina 150. Three apple trees by the cottage. |
+| 7 | Stone manor | 5,000, Timber 60, Stone 60, Paint 10, Iron 10 | Max stamina 160. A farmhand lodges and waters the Home field every morning. |
+| 8 | Manor with wings | 7,500, Timber 80, Stone 80, Paint 12, Iron 15 | Max stamina 170. Guests stay over: +4 market visitors on Saturdays. |
+| 9 | Grand farmhouse | 11,000, Timber 100, Stone 100, Paint 16, Iron 20 | Max stamina 180. Harvest supper each season: +1 heart with everyone you've met. |
+| 10 | Country estate | 16,000, Timber 120, Stone 120, Paint 20, Iron 30 | Max stamina 190. Fountain and an avenue of trees. |
+
+### Storage (DES names and spaces)
+Lv2 Tool shed 200 coins, Timber 10 · Lv3 Shed + lean-to 600, Timber 25, Stone 10 · Lv4 Red barn 1,500, Timber 50, Stone 25, Paint 4 · Lv5 Barn & silo 3,500, Timber 80, Stone 50, Iron 10.
+
+### Greenhouse (DES names)
+Lv1 Polytunnel 3 beds · Lv2 Glasshouse 6 beds: 800, Timber 20, Iron 6 · Lv3 Large glasshouse 10 beds: 1,800, Timber 30, Iron 12 · Lv4 Potting yard (seedlings start 2 days ahead): 3,000, Timber 40, Stone 20, Iron 16 · Lv5 Lantern glasshouse (+1 yield tomato/corn/pumpkin): 5,000, Timber 60, Iron 25, Paint 8.
+
+### Market stall (DES names)
+Lv2 Awning stall 6 spaces, visitors linger: 300, Timber 10, Paint 2 · Lv3 Double stall 8 spaces: 800, Timber 20, Paint 4 · Lv4 Market hall (rain doesn't thin the crowd): 2,000, Timber 40, Stone 20, Paint 6 · Lv5 Covered market 10 spaces, neighbours' produce sells beside yours (Ch3+ supplier goods, B18): 4,000, Timber 60, Stone 40, Paint 10, Iron 10.
+
+### Chicken coop (DES names)
+Lv2 Coop and run 2 hens: 300, Timber 12 · Lv3 Big run 4 hens: 900, Timber 25, Wicker 6 · Lv4 Poultry yard +2 ducks: 2,000, Timber 30, Stone 20 · Lv5 Egg stand: 3,000, Timber 40, Paint 6.
+
+### Village projects ("Help fund this upgrade", DES)
+| Building | Lv2 | Lv3 | Lv4 | Lv5 |
+|---|---|---|---|---|
+| General store | Restocked — full seed range, iron and wicker for sale: 400, Timber 15 | Produce annex — wholesale +10%: 1,200, Timber 30, Paint 4 | Two-storey store — one extra order slip each week: 2,500, Timber 50, Stone 30, Paint 8 | Heart of the village — +1 extra heart progress when you chat at the store: 4,500, Timber 70, Stone 50, Paint 12 |
+| Café | **Restoration** (DES): Timber 40, Stone 20, Paint 6, Coins 600 — reopens, weekly greens order | Garden terrace — café orders +50% items and pay: 1,500, Timber 30, Paint 6 | Tea room — weekly sunflower order: 3,000, Timber 50, Stone 20, Paint 8 | Conservatory café — weekly jam order at 1.5× wholesale: 5,000, Timber 60, Iron 15, Paint 10 |
+| Workshop | Working workshop — tools & farm items: 300, Timber 10 | Timber yard — timber costs 4: 900, Timber 25, Stone 10 | Joinery — decorations: 1,800, Timber 40, Iron 6 | Builder's yard — construction 1 night: 3,500, Timber 60, Stone 30, Iron 12 |
+| Mill (Ch3 unlock) | Restored mill — flour: 1,500, Timber 40, Stone 30, Iron 6 | Mill & granary — flour jobs ×2 per night: 2,500, Timber 40, Stone 40 | Mill & bakery — bread: 4,000, Timber 50, Stone 40, Iron 10 | Mill estate — flour wagon: deliveries need no cart trip: 6,000, Timber 70, Stone 60, Iron 15 |
+| Co-op depot (Ch4 unlock) | Delivery area — combined orders, Ch4 story: 1,200, Timber 40, Stone 20 | Cooperative hub — delivery rewards +20%: 2,500, Timber 50, Iron 10 | Co-op sign — +1 heart with every resident: 3,500, Paint 12, Timber 30 | Co-op hall — post-game meeting hall: 6,000, Timber 80, Stone 60, Paint 12 |
+| Bus stop | Shelter — Saturday visitors: 300, Timber 10 | Green-roof stop — more visitors, supplier notice board: 900, Timber 20, Paint 4 | Bike shelter — Sunday visitors: 1,800, Timber 30, Iron 6 | Village halt — more visitors both days: 3,500, Timber 50, Stone 30, Paint 8 |
+
+Upgrades are never required to finish the story except where Appendix C names one (café restoration Ch2, mill Lv2 Ch3, depot Lv2 Ch4) — those are cheap enough with basic crops (each under 1,600 coins of value).
+
+### Build menu (DES costs; empty lot → building, instant)
+Farm land 100 (adds the lot's plots as a new field, fence Lv1) · Polytunnel 400 (3 indoor beds) · Chicken hutch 250 (+1 hen) · Storage shed 200 (+60 storage) · Farm stand 300 · Orchard 350 · Beehives 220. "Clear lot" refunds 50% (DES) and returns any contents to storage. One building per lot.
+
+### Land (DES)
+East meadow 600 · Pond corner 900 · South paddock 1,500. Available from Chapter 2 onward (before that the sign says "Not for sale yet").
+
+## B18. Supplier goods (Chapter 3+)
+From Chapter 3 the Neighbouring grower offers goods at the **supplier board** (bus stop Lv3 notice board, or the market square card before that): buy at wholesale, sell at market base. Goods: Neighbour's honey (24 → 36), Neighbour's eggs ×6 (45 → 60), Neighbour's cut flowers (Flowers category, 20 → 30). Up to 6 of each per week. With Market stall Lv5, neighbours bring 2 stacks of their own produce to the market and you earn 10% commission on what sells.
+
+## B19. Order slips and deliveries (DES)
+
+- Slips arrive in the **order box** on the farm (DES prop `props/order_box`) during the night (step 7) and are announced in the Morning summary ("Order slip #15 was in the box", DES).
+- A slip lists lines (item × quantity) and 1–5 addresses. "No deadline" is always printed (DES).
+- Deliver screen (DES): pack a crate per address (each needs its lines in the satchel or storage), then "Set off with the cart". Delivery happens instantly ("takes the afternoon but not the day", DES). Rewards: coins `= Σ(wholesale × qty) × 1.4` (×1.2 more with Co-op depot Lv3), +30 friendship points per address resident, and the slip's story clue if it has one.
+- Story slips are fixed (Appendix C). Recurring slips (from Chapter 2): one per week per open buyer (Café when open; School kitchen; Care centre from Chapter 2; Shop from Chapter 3), rolled from the buyer's likes (Appendix C §C1), size 4–10 items, plus one more at Store Lv4. Unfilled slips simply wait; at most 6 waiting (older recurring ones stay, new recurring ones skip that week).
+
+## B20. Friendship (hearts 0–5, DES)
+Points 0–500, hearts = points / 100. Gains: chat once per resident per day +20 (DES: chat then button becomes "Chatted"); a liked item given as a gift (once per week per resident) +40, other gifts +15; delivery +30; birthday doubles a gift. Never decreases. Hearts unlock nothing required, only extra lines and a thank-you gift at 3 and 5 hearts (Appendix C §C1).
+
+## B21. Randomness
+One save-level seed (from `Guid` at new farm). Named streams derived with SplitMix64 (`weather`, `yield`, `market`, `events`, `orders`). Implement our own PCG32 (≈30 lines) — never `System.Random` or `Random.Shared` in Domain/Engine — so results are identical across .NET versions. Each stream stores its state in the save.

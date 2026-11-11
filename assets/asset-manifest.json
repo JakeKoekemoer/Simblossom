@@ -1,0 +1,2536 @@
+{
+ "version": 1,
+ "source": "Simblossom design artifact (claude.ai/artifact/MoE6XsHi357fE4NdxxSR8B) via the three HTML exports",
+ "assets": [
+  {
+   "key": "scenes/village_map",
+   "file": "assets/scenes/village_map.svg",
+   "blob": "003d1bba12b3a5309dc9348c5dc6c6dc",
+   "present": true,
+   "sha256": "0ca86fb4017d3e36a272caca788108e5515c4e1de234378df5a35af8b973c926"
+  },
+  {
+   "key": "farmer/hairf_bun_3",
+   "file": "assets/farmer/hairf_bun_3.svg",
+   "blob": "0120e06064bdb01720a76a20b3b3fcc7",
+   "present": true,
+   "sha256": "4d47bd0c481180cea4abb615eb72f7970e270ec7edf69965dc0dc17948d4ca12"
+  },
+  {
+   "key": "farm/fences/fence_north_2_f",
+   "file": "assets/farm/fences/fence_north_2_f.svg",
+   "blob": "02d04252c3cc2dc82fdb6d5a8fb83230",
+   "present": true,
+   "sha256": "39e443631d125e96403e4461144d34ea067e99bdec307f5c106c5bf14fc9cbe9",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "produce/sunflower",
+   "file": "assets/produce/sunflower.svg",
+   "blob": "042b218aa338a498fc4f00e34cb862c5",
+   "present": true,
+   "sha256": "21beb7a0355fb8a5635b23f258f4676fa96681d40572f87d8bdbed73b5b94a55"
+  },
+  {
+   "key": "produce/carrot",
+   "file": "assets/produce/carrot.svg",
+   "blob": "043029d6c05beabdac424345b7021697",
+   "present": true,
+   "sha256": "929859c1e7785ab2b38a9af42b68dbae6a4b5017b428904d46cea4f76a9adf83"
+  },
+  {
+   "key": "farm/build/orchard",
+   "file": "assets/farm/build/orchard.svg",
+   "blob": "0463fa662fa73110a26ab5fa51f3e7d5",
+   "present": true,
+   "sha256": "227d9289488b4ba8a5ee0e71008f3c43764dc4e11822df224a330596f86db978"
+  },
+  {
+   "key": "buildings/bus_lv4_bike_shelter",
+   "file": "assets/buildings/bus_lv4_bike_shelter.svg",
+   "blob": "04a0f00b2a9e75f033eb6f5904177465",
+   "present": true,
+   "sha256": "7eb659332dd17883af62c5c3a1ee564d9b8b266cc9c50803e1c8f837d4d9778c"
+  },
+  {
+   "key": "farm/fences/fence_east_5_f",
+   "file": "assets/farm/fences/fence_east_5_f.svg",
+   "blob": "0583b32b8a91da33c77b9bf2a1267b1d",
+   "present": true,
+   "sha256": "c9f1afd9d7a7c2370c29964bc7931db48022edbb6c927d129d5baa483b0b6577",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairb_long_0",
+   "file": "assets/farmer/hairb_long_0.svg",
+   "blob": "06c0f5c7657356df8bc5b840fef9cfbf",
+   "present": true,
+   "sha256": "f5e38d60a4724c1fc0c7e5f65755a1c989fd6a93a39194035a7f0e035c21a53b"
+  },
+  {
+   "key": "farmer/hairb_pony_1",
+   "file": "assets/farmer/hairb_pony_1.svg",
+   "blob": "078bbd3b2abf6cf2d2cb32fbfffdf607",
+   "present": true,
+   "sha256": "cdde8411e48b7aa7d1c42c4df28796daffe313e05d7dcaa58a93b00837bec315"
+  },
+  {
+   "key": "buildings/bus_lv1_sign_post",
+   "file": "assets/buildings/bus_lv1_sign_post.svg",
+   "blob": "092af222ccc37685c35872eb02ac93e2",
+   "present": true,
+   "sha256": "3ad8a05048dfc11875bd97c453dc3510b39718efef8a467d62cee9cfaec25bba"
+  },
+  {
+   "key": "ui/icons/friendship",
+   "file": "assets/ui/icons/friendship.svg",
+   "blob": "0a2d12ba185d57b07f879b3fbdc1da0c",
+   "present": true,
+   "sha256": "acf4cd04919385f520eb377321861011cb095118eea28d77aa6c352c18c09e0e"
+  },
+  {
+   "key": "props/supplier_board",
+   "file": "assets/props/supplier_board.svg",
+   "blob": "0aadc6e2ed926daff495726aafe4d440",
+   "present": true,
+   "sha256": "b974c1e824b8e57f93c0b69b381d2e0b0752fa13b45e15d191c6dcf8b1c647f2",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_north_3_b",
+   "file": "assets/farm/fences/fence_north_3_b.svg",
+   "blob": "0b612d596bf5a52c1c52316d59c7a75d",
+   "present": true,
+   "sha256": "2bd389c71eb7a78dcb5ec2022d1cb0718960704af1c511b5b4d20c1efda0023a",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairf_short_1",
+   "file": "assets/farmer/hairf_short_1.svg",
+   "blob": "0bae4a2bfb735b620d55b77a9efdd9d1",
+   "present": true,
+   "sha256": "d51e238e965a1f7511e9a6635f5a1d4b70380ccb2013f8b7e4c4fe8edb4674f4"
+  },
+  {
+   "key": "farm/lots/farmland_south",
+   "file": "assets/farm/lots/farmland_south.svg",
+   "blob": "0bd1ab998dd70bd2cbe58e14f5e658d7",
+   "present": true,
+   "sha256": "27888652a86f380db9485cdc919de1b9c8a5fdb366ca03541180749f7033f3ff"
+  },
+  {
+   "key": "farmer/shoes_boots",
+   "file": "assets/farmer/shoes_boots.svg",
+   "blob": "0d0750481d5d8a00ee9a496581ef44b8",
+   "present": true,
+   "sha256": "e7574fb987f24502915ebf1d73c70456196d0ba37a334cc06254fadaeb4121d9"
+  },
+  {
+   "key": "buildings/cafe_lv4_tea_room",
+   "file": "assets/buildings/cafe_lv4_tea_room.svg",
+   "blob": "0d7658d1bb11fa4c29089e9516c2c6f6",
+   "present": true,
+   "sha256": "65e04141fc286022ef43ad17254cf6e3cbd922c4adf1b88ec5a77f87a7cf4852"
+  },
+  {
+   "key": "scenes/golden_hour",
+   "file": "assets/scenes/golden_hour.webp",
+   "blob": "0d904c400acc1511a7872244bdc30365",
+   "present": true,
+   "sha256": "ad19917451fb65e26acedb1e3d8a18ae67f0d9be959667831837002350647033"
+  },
+  {
+   "key": "buildings/cottage_lv4_family_home",
+   "file": "assets/buildings/cottage_lv4_family_home.svg",
+   "blob": "0dba997a9c925580c6d6d12698e54a54",
+   "present": true,
+   "sha256": "1c3ec0b8384307ebebf8d2673a03314d923a40fbb7606da4c6c0833dce09e801"
+  },
+  {
+   "key": "farm/fences/fence_south_2_b",
+   "file": "assets/farm/fences/fence_south_2_b.svg",
+   "blob": "0df22a017664ef48c8cd82a3d55330b4",
+   "present": true,
+   "sha256": "f54ee7c91d78a8c55afb10373cdd300be5ec5155eaffec6458ba650121c19de8",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/build/farm_stand",
+   "file": "assets/farm/build/farm_stand.svg",
+   "blob": "0f2dff00b94066c33548adadf22c1c01",
+   "present": true,
+   "sha256": "baa9ed72964c9243ecd1f51c87a6b94aede8ee6e997d21c69b662bacfff28563"
+  },
+  {
+   "key": "ui/icons/seeds",
+   "file": "assets/ui/icons/seeds.svg",
+   "blob": "1089189ae3691a58990c28099d006c3f",
+   "present": true,
+   "sha256": "0d0fa31222b11a6dbbee0caa35ed4168b10f29ec81779c3255fc4459ede619de"
+  },
+  {
+   "key": "farmer/hairf_pony_4",
+   "file": "assets/farmer/hairf_pony_4.svg",
+   "blob": "1221d03087ad0f0786f2eacef6bba91a",
+   "present": true,
+   "sha256": "a04696f21805b57759551dc02e52c5086b271d018613656c70247bb03c0b565f",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairf_curly_1",
+   "file": "assets/farmer/hairf_curly_1.svg",
+   "blob": "12623086f1db2187936a785a142c0afc",
+   "present": true,
+   "sha256": "ea5e427debb2f6c246727b626966df6fd5fbcddbf3f7b78db4c9a3ad2cf6afa0"
+  },
+  {
+   "key": "ui/icons/delivery",
+   "file": "assets/ui/icons/delivery.svg",
+   "blob": "13e6774a9adc7174d1417ac72a3b80a7",
+   "present": true,
+   "sha256": "98cc80f081f65f1c03d61e76f7ebe97fc9b55244fa5340080614717dca4afa22"
+  },
+  {
+   "key": "farmer/top_honey",
+   "file": "assets/farmer/top_honey.svg",
+   "blob": "140301cada2474e5dc53ca36daac7919",
+   "present": true,
+   "sha256": "0daf2b6301ea2544b0267def21e291ebfebb71f2bf330eae1846ba9607fad3d7"
+  },
+  {
+   "key": "props/hedge_bush",
+   "file": "assets/props/hedge_bush.svg",
+   "blob": "147e6ce9689b366f9d1af8bea9fee04e",
+   "present": true,
+   "sha256": "9ff6bd5e5f1ab51b9766182105fa42a7cdb4f620ebab9190be0463c99da5deec",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/turnip_stage0",
+   "file": "assets/crops/turnip_stage0.svg",
+   "blob": "1489b779e948f313850845f8a1287c36",
+   "present": true,
+   "sha256": "c4631273a4ddba46013d478bd49316df9d463b8a60d19836aab186f2227185a1"
+  },
+  {
+   "key": "farmer/hairf_crop_4",
+   "file": "assets/farmer/hairf_crop_4.svg",
+   "blob": "14e2b7bb3e8dcda7b56ef8f8f4b31686",
+   "present": true,
+   "sha256": "5ba68325a0bd348b49d0b066a64d29dcba722aefb2f4f6fe996f78ad34e7866b"
+  },
+  {
+   "key": "farm/lots/farmland_west",
+   "file": "assets/farm/lots/farmland_west.svg",
+   "blob": "1530fa4e641066bff405dc652cef5aa2",
+   "present": true,
+   "sha256": "075f7bdd15196435b5936afd5c48051239e5b29ef55a37c4dc095eb035a5d54f",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairb_long_4",
+   "file": "assets/farmer/hairb_long_4.svg",
+   "blob": "159858710d122876854ab6f4b5eafd01",
+   "present": true,
+   "sha256": "22faf10e3a3316cf4fc085dd156b32f8b8868ea3fff39fca5caf4287106d4683"
+  },
+  {
+   "key": "props/delivery_cart",
+   "file": "assets/props/delivery_cart.svg",
+   "blob": "170a12fc4bbcb8d02eb89ed13cd36b7f",
+   "present": true,
+   "sha256": "f481edc843c6f30d8b53356a8ac0acbf72a7a867e9d6c662be99e59207c741d6"
+  },
+  {
+   "key": "crops/pumpkin_stage2",
+   "file": "assets/crops/pumpkin_stage2.svg",
+   "blob": "17cf49895cafb1caa2e3c74e78176184",
+   "present": true,
+   "sha256": "0afa64e0aa16bf65d9aae1cc44a3f3d39f00442cf23d8aa884268086763fe08a"
+  },
+  {
+   "key": "farmer/hairf_short_4",
+   "file": "assets/farmer/hairf_short_4.svg",
+   "blob": "183b13480db9a4f32df4bf448cd752c9",
+   "present": true,
+   "sha256": "a04696f21805b57759551dc02e52c5086b271d018613656c70247bb03c0b565f"
+  },
+  {
+   "key": "tiles/watered_soil",
+   "file": "assets/tiles/watered_soil.svg",
+   "blob": "191e8131b768de353c8d7d45dc1d533b",
+   "present": true,
+   "sha256": "28fd46efba517f784ba9135310e63cd274f5a0b888a58da8396373cbf94a0057",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/legs_charcoal",
+   "file": "assets/farmer/legs_charcoal.svg",
+   "blob": "1929bc0f0d8a5d1d9834d3b374b60157",
+   "present": true,
+   "sha256": "603daa69a414a48fa955a0216f97ea1bf480d9f2165142a0518bdc3340bd2090"
+  },
+  {
+   "key": "buildings/workshop_lv2_working_workshop",
+   "file": "assets/buildings/workshop_lv2_working_workshop.svg",
+   "blob": "19f579c4ed4833a30e8165546c8f59a8",
+   "present": true,
+   "sha256": "091136249af6f3ad01cb4a7bb6e685947eddfc9e0fdb9a5e9bb25803a40a3ded"
+  },
+  {
+   "key": "farm/fences/fence_west_4_f",
+   "file": "assets/farm/fences/fence_west_4_f.svg",
+   "blob": "1a28babc62a4eca443c1878b2963fd21",
+   "present": true,
+   "sha256": "50df39035de7d2ab75844852f3fbc590d4bb712c9a8b3fc0ca1c2ccdf15b6004",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairb_pony_4",
+   "file": "assets/farmer/hairb_pony_4.svg",
+   "blob": "1b5577667dda8a741aae5a4f52896f9a",
+   "present": true,
+   "sha256": "fa3d3e2910d4c04c9fa9f85d593e2cc0c8d4f31c99e6c3af2196d157c8416844"
+  },
+  {
+   "key": "buildings/mill_lv2_restored_mill",
+   "file": "assets/buildings/mill_lv2_restored_mill.svg",
+   "blob": "1b8b155ffeda13076a8917d57080a9b6",
+   "present": true,
+   "sha256": "f50d9164a98a06e8b261d71452eedae4a62c66e8e848c0d629ac030bd1cabe49"
+  },
+  {
+   "key": "farm/lots/farmland_east",
+   "file": "assets/farm/lots/farmland_east.svg",
+   "blob": "1c937d1a28ca1192c5ac6b5659953faa",
+   "present": true,
+   "sha256": "768257fd1aa3350e59568acf2c90126b73846f92dfd0776fbfc652eb866b1072"
+  },
+  {
+   "key": "buildings/fields_lv1_wild_hedgerow",
+   "file": "assets/buildings/fields_lv1_wild_hedgerow.svg",
+   "blob": "1d80ea3118bb4ae1558aa337b7d3bc3d",
+   "present": true,
+   "sha256": "7a5b4bce129477b84eeb1e01379eba7c60d5c056ef2b61cb299146838fcbe560"
+  },
+  {
+   "key": "ui/icons/exceptional",
+   "file": "assets/ui/icons/exceptional.svg",
+   "blob": "1f2afb90818b8c42dac6015cc200f6d3",
+   "present": true,
+   "sha256": "340c573702a70db0f52acf6b9c5a45d862b5992222d1725c14758162e47306a3"
+  },
+  {
+   "key": "buildings/cottage_lv1_tumbledown_shack",
+   "file": "assets/buildings/cottage_lv1_tumbledown_shack.svg",
+   "blob": "222fef9e15eb5dca2e1e011c5ee17f34",
+   "present": true,
+   "sha256": "90e5204cd68a5043f0380b6122f8c9fe00c52be384e47e9b20bf2ac11d345015"
+  },
+  {
+   "key": "farm/fences/fence_road_5_f",
+   "file": "assets/farm/fences/fence_road_5_f.svg",
+   "blob": "22560e5afe445036622ce5ab43e3f9b3",
+   "present": true,
+   "sha256": "fce39367440372eac1d51a9c8f8f60d67c0dfc83ff7ed374963bc5a904a60a52",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/lettuce_stage2",
+   "file": "assets/crops/lettuce_stage2.svg",
+   "blob": "23708c28c5856c70cee7c6fd0767cc89",
+   "present": true,
+   "sha256": "26b7f27f3e40f5e7cfe4e7fb1bb28ce9f589444fef9ef0758b06ed55fe78ac3d"
+  },
+  {
+   "key": "props/picket_fence",
+   "file": "assets/props/picket_fence.svg",
+   "blob": "243bedb2243cf1eecea529a4739072f7",
+   "present": true,
+   "sha256": "5e61b53c8298481f65c8c1ffe9f468cbfff6d000dd6fbe5d40551d84422ba9c4",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/weeds",
+   "file": "assets/props/weeds.svg",
+   "blob": "2474b69c344c122a8823fa68d960d89d",
+   "present": true,
+   "sha256": "46f354f1aea9f862ebd7619c489fbd89860301754787a1aedfef879456c11c01",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/lots/farmland_north",
+   "file": "assets/farm/lots/farmland_north.svg",
+   "blob": "24ba239ef6d6852e531f8328f70f5a91",
+   "present": true,
+   "sha256": "b6d596a545deda2f48dc9fc8947475c20d429743eec3c1a54019660a87c7677b"
+  },
+  {
+   "key": "buildings/depot_lv3_cooperative_hub",
+   "file": "assets/buildings/depot_lv3_cooperative_hub.svg",
+   "blob": "24e2e2dd747e9b2767b573e4167828ec",
+   "present": true,
+   "sha256": "956a370e3479f7b686c107e15ce4dec758a3623db1dd800398785b0065c7ecde"
+  },
+  {
+   "key": "crops/potato_stage3",
+   "file": "assets/crops/potato_stage3.svg",
+   "blob": "25670bd7affdb5fbca60b7c265caac7f",
+   "present": true,
+   "sha256": "199e74698f55dfc4420343d409a42ce00cf25d68d6137f5f204202e4a688ee8d"
+  },
+  {
+   "key": "farmer/shoes_wellies",
+   "file": "assets/farmer/shoes_wellies.svg",
+   "blob": "26b72689624da4ec70faae782fbe0245",
+   "present": true,
+   "sha256": "2db8d601a93e9460e065eb0fbbf7060440baa47ee90b1c3b6829a6c2e738f06b"
+  },
+  {
+   "key": "farmer/hat_knit",
+   "file": "assets/farmer/hat_knit.svg",
+   "blob": "2745feae27e2262eff2e1f15ef58fc98",
+   "present": true,
+   "sha256": "4e58e618fa2d53e9bfe41f33be761e61ab924327750acb869a5b08f145716f85"
+  },
+  {
+   "key": "farm/fences/fence_east_1_f",
+   "file": "assets/farm/fences/fence_east_1_f.svg",
+   "blob": "27f74a7687644e26ba89b8491439981b",
+   "present": true,
+   "sha256": "d1005ac4494e79bc0ee63f30c02d83f07435ab47f8fcdb876c62f4e60ec23432",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/top_sage",
+   "file": "assets/farmer/top_sage.svg",
+   "blob": "28156fcae065e510106ad2f8fbccf36b",
+   "present": true,
+   "sha256": "f36deb66d19f6adf11c2aae223b6bf3ab8038d43e265990592f84f05ff51515d"
+  },
+  {
+   "key": "farmer/hairf_long_1",
+   "file": "assets/farmer/hairf_long_1.svg",
+   "blob": "281db71795d58598701e99286fddb03e",
+   "present": true,
+   "sha256": "d51e238e965a1f7511e9a6635f5a1d4b70380ccb2013f8b7e4c4fe8edb4674f4",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/face_man",
+   "file": "assets/farmer/face_man.svg",
+   "blob": "286304c24ca44af9bdbb5e65c5d92c9e",
+   "present": true,
+   "sha256": "d1f2324fcdafc0972ec6dcc1dd38a0e4e5372bd52596cd49dab91fd09f99b2e5"
+  },
+  {
+   "key": "crops/sunflower_stage4",
+   "file": "assets/crops/sunflower_stage4.svg",
+   "blob": "28ec389f6d98a0a563252ee011f03118",
+   "present": true,
+   "sha256": "ef2c3576e1990722af6e1b537f444acea39148ec68d5aaafb400e924e6520423"
+  },
+  {
+   "key": "crops/strawberry_stage1",
+   "file": "assets/crops/strawberry_stage1.svg",
+   "blob": "29651df59932d30e6c1606bc72dad293",
+   "present": true,
+   "sha256": "db5dd12b47c5f9d16de1ade40da7da0e720c6bbf7c091789e56ae944d0a70a11"
+  },
+  {
+   "key": "farm/fences/fence_road_2_f",
+   "file": "assets/farm/fences/fence_road_2_f.svg",
+   "blob": "29889ff2c705435fe07846a031a8c6ee",
+   "present": true,
+   "sha256": "07fad5cb6e0ba38048c049a2df9bffb073c3a35546acad792b9e7b51a2d5e97d",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/tomato_stage0",
+   "file": "assets/crops/tomato_stage0.svg",
+   "blob": "2a707b3b7b3d7d0dfce6aed4f32816eb",
+   "present": true,
+   "sha256": "100660e1b20d1be03a2b2559c1ba9690798eebf47e864bcdcbe8d33d7224f001"
+  },
+  {
+   "key": "buildings/coop_lv5_egg_stand",
+   "file": "assets/buildings/coop_lv5_egg_stand.svg",
+   "blob": "2c3437eadcf197853173c269a3def290",
+   "present": true,
+   "sha256": "02c0ad28ee0c0bfe14b5638692c31967ca8b6d802aede736b7d6afb843bec4c4"
+  },
+  {
+   "key": "buildings/cottage_lv7_stone_manor",
+   "file": "assets/buildings/cottage_lv7_stone_manor.svg",
+   "blob": "2d66d9d351b3e9a9d0412fa3e1fd71be",
+   "present": true,
+   "sha256": "8351ab60a96ac1fc977260d90fe34538c9cada22ca63bde22264cc3903ea4a48"
+  },
+  {
+   "key": "crops/corn_stage3",
+   "file": "assets/crops/corn_stage3.svg",
+   "blob": "2e687b1c8a3447677a874df7a3984f36",
+   "present": true,
+   "sha256": "eb740e69fbada2a3979dfdf8d08f879a603de878f05d585ea508cc92e3347152"
+  },
+  {
+   "key": "crops/strawberry_stage2",
+   "file": "assets/crops/strawberry_stage2.svg",
+   "blob": "2f28f19718e6af9a0855e92755f25770",
+   "present": true,
+   "sha256": "72c2d78d0189b136a05cf97c86a21ea9dde3179918f83a5fd021050e67024283"
+  },
+  {
+   "key": "farmer/shoes_canvas",
+   "file": "assets/farmer/shoes_canvas.svg",
+   "blob": "304bc0637f527adffa77ebb15aa26638",
+   "present": true,
+   "sha256": "72d5ca57a997204285c5888bc8efc296fc170c23073fcf670366a4b0dba611b2"
+  },
+  {
+   "key": "scenes/market_square",
+   "file": "assets/scenes/market_square.webp",
+   "blob": "307e36b423b640e5dafe6d86660cf2e0",
+   "present": true,
+   "sha256": "e1ea718d072833b41eb208c1fb10cef0589e64111291f24dc795f4bbbc887dc8"
+  },
+  {
+   "key": "farmer/hairf_pony_3",
+   "file": "assets/farmer/hairf_pony_3.svg",
+   "blob": "31894368900ad6e64288cb8122d2aed5",
+   "present": true,
+   "sha256": "cb7185d0f853d22e2dbaf47c1c475f55a7b94b109fcf5772981ee95262b75735",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/store_lv5_heart_of_the_village",
+   "file": "assets/buildings/store_lv5_heart_of_the_village.svg",
+   "blob": "326a3cacaae2eaae99a344913a026833",
+   "present": true,
+   "sha256": "450cbf831ccb1370b8889abc1d3063f6e45a38f7a03dc70c39b3f9c549de98ff"
+  },
+  {
+   "key": "buildings/bus_lv3_green_roof_stop",
+   "file": "assets/buildings/bus_lv3_green_roof_stop.svg",
+   "blob": "32b05edaac922ca86e76f1457b8c621e",
+   "present": true,
+   "sha256": "2ef5edd0d1c9b27ef1b7652b3d1104c5d2002996c2d44f603f7af660feecd94e"
+  },
+  {
+   "key": "farmer/item_can",
+   "file": "assets/farmer/item_can.svg",
+   "blob": "32bb496d75dbe3cb354839eb3dd2ca1b",
+   "present": true,
+   "sha256": "ae79a54d03466a7c102b6f510ae2de1b1c2e0a9f3ef4b9aca636a905ecad7ad6"
+  },
+  {
+   "key": "farmer/hairf_curly_2",
+   "file": "assets/farmer/hairf_curly_2.svg",
+   "blob": "336ea984100c429b9fdf2859630a6e9b",
+   "present": true,
+   "sha256": "4681db1ef8b2ad81ffd28e40436140ea11d588fe49d55e50c535f49d1eb948ed"
+  },
+  {
+   "key": "farm/fences/fence_east_2_f",
+   "file": "assets/farm/fences/fence_east_2_f.svg",
+   "blob": "33d82fdcab16d78ec2b5f186ec2babbe",
+   "present": true,
+   "sha256": "d04d205311938265c12fb022edae28b7edbdf48de99e6520f2eb5f4a353b14a4",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_road_1_b",
+   "file": "assets/farm/fences/fence_road_1_b.svg",
+   "blob": "352611995162703f94a499132602c8d7",
+   "present": true,
+   "sha256": "52301fb85ff54f42d12cbccead96d9654a5297485130180059dc8330877f1e9f",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairf_short_2",
+   "file": "assets/farmer/hairf_short_2.svg",
+   "blob": "354d7734619064560f63959dc58c6450",
+   "present": true,
+   "sha256": "55ea8f1c132190277129483452a68fb5c3b4b1822cb7ed29331041d8abbd1aa1"
+  },
+  {
+   "key": "farm/fences/fence_south_5_b",
+   "file": "assets/farm/fences/fence_south_5_b.svg",
+   "blob": "37f3d43c0e437d9014784cd21bf2716c",
+   "present": true,
+   "sha256": "6e6b8b5dfca1a704374ff307201f3a4b9ef1eac5ea4234b6b41cba2ecd8a6a97",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/top_stripe",
+   "file": "assets/farmer/top_stripe.svg",
+   "blob": "398866d5b2aaa40f6423f6f16b8c0731",
+   "present": true,
+   "sha256": "a15a174f5eacf7ea604ea9cae084ff698a13b0a2cb47169977709084b7a506a0"
+  },
+  {
+   "key": "farm/fences/fence_south_3_f",
+   "file": "assets/farm/fences/fence_south_3_f.svg",
+   "blob": "399e0724baeade3e725322ee11ceeab7",
+   "present": true,
+   "sha256": "4fc31cc1d460c826d5ed28f6cc9e4f56532901e937d9d914eb0c0be9408edd4d",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_field_2_f",
+   "file": "assets/farm/fences/fence_field_2_f.svg",
+   "blob": "3b14b55213c25310148f3f153c984382",
+   "present": true,
+   "sha256": "ea20720990e43910162181dba883651b731541e424f1837e72e3ff0d195db421",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/sunflower_stage1",
+   "file": "assets/crops/sunflower_stage1.svg",
+   "blob": "3b21f40dbb4993df021c414228586eca",
+   "present": true,
+   "sha256": "8cb62171fc32eea7b89fafa60d688f88a8d955236eb99928713e02d266f7e0ce"
+  },
+  {
+   "key": "produce/strawberry",
+   "file": "assets/produce/strawberry.svg",
+   "blob": "3b98c69f013de246cf0bae5fd6f7e766",
+   "present": true,
+   "sha256": "3da12f0c22acefca857231b6a0d778979d1b9ac00361015d16a0e1eb17d3a262"
+  },
+  {
+   "key": "farm/lots/farmland_road",
+   "file": "assets/farm/lots/farmland_road.svg",
+   "blob": "3e07c90db6996797ae85f4566f672eef",
+   "present": true,
+   "sha256": "dfe4603e6de44da846d33525e6a31e9a0fd2167eff93f41edcf52418510886d0",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/skin_3",
+   "file": "assets/farmer/skin_3.svg",
+   "blob": "3eef113bf7fdd286f15e5375ae059e35",
+   "present": true,
+   "sha256": "96795b64f7515d0f002a764fa6b79c46cf2e3f26a51a1ad860db4155c997a817"
+  },
+  {
+   "key": "buildings/shed_lv3_shed_lean_to",
+   "file": "assets/buildings/shed_lv3_shed_lean_to.svg",
+   "blob": "3f1c2b7942aedf5e88c92c4ccad92e86",
+   "present": true,
+   "sha256": "74a8bf1809cf50abd56a39c8525a857bdb8cdea5fe92a3d7f870f77c20f18a78"
+  },
+  {
+   "key": "farmer/hairf_curly_3",
+   "file": "assets/farmer/hairf_curly_3.svg",
+   "blob": "3f1d66a06fbe1b332935da53f93083a0",
+   "present": true,
+   "sha256": "097ffb4767626135caa48c24afe41ddc63350fec8351e89029c0b382b0bf80ff"
+  },
+  {
+   "key": "buildings/fields_lv3_picket_fence",
+   "file": "assets/buildings/fields_lv3_picket_fence.svg",
+   "blob": "4177fa4f8256406ec577af79b86fe432",
+   "present": true,
+   "sha256": "e2ce66db394e73abb64472506d2983727c6cddee52d2a1fb8f855a286e5a3a68"
+  },
+  {
+   "key": "buildings/greenhouse_lv1_polytunnel",
+   "file": "assets/buildings/greenhouse_lv1_polytunnel.svg",
+   "blob": "41b90c1b3052044ef32cabab5d509342",
+   "present": true,
+   "sha256": "1888537797fb38e857554d59d46c56320a265982405f132b08e003daed6e4b54"
+  },
+  {
+   "key": "props/stump",
+   "file": "assets/props/stump.svg",
+   "blob": "4274c42c49bd8d31ce3810cc75dc513e",
+   "present": true,
+   "sha256": "d9cdeab52ff28a5b3d4553c07ac6c8356ef4f8cd52d284c4f9f416f93a13b602",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hat_straw",
+   "file": "assets/farmer/hat_straw.svg",
+   "blob": "43f27a473122911ea3997ae0c61acd5c",
+   "present": true,
+   "sha256": "190b13c79bd8047b150d250eedc4d5a671745bfdb3563a4a029fd7533faec62e"
+  },
+  {
+   "key": "buildings/store_lv4_two_storey_store",
+   "file": "assets/buildings/store_lv4_two_storey_store.svg",
+   "blob": "44a534e8926a47bb7fe911ba273bcfc4",
+   "present": true,
+   "sha256": "4963cef967b39c1ba60441387546caaf1ebc0a40a1e6de1ac8335c12eb3425d1"
+  },
+  {
+   "key": "crops/turnip_stage4",
+   "file": "assets/crops/turnip_stage4.svg",
+   "blob": "454c26b8999c388bd43c539dc5d1e5be",
+   "present": true,
+   "sha256": "57d1f5621e3319de3962ea2f46eb2b6cc42d9836dc6e5b31173810fcb0ff21fe"
+  },
+  {
+   "key": "farmer/hat_flat",
+   "file": "assets/farmer/hat_flat.svg",
+   "blob": "48916302e779a327ce43cb36078b0f3f",
+   "present": true,
+   "sha256": "60655f55adeda957cbb4ce8274f8b544157f06c931a03bed0f22fb476360379a"
+  },
+  {
+   "key": "props/mushrooms",
+   "file": "assets/props/mushrooms.svg",
+   "blob": "496fdc5b09975c6469319e4a4af252d8",
+   "present": true,
+   "sha256": "b15ccdbcb2740794cfcdb57dbd0ee6d640a841205e613f3e544466d130158a3d",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairf_bun_1",
+   "file": "assets/farmer/hairf_bun_1.svg",
+   "blob": "4ad08433dd54cbc3806f2d7dbf0e0b05",
+   "present": true,
+   "sha256": "1c514099b48fe98865b666bc770d1f03e93000a071baf6d782370b7acccf658e"
+  },
+  {
+   "key": "farm/fences/fence_field_2_b",
+   "file": "assets/farm/fences/fence_field_2_b.svg",
+   "blob": "4badd40fa6c8b3a6519dd209b09b6f37",
+   "present": true,
+   "sha256": "1865fe8c583fefe42d02dda6cce375ac374cdee9584eac61723b01544ed229d0",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/lots/lot_overlay_east",
+   "file": "assets/farm/lots/lot_overlay_east.svg",
+   "blob": "4bedb79f0a876a01cb071cd50ac67324",
+   "present": true,
+   "sha256": "083cc053f0161e40c011e6fd8c039709835d6eb6825aba15b8c38c90c94d015b",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "ui/icons/storage",
+   "file": "assets/ui/icons/storage.svg",
+   "blob": "4c1afee9bef3943fc7a22fb8211155b4",
+   "present": true,
+   "sha256": "e9c39b394e00b9ed008e2c8ea6c574256e37e2730298ad18811a8e44204b53db"
+  },
+  {
+   "key": "buildings/coop_lv1_hutch",
+   "file": "assets/buildings/coop_lv1_hutch.svg",
+   "blob": "4c6badfc3e4a7cb8026effc593f638f1",
+   "present": true,
+   "sha256": "16fb9fc3e4c33931171eb44cd75cd63fa75238f8e3080e8961046c1cc60c89d1"
+  },
+  {
+   "key": "portraits/farmer_portrait",
+   "file": "assets/portraits/farmer_portrait.svg",
+   "blob": "4cc5b5701543a18e49ad75352195e47d",
+   "present": true,
+   "sha256": "b0deed8a191ea22ec3c366948659768b62b70ebf51d09022ca354f1a5ce5918b"
+  },
+  {
+   "key": "farm/fences/fence_field_3_b",
+   "file": "assets/farm/fences/fence_field_3_b.svg",
+   "blob": "4d2a94021cefd00303bea441c6c7eff6",
+   "present": true,
+   "sha256": "3c42f4acc3f0489db7d570b2994c10d384747642ca1a526999c6806266ccb14a",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/flower_bed",
+   "file": "assets/props/flower_bed.svg",
+   "blob": "4d2dcd7e7a63d299d07fa66629841631",
+   "present": true,
+   "sha256": "6c19708c27f4fc5205704a5248da976a15bc7012906386ae00ea409ff0adbeaf",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/corn_stage2",
+   "file": "assets/crops/corn_stage2.svg",
+   "blob": "4e3d1438f47afd9e2405b21b743d6df5",
+   "present": true,
+   "sha256": "84db267cad0469fc8a69ae9814f658263347b9e70aba9885c33ed3be46d118dd"
+  },
+  {
+   "key": "farm/fences/fence_road_1_f",
+   "file": "assets/farm/fences/fence_road_1_f.svg",
+   "blob": "4e50312289781de4b104c32af612246d",
+   "present": true,
+   "sha256": "c35028fc26d6697fc0ec8a59cb03e6214eafa651c883b69ad66d441290726b53",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/blueberry_stage3",
+   "file": "assets/crops/blueberry_stage3.svg",
+   "blob": "4f332ee5714f5dc6774487d627bb971e",
+   "present": true,
+   "sha256": "41bae30ab3835dac9f764f960a9cc94b6660676c62c1197baa29d7641148af45"
+  },
+  {
+   "key": "farmer/hairb_long_3",
+   "file": "assets/farmer/hairb_long_3.svg",
+   "blob": "4f641cd05a501fa60b96e2139c6dd46d",
+   "present": true,
+   "sha256": "022a81e07ea2da7564e2191cefe2e31485f426eef0c1e75ebbebd92da1888795"
+  },
+  {
+   "key": "farm/fences/fence_south_5_f",
+   "file": "assets/farm/fences/fence_south_5_f.svg",
+   "blob": "5053f3f1276713948892844f4810af37",
+   "present": true,
+   "sha256": "31fa46ccaaef8f2ca2c39b864ed9d0e5b6f500ddddb708dace41f8f6454b799d",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "tiles/pond",
+   "file": "assets/tiles/pond.svg",
+   "blob": "50b04a129e035546aef23bf525bc86fa",
+   "present": true,
+   "sha256": "e3ae5c166ee223dfcb3d7943e3740de10eb1f25f812d10ae4912569da312c87e",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/legs_denim",
+   "file": "assets/farmer/legs_denim.svg",
+   "blob": "50e9aca8997098686b71eaab183cd5de",
+   "present": true,
+   "sha256": "f0fe424aca866d10c95694c779e93cd908c7ab733074c27766d7b12deb2013a6"
+  },
+  {
+   "key": "farm/fences/fence_west_2_f",
+   "file": "assets/farm/fences/fence_west_2_f.svg",
+   "blob": "51db573c3a107577dcb7e217894b9388",
+   "present": true,
+   "sha256": "e04be1fdf5217170a54cdcb60c23d9124186f3e8d801af79c160dd7904f91d0e",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "tiles/tilled_soil",
+   "file": "assets/tiles/tilled_soil.svg",
+   "blob": "5217b55d4e1a23f572986959aef84e79",
+   "present": true,
+   "sha256": "109b320ab9c370486c85ffd8b2d92b885cc78409aa4a8f846a04e3734f0f236a",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "ui/icons/market",
+   "file": "assets/ui/icons/market.svg",
+   "blob": "52dc6d793533d5627614ed987ae216aa",
+   "present": true,
+   "sha256": "25b25e1fd0dfb6c0229127b336b5212d0f69e2ffa32319cd2ba35ecfafb0bba0"
+  },
+  {
+   "key": "farm/fences/fence_field_4_b",
+   "file": "assets/farm/fences/fence_field_4_b.svg",
+   "blob": "531c4111642d67acc4986e2101fa7468",
+   "present": true,
+   "sha256": "e9e8e69315833799d308b186dcc99d0f06b293e388092c1f419157e17bf05203",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/bee_skep",
+   "file": "assets/props/bee_skep.svg",
+   "blob": "549b5bf35a467be3f0bc98cfa5b5db0e",
+   "present": true,
+   "sha256": "356563f45575619fb49c775fa9645eac4b7de0c66262b6209d679afa67640511",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "brand/app_icon",
+   "file": "assets/brand/app_icon.svg",
+   "blob": "54f0455963f707cc8248ff5cd0d81b80",
+   "present": true,
+   "sha256": "34e6fe0bb491b997e3aa17fa8ec79dca0a8a2ee09abe559336ef755af0752b94"
+  },
+  {
+   "key": "farmer/hairf_crop_2",
+   "file": "assets/farmer/hairf_crop_2.svg",
+   "blob": "55af43202ba9cc783c1e1f0b440a604c",
+   "present": true,
+   "sha256": "1ed149a89dfb4167f46363a65b2eec7862d8845b3ff405347006e32640260ad5"
+  },
+  {
+   "key": "crops/carrot_stage1",
+   "file": "assets/crops/carrot_stage1.svg",
+   "blob": "57de5a97c00559282148e5c2700d3384",
+   "present": true,
+   "sha256": "b0d26d9a728fc396444d5433f04f17afe8bfb22f5f65904e8b97faeda19cd818"
+  },
+  {
+   "key": "crops/potato_stage0",
+   "file": "assets/crops/potato_stage0.svg",
+   "blob": "58409ea05df61808a3872d263585ca36",
+   "present": true,
+   "sha256": "7d4ca68d58948b0eabccbd018a787671d659c744621fe42f0277160ce451c2af"
+  },
+  {
+   "key": "crops/lettuce_stage3",
+   "file": "assets/crops/lettuce_stage3.svg",
+   "blob": "5845981392f812b2426dc687e19719b3",
+   "present": true,
+   "sha256": "73157fda4c54c070430d5111368e0bc9a8a8552e59270781d009cf891359f8f4"
+  },
+  {
+   "key": "farm/fences/fence_road_4_b",
+   "file": "assets/farm/fences/fence_road_4_b.svg",
+   "blob": "58b263deae7f5458ff53ece403db0f53",
+   "present": true,
+   "sha256": "162196ea67061036d1faeca371547dca4b9adaac8757888fdd91772fbed6c1fc",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "tiles/flagstones",
+   "file": "assets/tiles/flagstones.svg",
+   "blob": "59640c0ecef1219fdcd11c3bf9d8fe2d",
+   "present": true,
+   "sha256": "3d4e4039deb3d3e16fd3b6e3d53e7ef3a4e77554f18198f89ca44313d6828c73",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "portraits/school_cook",
+   "file": "assets/portraits/school_cook.svg",
+   "blob": "5a8b8a6d5349663d19cb06e467548a37",
+   "present": true,
+   "sha256": "d8b23a4dedf3c26afb68ebb7829a082117fb0de656a4fe22578e89236a059624",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/shed_lv2_tool_shed",
+   "file": "assets/buildings/shed_lv2_tool_shed.svg",
+   "blob": "5abafb70e7e5910af99094d1ba6e614c",
+   "present": true,
+   "sha256": "393711f1964f8010873abcb42ed3a588aece48c411bba2793e5d2f8653ce0cbb"
+  },
+  {
+   "key": "farm/fences/fence_south_4_b",
+   "file": "assets/farm/fences/fence_south_4_b.svg",
+   "blob": "5abb449781fb013de00d1d3b958b8b53",
+   "present": true,
+   "sha256": "b76cf42dfe162b01ce35c17a263823bdd25f2c4129c66b67c723adf66dcfa577",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/cottage_lv6_orchard_cottage",
+   "file": "assets/buildings/cottage_lv6_orchard_cottage.svg",
+   "blob": "5d13b6b443be72032f5ff998d444a452",
+   "present": true,
+   "sha256": "baaf55e5a83abd5386fb1431dc5755bae380679426fc259f460c4b1062532b2d"
+  },
+  {
+   "key": "brand/app_icon_background",
+   "file": "assets/brand/app_icon_background.svg",
+   "blob": "5dfe18ecf51e2f10375f62bbeeef6bbf",
+   "present": true,
+   "sha256": "0442959df6b5d0ac489957b52cbca63002cfb3bf1cbcef9bcfa44d03d7e21994"
+  },
+  {
+   "key": "ui/icons/satchel",
+   "file": "assets/ui/icons/satchel.svg",
+   "blob": "5e517da04d6677f2bf07c2d2030af642",
+   "present": true,
+   "sha256": "759e9bd79a3e31c9a853939a4e457b220994d8dee9e971328932af171a1e078b"
+  },
+  {
+   "key": "farm/fences/fence_south_2_f",
+   "file": "assets/farm/fences/fence_south_2_f.svg",
+   "blob": "5f3e77de590939fbe276b71e4f355c87",
+   "present": true,
+   "sha256": "2e369abf725578f419cd0d65b9fab944412187f99697a7486c516ba281adc75b",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "ui/icons/water",
+   "file": "assets/ui/icons/water.svg",
+   "blob": "5f7de8007c7af209898f6bc9f2e152e4",
+   "present": true,
+   "sha256": "b36ee957c5d4728ba35ba96feb760065a0c96769e3a68b876bf112b1d1591ba8"
+  },
+  {
+   "key": "portraits/neighbouring_grower",
+   "file": "assets/portraits/neighbouring_grower.svg",
+   "blob": "5fb2ee01536d84f408ff18e8e7456e7e",
+   "present": true,
+   "sha256": "de0bcafef852f3fbcc0c51602d3f55b8a4fcd91dcfdefe5c039a8f543a8b7f55",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/depot_lv5_co_op_hall",
+   "file": "assets/buildings/depot_lv5_co_op_hall.svg",
+   "blob": "5ff8e7c2ea6b15ac6a4af00d493a0049",
+   "present": true,
+   "sha256": "9407c0247562daa281e393446723f9598388b2d5956dff79e46b618ca49b13a1"
+  },
+  {
+   "key": "ui/icons/fresh",
+   "file": "assets/ui/icons/fresh.svg",
+   "blob": "601ec6cedaddf129cb55c05e5f0b7fea",
+   "present": true,
+   "sha256": "47d6cf0580fcb91e6848dcb5a497ea9325b09c9268419574e1470654cbe2bd48"
+  },
+  {
+   "key": "farmer/top_berry",
+   "file": "assets/farmer/top_berry.svg",
+   "blob": "61379683c593f20663e373b85cd7abbb",
+   "present": true,
+   "sha256": "0c7b9fa40cd0c0ddab6e7e68dd39eefd602185b0a316ceadb04e12401732b250"
+  },
+  {
+   "key": "ui/icons/watering_can",
+   "file": "assets/ui/icons/watering_can.svg",
+   "blob": "6278f2dc10c487e8b478fd2cf5666342",
+   "present": true,
+   "sha256": "ab7bbc6e8ea36a944d6a0d0d1803392bd914c87120ebaacccc9f48f1b6e42a07"
+  },
+  {
+   "key": "buildings/depot_lv2_delivery_area",
+   "file": "assets/buildings/depot_lv2_delivery_area.svg",
+   "blob": "62e2596be72da9e7fc8935a669a4b2da",
+   "present": true,
+   "sha256": "1d12e3b92b58b86ce0678231628a23e1b2d0b07a7fe457bb5459b40514ff6779"
+  },
+  {
+   "key": "buildings/store_lv1_struggling",
+   "file": "assets/buildings/store_lv1_struggling.svg",
+   "blob": "63643fb4ce35f3af1a1d7fdaad27f64e",
+   "present": true,
+   "sha256": "9d1865d9c46ebc40931f842617b2ae50ed6a82af26ccad9e5f83704d3f25d636"
+  },
+  {
+   "key": "farm/fences/fence_north_1_b",
+   "file": "assets/farm/fences/fence_north_1_b.svg",
+   "blob": "641a9724ce223563929e45ef82f6b5fe",
+   "present": true,
+   "sha256": "ef7b2d3103e6eaa8337580aa5c83f08f85dd147746a541444d430065544eacb0",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_field_1_f",
+   "file": "assets/farm/fences/fence_field_1_f.svg",
+   "blob": "65e176c9ce5f51fc39de4c67653a52ea",
+   "present": true,
+   "sha256": "eeea60e26f2b95da31c862a2184035d12f615db69e4458c6aa044b44ba3b2f59",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/strawberry_stage0",
+   "file": "assets/crops/strawberry_stage0.svg",
+   "blob": "65f34d80a65ead31d231555e11208a43",
+   "present": true,
+   "sha256": "87aa9dce9affd2a66bbbd0142c84cce20631fc840733025dcd8c8d0cd5cd1dc0"
+  },
+  {
+   "key": "crops/strawberry_stage3",
+   "file": "assets/crops/strawberry_stage3.svg",
+   "blob": "66986fe87c2a6bfad758d99f4a11c39d",
+   "present": true,
+   "sha256": "af323ac177a9e12325ece83712afe3ca729dbe1d9882a3fc3c9b8fac2f3a4c13"
+  },
+  {
+   "key": "props/blossom_tree",
+   "file": "assets/props/blossom_tree.svg",
+   "blob": "6792ad714191d08df36664f0068142aa",
+   "present": true,
+   "sha256": "5ddc6d44b96161d171c059b547a998483783b624b1aa4001d769360f51a7327c",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_west_5_b",
+   "file": "assets/farm/fences/fence_west_5_b.svg",
+   "blob": "69facdf717f6ce6ced1c5a3dc1d64c52",
+   "present": true,
+   "sha256": "5054611583671d41597de91f78388cffd73c6c40abfdee5533e4a6dd2d28dacd",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/shed_lv1_leaky_shed",
+   "file": "assets/buildings/shed_lv1_leaky_shed.svg",
+   "blob": "6ac3de6e5b626b8282e235596459f1f0",
+   "present": true,
+   "sha256": "b09503b544bdbf1d2e3a43caf609686bd2736071c837f606ba8dd4f99ad4337a"
+  },
+  {
+   "key": "farmer/hairf_crop_1",
+   "file": "assets/farmer/hairf_crop_1.svg",
+   "blob": "6b81cebb8387e3cc994ce9024e0e7c9f",
+   "present": true,
+   "sha256": "6a0793e92436d6d5719beb44aa9b4f3b40206b68786f4697d4ffb6e36fd93214"
+  },
+  {
+   "key": "farmer/hairf_curly_4",
+   "file": "assets/farmer/hairf_curly_4.svg",
+   "blob": "6bb04d5757bb5e63672be9e9667bb694",
+   "present": true,
+   "sha256": "a7f6378bb92f8223e211696c3e3d75b0f03d42659bed009e3f9387c7031ddb8c"
+  },
+  {
+   "key": "crops/potato_stage1",
+   "file": "assets/crops/potato_stage1.svg",
+   "blob": "6bda8c72b0d65aab95b73184eda35e2d",
+   "present": true,
+   "sha256": "d2166a371dda0944bc13720299cd96a5fef6928843d96707b7c5b830acee3d1b"
+  },
+  {
+   "key": "produce/tomato",
+   "file": "assets/produce/tomato.svg",
+   "blob": "6cc9ded933bbaf90c75eb27de0341517",
+   "present": true,
+   "sha256": "24cb0c3cc0bc52cf893d9c22b512d19420f32e235826a46e3fd188911e231eb0"
+  },
+  {
+   "key": "farm/fences/fence_west_1_f",
+   "file": "assets/farm/fences/fence_west_1_f.svg",
+   "blob": "6d9d7a90506c70a5d89811978e369a46",
+   "present": true,
+   "sha256": "4815c80d0f430b78d0ba2b42023e11eb903c373aae4e8e9909d99d3608046a38",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/mill_lv1_derelict",
+   "file": "assets/buildings/mill_lv1_derelict.svg",
+   "blob": "6e64155d0fde7dfb620c6f097e47c8fe",
+   "present": true,
+   "sha256": "462e568f4f118fa0ed17abaa9c7a387fab5289c18f5abb61a9923088a026459e"
+  },
+  {
+   "key": "portraits/cafe_owner",
+   "file": "assets/portraits/cafe_owner.svg",
+   "blob": "6e6c5050369c6d6fb712c569138b2d1c",
+   "present": true,
+   "sha256": "e133e52ae7bd05da9f5dffc1bb90c713235bcce0673436257b74b3044a9720f9"
+  },
+  {
+   "key": "crops/turnip_stage1",
+   "file": "assets/crops/turnip_stage1.svg",
+   "blob": "6e7235cf6234e0ac0f1095f2a8a3e53b",
+   "present": true,
+   "sha256": "9fa940e68f88d2b6e2cbbce372c1d1bb0371a20111c5d0b807f6907c396aa439"
+  },
+  {
+   "key": "farm/fences/fence_east_3_b",
+   "file": "assets/farm/fences/fence_east_3_b.svg",
+   "blob": "71d1b2de29d7fc4aa6b0029e404c52e7",
+   "present": true,
+   "sha256": "2f3dde715ea7aeb5630074b55acca7c0803ec210c9b6711b0eb3ec2884a78dfa",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/skin_1",
+   "file": "assets/farmer/skin_1.svg",
+   "blob": "733befde5b51d2e7be7f78a1ac399ccd",
+   "present": true,
+   "sha256": "0cce1d47554c8479041daa1e0cb18aba0dc1fc25acea2ddc836373d60370a241"
+  },
+  {
+   "key": "ui/icons/dialogue",
+   "file": "assets/ui/icons/dialogue.svg",
+   "blob": "73499f7f2e15edf174f9b604da7433d3",
+   "present": true,
+   "sha256": "cdfde78b8b4de150d190ec5d8a5028c10f03a985d3db756c97b833d358c1d08a"
+  },
+  {
+   "key": "buildings/fields_lv2_rail_fence",
+   "file": "assets/buildings/fields_lv2_rail_fence.svg",
+   "blob": "73f3587d8606c279a766094811c3972f",
+   "present": true,
+   "sha256": "c5162785411257bb6f5611e7555a8e37c83b7b9d62b0ddc58e13cc7b93c2d5c3"
+  },
+  {
+   "key": "buildings/coop_lv2_coop_and_run",
+   "file": "assets/buildings/coop_lv2_coop_and_run.svg",
+   "blob": "73f6f00a9689d13fcd24f8a095c66670",
+   "present": true,
+   "sha256": "a836796a3abdd6cb01f2f1634de52193c73c57b3e203ed203e70b125308e492d"
+  },
+  {
+   "key": "buildings/cafe_lv3_garden_terrace",
+   "file": "assets/buildings/cafe_lv3_garden_terrace.svg",
+   "blob": "7475b2624d7fcbec97b02c1236a20a59",
+   "present": true,
+   "sha256": "2bd023705485f6f0252799933f8350c2a2b12843335e17cc1b43f043805e4079"
+  },
+  {
+   "key": "farm/fences/fence_field_4_f",
+   "file": "assets/farm/fences/fence_field_4_f.svg",
+   "blob": "74866c9c95e66f3a512e53b023452772",
+   "present": true,
+   "sha256": "6be9cb25e44954a5245b547353c6c56276378e143f87cb875e5600de612bed67",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/shoes_clogs",
+   "file": "assets/farmer/shoes_clogs.svg",
+   "blob": "74fd4206140da492e55f9710c6fbd8ea",
+   "present": true,
+   "sha256": "79e28f97c18a9f06919f80c674bd39a7eaa721ccf6b3a6a605a01dc034db93fa"
+  },
+  {
+   "key": "farm/fences/fence_field_5_b",
+   "file": "assets/farm/fences/fence_field_5_b.svg",
+   "blob": "75ad1230324dc6bdcaeb2a5161595e62",
+   "present": true,
+   "sha256": "da2ea05e52fbe29463a90e11358270c5f1afe79573c0f5e8fb888214ec9b5395",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/lettuce_stage1",
+   "file": "assets/crops/lettuce_stage1.svg",
+   "blob": "769695adc47125c7cf56500e3f71a949",
+   "present": true,
+   "sha256": "bb58f750844b0a1d390cf2bc9e49f3016ca27164f0edc00f6653dac5bf9f2173"
+  },
+  {
+   "key": "farmer/hairb_pony_0",
+   "file": "assets/farmer/hairb_pony_0.svg",
+   "blob": "77d8fe8e8cc6c4f7406fbabf3c32fcf9",
+   "present": true,
+   "sha256": "91fc94152904eeb5f3a9be1a78d78d2e7bcdc1170008292bb3ff75a48eb2d782"
+  },
+  {
+   "key": "crops/turnip_stage2",
+   "file": "assets/crops/turnip_stage2.svg",
+   "blob": "78d094208a389b18c66a3462c7af5e91",
+   "present": true,
+   "sha256": "285890a58a53549727ace39f25c9d2e9eef15780d1c4d3cff019bfd33cfa22be"
+  },
+  {
+   "key": "farm/fences/fence_south_1_b",
+   "file": "assets/farm/fences/fence_south_1_b.svg",
+   "blob": "78f3ab133ef1c26032d32b7f1a876b84",
+   "present": true,
+   "sha256": "98370992e66361a9d932b312bb088a85b4f90771b259da7ab7505a5444cab27a",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_north_1_f",
+   "file": "assets/farm/fences/fence_north_1_f.svg",
+   "blob": "7912a759a5f4b58a01891e12be70b801",
+   "present": true,
+   "sha256": "257833fb1510a18137a8f718a9b96146b0ad7256c0367bb7744502d9df086645",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "produce/corn",
+   "file": "assets/produce/corn.svg",
+   "blob": "79d681918b9f6082356560d65bd8a8b5",
+   "present": true,
+   "sha256": "8d0d71f9f286d695578b806a4c71622dcc546b028c8b9072cbd652d069fce115"
+  },
+  {
+   "key": "buildings/stall_lv2_awning_stall",
+   "file": "assets/buildings/stall_lv2_awning_stall.svg",
+   "blob": "7a0dd2c76c8a9fcc0971f692fa26d6d8",
+   "present": true,
+   "sha256": "a1ea181dc84a981c05deb415f529b724df36f30a6427416a59ebf73b54819215"
+  },
+  {
+   "key": "buildings/fields_lv5_walled_garden",
+   "file": "assets/buildings/fields_lv5_walled_garden.svg",
+   "blob": "7adeb44b370204c19650aedc4df6e63c",
+   "present": true,
+   "sha256": "86f96bcc164ec2b8ca0e6615069d9bb52f7e3ce20031ef037024a6058ff976ca"
+  },
+  {
+   "key": "produce/pumpkin",
+   "file": "assets/produce/pumpkin.svg",
+   "blob": "7b0f62ee19b4ffe2d97b446d4f58a79d",
+   "present": true,
+   "sha256": "5990495b1063959f87bd271daf56e664ee9ea7c7a53253ee5d732d2db1f7e477"
+  },
+  {
+   "key": "ui/icons/rain",
+   "file": "assets/ui/icons/rain.svg",
+   "blob": "7b3f3cfedfbdba11db97014a157340a7",
+   "present": true,
+   "sha256": "10e59881f564a05f36e80873b6a3c7008817e7934cd7f53880360c4ee5c770a7"
+  },
+  {
+   "key": "farmer/hairf_bun_4",
+   "file": "assets/farmer/hairf_bun_4.svg",
+   "blob": "7b5544b3488fb57f6f9a024c8f3e186e",
+   "present": true,
+   "sha256": "87b8641f86ce189615f1c94872e612f58fb69d053b920cccf96af62cd46c43a6"
+  },
+  {
+   "key": "farm/fences/fence_field_5_f",
+   "file": "assets/farm/fences/fence_field_5_f.svg",
+   "blob": "7b784cf896f804ee33ba1e8f988bdf2f",
+   "present": true,
+   "sha256": "c89c8cb34e5aa2057dea79d4711cad278f6e207710ff3c3ffab48107ade819be",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/depot_lv4_co_op_sign",
+   "file": "assets/buildings/depot_lv4_co_op_sign.svg",
+   "blob": "7dce8e4da4d649c24db13677cea84b11",
+   "present": true,
+   "sha256": "70a7557408d15c06ab29017050945adc403899e7f71ca8c2462417116b7acd6a"
+  },
+  {
+   "key": "farm/lots/lot_overlay_south",
+   "file": "assets/farm/lots/lot_overlay_south.svg",
+   "blob": "7e20965d0a2fff1cec7a7b0e0d0558dc",
+   "present": true,
+   "sha256": "7b38742a4d607f521e11f62581d22e738bbd23025b7c196d204c19938033792a",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/rain_barrel",
+   "file": "assets/props/rain_barrel.svg",
+   "blob": "7f1dda25acfd85cfbc5f0c4cb1963c2c",
+   "present": true,
+   "sha256": "e4cd43f73ffb242058c449d07a9d00aaf4063a1419945035b18cbf03dc34ef83",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "scenes/farm_scene",
+   "file": "assets/scenes/farm_scene.webp",
+   "blob": "80132276752e822832e3cf13a6fab585",
+   "present": true,
+   "sha256": "1a422b8f32e1780199ff41f63bec17c7d104d21fd2ad650bd012a25e7b75aae8"
+  },
+  {
+   "key": "farmer/hairb_long_1",
+   "file": "assets/farmer/hairb_long_1.svg",
+   "blob": "803540bd45dac42a14cb4e3b74da3897",
+   "present": true,
+   "sha256": "90665163e4c8254913b45dfc45739d6a61a26cd4900d96704eac432429672ca3"
+  },
+  {
+   "key": "tiles/boardwalk",
+   "file": "assets/tiles/boardwalk.svg",
+   "blob": "80e37c33a40c2d63f3da69c40f4a2246",
+   "present": true,
+   "sha256": "186b4a51a8fbd93735d174d14aa45b301c6d3a1ed01ef9b4948ffb9e2e88a640",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "ui/icons/settings",
+   "file": "assets/ui/icons/settings.svg",
+   "blob": "812fd9cae77ed18a651839062e8e719b",
+   "present": true,
+   "sha256": "d46d4f6f8348d19ca9b432634ea6917c5f6fe1889d8e45b1baa5c8dcb5aae368"
+  },
+  {
+   "key": "farmer/hairb_pony_3",
+   "file": "assets/farmer/hairb_pony_3.svg",
+   "blob": "853ccd519e0e9c949592b8e9c5a35c33",
+   "present": true,
+   "sha256": "45bb9f3c38e6c83dd159da47cc00fad51bf14d642b40acec19e0bc9445540071"
+  },
+  {
+   "key": "farm/fences/fence_road_3_b",
+   "file": "assets/farm/fences/fence_road_3_b.svg",
+   "blob": "8552cf43bb9edfaee5c5879ec2fb78b4",
+   "present": true,
+   "sha256": "97022a97c34fbd8449f8c1b671129ac1a1d8499aeb6ad07cd0ff8f59b5b42bff",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/build/beehives",
+   "file": "assets/farm/build/beehives.svg",
+   "blob": "867a9b35053484d888298928b1bcf977",
+   "present": true,
+   "sha256": "d5bc754a80bc23d14018f3d2b3a0a202568ac8e3eb97977eb3bfb084fe141dad"
+  },
+  {
+   "key": "buildings/cottage_lv10_country_estate",
+   "file": "assets/buildings/cottage_lv10_country_estate.svg",
+   "blob": "8722f99dc1e3b5f368fe780fa9836c1c",
+   "present": true,
+   "sha256": "d294d844f465a19c0d2ae407c47c1bb434ecf88fcbf861d9f1ec04e0adac1a90"
+  },
+  {
+   "key": "crops/carrot_stage3",
+   "file": "assets/crops/carrot_stage3.svg",
+   "blob": "87252ee6df1949bbca7926722c7a34cb",
+   "present": true,
+   "sha256": "1bcd7f99769eb47a506aa986db418d96710364313a49eafc621e0abd3d95189e"
+  },
+  {
+   "key": "buildings/workshop_lv3_timber_yard",
+   "file": "assets/buildings/workshop_lv3_timber_yard.svg",
+   "blob": "8773022e99b0de32504a98765581f2c5",
+   "present": true,
+   "sha256": "27b91786223339535d85af47c18330ce8546f38c6b4b9cf5fe68710159db950a"
+  },
+  {
+   "key": "buildings/bus_lv2_shelter",
+   "file": "assets/buildings/bus_lv2_shelter.svg",
+   "blob": "8864011aa3a7e76ca9d60dd34553dabf",
+   "present": true,
+   "sha256": "162c3d229d714bcde9c3c28b19f03d8c94e90afb9ab26a21f2c8e35e5da33f4b"
+  },
+  {
+   "key": "crops/corn_stage0",
+   "file": "assets/crops/corn_stage0.svg",
+   "blob": "8876ccf4050f8112436ce07c104961ca",
+   "present": true,
+   "sha256": "7025c9b9a03143c29f6e5eb107f451345bc907a2c3730797af7719752c31e404"
+  },
+  {
+   "key": "crops/turnip_stage3",
+   "file": "assets/crops/turnip_stage3.svg",
+   "blob": "88b36ad13f2e0902e3d2f704d92e544f",
+   "present": true,
+   "sha256": "c135630ff00f79288ad093dc654d86802675239f9f401c5b4c220af1a69a07b0"
+  },
+  {
+   "key": "buildings/stall_lv3_double_stall",
+   "file": "assets/buildings/stall_lv3_double_stall.svg",
+   "blob": "89708c018b569f3019a1b75387e708f5",
+   "present": true,
+   "sha256": "512e9cf22e2c665aa6f6b433f7024c637ec0736b460aaafcbab3092809d7d500"
+  },
+  {
+   "key": "crops/lettuce_stage0",
+   "file": "assets/crops/lettuce_stage0.svg",
+   "blob": "89f424f33b5218263aff2a4aeac6f913",
+   "present": true,
+   "sha256": "449f5a35aa3c10e95f9d30a4768510b3cb0ecddaeea66353509ac9b9fc19ce16"
+  },
+  {
+   "key": "crops/tomato_stage4",
+   "file": "assets/crops/tomato_stage4.svg",
+   "blob": "8a8974be206fd1dc9957f7c0fc331965",
+   "present": true,
+   "sha256": "e67cca86929626911968b86515466eeb9895a431a90dea3696019df764ac7327"
+  },
+  {
+   "key": "crops/blueberry_stage1",
+   "file": "assets/crops/blueberry_stage1.svg",
+   "blob": "8aaec0607664819bf19abcbbd9c0d155",
+   "present": true,
+   "sha256": "43459d80f9494df4fd569553b4d37e29bd57d34bd7be8b5815f87b2e87ce15c9"
+  },
+  {
+   "key": "farm/fences/fence_west_1_b",
+   "file": "assets/farm/fences/fence_west_1_b.svg",
+   "blob": "8b25537563f979944041d284267da266",
+   "present": true,
+   "sha256": "9a3d457ba86ec96b471633fcea38b1f40a2c6a06d16d9e7d9fde9990eaacb6ec",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_south_3_b",
+   "file": "assets/farm/fences/fence_south_3_b.svg",
+   "blob": "8c99862eb3bb455775527e99985151d0",
+   "present": true,
+   "sha256": "3f28572c574f8b1b96337b4a8b416440ae2d613bd8a4893eda8dd8b82e88f78b",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "ui/icons/calendar",
+   "file": "assets/ui/icons/calendar.svg",
+   "blob": "8ce6079a14f408482bbae41f352bf929",
+   "present": true,
+   "sha256": "cf51877002e950fb780df35fa1890bf5a3afb7f377be27b3ff166c9e1446fe2a"
+  },
+  {
+   "key": "buildings/cottage_lv2_mended_shack",
+   "file": "assets/buildings/cottage_lv2_mended_shack.svg",
+   "blob": "8d8f8cb8b9e25bdc4519b833dbc6f6cd",
+   "present": true,
+   "sha256": "99fc0e467140808aeddcfbb25878568eaed5cb232aabca210b14d22f342d66e0"
+  },
+  {
+   "key": "buildings/mill_lv5_mill_estate",
+   "file": "assets/buildings/mill_lv5_mill_estate.svg",
+   "blob": "8e3d47e38365a6d160380072b9965a1a",
+   "present": true,
+   "sha256": "46d3ae46ea7257c435ace1c65cc08b3aa13f09252db3e40c73028d691e6d173c"
+  },
+  {
+   "key": "portraits/delivery_driver",
+   "file": "assets/portraits/delivery_driver.svg",
+   "blob": "8ef08c3d001315e37a20335d06b28695",
+   "present": true,
+   "sha256": "855d91747ba26a3d5dbd302072377ac967af4ff919dffb905162b85743ecb8ae",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_east_4_b",
+   "file": "assets/farm/fences/fence_east_4_b.svg",
+   "blob": "8f536961debf75877463fe239da3af1f",
+   "present": true,
+   "sha256": "f6d7cd32f6c65bb0e37b0b40e7e53a2a26f40519e9c45880644feb9e944dd8ea",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/potato_stage2",
+   "file": "assets/crops/potato_stage2.svg",
+   "blob": "9027df71aebd8162d3638837b6df8447",
+   "present": true,
+   "sha256": "a5d7d794c01482dda58ddab602939bad1b740fb8b8d3232a7de705b089eff7e2"
+  },
+  {
+   "key": "props/lantern_post",
+   "file": "assets/props/lantern_post.svg",
+   "blob": "90c6b7dd1d214ba16e7efe862f7e0d80",
+   "present": true,
+   "sha256": "ddb53306a407827f04fbc9294da33ae67d33bcc49abaeda6b6603cf7f8bea4f3",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/apple_tree",
+   "file": "assets/props/apple_tree.svg",
+   "blob": "9358551c1c4123c21d0214fa9c42d735",
+   "present": true,
+   "sha256": "d73ecd4ae9a83b73974722a394d852680c354f74753c14b7b913911bf5f0b795",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/harvest_crates",
+   "file": "assets/props/harvest_crates.svg",
+   "blob": "93b87f24944042d511bf4edb53738d32",
+   "present": true,
+   "sha256": "74bf9c567fbb7f0f951e82860c94a27ff666e59bc2715bd98d70f4605f7b8726",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/cottage_lv3_repaired_cottage",
+   "file": "assets/buildings/cottage_lv3_repaired_cottage.svg",
+   "blob": "93f548deedf7ecb975cefb549bb4c208",
+   "present": true,
+   "sha256": "814b1ee10d8a75b5fd56b81eeeb320dc7aab6b59b89f8d0f74407b3022d5d95a"
+  },
+  {
+   "key": "buildings/depot_lv1_abandoned_depot",
+   "file": "assets/buildings/depot_lv1_abandoned_depot.svg",
+   "blob": "95be7e41d5358eb61cf5fd1e818ac90a",
+   "present": true,
+   "sha256": "96a442639f578af37cd34b11de40ba13bd97ae9858796fa7130804897f041835"
+  },
+  {
+   "key": "props/rock",
+   "file": "assets/props/rock.svg",
+   "blob": "95e58d80e1144f910bebac72f20b28b5",
+   "present": true,
+   "sha256": "7a097aa581380425686b17072e6987be9cb6d8df88998d72e61d90e036aab1bf",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/item_basket",
+   "file": "assets/farmer/item_basket.svg",
+   "blob": "97382407dcbb8f4a86bd8c478f0654f9",
+   "present": true,
+   "sha256": "c4545747079d365f53a9c6ffe81e35395fbce3ad633329533f00ef2a52cbdb6a"
+  },
+  {
+   "key": "farmer/hairf_short_0",
+   "file": "assets/farmer/hairf_short_0.svg",
+   "blob": "978b8be8af233a38f3e32daec65c7d61",
+   "present": true,
+   "sha256": "b243393329a58ff73ac88542ec0e19ac44ddfca765453125c7e782fe70177a4f"
+  },
+  {
+   "key": "ui/icons/sleep",
+   "file": "assets/ui/icons/sleep.svg",
+   "blob": "98fe11e5f53f9ff5ec1ceef29733f5cf",
+   "present": true,
+   "sha256": "a0435531e0acf49d4a550b7b726721f96bfeb91af1b3ca687719d99fde630932"
+  },
+  {
+   "key": "buildings/store_lv2_restocked",
+   "file": "assets/buildings/store_lv2_restocked.svg",
+   "blob": "997401175fd20a584337c05b194bb614",
+   "present": true,
+   "sha256": "e5206c707f15c06a694e349de6878b0e1fc864cc5c50cd4080cdb18f7f2d0d1e"
+  },
+  {
+   "key": "farmer/hairf_bun_0",
+   "file": "assets/farmer/hairf_bun_0.svg",
+   "blob": "9a8e100ddd7e83613880ef7ebaad32e5",
+   "present": true,
+   "sha256": "4475bc15bc645773fcf5cf861cda76386714418abb2d518feab223ad2023d80e"
+  },
+  {
+   "key": "farmer/hairf_long_4",
+   "file": "assets/farmer/hairf_long_4.svg",
+   "blob": "9ab101267339e0cdec20dcf454563dee",
+   "present": true,
+   "sha256": "a04696f21805b57759551dc02e52c5086b271d018613656c70247bb03c0b565f",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/cottage_lv5_farmstead",
+   "file": "assets/buildings/cottage_lv5_farmstead.svg",
+   "blob": "9ab4f62acebf6a575dd2e5117fd33895",
+   "present": true,
+   "sha256": "e00924e3dc864499a6ce9580de07933149fd138b23762965f0421c28834b1fb8"
+  },
+  {
+   "key": "ui/icons/sunny",
+   "file": "assets/ui/icons/sunny.svg",
+   "blob": "9b8d733a86b635a124ffe54849528250",
+   "present": true,
+   "sha256": "f15aa22d9ea29a6844a94a0700248bd4e51b5dae4bc545b4d904438e8941df30"
+  },
+  {
+   "key": "farmer/face_nb",
+   "file": "assets/farmer/face_nb.svg",
+   "blob": "9e10ac1a2068411d9c3efa38f40787ee",
+   "present": true,
+   "sha256": "38d38593541a62c05cc273aaebc75c965ad97ab38ce2692da2feccb17d18a55c"
+  },
+  {
+   "key": "farmer/hairf_long_0",
+   "file": "assets/farmer/hairf_long_0.svg",
+   "blob": "9e4023dcec58896ea6a6dc493cbe8c89",
+   "present": true,
+   "sha256": "b243393329a58ff73ac88542ec0e19ac44ddfca765453125c7e782fe70177a4f",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/plot_overgrown",
+   "file": "assets/farm/plot_overgrown.svg",
+   "blob": "9ec3648e49e283eb80241d49b9e35816",
+   "present": true,
+   "sha256": "dfac76e5ae162022c5edc0da9d05710ffc92d6ea39a72c7f42576b895db3b7cf"
+  },
+  {
+   "key": "farm/fences/fence_east_2_b",
+   "file": "assets/farm/fences/fence_east_2_b.svg",
+   "blob": "9ee040d024f21fcfdc54b14a0e75db9f",
+   "present": true,
+   "sha256": "a21b28a32c993049285ceab3ee9d276c30130f82835ea8da00afba6badae9418",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/shed_lv4_red_barn",
+   "file": "assets/buildings/shed_lv4_red_barn.svg",
+   "blob": "a05e4b2485d1b0116fbba645d054d3ba",
+   "present": true,
+   "sha256": "9017227985b49750425feac4abf238ad40cd4dc5e17fbcf880b310cb6d538600"
+  },
+  {
+   "key": "crops/carrot_stage2",
+   "file": "assets/crops/carrot_stage2.svg",
+   "blob": "a2435ee1aef73f732834439e35247041",
+   "present": true,
+   "sha256": "7c247fd1c7fec1d358a090f7c8ea11ef856aef50d05fd09da9903675682be560"
+  },
+  {
+   "key": "farm/fences/fence_south_1_f",
+   "file": "assets/farm/fences/fence_south_1_f.svg",
+   "blob": "a261f53c559536fd5d7581adf13e5353",
+   "present": true,
+   "sha256": "f76a028b9a25322bf9821d19ab87e37fd837c42bfad95baee37cd490b1e4e416",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/greenhouse_lv2_glasshouse",
+   "file": "assets/buildings/greenhouse_lv2_glasshouse.svg",
+   "blob": "a38387d67a8964ad0ee4aac7cbefbfaf",
+   "present": true,
+   "sha256": "04b14aa82eb5820e62caa03f74b0e8487ea402ce093c51797ef46879f6cca553"
+  },
+  {
+   "key": "crops/strawberry_stage4",
+   "file": "assets/crops/strawberry_stage4.svg",
+   "blob": "a3e644ed38280355431f739fb9142de5",
+   "present": true,
+   "sha256": "5f7ba3471e7d195340e95f2c720d51cb117d8c1b6d484294cb40f8e1c0a1cd15"
+  },
+  {
+   "key": "farm/lots/lot_overlay_west",
+   "file": "assets/farm/lots/lot_overlay_west.svg",
+   "blob": "a40bd3ed8820b89e2de4454f58f842f5",
+   "present": true,
+   "sha256": "bd94f31fb00488fb38babfe7d3dd8459cb33d6b23dd8ef5351085ab7fa1499da",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/stall_lv4_market_hall",
+   "file": "assets/buildings/stall_lv4_market_hall.svg",
+   "blob": "a54bfd015955fcd889a1382fb2564fad",
+   "present": true,
+   "sha256": "726b24c7670248a1a9e7bddb689cb1400f24ecc700a63926b97259416ab45856"
+  },
+  {
+   "key": "crops/corn_stage1",
+   "file": "assets/crops/corn_stage1.svg",
+   "blob": "a7314b4d135f682e7a73bc3f109b5033",
+   "present": true,
+   "sha256": "74bbefc3f0c99265ad23f388cf8c8963b48a00a6ddda66d273658c980fc2967c"
+  },
+  {
+   "key": "props/gate",
+   "file": "assets/props/gate.svg",
+   "blob": "a7d3416c6529813560bda0270bd85abb",
+   "present": true,
+   "sha256": "a2dca9295a9af99b6d0caa23ab1885c13201b03407cc999e9a2dd448bab1fd0c",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/mill_lv4_mill_bakery",
+   "file": "assets/buildings/mill_lv4_mill_bakery.svg",
+   "blob": "a8976aee68c90859abf7ed31d05329c0",
+   "present": true,
+   "sha256": "3af8ebffb89464c5caff5c345538d414d44f65ee2b70909c64769ea3baed114c"
+  },
+  {
+   "key": "crops/sunflower_stage0",
+   "file": "assets/crops/sunflower_stage0.svg",
+   "blob": "a926da0569efdd29419290a41e47019d",
+   "present": true,
+   "sha256": "946f916361785f81bbce74a0efd505e614028a92bb61b43262f9ef91fbaceaa5"
+  },
+  {
+   "key": "farm/fences/fence_road_4_f",
+   "file": "assets/farm/fences/fence_road_4_f.svg",
+   "blob": "aa54a715f525a84412257d76287174e5",
+   "present": true,
+   "sha256": "edbefc680edab341fa6f794a1c765545a928d17fcbc42718c704256abf83888d",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/face_woman",
+   "file": "assets/farmer/face_woman.svg",
+   "blob": "aa5efc7a8d4ea5c9dc79d403fd5b5697",
+   "present": true,
+   "sha256": "df208c161222e2fed034b49a2c78676686e269ed6358bb7ac6240451fdc3620f"
+  },
+  {
+   "key": "farm/fences/fence_west_4_b",
+   "file": "assets/farm/fences/fence_west_4_b.svg",
+   "blob": "aac405ea2150715ee007a4f778ddd3a0",
+   "present": true,
+   "sha256": "05a58aef1556f0fb21394445de63a64d3b7c1de47e7ccbfbeb1308e558ce2c14",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/workshop_lv1_disused",
+   "file": "assets/buildings/workshop_lv1_disused.svg",
+   "blob": "aadfde0efb8a48facfe4324f72d0f8ee",
+   "present": true,
+   "sha256": "2099f089f6ec89d9fb5159737e554b08fd0aed8c01960d2e5117e158180ee16e"
+  },
+  {
+   "key": "props/oak",
+   "file": "assets/props/oak.svg",
+   "blob": "ab0595b393e6df2dff16a911aa578b66",
+   "present": true,
+   "sha256": "b05a2f8814c647d43a307a47d6a13fed3f4bcd6b0d7db3bbb488a17425b9c150",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/pumpkin_stage1",
+   "file": "assets/crops/pumpkin_stage1.svg",
+   "blob": "abb218e4074c5516f7e8ef467c8b58e1",
+   "present": true,
+   "sha256": "4fc503f07ff360db3fc8fe7320c86260e9b3f881c60d17f994611d24e130290e"
+  },
+  {
+   "key": "farm/fences/fence_north_4_f",
+   "file": "assets/farm/fences/fence_north_4_f.svg",
+   "blob": "abc8f32146914c1d490ca19da2b892b9",
+   "present": true,
+   "sha256": "db6fe4bf6ae5faa3f00fa1d59964875afa37a9f7ecc158306759a58faa545939",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/shadow",
+   "file": "assets/farmer/shadow.svg",
+   "blob": "ac58445658567bcf4a09922b47207326",
+   "present": true,
+   "sha256": "dd46b81eb34b3a1e6a45cc216ba4c268cde555b481c72211065f296e6b08b5a2"
+  },
+  {
+   "key": "farm/fences/fence_road_5_b",
+   "file": "assets/farm/fences/fence_road_5_b.svg",
+   "blob": "ac9237f9a16307c24f61a3af2623c47e",
+   "present": true,
+   "sha256": "7000520864beef068e9b53427b61f1b0540bffb8d6724438f827acb04e299379",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/coop_lv4_poultry_yard",
+   "file": "assets/buildings/coop_lv4_poultry_yard.svg",
+   "blob": "ad0f8651ae5e2dfe54ae3159d33013be",
+   "present": true,
+   "sha256": "0b296c3e74121692efea769814856f016cec1ed0a5b1efc813e9fbaf351540c8"
+  },
+  {
+   "key": "buildings/bus_lv5_village_halt",
+   "file": "assets/buildings/bus_lv5_village_halt.svg",
+   "blob": "aec311c41e5183a844215f65d050f5af",
+   "present": true,
+   "sha256": "7b3c03743c7557ad98cc883fd83ee1c841974b5c5021c153f9bdc687fdefc551"
+  },
+  {
+   "key": "farmer/item_pot",
+   "file": "assets/farmer/item_pot.svg",
+   "blob": "af818588d10e677178407b9f197510e8",
+   "present": true,
+   "sha256": "16b809d9abc60b8de11e1dff7b5e5b2e2b9068a9987934506721c997425deb4a"
+  },
+  {
+   "key": "crops/blueberry_stage0",
+   "file": "assets/crops/blueberry_stage0.svg",
+   "blob": "b0d13abd39c0eb3205f1790d539249df",
+   "present": true,
+   "sha256": "af2b9119de0bdcf5f5f35dcf8c2ed5c75381964597b687767cf228f70d42c21b"
+  },
+  {
+   "key": "farmer/top_plaid",
+   "file": "assets/farmer/top_plaid.svg",
+   "blob": "b100009656a6cd91a93b541da498dcbc",
+   "present": true,
+   "sha256": "9ebf1024247618e36d9b40881eee87c534aaa9983bfad3013ebc125e12337712"
+  },
+  {
+   "key": "farm/fences/fence_east_4_f",
+   "file": "assets/farm/fences/fence_east_4_f.svg",
+   "blob": "b29245c9f1ea01a76e7d89b0ebb66cd8",
+   "present": true,
+   "sha256": "205c25be4f5462ddc2195c4f4def08476a1634a65c17ab3bedc2a86fafac3a41",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairf_pony_0",
+   "file": "assets/farmer/hairf_pony_0.svg",
+   "blob": "b2b0f8952b042d47c9eb0efbc0b94721",
+   "present": true,
+   "sha256": "b243393329a58ff73ac88542ec0e19ac44ddfca765453125c7e782fe70177a4f",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "produce/turnip",
+   "file": "assets/produce/turnip.svg",
+   "blob": "b4af56ad6301056caa4f9172cb653f4b",
+   "present": true,
+   "sha256": "d54449c93ca142754e56b4f98212eb575c57e35ab822f15f8f917f28a4b92438"
+  },
+  {
+   "key": "farmer/hairf_long_3",
+   "file": "assets/farmer/hairf_long_3.svg",
+   "blob": "b4b8e65afeb936f34e9be9b5ad8d5f29",
+   "present": true,
+   "sha256": "cb7185d0f853d22e2dbaf47c1c475f55a7b94b109fcf5772981ee95262b75735",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/rail_fence",
+   "file": "assets/props/rail_fence.svg",
+   "blob": "b58307e780c8ec0fb73fd85d72af7a2e",
+   "present": true,
+   "sha256": "e97f07a258b922939184a80d8b736c8a7769dabc6ef7bf648892882c178f59f5",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/item_crate",
+   "file": "assets/farmer/item_crate.svg",
+   "blob": "b5b55cd95849279e498dbe4333de793f",
+   "present": true,
+   "sha256": "c412731f083ad0317b4d255ab8323ed4f9d56b13f330fa39d5e2c5b23903979b"
+  },
+  {
+   "key": "buildings/fields_lv4_dry_stone_wall",
+   "file": "assets/buildings/fields_lv4_dry_stone_wall.svg",
+   "blob": "b60d50ea9e0e381ab9c255b72ee2ff4b",
+   "present": true,
+   "sha256": "092f8238d1a189760f061b2769672901b31a1820b1d084f8212371767a47be29"
+  },
+  {
+   "key": "farm/fences/fence_road_3_f",
+   "file": "assets/farm/fences/fence_road_3_f.svg",
+   "blob": "b7dbb8dafc79280275186070d372ee3f",
+   "present": true,
+   "sha256": "ef78824847425145ea5e85c6d2a4f1c52192f303e9e54bef81c17021a2ea8388",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "ui/icons/cloudy",
+   "file": "assets/ui/icons/cloudy.svg",
+   "blob": "b8433ea39b316a55dec7802af6379218",
+   "present": true,
+   "sha256": "00de535857c1500b28a0dea6e3e09100e21c42d649d1ea53e1b5ccc5af5f9ed7"
+  },
+  {
+   "key": "crops/tomato_stage2",
+   "file": "assets/crops/tomato_stage2.svg",
+   "blob": "b934da9564e6af9afb9a057c20eabced",
+   "present": true,
+   "sha256": "d5d3ba7328f1b5b4c5c1d143c4c54fda1f933f02aecd2809a684c0ce04e923ee"
+  },
+  {
+   "key": "crops/tomato_stage3",
+   "file": "assets/crops/tomato_stage3.svg",
+   "blob": "bbfd7f3e6b529315d697c0c55f4c4a3a",
+   "present": true,
+   "sha256": "75f725433467aec4e0539771f1fdb184f60d2ece8d48d4a80e4dbbb7c8012c80"
+  },
+  {
+   "key": "farm/fences/fence_field_3_f",
+   "file": "assets/farm/fences/fence_field_3_f.svg",
+   "blob": "bca7e0f52e6df7495b61279ac61b4ab5",
+   "present": true,
+   "sha256": "4aa651110bb56d6b2988e2a7a7e0c27b2dd37347b1ccb524f0173ade30b30bad",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "props/compost_bays",
+   "file": "assets/props/compost_bays.svg",
+   "blob": "bdc5c6caac44f035f97b69997f331089",
+   "present": true,
+   "sha256": "b73c518a49e197f94ad52a23cf07baf995b57e960682ce224279b295371add47",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_north_5_b",
+   "file": "assets/farm/fences/fence_north_5_b.svg",
+   "blob": "be21ef1d3aca2f41ac95cf693f97af04",
+   "present": true,
+   "sha256": "2141278e6e4df469a2593e02e839c9c82b0107ffafd37187b3c75b697eadb9df",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_south_4_f",
+   "file": "assets/farm/fences/fence_south_4_f.svg",
+   "blob": "bf1a09184fb122452befe42e876c5ba4",
+   "present": true,
+   "sha256": "fff2c9a711186595acbe62b5a8147347ffb3303053d8d7710cccec8daebbedae",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/shed_lv5_barn_silo",
+   "file": "assets/buildings/shed_lv5_barn_silo.svg",
+   "blob": "bfb6bdb1a3e13c76fd7db67cc9ce46ef",
+   "present": true,
+   "sha256": "1aba6ef4a712be66d053554c70cb4737839d17d459c342b3d6ccc5a1cd5c545a"
+  },
+  {
+   "key": "ui/icons/journal",
+   "file": "assets/ui/icons/journal.svg",
+   "blob": "bfc48ec96478e6033bcf0dc7e648445b",
+   "present": true,
+   "sha256": "dc2cb6c2521bc4d4e6c12bb40bea855bfbe24a58956a73594789944789b2da7a"
+  },
+  {
+   "key": "farmer/hairf_crop_0",
+   "file": "assets/farmer/hairf_crop_0.svg",
+   "blob": "bfd16788c91dced776e657b6a695b5e2",
+   "present": true,
+   "sha256": "79cdfc3bceb29487d09975a1190cbe89ae034126a220f6978e1184215a31378d"
+  },
+  {
+   "key": "buildings/workshop_lv5_builder_s_yard",
+   "file": "assets/buildings/workshop_lv5_builder_s_yard.svg",
+   "blob": "c19dd2833578416c953983ff9c6025dd",
+   "present": true,
+   "sha256": "38c9d067972893fe7d722432a6491be0758a9a838dbf855561a3cc80f4fe2e41"
+  },
+  {
+   "key": "farmer/hairf_long_2",
+   "file": "assets/farmer/hairf_long_2.svg",
+   "blob": "c4b3c4b9a933710e8725834e29f76268",
+   "present": true,
+   "sha256": "55ea8f1c132190277129483452a68fb5c3b4b1822cb7ed29331041d8abbd1aa1",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_west_3_b",
+   "file": "assets/farm/fences/fence_west_3_b.svg",
+   "blob": "c56b63f05259a1ca14d52c5508d2b336",
+   "present": true,
+   "sha256": "df4a283e3532adc7c1ba4c38189b4967310e227ae97a3305dc9666b351a73da5",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_west_2_b",
+   "file": "assets/farm/fences/fence_west_2_b.svg",
+   "blob": "c605df04e5fbd46fac7772944d134d47",
+   "present": true,
+   "sha256": "97d797c4f82afdb2cf74ef430cc93ee468599d9108374f7d9b38c0c5f7400667",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/skin_4",
+   "file": "assets/farmer/skin_4.svg",
+   "blob": "c6f977434737df8d646be96cdefa9df4",
+   "present": true,
+   "sha256": "71eb41f4b4abc6d9f9319ed2950487d6f6883d81b2b7e11726b821eafbcb403f"
+  },
+  {
+   "key": "produce/potato",
+   "file": "assets/produce/potato.svg",
+   "blob": "c74d578893ddf5cd0a3fc1b109c25e84",
+   "present": true,
+   "sha256": "59211aa59502391e1707268034acd543aba2bdd2223059dea0e55219855ae565"
+  },
+  {
+   "key": "farmer/hairf_curly_0",
+   "file": "assets/farmer/hairf_curly_0.svg",
+   "blob": "c8506e6018b9cf625670b3f5d2e734d3",
+   "present": true,
+   "sha256": "e5fe375ae58904f32c754ab3bf2cc9cc2a8a9d6c5ab91d9659de99f91a20df33"
+  },
+  {
+   "key": "portraits/care_worker",
+   "file": "assets/portraits/care_worker.svg",
+   "blob": "c8b15449e08f6a0d80999e6810ba1c7f",
+   "present": true,
+   "sha256": "cadcbc53a36592331f7246a45a1858447dfc2b77302c9d32d737dad2bb0d8d13",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/greenhouse_lv4_potting_yard",
+   "file": "assets/buildings/greenhouse_lv4_potting_yard.svg",
+   "blob": "c8e90bab73ef78d1d62f072ca2eecb8b",
+   "present": true,
+   "sha256": "0cd4c095385351ad26359b98d7d9cfae6a335b731020e1907aebdd2c779ebaac"
+  },
+  {
+   "key": "farmer/hairb_long_2",
+   "file": "assets/farmer/hairb_long_2.svg",
+   "blob": "c960050aac8aa3bb429173d4044e961f",
+   "present": true,
+   "sha256": "ac7117c7beca6ed56b34d2531e7bdc7b8f341b3f4a73ee522c9aea40f3810e10"
+  },
+  {
+   "key": "crops/tomato_stage1",
+   "file": "assets/crops/tomato_stage1.svg",
+   "blob": "c9d1a56c2b642893a4e465741142022f",
+   "present": true,
+   "sha256": "93354f3bb5e9cf10266c390f813082bee42e4fa7cbb7f782dbffe8ed3ae1a12d"
+  },
+  {
+   "key": "farmer/hat_cap",
+   "file": "assets/farmer/hat_cap.svg",
+   "blob": "c9e7627084bfa77e773ee5e5a4491f27",
+   "present": true,
+   "sha256": "cf7d6804a008408ff4c5fd50624f2b5a8415ee2cb898bd6f7343899992c7c478"
+  },
+  {
+   "key": "crops/pumpkin_stage0",
+   "file": "assets/crops/pumpkin_stage0.svg",
+   "blob": "ca20565c17a7d231bad69c120c35c521",
+   "present": true,
+   "sha256": "fce6af6b9607e6c14dfd7d42f3fd2dab9225767cc80bdb1fea979b30ab217ad7"
+  },
+  {
+   "key": "buildings/cafe_lv5_conservatory_caf",
+   "file": "assets/buildings/cafe_lv5_conservatory_caf.svg",
+   "blob": "ca2610b48be8c43b2cf7789f12028048",
+   "present": true,
+   "sha256": "a052f1b60497362ab05d09ec36a0c2820ade85aebb42a496c6654ecea6e64f6a"
+  },
+  {
+   "key": "buildings/cafe_lv1_closed_up",
+   "file": "assets/buildings/cafe_lv1_closed_up.svg",
+   "blob": "ca84615b71e9071d2aaf8335a61f81e6",
+   "present": true,
+   "sha256": "f286ab2dacd1c3a36594c494994a386b49d71bcf637ea763f54c53987dd94ac9"
+  },
+  {
+   "key": "produce/blueberry",
+   "file": "assets/produce/blueberry.svg",
+   "blob": "ca94f8587b13fcf8c5d3fb4c4f4091fa",
+   "present": true,
+   "sha256": "209d10a13f11c1bccd2048b6fbde30a0c533109e6cf296095e4bdc9adbaa971e"
+  },
+  {
+   "key": "buildings/store_lv3_produce_annex",
+   "file": "assets/buildings/store_lv3_produce_annex.svg",
+   "blob": "cb9509806eb27cb9133c521955376eda",
+   "present": true,
+   "sha256": "80632c652db22a2445a072c152f2da78752b5621a9039d68fab3ef47bc430021"
+  },
+  {
+   "key": "buildings/workshop_lv4_joinery",
+   "file": "assets/buildings/workshop_lv4_joinery.svg",
+   "blob": "cbae119782b673e76debfb64d29fd95a",
+   "present": true,
+   "sha256": "c3fbfcac6865407ca77ebea638db7abb1e75650caffb6e412d77c7da41a1ead9"
+  },
+  {
+   "key": "farmer/hairf_short_3",
+   "file": "assets/farmer/hairf_short_3.svg",
+   "blob": "cbb7ede6cf247ebe9f875335391b0d90",
+   "present": true,
+   "sha256": "cb7185d0f853d22e2dbaf47c1c475f55a7b94b109fcf5772981ee95262b75735"
+  },
+  {
+   "key": "farmer/hairf_pony_2",
+   "file": "assets/farmer/hairf_pony_2.svg",
+   "blob": "cc40b8abcf2dd537c5574e945d008010",
+   "present": true,
+   "sha256": "55ea8f1c132190277129483452a68fb5c3b4b1822cb7ed29331041d8abbd1aa1",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_east_1_b",
+   "file": "assets/farm/fences/fence_east_1_b.svg",
+   "blob": "cc41cab2510d7265b70ad2c13547dece",
+   "present": true,
+   "sha256": "dfba77dbc988ed7d1df717ca753cd334e5e20f9e72e5146813ccfe270d7762d7",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/sunflower_stage3",
+   "file": "assets/crops/sunflower_stage3.svg",
+   "blob": "cc8cc0ca2df15e869d1ddaa916f4258f",
+   "present": true,
+   "sha256": "03d70b6ef1d9faae84cc9a728cfee5a025f69cf4409dd17f85f0ca6845244082"
+  },
+  {
+   "key": "ui/icons/basket",
+   "file": "assets/ui/icons/basket.svg",
+   "blob": "cca188b2d035e45540de39a005b74d47",
+   "present": true,
+   "sha256": "ec87999546a53a9a3c93dd2025adb8dfe132f0f3d712377e3f5f29fbcb1e3d83"
+  },
+  {
+   "key": "scenes/farm_world_map",
+   "file": "assets/scenes/farm_world_map.svg",
+   "blob": "cd3d7ba79941d5eac80d09c2b6dea5f9",
+   "present": true,
+   "sha256": "02880c5db97f66550aca510f839003b2c83d5aebaf7095efd07766fc28b14734"
+  },
+  {
+   "key": "crops/carrot_stage4",
+   "file": "assets/crops/carrot_stage4.svg",
+   "blob": "cd6a72da62f5f17be749ae7f74eb76a3",
+   "present": true,
+   "sha256": "94f9147979721dd6eab046845da8307bf6c97e49c31f42175922d46eeae7ead6"
+  },
+  {
+   "key": "props/bench",
+   "file": "assets/props/bench.svg",
+   "blob": "ce3c31843de2d1a150345a36a990f520",
+   "present": true,
+   "sha256": "8b891ce88182b36bbabf0fd9557c002788ed856b583eb64810473bf874239fae",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_north_3_f",
+   "file": "assets/farm/fences/fence_north_3_f.svg",
+   "blob": "cf62106d3621950af4cfbb5d1067b243",
+   "present": true,
+   "sha256": "fa70e281c44b7f2b41fa62c10b2422c78c835aefc094c07ea8227eee4399285e",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/cottage_lv9_grand_farmhouse",
+   "file": "assets/buildings/cottage_lv9_grand_farmhouse.svg",
+   "blob": "cffcf643c76a13e5734a0237d52e7240",
+   "present": true,
+   "sha256": "db6a1f412f15d8616100ca680a85a24bdd5f1dc2857a64821e3fb908a221838e"
+  },
+  {
+   "key": "farm/fences/fence_west_5_f",
+   "file": "assets/farm/fences/fence_west_5_f.svg",
+   "blob": "d10373fb8490529bb8ac4bf537e3dcef",
+   "present": true,
+   "sha256": "d0a262ae6419fdb0d97aab8e292528c7477b3bf70d71f5a02d21960b187e5a4f",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "brand/app_icon_foreground",
+   "file": "assets/brand/app_icon_foreground.svg",
+   "blob": "d15cec46c3a3ac00ab585a2f8e09741a",
+   "present": true,
+   "sha256": "11b9728f899cc7643d19ab057f8954f6c73f34884e72a156c8d7d5218897c2d7"
+  },
+  {
+   "key": "crops/potato_stage4",
+   "file": "assets/crops/potato_stage4.svg",
+   "blob": "d2d1930ae2966cbf90f79e779c443273",
+   "present": true,
+   "sha256": "38fdd6153610c61cecf9737bd1e9e1b7dfd9c164dd8cbcaed990f36465546309"
+  },
+  {
+   "key": "props/pine",
+   "file": "assets/props/pine.svg",
+   "blob": "d3443e81a490eb813ac396a10b27f2c5",
+   "present": true,
+   "sha256": "252909d071a6d7d21fc7decd08be07c2004fe59ae6f4bf5e8a9d7fb8bf12a5a4",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_north_2_b",
+   "file": "assets/farm/fences/fence_north_2_b.svg",
+   "blob": "d443c6df9870cecb18107548eaee4a08",
+   "present": true,
+   "sha256": "09d48016f1e6a3566406b0b0250dd2b5da4cd1b5ea46875a2618a8539e71d184",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_north_4_b",
+   "file": "assets/farm/fences/fence_north_4_b.svg",
+   "blob": "d607d6585f2e7f97b100654435faa63f",
+   "present": true,
+   "sha256": "ba50c465895255754bf8fea7648b373bcb0daefe4352e7e61c7339b957c1c553",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/legs_skirt",
+   "file": "assets/farmer/legs_skirt.svg",
+   "blob": "d6abf957a06211e9fdd828676f733ea0",
+   "present": true,
+   "sha256": "2876fcb0a071b7eee286ab524ddaf316715f0a6ca25bcca7d09b5e5f0f7956bf"
+  },
+  {
+   "key": "ui/icons/map",
+   "file": "assets/ui/icons/map.svg",
+   "blob": "d706fbb1dd9d630fa128249e4644cc0e",
+   "present": true,
+   "sha256": "96036124900d52e9c09c640ff25d712864fe54c8d0310efed1ff436a87361357"
+  },
+  {
+   "key": "farm/build/chicken_hutch",
+   "file": "assets/farm/build/chicken_hutch.svg",
+   "blob": "d7bd247c49f331e3d30fc09b74610b36",
+   "present": true,
+   "sha256": "2b00eafefc932cc53b3548081a485a8bb4f9bdfac9c31f158fed6bf8b31c16e5"
+  },
+  {
+   "key": "ui/icons/hoe",
+   "file": "assets/ui/icons/hoe.svg",
+   "blob": "dd17cbe43af05ed74153de9cd9cf9fdd",
+   "present": true,
+   "sha256": "3202f1f4c517e688efe0a7dd2d7b3e855f27656eaa7b76aad1d2d1e82e2731a6"
+  },
+  {
+   "key": "ui/icons/orders",
+   "file": "assets/ui/icons/orders.svg",
+   "blob": "dd2e550c1fb4172b99133d2e5abd4334",
+   "present": true,
+   "sha256": "e1bd0b17c802af597e2b685c9126ad9981e54ce6ffa97c4957fbccee02bac1ed"
+  },
+  {
+   "key": "crops/sunflower_stage2",
+   "file": "assets/crops/sunflower_stage2.svg",
+   "blob": "ddbb5cf72938a43902bd19189abc86a4",
+   "present": true,
+   "sha256": "7cfc084d50bb7db11ff42c76ab205641579be431bd1349db1647c789cdb4f372"
+  },
+  {
+   "key": "crops/corn_stage4",
+   "file": "assets/crops/corn_stage4.svg",
+   "blob": "de1632cc566d716bbbfe931992b7b25e",
+   "present": true,
+   "sha256": "a2582b3ef6cff53598cbc2a7e33eeb6ac0c7cc66de5bed0bc8550cdb939dc31e"
+  },
+  {
+   "key": "farmer/legs_olive",
+   "file": "assets/farmer/legs_olive.svg",
+   "blob": "deba9cefd92f1cc458952880fe759622",
+   "present": true,
+   "sha256": "aa9f093796218553c3221b6cdcdf39fff41c30b6da54067813a60e518f0b170a"
+  },
+  {
+   "key": "produce/lettuce",
+   "file": "assets/produce/lettuce.svg",
+   "blob": "e00cc87b1a44dd0440ef2571fb46ad0c",
+   "present": true,
+   "sha256": "4c2c59ee07ed00bf46c40284e855b6de761acc8674f3e4fea6a32efbe9976bf0"
+  },
+  {
+   "key": "farm/fences/fence_east_3_f",
+   "file": "assets/farm/fences/fence_east_3_f.svg",
+   "blob": "e081f5a915b321e4a15e07315ad42167",
+   "present": true,
+   "sha256": "3466a2e04ef24c1aba78ab15469174a887dc57f8fd51977ac652782c4399e890",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/stall_lv5_covered_market",
+   "file": "assets/buildings/stall_lv5_covered_market.svg",
+   "blob": "e0a778e4a2e110cc202998dc747195b4",
+   "present": true,
+   "sha256": "4a442533e2481064a466c84d0e9ef71e3fea29aeabc5feca862ceeae6520cd20"
+  },
+  {
+   "key": "farmer/hairb_pony_2",
+   "file": "assets/farmer/hairb_pony_2.svg",
+   "blob": "e14d386e12784c40f0b62f0f07b3b85c",
+   "present": true,
+   "sha256": "ca008c475080b012e589b0b5d1b9b1bb831b0a4a6a33eb9a4f5da4b46f3d9061"
+  },
+  {
+   "key": "buildings/mill_lv3_mill_granary",
+   "file": "assets/buildings/mill_lv3_mill_granary.svg",
+   "blob": "e1554dd17b8ef47b5c79adc18a3226ce",
+   "present": true,
+   "sha256": "ce88cd2a1fd04378f3537260b30c75aafd472bca76a1b4be9d680acfafaa1e69"
+  },
+  {
+   "key": "crops/pumpkin_stage4",
+   "file": "assets/crops/pumpkin_stage4.svg",
+   "blob": "e2047b602a381fbf5c637cc7ae77ca14",
+   "present": true,
+   "sha256": "59e730bb4b3e0854ba06883e02566472ad1f3f1dea5b207c61cff5e66614caf1"
+  },
+  {
+   "key": "crops/blueberry_stage4",
+   "file": "assets/crops/blueberry_stage4.svg",
+   "blob": "e31067fc9b7c5139124ab16b2b755ec6",
+   "present": true,
+   "sha256": "16c6f1ebc01779edda7e7f8f854ce575c4621a9d948de6fddd88367dedbf78cd"
+  },
+  {
+   "key": "farm/fences/fence_west_3_f",
+   "file": "assets/farm/fences/fence_west_3_f.svg",
+   "blob": "e46f1345e35160545c3bd02ca2916a9b",
+   "present": true,
+   "sha256": "d980c9adec72a2dff179a0314c9d5150e79e3fa5d019291c28908f9e10535319",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/hairf_bun_2",
+   "file": "assets/farmer/hairf_bun_2.svg",
+   "blob": "e47ff17955e617e0ba4ff95f3e609372",
+   "present": true,
+   "sha256": "fc626f39d04187887d09a879d0ec43242e9b3953ed996fa64468a6d74dcec18c"
+  },
+  {
+   "key": "farmer/top_oat",
+   "file": "assets/farmer/top_oat.svg",
+   "blob": "e54d0009181f10d3fc61d1ff976aa2c5",
+   "present": true,
+   "sha256": "79a19f63a05c0d4aff4a7debe12043fbb5506ed2ec1819d06cb10cd1593edc71"
+  },
+  {
+   "key": "brand/logo",
+   "file": "assets/brand/logo.svg",
+   "blob": "e58c8f8e60b7c49dfab54bf9618de7b1",
+   "present": true,
+   "sha256": "88d93a03fe1535805fd06d7fa5ba04d54c0b27d846543baf76e9fe3ab6928025"
+  },
+  {
+   "key": "farm/fences/fence_road_2_b",
+   "file": "assets/farm/fences/fence_road_2_b.svg",
+   "blob": "e626d89c3640e4747181f6ec2ac1b17c",
+   "present": true,
+   "sha256": "74d7e737dad09351ade8e74b181a8bd8ec2221a0482157a7b3af57649d2ffb90",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/pumpkin_stage3",
+   "file": "assets/crops/pumpkin_stage3.svg",
+   "blob": "e6c547ed3404f289133c694b5bea1b55",
+   "present": true,
+   "sha256": "f718707115c0544752858c364ea3f64c2ca040375ef6cd4f6015c4125675a84c"
+  },
+  {
+   "key": "farm/fences/fence_east_5_b",
+   "file": "assets/farm/fences/fence_east_5_b.svg",
+   "blob": "ea12a47058fd2a21fd2a59781baa6407",
+   "present": true,
+   "sha256": "261ca2286a83096ebfa226bfef0af35c5e4343a208b9bb20dbc2d1eba13db794",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "crops/blueberry_stage2",
+   "file": "assets/crops/blueberry_stage2.svg",
+   "blob": "eb229e4a37f6dc1591855d2a3da7a0ec",
+   "present": true,
+   "sha256": "ec07c132b4e12ec490139c738d42d783704bc69626f78471194c687c0d1c3b44"
+  },
+  {
+   "key": "ui/icons/standard",
+   "file": "assets/ui/icons/standard.svg",
+   "blob": "ec8fcb91f5e7c7a0d3503320e7108f13",
+   "present": true,
+   "sha256": "cdbb2694874316181b29680963850d85a766fbf3d987283310b79a7209377aff"
+  },
+  {
+   "key": "portraits/farmer_default",
+   "file": "assets/portraits/farmer_default.svg",
+   "blob": "ece42a2ace90bb1e282c2f59f4986d5a",
+   "present": true,
+   "sha256": "7ef39f148537786ac078b14c1d244f069662aaedc3e53bb269638dfd85319a5c"
+  },
+  {
+   "key": "buildings/cottage_lv8_manor_with_wings",
+   "file": "assets/buildings/cottage_lv8_manor_with_wings.svg",
+   "blob": "ed01409ae16c8016137eaa39b6fa51da",
+   "present": true,
+   "sha256": "5f40155a8bcef8ee5c6da0d7464b0842d1c340fac2c57bc7ef5ef96f9d21a186"
+  },
+  {
+   "key": "props/scarecrow",
+   "file": "assets/props/scarecrow.svg",
+   "blob": "ee17c4fffa616ba40cbaeda342eb4ad9",
+   "present": true,
+   "sha256": "8b1fcc15053e03352008faa5b11c453b76b8e04ea4f46fd908519247555d85be",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_field_1_b",
+   "file": "assets/farm/fences/fence_field_1_b.svg",
+   "blob": "eebaaa3f80e809d7888ff1a5acb061b0",
+   "present": true,
+   "sha256": "d35442fa361a4ef1c031f87ea52c7e50ab90d463cd4fb477976a2626bb1bfcbf",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farm/fences/fence_north_5_f",
+   "file": "assets/farm/fences/fence_north_5_f.svg",
+   "blob": "eedb6ee0d5c07e2062be7a177694ae8e",
+   "present": true,
+   "sha256": "02665d813bedf4b0f43b0edcb46ac3bd50b8f91b870b9ceffbc680b5df2ea513",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/cafe_lv2_reopened",
+   "file": "assets/buildings/cafe_lv2_reopened.svg",
+   "blob": "eeef4f1db7f18627b27ca196c1191069",
+   "present": true,
+   "sha256": "462d05e010a4ad2251fdd6f35ed28bf98a372486644f427bca713c44b1bd4cae"
+  },
+  {
+   "key": "farmer/hairf_crop_3",
+   "file": "assets/farmer/hairf_crop_3.svg",
+   "blob": "eff1417d63bdda46fe2f29e4d3f19d56",
+   "present": true,
+   "sha256": "ea4d479ad3e788135108b3dc8919b4f825eba8321cf01f2c725aa7833e81f2ca"
+  },
+  {
+   "key": "crops/carrot_stage0",
+   "file": "assets/crops/carrot_stage0.svg",
+   "blob": "f01c7f3a1b1eb5855de05f233b90bfe1",
+   "present": true,
+   "sha256": "6914d0b25975082a11add073d29897ccf7b8e4453f8500aad468d7a646dfbc14"
+  },
+  {
+   "key": "buildings/greenhouse_lv5_lantern_glasshouse",
+   "file": "assets/buildings/greenhouse_lv5_lantern_glasshouse.svg",
+   "blob": "f01fd02952fe80c15d2aa186d45e5be6",
+   "present": true,
+   "sha256": "de1ee057824396721d0b1d5296077e0a8c40cd9d13dd5fe687af079f33e68251"
+  },
+  {
+   "key": "buildings/greenhouse_lv3_large_glasshouse",
+   "file": "assets/buildings/greenhouse_lv3_large_glasshouse.svg",
+   "blob": "f035010fbe63343480a42354d582b3d2",
+   "present": true,
+   "sha256": "2a8ebebfe5b857ac6fb7f5e142ca797a592bc43686db10a02000f422069c0f12"
+  },
+  {
+   "key": "farmer/legs_cord",
+   "file": "assets/farmer/legs_cord.svg",
+   "blob": "f1b3ae52e9a6224bd6b173924013987a",
+   "present": true,
+   "sha256": "ff3495fee75520a691086f24bfa327a3d8019cfa30d5b71ca9c2b745a01d6d84"
+  },
+  {
+   "key": "props/order_box",
+   "file": "assets/props/order_box.svg",
+   "blob": "f41aacaa9f9f175a93d41264042573fb",
+   "present": true,
+   "sha256": "449769060ee7142ff7113b3dca7e56ac738c38e53de11f119023f6fff1a1309c"
+  },
+  {
+   "key": "ui/icons/coins",
+   "file": "assets/ui/icons/coins.svg",
+   "blob": "f52af4173874253c11bd40b422a2fbd0",
+   "present": true,
+   "sha256": "5cff655f658b297e9d288347f121aabb4b6f997a530a56cc6d5651892aa8521c"
+  },
+  {
+   "key": "buildings/stall_lv1_trestle_table",
+   "file": "assets/buildings/stall_lv1_trestle_table.svg",
+   "blob": "f574a049a15cc5fe07c1099391c75a47",
+   "present": true,
+   "sha256": "04f3f18fa185a82dbf57755c67bdc22e9e59536686a39a4c88e0b7ce99a88e89"
+  },
+  {
+   "key": "farmer/item_hoe",
+   "file": "assets/farmer/item_hoe.svg",
+   "blob": "f5794eae80380a8abd9c75b66c492f17",
+   "present": true,
+   "sha256": "9cc57077c4854286bf162182d5fcd0442db69120c1159891c60599fc73b3490e"
+  },
+  {
+   "key": "portraits/market_regular",
+   "file": "assets/portraits/market_regular.svg",
+   "blob": "f6659f5bbe340cecba9b6fe6a73e0a8c",
+   "present": true,
+   "sha256": "998e408f294e4b2a7733285814164f9d0d525c74dc09c1b01539ad679e4258b3"
+  },
+  {
+   "key": "portraits/shopkeeper",
+   "file": "assets/portraits/shopkeeper.svg",
+   "blob": "f82cf4ccbf95acf2b2cb228a9d2227ff",
+   "present": true,
+   "sha256": "514a889d66918f22471a18985d8e0543ef9f9f5fd49ad8679d1232b55cfe85c5"
+  },
+  {
+   "key": "tiles/meadow",
+   "file": "assets/tiles/meadow.svg",
+   "blob": "fa331745e9f97cbbe28aa4e8c87a96a6",
+   "present": true,
+   "sha256": "e51d79eaeefb0c5bec99e71902d6d5c539401b326455a581bdde8144cf46770c",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/skin_2",
+   "file": "assets/farmer/skin_2.svg",
+   "blob": "fbf8d072aaf4243d988d7158fd552b70",
+   "present": true,
+   "sha256": "e8d02ab87adf5323bb8ccb4589fd5776fde938c1620b1247cc6472bb5174386e"
+  },
+  {
+   "key": "farm/build/polytunnel",
+   "file": "assets/farm/build/polytunnel.svg",
+   "blob": "fc2169ab2c7f0950ace554161b10e3b8",
+   "present": true,
+   "sha256": "dc0a00181a22e793c2182c0804a2a084d9016657a268289b64c48e02e4faec23"
+  },
+  {
+   "key": "props/water_pump",
+   "file": "assets/props/water_pump.svg",
+   "blob": "fc5a55c836acfbb35c8c6021ea3915b7",
+   "present": true,
+   "sha256": "82a06f665c71c877afe6e301d95a2c21cfe5a492d47c3adc2f88b695f7ab722a",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "buildings/coop_lv3_big_run",
+   "file": "assets/buildings/coop_lv3_big_run.svg",
+   "blob": "fcc003f9438a0cee01b22159c3a7e3ca",
+   "present": true,
+   "sha256": "5210d57abba3b14e52bba340ec4c13f7388145493623535ccf46959fea6b7dff"
+  },
+  {
+   "key": "crops/lettuce_stage4",
+   "file": "assets/crops/lettuce_stage4.svg",
+   "blob": "fd11cefcb462c90fe24e881e4e6cff6c",
+   "present": true,
+   "sha256": "020ac50b2248a7e7d1e73ea9f0937d7f2cf254b4fe33dcd1cb80cdb7919c834e"
+  },
+  {
+   "key": "farmer/hairf_pony_1",
+   "file": "assets/farmer/hairf_pony_1.svg",
+   "blob": "fd3a209a66c6e8e66290ede5d046167e",
+   "present": true,
+   "sha256": "d51e238e965a1f7511e9a6635f5a1d4b70380ccb2013f8b7e4c4fe8edb4674f4",
+   "source": "temporary export pack (11 Nov 2026)"
+  },
+  {
+   "key": "farmer/skin_0",
+   "file": "assets/farmer/skin_0.svg",
+   "blob": "fe454cdaa028500adddb49e7a564b802",
+   "present": true,
+   "sha256": "9522c3e5e1305dff436e4cfae1078248b578ef7d08dd23481210e50483eecc76"
+  },
+  {
+   "key": "farm/build/storage_shed",
+   "file": "assets/farm/build/storage_shed.svg",
+   "blob": "fe6901f1f51a749821df43288c49596f",
+   "present": true,
+   "sha256": "7818ada00d3312a31af4c37940e0a245750cd761db1ea2ccc0a5646f0eff3103"
+  },
+  {
+   "key": "scenes/farm_world_map_nobuildings",
+   "file": "assets/scenes/farm_world_map_nobuildings.svg",
+   "blob": null,
+   "present": true,
+   "derived_from": "scenes/farm_world_map",
+   "note": "Runtime base map. Baked-in farmer group and the cottage, tool shed, greenhouse and coop shapes removed (shapes fully inside each building hit box). Small leftovers behind the cottage are covered by the building sprite."
+  }
+ ]
+}

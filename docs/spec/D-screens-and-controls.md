@@ -1,0 +1,373 @@
+# Appendix D — Screens and every control
+
+The approved design is the source of truth for layout, look and behaviour. Open `design/exports/Simblossom — Android View.html` in a browser (it runs offline) and press Play on any screen to see it working. This appendix lists **every control** (146, from the design's own "Screen map & button guide") plus the changes and new screens this spec adds. The emulator UI sweep (SPEC Phase 13) must tap every row in these tables.
+
+## D1. Layout rules
+- Designed for an Android phone in **landscape**, 915 × 412 dp. Lock the activity to `SensorLandscape`. Lay screens out in device-independent units and scale with a uniform factor `min(width/915, height/412)`, centred, with the parchment background filling any spare edge. Respect safe areas (.NET 10 `SafeAreaEdges`; Android 16 edge-to-edge is enforced): HUD controls stay inside the safe area; backgrounds bleed to the edges.
+- Fonts: Fraunces (headings, names, numbers), Nunito (body, buttons, labels) — static TTFs in `assets/fonts/` (SPEC §3.6).
+- Button language (DES): one green main action per screen; cream outlined = option; gold = suggested; greyed = still tappable and says why; dark pill = information only; ✦ sparkle = tappable world object; × closes a panel; ‹ goes back a screen; tapping outside a panel closes it.
+- Every state is stated in words; colour is never the only cue. Touch targets ≥ 48 dp (44 dp minimum where the design shows 44). No clocks, timers or countdowns anywhere.
+- Toasts: dark pill with a sage tick, ~2.6 s (DES), top or bottom as each design screen shows.
+- "Plop" animation (DES): new things scale in with a soft overshoot and a puff of dirt; removed things scale out with a puff. Reduced effects → a short fade instead.
+
+## D2. Changes to the design's controls
+| Screen | Change | Why |
+|---|---|---|
+| Farm | Tapping a plot, building, lot, sign, debris, bench or ✦ makes the farmer walk there first; the card opens on arrival. Tapping again while walking re-targets. The green action button walks the farmer next to the selected plot first, then acts. HUD buttons act immediately. The farmer can't walk through fences, buildings, trees or props; each field has a gate. | OWN A4, Q2 |
+| Title | Three slot cards instead of one Continue card: filled → Continue (farm name, chapter, season/day); empty → New farm; Delete on a filled card (confirm, keeps a backup). | OWN Q1 |
+| Market stall | "Open the stall" plays a ~30 s market scene (visitors buy, coin pops, Skip) before Market day results. | OWN Q4 |
+| Farm | New HUD pill under the coins: "Stamina 64 / 100" with a leaf bar (information only). | OWN D16 |
+| Farm | New world objects: farm bench (by the cottage), debris spots, order box (opens Journal → Order slips), compost bay and farm stand when built. | B11, B12, B19 |
+| Farm | "Build here" lots also offer "Stock the stand" on a farm stand. | B9 |
+| Village map | A small farmer token walks along the village paths to the tapped building, then the card opens. | OWN A4 |
+| Village map | Building cards list "Here today: …" residents with a "Chat" button each (opens Resident chat). | C1 schedules |
+| General store | Adds "Pay the lease (400)" (Chapter 1) and contract-opinion choice (Chapter 4) when relevant. | C4, C7 |
+| Buildings & upgrades | "Ask the carpenter" is labelled "Ask the shopkeeper". Real costs from B17 replace "[cost]/[materials]". | OWN C12, B17 |
+| Plot details | Shows "Soil · {label}", "Quality so far · {grade}", "Out of season: resting until {season}" when relevant. | B5, B7, B8 |
+| Settings | Language row hidden (English only). Music and Sound effects rows gain a volume slider each. | OWN C14, V2 §18 |
+| Journal | Story tab: "Read the beginning again" (intro). Order slips tab: "Lay them out" in Chapter 5. | C2, C8 |
+| Menu | Adds "Credits" only after an ending (also in Settings). | C8 |
+
+## D3. New screens (same visual language as the design)
+| Screen | Built like | Contents and controls |
+|---|---|---|
+| Intro storybook | Morning summary (backdrop + cream panel) | 5 pages (C2). Next ›, Skip, tap to advance. |
+| Letter / note card | Order slip paper (Journal) | Title, text, "OK". Used for the lease letter, notes left on the step, clue cards. |
+| Resident chat | General store | Portrait, hearts, line, choices on the right (Chat, Give a gift ›, story choices, Leave). Gift opens a satchel picker. |
+| Bench rest overlay | Toast + panel | "Resting…", stamina bar filling, "Get up". |
+| Order box | Journal → Order slips | Opens the journal on the newest slip. |
+| Contract offer | Café restoration (picture left, panel right) | Letter left, terms right, "Keep it in the journal", "Talk to the neighbours". "There's no deadline on this." |
+| Finale choice | Market day results (dialog over scene) | Golden-hour backdrop, two option cards, "Not yet". |
+| Ending | Morning summary | Ending text (C8), golden-hour farm, "Roll credits", "Keep farming". |
+| Credits | Settings panel | Scrolling list: design, code, fonts (Fraunces, Nunito — SIL OFL), audio (procedural, from PopBlocks). Skippable. |
+| Supplier board | Store counter (Buy tab) | Neighbour's goods, weekly stock left, Buy for N. |
+| Kitchen | Workshop | Recipes from B16 (Farmhouse Lv4+), Craft. |
+| Farm stand | Satchel picker | Up to 8 items, "Put out", "Take back". |
+| Delete farm | Letter card | "Delete {farm}? A backup copy will be kept." Cancel / Delete. |
+| Market scene | Market stall backdrop | Visitors walk to the stall and buy; item icon + coin pop per sale; stacks count down; Skip. ~30 s. |
+| Slot picker for restore | Letter card | "Restore this backup into which slot?" three slot buttons, Cancel. |
+
+## D4. The design's control list (146 controls, verbatim from the design guide)
+Notes: "stays here" means the screen does not change. "Goes to" lists every possible destination.
+
+### Title — _Start, 5 controls_
+First screen. Pick up your save or start a new farm.
+
+Reached from: Menu, New farm
+
+| Control | Does | Goes to |
+|---|---|---|
+| Continue card | Loads your save and opens the farm | Farm |
+| New farm | Starts a new save: name, look and pace | New farm |
+| Settings | Opens a quick settings panel on this screen (music, sound, text size, effects) | stays here |
+| Settings panel: switches | Turn each setting on or off | stays here |
+| Settings panel: Done, ×, or tap outside | Closes the panel | stays here |
+
+### New farm — _Start, 12 controls_
+Set up a new save in two steps: make your farmer, then name the farm and pick a pace.
+
+Reached from: Title
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back (step 1) | Returns to the title screen | Title |
+| Step 1 · Woman / Man / Non-binary | Sets the farmer and their pronouns (she/her, he/him, they/them); villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
+| Step 1 · Surprise me | Rolls a random look (keeps the farmer choice) | stays here |
+| Step 1 · Tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
+| Step 1 · Option tiles | Put that piece on; the big preview updates at once | stays here |
+| Step 1 · Hair colour swatches (Hair tab) | Recolour the hair; style tiles update too | stays here |
+| Next: name your farm › | Goes to step 2 on this screen | stays here |
+| Step 2 · Your name / Farm name fields | Type to rename; the preview card updates | stays here |
+| Step 2 · Suggest | Fills in another farm name idea | stays here |
+| Step 2 · Relaxed / Classic | Chooses how forgiving watering is; the note explains each | stays here |
+| Step 2 · ‹ / Change look | Back to step 1 with your choices kept | stays here |
+| Step 2 · Begin | Creates the farm and opens day one on the farm | Farm |
+
+### Farm — _Farm, 23 controls_
+The home screen. A big farm you drag and zoom; tap plots, buildings, empty lots and land for sale. The controls stay put at the edges.
+
+Reached from: Buildings & upgrades, Calendar, Deliver order slip, End of day, Journal, Market day results, Menu, Morning summary, New farm, Plot details, Satchel, Title, Tool shed storage, Village map, Wardrobe
+
+| Control | Does | Goes to |
+|---|---|---|
+| Drag anywhere on the farm | Moves the view; you can drag a little past the farm edge on every side to see it all | stays here |
+| + / − | Zoom in and out (five steps). Fully out shows the whole farm on one screen | stays here |
+| Overview button (farm thumbnail) | Shows or hides the overview map. On the map, tap a spot to jump there; gold dots = for sale, cream = empty lots | stays here |
+| Date & weather pill | Opens the week calendar and forecast | Calendar |
+| Task chip (Lettuce 4/6) | Opens the journal at your current tasks | Journal |
+| Coins (dark pill) | Information only: your coins (go down when you buy land or build) | stays here |
+| Map | Opens the village map | Village map |
+| Satchel | Opens what you are carrying | Satchel |
+| Menu (red dot = new) | Opens the menu | Menu |
+| Any crop plot | Selects it (dashed outline). A card shows what is growing; Details opens the plot screen | Plot details |
+| Tool dock: can / hoe / seeds / basket | Selects a tool; the green button changes to Water, Clear, Plant or Harvest | stays here |
+| Seed chip (when Seeds selected) | Steps through all 10 seed types you own | stays here |
+| Green action button | Uses the tool on the selected plot. New crops plop into the soil; picked or cleared ones plop out with a puff of dirt | stays here |
+| Dig up (plot card) / Clear with the hoe on a crop | Removes the crop: first tap asks you to confirm (button turns gold), second tap plops it out and leaves empty soil | stays here |
+| Field signs (“Home field · Lv 2 ↑”) | Opens field upgrades: 5 fence levels (hedgerow, rail, picket, dry-stone wall, plastered walled garden), each with a bonus. Price = plots × coins per plot, so bigger fields cost more | stays here |
+| Field upgrades: a level / Upgrade for N | Previews that fence and its bonus; Upgrade builds the next level with a plop. Greyed buttons say why (built, or needs the level before) | stays here |
+| “Build here” lots (dashed outline) | Opens the build menu for that lot | stays here |
+| Build menu: an option | Farm land, polytunnel, chicken hutch, storage shed, farm stand, orchard or beehives; shows what it does and its cost | stays here |
+| Build menu: Build for N | Builds it on the lot with a plop. Farm land adds plots you can plant straight away; buildings appear on the lot. × or tapping the farm closes the menu | stays here |
+| Something you built | Card: Clear lot (half refund, lot goes back to empty) or Upgrades | Buildings & upgrades |
+| For sale signs (and the overgrown land) | Card with size and price. Buy turns it into an empty lot you can build on. Says so if you can’t afford it | stays here |
+| ✦ Cottage / Tool shed / Greenhouse / Coop | Card: Go to bed, Open storage, Water beds or Collect eggs, plus Upgrades | End of day, Tool shed storage, Buildings & upgrades |
+| Moon button | Asks whether to end the day | End of day |
+
+### Plot details — _Farm, 4 controls_
+Panel for one crop plot: what is growing and what it needs.
+
+Reached from: Farm, Morning summary
+
+| Control | Does | Goes to |
+|---|---|---|
+| × / tap the farm | Closes the panel | Farm |
+| Harvest | Picks the berries into your satchel; growth resets and the panel shows “regrows in 4 days” | stays here |
+| Water | Fills the water bar to 100 | stays here |
+| Compost ×3 | Uses one compost: soil becomes Rich (+1 berry next harvest) | stays here |
+
+### Satchel — _Farm, 7 controls_
+What you carry. Tabs for produce, seeds and tools; the bottom bar acts on the selected item.
+
+Reached from: Farm
+
+| Control | Does | Goes to |
+|---|---|---|
+| × / tap the farm | Closes the satchel | Farm |
+| Produce / Seeds / Tools tabs | Switches the list | stays here |
+| Any item | Selects it; the bottom bar shows its details | stays here |
+| Store (Produce) | Moves the whole stack to the tool shed | stays here |
+| To market (Produce) | Opens your market stall to set it up | Market stall |
+| Plant on farm (Seeds) | Back to the farm to plant | Farm |
+| Upgrade at workshop (Tools) | Opens the workshop | Workshop |
+
+### Tool shed storage — _Farm, 4 controls_
+Move produce between your satchel and the shed.
+
+Reached from: Farm, Market day results, Menu
+
+| Control | Does | Goes to |
+|---|---|---|
+| × / tap outside | Closes storage | Farm |
+| Any item (either side) | Moves the whole stack to the other side; the capacity bars update | stays here |
+| Store all produce | Empties your satchel’s produce into the shed | stays here |
+| Upgrade shed | Opens buildings & upgrades | Buildings & upgrades |
+
+### Wardrobe — _Farm, 7 controls_
+Change your farmer’s look any time: the same choices as a new farm.
+
+Reached from: Menu
+
+| Control | Does | Goes to |
+|---|---|---|
+| × / Done | Keeps the look and returns to the farm | Farm |
+| Woman / Man / Non-binary | Sets the farmer and their pronouns (she/her, he/him, they/them); villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
+| Surprise me | Rolls a random look (keeps the farmer choice) | stays here |
+| Tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
+| Option tiles | Put that piece on; the big preview updates at once | stays here |
+| Hair colour swatches (Hair tab) | Recolour the hair; style tiles update too | stays here |
+| Undo changes | Puts back the look you had when you opened the wardrobe | stays here |
+
+### End of day — _Day cycle, 2 controls_
+Confirms ending the day. Sleeping saves the game.
+
+Reached from: Farm
+
+| Control | Does | Goes to |
+|---|---|---|
+| Sleep until Friday | Saves, skips the night and shows the morning summary | Morning summary |
+| Keep working / tap outside | Back to the farm, same day | Farm |
+
+### Morning summary — _Day cycle, 4 controls_
+What happened overnight, with shortcuts to anything new.
+
+Reached from: End of day
+
+| Control | Does | Goes to |
+|---|---|---|
+| View plot | Opens the ripe strawberry plot | Plot details |
+| Read it | Opens the journal (order slips) | Journal |
+| Go to café | Opens the café restoration | Café restoration |
+| Start the day | Opens the farm | Farm |
+
+### Calendar — _Day cycle, 3 controls_
+This week’s weather, market days and events. Past days are faded.
+
+Reached from: Farm, Menu
+
+| Control | Does | Goes to |
+|---|---|---|
+| × | Back to the farm | Farm |
+| Any day | Shows that day’s forecast and what is on | stays here |
+| Day action button | Today → farm · Friday → workshop · Saturday → market stall · Sunday → neighbours (past days have none) | Farm, Workshop, Market stall, Journal |
+
+### Village map — _Village, 9 controls_
+An illustrated map of the village. Tap a building or its name tag; a card says what is there and takes you in.
+
+Reached from: Café restoration, Farm, General store, Journal, Market stall, Workshop
+
+| Control | Does | Goes to |
+|---|---|---|
+| × | Back to the farm | Farm |
+| Any building or name tag | Highlights it and opens a card: what is there today, plus a Go button | stays here |
+| Go home (Your farm) | Back to the farm | Farm |
+| Go to workshop | Craft items and upgrade tools | Workshop |
+| Help restore it (Café) | Give materials to reopen it | Café restoration |
+| Go to the store | Talk to the shopkeeper | General store |
+| Go to market | Set up your weekend stall | Market stall |
+| Bus stop / Mill / Co-op depot | Dashed tags: the card explains when they open; OK closes it | stays here |
+| × on the card | Closes the card | stays here |
+
+### General store — _Village, 6 controls_
+Chat with the shopkeeper. Choices on the right; the conversation changes as you pick.
+
+Reached from: Journal, Store counter, Village map
+
+| Control | Does | Goes to |
+|---|---|---|
+| × (top right) | Leave for the map | Village map |
+| Order slip card | Opens the journal to read the slip | Journal |
+| Who keeps sending these? | Shopkeeper answers; this choice then disappears | stays here |
+| Sell 2 lettuce · +28 | Sells to the shop: coins, +1 heart, new line; the choice disappears | stays here |
+| Buy seeds & supplies | Opens the shop counter (buy and sell) | Store counter |
+| Just browsing · leave | Back to the map | Village map |
+
+### Store counter — _Village, 6 controls_
+Buy seeds and supplies, or sell produce at wholesale price.
+
+Reached from: General store
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back | Back to the shopkeeper | General store |
+| Buy / Sell tabs | Switches between buying and selling | stays here |
+| Any shelf item (Buy) | Adds one to the basket; the badge shows how many | stays here |
+| − in the basket | Removes one | stays here |
+| Buy for N | Pays, empties the basket; coins update. Says why if the basket is empty or too costly | stays here |
+| Sell all · +N (Sell) | Sells that whole stack; coins update | stays here |
+
+### Market stall — _Village, 6 controls_
+Set up the weekend stall: what to sell and at what price.
+
+Reached from: Calendar, Journal, Satchel, Village map
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back | Back to the map | Village map |
+| A filled space | Takes that produce off the stall | stays here |
+| An empty space | Opens a picker of what you carry; tap one to put it out (× or tap outside cancels) | stays here |
+| Low / Fair / High | Sets prices; the note explains the trade-off and prices on the stall update | stays here |
+| Upgrades | Opens buildings & upgrades | Buildings & upgrades |
+| Open the stall | Runs the market day and shows the takings | Market day results |
+
+### Market day results — _Village, 4 controls_
+End-of-market takings and a moment with a regular.
+
+Reached from: Market stall
+
+| Control | Does | Goes to |
+|---|---|---|
+| Chat with the regular | Friendship +1; the button changes to “Chatted” | stays here |
+| Open storage | Shows where unsold produce went | Tool shed storage |
+| Head home | Back to the farm | Farm |
+| Stall upgrades | Opens buildings & upgrades | Buildings & upgrades |
+
+### Deliver order slip — _Village, 5 controls_
+Pack a crate for each address on the slip, then deliver by cart.
+
+Reached from: Journal
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back | Back to the journal | Journal |
+| Pack crate (each address) | Marks that crate packed (tap again to unpack); the counter updates | stays here |
+| Set off with the cart | When all 3 are packed: delivers and shows rewards and a story clue. Otherwise says what is missing | stays here |
+| Back to the farm (after) | Opens the farm | Farm |
+| Read in journal (after) | Opens the journal | Journal |
+
+### Workshop — _Village, 5 controls_
+Craft farm items and upgrade tools. The mill tab shows what unlocks later.
+
+Reached from: Calendar, Satchel, Village map
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back | Back to the map | Village map |
+| Tools / Farm items / Mill tabs | Switches the recipe list (Mill explains it is locked) | stays here |
+| A recipe | Shows what it does and what it needs (green = have enough) | stays here |
+| Craft | Starts the job (tools ready after a night; items made now). If short, it says exactly what is missing | stays here |
+| See the mill’s five levels (Mill tab) | Opens buildings & upgrades | Buildings & upgrades |
+
+### Café restoration — _Village, 5 controls_
+A village project: give materials until the café can reopen.
+
+Reached from: Buildings & upgrades, Journal, Morning summary, Village map
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back | Back to the map | Village map |
+| Give N (each material) | Gives what you have toward it; the bar fills. “Need N” explains what is missing | stays here |
+| Reopen the café | When every bar is full: reopens it (picture and dialogue change). Otherwise lists what is still needed | stays here |
+| Back to the map (after) | Opens the map | Village map |
+| Café upgrades (after) | Opens buildings & upgrades | Buildings & upgrades |
+
+### Buildings & upgrades — _Progress, 6 controls_
+All buildings and the home field: the farmhouse has 10 levels (shack to plantation house), the rest 5. Pick a building, pick a level, see what it adds.
+
+Reached from: Café restoration, Farm, Market day results, Market stall, Menu, Tool shed storage, Workshop
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back | Back to the farm | Farm |
+| Building buttons (Farm / Village) | Shows that building; opens on its next level | stays here |
+| Level thumbnails (10 for the farmhouse, 5 for the rest) | Previews that level: picture, name, what it adds; “You” marks your level | stays here |
+| Ask the carpenter / Help fund this upgrade | Books the next level (ready in 2 days); the building is marked “building” | stays here |
+| Restore it at the café (Café, next level) | Opens the café restoration | Café restoration |
+| Greyed buttons (built / later / locked) | Say why they can’t be bought yet | stays here |
+
+### Journal — _Progress, 9 controls_
+Story tasks, order slips and neighbours in one book.
+
+Reached from: Calendar, Deliver order slip, Farm, General store, Menu, Morning summary
+
+| Control | Does | Goes to |
+|---|---|---|
+| × | Back to the farm | Farm |
+| Story / Order slips / Neighbours tabs | Switches the page | stays here |
+| Chapter buttons | Shows that chapter’s tasks (Chapter 3 is sealed) | stays here |
+| Go / Deliver / Set up (per task) | Jumps to where the task is done: store, deliveries, café or market | General store, Deliver order slip, Café restoration, Market stall |
+| An order slip | Shows its lines with what you have vs. need | stays here |
+| Plan the delivery (slip #14) | Opens deliveries | Deliver order slip |
+| Grow it on the farm (slip #15) | Back to the farm to grow what is missing | Farm |
+| A neighbour | Shows their friendship, likes and where to find them | stays here |
+| Show on map | Opens the map | Village map |
+
+### Menu — _System, 8 controls_
+The pause menu: every secondary screen is one tap from here.
+
+Reached from: Farm, Settings
+
+| Control | Does | Goes to |
+|---|---|---|
+| × / tap outside / Resume | Back to the farm | Farm |
+| Journal | Tasks, order slips, neighbours | Journal |
+| Calendar | Week view and forecast | Calendar |
+| Buildings | Buildings & upgrades | Buildings & upgrades |
+| Wardrobe | Change your farmer’s look | Wardrobe |
+| Storage | Tool shed storage | Tool shed storage |
+| Settings | All settings | Settings |
+| Save & quit | Saves and returns to the title screen | Title |
+
+### Settings — _System, 6 controls_
+All settings in three groups. Every switch takes effect straight away.
+
+Reached from: Menu
+
+| Control | Does | Goes to |
+|---|---|---|
+| ‹ Back | Back to the menu | Menu |
+| Switches | Music, sound effects, large text, reduced effects, haptics, left-handed layout, strong outlines | stays here |
+| Language · Change | Steps through the available languages | stays here |
+| Pace · Switch | Relaxed ↔ Classic watering rules | stays here |
+| Back up / Choose | Saves a backup file / opens the phone’s file picker to restore one | stays here |
+| Credits · View | Plays the credits | stays here |

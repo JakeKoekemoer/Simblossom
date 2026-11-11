@@ -1,0 +1,14 @@
+# .NET / MAUI
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.idea/
+*.apk
+*.aab
+TestResults/
+# hand-off archive (not part of the repo)
+_handoff.tar.gz
+# copies the Claude app saves when sharing files
+Claude outputs/
