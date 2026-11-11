@@ -1,5 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Simblossom.App.Shell;
+using Simblossom.Rendering.Assets;
+using Simblossom.Rendering.Cache;
 
 namespace Simblossom.App;
 
@@ -22,6 +24,17 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+
+        // Art: the catalog reads the package, the cache keeps bitmaps of whatever has been drawn.
+        builder.Services.AddSingleton<IAssetSource, PackageAssetSource>();
+        builder.Services.AddSingleton(sp =>
+        {
+            var catalog = AssetCatalog.Load(sp.GetRequiredService<IAssetSource>());
+            catalog.AssetFailed += (key, reason) => Diagnostics.Warn($"Asset '{key}' failed to load ({reason}); drawing fallback art.");
+            return catalog;
+        });
+        builder.Services.AddSingleton<IBitmapFactory, AndroidBitmapFactory>();
+        builder.Services.AddSingleton(sp => new BitmapCache(sp.GetRequiredService<IBitmapFactory>()));
 
         builder.Services.AddSingleton<MainPage>();
 
