@@ -38,8 +38,8 @@ Status key: `done` Â· `partial` (see notes) Â· `unfinished` (fallback in `do
 | 2.2 | SvgParser â†’ SvgDocument; parse report over all assets | | | | |
 | 2.3 | DrawList + SvgPainter | done | c29851c | 97/97 | |
 | 2.4 | IBitmapFactory, AndroidBitmapFactory, BitmapCache, MapTiles | done | f1f607c | 127/127 | |
-| 2.5 | AssetCatalog + FallbackArt | done | `git log --grep "^P2.5"` | 143/143 | No asset needs fallback art |
-| 2.6 | Debug asset gallery | | | | |
+| 2.5 | AssetCatalog + FallbackArt | done | 23d863a | 143/143 | No asset needs fallback art |
+| 2.6 | Debug asset gallery | done | `git log --grep "^P2.6"` | 143/143 | Looked at 5 screenshots: art matches the design, 0 fallbacks. Fixed a double-scale bug found on the emulator |
 | 2.7 | Performance gate (map tiles) | | | | |
 | 2.E | Emulator check: gallery | | | | |
 

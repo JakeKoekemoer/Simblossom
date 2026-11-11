@@ -1,4 +1,8 @@
 using Microsoft.Extensions.Logging;
+using Simblossom.App.Debugging;
+using Simblossom.App.Screens.Gallery;
+using Simblossom.Rendering.Assets;
+using Simblossom.Rendering.Cache;
 
 namespace Simblossom.App.Shell;
 
@@ -8,11 +12,18 @@ namespace Simblossom.App.Shell;
 /// </summary>
 public sealed class MainPage : ContentPage
 {
-    public MainPage(ILogger<MainPage> log)
+    private readonly AssetCatalog _catalog;
+    private readonly BitmapCache _cache;
+    private readonly View _boot;
+    private AssetGalleryView? _gallery;
+
+    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache)
     {
+        _catalog = catalog;
+        _cache = cache;
         BackgroundColor = (Color)Application.Current!.Resources["Parchment"];
 
-        Content = new VerticalStackLayout
+        _boot = new VerticalStackLayout
         {
             VerticalOptions = LayoutOptions.Center,
             HorizontalOptions = LayoutOptions.Center,
@@ -38,7 +49,47 @@ public sealed class MainPage : ContentPage
                 },
             },
         };
+        Content = _boot;
 
-        Loaded += (_, _) => log.LogInformation("MainPage loaded (first frame)");
+        Loaded += (_, _) =>
+        {
+            log.LogInformation("MainPage loaded (first frame); {Count} assets in the catalog", catalog.Entries.Count);
+            UiProbe.Screen("boot");
+        };
+
+        DebugCommandBus.Command += OnDebugCommand;
+    }
+
+    /// <summary>Debug set-up commands this page understands: screen boot|gallery, gallery &lt;row&gt;, asset &lt;key&gt;.</summary>
+    private void OnDebugCommand(string[] words)
+    {
+        switch (words[0])
+        {
+            case "screen" when words.Length > 1 && words[1] == "gallery":
+                ShowGallery();
+                break;
+            case "screen" when words.Length > 1 && words[1] == "boot":
+                Content = _boot;
+                UiProbe.Screen("boot");
+                break;
+            case "gallery" when words.Length > 1 && int.TryParse(words[1], out int row):
+                ShowGallery().ShowRow(row);
+                break;
+            case "asset":
+                ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);
+                break;
+        }
+    }
+
+    private AssetGalleryView ShowGallery()
+    {
+        _gallery ??= new AssetGalleryView(_catalog, _cache);
+        if (Content != _gallery)
+        {
+            Content = _gallery;
+            UiProbe.Screen("debug.gallery");
+        }
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(600), _gallery.Report);
+        return _gallery;
     }
 }

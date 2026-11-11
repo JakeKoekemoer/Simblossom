@@ -12,7 +12,7 @@ public static class SvgPainter
     public static void Draw(ICanvas canvas, DrawList list, in Matrix3x2 transform)
     {
         canvas.SaveState();
-        canvas.ConcatenateTransform(transform);
+        ApplyTransform(canvas, transform);
 
         var ops = list.Ops;
         for (int i = 0; i < ops.Count; i++)
@@ -31,6 +31,25 @@ public static class SvgPainter
         }
 
         canvas.RestoreState();
+    }
+
+    /// <summary>
+    /// Placement transforms are a scale and a move, so they are sent as Translate + Scale. On Android,
+    /// ICanvas.ConcatenateTransform applied the scale twice (seen on the emulator in P2.6), so it is only used for
+    /// the rare matrix with rotation or skew.
+    /// </summary>
+    public static void ApplyTransform(ICanvas canvas, in Matrix3x2 m)
+    {
+        if (m.IsIdentity) return;
+        if (MathF.Abs(m.M12) < 1e-6f && MathF.Abs(m.M21) < 1e-6f)
+        {
+            if (m.M31 != 0 || m.M32 != 0) canvas.Translate(m.M31, m.M32);
+            if (m.M11 != 1 || m.M22 != 1) canvas.Scale(m.M11, m.M22);
+        }
+        else
+        {
+            canvas.ConcatenateTransform(m);
+        }
     }
 
     private static void Fill(ICanvas canvas, DrawOp op)
