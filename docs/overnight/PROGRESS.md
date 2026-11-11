@@ -72,11 +72,11 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 5 — The farm screen
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 5.1 | FarmCanvasView + FarmDrawable | done | (pending) | 709/709 | Committed together with 5.3. Looked at P5-farm-first, P5-farm-zoom1, P5-farm-walking |
+| 5.1 | FarmCanvasView + FarmDrawable | done | cdad073 | 709/709 | Committed together with 5.3. Looked at P5-farm-first, P5-farm-zoom1, P5-farm-walking |
 | 5.2 | Camera, zoom, overview map | | | | |
 | 5.3 | The farmer (DollRenderer, walk, sit) | | | | |
 | 5.4 | Tap → walk → arrive → cards | | | | |
-| 5.5 | HUD | | | | |
+| 5.5 | HUD | partial | (pending) | 717/717 | HUD, cards, tags, effects and fence upgrades are built and compile; emulator checks of P5.2 and P5.4 to P5.7 still to do |
 | 5.6 | Effects | | | | |
 | 5.7 | Stamina flow | | | | |
 | 5.E | Emulator check: farm loop by tapping | | | | |

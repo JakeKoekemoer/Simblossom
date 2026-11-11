@@ -86,6 +86,10 @@ public sealed record BasketEntry(string Id, bool IsSeed, int Quantity);
 public sealed record BuyItems(IReadOnlyList<BasketEntry> Basket) : ICommand;
 public sealed record SellStack(string ItemId, QualityLevel Quality) : ICommand;
 
+// Fields
+/// <summary>Builds the next fence level round a field (one level at a time).</summary>
+public sealed record UpgradeFence(string FieldId) : ICommand;
+
 // Day
 public sealed record Sleep : ICommand;
 public sealed record SetPace(PaceSetting Pace) : ICommand;

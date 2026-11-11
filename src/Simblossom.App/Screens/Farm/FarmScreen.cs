@@ -21,6 +21,7 @@ public sealed partial class FarmScreen : Grid
     public FarmScreen(GameServices game, AssetCatalog catalog, BitmapCache cache)
     {
         _game = game;
+        Controls.Ui.Init(catalog, cache);
         SafeAreaEdges = SafeAreaEdges.None;
         Canvas =new FarmCanvasView(catalog, cache, game.Layout) { AutomationId = "farm.canvas" };
         Children.Add(Canvas);
@@ -72,9 +73,36 @@ public sealed partial class FarmScreen : Grid
             case ErrorEvent error:
                 ShowToast(error.Text);
                 break;
+            case Planted planted:
+                _effects.Plop(planted.PlotId);
+                PuffAt(planted.PlotId, EffectKind.DirtPuff);
+                break;
+            case PlotCleared cleared:
+                PuffAt(cleared.PlotId, EffectKind.DirtPuff);
+                break;
+            case DugUp dug:
+                PuffAt(dug.PlotId, EffectKind.DirtPuff);
+                break;
+            case Watered watered:
+                PuffAt(watered.PlotId, EffectKind.WaterSparkle);
+                break;
+            case Harvested harvested:
+                PuffAt(harvested.PlotId, EffectKind.HarvestPop);
+                PuffAt(harvested.PlotId, EffectKind.DirtPuff);
+                ShowToast($"Picked {harvested.Quantity} {_game.Content.Item(harvested.ItemId).Name.ToLowerInvariant()} · {harvested.Quality}");
+                break;
+            case DayEnded ended:
+                CloseCards();
+                ShowToast($"{ended.Summary.DateText} · {ended.Summary.Rows[0].Text}");
+                break;
         }
         RefreshHud();
         Canvas.Wake();
+    }
+
+    private void PuffAt(string plotId, EffectKind kind)
+    {
+        if (_game.Layout.FindPlot(plotId) is { } spot) _effects.Add(kind, spot.X, spot.Y);
     }
 
     /// <summary>Debug set-up commands for the farm (Debug builds only reach here).</summary>

@@ -31,4 +31,55 @@ public static class UiProbe
     /// <summary>A free-form line for checks that are neither a screen nor a toast (timings, counts).</summary>
     [Conditional("DEBUG")]
     public static void Note(string text) => Android.Util.Log.Info(Tag, $"note {text}");
+
+    /// <summary>
+    /// Reports every visible control under <paramref name="root"/> that has an AutomationId, with its real
+    /// on-screen rectangle (read from the Android view, so scaling and translation are already included).
+    /// </summary>
+    [Conditional("DEBUG")]
+    public static void Controls(Element root)
+    {
+        var location = new int[2];
+        Walk(root, location);
+    }
+
+    private static void Walk(Element element, int[] location)
+    {
+        if (element is VisualElement visual)
+        {
+            if (!visual.IsVisible) return;
+            if (!string.IsNullOrEmpty(visual.AutomationId) && visual.Handler?.PlatformView is Android.Views.View native && native.IsShown)
+            {
+                native.GetLocationOnScreen(location);
+                // A scaled parent scales what is drawn, not the view's own width: measure through the visible rect.
+                var rect = new Android.Graphics.Rect();
+                native.GetGlobalVisibleRect(rect);
+                double w = rect.Width() > 0 ? rect.Width() : native.Width, h = rect.Height() > 0 ? rect.Height() : native.Height;
+                Control(visual.AutomationId, location[0], location[1], w, h, visual.IsEnabled, LabelOf(visual));
+            }
+        }
+
+        if (element is IVisualTreeElement tree)
+        {
+            foreach (var child in tree.GetVisualChildren())
+                if (child is Element e) Walk(e, location);
+        }
+    }
+
+    private static string LabelOf(Element element)
+    {
+        if (element is Label label) return label.Text ?? "";
+        if (element is IVisualTreeElement tree)
+        {
+            foreach (var child in tree.GetVisualChildren())
+            {
+                if (child is Element e)
+                {
+                    string text = LabelOf(e);
+                    if (text.Length > 0) return text;
+                }
+            }
+        }
+        return "";
+    }
 }

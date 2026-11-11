@@ -27,6 +27,37 @@ public class MainActivity : MauiAppCompatActivity
 
         // Keep the screen awake while playing.
         Window?.AddFlags(WindowManagerFlags.KeepScreenOn);
+        HideSystemBars();
         Diagnostics.Crumb("MainActivity.OnCreate: done");
+    }
+
+    public override void OnWindowFocusChanged(bool hasFocus)
+    {
+        base.OnWindowFocusChanged(hasFocus);
+        if (hasFocus) HideSystemBars();
+    }
+
+    /// <summary>
+    /// The game is full screen: the status and navigation bars are hidden and come back with a swipe from the
+    /// edge. The window also draws into the display cutout; every screen keeps its controls 26 dp from the edges.
+    /// </summary>
+    private void HideSystemBars()
+    {
+        if (Window is null) return;
+        try
+        {
+            if (Build.VERSION.SdkInt >= BuildVersionCodes.P && Window.Attributes is { } attributes)
+            {
+                attributes.LayoutInDisplayCutoutMode = LayoutInDisplayCutoutMode.ShortEdges;
+                Window.Attributes = attributes;
+            }
+            var controller = AndroidX.Core.View.WindowCompat.GetInsetsController(Window, Window.DecorView);
+            controller.SystemBarsBehavior = AndroidX.Core.View.WindowInsetsControllerCompat.BehaviorShowTransientBarsBySwipe;
+            controller.Hide(AndroidX.Core.View.WindowInsetsCompat.Type.SystemBars());
+        }
+        catch (Exception e)
+        {
+            Diagnostics.Error("MainActivity.HideSystemBars", e);
+        }
     }
 }

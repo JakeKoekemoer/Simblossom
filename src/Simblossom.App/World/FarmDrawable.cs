@@ -69,8 +69,8 @@ public sealed class FarmDrawable : IDrawable
     /// <summary>Debug builds: draw the blocked cells and the current path over the farm.</summary>
     public bool ShowNavOverlay { get; set; }
 
-    /// <summary>Extra drawing after the sprites (effects, placed objects), supplied by the view.</summary>
-    public Action<ICanvas, Camera>? DrawEffects { get; set; }
+    /// <summary>Puffs, sparkles and the plop of new crops.</summary>
+    public FarmEffects? Effects { get; set; }
 
     /// <summary>Things built on lots, drawn with the sorted sprites: (asset key, anchor x, anchor y, scale).</summary>
     public Func<IReadOnlyList<(string Key, float X, float Y, float Scale)>>? BuiltObjects { get; set; }
@@ -129,7 +129,7 @@ public sealed class FarmDrawable : IDrawable
                 _sprites.DrawSprite(canvas, camera, "tiles/watered_soil", spot.X, spot.Y - FarmLayout.GridStepY, TileScale);
 
             if (plot.Status == PlotStatus.Overgrown) Add(SpriteKind.Crop, "farm/plot_overgrown", spot.X, spot.Y, CropScale, spot.Y);
-            else if (plot.CropId is not null) Add(SpriteKind.Crop, CropKey(plot.CropId, plot.Stage), spot.X, spot.Y, CropScale, spot.Y);
+            else if (plot.CropId is not null) Add(SpriteKind.Crop, CropKey(plot.CropId, plot.Stage), spot.X, spot.Y, CropScale * (Effects?.PlopScale(plot.Id) ?? 1f), spot.Y);
         }
 
         // 5. Buildings at their level, the bench, things built on lots, and the farmer: sorted by ground y.
@@ -165,7 +165,7 @@ public sealed class FarmDrawable : IDrawable
 
         // 7. Selection outline, effects, debug overlay.
         if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
-        DrawEffects?.Invoke(canvas, camera);
+        Effects?.Draw(canvas, camera);
         if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
 
         NeedsAnotherFrame = _tiles.Unfinished;

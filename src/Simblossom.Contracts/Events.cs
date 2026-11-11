@@ -20,6 +20,7 @@ public sealed record Arrived(TargetId Target) : IGameEvent;
 public sealed record SatDown : IGameEvent;
 public sealed record StoodUp : IGameEvent;
 public sealed record ErrorEvent(string Text) : IGameEvent;
+public sealed record FenceUpgraded(string FieldId, int Level) : IGameEvent;
 
 /// <summary>One row of the Morning summary, with the screen its shortcut opens (may be empty).</summary>
 public sealed record MorningRow(string Icon, string Text, string Shortcut = "");

@@ -23,6 +23,7 @@ public static class SnapshotBuilder
             version,
             BuildHud(session),
             plots,
+            state.Fields.Values.Where(f => !f.Indoor).Select(f => BuildField(f, content)).ToList(),
             BuildInventory(state, content),
             state.Player.X,
             state.Player.Y,
@@ -109,6 +110,14 @@ public static class SnapshotBuilder
             RichBonus: plot.RichBonus,
             YieldWords: yieldWords,
             NightsLeft: GrowthService.NightsLeft(plot, content, field.FenceLevel));
+    }
+
+    public static FieldSnapshot BuildField(FieldState field, GameContent content)
+    {
+        var levels = content.Fences.Select(f => new FenceLevelSnapshot(f.Level, f.Name, f.Bonus, f.CostPerPlot * field.Plots.Count, f.Level <= field.FenceLevel, f.Level == field.FenceLevel + 1)).ToList();
+        bool canUpgrade = field.FenceLevel < content.Fences.Count;
+        return new FieldSnapshot(field.Id, field.Name, field.Plots.Count, field.FenceLevel, content.Fence(field.FenceLevel).Name, canUpgrade,
+            canUpgrade ? content.Fence(field.FenceLevel + 1).CostPerPlot * field.Plots.Count : 0, levels);
     }
 
     private static InventorySnapshot BuildInventory(GameState state, GameContent content)

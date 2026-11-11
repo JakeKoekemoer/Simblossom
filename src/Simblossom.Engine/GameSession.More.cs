@@ -24,8 +24,27 @@ public sealed partial class GameSession
         WalkToPoint c => DoWalkToPoint(c.X, c.Y),
         Sit => DoSit(),
         StandUp => DoStandUp(),
+        UpgradeFence c => DoUpgradeFence(c.FieldId),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
+
+    /// <summary>Field upgrades (Appendix B6): one level at a time, price = plots x coins per plot, built at once.</summary>
+    private CommandResult DoUpgradeFence(string fieldId)
+    {
+        if (!State.Fields.TryGetValue(fieldId, out var field) || field.Indoor) return CommandResult.Refused("That field isn't part of the farm.");
+        if (field.FenceLevel >= Content.Fences.Count) return CommandResult.Refused("This field already has the best fence.");
+
+        var next = Content.Fence(field.FenceLevel + 1);
+        var paid = Simblossom.Domain.Economy.TransactionService.Pay(State.Wallet, next.CostPerPlot * field.Plots.Count);
+        if (!paid.Ok) return From(paid);
+
+        field.FenceLevel++;
+        World?.Rebuild(State);
+        Raise(new FenceUpgraded(fieldId, field.FenceLevel));
+        Raise(new CoinsChanged(State.Wallet.Coins));
+        RequestAutosave("upgrade");
+        return new CommandResult(true, Note: $"{field.Name}: {next.Name} built. {next.Bonus}");
+    }
 
     /// <summary>The day ends only when the player says so. Runs the night and publishes the Morning summary.</summary>
     private CommandResult DoSleep()

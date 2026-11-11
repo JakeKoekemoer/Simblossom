@@ -47,6 +47,16 @@ public sealed record PlotSnapshot(
     string YieldWords,
     int NightsLeft);
 
+/// <summary>One fence level as the field upgrades sheet shows it.</summary>
+public sealed record FenceLevelSnapshot(int Level, string Name, string Bonus, int Cost, bool Built, bool IsNext);
+
+/// <summary>A field with its fence: the sign tag and the upgrades sheet read this.</summary>
+public sealed record FieldSnapshot(string Id, string Name, int PlotCount, int FenceLevel, string FenceName, bool CanUpgrade, int UpgradeCost, IReadOnlyList<FenceLevelSnapshot> Levels)
+{
+    /// <summary>The sign's words, e.g. "Home field · Lv 2".</summary>
+    public string SignText => $"{Name} · Lv {FenceLevel}";
+}
+
 public sealed record StackSnapshot(string ItemId, string Name, QualityLevel Quality, int Quantity, int SellValue, string Kind);
 
 public sealed record InventorySnapshot(
@@ -65,6 +75,7 @@ public sealed record GameSnapshot(
     long Version,
     HudSnapshot Hud,
     IReadOnlyList<PlotSnapshot> Plots,
+    IReadOnlyList<FieldSnapshot> Fields,
     InventorySnapshot Inventory,
     float FarmerX,
     float FarmerY,

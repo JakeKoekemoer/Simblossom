@@ -1,36 +1,701 @@
+using System.Globalization;
+using System.Numerics;
+using Microsoft.Maui.Controls.Shapes;
+using Simblossom.App.Controls;
+using Simblossom.App.Debugging;
+using Simblossom.App.World;
 using Simblossom.Contracts;
 
 namespace Simblossom.App.Screens.Farm;
 
+/// <summary>The farm's HUD, cards, world tags and toast (Appendix D "Farm", design positions in 915 × 412 units).</summary>
 public sealed partial class FarmScreen
 {
+    private const double DesignWidth = 915, DesignHeight = 412;
+
+    private readonly FarmEffects _effects = new();
+    private AbsoluteLayout _hud = null!;
+    private AbsoluteLayout _tags = null!;
+    private readonly Dictionary<string, Border> _tagViews = new(StringComparer.Ordinal);
+
+    private Label _dateLabel = null!, _weatherLabel = null!, _taskLabel = null!, _coinsLabel = null!, _staminaLabel = null!, _actionLabel = null!, _seedLabel = null!;
+    private AssetIcon _weatherIcon = null!, _tomorrowIcon = null!, _actionIcon = null!, _seedIcon = null!;
+    private Grid _staminaBarHost = null!;
+    private Border _seedChip = null!, _hint = null!, _toast = null!, _card = null!, _sheet = null!, _rest = null!, _overviewPanel = null!;
+    private Label _toastLabel = null!, _restLabel = null!;
+    private Grid _restBarHost = null!;
+    private readonly Dictionary<Tool, Border> _toolButtons = [];
+    private int _toastToken;
+    private string? _cardKind;
+    private bool _digUpArmed;
+
+    /// <summary>Another screen is wanted: "calendar", "journal", "map", "satchel", "menu", "endofday", "plotdetails:A1", "storage", "upgrades", "build:north".</summary>
+    public event Action<string>? Navigate;
+
     private void BuildHud()
     {
+        Canvas.Scene.Effects = _effects;
+        Canvas.AnimateEffects = _effects.Advance;
+        Canvas.CameraChanged += PositionTags;
+
+        // World tags (field signs, for-sale and build tags) follow the camera; they sit in screen units.
+        _tags = new AbsoluteLayout { InputTransparent = true, CascadeInputTransparent = false, SafeAreaEdges = SafeAreaEdges.None };
+        Children.Add(_tags);
+
+        // The HUD is laid out in the design's 915 × 412 units and scaled uniformly to the screen (D1).
+        _hud = new AbsoluteLayout
+        {
+            WidthRequest = DesignWidth,
+            HeightRequest = DesignHeight,
+            HorizontalOptions = LayoutOptions.Center,
+            VerticalOptions = LayoutOptions.Center,
+            InputTransparent = true,
+            CascadeInputTransparent = false,
+            SafeAreaEdges = SafeAreaEdges.None,
+        };
+        Children.Add(_hud);
+        SizeChanged += (_, _) =>
+        {
+            if (Width > 0 && Height > 0) _hud.Scale = Math.Min(Width / DesignWidth, Height / DesignHeight);
+        };
+
+        // Top left: date and weather, then the task chip.
+        _weatherIcon = new AssetIcon("ui/icons/sunny", 22) { VerticalOptions = LayoutOptions.Center };
+        _dateLabel = Ui.Text("", 14, Fonts.FrauncesBold);
+        _tomorrowIcon = new AssetIcon("ui/icons/rain", 18) { VerticalOptions = LayoutOptions.Center };
+        _weatherLabel = Ui.Text("", 12, Fonts.NunitoSemiBold, Palette.MutedText);
+        Place(Ui.Pill("farm.hud.date", Row(8, _weatherIcon, _dateLabel, Divider(), _tomorrowIcon, _weatherLabel), onTap: () => Navigate?.Invoke("calendar")), 28, 16);
+
+        _taskLabel = Ui.Text("", 12.5, Fonts.NunitoBold);
+        _taskLabel.LineBreakMode = LineBreakMode.TailTruncation;
+        _taskLabel.MaximumWidthRequest = 300;
+        Place(Ui.Pill("farm.hud.task", Row(6, new AssetIcon("ui/icons/journal", 18) { VerticalOptions = LayoutOptions.Center }, _taskLabel, Ui.Text("›", 14, Fonts.NunitoExtraBold)), onTap: () => Navigate?.Invoke("journal"), height: 32), 28, 60);
+
+        // Top right: coins, stamina, Map, Satchel, Menu.
+        _coinsLabel = Ui.Text("", 14, Fonts.FrauncesBold, Palette.Page);
+        Place(Ui.Pill("farm.hud.coins", Row(6, new AssetIcon("ui/icons/coins", 20) { VerticalOptions = LayoutOptions.Center }, _coinsLabel), dark: true), 610, 16, 112);
+
+        _staminaLabel = Ui.Text("", 11, Fonts.NunitoBold, Palette.Page);
+        _staminaBarHost = new Grid { VerticalOptions = LayoutOptions.Center };
+        Place(Ui.Pill("farm.hud.stamina", Row(6, _staminaLabel, _staminaBarHost), dark: true, height: 28), 578, 58, 144);
+
+        Place(Ui.RoundButton("farm.hud.map", "ui/icons/map", () => Navigate?.Invoke("map")), 735, 12);
+        Place(Ui.RoundButton("farm.hud.satchel", "ui/icons/satchel", () => Navigate?.Invoke("satchel")), 787, 12);
+        Place(Ui.RoundButton("farm.hud.menu", null, () => Navigate?.Invoke("menu"), glyph: "≡"), 839, 12);
+
+        // Right edge: overview map, zoom in, zoom out.
+        Place(Ui.RoundButton("farm.hud.overview", "ui/icons/map", ToggleOverview, size: 40, fill: Palette.Butter), 841, 104);
+        Place(Ui.RoundButton("farm.hud.zoomin", null, () => { Canvas.ZoomIn(); ReportProbeSoon(); }, size: 40, glyph: "+"), 841, 152);
+        Place(Ui.RoundButton("farm.hud.zoomout", null, () => { Canvas.ZoomOut(); ReportProbeSoon(); }, size: 40, glyph: "−"), 841, 198);
+
+        BuildOverview();
+
+        // Bottom left: the tool dock and the seed chip.
+        var dock = new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center };
+        foreach (var (tool, icon, id) in new[]
+                 {
+                     (Tool.WateringCan, "ui/icons/watering_can", "farm.dock.can"), (Tool.Hoe, "ui/icons/hoe", "farm.dock.hoe"),
+                     (Tool.Seeds, "ui/icons/seeds", "farm.dock.seeds"), (Tool.Basket, "ui/icons/basket", "farm.dock.basket"),
+                 })
+        {
+            var captured = tool;
+            var button = Ui.RoundButton(id, icon, () => Do(new SelectTool(captured)), size: 46);
+            button.Shadow = null!;
+            _toolButtons[tool] = button;
+            dock.Children.Add(button);
+        }
+        Place(Ui.Panel("farm.dock", dock, radius: 30, padding: new Thickness(8, 6)), 26, 340);
+
+        _seedIcon = new AssetIcon("produce/lettuce", 22) { VerticalOptions = LayoutOptions.Center };
+        _seedLabel = Ui.Text("", 12.5, Fonts.NunitoBold);
+        _seedChip = Ui.Pill("farm.dock.seedchip", Row(6, _seedIcon, _seedLabel, Ui.Text("›", 14, Fonts.NunitoExtraBold)), onTap: () => Do(new NextSeed()), height: 34);
+        Place(_seedChip, 30, 298);
+
+        // Bottom right: the moon and the green action button.
+        Place(Ui.RoundButton("farm.moon", "ui/icons/sleep", AskEndOfDay, size: 44, fill: Palette.DarkInk), 752, 350);
+
+        _actionIcon = new AssetIcon("ui/icons/hoe", 30) { HorizontalOptions = LayoutOptions.Center };
+        _actionLabel = Ui.Text("Clear", 12.5, Fonts.NunitoExtraBold, Palette.Page);
+        _actionLabel.HorizontalTextAlignment = TextAlignment.Center;
+        var action = new Border
+        {
+            AutomationId = "farm.action",
+            WidthRequest = 80,
+            HeightRequest = 80,
+            BackgroundColor = Palette.SageDeep,
+            Stroke = new SolidColorBrush(Palette.DarkInk),
+            StrokeThickness = 2,
+            StrokeShape = new Ellipse(),
+            Shadow = Ui.SoftShadow(),
+            Content = new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { _actionIcon, _actionLabel } },
+        };
+        action.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(UseAction) });
+        Place(action, 806, 316);
+
+        // Hint, toast, card, sheet, rest overlay: created hidden.
+        _hint = Ui.Pill("farm.hint", Ui.Text("Drag to look around · + and − zoom · tap anything", 12, Fonts.NunitoBold, Palette.Page), dark: true, height: 30);
+        Place(_hint, 300, 22);
+
+        _toastLabel = Ui.Text("", 13, Fonts.NunitoBold, Palette.Page);
+        _toastLabel.LineBreakMode = LineBreakMode.TailTruncation;
+        _toastLabel.MaximumWidthRequest = 460;
+        _toast = Ui.Pill("farm.toast", Row(8, Ui.Text("✓", 14, Fonts.NunitoExtraBold, Palette.Sage), _toastLabel), dark: true, height: 34);
+        _toast.IsVisible = false;
+        _toast.HorizontalOptions = LayoutOptions.Center;
+        AbsoluteLayout.SetLayoutBounds(_toast, new Rect(0.5, 104, AbsoluteLayout.AutoSize, 34));
+        AbsoluteLayout.SetLayoutFlags(_toast, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.XProportional);
+        _hud.Children.Add(_toast);
+
+        _card = Ui.Panel("farm.card", new Grid(), radius: 20, padding: new Thickness(14, 8));
+        _card.IsVisible = false;
+        Place(_card, 262, 344, 478, 56);
+
+        _sheet = Ui.Panel("farm.sheet", new Grid(), radius: 22, padding: new Thickness(16, 12));
+        _sheet.IsVisible = false;
+        Place(_sheet, 230, 70, 456, 262);
+
+        _restLabel = Ui.Text("Resting…", 15, Fonts.FrauncesBold);
+        _restBarHost = new Grid();
+        _rest = Ui.Panel("farm.rest", new VerticalStackLayout
+        {
+            Spacing = 8,
+            Children =
+            {
+                _restLabel,
+                _restBarHost,
+                Ui.Button("farm.rest.getup", "Get up", () => Do(new StandUp()), ButtonKind.Option),
+            },
+        });
+        _rest.IsVisible = false;
+        Place(_rest, 348, 232, 220, 122);
     }
+
+    // ---- small layout helpers ----
+
+    private void Place(View view, double x, double y, double width = -1, double height = -1)
+    {
+        AbsoluteLayout.SetLayoutBounds(view, new Rect(x, y, width < 0 ? AbsoluteLayout.AutoSize : width, height < 0 ? AbsoluteLayout.AutoSize : height));
+        _hud.Children.Add(view);
+    }
+
+    private static HorizontalStackLayout Row(double spacing, params View[] children)
+    {
+        var row = new HorizontalStackLayout { Spacing = spacing, VerticalOptions = LayoutOptions.Center };
+        foreach (var child in children)
+        {
+            child.VerticalOptions = LayoutOptions.Center;
+            row.Children.Add(child);
+        }
+        return row;
+    }
+
+    private static BoxView Divider() => new() { Color = Palette.OptionBorder, WidthRequest = 1.5, HeightRequest = 18 };
+
+    private CommandResult Do(ICommand command)
+    {
+        var result = _session?.Execute(command) ?? CommandResult.Refused("No farm is open.");
+        RefreshHud();
+        Canvas.Wake();
+        return result;
+    }
+
+    // ---- refresh ----
 
     private void RefreshHud()
     {
+        if (_hud is null || _session is null) return;
+        var snapshot = _session.Snapshot;
+        var hud = snapshot.Hud;
+
+        _weatherIcon.Key = hud.WeatherIcon;
+        _dateLabel.Text = $"{hud.Weekday[..3]} · {hud.ShortDateText}";
+        var tomorrow = _session.State.Forecast.Days[1];
+        _tomorrowIcon.Key = Simblossom.Engine.SnapshotBuilder.WeatherIcon(tomorrow);
+        _weatherLabel.Text = $"{hud.WeatherWords} · {tomorrow.ToWords()} tomorrow";
+        _taskLabel.Text = hud.TaskText;
+        _coinsLabel.Text = hud.Coins.ToString("N0", CultureInfo.InvariantCulture);
+        _staminaLabel.Text = $"Stamina {hud.Stamina} / {hud.StaminaMax}";
+        _staminaBarHost.Children.Clear();
+        _staminaBarHost.Children.Add(Ui.Bar(hud.StaminaMax == 0 ? 0 : hud.Stamina / (double)hud.StaminaMax, Palette.Sage, 36, 7));
+
+        foreach (var (tool, button) in _toolButtons)
+        {
+            bool selected = tool == hud.SelectedTool;
+            button.BackgroundColor = selected ? Palette.Butter : Palette.Page;
+            button.Stroke = new SolidColorBrush(selected ? Palette.Ink : Palette.OptionBorder);
+        }
+
+        _actionLabel.Text = hud.ToolVerb;
+        _actionIcon.Key = hud.SelectedTool switch
+        {
+            Tool.WateringCan => "ui/icons/watering_can",
+            Tool.Hoe => "ui/icons/hoe",
+            Tool.Seeds => "ui/icons/seeds",
+            _ => "ui/icons/basket",
+        };
+
+        _seedChip.IsVisible = hud.SelectedTool == Tool.Seeds;
+        if (hud.SelectedSeed is not null)
+        {
+            _seedIcon.Key = "produce/" + hud.SelectedSeed;
+            _seedLabel.Text = $"{hud.SelectedSeedName} × {hud.SelectedSeedCount}";
+        }
+        else
+        {
+            _seedLabel.Text = "No seeds";
+        }
+
+        bool sitting = _session.Farmer.Sitting;
+        _rest.IsVisible = sitting;
+        if (sitting)
+        {
+            _restLabel.Text = $"Resting… {hud.Stamina} / {hud.StaminaMax}";
+            _restBarHost.Children.Clear();
+            _restBarHost.Children.Add(Ui.Bar(hud.Stamina / (double)hud.StaminaMax, Palette.Sage, 186, 10));
+        }
+
+        if (_cardKind == "plot" && Canvas.Scene.SelectedPlotId is { } plotId) ShowPlotCard(plotId, keepArmed: true);
+        RefreshTags(snapshot);
+    }
+
+    // ---- the green button, the moon ----
+
+    private void UseAction()
+    {
+        _hint.IsVisible = false;
+        if (Canvas.Scene.SelectedPlotId is not { } plotId)
+        {
+            ShowToast("Tap a plot first, then use the tool.");
+            return;
+        }
+        Do(new UseTool(plotId));
+    }
+
+    private void AskEndOfDay()
+    {
+        if (_session is null) return;
+        var tomorrow = _session.State.Date.Next();
+        ShowCard("endofday", "End the day?", "Sleeping moves the farm on to the morning.",
+            ("farm.card.sleep", $"Sleep until {tomorrow.Weekday}", ButtonKind.Main, () =>
+            {
+                CloseCards();
+                if (Navigate is not null && NavigateHandles("endofday")) Navigate.Invoke("endofday");
+                else Do(new Sleep());
+            }),
+            ("farm.card.keepworking", "Keep working", ButtonKind.Option, CloseCards));
+    }
+
+    /// <summary>Set by the host: which screens exist already. Anything else falls back to a toast or a built-in card.</summary>
+    public Func<string, bool> NavigateHandles { get; set; } = _ => false;
+
+    private void Go(string screen)
+    {
+        if (NavigateHandles(screen.Split(':')[0])) Navigate?.Invoke(screen);
+        else ShowToast("That part of the farm opens in a later step.");
+    }
+
+    // ---- selection and cards ----
+
+    private void SelectPlot(string plotId)
+    {
+        _hint.IsVisible = false;
+        Canvas.Scene.SelectedPlotId = plotId;
+        _digUpArmed = false;
+        ShowPlotCard(plotId);
     }
 
     private void CloseCards()
     {
+        _card.IsVisible = false;
+        _sheet.IsVisible = false;
+        _overviewPanel.IsVisible = false;
+        _cardKind = null;
+        _digUpArmed = false;
         Canvas.Scene.SelectedPlotId = null;
+        Canvas.Wake();
+        ReportProbeSoon();
     }
 
-    private void SelectPlot(string plotId)
+    private void ShowPlotCard(string plotId, bool keepArmed = false)
     {
-        Canvas.Scene.SelectedPlotId = plotId;
+        var plot = _session?.Snapshot.Plot(plotId);
+        if (plot is null) return;
+        if (!keepArmed) _digUpArmed = false;
+
+        string title = plot.Status switch
+        {
+            PlotStatus.Overgrown => $"{plot.Id} · Overgrown",
+            PlotStatus.Empty => $"{plot.Id} · Empty soil",
+            _ => $"{plot.Id} · {plot.CropName}",
+        };
+        string detail = plot.Status switch
+        {
+            PlotStatus.Overgrown => "Weeds: clear it with the hoe",
+            PlotStatus.Empty => $"{plot.SoilWords} · {plot.WaterWords.ToLowerInvariant()}",
+            _ => $"{plot.StageWords} · {plot.WaterWords.ToLowerInvariant()}" + (plot.Nibbled ? " · nibbled by rabbits" : ""),
+        };
+
+        var buttons = new List<(string, string, ButtonKind, Action)>();
+        if (plot.CropId is not null)
+        {
+            buttons.Add(("farm.plotcard.digup", _digUpArmed ? "Tap again to dig up" : "Dig up", _digUpArmed ? ButtonKind.Suggested : ButtonKind.Option, () =>
+            {
+                if (!_digUpArmed)
+                {
+                    // First tap asks: the button turns gold. Second tap digs.
+                    _digUpArmed = true;
+                    ShowPlotCard(plotId, keepArmed: true);
+                    return;
+                }
+                _digUpArmed = false;
+                Do(new DigUp(plotId, Confirmed: true));
+            }));
+        }
+        if (plot.Status != PlotStatus.Overgrown) buttons.Add(("farm.plotcard.details", "Details", ButtonKind.Option, () => Go($"plotdetails:{plotId}")));
+
+        ShowCard("plot", title, detail, buttons.ToArray());
     }
 
+    private void ShowCard(string kind, string title, string detail, params (string Id, string Text, ButtonKind Kind, Action OnTap)[] buttons)
+    {
+        _cardKind = kind;
+        _sheet.IsVisible = false;
+
+        var grid = new Grid { ColumnSpacing = 8, VerticalOptions = LayoutOptions.Center };
+        grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        var titleLabel = Ui.Text(title, 14, Fonts.FrauncesBold);
+        titleLabel.LineBreakMode = LineBreakMode.TailTruncation;
+        titleLabel.AutomationId = "farm.card.title";
+        var detailLabel = Ui.Text(detail, 11.5, Fonts.NunitoSemiBold, Palette.MutedText);
+        detailLabel.LineBreakMode = LineBreakMode.TailTruncation;
+        detailLabel.AutomationId = "farm.card.detail";
+        grid.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { titleLabel, detailLabel } }, 0);
+
+        int column = 1;
+        foreach (var (id, text, buttonKind, onTap) in buttons)
+        {
+            grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+            var button = Ui.Button(id, text, onTap, buttonKind, fontSize: 12.5);
+            button.MinimumHeightRequest = 38;
+            button.Padding = new Thickness(12, 4);
+            button.VerticalOptions = LayoutOptions.Center;
+            grid.Add(button, column++);
+        }
+        grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        var close = Ui.RoundButton("farm.card.close", null, CloseCards, size: 34, glyph: "×");
+        close.Shadow = null!;
+        close.VerticalOptions = LayoutOptions.Center;
+        grid.Add(close, column);
+
+        _card.Content = grid;
+        _card.IsVisible = true;
+        ReportProbeSoon();
+    }
+
+    /// <summary>The farmer reached what was tapped: open its card or screen.</summary>
     private void OnArrived(TargetId target)
     {
+        if (_session is null) return;
+        switch (target.Kind)
+        {
+            case TargetId.Plot:
+                Canvas.Scene.SelectedPlotId = target.Key;
+                ShowPlotCard(target.Key);
+                break;
+
+            case TargetId.Building:
+                ShowBuildingCard(target.Key);
+                break;
+
+            case TargetId.Lot:
+                ShowLotCard(target.Key);
+                break;
+
+            case TargetId.Sign:
+                ShowFieldSheet(target.Key);
+                break;
+
+            case TargetId.Bench:
+                Do(new Sit());
+                break;
+
+            case TargetId.OrderBox:
+                Go("journal:slips");
+                break;
+        }
     }
 
-    private void ShowToast(string text) => Debugging.UiProbe.Toast(text);
-
-    private string[] OpenPanels() => [];
-
-    private void ReportControls(double density)
+    private void ShowBuildingCard(string buildingId)
     {
+        if (!_game.Layout.Buildings.TryGetValue(buildingId, out var building)) return;
+        int level = _session!.State.Level(buildingId);
+        string title = $"{building.Name} · Lv {level}";
+        switch (buildingId)
+        {
+            case "cottage":
+                ShowCard("building", title, "Home. A night's sleep fills your stamina.",
+                    ("farm.card.bed", "Go to bed", ButtonKind.Main, AskEndOfDay),
+                    ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:cottage")));
+                break;
+            case "shed":
+                ShowCard("building", title, $"Storage: {_session.Snapshot.Inventory.StorageUsed} of {_session.Snapshot.Inventory.StorageCapacity} spaces used.",
+                    ("farm.card.storage", "Open storage", ButtonKind.Main, () => Go("storage")),
+                    ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:shed")));
+                break;
+            case "greenhouse":
+                ShowCard("building", title, "Beds under cover grow any crop in any season.",
+                    ("farm.card.waterbeds", "Water beds", ButtonKind.Main, () => Go("waterbeds")),
+                    ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:greenhouse")));
+                break;
+            default:
+                ShowCard("building", title, "Visit every day: a hen that is fed lays an egg the next morning.",
+                    ("farm.card.eggs", "Collect eggs", ButtonKind.Main, () => Go("collecteggs")),
+                    ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:coop")));
+                break;
+        }
     }
+
+    private void ShowLotCard(string lotKey)
+    {
+        var lot = _game.Layout.Lot(lotKey);
+        if (lot is null) return;
+        int plots = _game.Layout.Fields.TryGetValue(lotKey, out var field) ? field.Plots.Count : 0;
+        bool forSale = lot.IsParcel && _session!.State.Flags.GetValueOrDefault($"lot.owned.{lotKey}") == 0;
+
+        if (forSale)
+        {
+            int coins = _session!.State.Wallet.Coins;
+            string reason = coins >= lot.Price ? "Not for sale yet" : $"Need {lot.Price - coins} more";
+            ShowCard("lot", lot.Name, $"Room for {plots} plots · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)} coins",
+                ("farm.card.buy", NavigateHandles("buyland") ? $"Buy for {lot.Price}" : reason, NavigateHandles("buyland") && coins >= lot.Price ? ButtonKind.Main : ButtonKind.NotYet,
+                    () => Go($"buyland:{lotKey}")));
+        }
+        else
+        {
+            ShowCard("lot", lot.Name, $"An empty lot with room for {plots} plots or one building.",
+                ("farm.card.build", "Build here ›", ButtonKind.Main, () => Go($"build:{lotKey}")));
+        }
+    }
+
+    /// <summary>Field upgrades: the five fence levels, each with its bonus and price (Appendix B6).</summary>
+    private void ShowFieldSheet(string fieldId)
+    {
+        var field = _session?.Snapshot.Fields.FirstOrDefault(f => f.Id == fieldId);
+        if (field is null) return;
+        _cardKind = "sheet";
+        _card.IsVisible = false;
+
+        var rows = new VerticalStackLayout { Spacing = 4 };
+        var header = new Grid();
+        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        var heading = Ui.Heading($"{field.Name} · fence", 16);
+        heading.AutomationId = "farm.sheet.title";
+        header.Add(heading, 0);
+        var close = Ui.RoundButton("farm.sheet.close", null, CloseCards, size: 32, glyph: "×");
+        close.Shadow = null!;
+        header.Add(close, 1);
+        rows.Children.Add(header);
+        rows.Children.Add(Ui.Text($"{field.PlotCount} plots · price = plots × coins per plot", 11, Fonts.NunitoSemiBold, Palette.MutedText));
+
+        foreach (var level in field.Levels)
+        {
+            var row = new Grid { ColumnSpacing = 8, HeightRequest = 34 };
+            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+            var name = Ui.Text($"Lv {level.Level} · {level.Name}", 12.5, Fonts.NunitoExtraBold);
+            var bonus = Ui.Text(level.Bonus, 10.5, Fonts.NunitoSemiBold, Palette.MutedText);
+            bonus.LineBreakMode = LineBreakMode.TailTruncation;
+            row.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { name, bonus } }, 0);
+
+            UiButton button;
+            if (level.Built)
+                button = Ui.Button($"farm.sheet.level{level.Level}", "Built", () => ShowToast($"{level.Name} is already built."), ButtonKind.NotYet, fontSize: 11.5);
+            else if (level.IsNext)
+                button = Ui.Button($"farm.sheet.level{level.Level}", $"Upgrade for {level.Cost}", () =>
+                {
+                    var result = Do(new UpgradeFence(fieldId));
+                    if (result.Ok)
+                    {
+                        var c = _game.Layout.Fields[fieldId].Centre;
+                        _effects.Add(EffectKind.DirtPuff, c.X - 60, c.Y + 20);
+                        _effects.Add(EffectKind.DirtPuff, c.X + 60, c.Y + 20);
+                        ShowFieldSheet(fieldId);
+                    }
+                }, ButtonKind.Main, fontSize: 11.5);
+            else
+                button = Ui.Button($"farm.sheet.level{level.Level}", $"{level.Cost} · needs Lv {level.Level - 1}", () => ShowToast($"Build level {level.Level - 1} first."), ButtonKind.NotYet, fontSize: 11.5);
+            button.MinimumHeightRequest = 30;
+            button.Padding = new Thickness(10, 2);
+            button.VerticalOptions = LayoutOptions.Center;
+            row.Add(button, 1);
+            rows.Children.Add(row);
+        }
+
+        _sheet.Content = rows;
+        _sheet.IsVisible = true;
+        ReportProbeSoon();
+    }
+
+    // ---- the overview map ----
+
+    private void BuildOverview()
+    {
+        var map = new GraphicsView { WidthRequest = 222, HeightRequest = 105, AutomationId = "farm.overview.map" };
+        map.Drawable = new OverviewDrawable(this);
+        map.StartInteraction += (_, e) =>
+        {
+            if (e.Touches.Length == 0) return;
+            // Tap a spot to jump there.
+            float wx = e.Touches[0].X / 222f * _game.Layout.Width, wy = e.Touches[0].Y / 105f * _game.Layout.Height;
+            Canvas.JumpTo(new Vector2(wx, wy));
+            map.Invalidate();
+        };
+        _overviewPanel = Ui.Panel("farm.overview", map, radius: 14, padding: new Thickness(6));
+        _overviewPanel.IsVisible = false;
+        Place(_overviewPanel, 598, 104);
+        Canvas.CameraChanged += () =>
+        {
+            if (_overviewPanel.IsVisible) map.Invalidate();
+        };
+    }
+
+    private void ToggleOverview()
+    {
+        _hint.IsVisible = false;
+        _overviewPanel.IsVisible = !_overviewPanel.IsVisible;
+        ReportProbeSoon();
+    }
+
+    /// <summary>The whole farm in miniature: gold dots = for sale, cream = empty lots, a frame for the view (DES).</summary>
+    private sealed class OverviewDrawable(FarmScreen screen) : IDrawable
+    {
+        public void Draw(ICanvas canvas, RectF rect)
+        {
+            var layout = screen._game.Layout;
+            float sx = rect.Width / layout.Width, sy = rect.Height / layout.Height;
+            canvas.FillColor = Palette.Meadow;
+            canvas.FillRoundedRectangle(rect, 8);
+            screen.Canvas.Sprites.DrawFitted(canvas, "scenes/farm_world_map_nobuildings", rect);
+
+            var session = screen._session;
+            if (session is null) return;
+            foreach (var lot in layout.Lots)
+            {
+                if (session.State.Fields.ContainsKey(lot.Key)) continue;
+                bool forSale = lot.IsParcel && session.State.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;
+                canvas.FillColor = forSale ? Palette.Thatch : Palette.Page;
+                canvas.StrokeColor = Palette.Ink;
+                canvas.StrokeSize = 1;
+                canvas.FillEllipse(lot.Centre.X * sx - 4, lot.Centre.Y * sy - 4, 8, 8);
+                canvas.DrawEllipse(lot.Centre.X * sx - 4, lot.Centre.Y * sy - 4, 8, 8);
+            }
+
+            var farmer = session.Farmer;
+            canvas.FillColor = Palette.Berry;
+            canvas.FillEllipse(farmer.X * sx - 3, farmer.Y * sy - 3, 6, 6);
+
+            var view = screen.Canvas.Camera.VisibleWorld;
+            canvas.StrokeColor = Palette.Page;
+            canvas.StrokeSize = 1.5f;
+            canvas.DrawRectangle(Math.Max(0, view.X * sx), Math.Max(0, view.Y * sy),
+                Math.Min(rect.Width, view.Right * sx) - Math.Max(0, view.X * sx), Math.Min(rect.Height, view.Bottom * sy) - Math.Max(0, view.Y * sy));
+        }
+    }
+
+    // ---- world tags ----
+
+    private void RefreshTags(GameSnapshot snapshot)
+    {
+        var wanted = new Dictionary<string, (string Text, string Icon, Pt At, TargetId Target)>(StringComparer.Ordinal);
+        foreach (var field in snapshot.Fields)
+        {
+            if (_game.Layout.Fields.TryGetValue(field.Id, out var fl))
+                wanted[$"farm.tag.sign.{field.Id}"] = (field.SignText + (field.CanUpgrade ? " ↑" : ""), "ui/icons/hoe", fl.Sign, new TargetId(TargetId.Sign, field.Id));
+        }
+        foreach (var lot in _game.Layout.Lots)
+        {
+            if (_session!.State.Fields.ContainsKey(lot.Key) || _session.State.Flags.GetValueOrDefault($"lot.built.{lot.Key}") != 0) continue;
+            bool forSale = lot.IsParcel && _session.State.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;
+            wanted[$"farm.tag.lot.{lot.Key}"] = forSale
+                ? ($"For sale · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)}", "ui/icons/coins", lot.Sign ?? lot.Centre, new TargetId(TargetId.Lot, lot.Key))
+                : ("+ Build", "ui/icons/storage", lot.Centre, new TargetId(TargetId.Lot, lot.Key));
+        }
+
+        foreach (string id in _tagViews.Keys.Where(k => !wanted.ContainsKey(k)).ToList())
+        {
+            _tags.Children.Remove(_tagViews[id]);
+            _tagViews.Remove(id);
+        }
+
+        foreach (var (id, tag) in wanted)
+        {
+            if (_tagViews.TryGetValue(id, out var existing))
+            {
+                ((Label)((HorizontalStackLayout)existing.Content!).Children[1]).Text = tag.Text;
+                existing.BindingContext = tag.At;
+                continue;
+            }
+            var target = tag.Target;
+            var label = Ui.Text(tag.Text, 11.5, Fonts.NunitoExtraBold);
+            var pill = Ui.Pill(id, Row(5, new AssetIcon(tag.Icon, 15) { VerticalOptions = LayoutOptions.Center }, label), height: 26, onTap: () =>
+            {
+                if (_session is null) return;
+                _hint.IsVisible = false;
+                _session.Execute(new WalkTo(target));
+                Canvas.Wake();
+            });
+            pill.Padding = new Thickness(8, 0);
+            pill.BindingContext = tag.At;
+            AbsoluteLayout.SetLayoutBounds(pill, new Rect(0, 0, AbsoluteLayout.AutoSize, 26));
+            _tagViews[id] = pill;
+            _tags.Children.Add(pill);
+        }
+        PositionTags();
+    }
+
+    private void PositionTags()
+    {
+        foreach (var pill in _tagViews.Values)
+        {
+            if (pill.BindingContext is not Pt at) continue;
+            var screen = Canvas.Camera.WorldToScreen(new Vector2(at.X, at.Y));
+            double w = pill.Width > 0 ? pill.Width : 90;
+            pill.TranslationX = screen.X - w / 2;
+            pill.TranslationY = screen.Y - 13;
+            pill.IsVisible = screen.X > -60 && screen.Y > -30 && screen.X < Width + 60 && screen.Y < Height + 30;
+        }
+    }
+
+    // ---- toast ----
+
+    private void ShowToast(string text)
+    {
+        UiProbe.Toast(text);
+        if (_toast is null) return;
+        _toastLabel.Text = text;
+        _toast.IsVisible = true;
+        int token = ++_toastToken;
+        // About 2.6 seconds (DES), then it goes; a newer toast keeps the pill up.
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(2600), () =>
+        {
+            if (token == _toastToken) _toast.IsVisible = false;
+        });
+    }
+
+    // ---- probe ----
+
+    private string[] OpenPanels()
+    {
+        var open = new List<string>();
+        if (_card is { IsVisible: true }) open.Add("farm.card." + _cardKind);
+        if (_sheet is { IsVisible: true }) open.Add("farm.sheet");
+        if (_rest is { IsVisible: true }) open.Add("farm.rest");
+        if (_overviewPanel is { IsVisible: true }) open.Add("farm.overview");
+        return open.ToArray();
+    }
+
+    private void ReportControls(double density) => UiProbe.Controls(this);
+
+    private void ReportProbeSoon() => Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(250), ReportProbe);
 }
