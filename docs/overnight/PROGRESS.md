@@ -3,9 +3,9 @@
 ## Summary
 _Run in progress. Started 11 Nov 2026. This summary is rewritten at the end (P13.2)._
 
-- **Done:** Phases 0�2.
-- **Not done:** Phases 1–13.
-- **Tests:** 144 passing.
+- **Done:** Phases 0 to 3 (tools, skeleton, SVG renderer and asset pipeline, domain rules).
+- **Not done:** Phases 4 to 13.
+- **Tests:** 513 passing.
 - **Top blockers:** computer use for the emulator window was not granted → adb only (BLOCKERS B1).
 
 Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/BLOCKERS.md`) · blank = not started.
@@ -55,8 +55,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 3.7 | SoilService, QualityService, YieldService, nibbling | done | 9bea4f8 | 407/407 |  |
 | 3.8 | InventoryService | done | 5528495 | 438/438 |  |
 | 3.9 | StaminaService | done | cbe2da9 | 467/467 |  |
-| 3.10 | PricingService, transactions | done | (pending) | 513/513 |  |
-| 3.E | Emulator check: app still launches | | | | |
+| 3.10 | PricingService, transactions | done | 4200721 | 513/513 |  |
+| 3.E | Emulator check: app still launches | done | (pending) | 513/513 | Installs and launches; screens/P3-boot.png looked at (boot screen, unchanged) |
 
 ## Phase 4 — Engine and saving
 | Step | What | Status | Commit | Tests | Notes |
