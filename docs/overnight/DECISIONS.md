@@ -15,3 +15,4 @@
 | 11 | P3.3 | Added content/farming.json (water, growth, quality, soil, nibbling, yield numbers); pricing multipliers sit in market.json and satchel/storage sizes in items.json. | SPEC 4.6 lists no file for these numbers, and Appendix B says every number lives in JSON. |
 | 12 | P3.3 | Quality scores are whole thousandths (0.90 = 900). | Determinism rule: integers for stats, no floating point in Domain. |
 | 13 | P3.3 | A first ContentLoader (Infrastructure) arrives with the content model so rule tests run on the real JSON; P4.5 extends it. | Tests the balance data and the rules together. |
+| 14 | P3.9 | A tool action is refused only at 0 stamina; with less than its cost left it still happens and takes what remains. | B12 says actions are refused "at 0"; this keeps stamina a pause, not a punishment (owner D16). |
