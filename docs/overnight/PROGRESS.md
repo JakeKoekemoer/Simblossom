@@ -27,9 +27,9 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 1.2 | Projects, references, solution, App csproj, asset/font links | done | 94d396f | – | MAUI + central package management needs an explicit `Microsoft.Maui.Controls` reference |
 | 1.3 | MainActivity, MauiProgram, logo page | done | 34c1453 | – | |
 | 1.4 | Test projects + architecture test | done | 5e70a65 | 10/10 | |
-| 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | done | (filled in by the next commit) | 10/10 | Debug APK embeds its assemblies so plain `adb install` works |
-| 1.6 | README, v2 spec in docs/reference | | | | |
-| 1.E | Emulator check: logo screen | | | | |
+| 1.5 | Scripts (build, test, install, ui/*, Check-Permissions) | done | cb54d8c | 10/10 | Debug APK embeds its assemblies so plain `adb install` works |
+| 1.6 | README, v2 spec in docs/reference | done | `git log --grep "^P1.6"` | 10/10 | |
+| 1.E | Emulator check: logo screen | done | cb54d8c | 10/10 | `screens/P1-logo.png`: logo + tagline on parchment, fonts load. Status-bar icons are white on parchment (fix with safe areas in P6.1) |
 
 ## Phase 2 — Asset pipeline and SVG renderer
 | Step | What | Status | Commit | Tests | Notes |
