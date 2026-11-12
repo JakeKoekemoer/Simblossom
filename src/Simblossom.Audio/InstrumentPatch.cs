@@ -24,7 +24,7 @@ public enum Bus
 /// </summary>
 public sealed class InstrumentPatch
 {
-    public const int MaxPartials = 8;
+    public const int MaxPartials = 12;
 
     public string Id { get; init; } = "";
 
@@ -297,6 +297,157 @@ public static class Patches
         Brightness = 0f, Gain = 0.50f, ReverbSend = 0.25f,
     };
 
+    // ---- The Simblossom instruments: the sound of a countryside folk band -------------------------------------------
+    // Plucked and bowed strings, reeds, breath, wood and brushes: a different family from the soft pads and glassy bells above.
+
+    /// <summary>Nylon-string guitar: a stiff, slightly stretched string with a fingertip tap, darkening as it rings.</summary>
+    public static readonly InstrumentPatch NylonGuitar = new()
+    {
+        Id = "NylonGuitar",
+        Ratios = new[] { 1f, 2.002f, 3.006f, 4.012f, 5.02f, 6.03f, 7.045f },
+        Amps = new[] { 1f, 0.66f, 0.38f, 0.24f, 0.13f, 0.07f, 0.04f },
+        DecayMul = new[] { 1f, 1.8f, 2.7f, 3.8f, 5.2f, 6.8f, 8.5f },
+        Spread = new[] { 0f, 0f, 0f, 0f, 0f, 0f, 0f },
+        Attack = 0.002f, Decay = 1.5f, Damp = true, Release = 0.2f, Brightness = 0.7f, Gain = 0.42f, ReverbSend = 0.10f,
+        NoiseAmount = 0.07f, NoiseDecay = 0.022f, NoiseHz = 2400f, NoiseQ = 1.3f,
+    };
+
+    /// <summary>Fiddle: a bowed string, rich in harmonics, with a slow bow-stroke attack, a wavering vibrato and a rasp of rosin.</summary>
+    public static readonly InstrumentPatch Fiddle = new()
+    {
+        Id = "Fiddle",
+        Ratios = new[] { 1f, 1.0035f, 2f, 3f, 4f, 5f, 6f, 7f, 8f, 9f, 10f },
+        Amps = new[] { 0.62f, 0.40f, 0.52f, 0.46f, 0.34f, 0.26f, 0.19f, 0.13f, 0.09f, 0.06f, 0.04f },
+        DecayMul = new[] { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f },
+        Spread = new[] { -0.15f, 0.15f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f },
+        Shape = EnvelopeShape.Sustained,
+        Attack = 0.075f, Decay = 0.4f, Sustain = 0.9f, Release = 0.14f,
+        VibratoHz = 5.6f, VibratoCents = 24f, VibratoDelay = 0.22f,
+        NoiseAmount = 0.035f, NoiseDecay = 0f, NoiseHz = 3300f, NoiseQ = 0.9f,
+        Brightness = 0.7f, Gain = 0.26f, ReverbSend = 0.14f,
+    };
+
+    /// <summary>Accordion: three reeds a hair apart (the musette beat) and a breath of bellows.</summary>
+    public static readonly InstrumentPatch Accordion = new()
+    {
+        Id = "Accordion",
+        Ratios = new[] { 1f, 1.0055f, 0.9945f, 2f, 2.011f, 3f, 4f, 5f },
+        Amps = new[] { 0.46f, 0.38f, 0.38f, 0.30f, 0.22f, 0.18f, 0.10f, 0.05f },
+        DecayMul = new[] { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f },
+        Spread = new[] { 0f, -0.3f, 0.3f, -0.2f, 0.2f, 0f, 0f, 0f },
+        Shape = EnvelopeShape.Sustained,
+        Attack = 0.045f, Decay = 0.3f, Sustain = 0.92f, Release = 0.10f,
+        NoiseAmount = 0.012f, NoiseDecay = 0f, NoiseHz = 1900f, NoiseQ = 0.8f,
+        Brightness = 0.3f, Gain = 0.30f, ReverbSend = 0.12f,
+    };
+
+    /// <summary>Tin whistle: an almost pure tone with a wobble of breath on top.</summary>
+    public static readonly InstrumentPatch Whistle = new()
+    {
+        Id = "Whistle",
+        Ratios = new[] { 1f, 2f, 3f, 4f },
+        Amps = new[] { 1f, 0.10f, 0.035f, 0.012f },
+        DecayMul = new[] { 1f, 1f, 1f, 1f },
+        Spread = new[] { 0f, 0f, 0f, 0f },
+        Shape = EnvelopeShape.Sustained,
+        Attack = 0.05f, Decay = 0.3f, Sustain = 0.9f, Release = 0.10f,
+        VibratoHz = 5f, VibratoCents = 14f, VibratoDelay = 0.35f,
+        NoiseAmount = 0.07f, NoiseDecay = 0f, NoiseHz = 4300f, NoiseQ = 1.0f,
+        Brightness = 0.2f, Gain = 0.46f, ReverbSend = 0.14f,
+    };
+
+    /// <summary>Upright bass: a thick plucked string, a finger thump and a short ring.</summary>
+    public static readonly InstrumentPatch UprightBass = new()
+    {
+        Id = "UprightBass",
+        Ratios = new[] { 1f, 2f, 3f, 4f, 5f },
+        Amps = new[] { 1f, 0.62f, 0.28f, 0.14f, 0.07f },
+        DecayMul = new[] { 1f, 2.2f, 3.6f, 5f, 7f },
+        Spread = new[] { 0f, 0f, 0f, 0f, 0f },
+        Attack = 0.004f, Decay = 0.8f, Damp = true, Release = 0.12f, Brightness = 0.3f, Gain = 0.52f, ReverbSend = 0.05f,
+        NoiseAmount = 0.09f, NoiseDecay = 0.04f, NoiseHz = 320f, NoiseQ = 1.2f,
+    };
+
+    /// <summary>Music box: bright steel tines that ring and fade, near-harmonic and a little thin.</summary>
+    public static readonly InstrumentPatch MusicBox = new()
+    {
+        Id = "MusicBox",
+        Ratios = new[] { 1f, 2.001f, 3.01f, 4.03f, 5.06f, 6.1f },
+        Amps = new[] { 1f, 0.52f, 0.34f, 0.2f, 0.1f, 0.05f },
+        DecayMul = new[] { 1f, 1.8f, 2.8f, 4f, 5.5f, 7f },
+        Spread = new[] { 0f, 0.1f, -0.1f, 0.15f, -0.15f, 0f },
+        Attack = 0.0015f, Decay = 1.8f, Brightness = 0.55f, Gain = 0.40f, ReverbSend = 0.18f,
+        NoiseAmount = 0.03f, NoiseDecay = 0.01f, NoiseHz = 5200f, NoiseQ = 1.5f,
+    };
+
+    /// <summary>Harp: a clean, rounded pluck that rings on.</summary>
+    public static readonly InstrumentPatch Harp = new()
+    {
+        Id = "Harp",
+        Ratios = new[] { 1f, 2f, 3f, 4f, 5f },
+        Amps = new[] { 1f, 0.46f, 0.20f, 0.10f, 0.05f },
+        DecayMul = new[] { 1f, 1.9f, 3f, 4.4f, 6f },
+        Spread = new[] { 0f, 0f, 0f, 0f, 0f },
+        Attack = 0.003f, Decay = 2.0f, Brightness = 0.4f, Gain = 0.42f, ReverbSend = 0.2f,
+        NoiseAmount = 0.03f, NoiseDecay = 0.015f, NoiseHz = 2200f, NoiseQ = 1.2f,
+    };
+
+    /// <summary>Felt piano: a soft hammer, slightly stretched partials, a long quiet ring.</summary>
+    public static readonly InstrumentPatch FeltPiano = new()
+    {
+        Id = "FeltPiano",
+        Ratios = new[] { 1f, 2.0006f, 3.002f, 4.005f, 5.01f, 6.016f },
+        Amps = new[] { 1f, 0.52f, 0.26f, 0.15f, 0.07f, 0.035f },
+        DecayMul = new[] { 1f, 1.6f, 2.4f, 3.4f, 4.8f, 6.5f },
+        Spread = new[] { 0f, 0f, 0f, 0f, 0f, 0f },
+        Attack = 0.004f, Decay = 2.4f, Brightness = 0.4f, Gain = 0.42f, ReverbSend = 0.16f,
+        NoiseAmount = 0.07f, NoiseDecay = 0.02f, NoiseHz = 700f, NoiseQ = 1.1f,
+    };
+
+    /// <summary>Shaker: a short, dry hiss of seeds, no pitch at all.</summary>
+    public static readonly InstrumentPatch Shaker = new()
+    {
+        Id = "Shaker",
+        Ratios = Array.Empty<float>(), Amps = Array.Empty<float>(), DecayMul = Array.Empty<float>(), Spread = Array.Empty<float>(),
+        Attack = 0.002f, Decay = 0.08f, Gain = 0.50f, ReverbSend = 0.04f,
+        NoiseAmount = 0.55f, NoiseDecay = 0.07f, NoiseHz = 7000f, NoiseQ = 0.7f,
+    };
+
+    /// <summary>Clave: two hardwood sticks, a dry click with a little ring.</summary>
+    public static readonly InstrumentPatch Clave = new()
+    {
+        Id = "Clave",
+        Ratios = new[] { 1f, 2.4f },
+        Amps = new[] { 1f, 0.3f },
+        DecayMul = new[] { 1f, 2f },
+        Spread = new[] { 0f, 0f },
+        Attack = 0.001f, Decay = 0.09f, Brightness = 0.2f, Gain = 0.50f, ReverbSend = 0.05f,
+        NoiseAmount = 0.12f, NoiseDecay = 0.008f, NoiseHz = 1800f, NoiseQ = 2.2f,
+    };
+
+    /// <summary>Boot stomp: a boot on boards, a low knock with a little scuff.</summary>
+    public static readonly InstrumentPatch Stomp = new()
+    {
+        Id = "Stomp",
+        Ratios = new[] { 1f, 1.6f },
+        Amps = new[] { 1f, 0.3f },
+        DecayMul = new[] { 1f, 2f },
+        Spread = new[] { 0f, 0f },
+        Attack = 0.002f, Decay = 0.12f, PitchDropSemis = 7f, PitchDropSeconds = 0.04f, Brightness = 0.1f, Gain = 0.55f, ReverbSend = 0.05f,
+        NoiseAmount = 0.16f, NoiseDecay = 0.03f, NoiseHz = 900f, NoiseQ = 1.0f,
+    };
+
+    /// <summary>Little birdsong: a quick, high whistle that slides down onto its note.</summary>
+    public static readonly InstrumentPatch Chirp = new()
+    {
+        Id = "Chirp",
+        Ratios = new[] { 1f, 2f },
+        Amps = new[] { 1f, 0.12f },
+        DecayMul = new[] { 1f, 2f },
+        Spread = new[] { 0f, 0f },
+        Attack = 0.004f, Decay = 0.12f, PitchDropSemis = 4f, PitchDropSeconds = 0.06f, Brightness = 0.1f, Gain = 0.30f, ReverbSend = 0.2f,
+    };
+
     /// <summary>Every patch by id, for profiles that name their instruments as text.</summary>
     public static IReadOnlyDictionary<string, InstrumentPatch> ById { get; } = new Dictionary<string, InstrumentPatch>
     {
@@ -317,6 +468,18 @@ public static class Patches
         [Thump.Id] = Thump,
         [Tick.Id] = Tick,
         [Bloop.Id] = Bloop,
+        [NylonGuitar.Id] = NylonGuitar,
+        [Fiddle.Id] = Fiddle,
+        [Accordion.Id] = Accordion,
+        [Whistle.Id] = Whistle,
+        [UprightBass.Id] = UprightBass,
+        [MusicBox.Id] = MusicBox,
+        [Harp.Id] = Harp,
+        [FeltPiano.Id] = FeltPiano,
+        [Shaker.Id] = Shaker,
+        [Clave.Id] = Clave,
+        [Stomp.Id] = Stomp,
+        [Chirp.Id] = Chirp,
     };
 
     public static InstrumentPatch Get(string id) =>

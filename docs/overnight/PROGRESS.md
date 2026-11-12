@@ -162,7 +162,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.5 | Tutorial: tip cards and How to play | done | 8ce66a0 | 1059/1059 | 31 unit tests added; P13-tutorial 31/31; sweep 166 rows, 0 failed |
 | 13.7 | Guided walkthrough (directional tutorial) | done | a17af93 | 1091/1091 | 19 steps; P14 49/49; 32 unit tests added; sweep rerun pending (170 rows in controls.json) |
 | 13.8 | Character creator redesign (12 Nov design) | done | 51e4e9a | 1091/1091 | New farm and Wardrobe to the 12 Nov design; 148 controls; P15 33/33 |
-| 13.9 | Practice farm: the tutorial split out of the game | done | (pending) | 1107/1107 | practice farm; 22 steps; P14 62/62; sweep rerun pending |
+| 13.9 | Practice farm: the tutorial split out of the game | done | e243489 | 1107/1107 | practice farm; 22 steps; P14 62/62; sweep rerun pending |
+| 13.10 | New soundtrack: written folk tunes, new instruments | done | (pending) | 1119/1119 | written folk tunes, 12 new instruments; 35 audio tests; WAVs rendered for the owner |
 
 ## Unfinished
 _None yet._
