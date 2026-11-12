@@ -74,6 +74,7 @@ foreach ($item in $items) {
     }
 
     try {
+        Send-Debug 'setting tips off' 200   # a row that switches tips on must not leave cards in front of the next one
         foreach ($cmd in @($item.setup)) {
             if (-not $cmd) { continue }
             if ($cmd -eq 'swipe:up') {
@@ -107,7 +108,14 @@ foreach ($item in $items) {
         elseif ($expect.panel) { $ok = Wait-For { param($m) $m.Panels -contains $expect.panel } }
         elseif ($expect.control) { $ok = Wait-For { param($m) $m.Controls.ContainsKey($expect.control) } }
         elseif ($expect.prefix) { $ok = Wait-For { param($m) @($m.Controls.Keys | Where-Object { $_ -like "$($expect.prefix)*" }).Count -gt 0 } }
-        elseif ($expect.toast) { $ok = Wait-For { param($m) @($m.Toasts | Where-Object { $_ -like "*$($expect.toast)*" }).Count -gt 0 } }
+        elseif ($expect.toast) {
+            $ok = Wait-For { param($m) @($m.Toasts | Where-Object { $_ -like "*$($expect.toast)*" }).Count -gt 0 } 3000
+            if (-not $ok) {   # a refused tap only shows a toast, so trying once more is safe
+                & $SbAdb logcat -c
+                Tap-Control $ready.Controls[$item.id]
+                $ok = Wait-For { param($m) @($m.Toasts | Where-Object { $_ -like "*$($expect.toast)*" }).Count -gt 0 } 3000
+            }
+        }
         elseif ($expect.closed) {
             Start-Sleep -Milliseconds 600
             Send-Debug 'probe' 600

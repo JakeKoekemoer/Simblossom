@@ -12,7 +12,7 @@ function Restart-App([int]$TimeoutSeconds = 60) {
     $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
     while ((Get-Date) -lt $deadline) {
         Start-Sleep -Milliseconds 700
-        if (@(& $SbAdb logcat -d -v raw -s SBUI:V) -match '^screen=') { Start-Sleep -Milliseconds 800; return }
+        if (@(& $SbAdb logcat -d -v raw -s SBUI:V) -match '^screen=') { Start-Sleep -Milliseconds 800; Send-Debug 'setting tips off' 400; return }
     }
     throw 'The app did not reach its first screen in time.'
 }

@@ -225,7 +225,25 @@ public sealed class ScreenHost : Grid
         if (sound is { } s) Audio.Play(s);
     }
 
-    public void SceneFinished() => Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(300), ShowPendingScene);
+    public void SceneFinished() => Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(300), () =>
+    {
+        ShowPendingScene();
+        MaybeShowTip(CurrentScreen); // the first farm tip waits for the arrival letter to be read
+    });
+
+    /// <summary>
+    /// Shows the tutorial card for a place that just opened, once per farm, when tips are on and nothing more important is
+    /// waiting (a story scene, the title screen, the intro, a market run). The card marks itself read when it shows.
+    /// </summary>
+    public void MaybeShowTip(string place)
+    {
+        var session = Game.Session;
+        if (session is null || !Settings.Tips || !_factories.ContainsKey("tip")) return;
+        if (CurrentScreen is Title or "newfarm" or "deletefarm" or "marketscene" or "intro" or "guide" or "") return;
+        if (_panels.Any(p => p.ScreenId is "scene" or "tip")) return;
+        if (session.PendingScene is not null || session.FinalePromptDue || session.EndingScreenDue) return;
+        if (session.NextTip(place) is { } tip) Go($"tip:{tip.Id}");
+    }
 
     /// <summary>Shows the next waiting scene, when the player is somewhere calm.</summary>
     public void ShowPendingScene()
@@ -244,10 +262,11 @@ public sealed class ScreenHost : Grid
     /// <summary>Tells the story a place opened: a scene for it may start (the store, a resident, the farm…).</summary>
     private void PlaceOpened(string id, string argument)
     {
-        if (id == "scene") return;
+        if (id is "scene" or "tip") return;
         string place = id == "resident" && argument.Length > 0 ? $"resident.{argument}" : id;
         Game.Session?.PlaceOpened(place);
         ShowPendingScene();
+        MaybeShowTip(id);
     }
 
     public Simblossom.Audio.GameAudio? Audio { get; }

@@ -43,6 +43,7 @@ public static class ContentLoader
         var chapters = Read(source, "story/chapters.json", ContentJson.Default.ChaptersFile, problems);
         var scenes = Read(source, "story/scenes.json", ContentJson.Default.ScenesFile, problems);
         var slips = Read(source, "story/slips.json", ContentJson.Default.SlipsFile, problems);
+        var tips = Read(source, "tips.json", ContentJson.Default.TipsFile, problems);
 
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
@@ -58,6 +59,7 @@ public static class ContentLoader
         Require(chapters?.Chapters, "story/chapters.json", "chapters", problems);
         Require(scenes?.Scenes, "story/scenes.json", "scenes", problems);
         Require(slips?.Slips, "story/slips.json", "slips", problems);
+        Require(tips?.Tips, "tips.json", "tips", problems);
         if (farming is not null)
         {
             Require(farming.Water, "farming.json", "water", problems);
@@ -95,9 +97,11 @@ public static class ContentLoader
             Buildings = ToMap(buildings!.Buildings!, b => b.Id, "buildings.json", "building", problems),
             Recipes = ToMap(recipes!.Recipes!, r => r.Id, "recipes.json", "recipe", problems),
             Story = new Domain.Story.StoryContent(chapters!.Chapters!.OrderBy(c => c.Number).ToList(), ToMap(scenes!.Scenes!, x => x.Id, "story/scenes.json", "scene", problems), slips!.Slips!.OrderBy(x => x.Id).ToList()),
+            Tips = tips!.Tips!,
         };
 
         problems.AddRange(ContentValidator.Validate(content));
+        problems.AddRange(Domain.Tips.TipValidator.Validate(content.Tips));
         if (problems.Count > 0) throw new ContentException(problems);
         return content;
     }
@@ -195,6 +199,8 @@ public sealed record ScenesFile(IReadOnlyList<Domain.Story.SceneDef>? Scenes);
 
 public sealed record SlipsFile(IReadOnlyList<Domain.Story.SlipDef>? Slips);
 
+public sealed record TipsFile(IReadOnlyList<Domain.Tips.TipDef>? Tips);
+
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     UseStringEnumConverter = true,
@@ -215,4 +221,5 @@ public sealed record SlipsFile(IReadOnlyList<Domain.Story.SlipDef>? Slips);
 [JsonSerializable(typeof(ChaptersFile))]
 [JsonSerializable(typeof(ScenesFile))]
 [JsonSerializable(typeof(SlipsFile))]
+[JsonSerializable(typeof(TipsFile))]
 internal sealed partial class ContentJson : JsonSerializerContext;

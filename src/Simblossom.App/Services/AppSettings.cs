@@ -30,6 +30,9 @@ public sealed class AppSettings : Simblossom.Audio.IAudioSettings
 
     public bool StrongOutlines { get => Get(nameof(StrongOutlines), false); set => Set(nameof(StrongOutlines), value); }
 
+    /// <summary>The short tutorial cards that show the first time something is opened. They stay readable in How to play.</summary>
+    public bool Tips { get => Get(nameof(Tips), true); set => Set(nameof(Tips), value); }
+
     /// <summary>The slot that was played last, so Continue on the title screen can point at it.</summary>
     public int LastSlot { get => Get(nameof(LastSlot), 0); set => Set(nameof(LastSlot), value); }
 

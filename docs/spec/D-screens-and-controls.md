@@ -46,6 +46,8 @@ The approved design is the source of truth for layout, look and behaviour. Open 
 | Delete farm | Letter card | "Delete {farm}? A backup copy will be kept." Cancel / Delete. |
 | Market scene | Market stall backdrop | Visitors walk to the stall and buy; item icon + coin pop per sale; stacks count down; Skip. ~30 s. |
 | Slot picker for restore | Letter card | "Restore this backup into which slot?" three slot buttons, Cancel. |
+| Tip card (tutorial) | Letter card, over the screen it explains | Group label, title, 1 to 3 sentences, **Got it**, **How to play**, **Turn tips off**. Shows once per farm, the first time a place opens (content/tips.json); never over a story scene, the title, the intro or a market run. Marked read the moment it shows. |
+| How to play | Journal (list left, page right) | Back (‹, returns to the Menu if opened from it), four sections of topics (Getting started, On the farm, Around the village, Neighbours and story) with a tick on the ones seen, the topic text, and **Tips while you play: On/Off**. Opens from the Menu header, the title screen, Settings and the tip card; needs no farm. |
 
 ## D4. The design's control list (146 controls, verbatim from the design guide)
 Notes: "stays here" means the screen does not change. "Goes to" lists every possible destination.

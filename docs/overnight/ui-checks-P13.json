@@ -1,0 +1,157 @@
+[
+    {
+        "check":  "tips: a new farm opens with the Getting around card",
+        "status":  "pass",
+        "detail":  "Getting around"
+    },
+    {
+        "check":  "tips: the card has Got it, How to play and Turn tips off",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tips: Got it closes the card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tips: the next time the farm opens, the next card comes (The tool dock)",
+        "status":  "pass",
+        "detail":  "The tool dock"
+    },
+    {
+        "check":  "tips: then Stamina, not time",
+        "status":  "pass",
+        "detail":  "Stamina, not time"
+    },
+    {
+        "check":  "tips: after that the farm shows no more cards",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tips: the satchel has its own card",
+        "status":  "pass",
+        "detail":  "Your satchel"
+    },
+    {
+        "check":  "tips: the satchel is still open underneath",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tips: Turn tips off closes the card and says so",
+        "status":  "pass",
+        "detail":  "said=True gone=True"
+    },
+    {
+        "check":  "tips: with tips off the map shows no card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: it lists the topics",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: a topic that was seen is marked with a tick",
+        "status":  "pass",
+        "detail":  "✓  Getting around"
+    },
+    {
+        "check":  "guide: a topic not seen has no tick",
+        "status":  "pass",
+        "detail":  "The village map"
+    },
+    {
+        "check":  "guide: tapping a topic shows it",
+        "status":  "pass",
+        "detail":  "Stamina, not time"
+    },
+    {
+        "check":  "guide: the text says nothing is timed",
+        "status":  "pass",
+        "detail":  "Work uses stamina. Nothing here is timed, so take it slowly. When stamina runs low, sit on the bench for a short rest, or tap the moon to end the day. Your task chip at the top says what to do next."
+    },
+    {
+        "check":  "guide: the list scrolls, and a topic further down opens",
+        "status":  "pass",
+        "detail":  "The village map"
+    },
+    {
+        "check":  "guide: Tips are shown as Off",
+        "status":  "pass",
+        "detail":  "Tips while you play: Off"
+    },
+    {
+        "check":  "guide: the switch turns tips on, in words",
+        "status":  "pass",
+        "detail":  "Tips while you play: On"
+    },
+    {
+        "check":  "tips: with tips on again, the map card comes",
+        "status":  "pass",
+        "detail":  "The village map"
+    },
+    {
+        "check":  "tips: How to play on the card opens the guide",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: it has a How to play button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: How to play opens the guide",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: Back from the menu puts the menu back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "settings: it has its own tip card (tips are on again)",
+        "status":  "pass",
+        "detail":  "Settings"
+    },
+    {
+        "check":  "settings: a Tips switch and a How to play row",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: it has a How to play button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: How to play opens the guide",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: Back from the title returns to the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "save: Save and quit goes to the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "save: the farm opens again with no card (those tips were already read)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "save: How to play still shows the tick on Getting around",
+        "status":  "pass",
+        "detail":  "✓  Getting around"
+    }
+]

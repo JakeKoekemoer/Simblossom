@@ -1421,11 +1421,12 @@
                      {
                          "row":  "98",
                          "screen":  "Market stall",
-                         "control":  "Open the stall (empty stall refuses; a stocked stall is covered by P7)",
+                         "control":  "Open the stall (an empty stall on a market day refuses; a stocked stall is covered by P7)",
                          "id":  "stall.open",
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
+                                       "date 0",
                                        "screen marketstall"
                                    ],
                          "expect":  {
@@ -2290,6 +2291,154 @@
                                    ],
                          "expect":  {
                                         "screen":  "settings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.9",
+                         "screen":  "Title (tutorial)",
+                         "control":  "How to play",
+                         "id":  "title.guide",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen title"
+                                   ],
+                         "expect":  {
+                                        "screen":  "guide"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.10",
+                         "screen":  "Menu (tutorial)",
+                         "control":  "How to play",
+                         "id":  "menu.guide",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "screen":  "guide"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.11",
+                         "screen":  "How to play",
+                         "control":  "A topic",
+                         "id":  "guide.topic.farm-stamina",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen guide"
+                                   ],
+                         "expect":  {
+                                        "stay":  "guide"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.12",
+                         "screen":  "How to play",
+                         "control":  "Tips while you play switch",
+                         "id":  "guide.tips",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen guide"
+                                   ],
+                         "expect":  {
+                                        "stay":  "guide"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.13",
+                         "screen":  "How to play",
+                         "control":  "Back",
+                         "id":  "guide.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen guide"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.14",
+                         "screen":  "Settings (tutorial)",
+                         "control":  "Tips switch",
+                         "id":  "settings.tips",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings",
+                                       "swipe:up"
+                                   ],
+                         "expect":  {
+                                        "stay":  "settings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.15",
+                         "screen":  "Settings (tutorial)",
+                         "control":  "How to play Read",
+                         "id":  "settings.guide",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings",
+                                       "swipe:up"
+                                   ],
+                         "expect":  {
+                                        "screen":  "guide"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.16",
+                         "screen":  "Tip card",
+                         "control":  "Got it",
+                         "id":  "tip.gotit",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P13-tutorial.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.17",
+                         "screen":  "Tip card",
+                         "control":  "Turn tips off",
+                         "id":  "tip.off",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P13-tutorial.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.18",
+                         "screen":  "Tip card",
+                         "control":  "How to play link",
+                         "id":  "tip.guide",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P13-tutorial.ps1"
                                     },
                          "order":  0
                      }

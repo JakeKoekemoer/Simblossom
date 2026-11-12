@@ -19,3 +19,5 @@ The numbers live in `docs/spec/B-rules-and-balance.md` and in the content JSON; 
 **Story.** Prologue plus five chapters, then a finale choice with two endings (commercial farm, or the cooperative), credits and a post-game that keeps collecting slips. See `STORY_BIBLE.md`.
 
 **Accessibility.** Colour is never the only cue (labels and icons carry meaning); Large text, Strong outlines, Reduced effects, Haptics and Left-handed layout are switches in Settings; every control has an automation id and label.
+
+**Learning the game.** There is no forced tutorial level. The Prologue tasks (task chip, journal) lead the first day; on top of that, short **tip cards** appear the first time a place opens (the farm, the plot card, the satchel, the store, the market and so on), one at a time, and never over a story scene. Every card stays readable in **How to play** (Menu, title screen, Settings, or the card itself), grouped in four sections, with a tick on the ones already seen. Tips can be switched off in Settings or on the guide screen; what has been seen is saved with each farm. The text is in `content/tips.json`: short, no clocks or countdowns.

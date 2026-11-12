@@ -101,6 +101,8 @@ public sealed class MainPage : ContentPage
         _host.Register("finale", () => new FinaleScreen(_host));
         _host.Register("ending", () => new EndingScreen(_host));
         _host.Register("credits", () => new CreditsScreen(_host));
+        _host.Register("tip", () => new TipPanel(_host));
+        _host.Register("guide", () => new GuideScreen(_host));
         _host.Register("backup", () => new BackupPanel(_host));
         _host.Register("restore", () => new RestorePanel(_host));
     }
@@ -196,6 +198,7 @@ public sealed class MainPage : ContentPage
             case "haptics": _settings.Haptics = on; break;
             case "lefthanded": _settings.LeftHanded = on; break;
             case "strongoutlines": _settings.StrongOutlines = on; break;
+            case "tips": _settings.Tips = on; break;
         }
         _host.Report();
     }

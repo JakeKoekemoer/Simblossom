@@ -17,8 +17,14 @@ public sealed class MenuPanel : GameScreen
         var header = new Grid();
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         header.Add(new VerticalStackLayout { Spacing = 0, Children = { Ui.Heading("Menu", 20), _subtitle } }, 0);
-        header.Add(CloseButton("menu.close"), 1);
+        var guide = Ui.Button("menu.guide", "How to play", () => { Host.ClosePanel(); Host.Go("guide:menu"); }, ButtonKind.Option, fontSize: 12.5, icon: null);
+        guide.MinimumHeightRequest = 38;
+        guide.Margin = new Thickness(0, 0, 8, 0);
+        guide.VerticalOptions = LayoutOptions.Center;
+        header.Add(guide, 1);
+        header.Add(CloseButton("menu.close"), 2);
 
         var grid = new Grid { ColumnSpacing = 8, RowSpacing = 8 };
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
@@ -202,6 +208,10 @@ public sealed class SettingsScreen : GameScreen
         _rows.Children.Add(ActionRow("backup", "Back up my farm", "Saves a copy to your phone's files", "Back up", () => Host.Go("backup")));
         _rows.Children.Add(ActionRow("restore", "Restore a backup", "Pick a backup file to load", "Choose", () => Host.Go("restore")));
         _rows.Children.Add(ActionRow("credits", "Credits", "Who made the game", "View", () => Host.Go("credits")));
+
+        _rows.Children.Add(Group("HELP"));
+        _rows.Children.Add(Switch("tips", "Tips", "A short card the first time you open something", s.Tips, v => s.Tips = v));
+        _rows.Children.Add(ActionRow("guide", "How to play", "Every tip in one place", "Read", () => Host.Go("guide")));
 
         var version = Ui.Text($"Simblossom {AppInfo.Current.VersionString}", 11, Fonts.NunitoSemiBold, Palette.MutedText);
         version.AutomationId = "settings.version";

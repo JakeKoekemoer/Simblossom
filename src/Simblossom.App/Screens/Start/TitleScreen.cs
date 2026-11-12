@@ -29,6 +29,7 @@ public sealed class TitleScreen : GameScreen
         Place(_slots, 30, 136, 330, 216);
 
         Place(Ui.Button("title.settings", "Settings", () => Host.Go("quicksettings"), icon: "ui/icons/settings"), 30, 356, 150);
+        Place(Ui.Button("title.guide", "How to play", () => Host.Go("guide"), ButtonKind.Option), 190, 356, 170);
         Place(Ui.Pill("title.offline", Ui.Text("Offline · saves stay on this phone", 12, Fonts.NunitoBold), height: 30), 640, 366);
     }
 

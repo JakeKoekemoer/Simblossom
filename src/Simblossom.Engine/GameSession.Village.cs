@@ -24,6 +24,7 @@ public sealed partial class GameSession
 
     private CommandResult DispatchVillage(ICommand command) => command switch
     {
+        SeeTip c => DoSeeTip(c.Id),
         ChatWith c => DoChat(c.ResidentId),
         GiveGift c => DoGift(c.ResidentId, c.ItemId, (Quality)c.Quality),
         StallPut c => DoStallPut(c.ItemId, (Quality)c.Quality, c.Quantity),

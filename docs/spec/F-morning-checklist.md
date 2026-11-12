@@ -45,10 +45,10 @@ Claude Code updates this file at the end of the run: it ticks what it verified o
 
 ## F6. Verified by Claude Code on the emulator
 
-Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-UiSweep.ps1` over `tests/ui/controls.json`. 156 rows: every control of Appendix D4 (146) plus the D2 and D3 additions (10).
+Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-UiSweep.ps1` over `tests/ui/controls.json`. 166 rows: every control of Appendix D4 (146) plus the D2 and D3 additions (20, including the tutorial).
 
-- **tapped:** 100 rows. The sweep set up the state with debug commands, tapped the control by its automation id and checked the screen, panel or control that should result. Screenshot in `docs/overnight/screens/sweep-<row>-<id>.png`.
-- **covered:** 55 rows. These need a state the sweep cannot cheaply build (a planted crop, a market run, a delivery, the finale), so the phase check script named in the table drives them; the sweep passes the row only if that script's results file (`docs/overnight/ui-checks-P*.json`) has no failures. Their screenshots are `docs/overnight/screens/P*-*.png`.
+- **tapped:** 107 rows. The sweep set up the state with debug commands, tapped the control by its automation id and checked the screen, panel or control that should result. Screenshot in `docs/overnight/screens/sweep-<row>-<id>.png`.
+- **covered:** 58 rows. These need a state the sweep cannot cheaply build (a planted crop, a market run, a delivery, the finale), so the phase check script named in the table drives them; the sweep passes the row only if that script's results file (`docs/overnight/ui-checks-P*.json`) has no failures. Their screenshots are `docs/overnight/screens/P*-*.png`.
 - **hidden:** 1 row. Settings, Language: English only by decision (Appendix A row 22), so the row is not in the app.
 - **failed:** 0 rows.
 
@@ -149,7 +149,7 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 95 | Market stall | An empty space | pass (tapped) | `docs/overnight/screens/sweep-95-stall.space0.png` |
 | 96 | Market stall | Low / Fair / High | pass (tapped) | `docs/overnight/screens/sweep-96-stall.price.high.png` |
 | 97 | Market stall | Upgrades | pass (tapped) | `docs/overnight/screens/sweep-97-stall.upgrades.png` |
-| 98 | Market stall | Open the stall (empty stall refuses; a stocked stall is covered by P7) | pass (tapped) | `docs/overnight/screens/sweep-98-stall.open.png` |
+| 98 | Market stall | Open the stall (an empty stall on a market day refuses; a stocked stall is covered by P7) | pass (tapped) | `docs/overnight/screens/sweep-98-stall.open.png` |
 | 99 | Market day results | Chat with the regular | pass (covered) | `scripts/ui/checks/P7-village.ps1` |
 | 100 | Market day results | Open storage | pass (covered) | `scripts/ui/checks/P7-village.ps1` |
 | 101 | Market day results | Head home | pass (covered) | `scripts/ui/checks/P7-village.ps1` |
@@ -207,6 +207,16 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | D3.6 | Finale choice | Choose the coop | pass (covered) | `scripts/ui/checks/P10-late-story.ps1` |
 | D3.7 | Ending | Continue to credits | pass (covered) | `scripts/ui/checks/P10-late-story.ps1` |
 | D3.8 | Credits | Back | pass (tapped) | `docs/overnight/screens/sweep-D3.8-credits.back.png` |
+| D3.9 | Title (tutorial) | How to play | pass (tapped) | `docs/overnight/screens/sweep-D3.9-title.guide.png` |
+| D3.10 | Menu (tutorial) | How to play | pass (tapped) | `docs/overnight/screens/sweep-D3.10-menu.guide.png` |
+| D3.11 | How to play | A topic | pass (tapped) | `docs/overnight/screens/sweep-D3.11-guide.topic.farm-stamina.png` |
+| D3.12 | How to play | Tips while you play switch | pass (tapped) | `docs/overnight/screens/sweep-D3.12-guide.tips.png` |
+| D3.13 | How to play | Back | pass (tapped) | `docs/overnight/screens/sweep-D3.13-guide.back.png` |
+| D3.14 | Settings (tutorial) | Tips switch | pass (tapped) | `docs/overnight/screens/sweep-D3.14-settings.tips.png` |
+| D3.15 | Settings (tutorial) | How to play Read | pass (tapped) | `docs/overnight/screens/sweep-D3.15-settings.guide.png` |
+| D3.16 | Tip card | Got it | pass (covered) | `scripts/ui/checks/P13-tutorial.ps1` |
+| D3.17 | Tip card | Turn tips off | pass (covered) | `scripts/ui/checks/P13-tutorial.ps1` |
+| D3.18 | Tip card | How to play link | pass (covered) | `scripts/ui/checks/P13-tutorial.ps1` |
 | 1 | Title | Continue card | pass (tapped) | `docs/overnight/screens/sweep-1-title.slot1.continue.png` |
 | 140 | Menu | Save and quit | pass (tapped) | `docs/overnight/screens/sweep-140-menu.savequit.png` |
 | 17 | New farm | Step 2 Begin (the intro storybook opens first) | pass (tapped) | `docs/overnight/screens/sweep-17-newfarm.begin.png` |
@@ -222,6 +232,7 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 10 Late story | `P10-late-story.ps1` | 35/35 |
 | 11 Audio | `P11-audio.ps1` | 15/15 |
 | 12 System | `P12-system.ps1` | 18/18 |
+| 13 Tutorial | `P13-tutorial.ps1` | 31/31 |
 
 ### Not verified overnight (please check by hand)
 - Back up: the share sheet opens and Back returns safely. Restore: the file picker opens and cancelling is safe. Picking a real file and restoring it by tapping was not driven (the import itself is covered by tests).

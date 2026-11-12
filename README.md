@@ -37,6 +37,7 @@ debug-only broadcast. The scripts in `scripts/ui/` use those:
 | `Send-Debug.ps1 "coins 500"` | Set-up commands: `newfarm`, `chapter`, `coins`, `item`, `seeds`, `date`, `day`, `flag`, `level`, `stall`, `storage`, `screen <id>`, `teleport`, `walk`, `zoom`, `setting <name> on/off`, `closepanels`, `deleteslots`, `probe` and more (see `MainPage.OnDebugCommand`) |
 | `Screenshot.ps1 -Name P5-farm` | Saves `docs/overnight/screens/P5-farm.png` |
 | `Invoke-UiSweep.ps1` | Runs every control in `tests/ui/controls.json` (156 rows) and writes `docs/overnight/ui-sweep-results.json` |
+| `checks/P13-tutorial.ps1` | Tip cards, How to play and the tips switch |
 | `New-SweepReport.ps1` | Turns those results into the F6 table of the morning checklist |
 | `checks/P5-farm.ps1` ... `P12-system.ps1` | The per-phase emulator checks |
 | `Measure-Performance.ps1` | Frame times and memory at the five zoom steps |

@@ -858,7 +858,7 @@
         "row":  "98",
         "id":  "stall.open",
         "screen":  "Market stall",
-        "control":  "Open the stall (empty stall refuses; a stocked stall is covered by P7)",
+        "control":  "Open the stall (an empty stall on a market day refuses; a stocked stall is covered by P7)",
         "status":  "pass",
         "detail":  "",
         "screenshot":  "docs/overnight/screens/sweep-98-stall.open.png"
@@ -1375,6 +1375,96 @@
         "status":  "pass",
         "detail":  "",
         "screenshot":  "docs/overnight/screens/sweep-D3.8-credits.back.png"
+    },
+    {
+        "row":  "D3.9",
+        "id":  "title.guide",
+        "screen":  "Title (tutorial)",
+        "control":  "How to play",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.9-title.guide.png"
+    },
+    {
+        "row":  "D3.10",
+        "id":  "menu.guide",
+        "screen":  "Menu (tutorial)",
+        "control":  "How to play",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.10-menu.guide.png"
+    },
+    {
+        "row":  "D3.11",
+        "id":  "guide.topic.farm-stamina",
+        "screen":  "How to play",
+        "control":  "A topic",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.11-guide.topic.farm-stamina.png"
+    },
+    {
+        "row":  "D3.12",
+        "id":  "guide.tips",
+        "screen":  "How to play",
+        "control":  "Tips while you play switch",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.12-guide.tips.png"
+    },
+    {
+        "row":  "D3.13",
+        "id":  "guide.back",
+        "screen":  "How to play",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.13-guide.back.png"
+    },
+    {
+        "row":  "D3.14",
+        "id":  "settings.tips",
+        "screen":  "Settings (tutorial)",
+        "control":  "Tips switch",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.14-settings.tips.png"
+    },
+    {
+        "row":  "D3.15",
+        "id":  "settings.guide",
+        "screen":  "Settings (tutorial)",
+        "control":  "How to play Read",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.15-settings.guide.png"
+    },
+    {
+        "row":  "D3.16",
+        "id":  "tip.gotit",
+        "screen":  "Tip card",
+        "control":  "Got it",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P13-tutorial.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.17",
+        "id":  "tip.off",
+        "screen":  "Tip card",
+        "control":  "Turn tips off",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P13-tutorial.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.18",
+        "id":  "tip.guide",
+        "screen":  "Tip card",
+        "control":  "How to play link",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P13-tutorial.ps1",
+        "screenshot":  ""
     },
     {
         "row":  "1",

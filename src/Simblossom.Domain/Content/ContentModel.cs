@@ -275,6 +275,8 @@ public sealed record GameContent
     public required IReadOnlyDictionary<string, BuildingDef> Buildings { get; init; }
     public required IReadOnlyDictionary<string, RecipeDef> Recipes { get; init; }
     public Domain.Story.StoryContent Story { get; init; } = Domain.Story.StoryContent.Empty;
+    /// <summary>The tutorial cards and How to play topics (content/tips.json).</summary>
+    public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
 
     public RecipeDef Recipe(string id) =>
         Recipes.TryGetValue(id, out var r) ? r : throw new KeyNotFoundException($"Unknown recipe '{id}'.");

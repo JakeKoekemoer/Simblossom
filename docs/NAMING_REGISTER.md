@@ -15,6 +15,7 @@
 | Transport | Bus stop | `bus` |
 | Neighbours | Shopkeeper, Cafe owner, School cook, Care worker, Delivery driver, Neighbouring grower, Market regular | `shopkeeper`, `cafe_owner`, `school_cook`, `care_worker`, `delivery_driver`, `neighbouring_grower`, `market_regular` |
 | Chapters | Prologue to Chapter 5 | chapter numbers 0 to 5 |
+| Tutorial | Tip card, How to play (sections: Getting started, On the farm, Around the village, Neighbours and story) | `TipDef`, `tip` panel, `guide` screen, flags `tip.<id>`, setting `Tips` |
 | Pace | Relaxed / Classic | `Pace.Relaxed`, `Pace.Classic` |
 | Quality | Low / Fair / High / Exceptional | `Quality` enum |
 | Order slip | Order slip (story, weekly, pooled) | slip ids (story 1 to 29, weekly from 30) |
