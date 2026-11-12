@@ -101,6 +101,8 @@ public sealed class MainPage : ContentPage
         _host.Register("finale", () => new FinaleScreen(_host));
         _host.Register("ending", () => new EndingScreen(_host));
         _host.Register("credits", () => new CreditsScreen(_host));
+        _host.Register("backup", () => new BackupPanel(_host));
+        _host.Register("restore", () => new RestorePanel(_host));
     }
 
     /// <summary>The Android back button: close the top panel, else go back a screen, else ask to quit (SPEC §3.5).</summary>
@@ -154,6 +156,13 @@ public sealed class MainPage : ContentPage
             case "gallery" when words.Length > 1 && int.TryParse(words[1], out int row):
                 ShowGallery().ShowRow(row);
                 break;
+            case "drawperf":
+            {
+                var perf = _host.FarmScreen.Canvas.Scene.Times.Summary();
+                if (words.Length > 1 && words[1] == "reset") _host.FarmScreen.Canvas.Scene.Times.Clear();
+                UiProbe.Note($"drawperf frames={perf.Frames} avg={perf.Average:0.00} p95={perf.P95:0.00} max={perf.Max:0.00}");
+                break;
+            }
             case "mapperf":
                 _mapPerf ??= new MapPerfView(_catalog, _cache);
                 Content = _mapPerf;

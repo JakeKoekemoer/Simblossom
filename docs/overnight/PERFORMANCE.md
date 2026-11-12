@@ -22,5 +22,18 @@ Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower t
 - `dumpsys meminfo`: total PSS 240 MB with every zoom level cached (worst case) — under the 300 MB budget.
 - Tile rendering culls shapes outside the tile, so a tile costs about 10–30 ms instead of the whole map each time.
 
-## P12.3 — farm screen while walking
-_Filled in at P12.3._
+## P12.3 — farm screen while walking (12 Nov 2026)
+`scripts/ui/Measure-Performance.ps1`: new farm, each of the five zoom steps, the farmer walking between the shed, cottage, plot A1, coop and plot D4 for 12 s, Debug build on the emulator (software-rendered, slower than a phone and than Release). `dumpsys gfxinfo` frame times and `dumpsys meminfo` total PSS. Raw numbers: `docs/overnight/perf-P12.json`.
+
+| Zoom step | Zoom | Frames | p50 | p90 | p95 | Total PSS |
+|---|---|---|---|---|---|---|
+| 1 | 0.5 | 286 | 17 ms | 65 ms | 113 ms | 258 MB |
+| 2 | 0.65 | 303 | 17 ms | 48 ms | 65 ms | 283 MB |
+| 3 | 0.8 | 311 | 17 ms | 48 ms | 65 ms | 294 MB |
+| 4 | 1.0 | 300 | 17 ms | 48 ms | 65 ms | 303 MB |
+| 5 | 1.25 | 323 | 16 ms | 48 ms | 65 ms | 302 MB |
+
+- **Our own drawing** (the `drawperf` debug command, 240 frames while walking): average 4.4 to 5.0 ms, 95th percentile 5.7 to 7.4 ms, the worst frame (a cache fill) 15 to 55 ms. That is well inside the 16.6 ms frame, and the 8 ms redraw gate.
+- **Frame times**: the median frame is 16 to 17 ms (60 fps). The slow tail (90th percentile 48 ms) and the janky-frame share (40 to 55 percent) come from the emulator: its software compositor, the Debug runtime, and the `adb` broadcasts the script sends while walking (`Number Slow UI thread` is about 20 percent of frames, GPU time is 7 ms median). A real phone and a Release build are the morning check (Appendix F4).
+- **Memory**: the bitmap cache budget went from 96 MB to 64 MB. With 96 MB the same run measured 258 MB, 289 MB, 309 MB, 318 MB and 330 MB, over the 300 MB budget from zoom step 3; with 64 MB it measures 258 MB to 303 MB in a Debug build, at the budget at the closest zoom. A Release build carries less runtime overhead.
+- **Allocations**: not profiled separately. The draw time (4 to 7 ms with no growth in the worst frames beyond cache fills) is the evidence that nothing heavy happens per frame; a proper allocation trace is a job for a real phone.

@@ -53,7 +53,8 @@ public static class MauiProgram
             return catalog;
         });
         builder.Services.AddSingleton<IBitmapFactory, AndroidBitmapFactory>();
-        builder.Services.AddSingleton(sp => new BitmapCache(sp.GetRequiredService<IBitmapFactory>()));
+        // 64 MB: one zoom level of map tiles plus the sprites. (The first budget, 96 MB, put total memory over 300 MB at the closest zoom.)
+        builder.Services.AddSingleton(sp => new BitmapCache(sp.GetRequiredService<IBitmapFactory>(), 64L * 1024 * 1024));
 
         builder.Services.AddSingleton<MainPage>();
 

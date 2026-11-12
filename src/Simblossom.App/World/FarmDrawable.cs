@@ -94,7 +94,23 @@ public sealed class FarmDrawable : IDrawable
 
     public long LastDrawTicks { get; private set; }
 
+    /// <summary>How long each of the last frames took to draw, for the performance pass (a debug aid; costs two clock reads a frame).</summary>
+    public FrameTimes Times { get; } = new();
+
     public void Draw(ICanvas canvas, RectF dirtyRect)
+    {
+        long started = System.Diagnostics.Stopwatch.GetTimestamp();
+        try
+        {
+            DrawFrame(canvas, dirtyRect);
+        }
+        finally
+        {
+            Times.Add(System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+        }
+    }
+
+    private void DrawFrame(ICanvas canvas, RectF dirtyRect)
     {
         long started = System.Diagnostics.Stopwatch.GetTimestamp();
         _sprites.RendersThisFrame = 0;
@@ -392,5 +408,28 @@ public sealed class FarmDrawable : IDrawable
                 canvas.DrawLine(a.X, a.Y, b.X, b.Y);
             }
         }
+    }
+}
+
+/// <summary>A ring of the draw times of the last 240 frames, with their average, 95th percentile and worst.</summary>
+public sealed class FrameTimes
+{
+    private readonly double[] _ring = new double[240];
+    private int _next, _count;
+
+    public void Add(double milliseconds)
+    {
+        _ring[_next] = milliseconds;
+        _next = (_next + 1) % _ring.Length;
+        if (_count < _ring.Length) _count++;
+    }
+
+    public void Clear() => (_next, _count) = (0, 0);
+
+    public (int Frames, double Average, double P95, double Max) Summary()
+    {
+        if (_count == 0) return (0, 0, 0, 0);
+        var sorted = _ring.Take(_count).Order().ToArray();
+        return (_count, sorted.Average(), sorted[(int)(sorted.Length * 0.95)], sorted[^1]);
     }
 }

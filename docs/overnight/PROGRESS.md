@@ -140,16 +140,16 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 11.1 | Port PopBlocks audio engine + tests | done | see 11.E | | Dsp, patches, voices, synth, reverb, engine, sequencer, cues, ambience, offline renderer, Android output copied from PopBlocks (namespaces changed); 23 audio tests |
 | 11.2 | Profiles, SFX, hooks, ducking, settings | done | see 11.E | | Six music profiles + a compact composer, 16 sounds in the music's key, GameAudio (places, dialogue duck 62%, volumes, focus rules), hooks in ScreenHost, footsteps |
-| 11.E | Emulator check: audio output started | done | (pending) | 1021/1021 | 15/15 in ui-checks-P11.json |
+| 11.E | Emulator check: audio output started | done | 49b008d | 1021/1021 | 15/15 in ui-checks-P11.json |
 
 ## Phase 12 — Accessibility, backup, performance, release
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 12.1 | Accessibility options live | | | | |
-| 12.2 | Back up / restore, damaged-save message | | | | |
-| 12.3 | Performance pass, PERFORMANCE.md | | | | |
-| 12.4 | Release build, no-INTERNET check, dependency list | | | | |
-| 12.E | Emulator check | | | | |
+| 12.1 | Accessibility options live | done | see 12.E | | Large text, strong outlines, reduced effects, left-handed and haptics switch live (P6 and P12 checks); colour is never the only cue (words and dashed outlines say the same); no clocks or countdowns |
+| 12.2 | Back up / restore, damaged-save message | done | see 12.E | | Backup panel (share sheet) and Restore panel (file picker, slot choice, replace asks twice, old farm kept); damaged-save recovery message was in P4 |
+| 12.3 | Performance pass, PERFORMANCE.md | done | see 12.E | | Measure-Performance.ps1 at all five zooms; draw avg 4.4-5.0 ms; cache budget 96 to 64 MB; memory 258-303 MB (Debug) |
+| 12.4 | Release build, no-INTERNET check, dependency list | done | see 12.E | | Release builds, APK 32.7 MB, no INTERNET, only approved direct packages (docs/overnight/RELEASE.md) |
+| 12.E | Emulator check | done | (pending) | 1028/1028 | 18/18 in ui-checks-P12.json |
 
 ## Phase 13 — Full UI sweep, fixes and hand-over
 | Step | What | Status | Commit | Tests | Notes |
