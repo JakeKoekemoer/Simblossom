@@ -1,3 +1,4 @@
+using Simblossom.Domain.Story;
 using Simblossom.Contracts;
 
 namespace Simblossom.Engine;
@@ -15,7 +16,7 @@ public sealed partial class GameSession
 
     public MorningSummary? LastMorningSummary { get; private set; }
 
-    public string CurrentTaskText() => TaskTextProvider?.Invoke() ?? "Clear the weeds and plant your first seeds";
+    public string CurrentTaskText() => TaskTextProvider?.Invoke() ?? StoryTaskText();
 
     private partial CommandResult DispatchMore(ICommand command) => command switch
     {
@@ -51,6 +52,7 @@ public sealed partial class GameSession
     private CommandResult DoSleep()
     {
         // Today's takings become "yesterday you earned N" on the Morning summary.
+        Stats.Bump(State, Stats.Nights);
         State.Flags[EarnedYesterdayFlag] = EarnedToday;
         State.Flags.Remove(EarnedTodayFlag);
         var report = NightRunner.Run(this);

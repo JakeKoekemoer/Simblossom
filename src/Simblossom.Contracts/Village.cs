@@ -181,3 +181,27 @@ public sealed record ReopenCafe : ICommand;
 public sealed record CafeBar(string Item, string Name, int Needed, int Given, int Have);
 
 public sealed record CafeSnapshot(bool Open, bool Unlocked, IReadOnlyList<CafeBar> Bars, bool AllFull, string Story);
+
+// The story (Phase 9)
+
+public sealed record ObjectiveCompleted(string Id, string Text) : IGameEvent;
+
+public sealed record ChapterUnlocked(int Number, string Label, string Title) : IGameEvent;
+
+/// <summary>A scene is waiting to be shown (the screens show it when the farmer is free).</summary>
+public sealed record ScenePending(string SceneId) : IGameEvent;
+
+/// <summary>The player was shown a scene to the end.</summary>
+public sealed record FinishScene(string SceneId) : ICommand;
+
+/// <summary>The player picked a choice in a scene: its effects apply and it will not be offered again.</summary>
+public sealed record PickChoice(string SceneId, int Line, int Choice) : ICommand;
+
+/// <summary>A resident's chat opened (counts as meeting them).</summary>
+public sealed record OpenChat(string ResidentId) : ICommand;
+
+/// <summary>Pay a lease instalment at the store.</summary>
+public sealed record PayLease(int Amount) : ICommand;
+
+/// <summary>Tap the greenhouse: after the first sale the polytunnel is patched and the beds open.</summary>
+public sealed record VisitGreenhouse : ICommand;

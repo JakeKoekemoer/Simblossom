@@ -1,0 +1,44 @@
+{
+  "_comment": "Appendix C3-C5 (Prologue to Chapter 2). number 0 is the Prologue. Sequential chapters show one objective at a time. Predicates: see Appendix C11.",
+  "chapters": [
+    {
+      "number": 0, "id": "prologue", "label": "Prologue", "title": "Arrival",
+      "blurb": "You stepped off the bus with a key and a letter.",
+      "sequential": true,
+      "morningNote": "The shop left you a welcome note.",
+      "objectives": [
+        { "id": "p1", "text": "Open up the cottage", "hint": "Tap the cottage", "predicate": { "type": "ArriveAt", "target": "building:cottage" }, "goTo": "farm" },
+        { "id": "p2", "text": "Clear the first field", "hint": "Clear 6 overgrown plots with the hoe", "predicate": { "type": "ClearPlots", "count": 6 }, "goTo": "farm" },
+        { "id": "p3", "text": "Plant your first seeds", "hint": "Pick Seeds, then press Plant", "predicate": { "type": "PlantCount", "count": 6 }, "goTo": "farm" },
+        { "id": "p4", "text": "Water them", "hint": "Pick the watering can", "predicate": { "type": "WaterCount", "count": 6 }, "goTo": "farm" },
+        { "id": "p5", "text": "Go to bed", "hint": "Tap the moon, or the cottage", "predicate": { "type": "DayEnded", "count": 1 }, "goTo": "farm" }
+      ]
+    },
+    {
+      "number": 1, "id": "ch1", "label": "Chapter 1", "title": "Bare Ground",
+      "blurb": "Honest work on a patch of ground that's finally yours.",
+      "endScene": "ch1_end",
+      "objectives": [
+        { "id": "c1a", "text": "Harvest your first crop", "hint": "Ready crops have a full basket icon", "predicate": { "type": "HarvestAny" }, "goTo": "farm" },
+        { "id": "c1b", "text": "Meet the shopkeeper", "hint": "Map, then General store", "predicate": { "type": "OpenChat", "resident": "shopkeeper" }, "goTo": "map" },
+        { "id": "c1c", "text": "Sell your first produce", "hint": "Store counter, weekdays", "predicate": { "type": "SellToStore", "count": 1 }, "goTo": "counter:sell" },
+        { "id": "c1d", "text": "Mend the roof", "hint": "Ask the shopkeeper on Buildings & upgrades", "predicate": { "type": "BuildingLevel", "building": "cottage", "level": 2 }, "goTo": "upgrades:cottage" },
+        { "id": "c1e", "text": "Patch the polytunnel", "hint": "Tap the greenhouse", "predicate": { "type": "Flag", "name": "greenhouse.open" }, "goTo": "farm" },
+        { "id": "c1f", "text": "Deliver order slip #13", "hint": "Journal, then Order slips", "predicate": { "type": "DeliverSlip", "id": "13" }, "goTo": "journal:slips" },
+        { "id": "c1g", "text": "Pay the first lease instalment", "hint": "400 coins, at the store", "predicate": { "type": "PayLease", "amount": 400 }, "goTo": "store" }
+      ]
+    },
+    {
+      "number": 2, "id": "ch2", "label": "Chapter 2", "title": "A Small Routine",
+      "blurb": "The village is noticing your produce.",
+      "endScene": "ch2_end",
+      "morningNote": "The village is starting to set its week by your farm.",
+      "objectives": [
+        { "id": "c2a", "text": "Lettuce for the shop", "hint": "Sell lettuce to the general store", "predicate": { "type": "SellToStore", "item": "lettuce", "count": 6 }, "goTo": "counter:sell" },
+        { "id": "c2b", "text": "Deliver order slip #14", "hint": "Three addresses, one cart", "predicate": { "type": "DeliverSlip", "id": "14" }, "goTo": "journal:slips" },
+        { "id": "c2c", "text": "Help reopen the café", "hint": "Give timber, paint and coins", "predicate": { "type": "BuildingLevel", "building": "cafe", "level": 2 }, "goTo": "cafe" },
+        { "id": "c2d", "text": "Try the weekend market", "hint": "Stalls open Saturday and Sunday", "predicate": { "type": "MarketRun" }, "goTo": "marketstall" }
+      ]
+    }
+  ]
+}

@@ -50,3 +50,7 @@
 | 46 | P8 | The greenhouse field (indoor beds G1...) appears when SyncGreenhouse runs: the story's polytunnel patch (P9), a polytunnel built on a lot, or the debug command. Beds are added, never removed. | B1 says the polytunnel stays locked until the Chapter 1 task. |
 | 47 | P8 | The café's Lv2 restoration is its own give/reopen flow (CafeService), not an ordinary booking; Lv3 and up are ordinary bookings from Chapter 2. | Appendix B17 and the design give the café a separate restoration screen. |
 | 48 | P8 | Overnight sales of the stand and egg stand count toward "yesterday you earned". | They happen while the day is ending. |
+| 49 | P9 | Story memory (done objectives, seen scenes, pending scenes, used choices) lives in the save's notes; counters are flags named stat.*. Nothing new in the save format. | Notes and flags are already saved and in the digest. |
+| 50 | P9 | New farms start at chapter 0 (the Prologue); debug `newfarm` and tests start at chapter 1 (NewGameOptions.StartChapter default 1). | Existing checks and tests assume the village is open. |
+| 51 | P9 | The Prologue's bag of seeds is already in the satchel from the start (B1), so scene p1_cottage only shows the note. | The farm starts with 12 lettuce and 6 turnip seeds; giving them twice would double them. |
+| 52 | P9 | The first hen arrives when slip #14's scene ends (not "the night after"). | One fewer hidden timer; the scene tells the player at once. |

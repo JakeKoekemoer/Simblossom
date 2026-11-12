@@ -39,6 +39,9 @@ public static class ContentLoader
         var residents = Read(source, "residents.json", ContentJson.Default.ResidentsFile, problems);
         var buildings = Read(source, "buildings.json", ContentJson.Default.BuildingsFile, problems);
         var recipes = Read(source, "recipes.json", ContentJson.Default.RecipesFile, problems);
+        var chapters = Read(source, "story/chapters.json", ContentJson.Default.ChaptersFile, problems);
+        var scenes = Read(source, "story/scenes.json", ContentJson.Default.ScenesFile, problems);
+        var slips = Read(source, "story/slips.json", ContentJson.Default.SlipsFile, problems);
 
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
@@ -51,6 +54,9 @@ public static class ContentLoader
         Require(residents?.Residents, "residents.json", "residents", problems);
         Require(buildings?.Buildings, "buildings.json", "buildings", problems);
         Require(recipes?.Recipes, "recipes.json", "recipes", problems);
+        Require(chapters?.Chapters, "story/chapters.json", "chapters", problems);
+        Require(scenes?.Scenes, "story/scenes.json", "scenes", problems);
+        Require(slips?.Slips, "story/slips.json", "slips", problems);
         if (farming is not null)
         {
             Require(farming.Water, "farming.json", "water", problems);
@@ -87,6 +93,7 @@ public static class ContentLoader
             Residents = ToMap(residents.Residents!, r => r.Id, "residents.json", "resident", problems),
             Buildings = ToMap(buildings!.Buildings!, b => b.Id, "buildings.json", "building", problems),
             Recipes = ToMap(recipes!.Recipes!, r => r.Id, "recipes.json", "recipe", problems),
+            Story = new Domain.Story.StoryContent(chapters!.Chapters!.OrderBy(c => c.Number).ToList(), ToMap(scenes!.Scenes!, x => x.Id, "story/scenes.json", "scene", problems), slips!.Slips!.OrderBy(x => x.Id).ToList()),
         };
 
         problems.AddRange(ContentValidator.Validate(content));
@@ -158,6 +165,12 @@ public sealed record BuildingsFile(IReadOnlyList<BuildingDef>? Buildings);
 
 public sealed record RecipesFile(IReadOnlyList<RecipeDef>? Recipes);
 
+public sealed record ChaptersFile(IReadOnlyList<Domain.Story.ChapterDef>? Chapters);
+
+public sealed record ScenesFile(IReadOnlyList<Domain.Story.SceneDef>? Scenes);
+
+public sealed record SlipsFile(IReadOnlyList<Domain.Story.SlipDef>? Slips);
+
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     UseStringEnumConverter = true,
@@ -174,4 +187,7 @@ public sealed record RecipesFile(IReadOnlyList<RecipeDef>? Recipes);
 [JsonSerializable(typeof(ResidentsFile))]
 [JsonSerializable(typeof(BuildingsFile))]
 [JsonSerializable(typeof(RecipesFile))]
+[JsonSerializable(typeof(ChaptersFile))]
+[JsonSerializable(typeof(ScenesFile))]
+[JsonSerializable(typeof(SlipsFile))]
 internal sealed partial class ContentJson : JsonSerializerContext;

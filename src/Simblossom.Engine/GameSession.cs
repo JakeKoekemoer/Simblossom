@@ -1,3 +1,4 @@
+using Simblossom.Domain.Story;
 using Simblossom.Contracts;
 using Simblossom.Domain.Content;
 using Simblossom.Domain.Economy;
@@ -59,6 +60,7 @@ public sealed partial class GameSession
 
         if (result.Ok)
         {
+            RunStory();
             Touch();
             if (result.Note is not null) _pendingEvents.Add(new ToastEvent(result.Note));
         }
@@ -191,6 +193,7 @@ public sealed partial class GameSession
         PlotService.Clear(plot, Content);
         StaminaService.Spend(State.Player.Stamina, StaminaService.Cost(StaminaAction.ClearWeeds, State.Pace, Content), Content);
         Raise(new PlotCleared(plotId));
+        Stats.Bump(State, Stats.Cleared);
         RaiseStamina();
         return CommandResult.Done;
     }
@@ -222,6 +225,7 @@ public sealed partial class GameSession
         }
         StaminaService.Spend(State.Player.Stamina, StaminaService.Cost(StaminaAction.Plant, State.Pace, Content), Content);
         Raise(new Planted(plotId, cropId));
+        Stats.Bump(State, Stats.Planted);
         RaiseStamina();
         return From(planted);
     }
@@ -239,6 +243,7 @@ public sealed partial class GameSession
         WaterService.Water(plot, Content);
         StaminaService.Spend(State.Player.Stamina, StaminaService.Cost(StaminaAction.Water, State.Pace, Content, State.Tools.CanLevel), Content);
         Raise(new Watered(plotId));
+        Stats.Bump(State, Stats.Watered);
         RaiseStamina();
         return CommandResult.Done;
     }
@@ -267,6 +272,8 @@ public sealed partial class GameSession
 
         StaminaService.Spend(State.Player.Stamina, StaminaService.Cost(StaminaAction.Harvest, State.Pace, Content), Content);
         Raise(new Harvested(plotId, offer.ItemId, (QualityLevel)offer.Quality, offer.Quantity));
+        Stats.Bump(State, Stats.Harvest);
+        Stats.Bump(State, Stats.HarvestOf(offer.ItemId), offer.Quantity);
         RaiseStamina();
         return From(added.Result);
     }
@@ -302,6 +309,7 @@ public sealed partial class GameSession
 
         InventoryService.Take(State.Inventory, "compost", 1);
         SoilService.Compost(plot, Content);
+        Stats.Bump(State, Stats.Compost);
         Raise(new Composted(plotId));
         return new CommandResult(true, Note: "The soil is rich now: one more at the next harvest.");
     }
@@ -346,6 +354,8 @@ public sealed partial class GameSession
 
         AddEarnings(sale.Coins);
         Raise(new Sold(itemId, sale.Quantity, sale.Coins));
+        Stats.Bump(State, Stats.Sold, sale.Quantity);
+        Stats.Bump(State, Stats.SoldOf(itemId), sale.Quantity);
         Raise(new CoinsChanged(State.Wallet.Coins));
         return new CommandResult(true, Note: $"Sold {sale.Quantity} · +{sale.Coins} coins");
     }

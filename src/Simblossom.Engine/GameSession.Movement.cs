@@ -1,3 +1,4 @@
+using Simblossom.Domain.Story;
 using System.Numerics;
 using Simblossom.Contracts;
 using Simblossom.Domain.Player;
@@ -210,7 +211,9 @@ public sealed partial class GameSession
         _path = null;
         _onArrival = null;
         Touch();
+        Stats.Bump(State, Stats.Arrived(target.ToString()));
         Raise(new Arrived(target));
+        RunStory();
         if (then is not null) Execute(then);
     }
 

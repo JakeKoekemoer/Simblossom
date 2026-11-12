@@ -1,0 +1,103 @@
+{
+  "_comment": "Appendix C3-C5 scenes. speaker: a resident id, farmer (thoughts, italic), narration or letter. Tokens: {player}, {farm}, {they}, {them}, {their}. Triggers: afterObjective / afterChapter / chapterStart (id) or open (place, chapter).",
+  "scenes": [
+    {
+      "id": "p0_letter", "location": "farm",
+      "trigger": { "on": "open", "place": "farm", "chapter": 0 },
+      "lines": [
+        { "speaker": "letter", "text": "The lease office\n\nWelcome to the restoration lease. The land is yours to work for as long as it's improving. Rent is due in instalments when you're able. There's no penalty for a slow start. The shop in the village holds the lease book. Good luck.\n\nP.S. The roof leaks." }
+      ]
+    },
+    {
+      "id": "p1_cottage", "location": "farm",
+      "trigger": { "on": "afterObjective", "id": "p1" },
+      "lines": [
+        { "speaker": "farmer", "text": "One room, a hard bed, and a tin roof that sings when it rains. It's a start." },
+        { "speaker": "narration", "text": "A paper bag on the step, already in your satchel: 12 lettuce seeds, 6 turnip seeds, and a note. \"Welcome. Lettuce is quick, turnips are forgiving. The shop.\"" }
+      ]
+    },
+    {
+      "id": "ch1_shop_first", "location": "store",
+      "trigger": { "on": "open", "place": "store", "chapter": 1 },
+      "lines": [
+        { "speaker": "shopkeeper", "text": "So you're the one who took the old place on. Brave. The last tenant grew mostly nettles." },
+        { "speaker": "shopkeeper", "text": "I keep the seeds, the lease book and everybody's business. Two of those I'll share.",
+          "choices": [
+            { "text": "What does the village need?", "reply": [ { "speaker": "shopkeeper", "text": "Fresh things. We lost the bus most days, then the café, then half the shelves. Bring me greens and I'll sell them." } ] },
+            { "text": "Any advice?", "reply": [ { "speaker": "shopkeeper", "text": "Water in the morning, sell on weekdays, and the market's busier when the sun's out." } ] }
+          ] },
+        { "speaker": "narration", "text": "The store buys produce on weekdays at a steady price. The weekend market pays more." }
+      ]
+    },
+    {
+      "id": "ch1_lease", "location": "store",
+      "trigger": { "on": "afterObjective", "id": "c1g" },
+      "lines": [
+        { "speaker": "shopkeeper", "text": "Four hundred, all there. I'll write it in the book. There: you're a proper tenant now, not a rumour." },
+        { "speaker": "shopkeeper", "text": "Next instalment whenever the land can stand it. The lease isn't a race." }
+      ]
+    },
+    {
+      "id": "ch1_end", "location": "farm",
+      "trigger": null,
+      "lines": [
+        { "speaker": "narration", "text": "You did a full day's work that made your own future a little better. Then you did it again, and this time it felt like yours." }
+      ]
+    },
+    {
+      "id": "ch2_shop_slips", "location": "store",
+      "trigger": { "on": "open", "place": "store", "chapter": 2 },
+      "lines": [
+        { "speaker": "shopkeeper", "text": "Morning! The café's been asking after your lettuce again. And another of those order slips came. Different handwriting, same neat little columns.",
+          "choices": [
+            { "text": "Who keeps sending these?", "reply": [ { "speaker": "shopkeeper", "text": "Couldn't rightly say. Different folk drop them in. Funny thing: the school cook was in yesterday asking the very same about you." } ],
+              "effects": [ { "type": "bump", "name": "stat.opinions" } ] }
+          ] }
+      ]
+    },
+    {
+      "id": "ch2_slip14_clue", "location": "farm",
+      "trigger": { "on": "afterObjective", "id": "c2b" },
+      "lines": [
+        { "speaker": "letter", "text": "A card tucked in with the last crate:\n\n\"We all order on the same paper now. The school cook started it. Easier for you, she said.\"" }
+      ]
+    },
+    {
+      "id": "ch2_hen", "location": "farm",
+      "trigger": { "on": "afterObjective", "id": "c2b" },
+      "lines": [
+        { "speaker": "narration", "text": "The school cook left a crate by the gate. Inside: a hen, and a note." },
+        { "speaker": "letter", "text": "\"She was a school pet. The children say she lays better in the countryside. Please send eggs back for the kitchen sometimes. The kitchen\"" }
+      ],
+      "effects": [ { "type": "hen" } ]
+    },
+    {
+      "id": "ch2_cafe_after", "location": "cafe",
+      "trigger": { "on": "afterObjective", "id": "c2c" },
+      "lines": [
+        { "speaker": "cafe_owner", "text": "Kettle's on! I'll want your greens every week now." },
+        { "speaker": "narration", "text": "The café now places a small weekly order for greens, and the café owner joins the pooled order slips." }
+      ]
+    },
+    {
+      "id": "ch2_driver", "location": "bus",
+      "trigger": { "on": "open", "place": "resident.delivery_driver", "chapter": 2 },
+      "lines": [
+        { "speaker": "delivery_driver", "text": "You're the one with the lettuce. I've seen your crates go past." },
+        { "speaker": "delivery_driver", "text": "I drove for the distributor for seven years. Big trucks, tight windows. Half of what we carried came back.",
+          "choices": [
+            { "text": "I worked for them too, in the office.", "reply": [ { "speaker": "delivery_driver", "text": "No! Stock lists? Then you're the reason my delivery notes never matched. Small world. Smaller village." } ] },
+            { "text": "Why did they leave?", "reply": [ { "speaker": "delivery_driver", "text": "Not enough money in small towns, they said. Plenty of food, though." } ] }
+          ] }
+      ]
+    },
+    {
+      "id": "ch2_end", "location": "farm",
+      "trigger": null,
+      "lines": [
+        { "speaker": "narration", "text": "The village is starting to set its week by your farm." },
+        { "speaker": "narration", "text": "A note on the village map: the miller's family asks for help once the café has reopened." }
+      ]
+    }
+  ]
+}

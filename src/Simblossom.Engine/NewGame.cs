@@ -19,7 +19,8 @@ public sealed record NewGameOptions(
     FarmerLook? Look = null,
     float SpawnX = 1180,
     float SpawnY = 640,
-    IReadOnlyList<string>? HomePlotIds = null);
+    IReadOnlyList<string>? HomePlotIds = null,
+    int StartChapter = 1);
 
 /// <summary>Builds the starting state of Appendix B1.</summary>
 public static class NewGame
@@ -59,6 +60,7 @@ public static class NewGame
 
         // Every building starts at level 1 (shack, leaky shed, polytunnel, hutch, trestle table, struggling store…).
         foreach (string building in Buildings.All) state.BuildingLevels[building] = 1;
+        state.Flags[Domain.Story.StoryService.ChapterFlag] = options.StartChapter;
 
         // The home field: 16 overgrown plots behind the wild hedgerow.
         var home = new FieldState { Id = HomeFieldId, Name = "Home field", FenceLevel = 1 };

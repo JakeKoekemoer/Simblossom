@@ -8,6 +8,7 @@ using Simblossom.Domain.Inventory;
 using Simblossom.Domain.Market;
 using Simblossom.Domain.Rng;
 using Simblossom.Domain.State;
+using Simblossom.Domain.Story;
 using Simblossom.Domain.Village;
 
 namespace Simblossom.Engine;
@@ -43,6 +44,11 @@ public sealed partial class GameSession
         TakeBackStand => DoTakeBackStand(),
         GiveToCafe c => DoGiveToCafe(c.Item),
         ReopenCafe => DoReopenCafe(),
+        FinishScene c => DoFinishScene(c.SceneId),
+        PickChoice c => DoPickChoice(c.SceneId, c.Line, c.Choice),
+        OpenChat c => DoOpenChat(c.ResidentId),
+        PayLease c => DoPayLease(c.Amount),
+        VisitGreenhouse => DoVisitGreenhouse(),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 
@@ -231,6 +237,10 @@ public sealed partial class GameSession
             MarketSimulator.Feedback(outcome),
             wentBack);
 
+        Stats.Bump(State, Stats.MarketRuns);
+        int distinct = stacks.Where((x, i) => outcome.Lines[i].Offered > 0).Select(x => x.ItemId).Distinct().Count();
+        Stats.Max(State, Stats.MarketDistinct, distinct);
+        Stats.Max(State, Stats.StallDistinct, distinct);
         Raise(new MarketOpened(report));
         Raise(new CoinsChanged(State.Wallet.Coins));
         RequestAutosave("market");

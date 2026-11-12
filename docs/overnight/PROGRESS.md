@@ -112,12 +112,12 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 8.6 | Kitchen, mill | done | see 8.5 | | Kitchen (Farmhouse Lv4+) and mill recipes in recipes.json; same craft screen |
 | 8.7 | Animals, bees, orchard, farmhand | done | see 8.E | | AnimalService: hens, ducks, hutches, egg tray, honey, apples, house trees, egg stand, farmhand; the first hen arrives with the story (flag hens.arrived) |
 | 8.8 | Café restoration | done | see 8.E | | CafeService + screen: give bars, Reopen, art changes |
-| 8.E | Emulator check | done | (pending) | 910/910 | 48/48 in ui-checks-P8.json; looked at upgrades, workshop, café, build menu, debris |
+| 8.E | Emulator check | done | d341c26 | 910/910 | 48/48 in ui-checks-P8.json; looked at upgrades, workshop, café, build menu, debris |
 
 ## Phase 9 — Story system and first chapters
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 9.1 | Story model, ObjectiveEvaluator, StoryRunner | | | | |
+| 9.1 | Story model, ObjectiveEvaluator, StoryRunner | done | (pending) | 947/947 | story runner + content for Prologue-Ch2; screens in 9.2-9.5 |
 | 9.2 | Dialogue presentation | | | | |
 | 9.3 | Journal | | | | |
 | 9.4 | Order slips, order box, Deliver screen | | | | |

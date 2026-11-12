@@ -185,7 +185,7 @@ public sealed class NewFarmScreen : GameScreen
 
         // The save's seed comes from a fresh Guid (Appendix B21). From here on, all randomness is the game's own.
         ulong seed = BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0);
-        Game.StartNew(new NewGameOptions(seed, name, farm, pronouns, _pace, _look), _slot);
+        Game.StartNew(new NewGameOptions(seed, name, farm, pronouns, _pace, _look, StartChapter: 0), _slot);
         Host.Settings.LastSlot = _slot;
         Host.ShowFarm();
         if (Host.Knows("intro")) Host.Go("intro");

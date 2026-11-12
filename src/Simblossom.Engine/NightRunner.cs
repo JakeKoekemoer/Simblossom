@@ -78,7 +78,11 @@ public static class NightRunner
             session.RunPassiveSales(report);
             session.Night.PassiveSales?.Invoke(session, report);
         });
-        Step(report, "7 story and orders", () => session.Night.StoryAndOrders?.Invoke(session, report));
+        Step(report, "7 story and orders", () =>
+        {
+            session.RunStoryNight(report);
+            session.Night.StoryAndOrders?.Invoke(session, report);
+        });
         Step(report, "8 date", () => AdvanceDate(session, report));
         Step(report, "9 weather", () => Weather(session, report));
         Step(report, "10 morning jobs", () =>

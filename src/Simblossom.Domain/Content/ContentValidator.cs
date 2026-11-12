@@ -24,6 +24,7 @@ public static class ContentValidator
         ValidateResidents(content, errors);
         ValidateBuildings(content, errors);
         ValidateRecipes(content, errors);
+        errors.AddRange(Story.StoryValidator.Validate(content));
 
         return errors;
     }
