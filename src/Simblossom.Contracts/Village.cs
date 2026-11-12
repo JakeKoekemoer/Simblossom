@@ -116,3 +116,34 @@ public sealed record UpgradeRow(
     string? Missing);
 
 public sealed record UpgradesSnapshot(IReadOnlyList<UpgradeRow> Rows, int Coins);
+
+// Workshop, kitchen, mill, compost bay (Phase 8)
+
+/// <summary>Start a recipe at the workshop, kitchen or mill.</summary>
+public sealed record Craft(string RecipeId) : ICommand;
+
+/// <summary>Put crop scraps into the compost bay (in fives).</summary>
+public sealed record FeedCompostBay : ICommand;
+
+public sealed record RecipeRow(
+    string Id,
+    string Name,
+    string Text,
+    IReadOnlyList<MaterialNeed> Needs,
+    int Coins,
+    int Nights,
+    string TimeWords,
+    string? Blocker,
+    bool CanStart,
+    string? ResultItem);
+
+public sealed record JobRow(string RecipeId, string Name, string Status);
+
+public sealed record WorkshopSnapshot(string Place, string Title, int Level, IReadOnlyList<RecipeRow> Recipes, IReadOnlyList<JobRow> Jobs, int Coins, int Scraps, bool HasBay);
+
+// Debris (Phase 8)
+
+/// <summary>Clear a rock, stump or mushroom patch on the meadow (walks there first).</summary>
+public sealed record ClearDebris(string SpotId) : ICommand;
+
+public sealed record DebrisCleared(string SpotId) : IGameEvent;

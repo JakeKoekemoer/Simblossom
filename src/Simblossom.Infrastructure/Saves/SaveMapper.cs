@@ -65,6 +65,8 @@ public static class SaveMapper
                 Stall = s.StallStacks.Select(x => new StackData { Item = x.ItemId, Quality = x.Quality.ToString(), Quantity = x.Quantity }).ToList(),
                 StallPrice = s.StallPrice.ToString(),
                 Constructing = Sorted(s.Constructing),
+                ClearedDebris = s.ClearedDebris.Order(StringComparer.Ordinal).ToList(),
+                Jobs = s.Jobs.Select(j => new JobData { Recipe = j.Recipe, NightsLeft = j.NightsLeft, Quality = j.Quality.ToString() }).ToList(),
             },
             Story = new StoryData { Flags = Sorted(s.Flags), Notes = new SortedDictionary<string, string>(s.Notes, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value) },
             Residents = ToResidents(s),
@@ -202,6 +204,10 @@ public static class SaveMapper
             foreach (var (key, level) in data.Village.BuildingLevels) state.BuildingLevels[key] = Math.Max(1, level);
             foreach (var (id, nights) in data.Village.Constructing)
                 if (content.Buildings.ContainsKey(id) && nights > 0) state.Constructing[id] = nights;
+            foreach (string spot in data.Village.ClearedDebris) state.ClearedDebris.Add(spot);
+            foreach (var job in data.Village.Jobs)
+                if (content.Recipes.ContainsKey(job.Recipe) && job.NightsLeft > 0)
+                    state.Jobs.Add(new Job { Recipe = job.Recipe, NightsLeft = job.NightsLeft, Quality = Enum.TryParse<Quality>(job.Quality, out var jq) ? jq : Quality.Standard });
             foreach (var stack in data.Village.Stall)
             {
                 if (stack.Quantity <= 0) continue;

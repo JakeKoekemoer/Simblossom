@@ -66,13 +66,18 @@ public static class NightRunner
         Step(report, "5 jobs", () =>
         {
             session.RunConstruction(report);
+            session.RunJobs(report);
             session.Night.Jobs?.Invoke(session, report);
         });
         Step(report, "6 passive sales", () => session.Night.PassiveSales?.Invoke(session, report));
         Step(report, "7 story and orders", () => session.Night.StoryAndOrders?.Invoke(session, report));
         Step(report, "8 date", () => AdvanceDate(session, report));
         Step(report, "9 weather", () => Weather(session, report));
-        Step(report, "10 morning jobs", () => session.Night.MorningJobs?.Invoke(session, report));
+        Step(report, "10 morning jobs", () =>
+        {
+            session.RunMorningJobs(report);
+            session.Night.MorningJobs?.Invoke(session, report);
+        });
         Step(report, "11 stamina", () => StaminaService.Sleep(state.Player.Stamina));
         Step(report, "12 save", () => Finish(session, report));
 
@@ -206,6 +211,8 @@ public static class NightRunner
             sb.Append(inv, $"res.{id}={r.Points},{r.LastChatDay},{r.LastGiftWeek},{r.LineIndex},{r.LineChapter},{r.ThankedHearts},{r.Met};");
         foreach (var st in s.StallStacks) sb.Append(inv, $"stall.{st.ItemId}.{st.Quality}={st.Quantity};");
         foreach (var (id, nights) in s.Constructing.OrderBy(p => p.Key, StringComparer.Ordinal)) sb.Append(inv, $"build.{id}={nights};");
+        foreach (var job in s.Jobs) sb.Append(inv, $"job.{job.Recipe}={job.NightsLeft},{job.Quality};");
+        sb.Append("debris=").AppendJoin(",", s.ClearedDebris.Order(StringComparer.Ordinal)).Append(";");
         sb.Append(inv, $"stallprice={s.StallPrice};");
         foreach (var field in s.Fields.Values.OrderBy(f => f.Id, StringComparer.Ordinal))
         {

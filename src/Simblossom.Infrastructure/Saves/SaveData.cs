@@ -141,6 +141,8 @@ public sealed class VillageData
     public List<StackData> Stall { get; set; } = [];
     public string StallPrice { get; set; } = "Fair";
     public Dictionary<string, int> Constructing { get; set; } = [];
+    public List<JobData> Jobs { get; set; } = [];
+    public List<string> ClearedDebris { get; set; } = [];
 }
 
 public sealed class StoryData
@@ -182,3 +184,10 @@ public sealed class SaveMetadata
 [JsonSerializable(typeof(SaveData))]
 [JsonSerializable(typeof(SaveMetadata))]
 internal sealed partial class SaveJson : JsonSerializerContext;
+
+public sealed class JobData
+{
+    public string Recipe { get; set; } = "";
+    public int NightsLeft { get; set; }
+    public string Quality { get; set; } = "Standard";
+}

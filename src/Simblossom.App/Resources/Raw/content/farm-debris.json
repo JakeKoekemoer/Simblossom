@@ -1,0 +1,13 @@
+{
+  "_comment": "Appendix B11: 8 fixed debris spots on open meadow (4 rocks, 3 stumps, 1 mushroom patch), farm-world units. Every spot is on a free, reachable nav cell with room around it (a test checks this). Cleared spots refill every Monday morning.",
+  "spots": [
+    { "id": "rock1", "kind": "rock", "x": 240, "y": 360 },
+    { "id": "rock2", "kind": "rock", "x": 1280, "y": 200 },
+    { "id": "rock3", "kind": "rock", "x": 1360, "y": 400 },
+    { "id": "rock4", "kind": "rock", "x": 1280, "y": 320 },
+    { "id": "stump1", "kind": "stump", "x": 120, "y": 360 },
+    { "id": "stump2", "kind": "stump", "x": 200, "y": 520 },
+    { "id": "stump3", "kind": "stump", "x": 600, "y": 200 },
+    { "id": "mushrooms1", "kind": "mushrooms", "x": 1000, "y": 80 }
+  ]
+}

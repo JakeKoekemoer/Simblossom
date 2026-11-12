@@ -460,7 +460,26 @@ public sealed partial class FarmScreen
             case TargetId.OrderBox:
                 Go("journal:slips");
                 break;
+
+            case TargetId.Debris:
+                ShowDebrisCard(target.Key);
+                break;
         }
+    }
+
+    private void ShowDebrisCard(string spotId)
+    {
+        var spot = _game.Layout.Debris.FirstOrDefault(d => d.Id == spotId);
+        if (spot is null || _session!.State.ClearedDebris.Contains(spotId)) return;
+
+        string name = Simblossom.Domain.Construction.DebrisService.Name(spot.Kind);
+        bool picking = spot.Kind == "mushrooms";
+        ShowCard("debris", name, Simblossom.Domain.Construction.DebrisService.Promise(spot.Kind),
+            ("farm.card.clear", picking ? "Pick them" : "Clear it", ButtonKind.Main, () =>
+            {
+                Do(new ClearDebris(spotId));
+                CloseCards();
+            }));
     }
 
     private void ShowBuildingCard(string buildingId)
@@ -470,6 +489,12 @@ public sealed partial class FarmScreen
         string title = $"{building.Name} · Lv {level}";
         switch (buildingId)
         {
+            case "cottage" when level >= 4:
+                ShowCard("building", title, "Home. A night's sleep fills your stamina. The kitchen is ready.",
+                    ("farm.card.bed", "Go to bed", ButtonKind.Main, AskEndOfDay),
+                    ("farm.card.kitchen", "Kitchen", ButtonKind.Option, () => Go("kitchen")),
+                    ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:cottage")));
+                break;
             case "cottage":
                 ShowCard("building", title, "Home. A night's sleep fills your stamina.",
                     ("farm.card.bed", "Go to bed", ButtonKind.Main, AskEndOfDay),

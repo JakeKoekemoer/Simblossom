@@ -23,8 +23,32 @@ public static class ContentValidator
         ValidateMarket(content.Market, errors);
         ValidateResidents(content, errors);
         ValidateBuildings(content, errors);
+        ValidateRecipes(content, errors);
 
         return errors;
+    }
+
+    private static void ValidateRecipes(GameContent content, List<string> errors)
+    {
+        string[] places = ["workshop", "kitchen", "mill", "bay"];
+        foreach (var (key, r) in content.Recipes)
+        {
+            string where = $"recipes.json: recipe '{key}'";
+            if (r.Id != key) errors.Add($"{where}: its id does not match its key.");
+            if (!places.Contains(r.Place)) errors.Add($"{where}: place '{r.Place}' must be workshop, kitchen, mill or bay.");
+            if (string.IsNullOrWhiteSpace(r.Name) || string.IsNullOrWhiteSpace(r.Text)) errors.Add($"{where}: name and text must not be empty.");
+            if (r.Needs.Count == 0 && r.Coins <= 0) errors.Add($"{where}: it must need something.");
+            if (r.Nights < 0 || r.Coins < 0) errors.Add($"{where}: nights and coins cannot be negative.");
+            foreach (var (item, n) in r.Needs)
+            {
+                if (!content.Items.ContainsKey(item)) errors.Add($"{where}: ingredient '{item}' is not an item.");
+                if (n <= 0) errors.Add($"{where}: ingredient '{item}' needs a quantity above 0.");
+            }
+            if ((r.Item is null) == (r.Effect is null)) errors.Add($"{where}: it needs exactly one of item or effect.");
+            if (r.Item is not null && !content.Items.ContainsKey(r.Item)) errors.Add($"{where}: result '{r.Item}' is not an item.");
+            if (r.Effect is not null && !(r.Effect is "crates" or "compostbay" || r.Effect.StartsWith("tool:", StringComparison.Ordinal)))
+                errors.Add($"{where}: effect '{r.Effect}' is not one of crates, compostbay or tool:<tool>:<level>.");
+        }
     }
 
     private static void ValidateBuildings(GameContent content, List<string> errors)

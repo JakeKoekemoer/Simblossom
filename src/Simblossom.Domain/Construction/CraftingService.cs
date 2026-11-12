@@ -1,0 +1,196 @@
+using Simblossom.Domain.Content;
+using Simblossom.Domain.Economy;
+using Simblossom.Domain.Farming;
+using Simblossom.Domain.Inventory;
+using Simblossom.Domain.State;
+
+namespace Simblossom.Domain.Construction;
+
+/// <summary>What a recipe says when finished, for the morning summary.</summary>
+public readonly record struct JobDone(string RecipeId, string Text);
+
+/// <summary>
+/// The workshop, kitchen, mill and compost bay (Appendix B16). Starting a recipe pays for it at once; overnight jobs
+/// finish in the night. A recipe never loses anything: ingredients are only taken when the whole recipe can start.
+/// </summary>
+public static class CraftingService
+{
+    public const string BayFlag = "compostbay";
+
+    public static string PlaceWords(string place) => place switch
+    {
+        "workshop" => "Workshop",
+        "kitchen" => "Kitchen",
+        "mill" => "Mill",
+        _ => "Compost bay",
+    };
+
+    /// <summary>The level of the building a place depends on (the kitchen is part of the farmhouse).</summary>
+    public static int PlaceLevel(GameState state, string place) => place switch
+    {
+        "workshop" => state.Level(Buildings.Workshop),
+        "kitchen" => state.Level(Buildings.Farmhouse),
+        "mill" => state.Level(Buildings.Mill),
+        _ => 1,
+    };
+
+    /// <summary>How many overnight jobs a place can run at once.</summary>
+    public static int Capacity(GameState state, string place) => place switch
+    {
+        "workshop" => 3,
+        "mill" => state.Level(Buildings.Mill) >= 3 ? 2 : 1,
+        "bay" => 4,
+        _ => 0,
+    };
+
+    public static IReadOnlyList<RecipeDef> For(GameContent content, string place) =>
+        content.Recipes.Values.Where(r => r.Place == place).OrderBy(r => r.MinLevel).ThenBy(r => r.Id, StringComparer.Ordinal).ToList();
+
+    /// <summary>The tool upgrade a recipe gives ("tool:can:2" is ("can", 2)), or null.</summary>
+    public static (string Tool, int Level)? ToolEffect(RecipeDef recipe)
+    {
+        if (recipe.Effect is null || !recipe.Effect.StartsWith("tool:", StringComparison.Ordinal)) return null;
+        var parts = recipe.Effect.Split(':');
+        return (parts[1], int.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    private static int ToolLevel(ToolState tools, string tool) => tool switch
+    {
+        "can" => tools.CanLevel,
+        "hoe" => tools.HoeLevel,
+        "basket" => tools.BasketLevel,
+        _ => tools.SatchelLevel,
+    };
+
+    private static int JobsAt(GameState state, GameContent content, string place) =>
+        state.Jobs.Count(j => content.Recipe(j.Recipe).Place == place);
+
+    /// <summary>Why the recipe can't start right now, in words, or null when it can. A greyed button says this.</summary>
+    public static string? Blocker(GameState state, GameContent content, RecipeDef recipe, int chapter)
+    {
+        int level = PlaceLevel(state, recipe.Place);
+        if (recipe.Place == "bay" && state.Flags.GetValueOrDefault(BayFlag) == 0) return "Build a compost bay at the workshop first.";
+        if (level < recipe.MinLevel)
+            return recipe.Place == "kitchen" ? $"The kitchen comes with Farmhouse Lv {recipe.MinLevel}." : $"Needs {PlaceWords(recipe.Place)} Lv {recipe.MinLevel}.";
+        if (chapter < recipe.MinChapter) return $"This opens in Chapter {recipe.MinChapter}.";
+
+        if (ToolEffect(recipe) is { } tool)
+        {
+            int have = ToolLevel(state.Tools, tool.Tool);
+            if (have >= tool.Level) return "You already have this.";
+            if (have < tool.Level - 1) return $"Make the Lv {tool.Level - 1} first.";
+            if (state.Jobs.Any(j => j.Recipe == recipe.Id)) return "It's already being made.";
+        }
+
+        if (recipe.Effect == "compostbay" && state.Flags.GetValueOrDefault(BayFlag) != 0) return "You already have a compost bay.";
+        if (recipe.Nights > 0 && JobsAt(state, content, recipe.Place) >= Capacity(state, recipe.Place))
+            return "That's all the work there's room for at once. Try again tomorrow.";
+
+        var missing = Missing(state, recipe);
+        if (missing.Count > 0) return ConstructionService.MissingWords(missing, content);
+
+        if (recipe.Item is not null && recipe.Nights == 0 && state.Inventory.Satchel.Free + state.Inventory.Storage.Free < recipe.Quantity)
+            return InventoryService.BothFull;
+        return null;
+    }
+
+    public static IReadOnlyList<Shortfall> Missing(GameState state, RecipeDef recipe)
+    {
+        var list = new List<Shortfall>();
+        if (state.Wallet.Coins < recipe.Coins) list.Add(new Shortfall(Shortfall.Coins, recipe.Coins - state.Wallet.Coins));
+        foreach (var (item, need) in recipe.Needs.OrderBy(p => p.Key, StringComparer.Ordinal))
+        {
+            int have = state.Inventory.CountEverywhere(item);
+            if (have < need) list.Add(new Shortfall(item, need - have));
+        }
+        return list;
+    }
+
+    public static ActionResult Start(GameState state, GameContent content, string recipeId, int chapter)
+    {
+        if (!content.Recipes.TryGetValue(recipeId, out var recipe)) return ActionResult.Refused("There is no such recipe.");
+        if (Blocker(state, content, recipe, chapter) is { } why) return ActionResult.Refused(why);
+
+        state.Wallet.Coins -= recipe.Coins;
+        var taken = new List<ItemStack>();
+        foreach (var (item, need) in recipe.Needs) taken.AddRange(InventoryService.Take(state.Inventory, item, need)!);
+
+        // Standard, unless every single ingredient was Exceptional.
+        var quality = taken.Count > 0 && taken.All(s => s.Quality == Quality.Exceptional) ? Quality.Exceptional : Quality.Standard;
+
+        if (recipe.Nights == 0) return ActionResult.DoneWithNote(Finish(state, content, recipe, quality));
+
+        state.Jobs.Add(new Job { Recipe = recipe.Id, NightsLeft = recipe.Nights, Quality = quality });
+        return ActionResult.DoneWithNote($"{recipe.Name}: ready {(recipe.Nights == 1 ? "tomorrow" : $"in {recipe.Nights} days")}.");
+    }
+
+    /// <summary>Hands over the product of a finished recipe and says what happened.</summary>
+    private static string Finish(GameState state, GameContent content, RecipeDef recipe, Quality quality)
+    {
+        switch (recipe.Effect)
+        {
+            case "crates":
+                state.HarvestCrates++;
+                state.Inventory.Storage.Capacity = InventoryService.StorageCapacity(state.Level(Buildings.Shed), state.StorageSheds, state.HarvestCrates, content);
+                return "Harvest crates built: +20 storage.";
+            case "compostbay":
+                state.Flags[BayFlag] = 1;
+                return "The compost bay is up by the tool shed.";
+        }
+
+        if (ToolEffect(recipe) is { } tool)
+        {
+            switch (tool.Tool)
+            {
+                case "can": state.Tools.CanLevel = tool.Level; break;
+                case "hoe": state.Tools.HoeLevel = tool.Level; break;
+                case "basket": state.Tools.BasketLevel = tool.Level; break;
+                default:
+                    state.Tools.SatchelLevel = tool.Level;
+                    state.Inventory.Satchel.Capacity = InventoryService.SatchelCapacity(tool.Level, content);
+                    break;
+            }
+            return $"{recipe.Name} is ready.";
+        }
+
+        var item = content.Item(recipe.Item!);
+        var added = InventoryService.AddToStorageFirst(state.Inventory, item.Id, quality, recipe.Quantity);
+        if (!added.Result.Ok) InventoryService.Add(state.Inventory, item.Id, quality, recipe.Quantity);
+        return $"Made {recipe.Quantity} {item.Name.ToLowerInvariant()}.";
+    }
+
+    /// <summary>The night counts every job down and finishes the ones that reach 0, in the order they were started.</summary>
+    public static IReadOnlyList<JobDone> Night(GameState state, GameContent content)
+    {
+        var done = new List<JobDone>();
+        foreach (var job in state.Jobs.ToList())
+        {
+            job.NightsLeft--;
+            if (job.NightsLeft > 0) continue;
+            state.Jobs.Remove(job);
+            var recipe = content.Recipe(job.Recipe);
+            done.Add(new JobDone(recipe.Id, Finish(state, content, recipe, job.Quality)));
+        }
+        return done;
+    }
+
+    /// <summary>The compost bay takes crop scraps in fives: each batch is a job.</summary>
+    public static ActionResult FeedBay(GameState state, GameContent content)
+    {
+        var compost = content.Recipe("compost");
+        if (state.Flags.GetValueOrDefault(BayFlag) == 0) return ActionResult.Refused("Build a compost bay at the workshop first.");
+
+        int batches = state.Inventory.CountEverywhere("crop_scrap") / 5;
+        if (batches == 0) return ActionResult.Refused("The bay needs 5 crop scraps for a batch. Harvests and dug-up crops leave scraps.");
+
+        batches = Math.Min(batches, Capacity(state, "bay") - JobsAt(state, content, "bay"));
+        if (batches <= 0) return ActionResult.Refused("The bay is full. It will take more once some compost is ready.");
+
+        for (int i = 0; i < batches; i++)
+        {
+            InventoryService.Take(state.Inventory, "crop_scrap", 5);
+            state.Jobs.Add(new Job { Recipe = compost.Id, NightsLeft = compost.Nights });
+        }
+        return ActionResult.DoneWithNote(batches == 1 ? "1 batch is rotting down: compost in 2 nights." : $"{batches} batches are rotting down: compost in 2 nights.");
+    }
+}

@@ -45,6 +45,9 @@ public sealed record BuildingLayout(string Id, string Name, Box HitBox, Pt Origi
 public sealed record BuildItemLayout(string Key, string Name, string Effect, int Cost, float W, float H, float AnchorX, float AnchorY, string? Asset);
 
 /// <summary>Something that blocks walking: an ellipse (circle) or a rectangle, in world units.</summary>
+/// <summary>A rock, stump or mushroom patch on the meadow (content/farm-debris.json).</summary>
+public sealed record DebrisSpot(string Id, string Kind, float X, float Y);
+
 public sealed record Blocker(string Label, bool IsEllipse, float X, float Y, float W, float H)
 {
     public static Blocker Ellipse(string label, float cx, float cy, float rx, float ry) => new(label, true, cx, cy, rx, ry);
@@ -64,9 +67,12 @@ public sealed record FarmLayout(
     int CellSize,
     Pt Spawn,
     Pt Bench,
-    Pt OrderBox)
+    Pt OrderBox,
+    IReadOnlyList<DebrisSpot>? DebrisSpots = null)
 {
     public const string HomeField = "field";
+
+    public IReadOnlyList<DebrisSpot> Debris => DebrisSpots ?? [];
 
     /// <summary>Half the size of a plot's tap diamond (SPEC §3.5).</summary>
     public const float PlotHalfWidth = 18.4f, PlotHalfHeight = 9.2f;

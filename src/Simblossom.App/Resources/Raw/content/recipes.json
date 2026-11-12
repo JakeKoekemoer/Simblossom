@@ -1,0 +1,24 @@
+{
+  "_comment": "Appendix B16. place: workshop | kitchen | mill | bay. minLevel is the level of the place's building (the kitchen needs Farmhouse Lv4). nights 0 = done at once. Either result (item, quantity) or effect (crates, tool:<tool>:<level>, compostbay). Ingredient quality never matters; the product is Standard unless every ingredient was Exceptional.",
+  "recipes": [
+    { "id": "crates", "place": "workshop", "name": "Harvest crates", "text": "More room in the shed: +20 storage.", "minLevel": 1, "needs": { "timber": 8 }, "nights": 0, "effect": "crates" },
+    { "id": "can2", "place": "workshop", "name": "Watering can Lv 2", "text": "Waters a plot for 1 stamina.", "minLevel": 2, "needs": { "iron": 2, "timber": 2 }, "coins": 150, "nights": 1, "effect": "tool:can:2" },
+    { "id": "can3", "place": "workshop", "name": "Watering can Lv 3", "text": "Waters a row of three at once.", "minLevel": 2, "needs": { "iron": 3, "timber": 4 }, "coins": 300, "nights": 1, "effect": "tool:can:3" },
+    { "id": "hoe2", "place": "workshop", "name": "Hoe Lv 2", "text": "Clears two plots at once: the one you tap and the next in its row.", "minLevel": 2, "needs": { "iron": 2, "timber": 2 }, "nights": 1, "effect": "tool:hoe:2" },
+    { "id": "basket2", "place": "workshop", "name": "Harvest basket Lv 2", "text": "Picks every ripe plot in the row you tap.", "minLevel": 2, "needs": { "wicker": 6 }, "coins": 150, "nights": 1, "effect": "tool:basket:2" },
+    { "id": "satchel2", "place": "workshop", "name": "Satchel Lv 2", "text": "Carries 60 things.", "minLevel": 2, "needs": { "wicker": 6 }, "coins": 200, "nights": 1, "effect": "tool:satchel:2" },
+    { "id": "satchel3", "place": "workshop", "name": "Satchel Lv 3", "text": "Carries 80 things.", "minLevel": 2, "needs": { "wicker": 10, "iron": 2 }, "coins": 500, "nights": 1, "effect": "tool:satchel:3" },
+    { "id": "compostbay", "place": "workshop", "name": "Compost bay", "text": "Turns 5 crop scraps into 1 compost over 2 nights.", "minLevel": 2, "needs": { "timber": 10, "stone": 4 }, "nights": 0, "effect": "compostbay" },
+
+    { "id": "jam_strawberry", "place": "kitchen", "name": "Strawberry jam", "text": "Three strawberries in a jar.", "minLevel": 4, "needs": { "strawberry": 3 }, "nights": 0, "item": "jam_strawberry", "quantity": 1 },
+    { "id": "jam_blueberry", "place": "kitchen", "name": "Blueberry jam", "text": "Three blueberries in a jar.", "minLevel": 4, "needs": { "blueberry": 3 }, "nights": 0, "item": "jam_blueberry", "quantity": 1 },
+    { "id": "pickles_carrot", "place": "kitchen", "name": "Pickled carrots", "text": "Four carrots in brine.", "minLevel": 4, "needs": { "carrot": 4 }, "nights": 0, "item": "pickles", "quantity": 1 },
+    { "id": "pickles_turnip", "place": "kitchen", "name": "Pickled turnips", "text": "Four turnips in brine.", "minLevel": 4, "needs": { "turnip": 4 }, "nights": 0, "item": "pickles", "quantity": 1 },
+    { "id": "flower_bundle", "place": "kitchen", "name": "Flower bundle", "text": "Three sunflowers, tied up.", "minLevel": 4, "needs": { "sunflower": 3 }, "nights": 0, "item": "flower_bundle", "quantity": 1 },
+
+    { "id": "flour", "place": "mill", "name": "Flour", "text": "Three corn, ground overnight.", "minLevel": 2, "minChapter": 3, "needs": { "corn": 3 }, "nights": 1, "item": "flour", "quantity": 1 },
+    { "id": "bread", "place": "mill", "name": "Bread", "text": "Two flour and an egg, baked overnight.", "minLevel": 4, "minChapter": 3, "needs": { "flour": 2, "egg": 1 }, "nights": 1, "item": "bread", "quantity": 1 },
+
+    { "id": "compost", "place": "bay", "name": "Compost", "text": "Five crop scraps, rotting down for two nights.", "minLevel": 1, "needs": { "crop_scrap": 5 }, "nights": 2, "item": "compost", "quantity": 1 }
+  ]
+}

@@ -71,6 +71,12 @@ public static class TargetBuilder
             }
         }
 
+        foreach (var spot in layout.Debris.OrderBy(d => d.Y))
+        {
+            if (state.ClearedDebris.Contains(spot.Id)) continue;
+            targets.Add(WorldTarget.Rect(new TargetId(TargetId.Debris, spot.Id), Around(spot.X, spot.Y - 8, PropSize + 12, PropSize + 6), Domain.Construction.DebrisService.Name(spot.Kind)));
+        }
+
         targets.Add(WorldTarget.Rect(new TargetId(TargetId.Bench), Around(layout.Bench.X, layout.Bench.Y - 6, PropSize + 8, PropSize), "Bench"));
         targets.Add(WorldTarget.Rect(new TargetId(TargetId.OrderBox), Around(layout.OrderBox.X, layout.OrderBox.Y - 12, PropSize, PropSize + 8), "Order box"));
 

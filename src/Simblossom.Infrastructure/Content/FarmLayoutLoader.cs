@@ -19,12 +19,28 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement);
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
             throw new ContentException([$"{LayoutFile} / {NavFile}: {e.Message}"]);
         }
+    }
+
+    /// <summary>The debris spots (content/farm-debris.json). The file is optional: without it the meadow is clear.</summary>
+    private static List<DebrisSpot> ReadDebris(IContentSource source)
+    {
+        using var stream = source.Open("farm-debris.json");
+        if (stream is null) return [];
+        using var doc = JsonDocument.Parse(stream);
+        var spots = new List<DebrisSpot>();
+        foreach (var s in doc.RootElement.GetProperty("spots").EnumerateArray())
+        {
+            string kind = Str(s, "kind");
+            if (kind is not ("rock" or "stump" or "mushrooms")) throw new InvalidOperationException($"debris spot kind '{kind}' must be rock, stump or mushrooms.");
+            spots.Add(new DebrisSpot(Str(s, "id"), kind, (float)s.GetProperty("x").GetDouble(), (float)s.GetProperty("y").GetDouble()));
+        }
+        return spots;
     }
 
     private static JsonDocument Open(IContentSource source, string name)

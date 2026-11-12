@@ -42,3 +42,6 @@
 | 38 | P7 | Debug commands `date <n>`, `chapter <n>`, `stall <item> <quality> <n>` set up UI checks (Debug builds only). | Weekend and chapter states are otherwise days of play away. |
 | 39 | P8 | The Home field's fence levels stay on the field sign sheet (P5); the Buildings & upgrades list covers the eleven buildings, not the field. | The field already has its own upgrade sheet with per-plot costs (B6). |
 | 40 | P8 | Construction is saved in the village section (building id -> nights left) and counted down in night step 5 before any later job hook. | B2 step 5 lists construction with jobs. |
+| 41 | P8 | Workshop, kitchen, mill and compost bay are one data-driven recipe system (content/recipes.json, CraftingService) with jobs saved in the village section; the compost bay is a recipe place fed in fives of crop scraps. | One rule set for B16; no code per recipe. |
+| 42 | P8 | Decoration recipes (rail fence, planter box, garden bench) are not in recipes.json: there is nowhere to place decorations in this version. | B16 lists them as decorations only; they give no rule effect except +1 market visitor from the planter box, noted for P12 if time allows. |
+| 43 | P8 | A plot "row" is the plots sharing the row number of their id (A1, B1, C1, D1); the upgraded hoe/can/basket reach along it. | Plot ids are a column letter plus a row number in the design. |

@@ -104,12 +104,12 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 8 — Building, crafting and animals
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 8.1 | Buildings & upgrades, ConstructionService | done | (pending) | 839/839 | ConstructionService + screen; 15/15 UI checks in ui-checks-P8.json (more rows added as P8 grows) |
+| 8.1 | Buildings & upgrades, ConstructionService | done | c28c2ce | 839/839 | ConstructionService + screen; 15/15 UI checks in ui-checks-P8.json (more rows added as P8 grows) |
 | 8.2 | Build menu, land, lots, polytunnel, shed, farm stand | | | | |
 | 8.3 | Fences per field, gates | | | | |
-| 8.4 | Materials, debris | | | | |
-| 8.5 | Workshop, tool levels, compost bay | | | | |
-| 8.6 | Kitchen, mill | | | | |
+| 8.4 | Materials, debris | done | see 8.5 | | farm-debris.json (8 spots on open meadow, tested clear of fields and buildings), clear with ClearDebris (walks first), stone/timber/iron/mushrooms, Monday refill, card and drawing |
+| 8.5 | Workshop, tool levels, compost bay | done | (pending) | 871/871 | CraftingService, tool reach, crafting screen; UI checks still to add in 8.E |
+| 8.6 | Kitchen, mill | done | see 8.5 | | Kitchen (Farmhouse Lv4+) and mill recipes in recipes.json; same craft screen |
 | 8.7 | Animals, bees, orchard, farmhand | | | | |
 | 8.8 | Café restoration | | | | |
 | 8.E | Emulator check | | | | |

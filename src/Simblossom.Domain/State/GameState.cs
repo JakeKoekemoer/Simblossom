@@ -102,6 +102,12 @@ public sealed class GameState
     /// <summary>Upgrades being built: building id → nights left (Appendix B17). One at a time per building.</summary>
     public Dictionary<string, int> Constructing { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>Debris spots cleared this week (they refill on Monday morning).</summary>
+    public HashSet<string> ClearedDebris { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Overnight jobs: workshop work, the compost bay and the mill (Appendix B16).</summary>
+    public List<Job> Jobs { get; } = [];
+
     /// <summary>Free-form flags and counters for story and one-off facts (kept in the save).</summary>
     public Dictionary<string, int> Flags { get; } = new(StringComparer.Ordinal);
 
@@ -151,4 +157,12 @@ public sealed class GameState
             foreach (var p in f.Plots)
                 yield return (f, p);
     }
+}
+
+/// <summary>A recipe being made overnight. The product's quality is fixed when the work begins.</summary>
+public sealed class Job
+{
+    public required string Recipe { get; init; }
+    public int NightsLeft { get; set; }
+    public Quality Quality { get; init; } = Quality.Standard;
 }

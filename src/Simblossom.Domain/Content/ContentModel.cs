@@ -235,6 +235,21 @@ public sealed record BuildingDef(string Id, string Name, string Kind, IReadOnlyL
     public BuildingLevelDef? Next(int level) => level >= Levels.Count ? null : Levels[level];
 }
 
+/// <summary>One recipe or job (content/recipes.json, Appendix B16).</summary>
+public sealed record RecipeDef(
+    string Id,
+    string Place,
+    string Name,
+    string Text,
+    int MinLevel,
+    IReadOnlyDictionary<string, int> Needs,
+    int Nights = 0,
+    int Coins = 0,
+    int MinChapter = 0,
+    string? Item = null,
+    int Quantity = 1,
+    string? Effect = null);
+
 /// <summary>Satchel and storage sizes (content/items.json "inventory", Appendix B15).</summary>
 public sealed record InventoryRules(
     IReadOnlyList<int> SatchelSpaces,
@@ -258,6 +273,10 @@ public sealed record GameContent
     public required FriendshipRules Friendship { get; init; }
     public required IReadOnlyDictionary<string, ResidentDef> Residents { get; init; }
     public required IReadOnlyDictionary<string, BuildingDef> Buildings { get; init; }
+    public required IReadOnlyDictionary<string, RecipeDef> Recipes { get; init; }
+
+    public RecipeDef Recipe(string id) =>
+        Recipes.TryGetValue(id, out var r) ? r : throw new KeyNotFoundException($"Unknown recipe '{id}'.");
 
     public BuildingDef Building(string id) =>
         Buildings.TryGetValue(id, out var b) ? b : throw new KeyNotFoundException($"Unknown building '{id}'.");

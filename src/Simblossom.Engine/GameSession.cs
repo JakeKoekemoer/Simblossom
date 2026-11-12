@@ -166,13 +166,15 @@ public sealed partial class GameSession
         // Not next to the plot yet: walk there first, then do the job on arrival (SPEC §3.5).
         if (TryWalkFirst(TargetId.ForPlot(plotId), new UseTool(plotId), out var walking)) return walking;
 
-        return State.Tools.Selected switch
+        var result = State.Tools.Selected switch
         {
             ToolKind.Hoe => plot.State == PlotState.Overgrown ? DoClear(plotId) : CommandResult.Refused("There is nothing here for the hoe. Use the plot card to dig a crop up."),
             ToolKind.Seeds => DoPlant(plotId, null),
             ToolKind.WateringCan => DoWater(plotId),
             _ => DoHarvest(plotId),
         };
+        if (result.Ok) ApplyToolReach(plotId);
+        return result;
     }
 
     // ---- plots ----

@@ -29,6 +29,9 @@ public sealed partial class GameSession
         SetStallPrice c => DoSetStallPrice(c.Price),
         OpenStall => DoOpenStall(),
         UpgradeBuilding c => DoUpgrade(c.BuildingId),
+        Craft c => DoCraft(c.RecipeId),
+        FeedCompostBay => DoFeedBay(),
+        ClearDebris c => DoClearDebris(c.SpotId),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 

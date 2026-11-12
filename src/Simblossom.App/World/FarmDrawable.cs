@@ -19,6 +19,7 @@ public sealed class FarmDrawable : IDrawable
     public const float TileScale = 0.778f;
     public const float FarmerScale = 0.5f;
     public const float BenchScale = 0.62f;
+    public const float DebrisScale = 0.62f;
     private const float CullMargin = 64f;
     private const int MaxSprites = 256;
 
@@ -152,6 +153,11 @@ public sealed class FarmDrawable : IDrawable
             Add(SpriteKind.Building, _sprites.BuildingKey(building.Id, state.Level(building.Id)), building.Origin.X, building.Origin.Y, building.Scale, building.Origin.Y + 20);
         }
         if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, "props/bench", Layout.Bench.X, Layout.Bench.Y, BenchScale, Layout.Bench.Y);
+        foreach (var spot in Layout.Debris)
+        {
+            if (state.ClearedDebris.Contains(spot.Id) || !cull.Contains(spot.X, spot.Y)) continue;
+            Add(SpriteKind.Prop, spot.Kind switch { "rock" => "props/rock", "stump" => "props/stump", _ => "props/mushrooms" }, spot.X, spot.Y, DebrisScale, spot.Y);
+        }
         if (BuiltObjects is not null)
         {
             foreach (var (key, x, y, scale) in BuiltObjects())

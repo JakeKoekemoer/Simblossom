@@ -67,6 +67,9 @@ public sealed class FarmWorld
             grid.BlockRect(foot.X, foot.Y, foot.W, foot.H);
         }
 
+        foreach (var spot in Layout.Debris)
+            if (!state.ClearedDebris.Contains(spot.Id)) grid.BlockEllipse(spot.X, spot.Y, 10, 6);
+
         // The bench blocks its own cell; the farmer sits from the cell in front of it.
         grid.BlockEllipse(Layout.Bench.X, Layout.Bench.Y, 9, 5);
 
@@ -163,6 +166,11 @@ public sealed class FarmWorld
                 return Layout.Fields.TryGetValue(target.Key, out var field) ? new Vector2(field.Sign.X - 8, field.Sign.Y + 12) : null;
             case TargetId.Bench:
                 return new Vector2(Layout.Bench.X, Layout.Bench.Y + 10);
+            case TargetId.Debris:
+            {
+                var spot = Layout.Debris.FirstOrDefault(d => d.Id == target.Key);
+                return spot is null || state.ClearedDebris.Contains(spot.Id) ? null : new Vector2(spot.X, spot.Y + 14);
+            }
             case TargetId.OrderBox:
                 return new Vector2(Layout.OrderBox.X, Layout.OrderBox.Y + 12);
             default:
