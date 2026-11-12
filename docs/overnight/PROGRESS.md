@@ -164,7 +164,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.8 | Character creator redesign (12 Nov design) | done | 51e4e9a | 1091/1091 | New farm and Wardrobe to the 12 Nov design; 148 controls; P15 33/33 |
 | 13.9 | Practice farm: the tutorial split out of the game | done | e243489 | 1107/1107 | practice farm; 22 steps; P14 62/62; sweep rerun pending |
 | 13.10 | New soundtrack: written folk tunes, new instruments | done | debbf32 | 1119/1119 | written folk tunes, 12 new instruments; 35 audio tests; WAVs rendered for the owner |
-| 13.11 | Character voices: synthesised speech for all dialogue | done | (pending) | 1144/1144 | 24 speech and voice-engine tests added (60 audio in all); P16 24/24; voices switch and volume in Settings; sweep 174 rows, 0 failed; P7 and P8 now read through story scenes |
+| 13.11 | Character voices: synthesised speech for all dialogue | done | af8f60a | 1144/1144 | 24 speech and voice-engine tests added (60 audio in all); P16 24/24; voices switch and volume in Settings; sweep 174 rows, 0 failed; P7 and P8 now read through story scenes |
 
 ## Unfinished
 _None yet._
