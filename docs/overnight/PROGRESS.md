@@ -1,13 +1,15 @@
 # Simblossom — overnight progress
 
 ## Summary
-_Run in progress. Started 11 Nov 2026. This summary is rewritten at the end (P13.2)._
+_Run finished on 12 Nov 2026 (started 11 Nov 2026). Everything is on branch `development`; nothing was pushed and `live` is untouched._
 
-- **Done:** Phases 0 to 3 (tools, skeleton, SVG renderer and asset pipeline, domain rules).
-- **Not done:** Phases 4 to 13.
-- **Tests:** 513 passing.
-- **Top blockers:** computer use for the emulator window was not granted → adb only (BLOCKERS B1).
-
+- **Done:** Phases 0 to 13. The game plays from New farm through the intro, five chapters, both endings, credits and the post-game: farm, village, market, building, crafting, animals, story, audio, accessibility switches, back up and restore.
+- **Tests:** 1028 unit tests passing (Domain 519, Engine 245, Rendering 156, Infrastructure 85, Audio 23). UI: P5 49/49, P6 63/63, P7 51/51, P8 48/48, P9 42/42, P10 35/35, P11 15/15, P12 18/18 on the emulator, and the Phase 13 sweep over `tests/ui/controls.json`: 156 rows, 100 tapped and passed, 55 covered by the phase checks, 1 hidden by design (Language, English only), 0 failed. Results are in Appendix F section F6 (`docs/spec/F-morning-checklist.md`).
+- **Builds:** Debug and Release succeed; the Release APK (32.7 MB) asks for no INTERNET permission (`scripts/Check-Permissions.ps1`); only approved packages (`scripts/Check-Dependencies.ps1`).
+- **Not verified, for the morning:** real backup and restore through Android's share sheet and file picker, how the audio sounds, the commercial ending (engine tests only), Release performance on a real phone. Debug-build emulator measurements are in `docs/overnight/PERFORMANCE.md`.
+- **Known gaps:** rail fence, planter and bench decorations, fence gate art for levels 1 and 2, hedge bushes on bought land (see `docs/overnight/DECISIONS.md`).
+- **Top blockers:** B1: computer use for the emulator window was not granted, so all emulator checks used adb (`docs/BLOCKERS.md`). Nothing else is blocking.
+- **Start here in the morning:** `docs/spec/F-morning-checklist.md` (F6 has the sweep results and the by-hand list).
 Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/BLOCKERS.md`) · blank = not started.
 
 ## Phase 0 — Pre-flight and permissions
@@ -154,8 +156,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 13 — Full UI sweep, fixes and hand-over
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 13.1 | controls.json complete; Invoke-UiSweep; fixes | done | (pending) | 1028/1028 | 156 rows: 100 tapped, 55 covered by phase checks, 1 hidden (Language), 0 failed; results in docs/overnight/ui-sweep-results.json |
-| 13.2 | Appendix F §F6; PROGRESS summary | | | | |
+| 13.1 | controls.json complete; Invoke-UiSweep; fixes | done | 29b57df | 1028/1028 | 156 rows: 100 tapped, 55 covered by phase checks, 1 hidden (Language), 0 failed; results in docs/overnight/ui-sweep-results.json |
+| 13.2 | Appendix F §F6; PROGRESS summary | done | (pending) | 1028/1028 | F6 written with all 156 rows; summary at the top rewritten |
 | 13.3 | Final docs pass | | | | |
 
 ## Unfinished
