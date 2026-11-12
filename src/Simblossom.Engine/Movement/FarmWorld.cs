@@ -70,6 +70,14 @@ public sealed class FarmWorld
         foreach (var spot in Layout.Debris)
             if (!state.ClearedDebris.Contains(spot.Id)) grid.BlockEllipse(spot.X, spot.Y, 10, 6);
 
+        // Things built on lots (a hutch, a shed, a stand…) block the ground under them.
+        foreach (var lot in Layout.Lots)
+        {
+            if (!state.Notes.TryGetValue($"lot.{lot.Key}", out string? built)) continue;
+            var item = Layout.BuildMenu.FirstOrDefault(b => b.Key == built);
+            if (item is not null) grid.BlockEllipse(lot.Centre.X, lot.Centre.Y, item.W * 0.28f, item.H * 0.14f);
+        }
+
         // The bench blocks its own cell; the farmer sits from the cell in front of it.
         grid.BlockEllipse(Layout.Bench.X, Layout.Bench.Y, 9, 5);
 

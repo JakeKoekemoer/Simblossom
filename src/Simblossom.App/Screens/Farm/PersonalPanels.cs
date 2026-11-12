@@ -135,6 +135,12 @@ public sealed class PlotDetailsPanel : GameScreen
         {
             buttons.Children.Add(Ui.Button("plotdetails.harvest", "Harvest", () => Act(new HarvestPlot(_plotId)), plot.Status == PlotStatus.Ready ? ButtonKind.Main : ButtonKind.NotYet, fontSize: 13));
         }
+        if (plot.CropId is null && plot.Status != PlotStatus.Overgrown)
+        {
+            string? seed = session.State.Tools.SelectedSeed;
+            string seedName = seed is not null && session.Content.Crops.TryGetValue(seed, out var crop) ? crop.Name : "a seed";
+            buttons.Children.Add(Ui.Button("plotdetails.plant", $"Plant {seedName.ToLowerInvariant()}", () => Act(new PlantSeed(_plotId)), seed is not null ? ButtonKind.Main : ButtonKind.NotYet, fontSize: 13));
+        }
         if (plot.Status != PlotStatus.Overgrown)
         {
             buttons.Children.Add(Ui.Button("plotdetails.water", "Water", () => Act(new WaterPlot(_plotId)), plot.Water >= 100 ? ButtonKind.NotYet : ButtonKind.Option, fontSize: 13));

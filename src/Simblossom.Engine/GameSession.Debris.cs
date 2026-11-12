@@ -47,6 +47,7 @@ public sealed partial class GameSession
     /// <summary>Night step 10: on Monday morning the meadow grows new rocks, stumps and mushrooms.</summary>
     internal void RunMorningJobs(NightReport report)
     {
+        RunFarmhand(report);
         if (State.Date.Weekday != Weekday.Monday || State.ClearedDebris.Count == 0) return;
 
         State.ClearedDebris.Clear();

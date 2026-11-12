@@ -147,3 +147,37 @@ public sealed record WorkshopSnapshot(string Place, string Title, int Level, IRe
 public sealed record ClearDebris(string SpotId) : ICommand;
 
 public sealed record DebrisCleared(string SpotId) : IGameEvent;
+
+// Lots, land and the farm's animals (Phase 8)
+
+public sealed record BuyLand(string LotKey) : ICommand;
+
+public sealed record BuildOnLot(string LotKey, string ItemKey) : ICommand;
+
+public sealed record ClearLot(string LotKey) : ICommand;
+
+public sealed record CollectEggs : ICommand;
+
+public sealed record CollectHoney : ICommand;
+
+public sealed record CollectApples : ICommand;
+
+public sealed record StockStand(string ItemId, QualityLevel Quality, int Quantity) : ICommand;
+
+public sealed record TakeBackStand : ICommand;
+
+public sealed record LotBuilt(string LotKey, string ItemKey) : IGameEvent;
+
+public sealed record BuildOption(string Key, string Name, string Effect, int Cost, string? Reason);
+
+public sealed record LotSnapshot(string Key, string Name, string? Built, string? BuiltName, int RefundCoins, IReadOnlyList<BuildOption> Options, int Plots);
+
+// Café restoration (Phase 8)
+
+public sealed record GiveToCafe(string Item) : ICommand;
+
+public sealed record ReopenCafe : ICommand;
+
+public sealed record CafeBar(string Item, string Name, int Needed, int Given, int Have);
+
+public sealed record CafeSnapshot(bool Open, bool Unlocked, IReadOnlyList<CafeBar> Bars, bool AllFull, string Story);

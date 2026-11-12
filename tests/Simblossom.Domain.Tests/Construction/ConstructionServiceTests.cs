@@ -103,8 +103,6 @@ public class ConstructionServiceTests
     }
 
     [Theory]
-    [InlineData("cafe", 1, false)]
-    [InlineData("cafe", 2, true)]
     [InlineData("mill", 2, false)]
     [InlineData("mill", 3, true)]
     [InlineData("depot", 3, false)]

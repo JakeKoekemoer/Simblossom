@@ -507,12 +507,12 @@ public sealed partial class FarmScreen
                 break;
             case "greenhouse":
                 ShowCard("building", title, "Beds under cover grow any crop in any season.",
-                    ("farm.card.waterbeds", "Water beds", ButtonKind.Main, () => Go("waterbeds")),
+                    ("farm.card.waterbeds", "Open the beds", ButtonKind.Main, () => Go("greenhouse")),
                     ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:greenhouse")));
                 break;
             default:
                 ShowCard("building", title, "Visit every day: a hen that is fed lays an egg the next morning.",
-                    ("farm.card.eggs", "Collect eggs", ButtonKind.Main, () => Go("collecteggs")),
+                    ("farm.card.eggs", "Collect eggs", ButtonKind.Main, () => { Do(new CollectEggs()); CloseCards(); }),
                     ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:coop")));
                 break;
         }
@@ -525,18 +525,63 @@ public sealed partial class FarmScreen
         int plots = _game.Layout.Fields.TryGetValue(lotKey, out var field) ? field.Plots.Count : 0;
         bool forSale = lot.IsParcel && _session!.State.Flags.GetValueOrDefault($"lot.owned.{lotKey}") == 0;
 
+        string? built = _session!.BuiltOn(lotKey);
+        if (built is not null)
+        {
+            ShowBuiltLotCard(lotKey, built);
+            return;
+        }
+
         if (forSale)
         {
             int coins = _session!.State.Wallet.Coins;
-            string reason = coins >= lot.Price ? "Not for sale yet" : $"Need {lot.Price - coins} more";
+            bool open = _session.Chapter >= 2;
+            string reason = !open ? "Not for sale yet" : coins >= lot.Price ? $"Buy for {lot.Price}" : $"Need {lot.Price - coins} more";
             ShowCard("lot", lot.Name, $"Room for {plots} plots · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)} coins",
-                ("farm.card.buy", NavigateHandles("buyland") ? $"Buy for {lot.Price}" : reason, NavigateHandles("buyland") && coins >= lot.Price ? ButtonKind.Main : ButtonKind.NotYet,
-                    () => Go($"buyland:{lotKey}")));
+                ("farm.card.buy", reason, open && coins >= lot.Price ? ButtonKind.Main : ButtonKind.NotYet, () =>
+                {
+                    var result = Do(new BuyLand(lotKey));
+                    if (result.Ok) CloseCards();
+                }));
         }
         else
         {
             ShowCard("lot", lot.Name, $"An empty lot with room for {plots} plots or one building.",
                 ("farm.card.build", "Build here ›", ButtonKind.Main, () => Go($"build:{lotKey}")));
+        }
+    }
+
+    /// <summary>What is standing on a lot: its card says what it does and offers its job and "Clear lot".</summary>
+    private void ShowBuiltLotCard(string lotKey, string built)
+    {
+        var item = _game.Layout.BuildMenu.FirstOrDefault(b => b.Key == built);
+        string name = item?.Name ?? built;
+        var clear = ("farm.card.clearlot", "Clear lot", ButtonKind.Option, (Action)(() => Go($"build:{lotKey}")));
+        switch (built)
+        {
+            case "stand":
+                ShowCard("lot", name, $"Holds up to 8 items and sells 4 a night. {Simblossom.Domain.Construction.AnimalService.StandCount(_session!.State)} on the stand now.",
+                    ("farm.card.stock", "Stock the stand", ButtonKind.Main, () => Go("stand")), clear);
+                break;
+            case "hives":
+                ShowCard("lot", name, "Bees help nearby crops (+1 yield). A jar of honey every 4 nights.",
+                    ("farm.card.honey", "Collect honey", ButtonKind.Main, () => { Do(new CollectHoney()); CloseCards(); }), clear);
+                break;
+            case "orchard":
+                ShowCard("lot", name, "Five fruit trees. Apples in autumn.",
+                    ("farm.card.apples", "Pick apples", ButtonKind.Main, () => { Do(new CollectApples()); CloseCards(); }), clear);
+                break;
+            case "shed":
+                ShowCard("lot", name, "Holds 60 more items.",
+                    ("farm.card.storage", "Open storage", ButtonKind.Main, () => Go("storage")), clear);
+                break;
+            case "polytunnel":
+                ShowCard("lot", name, "Three sheltered beds. Grows in any weather.",
+                    ("farm.card.beds", "Open the beds", ButtonKind.Main, () => Go("greenhouse")), clear);
+                break;
+            default:
+                ShowCard("lot", name, item?.Effect ?? "", clear);
+                break;
         }
     }
 

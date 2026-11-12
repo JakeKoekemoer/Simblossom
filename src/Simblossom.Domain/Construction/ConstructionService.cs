@@ -62,6 +62,7 @@ public static class ConstructionService
         var next = def.Next(level);
         if (next is null) return ActionResult.Refused(BestLevel);
         if (chapter < next.MinChapter) return ActionResult.Refused($"This opens in Chapter {next.MinChapter}.");
+        if (def.Restoration && level == 1) return ActionResult.Refused("The café is restored piece by piece: use the café restoration screen.");
 
         var missing = Missing(next, state.Wallet, state.Inventory);
         if (missing.Count > 0) return ActionResult.Refused(MissingWords(missing, content));

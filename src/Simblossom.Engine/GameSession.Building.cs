@@ -25,6 +25,7 @@ public sealed partial class GameSession
             var def = Content.Building(id);
             int level = State.Level(id);
             Raise(new BuildingFinished(id, def.Level(level).Name, level));
+            if (id == Buildings.Greenhouse && State.Fields.ContainsKey(GreenhouseField)) SyncGreenhouse();
             report.ExtraRows.Add(new MorningRow("ui/icons/storage", $"{def.Name}: {def.Level(level).Name} is finished.", "upgrades"));
         }
     }

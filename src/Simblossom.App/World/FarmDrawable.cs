@@ -122,6 +122,7 @@ public sealed class FarmDrawable : IDrawable
         {
             if (!Intersects(cull, lot.Box)) continue;
             if (state.Fields.ContainsKey(lot.Key)) _sprites.DrawArt(canvas, camera, lot.Farmland);
+            else if (state.Notes.TryGetValue($"lot.{lot.Key}", out string? built) && BuiltArt(lot, built) is { } art) _sprites.DrawArt(canvas, camera, art);
             else if (state.Flags.GetValueOrDefault($"lot.built.{lot.Key}") == 0) DrawLotOutline(canvas, lot, forSale: lot.IsParcel && state.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0);
         }
 
@@ -316,6 +317,19 @@ public sealed class FarmDrawable : IDrawable
         canvas.FillColor = WetSoil;
         canvas.FillPath(UnitDiamond);
         canvas.RestoreState();
+    }
+
+    private readonly Dictionary<string, PlacedArt?> _builtArt = new(StringComparer.Ordinal);
+
+    /// <summary>The picture of a build-menu item standing on a lot, placed so its anchor sits on the lot centre.</summary>
+    private PlacedArt? BuiltArt(LotLayout lot, string itemKey)
+    {
+        string cacheKey = $"{lot.Key}:{itemKey}";
+        if (_builtArt.TryGetValue(cacheKey, out var cached)) return cached;
+        var item = Layout.BuildMenu.FirstOrDefault(b => b.Key == itemKey);
+        var art = item?.Asset is null ? null : new PlacedArt(item.Asset, new Box(lot.Centre.X - item.AnchorX, lot.Centre.Y - item.AnchorY, item.W, item.H));
+        _builtArt[cacheKey] = art;
+        return art;
     }
 
     private void DrawLotOutline(ICanvas canvas, LotLayout lot, bool forSale)

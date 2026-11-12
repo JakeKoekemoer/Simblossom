@@ -309,7 +309,7 @@ public sealed partial class GameSession
     /// <summary>Beehives arrive with the build menu (Phase 8); until then nothing is near one.</summary>
     internal Func<Plot, bool>? BeehiveCheck { get; set; }
 
-    private bool IsNearBeehive(Plot plot) => BeehiveCheck?.Invoke(plot) ?? false;
+    private bool IsNearBeehive(Plot plot) => BeehiveCheck?.Invoke(plot) ?? NearAHive(plot);
 
     // ---- inventory and store ----
 

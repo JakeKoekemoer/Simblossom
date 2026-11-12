@@ -1,5 +1,6 @@
 using Simblossom.Contracts;
 using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Construction;
 using Simblossom.Domain.Content;
 using Simblossom.Domain.Economy;
 using Simblossom.Domain.Farming;
@@ -32,6 +33,16 @@ public sealed partial class GameSession
         Craft c => DoCraft(c.RecipeId),
         FeedCompostBay => DoFeedBay(),
         ClearDebris c => DoClearDebris(c.SpotId),
+        BuyLand c => DoBuyLand(c.LotKey),
+        BuildOnLot c => DoBuildOnLot(c.LotKey, c.ItemKey),
+        ClearLot c => DoClearLot(c.LotKey),
+        CollectEggs => DoCollect(s => AnimalService.CollectEggs(s, Content)),
+        CollectHoney => DoCollect(AnimalService.CollectHoney),
+        CollectApples => DoCollect(AnimalService.CollectApples),
+        StockStand c => DoStock(c.ItemId, (Quality)c.Quality, c.Quantity),
+        TakeBackStand => DoTakeBackStand(),
+        GiveToCafe c => DoGiveToCafe(c.Item),
+        ReopenCafe => DoReopenCafe(),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 

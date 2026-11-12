@@ -167,12 +167,12 @@ public sealed class UpgradesScreen : GameScreen
         }
         else
         {
-            label = current.Id == "cafe" ? "Restore it at the café" : current.Kind == "farm" ? "Ask the shopkeeper" : "Help fund this upgrade";
-            kind = current.CanAfford ? ButtonKind.Main : ButtonKind.NotYet;
+            label = current.Id == "cafe" && current.Level == 1 ? "Restore it at the café" : current.Kind == "farm" ? "Ask the shopkeeper" : "Help fund this upgrade";
+            kind = current.CanAfford || (current.Id == "cafe" && current.Level == 1) ? ButtonKind.Main : ButtonKind.NotYet;
             string id = current.Id;
             tap = () =>
             {
-                if (id == "cafe" && Host.Knows("cafe")) { Host.Go("cafe"); return; }
+                if (id == "cafe" && current.Level == 1 && Host.Knows("cafe")) { Host.Go("cafe"); return; }
                 var result = session.Execute(new UpgradeBuilding(id));
                 if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
                 Refresh();

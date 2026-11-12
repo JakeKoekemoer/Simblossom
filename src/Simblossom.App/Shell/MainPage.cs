@@ -81,6 +81,10 @@ public sealed class MainPage : ContentPage
         _host.Register("upgrades", () => new UpgradesScreen(_host));
         _host.Register("workshop", () => new CraftScreen(_host, "workshop"));
         _host.Register("kitchen", () => new CraftScreen(_host, "kitchen"));
+        _host.Register("build", () => new BuildPanel(_host));
+        _host.Register("stand", () => new StandPanel(_host));
+        _host.Register("greenhouse", () => new GreenhousePanel(_host));
+        _host.Register("cafe", () => new CafeScreen(_host));
     }
 
     /// <summary>The Android back button: close the top panel, else go back a screen, else ask to quit (SPEC §3.5).</summary>

@@ -62,14 +62,22 @@ public static class NightRunner
         Step(report, "1 growth", () => Growth(session, report));
         Step(report, "2 water drain", () => WaterDrain(session, report));
         Step(report, "3 nibbling", () => Nibbling(session, report));
-        Step(report, "4 animals and trees", () => session.Night.AnimalsAndTrees?.Invoke(session, report));
+        Step(report, "4 animals and trees", () =>
+        {
+            session.RunAnimals(report);
+            session.Night.AnimalsAndTrees?.Invoke(session, report);
+        });
         Step(report, "5 jobs", () =>
         {
             session.RunConstruction(report);
             session.RunJobs(report);
             session.Night.Jobs?.Invoke(session, report);
         });
-        Step(report, "6 passive sales", () => session.Night.PassiveSales?.Invoke(session, report));
+        Step(report, "6 passive sales", () =>
+        {
+            session.RunPassiveSales(report);
+            session.Night.PassiveSales?.Invoke(session, report);
+        });
         Step(report, "7 story and orders", () => session.Night.StoryAndOrders?.Invoke(session, report));
         Step(report, "8 date", () => AdvanceDate(session, report));
         Step(report, "9 weather", () => Weather(session, report));

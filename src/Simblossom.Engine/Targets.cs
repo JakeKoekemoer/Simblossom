@@ -54,9 +54,13 @@ public static class TargetBuilder
         // Lots that have no field on them yet: empty home lots, and parcels (for sale or bought).
         foreach (var lot in layout.Lots.OrderBy(l => l.Centre.Y))
         {
-            if (state.Fields.ContainsKey(lot.Key) || state.Flags.GetValueOrDefault($"lot.built.{lot.Key}") != 0) continue;
+            if (state.Fields.ContainsKey(lot.Key)) continue;
             bool forSale = lot.IsParcel && state.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;
-            targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Lot, lot.Key), lot.Polygon, forSale ? $"{lot.Name} · for sale" : lot.Name));
+            string? built = state.Notes.GetValueOrDefault($"lot.{lot.Key}");
+            string label = built is not null
+                ? layout.BuildMenu.FirstOrDefault(b => b.Key == built)?.Name ?? lot.Name
+                : forSale ? $"{lot.Name} · for sale" : lot.Name;
+            targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Lot, lot.Key), lot.Polygon, label));
         }
 
         // Plots of every field that exists, back to front.

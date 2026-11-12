@@ -86,11 +86,13 @@ public class BuildingTests
     public void ChapterUnlocks_OpenTheStoryProjects()
     {
         var farm = RichFarm();
-        Assert.False(farm.Do(new UpgradeBuilding("cafe")).Ok);
+        Assert.False(farm.Do(new UpgradeBuilding("mill")).Ok);
 
         farm.State.Flags[GameSession.ChapterFlag] = 2;
+        Assert.False(farm.Do(new UpgradeBuilding("mill")).Ok);
+        farm.State.Flags[GameSession.ChapterFlag] = 3;
 
-        Assert.True(farm.Do(new UpgradeBuilding("cafe")).Ok);
+        Assert.True(farm.Do(new UpgradeBuilding("mill")).Ok);
     }
 
     [Fact]
@@ -101,5 +103,45 @@ public class BuildingTests
         a.Do(new UpgradeBuilding("coop"));
 
         Assert.NotEqual(NightRunner.Digest(a.State), NightRunner.Digest(b.State));
+    }
+}
+
+public class CafeEngineTests
+{
+    [Fact]
+    public void TheCafe_IsRestoredPieceByPiece_ThenReopens()
+    {
+        var farm = new Farm();
+        farm.State.Flags[GameSession.ChapterFlag] = 2;
+        farm.State.Wallet.Coins = 700;
+        farm.State.Inventory.Storage.Capacity = 500;
+        foreach (var (item, n) in new[] { ("timber", 40), ("stone", 20), ("paint", 6) })
+            InventoryService.Add(farm.State.Inventory, item, Quality.Standard, n);
+
+        Assert.False(farm.Session.BuildCafe().AllFull);
+        Assert.False(farm.Do(new ReopenCafe()).Ok);
+
+        foreach (string item in new[] { "timber", "stone", "paint", "coins" }) Assert.True(farm.Do(new GiveToCafe(item)).Ok);
+        Assert.Equal(100, farm.State.Wallet.Coins);
+        Assert.True(farm.Session.BuildCafe().AllFull);
+
+        Assert.True(farm.Do(new ReopenCafe()).Ok);
+        Assert.Equal(2, farm.State.Level("cafe"));
+        Assert.True(farm.Session.BuildCafe().Open);
+        Assert.Equal(("cafe", 2), (farm.Last<BuildingFinished>().BuildingId, farm.Last<BuildingFinished>().Level));
+    }
+
+    [Fact]
+    public void ProgressOnTheCafe_IsKeptInTheSave()
+    {
+        var farm = new Farm();
+        farm.State.Flags[GameSession.ChapterFlag] = 2;
+        farm.State.Wallet.Coins = 300;
+        farm.Do(new GiveToCafe("coins"));
+
+        var needs = farm.Session.BuildCafe().Bars;
+
+        Assert.Equal(300, needs.Single(b => b.Item == "coins").Given);
+        Assert.Contains("cafe.give.coins", farm.State.Flags.Keys); // flags are part of every save
     }
 }
