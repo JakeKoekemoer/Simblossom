@@ -187,11 +187,14 @@ public sealed class ScreenHost : Grid
     public void ShowPendingScene()
     {
         var session = Game.Session;
-        if (session?.PendingScene is not { } id) return;
-        if (CurrentScreen is Title or "newfarm" or "morning" or "deletefarm" or "marketscene" or "") return;
+        if (session is null) return;
+        if (CurrentScreen is Title or "newfarm" or "morning" or "deletefarm" or "marketscene" or "intro" or "") return;
         if (_panels.Any(p => p.ScreenId == "scene")) return;
         if (!_factories.ContainsKey("scene")) return;
-        Go($"scene:{id}");
+
+        if (session.PendingScene is { } id) Go($"scene:{id}");
+        else if (session.FinalePromptDue && Knows("finale") && CurrentScreen != "finale") Go("finale"); // asks once by itself; the journal brings it back
+        else if (session.EndingScreenDue && Knows("ending") && CurrentScreen != "ending") Go("ending");
     }
 
     /// <summary>Tells the story a place opened: a scene for it may start (the store, a resident, the farm…).</summary>

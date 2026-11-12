@@ -39,6 +39,44 @@
         { "id": "c2c", "text": "Help reopen the café", "hint": "Give timber, paint and coins", "predicate": { "type": "BuildingLevel", "building": "cafe", "level": 2 }, "goTo": "cafe" },
         { "id": "c2d", "text": "Try the weekend market", "hint": "Stalls open Saturday and Sunday", "predicate": { "type": "MarketRun" }, "goTo": "marketstall" }
       ]
+    },
+    {
+      "number": 3, "id": "ch3", "label": "Chapter 3", "title": "More Than One Farm",
+      "blurb": "Your farm is becoming useful to other people.",
+      "endScene": "ch3_end",
+      "morningNote": "You've noticed the slips come from many hands but one plan.",
+      "objectives": [
+        { "id": "c3a", "text": "Meet the neighbouring grower", "hint": "They're at the market square this weekend", "predicate": { "type": "OpenChat", "resident": "neighbouring_grower" }, "goTo": "map" },
+        { "id": "c3b", "text": "Try compost on three plots", "hint": "Tap a plot, then Details, then Compost", "predicate": { "type": "CompostUses", "count": 3 }, "goTo": "farm" },
+        { "id": "c3c", "text": "Help restock the store", "hint": "Buildings & upgrades, General store", "predicate": { "type": "BuildingLevel", "building": "store", "level": 2 }, "goTo": "upgrades:store" },
+        { "id": "c3d", "text": "Sell a neighbour's goods at market", "hint": "The supplier board is at the store counter", "predicate": { "type": "SupplierGoodSold" }, "goTo": "counter" },
+        { "id": "c3e", "text": "Help restore the mill", "hint": "Buildings & upgrades, Mill", "predicate": { "type": "BuildingLevel", "building": "mill", "level": 2 }, "goTo": "upgrades:mill" },
+        { "id": "c3f", "text": "Fill three pooled order slips", "hint": "Journal, then Order slips", "predicate": { "type": "RecurringSlipsDelivered", "count": 3 }, "goTo": "journal:slips" },
+        { "id": "c3g", "text": "Run a stall with six different items", "hint": "Market stall (needs the Awning stall, Lv 2)", "predicate": { "type": "MarketRun", "count": 6 }, "goTo": "marketstall" }
+      ]
+    },
+    {
+      "number": 4, "id": "ch4", "label": "Chapter 4", "title": "The Supply Line",
+      "blurb": "Security is on offer. The terms look familiar.",
+      "endScene": "ch4_end",
+      "objectives": [
+        { "id": "c4a", "text": "Talk to the delivery driver about the depot", "hint": "Bus stop, Saturdays", "predicate": { "type": "SceneSeen", "id": "ch4_depot" }, "goTo": "resident:delivery_driver" },
+        { "id": "c4b", "text": "Restore the depot's delivery area", "hint": "Buildings & upgrades, Co-op depot", "predicate": { "type": "BuildingLevel", "building": "depot", "level": 2 }, "goTo": "upgrades:depot" },
+        { "id": "c4c", "text": "Make room for more stock", "hint": "Upgrade storage", "predicate": { "type": "BuildingLevel", "building": "shed", "level": 3 }, "goTo": "upgrades:shed" },
+        { "id": "c4d", "text": "Fill the big order (slip #20) without emptying your stall", "hint": "Pack slip #20, and run a market with 4 or more items", "predicate": { "type": "AllOf", "all": [ { "type": "DeliverSlip", "id": "20" }, { "type": "MarketRun", "count": 4 } ] }, "goTo": "journal:slips" },
+        { "id": "c4e", "text": "Read the distributor's offer", "hint": "It came in the order box", "predicate": { "type": "Flag", "name": "contract.seen" }, "goTo": "contract" },
+        { "id": "c4f", "text": "Ask three neighbours what they think", "hint": "Chat to residents", "predicate": { "type": "OpinionsHeard", "count": 3 }, "goTo": "map" }
+      ]
+    },
+    {
+      "number": 5, "id": "ch5", "label": "Chapter 5", "title": "The Other Side of the Ledger",
+      "blurb": "Every slip had a hand behind it.",
+      "endScene": "ch5_end",
+      "objectives": [
+        { "id": "c5a", "text": "Lay out all your order slips", "hint": "Journal, Order slips, Lay them out", "predicate": { "type": "SceneSeen", "id": "ch5_reveal" }, "goTo": "journal:slips" },
+        { "id": "c5b", "text": "Go to the meeting at the depot", "hint": "Village map, Co-op depot", "predicate": { "type": "SceneSeen", "id": "ch5_meeting" }, "goTo": "map:depot" },
+        { "id": "c5c", "text": "Prepare the biggest market yet", "hint": "Eight different items on the stall (needs the Double stall, Lv 3)", "predicate": { "type": "MarketRun", "count": 8 }, "goTo": "marketstall" }
+      ]
     }
   ]
 }

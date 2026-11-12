@@ -42,6 +42,11 @@ public sealed partial class GameSession
         CollectApples => DoCollect(AnimalService.CollectApples),
         StockStand c => DoStock(c.ItemId, (Quality)c.Quality, c.Quantity),
         TakeBackStand => DoTakeBackStand(),
+        BuySupplier c => DoBuySupplier(c.ItemId, c.Quantity),
+        OpenContract => DoOpenContract(),
+        ChooseEnding c => DoChooseEnding(c.Ending),
+        FinaleSeen => DoFinaleSeen(),
+        EndingSeen => DoEndingSeen(),
         GiveToCafe c => DoGiveToCafe(c.Item),
         ReopenCafe => DoReopenCafe(),
         FinishScene c => DoFinishScene(c.SceneId),
@@ -61,7 +66,7 @@ public sealed partial class GameSession
         if (!Content.Residents.TryGetValue(residentId, out var resident)) return CommandResult.Refused("There's nobody by that name here.");
 
         var state = State.Resident(residentId);
-        var outcome = FriendshipService.Chat(state, resident, State.Date, Chapter, Content);
+        var outcome = FriendshipService.Chat(state, resident, State.Date, ChatChapter, Content);
         ApplyThankYou(outcome.ThankYou);
         if (outcome.PointsGained > 0) Raise(new FriendshipChanged(residentId, FriendshipService.Hearts(state, Content), outcome.PointsGained));
         RequestAutosave("chat");
@@ -76,7 +81,7 @@ public sealed partial class GameSession
         var state = State.Resident(residentId);
         if (FriendshipService.IsBirthday(resident, State.Date) && state.LastGiftWeek == FriendshipService.WeekIndex(State.Date) && state.LastChatDay == State.Date.DayIndex)
             return resident.BirthdayLine;
-        var lines = FriendshipService.LinesFor(resident, Chapter);
+        var lines = FriendshipService.LinesFor(resident, ChatChapter);
         int index = Math.Clamp(state.LineIndex - 1, 0, lines.Count - 1);
         return lines[index];
     }
@@ -198,6 +203,7 @@ public sealed partial class GameSession
         if (MarketOpenedToday) return CommandResult.Refused("You've already opened the stall today.");
         if (State.StallStacks.Count == 0) return CommandResult.Refused("Put something on the stall first.");
 
+        bool big = BigMarketToday;
         var input = new MarketInput(
             State.StallStacks.ToList(),
             State.StallPrice,
@@ -207,7 +213,8 @@ public sealed partial class GameSession
             BusLevel: State.Level(Buildings.Bus),
             RegularHearts: State.Residents.TryGetValue("market_regular", out var regular) ? FriendshipService.Hearts(regular, Content) : 0,
             FarmhouseLevel: State.Level(Buildings.Farmhouse),
-            CafeOpen: State.Level(Buildings.Cafe) >= 2);
+            CafeOpen: State.Level(Buildings.Cafe) >= 2,
+            VisitorPercent: big ? 150 : 100);
 
         var outcome = MarketSimulator.Run(input, Content, State.Rng.Get(RngStreams.Market));
 
@@ -240,10 +247,14 @@ public sealed partial class GameSession
             wentBack);
 
         Stats.Bump(State, Stats.MarketRuns);
+        Stats.Bump(State, Stats.MarketRunsChapter);
         int distinct = stacks.Where((x, i) => outcome.Lines[i].Offered > 0).Select(x => x.ItemId).Distinct().Count();
         Stats.Max(State, Stats.MarketDistinct, distinct);
+        Stats.Max(State, Stats.MarketDistinctChapter, distinct);
         Stats.Max(State, Stats.StallDistinct, distinct);
         Raise(new MarketOpened(report));
+        if (outcome.Lines.Any(l => l.Sold > 0 && l.ItemId.StartsWith("neighbour_", StringComparison.Ordinal))) Stats.Bump(State, Stats.Supplier);
+        if (big) AfterBigMarket();
         Raise(new CoinsChanged(State.Wallet.Coins));
         RequestAutosave("market");
         return CommandResult.Done;

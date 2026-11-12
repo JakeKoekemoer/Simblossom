@@ -141,6 +141,9 @@ public sealed class ConversationScreen : GameScreen
         bool gifted = info?.GiftedThisWeek ?? false;
         _choices.Children.Add(Ui.Button("talk.gift", gifted ? "Gift given this week" : "Give a gift ›", OpenGifts, gifted ? ButtonKind.NotYet : ButtonKind.Option));
 
+        if (session.Chapter >= 4 && session.Scene($"ch4_op_{_residentId}") is not null)
+            _choices.Children.Add(Ui.Button("talk.opinion", "What do you make of the offer?", () => Host.Go($"scene:ch4_op_{_residentId}"), ButtonKind.Option, fontSize: 13));
+
         if (_isStore)
         {
             var sellable = session.Snapshot.Inventory.Satchel.Concat(session.Snapshot.Inventory.Storage)

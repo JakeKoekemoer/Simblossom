@@ -14,7 +14,8 @@ public sealed record PredicateDef(
     string? Id = null,
     string? Name = null,
     int Amount = 0,
-    string? Target = null);
+    string? Target = null,
+    IReadOnlyList<PredicateDef>? All = null);
 
 /// <summary>Something that happens when a scene, choice or objective finishes.</summary>
 public sealed record EffectDef(string Type, string? Item = null, int Amount = 0, string? Resident = null, string? Name = null, int Value = 1);

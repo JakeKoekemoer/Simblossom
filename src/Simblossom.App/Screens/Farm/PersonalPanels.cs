@@ -21,7 +21,9 @@ public static class ItemArt
             "wicker" => "ui/icons/basket",
             "paint" or "fence_panel" => "props/picket_fence",
             "apple" => "props/apple_tree",
-            "honey" => "props/bee_skep",
+            "honey" or "neighbour_honey" => "props/bee_skep",
+            "neighbour_eggs" or "egg" or "duck_egg" => "props/chicken_hutch",
+            "neighbour_flowers" => "props/flower_bed",
             "flower_bundle" => "props/flower_bed",
             _ => "ui/icons/satchel",
         };

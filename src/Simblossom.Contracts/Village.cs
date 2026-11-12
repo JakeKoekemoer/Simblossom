@@ -242,3 +242,24 @@ public sealed record SlipRow(
 public sealed record SlipsSnapshot(IReadOnlyList<SlipRow> Waiting, int Delivered);
 
 public sealed record SlipDelivered(int SlipId, int Coins, string? Clue) : IGameEvent;
+
+// Chapters 3 to 5, the finale and the endings (Phase 10)
+
+/// <summary>Buy a neighbour's goods at the supplier board (Appendix B18).</summary>
+public sealed record BuySupplier(string ItemId, int Quantity) : ICommand;
+
+public sealed record SupplierRow(string ItemId, string Name, int Price, int MarketPrice, int Left);
+
+public sealed record SupplierSnapshot(bool Open, int WeeklyLimit, IReadOnlyList<SupplierRow> Goods);
+
+/// <summary>The distributor's offer was read (Chapter 4).</summary>
+public sealed record OpenContract : ICommand;
+
+/// <summary>The finale choice: "commercial" or "coop".</summary>
+public sealed record ChooseEnding(string Ending) : ICommand;
+
+/// <summary>The finale screen was shown (it asks only once by itself; the journal can bring it back).</summary>
+public sealed record FinaleSeen : ICommand;
+
+/// <summary>The ending screen was shown.</summary>
+public sealed record EndingSeen : ICommand;

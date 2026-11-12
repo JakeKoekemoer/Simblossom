@@ -123,17 +123,17 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 9.4 | Order slips, order box, Deliver screen | done | see 9.E | | SlipService (story + weekly slips, packing, rewards, friendship), Deliver screen |
 | 9.5 | Intro storybook | done | see 9.E | | Five code-drawn pages, Next, Skip, replay from the journal |
 | 9.6 | Prologue, Chapters 1-2 content | done | see 9.E | | story/*.json plays on the emulator from New farm through the Prologue, the store scene, the lease and slip #13; slip #14, the hen and the café scene are covered by engine tests |
-| 9.E | Emulator check: Prologue to Chapter 2 | done | (pending) | 973/973 | 42/42 in ui-checks-P9.json; looked at intro, letter, journal, deliver |
+| 9.E | Emulator check: Prologue to Chapter 2 | done | 0d97695 | 973/973 | 42/42 in ui-checks-P9.json; looked at intro, letter, journal, deliver |
 
 ## Phase 10 — Chapters 3–5, finale, endings, post-game
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 10.1 | Chapter 3 | | | | |
-| 10.2 | Chapter 4 | | | | |
-| 10.3 | Chapter 5 + finale | | | | |
-| 10.4 | Endings, credits, post-game | | | | |
-| 10.5 | Everyday lines, birthdays, thank-yous | | | | |
-| 10.E | Emulator check: each chapter, both endings | | | | |
+| 10.1 | Chapter 3 | done | see 10.E | | Seven objectives, grower scene, supplier board (6 of each a week, restock Monday), mill scene, pooled weekly slips with the clue notes, chapter-relative counters |
+| 10.2 | Chapter 4 | done | see 10.E | | Depot scene, slip #20, contract screen (no accept button), seven opinion lines, AllOf objective |
+| 10.3 | Chapter 5 + finale | done | see 10.E | | Lay them out (reveal with clue recap), depot meeting, big market (visitors x1.5), coordinated delivery, finale choice screen with Not yet |
+| 10.4 | Endings, credits, post-game | done | see 10.E | | Both ending scenes and screen, credits (also in the menu), distributor collection and bigger co-op orders |
+| 10.5 | Everyday lines, birthdays, thank-yous | done | see 10.E | | 3 lines x 7 residents x chapters 3, 4, 5 and post-game (story/lines.json); birthdays and thank-yous were already in residents.json |
+| 10.E | Emulator check: each chapter, both endings | done | (pending) | 997/997 | 35/35 in ui-checks-P10.json |
 
 ## Phase 11 — Audio
 | Step | What | Status | Commit | Tests | Notes |

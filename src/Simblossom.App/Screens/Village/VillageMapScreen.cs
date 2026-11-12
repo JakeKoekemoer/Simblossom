@@ -24,7 +24,7 @@ public sealed class VillageMapScreen : GameScreen
         new("store", "General store", "Seeds and supplies, and the shopkeeper's news.", "store", "Go to the store", null),
         new("market", "Market square", "Set up your weekend stall.", "marketstall", "Go to market", null),
         new("bus", "Bus stop", "Saturday visitors arrive here once the bus stop is built. It opens when you build it in Buildings & upgrades.", null, "OK", "bus"),
-        new("mill", "Mill", "Grinds your harvest into flour once the mill is built. It opens when you build it in Buildings & upgrades.", null, "OK", "mill"),
+        new("mill", "Mill", "Grinds corn into flour (and, later, bread). It opens when you restore it in Buildings & upgrades.", "workshop:mill", "Go to the mill", "mill"),
         new("depot", "Co-op depot", "Neighbours' goods and bigger orders, once the depot is built. It opens when you build it in Buildings & upgrades.", null, "OK", "depot"),
     ];
 
@@ -248,7 +248,24 @@ public sealed class VillageMapScreen : GameScreen
         }
 
         string? screen = closed ? null : info.Screen;
-        var go = Ui.Button("map.card.go", closed ? "OK" : info.GoLabel, () =>
+        string goLabel = closed ? "OK" : info.GoLabel;
+        if (!closed && info.Id == "depot")
+        {
+            // The depot: the Chapter 5 meeting, otherwise just a look.
+            if (session.Chapter == 5 && !Simblossom.Domain.Story.StoryService.Seen(session.State, "ch5_meeting"))
+            {
+                screen = "scene:ch5_meeting";
+                goLabel = "Go to the meeting";
+                blurb.Text = "The neighbours are waiting at the depot. They have something to tell you.";
+            }
+            else
+            {
+                screen = null;
+                goLabel = "OK";
+                blurb.Text = "The depot is open. The village's orders go out from here.";
+            }
+        }
+        var go = Ui.Button("map.card.go", goLabel, () =>
         {
             if (screen is null) { _card.IsVisible = false; Host.Report(); }
             else Host.Go(screen);

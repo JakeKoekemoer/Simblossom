@@ -39,6 +39,7 @@ public static class ContentLoader
         var residents = Read(source, "residents.json", ContentJson.Default.ResidentsFile, problems);
         var buildings = Read(source, "buildings.json", ContentJson.Default.BuildingsFile, problems);
         var recipes = Read(source, "recipes.json", ContentJson.Default.RecipesFile, problems);
+        var lines = ReadOptional(source, "story/lines.json", ContentJson.Default.LinesFile, problems);
         var chapters = Read(source, "story/chapters.json", ContentJson.Default.ChaptersFile, problems);
         var scenes = Read(source, "story/scenes.json", ContentJson.Default.ScenesFile, problems);
         var slips = Read(source, "story/slips.json", ContentJson.Default.SlipsFile, problems);
@@ -90,7 +91,7 @@ public static class ContentLoader
             Inventory = items.Inventory!,
             Market = market.Market!,
             Friendship = residents!.Friendship!,
-            Residents = ToMap(residents.Residents!, r => r.Id, "residents.json", "resident", problems),
+            Residents = ToMap(MergeLines(residents.Residents!, lines?.Lines), r => r.Id, "residents.json", "resident", problems),
             Buildings = ToMap(buildings!.Buildings!, b => b.Id, "buildings.json", "building", problems),
             Recipes = ToMap(recipes!.Recipes!, r => r.Id, "recipes.json", "recipe", problems),
             Story = new Domain.Story.StoryContent(chapters!.Chapters!.OrderBy(c => c.Number).ToList(), ToMap(scenes!.Scenes!, x => x.Id, "story/scenes.json", "scene", problems), slips!.Slips!.OrderBy(x => x.Id).ToList()),
@@ -122,6 +123,27 @@ public static class ContentLoader
             problems.Add($"{name}: not valid JSON for this file{where}: {FirstLine(e.Message)}");
             return null;
         }
+    }
+
+    /// <summary>Like Read, but a missing file is fine (the lines of later chapters are optional).</summary>
+    private static T? ReadOptional<T>(IContentSource source, string name, System.Text.Json.Serialization.Metadata.JsonTypeInfo<T> type, List<string> problems)
+        where T : class
+    {
+        using var probe = source.Open(name);
+        return probe is null ? null : Read(source, name, type, problems);
+    }
+
+    /// <summary>Adds the everyday lines of later chapters to the residents (a resident's own lines win when both name a chapter).</summary>
+    private static IReadOnlyList<ResidentDef> MergeLines(IReadOnlyList<ResidentDef> residents, IReadOnlyDictionary<string, IReadOnlyDictionary<string, IReadOnlyList<string>>>? extra)
+    {
+        if (extra is null) return residents;
+        return residents.Select(r =>
+        {
+            if (!extra.TryGetValue(r.Id, out var more)) return r;
+            var merged = new Dictionary<string, IReadOnlyList<string>>(r.Lines, StringComparer.Ordinal);
+            foreach (var (chapter, text) in more) merged.TryAdd(chapter, text);
+            return r with { Lines = merged };
+        }).ToList();
     }
 
     private static void Require(object? value, string file, string property, List<string> problems)
@@ -165,6 +187,8 @@ public sealed record BuildingsFile(IReadOnlyList<BuildingDef>? Buildings);
 
 public sealed record RecipesFile(IReadOnlyList<RecipeDef>? Recipes);
 
+public sealed record LinesFile(IReadOnlyDictionary<string, IReadOnlyDictionary<string, IReadOnlyList<string>>>? Lines);
+
 public sealed record ChaptersFile(IReadOnlyList<Domain.Story.ChapterDef>? Chapters);
 
 public sealed record ScenesFile(IReadOnlyList<Domain.Story.SceneDef>? Scenes);
@@ -187,6 +211,7 @@ public sealed record SlipsFile(IReadOnlyList<Domain.Story.SlipDef>? Slips);
 [JsonSerializable(typeof(ResidentsFile))]
 [JsonSerializable(typeof(BuildingsFile))]
 [JsonSerializable(typeof(RecipesFile))]
+[JsonSerializable(typeof(LinesFile))]
 [JsonSerializable(typeof(ChaptersFile))]
 [JsonSerializable(typeof(ScenesFile))]
 [JsonSerializable(typeof(SlipsFile))]

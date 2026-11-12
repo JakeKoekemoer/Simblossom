@@ -13,6 +13,8 @@ public static class Stats
     public const string Harvest = "stat.harvest", Sold = "stat.sold", Recurring = "stat.recurring", Lease = "stat.lease";
     public const string MarketRuns = "stat.marketruns", MarketDistinct = "stat.marketdistinct", Compost = "stat.compost";
     public const string Supplier = "stat.supplier", Opinions = "stat.opinions", StallDistinct = "stat.stalldistinct";
+    public const string RecurringBase = "stat.recurring.base";
+    public const string MarketRunsChapter = "stat.marketruns.chapter", MarketDistinctChapter = "stat.marketdistinct.chapter";
 
     public static string Arrived(string target) => $"stat.arrived.{target}";
 
@@ -36,7 +38,7 @@ public static class ObjectiveEvaluator
     [
         "ArriveAt", "ClearPlots", "PlantCount", "WaterCount", "DayEnded", "HarvestAny", "Harvest", "SellToStore", "OpenChat",
         "BuildingLevel", "DeliverSlip", "RecurringSlipsDelivered", "PayLease", "MarketRun", "CompostUses", "SupplierGoodSold",
-        "SceneSeen", "OpinionsHeard", "StallDistinctItems", "Flag",
+        "SceneSeen", "OpinionsHeard", "StallDistinctItems", "Flag", "AllOf",
     ];
 
     public static (int Current, int Target) Progress(GameState s, PredicateDef p)
@@ -57,9 +59,9 @@ public static class ObjectiveEvaluator
             case "OpenChat": return (Flag(Stats.Chat(p.Resident ?? "")) > 0 ? 1 : 0, 1);
             case "BuildingLevel": return (Math.Min(s.Level(p.Building ?? ""), p.Level), p.Level);
             case "DeliverSlip": return (int.TryParse(p.Id, out int slip) && Flag(Stats.SlipDelivered(slip)) > 0 ? 1 : 0, 1);
-            case "RecurringSlipsDelivered": return Counted(Stats.Recurring);
+            case "RecurringSlipsDelivered": return (Math.Min(Math.Max(0, Flag(Stats.Recurring) - Flag(Stats.RecurringBase)), p.Count), p.Count);
             case "PayLease": return (Math.Min(Flag(Stats.Lease), p.Amount), p.Amount);
-            case "MarketRun": return (Flag(Stats.MarketRuns) > 0 && Flag(Stats.MarketDistinct) >= p.Count ? 1 : 0, 1);
+            case "MarketRun": return (Flag(Stats.MarketRunsChapter) > 0 && Flag(Stats.MarketDistinctChapter) >= p.Count ? 1 : 0, 1);
             case "CompostUses": return Counted(Stats.Compost);
             case "SupplierGoodSold": return (Flag(Stats.Supplier) > 0 ? 1 : 0, 1);
             case "SceneSeen": return (StoryService.Seen(s, p.Id ?? "") ? 1 : 0, 1);
@@ -69,6 +71,12 @@ public static class ObjectiveEvaluator
             {
                 int need = Math.Max(1, p.Amount);
                 return (Math.Min(Flag(p.Name ?? ""), need), need);
+            }
+            case "AllOf":
+            {
+                var parts = p.All ?? [];
+                int done = parts.Count(c => IsDone(s, c));
+                return (done, Math.Max(1, parts.Count));
             }
             default: return (0, 1);
         }
@@ -199,6 +207,9 @@ public static class StoryService
                 if (chapter.MorningNote is not null) update.Notes.Add(chapter.MorningNote);
                 QueueTriggered(s, story, "afterChapter", chapter.Id, update);
                 s.Flags[ChapterFlag] = chapter.Number + 1;
+                s.Flags[Stats.RecurringBase] = s.Flags.GetValueOrDefault(Stats.Recurring); // "during this chapter" counts from here
+                s.Flags[Stats.MarketRunsChapter] = 0;
+                s.Flags[Stats.MarketDistinctChapter] = 0;
                 QueueTriggered(s, story, "chapterStart", story.Chapter(chapter.Number + 1)!.Id, update);
                 progressed = true;
             }
@@ -296,7 +307,8 @@ public static class StoryService
     /// <summary>Marks a scene seen and applies its own effects (choices apply theirs as they are picked).</summary>
     public static string? Finish(GameState s, GameContent content, SceneDef scene)
     {
+        bool already = Seen(s, scene.Id);
         MarkSeen(s, scene.Id);
-        return Apply(s, content, scene.Effects);
+        return already ? null : Apply(s, content, scene.Effects); // what a scene gives, it gives once
     }
 }

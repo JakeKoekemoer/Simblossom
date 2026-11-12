@@ -144,6 +144,11 @@ public sealed class JournalScreen : GameScreen
             _page.Children.Add(row);
         }
 
+        if (journal.CurrentChapter >= 4 && shown.Number == journal.CurrentChapter)
+            _page.Children.Add(Ui.Button("journal.offer", "Read the distributor's offer", () => Host.Go("contract"), ButtonKind.Option, fontSize: 13));
+        if (session.FinaleReady && shown.Number == 5)
+            _page.Children.Add(Ui.Button("journal.decision", "The decision", () => Host.Go("finale"), ButtonKind.Suggested, fontSize: 13));
+
         if (shown.Number == 0)
             _page.Children.Add(Ui.Button("journal.intro", "Read the beginning again", () => Host.Go("intro:replay"), ButtonKind.Option, fontSize: 13));
     }
@@ -153,6 +158,7 @@ public sealed class JournalScreen : GameScreen
     private void SlipsTab(GameSession session)
     {
         var slips = session.BuildSlips();
+        AddLayOut(session);
         if (slips.Waiting.Count == 0)
         {
             _left.Children.Add(Ui.Text("The order box is empty.", 13, Fonts.NunitoBold));
@@ -215,6 +221,19 @@ public sealed class JournalScreen : GameScreen
             Content = paper,
         };
         _page.Children.Add(sheet);
+    }
+
+    /// <summary>Chapter 5: "Lay them out" shows every delivered slip side by side, once slips #13, #14 and #20 are in.</summary>
+    private void AddLayOut(GameSession session)
+    {
+        if (session.Chapter < 5) return;
+        bool ready = new[] { 13, 14, 20 }.All(id => session.State.Flags.GetValueOrDefault(Simblossom.Domain.Story.Stats.SlipDelivered(id)) != 0);
+        var button = Ui.Button("journal.layout", "Lay them out ›", () =>
+        {
+            if (ready) Host.Go("scene:ch5_reveal");
+            else Host.Toast("Deliver slips #13, #14 and #20 first, then lay them all out.");
+        }, ready ? ButtonKind.Suggested : ButtonKind.NotYet, fontSize: 13);
+        _left.Children.Add(button);
     }
 
     // ---- Neighbours ----

@@ -9,6 +9,7 @@ namespace Simblossom.App.Screens.System;
 public sealed class MenuPanel : GameScreen
 {
     private readonly Label _subtitle;
+    private readonly UiButton _credits;
 
     public MenuPanel(ScreenHost host) : base("menu", host, isPanel: true)
     {
@@ -59,9 +60,12 @@ public sealed class MenuPanel : GameScreen
         footer.Add(Ui.Button("menu.resume", "Resume", () => Host.ClosePanel(), ButtonKind.Main), 0);
         footer.Add(Ui.Button("menu.savequit", "Save & quit", SaveAndQuit), 1);
 
+        _credits = Ui.Button("menu.credits", "Credits", () => { Host.ClosePanel(); Host.Go("credits"); }, ButtonKind.Option, fontSize: 13);
+        _credits.MinimumHeightRequest = 36;
+        _credits.IsVisible = false; // after an ending
         var note = Ui.Text("Your farm also saves every time you sleep.", 11, Fonts.NunitoSemiBold, Palette.MutedText);
         note.HorizontalTextAlignment = TextAlignment.Center;
-        Place(Ui.Panel("menu.panel", new VerticalStackLayout { Spacing = 10, Children = { header, grid, footer, note } }, padding: new Thickness(20, 14)), 218, 24, 480, 364);
+        Place(Ui.Panel("menu.panel", new VerticalStackLayout { Spacing = 8, Children = { header, grid, _credits, footer, note } }, padding: new Thickness(20, 14)), 218, 24, 480, 364);
     }
 
     public override void OnShown(string? argument)
@@ -70,6 +74,7 @@ public sealed class MenuPanel : GameScreen
         if (session is null) return;
         var date = session.State.Date;
         _subtitle.Text = $"{session.State.Player.FarmName} · {date.Season}, Day {date.Day}";
+        _credits.IsVisible = session.Ending != 0;
     }
 
     private void SaveAndQuit()

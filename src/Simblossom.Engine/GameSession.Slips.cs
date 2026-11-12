@@ -42,7 +42,7 @@ public sealed partial class GameSession
                 var resident = Content.Residents.GetValueOrDefault(address);
                 var lines = slip.Lines.Where(l => l.Address == address)
                     .Select(l => new SlipLineRow(l.Item, Content.Item(l.Item).Name, l.Quantity, State.Inventory.CountEverywhere(l.Item), address)).ToList();
-                addresses.Add(new SlipAddressRow(address, resident?.Name ?? address, resident?.Portrait ?? "", SlipService.IsPacked(State, slip.Id, address), lines));
+                addresses.Add(new SlipAddressRow(address, resident?.Name ?? (address == SlipService.Distributor ? "The distributor" : address), resident?.Portrait ?? "ui/icons/delivery", SlipService.IsPacked(State, slip.Id, address), lines));
             }
             int packed = addresses.Count(a => a.Packed);
             rows.Add(new SlipRow(slip.Id, $"Order slip #{slip.Id}", slip.Recurring, addresses, slip.Note, slip.Clue, slip.RewardCoins,

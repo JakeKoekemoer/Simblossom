@@ -104,6 +104,22 @@ public sealed class StoreCounterScreen : GameScreen
             }));
         }
 
+        // The supplier board (Chapter 3): neighbours' goods at wholesale, bought one at a time, to sell at your stall.
+        var supplier = session.BuildSupplier();
+        if (supplier.Open)
+        {
+            foreach (var good in supplier.Goods)
+            {
+                var g = good;
+                _shelf.Children.Add(ShelfTile($"counter.supplier.{g.ItemId}", g.Name, $"{g.Price} · {g.Left} left", ItemArt.Icon(g.ItemId), 0, () =>
+                {
+                    var result = session.Execute(new BuySupplier(g.ItemId, 1));
+                    if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
+                    Refresh();
+                }));
+            }
+        }
+
         foreach (var (key, count) in _basket.Where(p => p.Value > 0))
         {
             var entry = shelf.FirstOrDefault(s => (s.IsSeed ? "seed:" : "item:") + s.Id == key);

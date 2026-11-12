@@ -259,7 +259,7 @@ public class SlipServiceTests
         var s = NewState(3);
         s.BuildingLevels["cafe"] = 2;
         s.Date = GameDate.Start.AddDays(7);
-        for (int week = 0; week < 5; week++) SlipService.Night(s, Content, 3, Pcg32.Seeded((ulong)week, 1));
+        for (int week = 0; week < 9; week++) { SlipService.Night(s, Content, 3, Pcg32.Seeded((ulong)week, 1)); s.Date = s.Date.AddDays(7); }
 
         Assert.Equal(6, SlipService.Waiting(s).Count);
     }
@@ -279,5 +279,70 @@ public class SlipServiceTests
         Assert.Equal(before, after);
         Assert.Equal(3, after.Count);
         Assert.Contains(SlipService.ListNote, s.Notes.Keys);
+    }
+}
+
+public class PooledSlipTests
+{
+    private static readonly GameContent Content = TestContent.Real;
+
+    private static GameState NewState()
+    {
+        var state = new GameState
+        {
+            Seed = 1,
+            Rng = RngStreams.FromSeed(1),
+            Forecast = Forecast.Create(GameDate.Start, Content.Weather, Pcg32.Seeded(1, 1)),
+            Player = new PlayerState { Stamina = new Domain.Player.Stamina(100, 100) },
+            Inventory = new PlayerInventory(40, 500),
+            Wallet = new Wallet(0),
+        };
+        foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
+        state.BuildingLevels["cafe"] = 2;
+        state.Date = GameDate.Start.AddDays(7); // Sunday
+        return state;
+    }
+
+    [Fact]
+    public void FromChapterThree_TheVillagePoolsItsOrders_IntoOneSlipWithTwoToFourAddresses()
+    {
+        for (ulong seed = 0; seed < 40; seed++)
+        {
+            var s = NewState();
+            var arrived = SlipService.Night(s, Content, 3, Pcg32.Seeded(seed, 6));
+
+            var slip = arrived.Single();
+            Assert.InRange(slip.Addresses.Count, 2, 4);
+            Assert.True(slip.Recurring);
+            Assert.All(slip.Lines, l => Assert.InRange(l.Quantity, 2, 8));
+            Assert.All(slip.Addresses, a => Assert.Equal(30, slip.Friendship[a]));
+        }
+    }
+
+    [Fact]
+    public void ThePooledNotes_TurnWeekByWeek_AndAreTheCluesOfTheStory()
+    {
+        var notes = new List<string>();
+        for (int week = 0; week < 4; week++)
+        {
+            var s = NewState();
+            s.Date = GameDate.Start.AddDays(7 * (week + 1));
+            notes.Add(SlipService.Night(s, Content, 3, Pcg32.Seeded(1, 1)).Single().Note);
+        }
+
+        Assert.Equal(4, notes.Distinct().Count());
+        Assert.Contains(notes, n => n.Contains("consolidated order"));
+        Assert.Contains(notes, n => n.Contains("Two potatoes"));
+    }
+
+    [Fact]
+    public void BeforeChapterThree_SlipsStayPerBuyer()
+    {
+        var s = NewState();
+
+        var arrived = SlipService.Night(s, Content, 2, Pcg32.Seeded(1, 1));
+
+        Assert.Equal(3, arrived.Count);
+        Assert.All(arrived, a => Assert.Single(a.Addresses));
     }
 }

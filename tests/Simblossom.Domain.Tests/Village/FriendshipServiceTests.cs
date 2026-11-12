@@ -69,8 +69,8 @@ public class FriendshipServiceTests
         var grower = Content.Resident("neighbouring_grower");
 
         Assert.Equal(grower.Lines["ch3"], FriendshipService.LinesFor(grower, 3));
-        Assert.Equal(grower.Lines["ch3"], FriendshipService.LinesFor(grower, 5)); // nothing newer yet: the latest earlier chapter
-        Assert.Equal(Shopkeeper.Lines["ch1"], FriendshipService.LinesFor(Shopkeeper, 2));
+        Assert.Equal(grower.Lines["ch3"], FriendshipService.LinesFor(grower, 2)); // nothing earlier: the first lines they have
+        Assert.Equal(Shopkeeper.Lines["ch1"], FriendshipService.LinesFor(Shopkeeper, 2)); // chapter 2 has none yet: the latest earlier chapter
     }
 
     [Fact]

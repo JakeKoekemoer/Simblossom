@@ -97,6 +97,10 @@ public static class StoryValidator
             case "PayLease": Need(p.Amount > 0, "an amount above 0"); break;
             case "SceneSeen": Need(p.Id is not null && story.Scene(p.Id) is not null, "the id of a scene"); break;
             case "Flag": Need(!string.IsNullOrEmpty(p.Name), "a flag name"); break;
+            case "AllOf":
+                Need(p.All is { Count: > 0 }, "at least one part");
+                foreach (var part in p.All ?? []) ValidatePredicate(content, story, part, where + " (part)", errors);
+                break;
         }
     }
 

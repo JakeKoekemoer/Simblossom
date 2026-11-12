@@ -21,6 +21,20 @@
       "rewardCoins": 210,
       "friendship": { "cafe_owner": 30, "school_cook": 30, "care_worker": 30 },
       "arrives": { "on": "chapterStart", "id": "ch2" }
+    },
+    {
+      "id": 20,
+      "lines": [
+        { "item": "lettuce", "quantity": 8, "address": "cafe_owner" },
+        { "item": "potato", "quantity": 10, "address": "school_cook" },
+        { "item": "carrot", "quantity": 4, "address": "school_cook" },
+        { "item": "sunflower", "quantity": 4, "address": "care_worker" },
+        { "item": "egg", "quantity": 4, "address": "shopkeeper" }
+      ],
+      "note": "Signed by five different people. One of them is the delivery driver.",
+      "rewardCoins": 560,
+      "friendship": { "cafe_owner": 30, "school_cook": 30, "care_worker": 30, "shopkeeper": 30 },
+      "arrives": { "on": "afterObjective", "id": "c4b" }
     }
   ]
 }

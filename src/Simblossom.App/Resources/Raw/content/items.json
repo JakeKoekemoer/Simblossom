@@ -12,6 +12,9 @@
     { "id": "honey",          "name": "Honey",           "kind": "Gathered", "wholesale": 30,  "market": 36,  "category": "Preserves" },
     { "id": "apple",          "name": "Apple",           "kind": "Gathered", "wholesale": 12,  "market": 14,  "category": "Fruit" },
     { "id": "mushrooms",      "name": "Wild mushrooms",  "kind": "Gathered", "wholesale": 10,  "market": 12,  "category": "Vegetables" },
+    { "id": "neighbour_honey",   "name": "Neighbour's honey",       "kind": "Gathered", "wholesale": 24, "market": 36, "category": "Preserves" },
+    { "id": "neighbour_eggs",    "name": "Neighbour's eggs (six)",  "kind": "Gathered", "wholesale": 45, "market": 60, "category": "Vegetables" },
+    { "id": "neighbour_flowers", "name": "Neighbour's cut flowers", "kind": "Gathered", "wholesale": 20, "market": 30, "category": "Flowers" },
 
     { "id": "jam_strawberry", "name": "Strawberry jam",  "kind": "Crafted",  "wholesale": 90,  "market": 110, "category": "Preserves" },
     { "id": "jam_blueberry",  "name": "Blueberry jam",   "kind": "Crafted",  "wholesale": 90,  "market": 110, "category": "Preserves" },

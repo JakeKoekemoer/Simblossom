@@ -130,13 +130,36 @@ public static class SlipService
 
         if (s.Date.Weekday == Weekday.Sunday)
         {
-            foreach (var buyer in OpenBuyers(s, chapter))
+            if (chapter >= 3)
             {
-                if (waiting.Count >= WaitingCap) break; // unfilled ones wait; new weekly ones skip
-                var slip = Roll(s, content, buyer, orders);
-                if (slip is null) continue;
-                waiting.Add(slip);
-                arrived.Add(slip);
+                // From Chapter 3 the village pools its orders: one larger slip a week with 2 to 4 addresses.
+                // After the commercial ending the village orders every other week and the distributor sends a collection;
+                // after the cooperative ending the weekly co-op order is twice the size.
+                int ending = s.Flags.GetValueOrDefault("ending");
+                int week = s.Date.DayIndex / 7;
+                bool villageWeek = ending != 1 || week % 2 == 0;
+                var pooled = villageWeek && waiting.Count < WaitingCap ? RollPooled(s, content, OpenBuyers(s, chapter), orders, ending == 2 ? 2 : 1) : null;
+                if (pooled is not null)
+                {
+                    waiting.Add(pooled);
+                    arrived.Add(pooled);
+                }
+                if (ending == 1 && waiting.Count < WaitingCap && RollCollection(s, content, orders) is { } collection)
+                {
+                    waiting.Add(collection);
+                    arrived.Add(collection);
+                }
+            }
+            else
+            {
+                foreach (var buyer in OpenBuyers(s, chapter))
+                {
+                    if (waiting.Count >= WaitingCap) break; // unfilled ones wait; new weekly ones skip
+                    var slip = Roll(s, content, buyer, orders);
+                    if (slip is null) continue;
+                    waiting.Add(slip);
+                    arrived.Add(slip);
+                }
             }
             if (s.Level(Buildings.Store) >= 4 && waiting.Count < WaitingCap)
             {
@@ -166,6 +189,39 @@ public static class SlipService
 
     private static readonly string[] Fallback = ["lettuce", "potato", "carrot"];
 
+    /// <summary>The notes a pooled slip carries, in turn: the clues that all the orders come from many hands but one plan.</summary>
+    public static readonly IReadOnlyList<string> PooledNotes =
+    [
+        "Same paper again. Someone's ruled the columns by hand.",
+        "One line is crossed out and rewritten in a different pen: '12 carrots' became '14 carrots (growing boys)'.",
+        "Some of these quantities are tiny. Two potatoes? For a business?",
+        "The delivery note says 'consolidated order, thank you for your patience'.",
+    ];
+
+    /// <summary>One slip with 2 to 4 addresses (the open buyers), a line or two each, on identical paper.</summary>
+    public static SlipInstance? RollPooled(GameState s, GameContent content, IReadOnlyList<string> buyers, Pcg32 rng, int scale = 1)
+    {
+        if (buyers.Count == 0) return null;
+        int count = Math.Min(buyers.Count, 2 + rng.NextInt(3));
+        var chosen = buyers.OrderBy(_ => rng.NextInt(1000)).Take(count).ToList();
+
+        var lines = new List<SlipLineDef>();
+        foreach (string buyer in chosen)
+        {
+            var pool = content.Residents[buyer].Likes.Where(i => content.Items.TryGetValue(i, out var d) && d.Kind is ItemKind.Produce or ItemKind.Gathered).ToList();
+            if (pool.Count == 0) pool = [.. Fallback];
+            lines.Add(new SlipLineDef(pool[rng.NextInt(pool.Count)], (2 + rng.NextInt(7)) * scale, buyer));
+        }
+
+        int id = Math.Max(30, s.Flags.GetValueOrDefault(NextRecurringId, 30));
+        id = Math.Max(id, Waiting(s).Select(w => w.Id).DefaultIfEmpty(0).Max() + 1);
+        s.Flags[NextRecurringId] = id + 1;
+
+        string note = PooledNotes[(s.Date.DayIndex / 7) % PooledNotes.Count];
+        var friendship = chosen.ToDictionary(b => b, _ => content.Friendship.Delivery);
+        return new SlipInstance(id, true, lines, note, null, Reward(s, content, lines), friendship);
+    }
+
     /// <summary>A weekly slip rolled from the buyer's likes: 4 to 10 items on one or two lines.</summary>
     public static SlipInstance? Roll(GameState s, GameContent content, string buyer, Pcg32 rng)
     {
@@ -188,7 +244,7 @@ public static class SlipService
             left -= qty;
         }
 
-        int id = Math.Max(20, s.Flags.GetValueOrDefault(NextRecurringId, 20));
+        int id = Math.Max(30, s.Flags.GetValueOrDefault(NextRecurringId, 30));
         id = Math.Max(id, Waiting(s).Select(w => w.Id).DefaultIfEmpty(0).Max() + 1);
         s.Flags[NextRecurringId] = id + 1;
 
@@ -196,6 +252,36 @@ public static class SlipService
         return new SlipInstance(id, true, defs, $"A weekly order for {resident.Name.ToLowerInvariant()}.", null, reward,
             new Dictionary<string, int> { [buyer] = content.Friendship.Delivery });
     }
+
+    /// <summary>The distributor's weekly collection after the commercial ending: 20 to 40 of what you grow most, wholesale +20%, no penalty if unfilled.</summary>
+    public static SlipInstance? RollCollection(GameState s, GameContent content, Pcg32 rng)
+    {
+        var crops = content.Crops.Keys
+            .Select(id => (Id: id, Harvested: s.Flags.GetValueOrDefault(Stats.HarvestOf(id))))
+            .OrderByDescending(x => x.Harvested).ThenBy(x => x.Id, StringComparer.Ordinal).Take(3).ToList();
+        if (crops.Count == 0) return null;
+
+        int total = 20 + rng.NextInt(21);
+        var lines = new List<SlipLineDef>();
+        int left = total;
+        for (int i = 0; i < crops.Count; i++)
+        {
+            int qty = i == crops.Count - 1 ? left : Math.Max(1, left / (crops.Count - i + 1));
+            lines.Add(new SlipLineDef(crops[i].Id, qty, Distributor));
+            left -= qty;
+        }
+
+        int id = Math.Max(30, s.Flags.GetValueOrDefault(NextRecurringId, 30));
+        id = Math.Max(id, Waiting(s).Select(w => w.Id).DefaultIfEmpty(0).Max() + 1);
+        s.Flags[NextRecurringId] = id + 1;
+
+        long sum = 0;
+        foreach (var l in lines) sum += (long)content.Item(l.Item).Wholesale * l.Quantity;
+        return new SlipInstance(id, true, lines, "The distributor's weekly collection. No penalty if it goes unfilled.", null,
+            PricingService.RoundDivide(sum * 120, 100), new Dictionary<string, int>());
+    }
+
+    public const string Distributor = "distributor";
 
     /// <summary>Σ(wholesale × quantity) × 1.4, and ×1.2 more with the Co-op depot at level 3 (B19). Whole coins.</summary>
     public static int Reward(GameState s, GameContent content, IReadOnlyList<SlipLineDef> lines)

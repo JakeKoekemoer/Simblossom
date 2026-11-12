@@ -112,10 +112,10 @@ public class StoryTests
         Assert.True(ObjectiveEvaluator.IsDone(s, lease));
 
         var market = new PredicateDef("MarketRun", Count: 3);
-        s.Flags[Stats.MarketRuns] = 1;
-        s.Flags[Stats.MarketDistinct] = 2;
+        s.Flags[Stats.MarketRunsChapter] = 1;
+        s.Flags[Stats.MarketDistinctChapter] = 2;
         Assert.False(ObjectiveEvaluator.IsDone(s, market));
-        s.Flags[Stats.MarketDistinct] = 3;
+        s.Flags[Stats.MarketDistinctChapter] = 3;
         Assert.True(ObjectiveEvaluator.IsDone(s, market));
 
         Assert.False(ObjectiveEvaluator.IsDone(s, new PredicateDef("SceneSeen", Id: "p1_cottage")));
@@ -139,7 +139,7 @@ public class StoryTests
 
         Assert.All(ObjectiveEvaluator.KnownTypes, t => Assert.True(ObjectiveEvaluator.Progress(s, new PredicateDef(t, Count: 1, Amount: 1, Level: 2)).Target >= 1));
         Assert.False(ObjectiveEvaluator.IsDone(s, new PredicateDef("Nonsense")));
-        Assert.Equal(20, ObjectiveEvaluator.KnownTypes.Count);
+        Assert.Equal(21, ObjectiveEvaluator.KnownTypes.Count);
     }
 
     // ---- the runner ----
@@ -345,14 +345,15 @@ public class StoryTests
     // ---- the content itself ----
 
     [Fact]
-    public void TheStoryFiles_AreValid_AndHaveTheFirstThreeChapters()
+    public void TheStoryFiles_AreValid_AndHaveAllSixChapters()
     {
         Assert.Empty(StoryValidator.Validate(Content));
-        Assert.Equal(["prologue", "ch1", "ch2"], Content.Story.Chapters.Select(c => c.Id));
+        Assert.Equal(["prologue", "ch1", "ch2", "ch3", "ch4", "ch5"], Content.Story.Chapters.Select(c => c.Id));
+        Assert.Equal([7, 6, 3], [Content.Story.Chapter(3)!.Objectives.Count, Content.Story.Chapter(4)!.Objectives.Count, Content.Story.Chapter(5)!.Objectives.Count]);
         Assert.Equal(5, Content.Story.Chapter(0)!.Objectives.Count);
         Assert.Equal(7, Content.Story.Chapter(1)!.Objectives.Count);
         Assert.Equal(4, Content.Story.Chapter(2)!.Objectives.Count);
-        Assert.Equal([13, 14], Content.Story.Slips.Select(x => x.Id));
+        Assert.Equal([13, 14, 20], Content.Story.Slips.Select(x => x.Id));
         Assert.Equal(180, Content.Story.Slip(13)!.RewardCoins);
         Assert.Equal(210, Content.Story.Slip(14)!.RewardCoins);
     }
@@ -458,5 +459,116 @@ public class StoryTextTests
                 foreach (string t in Flatten(c.Reply ?? [])) yield return t;
             }
         }
+    }
+}
+
+public class LateChapterTests
+{
+    private static readonly GameContent Content = TestContent.Real;
+
+    private static GameState NewState(int chapter)
+    {
+        var state = new GameState
+        {
+            Seed = 1,
+            Rng = Simblossom.Domain.Rng.RngStreams.FromSeed(1),
+            Forecast = Simblossom.Domain.Calendar.Forecast.Create(Simblossom.Domain.Calendar.GameDate.Start, Content.Weather, Simblossom.Domain.Rng.Pcg32.Seeded(1, 1)),
+            Player = new PlayerState { Stamina = new Simblossom.Domain.Player.Stamina(100, 100) },
+            Inventory = new Simblossom.Domain.Inventory.PlayerInventory(40, 500),
+            Wallet = new Simblossom.Domain.Economy.Wallet(0),
+        };
+        foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
+        state.Flags[StoryService.ChapterFlag] = chapter;
+        return state;
+    }
+
+    [Fact]
+    public void AllOf_NeedsEveryPart_AndShowsHowManyAreDone()
+    {
+        var s = NewState(4);
+        var p = new PredicateDef("AllOf", All: [new PredicateDef("DeliverSlip", Id: "20"), new PredicateDef("MarketRun", Count: 4)]);
+
+        Assert.Equal((0, 2), ObjectiveEvaluator.Progress(s, p));
+        s.Flags[Stats.SlipDelivered(20)] = 1;
+        Assert.Equal((1, 2), ObjectiveEvaluator.Progress(s, p));
+        Assert.False(ObjectiveEvaluator.IsDone(s, p));
+        s.Flags[Stats.MarketRunsChapter] = 1;
+        s.Flags[Stats.MarketDistinctChapter] = 4;
+        Assert.True(ObjectiveEvaluator.IsDone(s, p));
+    }
+
+    [Fact]
+    public void RecurringSlips_CountFromTheStartOfTheChapter()
+    {
+        var s = NewState(3);
+        s.Flags[Stats.Recurring] = 5;
+        s.Flags[Stats.RecurringBase] = 4;
+        var p = new PredicateDef("RecurringSlipsDelivered", Count: 3);
+
+        Assert.Equal((1, 3), ObjectiveEvaluator.Progress(s, p));
+    }
+
+    [Fact]
+    public void MarketRuns_CountWithinTheChapter_AndResetWhenAChapterOpens()
+    {
+        var s = NewState(2);
+        s.Flags[Stats.MarketRunsChapter] = 2;
+        s.Flags[Stats.MarketDistinctChapter] = 6;
+        Assert.True(ObjectiveEvaluator.IsDone(s, new PredicateDef("MarketRun", Count: 6)));
+
+        // Finish chapter two: everything it asked for is done.
+        s.BuildingLevels["cafe"] = 2;
+        s.Flags[Stats.SlipDelivered(14)] = 1;
+        s.Flags[Stats.Sold] = 6;
+        s.Flags[Stats.SoldOf("lettuce")] = 6;
+        StoryService.Evaluate(s, Content);
+
+        Assert.Equal(3, StoryService.Chapter(s));
+        Assert.Equal(0, s.Flags[Stats.MarketRunsChapter]);
+        Assert.False(ObjectiveEvaluator.IsDone(s, new PredicateDef("MarketRun", Count: 6)));
+    }
+
+    [Fact]
+    public void ASceneGivesItsEffectsOnce_EvenWhenReadAgain()
+    {
+        var s = NewState(4);
+        var scene = Content.Story.Scene("ch4_op_shopkeeper")!;
+
+        Assert.Null(StoryService.Finish(s, Content, scene));
+        Assert.Equal(1, s.Flags[Stats.Opinions]);
+        StoryService.Finish(s, Content, scene);
+
+        Assert.Equal(1, s.Flags[Stats.Opinions]);
+    }
+
+    [Fact]
+    public void ChapterFour_AsksSevenResidentsOpinions_AndThreeIsEnough()
+    {
+        var s = NewState(4);
+        s.Flags[Stats.Opinions] = 3;
+
+        StoryService.Evaluate(s, Content);
+
+        Assert.True(StoryService.IsDone(s, "c4f"));
+        Assert.Equal(7, Content.Story.Scenes.Keys.Count(k => k.StartsWith("ch4_op_", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void TheFinale_Chain_RunsFromChapterFive_ToTheBigMarketFlag()
+    {
+        var s = NewState(5);
+        StoryService.MarkSeen(s, "ch5_reveal");
+        StoryService.MarkSeen(s, "ch5_meeting");
+        s.Flags[Stats.MarketRunsChapter] = 1;
+        s.Flags[Stats.MarketDistinctChapter] = 8;
+
+        var update = StoryService.Evaluate(s, Content);
+
+        Assert.Equal(["ch5"], update.ChaptersCompleted.Select(c => c.Id));
+        Assert.Equal(1, s.Flags[StoryService.EndedFlag]);
+        Assert.Contains("ch5_end", StoryService.Pending(s));
+
+        StoryService.Finish(s, Content, Content.Story.Scene("ch5_end")!);
+        Assert.Equal(1, s.Flags["finale.bigmarket"]);
     }
 }
