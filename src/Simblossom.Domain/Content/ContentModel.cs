@@ -166,6 +166,53 @@ public sealed record PricingRules(
     };
 }
 
+/// <summary>The market day numbers (content/market.json "market", Appendix B10). Factors are percentages.</summary>
+public sealed record MarketRules(
+    int BaseVisitors,
+    int AttemptsPerVisitor,
+    int PurchaseChancePerMille,
+    int LowPriceFactor,
+    int FairPriceFactor,
+    int HighPriceFactor,
+    int PreferredBonus,
+    int RainPercent,
+    int SunnyPercent,
+    int VarietyPercent,
+    int VarietyItems,
+    int RainProofStallLevel,
+    int LingerBonus,
+    int RegularPerHeart,
+    int GuestsBonus,
+    int GuestsFarmhouseLevel,
+    int CafeBonus,
+    int BusLevel2Saturday,
+    int BusLevel3BothDays,
+    int BusLevel4Sunday,
+    int BusLevel5BothDays,
+    IReadOnlyList<int> StallSpaces);
+
+/// <summary>Friendship numbers (content/residents.json "friendship", Appendix B20).</summary>
+public sealed record FriendshipRules(int PointsPerHeart, int MaxPoints, int Chat, int LikedGift, int OtherGift, int Delivery, int BirthdayGiftMultiplier);
+
+/// <summary>A thank-you gift at 3 or 5 hearts: an item (or coins when Item is "coins").</summary>
+public sealed record ThankYou(int Hearts, string Item, int Quantity, string Line);
+
+/// <summary>One resident (content/residents.json, Appendix C1). Residents are named by role.</summary>
+public sealed record ResidentDef(
+    string Id,
+    string Name,
+    string About,
+    string Portrait,
+    IReadOnlyList<string> Likes,
+    Calendar.Season BirthdaySeason,
+    int BirthdayDay,
+    int FromChapter,
+    IReadOnlyDictionary<Calendar.Weekday, string> Schedule,
+    string Where,
+    IReadOnlyDictionary<string, IReadOnlyList<string>> Lines,
+    string BirthdayLine,
+    IReadOnlyList<ThankYou> ThankYous);
+
 /// <summary>Satchel and storage sizes (content/items.json "inventory", Appendix B15).</summary>
 public sealed record InventoryRules(
     IReadOnlyList<int> SatchelSpaces,
@@ -185,6 +232,12 @@ public sealed record GameContent
     public required StaminaRules Stamina { get; init; }
     public required PricingRules Pricing { get; init; }
     public required InventoryRules Inventory { get; init; }
+    public required MarketRules Market { get; init; }
+    public required FriendshipRules Friendship { get; init; }
+    public required IReadOnlyDictionary<string, ResidentDef> Residents { get; init; }
+
+    public ResidentDef Resident(string id) =>
+        Residents.TryGetValue(id, out var r) ? r : throw new KeyNotFoundException($"Unknown resident '{id}'.");
 
     public CropDef Crop(string id) =>
         Crops.TryGetValue(id, out var crop) ? crop : throw new KeyNotFoundException($"Unknown crop '{id}'.");

@@ -89,7 +89,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 6.3 | End of day, Morning summary, Calendar | done | (same commit as 6.E) | 719/719 | Morning rows come from the night report; shortcuts to screens that don't exist yet say so |
 | 6.4 | Satchel, Tool shed storage, Plot details, Wardrobe | done | (same commit as 6.E) | 719/719 | "To market" and "Upgrade at workshop" lead to Phase 7/8 screens |
 | 6.5 | Menu, Settings | done | (same commit as 6.E) | 719/719 | All switches live. Language row hidden. Back up, Restore and Credits buttons lead to P12/P10 screens. Music and sound switches are stored; audio arrives in P11 |
-| 6.E | Emulator check: all rows of these screens | done | (pending) | 734/734 | 62/62 in ui-checks-P6.json; P5 re-run 49/49. Looked at title, new farm (both steps), calendar, plot details |
+| 6.E | Emulator check: all rows of these screens | done | 6a9da11 | 734/734 | 62/62 in ui-checks-P6.json; P5 re-run 49/49. Looked at title, new farm (both steps), calendar, plot details |
 
 ## Phase 7 — Village, store and market
 | Step | What | Status | Commit | Tests | Notes |
@@ -97,7 +97,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 7.1 | Village map | | | | |
 | 7.2 | General store | | | | |
 | 7.3 | Store counter | | | | |
-| 7.4 | Market stall, MarketSimulator, market scene, results | | | | |
+| 7.4 | Market stall, MarketSimulator, market scene, results | partial | (pending) | 792/792 | Domain rules + content only; engine state, village graph and screens still to do |
 | 7.5 | Resident chat, schedules, gifts, friendship | | | | |
 | 7.E | Emulator check: weekday sale, Saturday market | | | | |
 

@@ -1,0 +1,182 @@
+{
+  "_comment": "Appendix C1 and B20. Residents are named by role. schedule: weekday -> place on the village map (store, cafe, market, bus, mill, depot). lines: chapter id -> everyday lines, said in order, the last one repeating. Tokens: {player}, {farm}.",
+  "friendship": {
+    "pointsPerHeart": 100,
+    "maxPoints": 500,
+    "chat": 20,
+    "likedGift": 40,
+    "otherGift": 15,
+    "delivery": 30,
+    "birthdayGiftMultiplier": 2
+  },
+  "residents": [
+    {
+      "id": "shopkeeper",
+      "name": "Shopkeeper",
+      "about": "Runs the general store and hears everything first.",
+      "portrait": "portraits/shopkeeper",
+      "likes": ["lettuce", "carrot", "pickles"],
+      "birthdaySeason": "Summer",
+      "birthdayDay": 6,
+      "fromChapter": 0,
+      "where": "General store, every day",
+      "schedule": { "Sunday": "store", "Monday": "store", "Tuesday": "store", "Wednesday": "store", "Thursday": "store", "Friday": "store", "Saturday": "store" },
+      "lines": {
+        "ch1": [
+          "Rain's coming, my knee says. My knee's usually right.",
+          "People used to drive into town for greens. Some of them have stopped.",
+          "That roof of yours — I've got a ladder and opinions, whenever you're ready."
+        ]
+      },
+      "birthdayLine": "You remembered! Nobody remembers the shopkeeper's birthday. They remember their change.",
+      "thankYous": [
+        { "hearts": 3, "item": "compost", "quantity": 5, "line": "Here — compost, on the house. Your greens keep my shelf honest." },
+        { "hearts": 5, "item": "timber", "quantity": 20, "line": "Twenty lengths of timber out the back with your name on. Build something that lasts." }
+      ]
+    },
+    {
+      "id": "cafe_owner",
+      "name": "Café owner",
+      "about": "Waiting for the café to reopen. Bakes when nervous.",
+      "portrait": "portraits/cafe_owner",
+      "likes": ["lettuce", "strawberry", "jam_strawberry", "jam_blueberry"],
+      "birthdaySeason": "Spring",
+      "birthdayDay": 15,
+      "fromChapter": 0,
+      "where": "Outside the café; the market square on Sundays",
+      "schedule": { "Monday": "cafe", "Tuesday": "cafe", "Wednesday": "cafe", "Thursday": "cafe", "Friday": "cafe", "Saturday": "cafe", "Sunday": "market" },
+      "lines": {
+        "ch1": [
+          "I've baked three cakes this week and nobody to sell them to. Want one? Don't answer, take it.",
+          "When the café was open, this whole corner smelled of toast.",
+          "Patch the roof, paint the shutters, and I'll have the kettle on by Saturday."
+        ]
+      },
+      "birthdayLine": "A present? For me? I made my own cake this morning, which felt a bit sad until now.",
+      "thankYous": [
+        { "hearts": 3, "item": "jam_strawberry", "quantity": 2, "line": "Two jars of jam. I made too much. I always make too much." },
+        { "hearts": 5, "item": "coins", "quantity": 300, "line": "This is for the first year's lettuce. Don't argue with a woman holding a rolling pin." }
+      ]
+    },
+    {
+      "id": "school_cook",
+      "name": "School cook",
+      "about": "Feeds 60 children on a tight budget. Keeps lists.",
+      "portrait": "portraits/school_cook",
+      "likes": ["potato", "carrot", "bread"],
+      "birthdaySeason": "Autumn",
+      "birthdayDay": 20,
+      "fromChapter": 1,
+      "where": "General store on weekday mornings; the market square on Saturdays",
+      "schedule": { "Monday": "store", "Tuesday": "store", "Wednesday": "store", "Thursday": "store", "Friday": "store", "Saturday": "market" },
+      "lines": {
+        "ch1": [
+          "Sixty lunches, one budget, and a fridge that hums in B flat.",
+          "I write everything down. Habit from a job I didn't like much.",
+          "Your potatoes held up beautifully in the soup. Don't let it go to your head."
+        ]
+      },
+      "birthdayLine": "I've put it on the list: 'birthday, remembered by the farm'. Thank you.",
+      "thankYous": [
+        { "hearts": 3, "item": "egg", "quantity": 6, "line": "Half a dozen eggs from the school hens' cousins. Fair's fair." },
+        { "hearts": 5, "item": "flour", "quantity": 2, "line": "Two bags of flour. I counted them twice." }
+      ]
+    },
+    {
+      "id": "care_worker",
+      "name": "Care worker",
+      "about": "Brings flowers to the residents every Friday.",
+      "portrait": "portraits/care_worker",
+      "likes": ["sunflower", "flower_bundle", "honey"],
+      "birthdaySeason": "Winter",
+      "birthdayDay": 9,
+      "fromChapter": 2,
+      "where": "General store on Fridays; the market square on Sundays",
+      "schedule": { "Friday": "store", "Sunday": "market" },
+      "lines": {
+        "ch1": [
+          "Fridays are flower days. The residents count them.",
+          "One of them used to farm. He says your rows are crooked, which means he likes you.",
+          "Sunflowers make a room feel like it's facing somewhere."
+        ]
+      },
+      "birthdayLine": "Oh! The residents will want to hear about this. They'll want details.",
+      "thankYous": [
+        { "hearts": 3, "item": "flower_bundle", "quantity": 1, "line": "The residents tied this bundle for you. It took four of them and an argument." },
+        { "hearts": 5, "item": "paint", "quantity": 10, "line": "Ten tins of paint left over from the day room. Your shutters could use it." }
+      ]
+    },
+    {
+      "id": "delivery_driver",
+      "name": "Delivery driver",
+      "about": "Used to drive for the distributor that left town.",
+      "portrait": "portraits/delivery_driver",
+      "likes": ["egg", "bread", "apple"],
+      "birthdaySeason": "Summer",
+      "birthdayDay": 23,
+      "fromChapter": 2,
+      "where": "Bus stop on Saturdays",
+      "schedule": { "Saturday": "bus" },
+      "lines": {
+        "ch1": [
+          "Seven years I drove their vans. Then one Tuesday, no more depot.",
+          "The bus brings Saturday people. Saturday people buy strawberries.",
+          "If you ever need a hand with a cart, I know where the potholes are."
+        ]
+      },
+      "birthdayLine": "On time, too. That's the best present there is.",
+      "thankYous": [
+        { "hearts": 3, "item": "timber", "quantity": 10, "line": "Ten planks off an old pallet stack. Good timber, bad paint." },
+        { "hearts": 5, "item": "iron", "quantity": 6, "line": "Six iron bars from the depot's scrap. Better in your tools than under a tarpaulin." }
+      ]
+    },
+    {
+      "id": "neighbouring_grower",
+      "name": "Neighbouring grower",
+      "about": "Has land across the river and nobody to sell to.",
+      "portrait": "portraits/neighbouring_grower",
+      "likes": ["compost", "honey", "pumpkin"],
+      "birthdaySeason": "Autumn",
+      "birthdayDay": 4,
+      "fromChapter": 3,
+      "where": "Market square on Saturdays and Sundays",
+      "schedule": { "Saturday": "market", "Sunday": "market" },
+      "lines": {
+        "ch3": [
+          "Rotate. Lettuce, then roots, then something that flowers. The soil keeps score.",
+          "Across the river the frost comes a week early. Keeps me humble.",
+          "A full shed and an empty road. That was last year. This year there's you."
+        ]
+      },
+      "birthdayLine": "Nobody's given me anything since the river froze in '09. Well. Thank you.",
+      "thankYous": [
+        { "hearts": 3, "item": "compost", "quantity": 5, "line": "Five barrows of compost, well rotted. Don't waste it on lettuce." },
+        { "hearts": 5, "item": "seed:pumpkin", "quantity": 10, "line": "Ten of my own pumpkin seeds. They've won ribbons. Small ribbons." }
+      ]
+    },
+    {
+      "id": "market_regular",
+      "name": "Market regular",
+      "about": "A weekend market visitor with opinions.",
+      "portrait": "portraits/market_regular",
+      "likes": ["blueberry", "strawberry"],
+      "birthdaySeason": "Spring",
+      "birthdayDay": 26,
+      "fromChapter": 2,
+      "where": "Market square on market days",
+      "schedule": { "Saturday": "market", "Sunday": "market" },
+      "lines": {
+        "ch1": [
+          "Best berries in the square. Same again next week?",
+          "I come for the bread and stay for the gossip. There's no bread yet. Fix that.",
+          "Exceptional ones first, always. I can tell from here."
+        ]
+      },
+      "birthdayLine": "For me? I shall tell everyone. I was going to tell everyone anyway.",
+      "thankYous": [
+        { "hearts": 3, "item": "jam_strawberry", "quantity": 1, "line": "A jar of my sister's jam. Don't tell her it's better than the café's." },
+        { "hearts": 5, "item": "seed:blueberry", "quantity": 2, "line": "Two blueberry bushes from my own garden. Now you owe me berries for life." }
+      ]
+    }
+  ]
+}

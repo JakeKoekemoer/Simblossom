@@ -20,6 +20,8 @@ public static class ContentValidator
         ValidateStamina(content.Stamina, errors);
         ValidatePricing(content.Pricing, errors);
         ValidateInventory(content.Inventory, errors);
+        ValidateMarket(content.Market, errors);
+        ValidateResidents(content, errors);
 
         return errors;
     }
@@ -151,6 +153,53 @@ public static class ContentValidator
         if (!IsRising(inv.SatchelSpaces)) errors.Add($"{file}: inventory.satchelSpaces must rise with each level.");
         if (!IsRising(inv.StorageSpaces)) errors.Add($"{file}: inventory.storageSpaces must rise with each level.");
         if (inv.StorageShedBonus < 0 || inv.HarvestCratesBonus < 0) errors.Add($"{file}: inventory bonuses cannot be negative.");
+    }
+
+    private static void ValidateMarket(MarketRules m, List<string> errors)
+    {
+        const string file = "market.json";
+        if (m.BaseVisitors < 0 || m.AttemptsPerVisitor < 1) errors.Add($"{file}: market.baseVisitors cannot be negative and attemptsPerVisitor must be at least 1.");
+        if (m.PurchaseChancePerMille is < 0 or > 1000) errors.Add($"{file}: market.purchaseChancePerMille must be 0 to 1000 (is {m.PurchaseChancePerMille}).");
+        if (!(m.LowPriceFactor > m.FairPriceFactor && m.FairPriceFactor > m.HighPriceFactor)) errors.Add($"{file}: market price factors must fall: low > fair > high (cheaper sells better).");
+        if (m.StallSpaces.Count != 5) errors.Add($"{file}: market.stallSpaces needs one entry for each of the 5 stall levels (found {m.StallSpaces.Count}).");
+        for (int i = 0; i < m.StallSpaces.Count; i++)
+        {
+            if (m.StallSpaces[i] < 1 || (i > 0 && m.StallSpaces[i] < m.StallSpaces[i - 1])) errors.Add($"{file}: market.stallSpaces must be positive and never shrink with a higher level.");
+        }
+    }
+
+    private static readonly string[] Places = ["store", "cafe", "market", "bus", "mill", "depot", "workshop", "farm"];
+
+    private static void ValidateResidents(GameContent content, List<string> errors)
+    {
+        const string file = "residents.json";
+        var f = content.Friendship;
+        if (f.PointsPerHeart <= 0 || f.MaxPoints < f.PointsPerHeart) errors.Add($"{file}: friendship.pointsPerHeart must be above 0 and maxPoints at least one heart.");
+        if (f.Chat < 0 || f.LikedGift < f.OtherGift || f.OtherGift < 0 || f.Delivery < 0) errors.Add($"{file}: friendship gains cannot be negative, and a liked gift must be worth at least as much as any other.");
+        if (content.Residents.Count == 0) errors.Add($"{file}: no residents are defined.");
+
+        foreach (var (key, r) in content.Residents)
+        {
+            string where = $"{file}: resident '{key}'";
+            CheckId(r.Id, where, errors);
+            if (string.IsNullOrWhiteSpace(r.Name)) errors.Add($"{where}: name is empty.");
+            if (r.BirthdayDay is < 1 or > GameDate.DaysPerSeason) errors.Add($"{where}: birthdayDay must be 1 to {GameDate.DaysPerSeason} (is {r.BirthdayDay}).");
+            foreach (string like in r.Likes)
+                if (!content.Items.ContainsKey(like)) errors.Add($"{where}: likes an unknown item '{like}'.");
+            foreach (var (day, place) in r.Schedule)
+                if (!Places.Contains(place)) errors.Add($"{where}: is at an unknown place '{place}' on {day}.");
+            if (r.Lines.Count == 0 || r.Lines.Values.Any(l => l.Count == 0)) errors.Add($"{where}: needs at least one everyday line in every chapter listed.");
+            if (string.IsNullOrWhiteSpace(r.BirthdayLine)) errors.Add($"{where}: birthdayLine is empty.");
+            foreach (var thanks in r.ThankYous)
+            {
+                if (thanks.Hearts is not (3 or 5)) errors.Add($"{where}: a thank-you is at {thanks.Hearts} hearts; only 3 and 5 are used.");
+                if (thanks.Quantity <= 0) errors.Add($"{where}: a thank-you gives nothing.");
+                bool known = thanks.Item == "coins"
+                             || (thanks.Item.StartsWith("seed:", StringComparison.Ordinal) && content.Crops.ContainsKey(thanks.Item[5..]))
+                             || content.Items.ContainsKey(thanks.Item);
+                if (!known) errors.Add($"{where}: a thank-you gives an unknown item '{thanks.Item}'.");
+            }
+        }
     }
 
     private static bool IsRising(IReadOnlyList<int> values)
