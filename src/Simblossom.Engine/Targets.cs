@@ -51,8 +51,11 @@ public static class TargetBuilder
     {
         var targets = new List<WorldTarget>();
 
+        // The practice farm has no lots for sale and no debris to clear: just the field, the cottage and what the lessons need.
+        bool practice = PracticeFarm.IsPractice(state.Flags);
+
         // Lots that have no field on them yet: empty home lots, and parcels (for sale or bought).
-        foreach (var lot in layout.Lots.OrderBy(l => l.Centre.Y))
+        foreach (var lot in layout.Lots.OrderBy(l => l.Centre.Y).Where(_ => !practice))
         {
             if (state.Fields.ContainsKey(lot.Key)) continue;
             bool forSale = lot.IsParcel && state.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;
@@ -75,7 +78,7 @@ public static class TargetBuilder
             }
         }
 
-        foreach (var spot in layout.Debris.OrderBy(d => d.Y))
+        foreach (var spot in layout.Debris.OrderBy(d => d.Y).Where(_ => !practice))
         {
             if (state.ClearedDebris.Contains(spot.Id)) continue;
             targets.Add(WorldTarget.Rect(new TargetId(TargetId.Debris, spot.Id), Around(spot.X, spot.Y - 8, PropSize + 12, PropSize + 6), Domain.Construction.DebrisService.Name(spot.Kind)));

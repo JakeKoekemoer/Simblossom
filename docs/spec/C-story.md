@@ -35,7 +35,7 @@ Everyday lines (Chapters 1–2; write further chapters in the same voice, 3 per 
 
 ## C2. Intro storybook — "The Last Commute" (OWN C11, non-interactive)
 
-Shown once after **Begin** on New farm, before the farm loads. Five storybook pages; each page: a simple illustration drawn in code (Hedgerow Tales palette, ink outlines, no characters' faces), a Fraunces heading, 1–3 sentences in Nunito. Tap or "Next ›" turns the page; "Skip" (top right) goes straight to the farm. Can be replayed from the Journal (Story tab → "Read the beginning again"). Second-person narration avoids pronouns.
+Shown once, when the practice farm ends (finished or skipped), before the real farm loads. (Pressing **Begin** on New farm opens the practice farm first: see D3.) Five storybook pages; each page: a simple illustration drawn in code (Hedgerow Tales palette, ink outlines, no characters' faces), a Fraunces heading, 1–3 sentences in Nunito. Tap or "Next ›" turns the page; "Skip" (top right) goes straight to the farm. Can be replayed from the Journal (Story tab → "Read the beginning again"). Second-person narration avoids pronouns.
 
 | Page | Illustration (code-drawn) | Heading | Text |
 |---|---|---|---|

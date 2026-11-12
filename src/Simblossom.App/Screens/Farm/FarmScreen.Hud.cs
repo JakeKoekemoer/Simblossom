@@ -720,7 +720,8 @@ public sealed partial class FarmScreen
             if (_game.Layout.Fields.TryGetValue(field.Id, out var fl))
                 wanted[$"farm.tag.sign.{field.Id}"] = (field.SignText + (field.CanUpgrade ? " ↑" : ""), "ui/icons/hoe", fl.Sign, new TargetId(TargetId.Sign, field.Id));
         }
-        foreach (var lot in _game.Layout.Lots)
+        // The practice farm has no lots for sale.
+        foreach (var lot in _game.Layout.Lots.Where(_ => _session?.IsPractice != true))
         {
             if (_session!.State.Fields.ContainsKey(lot.Key) || _session.State.Flags.GetValueOrDefault($"lot.built.{lot.Key}") != 0) continue;
             bool forSale = lot.IsParcel && _session.State.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;

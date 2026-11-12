@@ -148,6 +148,10 @@ public sealed class MainPage : ContentPage
                 _host.CloseAllPanels();
                 _host.Report();
                 break;
+            case "practice": // start the practice farm from the farm that is open (a replay)
+                _game.BeginPractice(firstRun: false);
+                _host.ShowFarm();
+                break;
             case "setting" when words.Length > 2:
                 SetSetting(words[1], words[2] == "on");
                 break;

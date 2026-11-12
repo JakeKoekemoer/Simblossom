@@ -5,15 +5,11 @@ using Simblossom.Engine;
 
 namespace Simblossom.Engine.Tests;
 
-/// <summary>The guided walkthrough as the app drives it: signals from the screen, events from the game, Next and Skip.</summary>
+/// <summary>The guided walkthrough as the app drives it on the practice farm: signals from the screen, events from the game, Next and Skip.</summary>
 public class TutorialEngineTests
 {
-    /// <summary>A real player's farm starts the walkthrough; the debug and test farms (Chapter 1) do not.</summary>
-    private static Farm NewPlayerFarm()
-    {
-        var state = NewGame.Create(Farm.Content, new NewGameOptions(2026, StartChapter: 0));
-        return new Farm(state);
-    }
+    /// <summary>The practice farm the walkthrough is played on; its first weedy plot is A3 (rows 1 and 2 are dressed).</summary>
+    private static Farm Practice() => new(PracticeFarm.Create(Farm.Content, NewGame.Create(Farm.Content, new NewGameOptions(1, "Rowan")).Player));
 
     private static void GoToStep(Farm farm, string id)
     {
@@ -25,16 +21,37 @@ public class TutorialEngineTests
     private static string Current(Farm farm) => farm.Session.TutorialStep?.Id ?? "(none)";
 
     [Fact]
-    public void ANewPlayersFarm_StartsTheWalkthrough_ButAChapterOneFarmDoesNot()
+    public void ARealNewFarm_WaitsForItsPractice_ButDoesNotRunTheWalkthroughItself()
     {
-        Assert.Equal("welcome", Current(NewPlayerFarm()));
-        Assert.Null(new Farm().Session.TutorialStep);
+        var real = new Farm(NewGame.Create(Farm.Content, new NewGameOptions(2026, StartChapter: 0)));
+
+        Assert.Equal(1, real.State.Flags[TutorialService.PendingFlag]);
+        Assert.Null(real.Session.TutorialStep);
+        Assert.False(real.Session.IsPractice);
+    }
+
+    [Fact]
+    public void ADebugOrTestFarm_NeedsNoPractice()
+    {
+        var farm = new Farm();
+
+        Assert.False(farm.State.Flags.ContainsKey(TutorialService.PendingFlag));
+        Assert.Null(farm.Session.TutorialStep);
+    }
+
+    [Fact]
+    public void ThePracticeFarm_StartsTheWalkthrough_AtTheWelcome()
+    {
+        var farm = Practice();
+
+        Assert.True(farm.Session.IsPractice);
+        Assert.Equal("welcome", Current(farm));
     }
 
     [Fact]
     public void TheStepSaysWhereItIs_AndWhatToHighlight()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
         GoToStep(farm, "zoom-in");
 
         var step = farm.Session.TutorialStep!;
@@ -44,13 +61,22 @@ public class TutorialEngineTests
         Assert.Equal("zoom.in", step.Wait);
         Assert.Equal("hud:farm.hud.zoomin", step.Focus);
         Assert.False(step.IsInfo);
-        Assert.True(NewPlayerFarm().Session.TutorialStep!.IsInfo);
+        Assert.True(Practice().Session.TutorialStep!.IsInfo);
+    }
+
+    [Fact]
+    public void TheLastStep_HandsOverToTheRealFarm_InItsOwnWords()
+    {
+        var farm = Practice();
+        GoToStep(farm, "done");
+
+        Assert.Equal("Go to my farm", farm.Session.TutorialStep!.Button);
     }
 
     [Fact]
     public void NextAndTheScreensSignals_WalkThroughPanAndZoom_AndEachMoveIsAnnounced()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
 
         Assert.True(farm.Do(new TutorialNext()).Ok);
         Assert.Equal("pan", Current(farm));
@@ -64,31 +90,40 @@ public class TutorialEngineTests
     }
 
     [Fact]
-    public void TheGamesOwnEvents_MoveItOn_ClearingPlantingWateringAndTheNight()
+    public void TheGamesOwnEvents_MoveItOn_ClearingPlantingWateringAndHarvesting()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
 
         GoToStep(farm, "clear");
-        Assert.True(farm.Do(new ClearPlot("A1")).Ok);
+        Assert.True(farm.Do(new ClearPlot("A3")).Ok);
         Assert.Equal("seeds", Current(farm));
 
         farm.Do(new SelectTool(Tool.Seeds));
         Assert.Equal("plant", Current(farm));
 
-        Assert.True(farm.Do(new PlantSeed("A1", "lettuce")).Ok);
+        Assert.True(farm.Do(new PlantSeed("A3", "lettuce")).Ok);
         Assert.Equal("can", Current(farm));
 
         farm.Do(new SelectTool(Tool.WateringCan));
         Assert.Equal("water", Current(farm));
 
-        Assert.True(farm.Do(new WaterPlot("A1")).Ok);
+        Assert.True(farm.Do(new WaterPlot("A3")).Ok);
+        Assert.Equal("basket", Current(farm));
+
+        farm.Do(new SelectTool(Tool.Basket));
+        Assert.Equal("harvest", Current(farm));
+
+        Assert.True(farm.Do(new HarvestPlot("A1")).Ok); // the first ripe lettuce
+        Assert.Equal("satchel", Current(farm));
+
+        farm.Session.Signal("panel.satchel");
         Assert.Equal("stamina", Current(farm));
     }
 
     [Fact]
     public void Sleeping_AdvancesTheSleepStep()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
         GoToStep(farm, "sleep");
 
         Assert.True(farm.Do(new Sleep()).Ok);
@@ -99,7 +134,7 @@ public class TutorialEngineTests
     [Fact]
     public void ReachingTheCottage_AdvancesTheCottageStep()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
         GoToStep(farm, "cottage");
 
         farm.Session.Signal("arrived.building.cottage");
@@ -110,7 +145,7 @@ public class TutorialEngineTests
     [Fact]
     public void Finishing_MarksTheWalkthroughDone_AndTheTipsItTaughtAsRead()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
         GoToStep(farm, "done");
 
         Assert.True(farm.Do(new TutorialNext()).Ok);
@@ -118,15 +153,14 @@ public class TutorialEngineTests
         Assert.Null(farm.Session.TutorialStep);
         Assert.True(TutorialService.IsDone(farm.State.Flags));
         foreach (string tip in Farm.Content.Tutorial.CompletesTips) Assert.True(TipService.IsSeen(farm.State.Flags, tip), tip);
-        Assert.DoesNotContain(farm.Session.NextTip("farm")?.Id, new[] { "farm-basics", "farm-tools", "farm-stamina" });
         Assert.IsType<TutorialChanged>(farm.Events.Last(e => e is TutorialChanged));
         Assert.Null(farm.Events.OfType<TutorialChanged>().Last().Step);
     }
 
     [Fact]
-    public void Skipping_EndsItAtOnce_AndReplayStartsItAgain()
+    public void Skipping_EndsItAtOnce_AndStartingAgainReplaysIt()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
         GoToStep(farm, "pan");
 
         Assert.True(farm.Do(new TutorialSkip()).Ok);
@@ -141,24 +175,59 @@ public class TutorialEngineTests
     [Fact]
     public void WhileItRuns_NoTipCardsInterrupt_AndAfterwardsTheyReturn()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
         Assert.Null(farm.Session.NextTip("farm"));
-        Assert.Null(farm.Session.NextTip("satchel"));
+        Assert.Null(farm.Session.NextTip("store"));
 
         farm.Do(new TutorialSkip());
 
-        Assert.NotNull(farm.Session.NextTip("satchel"));
+        Assert.NotNull(farm.Session.NextTip("store"));
     }
 
     [Fact]
     public void TheWrongSignal_ChangesNothing()
     {
-        var farm = NewPlayerFarm();
+        var farm = Practice();
         string before = NightRunner.Digest(farm.State);
 
         farm.Session.Signal("planted");
         farm.Session.Signal("not-a-signal");
 
         Assert.Equal(before, NightRunner.Digest(farm.State));
+    }
+
+    [Fact]
+    public void EveryStepOfTheShippedWalkthrough_CanBeDoneInOrder_OnThePracticeFarm()
+    {
+        var farm = Practice();
+        var ids = Farm.Content.Tutorial.Steps.Select(s => s.Id).ToList();
+
+        // The player does what each step asks, through the same commands and signals the screens use.
+        farm.Do(new TutorialNext());                       // welcome
+        farm.Session.Signal("pan");
+        farm.Session.Signal("zoom.in");
+        farm.Session.Signal("zoom.out");
+        farm.Session.Signal("arrived.building.cottage");
+        farm.Session.Signal("card.closed");
+        farm.Do(new TutorialNext());                       // field
+        farm.Do(new TutorialNext());                       // tools
+        farm.Session.Signal("arrived.plot");
+        farm.Do(new ClearPlot("A3"));
+        farm.Do(new SelectTool(Tool.Seeds));
+        farm.Do(new PlantSeed("A3", "lettuce"));
+        farm.Do(new SelectTool(Tool.WateringCan));
+        farm.Do(new WaterPlot("A3"));
+        farm.Do(new SelectTool(Tool.Basket));
+        farm.Do(new HarvestPlot("A1"));
+        farm.Session.Signal("panel.satchel");
+        farm.Do(new TutorialNext());                       // stamina
+        farm.Do(new TutorialNext());                       // village
+        farm.Session.Signal("panel.endofday");
+        farm.Do(new Sleep());
+        Assert.Equal(ids[^1], Current(farm));              // done
+        farm.Do(new TutorialNext());
+
+        Assert.Null(farm.Session.TutorialStep);
+        Assert.True(TutorialService.IsDone(farm.State.Flags));
     }
 }

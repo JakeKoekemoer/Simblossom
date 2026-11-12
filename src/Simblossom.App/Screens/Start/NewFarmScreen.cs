@@ -227,8 +227,7 @@ public sealed class NewFarmScreen : GameScreen
         ulong seed = BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0);
         Game.StartNew(new NewGameOptions(seed, Name, Farm, pronouns, _pace, _look, StartChapter: 0), _slot);
         Host.Settings.LastSlot = _slot;
-        // The storybook first; its last page (or Skip) opens the farm.
-        if (Host.Knows("intro")) Host.Go("intro");
-        else Host.ShowFarm();
+        // The real farm is saved. Its practice farm comes first; when the practice ends, the intro storybook and then the farm follow.
+        Host.ShowFarm();
     }
 }

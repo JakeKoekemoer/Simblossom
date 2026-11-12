@@ -7,7 +7,8 @@ namespace Simblossom.Domain.Tips;
 /// <param name="Focus">What to point at: "hud:&lt;control id&gt;" or "world:&lt;target id&gt;" (a world target, "world:plot-overgrown" for the first weedy plot).</param>
 /// <param name="Camera">Where the camera flies to when the step starts: "building:&lt;id&gt;" or "field:home".</param>
 /// <param name="Position">Where the message sits: "centre" (the big message in the middle), "top" or "bottom".</param>
-public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top");
+/// <param name="Button">The words on the Next button of an information step ("Next ›" when empty).</param>
+public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null);
 
 /// <summary>The walkthrough, and the tip cards it has already taught (they are marked read when it ends).</summary>
 public sealed record TutorialDef(IReadOnlyList<TutorialStepDef> Steps, IReadOnlyList<string> CompletesTips);
@@ -23,13 +24,16 @@ public static class TutorialService
 
     public const string DoneFlag = "tutorial.done";
 
+    /// <summary>Set on a real farm that has not had its practice yet. Starting the farm runs the practice farm first; finishing or skipping it clears this and sets the done flag.</summary>
+    public const string PendingFlag = "tutorial.pending";
+
     public const string Next = "next";
 
     /// <summary>Everything a step may wait for. "next" is the Next button; the rest come from the screen or from the game's own events.</summary>
     public static readonly IReadOnlyList<string> Signals =
     [
         Next, "pan", "zoom.in", "zoom.out", "arrived.building.cottage", "card.closed", "arrived.plot", "plot.cleared",
-        "tool.hoe", "tool.seeds", "tool.can", "tool.basket", "planted", "watered", "panel.endofday", "slept",
+        "tool.hoe", "tool.seeds", "tool.can", "tool.basket", "planted", "watered", "harvested", "panel.satchel", "panel.endofday", "slept",
     ];
 
     public static int Number(IReadOnlyDictionary<string, int> flags) => flags.GetValueOrDefault(StepFlag);

@@ -17,7 +17,7 @@ public sealed record TutorialSignal(string Kind) : ICommand;
 /// button), <see cref="Focus"/> what to point at, <see cref="Camera"/> where the camera flies to, <see cref="Position"/> where the
 /// message sits (centre, top or bottom).
 /// </summary>
-public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position)
+public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null)
 {
     public bool IsInfo => Wait == "next";
 }

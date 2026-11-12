@@ -8,12 +8,15 @@ public sealed partial class GameSession
 {
     private TutorialStepInfo? Info(TutorialStepDef? step) => step is null
         ? null
-        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position);
+        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position, step.Button);
 
     /// <summary>The step to show now, or null when the walkthrough is not running (finished, skipped, or a farm that never had it).</summary>
     public TutorialStepInfo? TutorialStep => Info(TutorialService.Current(Content.Tutorial.Steps, State.Flags));
 
     public bool TutorialActive => TutorialService.Number(State.Flags) != 0;
+
+    /// <summary>True on the practice farm: no story, no order slips, nothing for sale; it is never saved.</summary>
+    public bool IsPractice => PracticeFarm.IsPractice(State.Flags);
 
     /// <summary>The screen reports that the player did something. Returns true when that moved the walkthrough on.</summary>
     public bool Signal(string kind)
@@ -80,6 +83,7 @@ public sealed partial class GameSession
             PlotCleared => "plot.cleared",
             Planted => "planted",
             Watered => "watered",
+            Harvested => "harvested",
             DayEnded => "slept",
             ToolSelected { Tool: Tool.Hoe } => "tool.hoe",
             ToolSelected { Tool: Tool.Seeds } => "tool.seeds",

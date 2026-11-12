@@ -1,23 +1,38 @@
 [
     {
-        "check":  "start: Begin opens the intro storybook, not the walkthrough",
+        "check":  "begin: Begin opens the practice farm, not the intro storybook",
         "status":  "pass",
-        "detail":  ""
+        "detail":  "farm"
     },
     {
-        "check":  "start: the arrival letter comes before any coaching",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "welcome: the walkthrough starts by itself on a new farm",
+        "check":  "begin: it shows the walkthrough even though Tips are off",
         "status":  "pass",
         "detail":  "Welcome to your farm"
     },
     {
+        "check":  "begin: the task chip says this is practice",
+        "status":  "pass",
+        "detail":  "Practice farm: learn the basics"
+    },
+    {
+        "check":  "begin: no arrival letter, no story scene",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "begin: no lots for sale and no debris clutter the practice farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "begin: the field is there to practise on (plots in view)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "welcome: it says which step it is",
         "status":  "pass",
-        "detail":  "STEP 1 OF 19"
+        "detail":  "STEP 1 OF 22"
     },
     {
         "check":  "welcome: it can be skipped, and has a Next button",
@@ -25,9 +40,29 @@
         "detail":  ""
     },
     {
-        "check":  "welcome: no tip card gets in the way",
+        "check":  "menu: the practice farm has the menu",
         "status":  "pass",
         "detail":  ""
+    },
+    {
+        "check":  "menu: Journal is part of the real farm and says so",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quit: Save and quit goes to the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quit: the new farm was saved, ready to Continue",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "continue: a farm that has not had its practice starts it again",
+        "status":  "pass",
+        "detail":  "Welcome to your farm"
     },
     {
         "check":  "pan: the step asks the player to drag",
@@ -85,12 +120,12 @@
         "detail":  ""
     },
     {
-        "check":  "cottage: tapping it walks the farmer over; its scene plays first",
+        "check":  "cottage: tapping it walks the farmer over and the card opens, with no story scene in the way",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "card: then the cottage card step asks for it to be closed",
+        "check":  "card: the cottage card step asks for it to be closed",
         "status":  "pass",
         "detail":  "The cottage card"
     },
@@ -135,11 +170,6 @@
         "detail":  "Pick your seeds"
     },
     {
-        "check":  "seeds: the seeds tool has the ring round it",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
         "check":  "plant: choosing seeds moves on to planting",
         "status":  "pass",
         "detail":  "Plant"
@@ -160,19 +190,49 @@
         "detail":  "Water it"
     },
     {
-        "check":  "water: the button says Water",
+        "check":  "basket: watering moves on to the harvest, with the ring on the basket tool",
         "status":  "pass",
-        "detail":  "Water"
+        "detail":  "Time to harvest"
     },
     {
-        "check":  "stamina: watering moves on to stamina, with the ring on the bar",
+        "check":  "harvest: choosing the basket asks for a ripe plot, with the ring round one",
+        "status":  "pass",
+        "detail":  "Pick a lettuce"
+    },
+    {
+        "check":  "harvest: the green button says Harvest",
+        "status":  "pass",
+        "detail":  "Harvest"
+    },
+    {
+        "check":  "satchel: picking a lettuce moves on to the satchel, with the ring on it",
+        "status":  "pass",
+        "detail":  "Your satchel"
+    },
+    {
+        "check":  "satchel: it opens and the message steps aside",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "satchel: the lettuce is inside",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stamina: closing the satchel moves on to stamina, with the ring on the bar",
         "status":  "pass",
         "detail":  "Stamina"
     },
     {
-        "check":  "task: the task chip has the ring round it",
+        "check":  "village: it explains the map button (the village is for the real farm)",
         "status":  "pass",
-        "detail":  "What to do next"
+        "detail":  "The village"
+    },
+    {
+        "check":  "village: tapping the map in practice says it is for the real farm",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "moon: the moon has the ring round it",
@@ -190,58 +250,63 @@
         "detail":  ""
     },
     {
-        "check":  "done: back on the farm, the last step says that is the basics",
+        "check":  "done: back on the practice farm, the last step hands over to the real farm",
         "status":  "pass",
-        "detail":  "That\u0027s the basics"
+        "detail":  "Go to my farm"
     },
     {
-        "check":  "done: the last step says Finish",
+        "check":  "handover: Go to my farm opens the intro storybook",
         "status":  "pass",
-        "detail":  "Finish"
+        "detail":  "intro"
     },
     {
-        "check":  "done: Finish ends it, and the coach is gone",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "after: no tip card for the farm (the walkthrough taught it)",
+        "check":  "handover: then the real farm opens with the arrival letter",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "after: other places still get their tip card (the satchel)",
+        "check":  "real: the real farm has the story task, not the practice one",
         "status":  "pass",
-        "detail":  "Your satchel"
+        "detail":  "Open up the cottage"
     },
     {
-        "check":  "skip: starting it again shows step 1",
+        "check":  "real: the walkthrough is over, and does not run again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "real: the real farm has its lots for sale back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "real: no farm tip card (the practice taught it)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "real: no satchel tip card either",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "continue: after the practice, Continue goes straight to the real farm",
+        "status":  "pass",
+        "detail":  "Open up the cottage"
+    },
+    {
+        "check":  "replay: How to play offers the practice again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "replay: it starts the practice farm from the welcome",
         "status":  "pass",
         "detail":  "Welcome to your farm"
     },
     {
-        "check":  "skip: Skip removes it",
+        "check":  "replay: skipping it goes back to the real farm, not the intro",
         "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "replay: How to play offers to replay the walkthrough",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "replay: it goes to the farm and starts from the welcome",
-        "status":  "pass",
-        "detail":  "Welcome to your farm"
-    },
-    {
-        "check":  "switch: with Tips off the coach steps aside",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "switch: with Tips on it is back where it was",
-        "status":  "pass",
-        "detail":  "Welcome to your farm"
+        "detail":  "Open up the cottage"
     }
 ]

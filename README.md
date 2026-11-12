@@ -38,7 +38,8 @@ debug-only broadcast. The scripts in `scripts/ui/` use those:
 | `Screenshot.ps1 -Name P5-farm` | Saves `docs/overnight/screens/P5-farm.png` |
 | `Invoke-UiSweep.ps1` | Runs every control in `tests/ui/controls.json` (156 rows) and writes `docs/overnight/ui-sweep-results.json` |
 | `checks/P13-tutorial.ps1` | Tip cards, How to play and the tips switch |
-| `checks/P14-walkthrough.ps1` | The guided walkthrough, from a brand-new farm through the real New farm screen |
+| `checks/P14-walkthrough.ps1` | The practice farm and its walkthrough, from a brand-new farm through the real New farm screen, to the real farm |
+| `checks/P15-creator.ps1` | The character creator of the 12 Nov design: New farm and the Wardrobe |
 | `New-SweepReport.ps1` | Turns those results into the F6 table of the morning checklist |
 | `checks/P5-farm.ps1` ... `P12-system.ps1` | The per-phase emulator checks |
 | `Measure-Performance.ps1` | Frame times and memory at the five zoom steps |

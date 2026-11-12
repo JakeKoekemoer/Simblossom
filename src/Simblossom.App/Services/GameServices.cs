@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Simblossom.Contracts;
 using Simblossom.Domain.Content;
+using Simblossom.Domain.Tips;
 using Simblossom.Engine;
 using Simblossom.Infrastructure.Content;
 using Simblossom.Infrastructure.Saves;
@@ -40,6 +41,17 @@ public sealed class GameServices
     /// <summary>The farm being played, or null on the title screen.</summary>
     public GameSession? Session { get; private set; }
 
+    /// <summary>The real farm, kept aside while the practice farm is being played; null otherwise.</summary>
+    private GameSession? _real;
+
+    private bool _practiceFirstRun;
+
+    /// <summary>True while the practice farm (the guided walkthrough, apart from the real game) is up. It is never saved.</summary>
+    public bool IsPractice => _real is not null;
+
+    /// <summary>True when this practice is the one a new farm starts with (the intro storybook and the real farm follow it), not a replay.</summary>
+    public bool PracticeIsFirstRun => _practiceFirstRun;
+
     /// <summary>The save slot of the current session (1–3).</summary>
     public int Slot { get; private set; } = 1;
 
@@ -57,6 +69,45 @@ public sealed class GameServices
         var state = NewGame.Create(Content, options with { SpawnX = Layout.Spawn.X, SpawnY = Layout.Spawn.Y, HomePlotIds = Layout.Fields[FarmLayout.HomeField].Plots.Select(p => p.Id).ToList() });
         Attach(new GameSession(state, Content), slot);
         Save("new farm");
+        // A new farm starts with its practice farm. The real farm is already saved, marked as waiting for it.
+        if (NeedsPractice) BeginPractice(firstRun: true);
+    }
+
+    private bool NeedsPractice => Session is { } s && s.State.Flags.ContainsKey(TutorialService.PendingFlag);
+
+    /// <summary>
+    /// Puts the practice farm up in place of the real one, which waits untouched. It is built from the player's name and look and is
+    /// never saved. <paramref name="firstRun"/> is true for a new farm's own practice, false for a replay from How to play.
+    /// </summary>
+    public void BeginPractice(bool firstRun)
+    {
+        if (Session is not { } real || _real is not null) return;
+        if (!firstRun) Save("before practice");
+
+        var state = PracticeFarm.Create(Content, real.State.Player, Layout.Spawn.X, Layout.Spawn.Y, Layout.Fields[FarmLayout.HomeField].Plots.Select(p => p.Id).ToList());
+        var practice = new GameSession(state, Content);
+        practice.AttachWorld(Layout); // no autosave hook: nothing the practice does is kept
+        _real = real;
+        _practiceFirstRun = firstRun;
+        Session = practice;
+        SessionChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// The practice is over (finished or skipped): the real farm comes back, knowing the practice is done and that the cards it taught
+    /// need not be shown again, and is saved.
+    /// </summary>
+    public void EndPractice()
+    {
+        if (_real is not { } real) return;
+        _real = null;
+        foreach (string tip in Content.Tutorial.CompletesTips) real.State.Flags[TipService.FlagFor(tip)] = 1;
+        real.State.Flags.Remove(TutorialService.PendingFlag);
+        real.State.Flags[TutorialService.DoneFlag] = 1;
+        real.Touch();
+        Session = real;
+        SessionChanged?.Invoke();
+        Save("practice done");
     }
 
     /// <summary>Loads a slot. Returns false when it is empty or unreadable.</summary>
@@ -70,12 +121,14 @@ public sealed class GameServices
         }
         Attach(new GameSession(result.State, Content), slot);
         if (result.Message is not null) LoadMessage?.Invoke(result.Message);
+        if (NeedsPractice) BeginPractice(firstRun: true); // closed in the middle of the practice: it starts again
         return true;
     }
 
     public void Close()
     {
-        Save("quit");
+        Save("quit"); // does nothing on the practice farm; the real farm was saved when it was made
+        _real = null;
         Session = null;
         SessionChanged?.Invoke();
     }
@@ -83,7 +136,7 @@ public sealed class GameServices
     /// <summary>Writes the current farm to its slot. Never throws: a failed save is logged and the game goes on.</summary>
     public void Save(string why)
     {
-        if (Session is null) return;
+        if (Session is null || IsPractice) return;
         try
         {
             Saves.Save(Slot, Session.State, DateTimeOffset.UtcNow.ToString("o"), Session.CurrentTaskText());

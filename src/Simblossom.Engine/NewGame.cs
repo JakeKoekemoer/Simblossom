@@ -61,8 +61,8 @@ public static class NewGame
         // Every building starts at level 1 (shack, leaky shed, polytunnel, hutch, trestle table, struggling store…).
         foreach (string building in Buildings.All) state.BuildingLevels[building] = 1;
         state.Flags[Domain.Story.StoryService.ChapterFlag] = options.StartChapter;
-        // A real player's farm starts with the guided walkthrough; the debug and test farms (Chapter 1) do not.
-        if (options.StartChapter == 0 && content.Tutorial.Steps.Count > 0) Domain.Tips.TutorialService.Start(state.Flags);
+        // A real player's farm (Chapter 0) has its practice farm first; the debug and test farms (Chapter 1) do not.
+        if (options.StartChapter == 0 && content.Tutorial.Steps.Count > 0) state.Flags[Domain.Tips.TutorialService.PendingFlag] = 1;
 
         // The home field: 16 overgrown plots behind the wild hedgerow.
         var home = new FieldState { Id = HomeFieldId, Name = "Home field", FenceLevel = 1 };

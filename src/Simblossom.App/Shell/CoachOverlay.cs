@@ -104,7 +104,7 @@ public sealed class CoachOverlay : Grid
         _gesture.IsVisible = step.Id == "pan";
         _hint.IsVisible = !step.IsInfo;
         _next.IsVisible = step.IsInfo;
-        _next.Text = step.Number == step.Total ? "Finish" : "Next ›";
+        _next.Text = step.Button ?? (step.Number == step.Total ? "Finish" : "Next ›");
         _skip.IsVisible = step.Number < step.Total;
         SemanticProperties.SetDescription(_card, $"Step {step.Number} of {step.Total}. {step.Title}. {step.Text}");
 

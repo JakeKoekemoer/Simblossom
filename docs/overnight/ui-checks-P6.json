@@ -55,7 +55,12 @@
         "detail":  ""
     },
     {
-        "check":  "new farm: Begin opens the storybook first",
+        "check":  "new farm: Begin opens the practice farm first",
+        "status":  "pass",
+        "detail":  "Practice farm: learn the basics"
+    },
+    {
+        "check":  "new farm: finishing the practice opens the storybook",
         "status":  "pass",
         "detail":  ""
     },
@@ -312,6 +317,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Bramble-End-2026-11-12-2.json Bramble-End-2026-11-12.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug.json"
+        "detail":  "Bramble-End-2026-11-12-2.json Bramble-End-2026-11-12-3.json Bramble-End-2026-11-12-4.json Bramble-End-2026-11-12.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug-5.json Hedgerow-Farm-debug-6.json Hedgerow-Farm-debug.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug-3.json Hollyhock-Farm-debug-4.json Hollyhock-Farm-debug.json"
     }
 ]

@@ -126,7 +126,7 @@ public sealed class GuideScreen : GameScreen
         var session = Game.Session;
         if (session is null) return;
         Host.Settings.Tips = true; // the walkthrough is part of the tips; asking for it switches them on
-        session.Execute(new TutorialStart());
+        Game.BeginPractice(firstRun: false); // the practice farm, apart from this farm, which waits unchanged
         Host.ShowFarm();
     }
 
@@ -173,7 +173,7 @@ public sealed class GuideScreen : GameScreen
         _title.Text = current.Title;
         _text.Text = current.Text;
         _legend.IsVisible = Game.Session is not null;
-        _replay.IsVisible = Game.Session is not null; // the walkthrough belongs to a farm
+        _replay.IsVisible = Game.Session is not null && !Game.IsPractice; // the practice belongs to a farm, and is not offered inside itself
         bool on = Host.Settings.Tips;
         _tips.Text = $"Tips while you play: {(on ? "On" : "Off")}";
         _tips.Kind = on ? ButtonKind.Main : ButtonKind.Option;

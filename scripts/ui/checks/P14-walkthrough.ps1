@@ -1,6 +1,8 @@
-# Phase 14 UI checks: the guided walkthrough, from a brand-new farm made through the real New farm screen. Each step waits for
-# the player to do the thing: drag, zoom, tap the cottage, close its card, clear, plant, water, go to bed. The ring must sit
-# round what the step points at. Skip and Replay work. Tip cards stay away while it runs and come back afterwards.
+# Phase 14 UI checks: the practice farm and its guided walkthrough, from a brand-new farm made through the real New farm screen.
+# Begin puts the player on a separate practice farm (no story, no lots, no debris, never saved) where each step waits for them to
+# do the thing: drag, zoom, tap the cottage, close its card, clear, plant, water, pick, the satchel, go to bed. The ring must sit
+# round what the step points at. At the end the real farm follows: intro storybook, arrival letter, the story's first task.
+# Closing the app in the middle starts the practice again; How to play can replay it; the real farm is never touched.
 #   .\scripts\ui\checks\P14-walkthrough.ps1
 . "$PSScriptRoot\Common.ps1"
 
@@ -43,6 +45,14 @@ function Wait-Step([string]$Title, [int]$Seconds = 12) {
     return $false
 }
 
+# Taps whichever plot (id starting farm.world.plot:) sits inside the ring.
+function Tap-Plot-In-Ring {
+    $m = Get-Map; $ring = $m.Controls['tutorial.ring']
+    $plot = $m.Controls.Values | Where-Object { $_.Id -like 'farm.world.plot:*' -and ($_.X + $_.W / 2) -ge $ring.X -and ($_.X + $_.W / 2) -le ($ring.X + $ring.W) -and ($_.Y + $_.H / 2) -ge $ring.Y -and ($_.Y + $_.H / 2) -le ($ring.Y + $ring.H) } | Select-Object -First 1
+    if ($plot) { [void](Tap-Id $plot.Id 500) }
+    return [bool]$plot
+}
+
 function Read-Scene {
     for ($i = 0; $i -lt 10; $i++) {
         if (-not (Panel-Open 'scene')) { break }
@@ -50,29 +60,39 @@ function Read-Scene {
     }
 }
 
-Restart-App                       # tips off, so nothing else gets in the way
+Restart-App                       # starts with Tips off: the practice farm must show its walkthrough all the same
 Send-Debug 'deleteslots' 1500
-Send-Debug 'setting tips on' 600
 
-# ---- A real new farm: New farm > Begin > intro > arrival letter ----
+# ---- New farm > Begin: the practice farm, not the story ----
 [void](Tap-Id 'title.slot1.new' 1200)
 [void](Tap-Id 'newfarm.next' 900)
-[void](Tap-Id 'newfarm.begin' 2500)
-Check 'start: Begin opens the intro storybook, not the walkthrough' ((Screen-Is 'intro') -and -not (Has 'tutorial.card'))
-[void](Tap-Id 'intro.skip' 2500)
-Check 'start: the arrival letter comes before any coaching' ((Panel-Open 'scene') -and -not (Has 'tutorial.card'))
-Read-Scene
-Start-Sleep -Milliseconds 1200
-
-# ---- 1 Welcome ----
-Check 'welcome: the walkthrough starts by itself on a new farm' ((Has 'tutorial.card') -and (Title-Is 'Welcome to your farm')) (Label-Of 'tutorial.title')
-Check 'welcome: it says which step it is' ((Label-Of 'tutorial.step') -eq 'STEP 1 OF 19') (Label-Of 'tutorial.step')
+[void](Tap-Id 'newfarm.begin' 3000)
+Check 'begin: Begin opens the practice farm, not the intro storybook' ((Screen-Is 'farm') -and (Has 'tutorial.card')) ((Get-Map).Screen)
+Check 'begin: it shows the walkthrough even though Tips are off' (Title-Is 'Welcome to your farm') (Label-Of 'tutorial.title')
+Check 'begin: the task chip says this is practice' ((Label-Of 'farm.hud.task') -like 'Practice farm*') (Label-Of 'farm.hud.task')
+Check 'begin: no arrival letter, no story scene' (-not (Panel-Open 'scene'))
+$m = Get-Map
+Check 'begin: no lots for sale and no debris clutter the practice farm' (@($m.Controls.Keys | Where-Object { $_ -like 'farm.tag.lot.*' -or $_ -like 'farm.world.lot:*' -or $_ -like 'farm.world.debris:*' }).Count -eq 0)
+Check 'begin: the field is there to practise on (plots in view)' (@($m.Controls.Values | Where-Object { $_.Id -like 'farm.world.plot:*' }).Count -ge 1)
+Check 'welcome: it says which step it is' ((Label-Of 'tutorial.step') -eq 'STEP 1 OF 22') (Label-Of 'tutorial.step')
 Check 'welcome: it can be skipped, and has a Next button' ((Has 'tutorial.skip') -and (Has 'tutorial.next'))
-Check 'welcome: no tip card gets in the way' (-not (Panel-Open 'tip'))
 Shot 'P14-01-welcome'
+
+# ---- Closing the app in the middle: Continue starts the practice again ----
+Send-Debug 'screen menu' 1200
+Check 'menu: the practice farm has the menu' (Panel-Open 'menu')
+[void](Tap-Id 'menu.journal' 900)
+Check 'menu: Journal is part of the real farm and says so' (@((Get-Toasts) -match 'real farm').Count -gt 0)
+Send-Debug 'closepanels' 500
+Send-Debug 'screen menu' 1200
+[void](Tap-Id 'menu.savequit' 2000)
+Check 'quit: Save and quit goes to the title' (Screen-Is 'title')
+Check 'quit: the new farm was saved, ready to Continue' (Has 'title.slot1.continue')
+[void](Tap-Id 'title.slot1.continue' 3000)
+Check 'continue: a farm that has not had its practice starts it again' ((Screen-Is 'farm') -and (Title-Is 'Welcome to your farm')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'tutorial.next' 900)
 
-# ---- 2 Pan: the message is in the middle, and it waits ----
+# ---- Pan: the message is in the middle, and it waits ----
 Check 'pan: the step asks the player to drag' (Title-Is 'Look around') (Label-Of 'tutorial.title')
 $card = (Get-Map).Controls['tutorial.card']
 $middleX = [int]($card.X + $card.W / 2)
@@ -85,7 +105,7 @@ Check 'pan: it waits (nothing happens until the player drags)' (Title-Is 'Look a
 Start-Sleep -Milliseconds 1500
 Check 'pan: dragging the farm moves on, even from the message' (Wait-Step 'Zoom in' 5) (Label-Of 'tutorial.title')
 
-# ---- 3 and 4 Zoom ----
+# ---- Zoom ----
 Check 'zoom: the + button has the ring round it' (Ring-Around 'farm.hud.zoomin')
 Shot 'P14-03-zoom-in'
 [void](Tap-Id 'farm.hud.zoomin' 1200)
@@ -93,44 +113,37 @@ Check 'zoom: tapping + moves on to zooming out' (Wait-Step 'Zoom out' 5) (Label-
 Check 'zoom: the minus button has the ring round it' (Ring-Around 'farm.hud.zoomout')
 [void](Tap-Id 'farm.hud.zoomout' 1200)
 
-# ---- 5 The cottage: the camera flies there, the ring shows it, the player taps it ----
+# ---- The cottage: the camera flies there, the ring shows it, the player taps it ----
 Check 'cottage: the step names the cottage' (Wait-Step 'Your cottage' 5) (Label-Of 'tutorial.title')
-Start-Sleep -Milliseconds 2500                                  # the camera is flying
+Start-Sleep -Milliseconds 2500
 Check 'cottage: the cottage is on screen with the ring round it' (Ring-Around 'farm.world.building:cottage')
 Check 'cottage: the message card is not covering the cottage' (Not-Covered 'farm.world.building:cottage')
 Shot 'P14-04-cottage'
 [void](Tap-Id 'farm.world.building:cottage' 500)
 $deadline = (Get-Date).AddSeconds(25)
-while ((Get-Date) -lt $deadline -and -not (Panel-Open 'scene') -and -not (Has 'farm.card.close')) { Start-Sleep -Milliseconds 700 }
-Check 'cottage: tapping it walks the farmer over; its scene plays first' ((Panel-Open 'scene') -or (Has 'farm.card.close'))
-Read-Scene
-Start-Sleep -Milliseconds 1000
-Check 'card: then the cottage card step asks for it to be closed' (Wait-Step 'The cottage card' 5) (Label-Of 'tutorial.title')
+while ((Get-Date) -lt $deadline -and -not (Has 'farm.card.close')) { Start-Sleep -Milliseconds 700 }
+Check 'cottage: tapping it walks the farmer over and the card opens, with no story scene in the way' ((Has 'farm.card.close') -and -not (Panel-Open 'scene'))
+Check 'card: the cottage card step asks for it to be closed' (Wait-Step 'The cottage card' 5) (Label-Of 'tutorial.title')
 Check 'card: the close button has the ring round it' (Ring-Around 'farm.card.close')
-Shot 'P14-05-card'
 [void](Tap-Id 'farm.card.close' 1200)
 
-# ---- 7 and 8 The field and the tools ----
+# ---- The field and the tools ----
 Check 'field: closing the card moves on; the camera shows the field' (Wait-Step 'Your first field' 5) (Label-Of 'tutorial.title')
 Start-Sleep -Milliseconds 2500
-Shot 'P14-06-field'
+Shot 'P14-05-field'
 [void](Tap-Id 'tutorial.next' 900)
 Check 'tools: the dock has the ring round it' ((Title-Is 'Your tools') -and (Ring-Around 'farm.dock')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'tutorial.next' 900)
 
-# ---- 9 to 14 Clear, plant, water ----
+# ---- Clear, plant, water ----
 Check 'plot: the step asks for a weedy plot, and the ring is round one' ((Title-Is 'Choose a plot') -and (Ring-Around 'farm.world.plot:')) (Label-Of 'tutorial.title')
 Check 'plot: the message card is not covering the plots' (Not-Covered 'farm.world.plot:')
-Shot 'P14-07-plot'
-$m = Get-Map; $ring = $m.Controls['tutorial.ring']
-$plot = $m.Controls.Values | Where-Object { $_.Id -like 'farm.world.plot:*' -and ($_.X + $_.W / 2) -ge $ring.X -and ($_.X + $_.W / 2) -le ($ring.X + $ring.W) -and ($_.Y + $_.H / 2) -ge $ring.Y -and ($_.Y + $_.H / 2) -le ($ring.Y + $ring.H) } | Select-Object -First 1
-[void](Tap-Id $plot.Id 500)
+Shot 'P14-06-plot'
+[void](Tap-Plot-In-Ring)
 Check 'clear: walking to the plot and arriving moves on to clearing' (Wait-Step 'Clear the weeds' 20) (Label-Of 'tutorial.title')
 Check 'clear: the green button has the ring round it' (Ring-Around 'farm.action')
-Shot 'P14-08-clear'
 [void](Tap-Id 'farm.action' 1500)
 Check 'seeds: clearing the plot moves on to picking seeds' (Wait-Step 'Pick your seeds' 8) (Label-Of 'tutorial.title')
-Check 'seeds: the seeds tool has the ring round it' (Ring-Around 'farm.dock.seeds')
 [void](Tap-Id 'farm.dock.seeds' 1000)
 Check 'plant: choosing seeds moves on to planting' (Wait-Step 'Plant' 5) (Label-Of 'tutorial.title')
 Check 'plant: the button says Plant' ((Label-Of 'farm.action') -eq 'Plant') (Label-Of 'farm.action')
@@ -138,56 +151,78 @@ Check 'plant: the button says Plant' ((Label-Of 'farm.action') -eq 'Plant') (Lab
 Check 'can: planting moves on to the watering can' (Wait-Step 'Pick the watering can' 8) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.dock.can' 1000)
 Check 'water: choosing the can moves on to watering' (Wait-Step 'Water it' 5) (Label-Of 'tutorial.title')
-Check 'water: the button says Water' ((Label-Of 'farm.action') -eq 'Water') (Label-Of 'farm.action')
-Shot 'P14-09-water'
 [void](Tap-Id 'farm.action' 1500)
 
-# ---- 15 and 16 Stamina and the task chip ----
-Check 'stamina: watering moves on to stamina, with the ring on the bar' ((Wait-Step 'Stamina' 8) -and (Ring-Around 'farm.hud.stamina')) (Label-Of 'tutorial.title')
-Shot 'P14-10-stamina'
+# ---- Pick a ripe lettuce, then the satchel ----
+Check 'basket: watering moves on to the harvest, with the ring on the basket tool' ((Wait-Step 'Time to harvest' 8) -and (Ring-Around 'farm.dock.basket')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.dock.basket' 1000)
+Check 'harvest: choosing the basket asks for a ripe plot, with the ring round one' ((Wait-Step 'Pick a lettuce' 5) -and (Ring-Around 'farm.world.plot:')) (Label-Of 'tutorial.title')
+Shot 'P14-07-harvest'
+[void](Tap-Plot-In-Ring)
+$deadline = (Get-Date).AddSeconds(20)
+while ((Get-Date) -lt $deadline -and (Label-Of 'farm.action') -ne 'Harvest') { Start-Sleep -Milliseconds 700 }
+Check 'harvest: the green button says Harvest' ((Label-Of 'farm.action') -eq 'Harvest') (Label-Of 'farm.action')
+[void](Tap-Id 'farm.action' 1500)
+Check 'satchel: picking a lettuce moves on to the satchel, with the ring on it' ((Wait-Step 'Your satchel' 8) -and (Ring-Around 'farm.hud.satchel')) (Label-Of 'tutorial.title')
+Shot 'P14-08-satchel-step'
+[void](Tap-Id 'farm.hud.satchel' 1500)
+Check 'satchel: it opens and the message steps aside' ((Panel-Open 'satchel') -and -not (Has 'tutorial.card'))
+Check 'satchel: the lettuce is inside' (@((Get-Map).Controls.Keys | Where-Object { $_ -like 'satchel.*' }).Count -gt 0)
+Shot 'P14-09-satchel'
+[void](Tap-Id 'satchel.close' 1200)
+
+# ---- Stamina, the village ----
+Check 'stamina: closing the satchel moves on to stamina, with the ring on the bar' ((Wait-Step 'Stamina' 8) -and (Ring-Around 'farm.hud.stamina')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'tutorial.next' 900)
-Check 'task: the task chip has the ring round it' ((Title-Is 'What to do next') -and (Ring-Around 'farm.hud.task')) (Label-Of 'tutorial.title')
+Check 'village: it explains the map button (the village is for the real farm)' ((Title-Is 'The village') -and (Ring-Around 'farm.hud.map')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.hud.map' 900)
+Check 'village: tapping the map in practice says it is for the real farm' (@((Get-Toasts) -match 'real farm').Count -gt 0)
 [void](Tap-Id 'tutorial.next' 900)
 
-# ---- 17 and 18 Bed ----
+# ---- Bed ----
 Check 'moon: the moon has the ring round it' ((Title-Is 'Going to bed') -and (Ring-Around 'farm.moon')) (Label-Of 'tutorial.title')
-Shot 'P14-11-moon'
 [void](Tap-Id 'farm.moon' 1500)
 Check 'moon: the end-of-day panel opens' (Panel-Open 'endofday')
 [void](Tap-Id 'endofday.sleep' 2500)
 Check 'sleep: Sleep goes to the morning summary' (Screen-Is 'morning')
 [void](Tap-Id 'morning.start' 2000)
-Check 'done: back on the farm, the last step says that is the basics' (Wait-Step "That's the basics" 6) (Label-Of 'tutorial.title')
-Check 'done: the last step says Finish' ((Label-Of 'tutorial.next') -eq 'Finish') (Label-Of 'tutorial.next')
-Shot 'P14-12-done'
-[void](Tap-Id 'tutorial.next' 1200)
-Check 'done: Finish ends it, and the coach is gone' (-not (Has 'tutorial.card'))
+Check 'done: back on the practice farm, the last step hands over to the real farm' ((Wait-Step "That's the basics" 6) -and ((Label-Of 'tutorial.next') -eq 'Go to my farm')) (Label-Of 'tutorial.next')
+Shot 'P14-10-done'
 
-# ---- Afterwards: tip cards come back, except the ones it already taught ----
+# ---- The real farm follows ----
+[void](Tap-Id 'tutorial.next' 2500)
+Check 'handover: Go to my farm opens the intro storybook' (Screen-Is 'intro') ((Get-Map).Screen)
+[void](Tap-Id 'intro.skip' 3000)
+Check 'handover: then the real farm opens with the arrival letter' (Panel-Open 'scene')
+Read-Scene
+Start-Sleep -Milliseconds 1200
+Check 'real: the real farm has the story task, not the practice one' ((Label-Of 'farm.hud.task') -like '*Open up the cottage*') (Label-Of 'farm.hud.task')
+Check 'real: the walkthrough is over, and does not run again' (-not (Has 'tutorial.card'))
+$m = Get-Map
+Check 'real: the real farm has its lots for sale back' (@($m.Controls.Keys | Where-Object { $_ -like 'farm.tag.lot.*' }).Count -gt 0)
+Shot 'P14-11-real-farm'
+Send-Debug 'setting tips on' 800
 Send-Debug 'screen farm' 1200
-Check 'after: no tip card for the farm (the walkthrough taught it)' (-not (Panel-Open 'tip'))
+Check 'real: no farm tip card (the practice taught it)' (-not (Panel-Open 'tip'))
 Send-Debug 'screen satchel' 1500
-Check 'after: other places still get their tip card (the satchel)' ((Panel-Open 'tip') -and (Label-Of 'tip.title') -eq 'Your satchel') (Label-Of 'tip.title')
-[void](Tap-Id 'tip.gotit' 800)
+Check 'real: no satchel tip card either' (-not (Panel-Open 'tip'))
 Send-Debug 'closepanels' 500
+Send-Debug 'setting tips off' 500
 
-# ---- Skip and replay ----
-Send-Debug 'screen farm' 1200
-Send-Debug 'tutorial start' 1500
-Check 'skip: starting it again shows step 1' ((Has 'tutorial.card') -and (Title-Is 'Welcome to your farm')) (Label-Of 'tutorial.title')
-[void](Tap-Id 'tutorial.skip' 1200)
-Check 'skip: Skip removes it' (-not (Has 'tutorial.card'))
+# ---- The practice never touched the real farm: a save and Continue prove it ----
+Send-Debug 'screen menu' 1200
+[void](Tap-Id 'menu.savequit' 2000)
+[void](Tap-Id 'title.slot1.continue' 3000)
+Check 'continue: after the practice, Continue goes straight to the real farm' ((Screen-Is 'farm') -and -not (Has 'tutorial.card') -and ((Label-Of 'farm.hud.task') -like '*Open up the cottage*')) (Label-Of 'farm.hud.task')
+
+# ---- Replay from How to play ----
 Send-Debug 'screen guide' 1500
-Check 'replay: How to play offers to replay the walkthrough' (Has 'guide.replay')
-Shot 'P14-13-guide-replay'
-[void](Tap-Id 'guide.replay' 2000)
-Check 'replay: it goes to the farm and starts from the welcome' ((Screen-Is 'farm') -and (Title-Is 'Welcome to your farm')) (Label-Of 'tutorial.title')
-
-# ---- Tips off hides it ----
-Send-Debug 'setting tips off' 1200
-Check 'switch: with Tips off the coach steps aside' (-not (Has 'tutorial.card'))
-Send-Debug 'setting tips on' 1200
-Check 'switch: with Tips on it is back where it was' ((Has 'tutorial.card') -and (Title-Is 'Welcome to your farm')) (Label-Of 'tutorial.title')
+Check 'replay: How to play offers the practice again' (Has 'guide.replay')
+Shot 'P14-12-guide-replay'
+[void](Tap-Id 'guide.replay' 3000)
+Check 'replay: it starts the practice farm from the welcome' ((Screen-Is 'farm') -and (Title-Is 'Welcome to your farm') -and ((Label-Of 'farm.hud.task') -like 'Practice farm*')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'tutorial.skip' 2500)
+Check 'replay: skipping it goes back to the real farm, not the intro' ((Screen-Is 'farm') -and -not (Has 'tutorial.card') -and ((Label-Of 'farm.hud.task') -like '*Open up the cottage*')) (Label-Of 'farm.hud.task')
 
 Send-Debug 'setting tips off' 400
 Finish-Checks 'P14'

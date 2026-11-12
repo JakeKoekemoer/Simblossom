@@ -13,6 +13,7 @@ public sealed partial class GameSession
     /// <summary>A place opened (store, farm, resident.shopkeeper…): a scene for it may start now.</summary>
     public void PlaceOpened(string place)
     {
+        if (IsPractice) return; // the practice farm has no story
         string? id = StoryService.SceneOnOpen(State, Content.Story, place);
         if (id is null || StoryService.Pending(State).Contains(id)) return;
         StoryService.Enqueue(State, id);
@@ -33,7 +34,7 @@ public sealed partial class GameSession
     /// </summary>
     internal void RunStory()
     {
-        if (_inStory) return;
+        if (_inStory || IsPractice) return;
         _inStory = true;
         try
         {
@@ -63,6 +64,7 @@ public sealed partial class GameSession
     /// <summary>Night step 7: the story looks at the day, and chapter notes join the Morning summary.</summary>
     internal void RunStoryNight(NightReport report)
     {
+        if (IsPractice) return; // no story and no order slips overnight on the practice farm
         RunStory();
         foreach (string note in _morningNotes) report.ExtraRows.Add(new MorningRow("ui/icons/journal", note, "journal"));
         _morningNotes.Clear();
@@ -154,5 +156,7 @@ public sealed partial class GameSession
     }
 
     /// <summary>The task chip: the first objective showing, or what to do while the chapter waits.</summary>
-    public string StoryTaskText() => StoryService.TaskText(State, Content.Story) ?? "Keep farming. The village is watching.";
+    public string StoryTaskText() => IsPractice
+        ? "Practice farm: learn the basics"
+        : StoryService.TaskText(State, Content.Story) ?? "Keep farming. The village is watching.";
 }

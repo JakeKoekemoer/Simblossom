@@ -1,6 +1,6 @@
 {
-  "_comment": "The guided walkthrough that starts on a new farm. Each step shows a message and waits for the player to do one thing (wait: a signal, or 'next' for the Next button). focus = what to point at (hud:<control id> or world:<target>), camera = where the camera flies to when the step starts, position = centre, top or bottom. British English, short, no clocks or countdowns. completesTips are tip cards this already taught, so they are not shown again.",
-  "completesTips": ["farm-basics", "farm-tools", "farm-stamina", "plot-card"],
+  "_comment": "The guided walkthrough, played on the practice farm before the real game starts (and again from How to play). Each step shows a message and waits for the player to do one thing (wait: a signal, or 'next' for the Next button). focus = what to point at (hud:<control id> or world:<target>), camera = where the camera flies to when the step starts, position = centre, top or bottom. British English, short, no clocks or countdowns. completesTips are tip cards this already taught, so they are not shown again.",
+  "completesTips": ["farm-basics", "farm-tools", "farm-stamina", "plot-card", "satchel", "end-of-day", "morning"],
   "steps": [
     { "id": "welcome", "wait": "next", "position": "centre", "title": "Welcome to your farm",
       "text": "Let's learn the basics together. It only takes a minute, and you can skip it whenever you like." },
@@ -30,15 +30,21 @@
       "text": "Seeds need water to grow. Tap the watering can." },
     { "id": "water", "wait": "watered", "position": "top", "focus": "hud:farm.action", "title": "Water it",
       "text": "Press the green Water button." },
+    { "id": "basket", "wait": "tool.basket", "position": "top", "focus": "hud:farm.dock.basket", "title": "Time to harvest",
+      "text": "Some of the lettuce here is ready to pick. Tap the basket tool." },
+    { "id": "harvest", "wait": "harvested", "position": "top", "focus": "world:plot-ripe", "title": "Pick a lettuce",
+      "text": "Tap a lettuce that is ready. Your farmer walks over; then press the green Harvest button." },
+    { "id": "satchel", "wait": "panel.satchel", "position": "top", "focus": "hud:farm.hud.satchel", "title": "Your satchel",
+      "text": "Whatever you pick goes into your satchel. Tap it to look inside, then close it with the ×." },
     { "id": "stamina", "wait": "next", "position": "top", "focus": "hud:farm.hud.stamina", "title": "Stamina",
       "text": "Every job uses a little stamina. When it runs low, sit on a bench to rest. Nothing here is timed, so take your time." },
-    { "id": "task", "wait": "next", "position": "top", "focus": "hud:farm.hud.task", "title": "What to do next",
-      "text": "This chip always says what to do next. Tap it to open your journal. Now try the rest of the field yourself." },
+    { "id": "village", "wait": "next", "position": "top", "focus": "hud:farm.hud.map", "title": "The village",
+      "text": "On your real farm this button takes you to the village: the store, a market stall and your neighbours. Sell what you grow for coins, then spend them on seeds and upgrades." },
     { "id": "moon", "wait": "panel.endofday", "position": "top", "focus": "hud:farm.moon", "title": "Going to bed",
       "text": "When you have finished, tap the moon to end the day. Crops grow while you sleep. You can keep working as long as you like first." },
     { "id": "sleep", "wait": "slept", "position": "top", "title": "Sleep",
-      "text": "Press the Sleep button. Your farm is saved, and the day moves on." },
-    { "id": "done", "wait": "next", "position": "centre", "title": "That's the basics",
-      "text": "Your lettuce grows while you sleep. Water it each morning and pick it when it is ready. The task chip and little tip cards will guide you from here. Happy farming!" }
+      "text": "Press the Sleep button. The night passes and the day moves on." },
+    { "id": "done", "wait": "next", "position": "centre", "button": "Go to my farm", "title": "That's the basics",
+      "text": "You have planted, watered and picked a crop, and put a day to bed. That is all it takes. Now for your real farm, where your story begins. Happy farming!" }
   ]
 }

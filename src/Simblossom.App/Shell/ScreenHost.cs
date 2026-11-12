@@ -245,6 +245,11 @@ public sealed class ScreenHost : Grid
     /// <summary>The walkthrough moved on: cheer if the player just did something, fly the camera if the new step asks, and redraw it.</summary>
     private void OnTutorialChanged(Simblossom.Contracts.TutorialStepInfo? step)
     {
+        if (step is null && Game.IsPractice)
+        {
+            FinishPractice();
+            return;
+        }
         if (step is not null && _coachPreviousWasAction) Toast(Cheers[step.Number % Cheers.Length]);
         _coachPreviousWasAction = step is { IsInfo: false };
         if (step?.Camera is { } camera) FarmScreen.FlyTo(camera, clearOfMessage: step.Position != "centre");
@@ -252,13 +257,27 @@ public sealed class ScreenHost : Grid
     }
 
     /// <summary>
-    /// Shows the walkthrough step on the farm, when Tips are on. It steps aside for story scenes, tip cards and any other
+    /// The practice farm is over, finished or skipped. A new farm goes on to the intro storybook and then its real farm; a replay just
+    /// goes back to the farm it came from.
+    /// </summary>
+    private void FinishPractice()
+    {
+        bool first = Game.PracticeIsFirstRun;
+        Game.EndPractice();
+        CloseAllPanels();
+        _coachPreviousWasAction = false;
+        if (first && Knows("intro")) Go("intro");
+        else ShowFarm();
+    }
+
+    /// <summary>
+    /// Shows the walkthrough step on the farm, when Tips are on (the practice farm always shows it: it is what the practice is for). It steps aside for story scenes, tip cards and any other
     /// panel (except the end-of-day panel, where it explains the Sleep button), and for every screen but the farm.
     /// </summary>
     public void RefreshCoach()
     {
         var step = Game.Session?.TutorialStep;
-        bool show = step is not null && Settings.Tips && CurrentScreen == Farm && _panels.All(p => p.ScreenId == "endofday");
+        bool show = step is not null && (Settings.Tips || Game.IsPractice) && CurrentScreen == Farm && _panels.All(p => p.ScreenId == "endofday");
         _coach.Update(show ? step : null);
     }
 
@@ -294,6 +313,7 @@ public sealed class ScreenHost : Grid
     private void PlaceOpened(string id, string argument)
     {
         if (id is "scene" or "tip") return;
+        Game.Session?.Signal($"panel.{id}"); // the walkthrough may be waiting for a panel to open (the satchel, the end of the day)
         string place = id == "resident" && argument.Length > 0 ? $"resident.{argument}" : id;
         Game.Session?.PlaceOpened(place);
         ShowPendingScene();
@@ -332,6 +352,11 @@ public sealed class ScreenHost : Grid
             ShowFarm();
             return;
         }
+        if (Game.IsPractice && PracticeBlocked.Contains(id))
+        {
+            Toast("That is part of your real farm. Finish the practice first.");
+            return;
+        }
         if (!_factories.ContainsKey(id))
         {
             Toast("That part of the game opens in a later step.");
@@ -343,6 +368,13 @@ public sealed class ScreenHost : Grid
         else ShowScreen(screen, argument);
         PlaceOpened(id, argument);
     }
+
+    /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so.</summary>
+    private static readonly HashSet<string> PracticeBlocked = new(StringComparer.Ordinal)
+    {
+        "map", "store", "resident", "counter", "marketstall", "marketscene", "marketresults", "upgrades", "workshop", "kitchen", "build", "stand",
+        "greenhouse", "cafe", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
+    };
 
     public void ShowFarm()
     {

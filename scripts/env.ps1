@@ -2,6 +2,9 @@
 # 'Continue': adb writes progress to stderr, which Windows PowerShell 5.1 would turn into a terminating error under 'Stop'.
 $ErrorActionPreference = 'Continue'
 
+# Read what native tools print (adb logcat carries the app's text) as UTF-8, whatever the console happens to use, so labels with characters like the middle dot compare equal whether a script is started from PowerShell or from bash.
+try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
+
 $script:RepoRoot = Split-Path -Parent $PSScriptRoot
 
 # Android SDK: first existing candidate wins.

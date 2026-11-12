@@ -62,7 +62,8 @@ public sealed partial class FarmScreen
 
     private Rect? WorldRect(string key)
     {
-        if (key == "plot-overgrown") key = FirstWeedyPlot() is { } plot ? $"plot:{plot}" : key;
+        if (key == "plot-overgrown") key = NearestPlot(PlotStatus.Overgrown) is { } weedy ? $"plot:{weedy}" : key;
+        else if (key == "plot-ripe") key = NearestPlot(PlotStatus.Ready) is { } ripe ? $"plot:{ripe}" : key;
         var target = _session!.Targets.FirstOrDefault(t => t.Id.ToString() == key);
         if (target is null) return null;
         var a = Canvas.Camera.WorldToScreen(new Vector2(target.Bounds.X, target.Bounds.Y));
@@ -84,13 +85,13 @@ public sealed partial class FarmScreen
         return new Vector2(plots.Average(t => t.Bounds.X + t.Bounds.W / 2), plots.Average(t => t.Bounds.Y + t.Bounds.H / 2));
     }
 
-    /// <summary>The weedy plot nearest the middle of the field: on screen once the camera has flown there.</summary>
-    private string? FirstWeedyPlot()
+    /// <summary>The plot in this state (weedy, ripe…) nearest the middle of the field: on screen once the camera has flown there.</summary>
+    private string? NearestPlot(PlotStatus status)
     {
         var middle = FieldCentre();
         if (middle is null) return null;
         return _session!.Targets
-            .Where(t => t.Id.Kind == TargetId.Plot && _session.Snapshot.Plot(t.Id.Key)?.Status == PlotStatus.Overgrown)
+            .Where(t => t.Id.Kind == TargetId.Plot && _session.Snapshot.Plot(t.Id.Key)?.Status == status)
             .OrderBy(t => Vector2.DistanceSquared(new Vector2(t.Bounds.X + t.Bounds.W / 2, t.Bounds.Y + t.Bounds.H / 2), middle.Value))
             .Select(t => t.Id.Key)
             .FirstOrDefault();

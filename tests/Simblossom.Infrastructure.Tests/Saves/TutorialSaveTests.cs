@@ -4,38 +4,51 @@ using Simblossom.Engine;
 
 namespace Simblossom.Infrastructure.Tests.Saves;
 
-/// <summary>Closing the app in the middle of the walkthrough carries on from the same step; a finished one stays finished.</summary>
+/// <summary>
+/// The real farm is saved when it is made, marked as still needing its practice; closing the app during the practice leaves it
+/// that way, so Continue plays the practice first. The practice farm itself is never saved.
+/// </summary>
 public class TutorialSaveTests
 {
     [Fact]
-    public void TheStepSurvivesASaveAndALoad_AndTheScreenShowsTheSameOne()
+    public void ANewFarm_IsSavedWaitingForItsPractice_AndStaysThatWayAfterALoad()
     {
         using var saves = new TempSaves();
-        var state = NewGame.Create(TempSaves.Content, new NewGameOptions(2026, StartChapter: 0));
-        var session = new GameSession(state, TempSaves.Content);
-        session.Signal("next");
-        session.Signal("pan");
-        Assert.Equal("zoom-in", session.TutorialStep?.Id);
-        saves.Repository.Save(1, session.State);
+        var state = NewGame.Create(TempSaves.Content, new NewGameOptions(2026, "Rowan", StartChapter: 0));
+        saves.Repository.Save(1, state);
 
-        var loaded = new GameSession(saves.Repository.Load(1).State!, TempSaves.Content);
+        var loaded = saves.Repository.Load(1).State!;
 
-        Assert.Equal("zoom-in", loaded.TutorialStep?.Id);
-        Assert.Equal(3, loaded.TutorialStep!.Number);
+        Assert.Equal(1, loaded.Flags[TutorialService.PendingFlag]);
+        Assert.False(PracticeFarm.IsPractice(loaded.Flags));
     }
 
     [Fact]
-    public void ASkippedWalkthrough_StaysSkipped_AfterALoad()
+    public void AfterThePractice_TheSavedFarmIsNoLongerWaiting_AndKnowsItIsDone()
     {
         using var saves = new TempSaves();
-        var state = NewGame.Create(TempSaves.Content, new NewGameOptions(2026, StartChapter: 0));
-        var session = new GameSession(state, TempSaves.Content);
-        session.Execute(new TutorialSkip());
-        saves.Repository.Save(1, session.State);
+        var state = NewGame.Create(TempSaves.Content, new NewGameOptions(2026, "Rowan", StartChapter: 0));
+        state.Flags.Remove(TutorialService.PendingFlag);
+        state.Flags[TutorialService.DoneFlag] = 1;
+        saves.Repository.Save(1, state);
 
-        var loaded = new GameSession(saves.Repository.Load(1).State!, TempSaves.Content);
+        var loaded = saves.Repository.Load(1).State!;
 
-        Assert.Null(loaded.TutorialStep);
-        Assert.True(TutorialService.IsDone(loaded.State.Flags));
+        Assert.False(loaded.Flags.ContainsKey(TutorialService.PendingFlag));
+        Assert.True(TutorialService.IsDone(loaded.Flags));
+    }
+
+    [Fact]
+    public void ThePracticeFarmCarriesNothingBackToTheRealFarm()
+    {
+        var real = NewGame.Create(TempSaves.Content, new NewGameOptions(2026, "Rowan", StartChapter: 0));
+        var practice = PracticeFarm.Create(TempSaves.Content, real.Player);
+
+        practice.Wallet.Coins = 9999;
+        practice.Flags["anything"] = 1;
+
+        Assert.Equal(NewGame.StartingCoins, real.Wallet.Coins);
+        Assert.False(real.Flags.ContainsKey("anything"));
+        Assert.False(real.Flags.ContainsKey(PracticeFarm.Flag));
     }
 }

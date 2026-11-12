@@ -250,7 +250,7 @@
                      {
                          "row":  "17",
                          "screen":  "New farm",
-                         "control":  "Step 2 Begin (the intro storybook opens first)",
+                         "control":  "Step 2 Begin (the practice farm opens first)",
                          "id":  "newfarm.begin",
                          "setup":  [
                                        "closepanels",
@@ -258,7 +258,7 @@
                                        "tap:newfarm.next"
                                    ],
                          "expect":  {
-                                        "screen":  "intro"
+                                        "screen":  "farm"
                                     },
                          "order":  2
                      },
@@ -2474,7 +2474,7 @@
                      {
                          "row":  "D3.19",
                          "screen":  "How to play",
-                         "control":  "Replay the walkthrough",
+                         "control":  "Replay the practice farm and walkthrough",
                          "id":  "guide.replay",
                          "setup":  [
                                        "closepanels",
