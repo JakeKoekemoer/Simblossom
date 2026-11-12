@@ -161,6 +161,46 @@ public sealed class ScreenHost : Grid
         farm.NavigateHandles = Knows;
         farm.Navigate += target => Go(target);
         farm.ToastOverride = Toast;
+
+        game.SessionChanged += HookSession;
+    }
+
+    private Simblossom.Engine.GameSession? _hooked;
+
+    /// <summary>Listens to the running game for scenes that are ready to be shown.</summary>
+    private void HookSession()
+    {
+        if (_hooked is not null) _hooked.EventRaised -= OnGameEvent;
+        _hooked = Game.Session;
+        if (_hooked is not null) _hooked.EventRaised += OnGameEvent;
+    }
+
+    private void OnGameEvent(Simblossom.Contracts.IGameEvent e)
+    {
+        if (e is Simblossom.Contracts.ScenePending) Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), ShowPendingScene);
+    }
+
+    /// <summary>Called when a scene has been read to the end: the next one waiting may start.</summary>
+    public void SceneFinished() => Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(300), ShowPendingScene);
+
+    /// <summary>Shows the next waiting scene, when the player is somewhere calm.</summary>
+    public void ShowPendingScene()
+    {
+        var session = Game.Session;
+        if (session?.PendingScene is not { } id) return;
+        if (CurrentScreen is Title or "newfarm" or "morning" or "deletefarm" or "marketscene" or "") return;
+        if (_panels.Any(p => p.ScreenId == "scene")) return;
+        if (!_factories.ContainsKey("scene")) return;
+        Go($"scene:{id}");
+    }
+
+    /// <summary>Tells the story a place opened: a scene for it may start (the store, a resident, the farm…).</summary>
+    private void PlaceOpened(string id, string argument)
+    {
+        if (id == "scene") return;
+        string place = id == "resident" && argument.Length > 0 ? $"resident.{argument}" : id;
+        Game.Session?.PlaceOpened(place);
+        ShowPendingScene();
     }
 
     public GameServices Game { get; }
@@ -202,6 +242,7 @@ public sealed class ScreenHost : Grid
         var screen = Instance(id);
         if (screen.IsPanel) OpenPanel(screen, argument);
         else ShowScreen(screen, argument);
+        PlaceOpened(id, argument);
     }
 
     public void ShowFarm()
@@ -213,6 +254,7 @@ public sealed class ScreenHost : Grid
         CurrentScreen = Farm;
         FarmScreen.Canvas.Wake();
         Report();
+        PlaceOpened(Farm, "");
     }
 
     private void ShowScreen(GameScreen screen, string argument)

@@ -398,3 +398,65 @@ public class StoryTests
         Assert.All(chapters, c => Assert.NotEmpty(c.Objectives));
     }
 }
+
+public class StoryTextTests
+{
+    private static GameState State(string pronouns)
+    {
+        var s = new GameState
+        {
+            Seed = 1,
+            Rng = Simblossom.Domain.Rng.RngStreams.FromSeed(1),
+            Forecast = Simblossom.Domain.Calendar.Forecast.Create(Simblossom.Domain.Calendar.GameDate.Start, TestContent.Real.Weather, Simblossom.Domain.Rng.Pcg32.Seeded(1, 1)),
+            Player = new PlayerState { Name = "Sam", FarmName = "Bramble Farm", Pronouns = pronouns, Stamina = new Simblossom.Domain.Player.Stamina(100, 100) },
+            Inventory = new Simblossom.Domain.Inventory.PlayerInventory(40, 60),
+            Wallet = new Simblossom.Domain.Economy.Wallet(0),
+        };
+        return s;
+    }
+
+    [Theory]
+    [InlineData("she", "I told her so, and she knew. Those are her boots.")]
+    [InlineData("he", "I told him so, and he knew. Those are his boots.")]
+    [InlineData("they", "I told them so, and they knew. Those are their boots.")]
+    public void Pronouns_FollowTheNewFarmChoice(string pronouns, string expected)
+    {
+        Assert.Equal(expected, StoryText.Format("I told {them} so, and {they} knew. Those are {their} boots.", State(pronouns)));
+    }
+
+    [Fact]
+    public void NamesFarmSeasonAndWeekday_AreFilledIn()
+    {
+        string text = StoryText.Format("{player} of {farm}, {weekday} in {season}.", State("they"));
+
+        Assert.Equal("Sam of Bramble Farm, Sunday in Spring.", text);
+    }
+
+    [Fact]
+    public void TextWithoutTokens_IsReturnedAsItIs()
+    {
+        Assert.Equal("Plain words.", StoryText.Format("Plain words.", State("he")));
+    }
+
+    [Fact]
+    public void NoLineInTheStory_UsesAnUnknownToken()
+    {
+        var s = State("they");
+        var all = TestContent.Real.Story.Scenes.Values.SelectMany(x => Flatten(x.Lines)).ToList();
+
+        foreach (string text in all) Assert.DoesNotContain("{", StoryText.Format(text, s));
+    }
+
+    private static IEnumerable<string> Flatten(IReadOnlyList<LineDef> lines)
+    {
+        foreach (var l in lines)
+        {
+            yield return l.Text;
+            foreach (var c in l.Choices ?? [])
+            {
+                yield return c.Text;
+                foreach (string t in Flatten(c.Reply ?? [])) yield return t;
+            }
+        }
+    }
+}

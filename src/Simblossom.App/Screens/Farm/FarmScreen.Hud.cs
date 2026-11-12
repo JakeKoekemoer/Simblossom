@@ -507,7 +507,7 @@ public sealed partial class FarmScreen
                 break;
             case "greenhouse":
                 ShowCard("building", title, "Beds under cover grow any crop in any season.",
-                    ("farm.card.waterbeds", "Open the beds", ButtonKind.Main, () => Go("greenhouse")),
+                    ("farm.card.waterbeds", "Open the beds", ButtonKind.Main, () => { if (Do(new VisitGreenhouse()).Ok) Go("greenhouse"); }),
                     ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:greenhouse")));
                 break;
             default:

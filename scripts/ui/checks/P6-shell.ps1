@@ -48,8 +48,11 @@ Shot 'P6-05-newfarm-step2'
 [void](Tap-Id 'newfarm.changelook' 800)
 Check 'new farm: < goes back to step 1 with choices kept' ((Get-Map).Controls.ContainsKey('newfarm.next'))
 [void](Tap-Id 'newfarm.next' 800)
-[void](Tap-Id 'newfarm.begin' 6000)
-Check 'new farm: Begin opens day one on the farm' (Screen-Is 'farm')
+[void](Tap-Id 'newfarm.begin' 3000)
+Check 'new farm: Begin opens the storybook first' (Screen-Is 'intro')
+[void](Tap-Id 'intro.skip' 2500)
+[void](Tap-Id 'scene.next' 1200)
+Check 'new farm: after the storybook and the lease letter, day one is on the farm' (Screen-Is 'farm')
 Send-Debug 'look 640 400' 1200
 Shot 'P6-06-farm-after-begin'
 

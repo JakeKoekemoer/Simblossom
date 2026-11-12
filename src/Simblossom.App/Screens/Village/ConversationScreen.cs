@@ -82,6 +82,7 @@ public sealed class ConversationScreen : GameScreen
         var session = Game.Session;
         if (session is null) return;
 
+        session.Execute(new OpenChat(_residentId)); // opening the chat counts as meeting them
         var resident = session.Content.Resident(_residentId);
         _line.Text = FirstLine(session, resident);
         Refresh();
@@ -151,6 +152,11 @@ public sealed class ConversationScreen : GameScreen
                 _choices.Children.Add(Ui.Button("store.sell", $"Sell {stack.Quantity} {stack.Name.ToLowerInvariant()} · +{stack.SellValue}", () => Sell(stack),
                     weekday ? ButtonKind.Option : ButtonKind.NotYet, fontSize: 13.5));
             }
+            if (Simblossom.Domain.Story.StoryService.Chapter(session.State) == 1 && !Simblossom.Domain.Story.StoryService.IsDone(session.State, "c1g"))
+            {
+                bool enough = session.State.Wallet.Coins >= 400;
+                _choices.Children.Add(Ui.Button("store.lease", "Pay the lease (400)", PayLease, enough ? ButtonKind.Suggested : ButtonKind.NotYet, fontSize: 13.5));
+            }
             _choices.Children.Add(Ui.Button("store.seeds", "Buy seeds & supplies", () => Host.Go("counter"), ButtonKind.Main));
             _choices.Children.Add(Ui.Button("store.leave", "Just browsing · leave", Leave));
         }
@@ -182,6 +188,15 @@ public sealed class ConversationScreen : GameScreen
             _soldHere = true;
             _line.Text = "Good produce. I'll have it on the shelf by noon.";
         }
+        Refresh();
+    }
+
+    private void PayLease()
+    {
+        var session = Game.Session;
+        if (session is null) return;
+        var result = session.Execute(new PayLease(400));
+        if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
         Refresh();
     }
 

@@ -187,7 +187,8 @@ public sealed class NewFarmScreen : GameScreen
         ulong seed = BitConverter.ToUInt64(Guid.NewGuid().ToByteArray(), 0);
         Game.StartNew(new NewGameOptions(seed, name, farm, pronouns, _pace, _look, StartChapter: 0), _slot);
         Host.Settings.LastSlot = _slot;
-        Host.ShowFarm();
+        // The storybook first; its last page (or Skip) opens the farm.
         if (Host.Knows("intro")) Host.Go("intro");
+        else Host.ShowFarm();
     }
 }

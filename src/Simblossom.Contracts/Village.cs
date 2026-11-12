@@ -205,3 +205,40 @@ public sealed record PayLease(int Amount) : ICommand;
 
 /// <summary>Tap the greenhouse: after the first sale the polytunnel is patched and the beds open.</summary>
 public sealed record VisitGreenhouse : ICommand;
+
+// The journal (Phase 9)
+
+public sealed record ObjectiveRow(string Id, string Text, string Hint, int Current, int Target, bool Done, string? GoTo);
+
+/// <summary>One chapter of the journal. State: Done, Current or Sealed (sealed chapters show only their name).</summary>
+public sealed record ChapterRow(int Number, string Label, string Title, string Blurb, string State, IReadOnlyList<ObjectiveRow> Objectives);
+
+public sealed record JournalSnapshot(IReadOnlyList<ChapterRow> Chapters, string TaskText, int CurrentChapter);
+
+// Order slips (Phase 9)
+
+/// <summary>Pack (or unpack) the crate for one address of a slip.</summary>
+public sealed record PackCrate(int SlipId, string Address) : ICommand;
+
+/// <summary>"Set off with the cart": delivers the slip when every crate is packed.</summary>
+public sealed record SetOffCart(int SlipId) : ICommand;
+
+public sealed record SlipLineRow(string ItemId, string Name, int Need, int Have, string Address);
+
+public sealed record SlipAddressRow(string ResidentId, string Name, string Portrait, bool Packed, IReadOnlyList<SlipLineRow> Lines);
+
+public sealed record SlipRow(
+    int Id,
+    string Title,
+    bool Recurring,
+    IReadOnlyList<SlipAddressRow> Addresses,
+    string Note,
+    string? Clue,
+    int RewardCoins,
+    int PackedCount,
+    bool AllPacked,
+    string NoDeadline);
+
+public sealed record SlipsSnapshot(IReadOnlyList<SlipRow> Waiting, int Delivered);
+
+public sealed record SlipDelivered(int SlipId, int Coins, string? Clue) : IGameEvent;

@@ -138,6 +138,8 @@ public static class StoryService
     public static IReadOnlyList<string> Pending(GameState s) =>
         s.Notes.TryGetValue(PendingNote, out string? text) && text.Length > 0 ? text.Split(',') : [];
 
+    public static void Enqueue(GameState s, string sceneId) => Queue(s, sceneId);
+
     private static void Queue(GameState s, string sceneId)
     {
         if (Seen(s, sceneId)) return;

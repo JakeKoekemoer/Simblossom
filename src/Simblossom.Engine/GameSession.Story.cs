@@ -10,6 +10,18 @@ public sealed partial class GameSession
 
     private bool _inStory;
 
+    /// <summary>A place opened (store, farm, resident.shopkeeper…): a scene for it may start now.</summary>
+    public void PlaceOpened(string place)
+    {
+        string? id = StoryService.SceneOnOpen(State, Content.Story, place);
+        if (id is null || StoryService.Pending(State).Contains(id)) return;
+        StoryService.Enqueue(State, id);
+        Raise(new ScenePending(id));
+    }
+
+    /// <summary>Story text with the player's name, farm and pronouns filled in.</summary>
+    public string Say(string text) => StoryText.Format(text, State);
+
     /// <summary>The scene the player should see next, or null.</summary>
     public string? PendingScene => StoryService.Pending(State).FirstOrDefault();
 
@@ -54,11 +66,9 @@ public sealed partial class GameSession
         RunStory();
         foreach (string note in _morningNotes) report.ExtraRows.Add(new MorningRow("ui/icons/journal", note, "journal"));
         _morningNotes.Clear();
+        RunSlipsNight(report);
     }
 
-    private void ArriveSlips(StoryUpdate update)
-    {
-    }
 
     private CommandResult DoFinishScene(string sceneId)
     {
@@ -115,6 +125,32 @@ public sealed partial class GameSession
         State.Flags["greenhouse.open"] = 1;
         SyncGreenhouse();
         return new CommandResult(true, Note: "You patched the polytunnel: three beds that grow in any weather.");
+    }
+
+    /// <summary>The Story tab: every chapter, the current one with its objectives and progress, later ones sealed.</summary>
+    public JournalSnapshot BuildJournal()
+    {
+        int current = StoryService.Chapter(State);
+        var showing = StoryService.Showing(State, Content.Story).Select(o => o.Id).ToHashSet(StringComparer.Ordinal);
+        var rows = new List<ChapterRow>();
+
+        foreach (var chapter in Content.Story.Chapters)
+        {
+            string state = chapter.Number < current ? "Done" : chapter.Number == current ? "Current" : "Sealed";
+            var objectives = new List<ObjectiveRow>();
+            if (state != "Sealed")
+            {
+                foreach (var o in chapter.Objectives)
+                {
+                    bool done = StoryService.IsDone(State, o.Id);
+                    if (state == "Current" && !done && !showing.Contains(o.Id)) continue; // later steps of a sequential chapter stay hidden
+                    var (have, need) = ObjectiveEvaluator.Progress(State, o.Predicate);
+                    objectives.Add(new ObjectiveRow(o.Id, o.Text, o.Hint, done ? need : have, need, done, o.GoTo));
+                }
+            }
+            rows.Add(new ChapterRow(chapter.Number, chapter.Label, chapter.Title, chapter.Blurb, state, objectives));
+        }
+        return new JournalSnapshot(rows, StoryTaskText(), current);
     }
 
     /// <summary>The task chip: the first objective showing, or what to do while the chapter waits.</summary>

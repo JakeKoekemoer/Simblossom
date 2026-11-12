@@ -224,6 +224,7 @@ public static class NightRunner
         foreach (var st in s.StallStacks) sb.Append(inv, $"stall.{st.ItemId}.{st.Quality}={st.Quantity};");
         foreach (var (id, nights) in s.Constructing.OrderBy(p => p.Key, StringComparer.Ordinal)) sb.Append(inv, $"build.{id}={nights};");
         foreach (var job in s.Jobs) sb.Append(inv, $"job.{job.Recipe}={job.NightsLeft},{job.Quality};");
+        foreach (var (key, value) in s.Notes.OrderBy(p => p.Key, StringComparer.Ordinal)) sb.Append(inv, $"n.{key}={value};");
         sb.Append("debris=").AppendJoin(",", s.ClearedDebris.Order(StringComparer.Ordinal)).Append(";");
         sb.Append(inv, $"stallprice={s.StallPrice};");
         foreach (var field in s.Fields.Values.OrderBy(f => f.Id, StringComparer.Ordinal))

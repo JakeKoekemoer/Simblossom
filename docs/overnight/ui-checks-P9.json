@@ -1,0 +1,212 @@
+[
+    {
+        "check":  "intro: Begin opens the storybook",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "intro: page one has its heading",
+        "status":  "pass",
+        "detail":  "Every weekday, the same"
+    },
+    {
+        "check":  "intro: Next turns the page",
+        "status":  "pass",
+        "detail":  "Page 2 of 5"
+    },
+    {
+        "check":  "intro: the last page says Begin",
+        "status":  "pass",
+        "detail":  "Begin"
+    },
+    {
+        "check":  "prologue: the farm opens with the lease letter",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "prologue: the letter is the lease office letter",
+        "status":  "pass",
+        "detail":  "The lease office  Welcome to the restoration lease. The land is yours to work for as long as it\u0027s improving. Rent is due in instalments when you\u0027re able. There\u0027s no penalty for a slow start. The shop in the village holds the lease book. Good luck.  P.S. The roof leaks."
+    },
+    {
+        "check":  "prologue: Done closes the scene and shows the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "prologue: the task chip says what to do first",
+        "status":  "pass",
+        "detail":  "Open up the cottage"
+    },
+    {
+        "check":  "prologue: arriving at the cottage plays its scene (thought, then the note)",
+        "status":  "pass",
+        "detail":  "One room, a hard bed, and a tin roof that sings when it rains. It\u0027s a start. | A paper bag on the step, already in your satchel: 12 lettuce seeds, 6 turnip seeds, and a note. \u0027Welcome. Lettuce is quick, turnips are forgiving. The shop.\u0027"
+    },
+    {
+        "check":  "prologue: the next task shows",
+        "status":  "pass",
+        "detail":  "Clear the first field"
+    },
+    {
+        "check":  "journal: it opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: the Prologue shows its current task",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: later steps stay hidden",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: Chapter 1 is sealed",
+        "status":  "pass",
+        "detail":  "Chapter 1 · sealed"
+    },
+    {
+        "check":  "journal: a sealed chapter says why",
+        "status":  "pass",
+        "detail":  "Chapter 1"
+    },
+    {
+        "check":  "journal: Neighbours lists the village with hearts",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: Order slips says the box is empty",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: the Prologue can replay the beginning",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: replay opens the storybook",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: Skip returns to the journal",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "journal: Ã— returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "prologue: sleeping starts the morning summary",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "prologue: the morning mentions the shop note",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "chapter 1: the task chip moves on to Chapter 1",
+        "status":  "pass",
+        "detail":  "Harvest your first crop"
+    },
+    {
+        "check":  "store: the first visit plays the shopkeeper scene",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: the scene opens with the shopkeeper",
+        "status":  "pass",
+        "detail":  "So you\u0027re the one who took the old place on. Brave. The last tenant grew mostly nettles."
+    },
+    {
+        "check":  "store: a line can offer choices",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: a choice gets its reply",
+        "status":  "pass",
+        "detail":  "Fresh things. We lost the bus most days, then the café, then half the shelves. Bring me greens and I\u0027ll sell them."
+    },
+    {
+        "check":  "store: a used choice is gone, the other stays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: the scene ends and the store shows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: chapter one offers the lease",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: meeting the shopkeeper ticked that task off",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: paying the lease plays the lease scene",
+        "status":  "pass",
+        "detail":  "Four hundred, all there. I\u0027ll write it in the book. There: you\u0027re a proper tenant now, not a rumour. | Next instalment whenever the land can stand it. The lease isn\u0027t a race."
+    },
+    {
+        "check":  "store: the lease is gone after paying",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "slips: slip 13 arrived overnight",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "slips: the paper says no deadline",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "deliver: the Deliver screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "deliver: one crate for the school kitchen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "deliver: setting off early says what is missing",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "deliver: a packed crate says so",
+        "status":  "pass",
+        "detail":  "Packed · tap to unpack"
+    },
+    {
+        "check":  "deliver: the counter counts crates",
+        "status":  "pass",
+        "detail":  "1 of 1 crates packed"
+    },
+    {
+        "check":  "deliver: delivering leaves the screen",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

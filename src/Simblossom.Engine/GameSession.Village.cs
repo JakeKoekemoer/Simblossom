@@ -49,6 +49,8 @@ public sealed partial class GameSession
         OpenChat c => DoOpenChat(c.ResidentId),
         PayLease c => DoPayLease(c.Amount),
         VisitGreenhouse => DoVisitGreenhouse(),
+        PackCrate c => DoPackCrate(c.SlipId, c.Address),
+        SetOffCart c => DoSetOffCart(c.SlipId),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 

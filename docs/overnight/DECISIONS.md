@@ -54,3 +54,6 @@
 | 50 | P9 | New farms start at chapter 0 (the Prologue); debug `newfarm` and tests start at chapter 1 (NewGameOptions.StartChapter default 1). | Existing checks and tests assume the village is open. |
 | 51 | P9 | The Prologue's bag of seeds is already in the satchel from the start (B1), so scene p1_cottage only shows the note. | The farm starts with 12 lettuce and 6 turnip seeds; giving them twice would double them. |
 | 52 | P9 | The first hen arrives when slip #14's scene ends (not "the night after"). | One fewer hidden timer; the scene tells the player at once. |
+| 53 | P9 | Weekly order slips start in Chapter 2 and come on Sunday nights, from the café (once open), the school kitchen, the care centre, and the shop (Chapter 3). Story slips arrive the night after their trigger. | B19: recurring slips from Chapter 2, one per week per open buyer. |
+| 54 | P9 | A scene is shown as a panel as soon as the player is on a calm screen (not the title, new farm, morning summary or the market scene); scenes for a place start when it opens. | Keeps the story from interrupting menus and keeps scenes data-driven. |
+| 55 | P9 | Back on a screen that handles Back itself must never call Host.Back() again (it asks the screen first): the intro replay navigates to the journal directly. | Found when the replay's Skip froze the app. |

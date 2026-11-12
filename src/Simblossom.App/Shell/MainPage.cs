@@ -4,6 +4,7 @@ using Simblossom.App.Screens.Day;
 using Simblossom.App.Screens.Farm;
 using Simblossom.App.Screens.Gallery;
 using Simblossom.App.Screens.Start;
+using Simblossom.App.Screens.Story;
 using Simblossom.App.Screens.System;
 using Simblossom.App.Screens.Village;
 using Simblossom.App.Services;
@@ -85,6 +86,10 @@ public sealed class MainPage : ContentPage
         _host.Register("stand", () => new StandPanel(_host));
         _host.Register("greenhouse", () => new GreenhousePanel(_host));
         _host.Register("cafe", () => new CafeScreen(_host));
+        _host.Register("scene", () => new SceneScreen(_host));
+        _host.Register("journal", () => new JournalScreen(_host));
+        _host.Register("deliver", () => new DeliverScreen(_host));
+        _host.Register("intro", () => new IntroScreen(_host));
     }
 
     /// <summary>The Android back button: close the top panel, else go back a screen, else ask to quit (SPEC §3.5).</summary>

@@ -55,7 +55,12 @@
         "detail":  ""
     },
     {
-        "check":  "new farm: Begin opens day one on the farm",
+        "check":  "new farm: Begin opens the storybook first",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: after the storybook and the lease letter, day one is on the farm",
         "status":  "pass",
         "detail":  ""
     },
@@ -307,6 +312,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Bramble-Farm-2026-11-11-2.json Bramble-Farm-2026-11-11-3.json Bramble-Farm-2026-11-11.json"
+        "detail":  "Bramble-Farm-2026-11-11-2.json Bramble-Farm-2026-11-11-3.json Bramble-Farm-2026-11-11.json Bramble-Farm-2026-11-12.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug-5.json Hedgerow-Farm-debug-6.json Hedgerow-Farm-debug-7.json Hedgerow-Farm-debug-8.json Hedgerow-Farm-debug.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug.json"
     }
 ]

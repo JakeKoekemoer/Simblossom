@@ -117,13 +117,13 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 9 — Story system and first chapters
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 9.1 | Story model, ObjectiveEvaluator, StoryRunner | done | (pending) | 947/947 | story runner + content for Prologue-Ch2; screens in 9.2-9.5 |
-| 9.2 | Dialogue presentation | | | | |
-| 9.3 | Journal | | | | |
-| 9.4 | Order slips, order box, Deliver screen | | | | |
-| 9.5 | Intro storybook | | | | |
-| 9.6 | Prologue, Chapters 1–2 content | | | | |
-| 9.E | Emulator check: New farm → end of Chapter 2 | | | | |
+| 9.1 | Story model, ObjectiveEvaluator, StoryRunner | done | 1cf2a7f | 947/947 | story runner + content for Prologue-Ch2; screens in 9.2-9.5 |
+| 9.2 | Dialogue presentation | done | see 9.E | | SceneScreen: letter, farmer thoughts, narration, resident portraits, choices that disappear once used; director shows pending scenes when the player is somewhere calm |
+| 9.3 | Journal | done | see 9.E | | Story chapters with progress and Go buttons, sealed chapters, Order slips on paper, Neighbours, replay of the intro |
+| 9.4 | Order slips, order box, Deliver screen | done | see 9.E | | SlipService (story + weekly slips, packing, rewards, friendship), Deliver screen |
+| 9.5 | Intro storybook | done | see 9.E | | Five code-drawn pages, Next, Skip, replay from the journal |
+| 9.6 | Prologue, Chapters 1-2 content | done | see 9.E | | story/*.json plays on the emulator from New farm through the Prologue, the store scene, the lease and slip #13; slip #14, the hen and the café scene are covered by engine tests |
+| 9.E | Emulator check: Prologue to Chapter 2 | done | (pending) | 973/973 | 42/42 in ui-checks-P9.json; looked at intro, letter, journal, deliver |
 
 ## Phase 10 — Chapters 3–5, finale, endings, post-game
 | Step | What | Status | Commit | Tests | Notes |
