@@ -1,0 +1,30 @@
+# Architecture
+
+Simblossom is a C# / .NET 10 / .NET MAUI (Android only) game. Seven source projects, one direction of dependency.
+
+| Project | Holds | References |
+|---|---|---|
+| `Simblossom.Domain` | Pure rules: calendar, weather, crops, soil, water, quality, inventory, economy, market, friendship, construction, crafting, animals, story model and evaluator, slips, PCG32 random streams | nothing |
+| `Simblossom.Contracts` | Snapshots, commands, events, ids (what the UI may read and ask for) | nothing |
+| `Simblossom.Engine` | `GameSession` (partial classes per area), `NightRunner` (the night pipeline and state digest), movement (nav grid, A*, village paths), story runner | Domain, Contracts |
+| `Simblossom.Rendering` | SVG reader, draw lists, painter, camera, bitmap cache, map tiles. Never changes state | Contracts |
+| `Simblossom.Infrastructure` | Content loading and validation, `SaveRepository`, `SaveMapper`, backup and restore parsing | Domain, Contracts |
+| `Simblossom.Audio` | Procedural synth, music sequencer, Simblossom profiles and sounds (core ported from PopBlocks) | nothing |
+| `Simblossom.App` | MAUI shell: `ScreenHost`, C# screens on a 915 x 412 design-unit surface, HUD, world drawing, Android pieces, Debug-only probe and receiver | all of the above |
+
+Architecture tests fail the build if a layer reaches the wrong way.
+
+## Rules that shape the code
+- **No game rules in views, view models, event handlers or draw methods.** Screens send commands to the session and draw snapshots.
+- **Determinism.** No `DateTime.Now`, `Random.Shared` or real timers in Domain or Engine. Randomness comes from named PCG32 streams (weather, yield, market, events, orders) seeded from the farm seed. Money is integer coins. The same seed and the same commands always give the same `NightRunner.Digest`.
+- **Data, not code, for content.** Crops, items, fences, weather, market, residents, buildings, recipes, debris, story chapters/scenes/slips/lines and `features.json` live in `src/Simblossom.App/Resources/Raw/content/`. Validators (`ContentValidator`, `StoryValidator`) run at load.
+- **Saves.** One JSON file per slot (three slots), written through `save.tmp` and then swapped in, keeping the previous save as `save.backup.json`, with a schema version number. Back up shares that same file; restore parses it first and keeps the replaced farm in a backups folder.
+- **Offline.** No network code, no INTERNET permission in Release, no analytics. `scripts/Check-Permissions.ps1` and `scripts/Check-Dependencies.ps1` enforce it.
+- **Debug tooling.** Debug builds log every screen and control (`SBUI` in logcat) and accept set-up commands by broadcast (`scripts/ui/Send-Debug.ps1`). Neither is compiled into Release.
+
+## Flow of a command
+`Screen button -> GameSession method (Engine) -> Domain rules -> new GameState + events -> snapshot -> screen redraw`.
+Sleeping runs `NightRunner`: weather, crop growth, animals, construction, jobs, market and story evaluation, in a fixed order.
+
+## Scripts
+`scripts/build.ps1`, `test.ps1`, `install.ps1`, `Check-Permissions.ps1`, `Check-Dependencies.ps1`; `scripts/ui/` has the emulator helpers, the per-phase checks (`checks/P5..P12`), `Invoke-UiSweep.ps1` (over `tests/ui/controls.json`) and `Measure-Performance.ps1`.

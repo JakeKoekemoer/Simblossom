@@ -82,7 +82,7 @@
     {
         "check":  "settings: the music switch changes straight away",
         "status":  "pass",
-        "detail":  "On -\u003e Off"
+        "detail":  "Off -\u003e On"
     },
     {
         "check":  "settings: the sound switch changes straight away",
@@ -92,7 +92,7 @@
     {
         "check":  "settings: the largetext switch changes straight away",
         "status":  "pass",
-        "detail":  "Off -\u003e On"
+        "detail":  "On -\u003e Off"
     },
     {
         "check":  "settings: the reducedeffects switch changes straight away",
@@ -120,7 +120,7 @@
         "detail":  ""
     },
     {
-        "check":  "settings: \u003c goes back to the farm",
+        "check":  "settings: \u003c goes back to the menu it was opened from",
         "status":  "pass",
         "detail":  ""
     },
@@ -312,6 +312,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Bramble-Farm-2026-11-11-2.json Bramble-Farm-2026-11-11-3.json Bramble-Farm-2026-11-11.json Bramble-Farm-2026-11-12.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug-5.json Hedgerow-Farm-debug-6.json Hedgerow-Farm-debug-7.json Hedgerow-Farm-debug-8.json Hedgerow-Farm-debug.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug.json"
+        "detail":  "Bramble-Farm-2026-11-12-2.json Bramble-Farm-2026-11-12-3.json Bramble-Farm-2026-11-12.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug-5.json Hedgerow-Farm-debug-6.json Hedgerow-Farm-debug.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug.json"
     }
 ]

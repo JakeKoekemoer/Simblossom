@@ -1,4 +1,2297 @@
 {
-  "_comment": "Every control from Appendix D with its set-up and expected result. Filled in as screens are built; completed in P13.1.",
-  "controls": []
+    "_comment":  "Every control row of Appendix D4 (146) plus the D2 and D3 additions, with its set-up (debug commands; tap:\u003cid\u003e taps a control) and expected result. expect.coveredBy rows need a farm state the sweep cannot cheaply build (planted crops, market runs, deliveries, finale); the named phase check drives them and its results are in docs/overnight/ui-checks-*.json. expect.hidden rows are intentionally not in the app.",
+    "controls":  [
+                     {
+                         "row":  "1",
+                         "screen":  "Title",
+                         "control":  "Continue card",
+                         "id":  "title.slot1.continue",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen title"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  1
+                     },
+                     {
+                         "row":  "2",
+                         "screen":  "Title",
+                         "control":  "New farm",
+                         "id":  "title.slot2.new",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen title"
+                                   ],
+                         "expect":  {
+                                        "screen":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "3",
+                         "screen":  "Title",
+                         "control":  "Settings",
+                         "id":  "title.settings",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen title"
+                                   ],
+                         "expect":  {
+                                        "panel":  "quicksettings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "4",
+                         "screen":  "Title",
+                         "control":  "Settings panel: switches",
+                         "id":  "quicksettings.music",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen title",
+                                       "screen quicksettings"
+                                   ],
+                         "expect":  {
+                                        "stay":  "quicksettings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "5",
+                         "screen":  "Title",
+                         "control":  "Settings panel: Done",
+                         "id":  "quicksettings.done",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen title",
+                                       "screen quicksettings"
+                                   ],
+                         "expect":  {
+                                        "closed":  "quicksettings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "6",
+                         "screen":  "New farm",
+                         "control":  "Back (step 1)",
+                         "id":  "newfarm.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm"
+                                   ],
+                         "expect":  {
+                                        "screen":  "title"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "7",
+                         "screen":  "New farm",
+                         "control":  "Step 1 Woman / Man / Non-binary",
+                         "id":  "newfarm.farmer.man",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "8",
+                         "screen":  "New farm",
+                         "control":  "Step 1 Surprise me",
+                         "id":  "newfarm.surprise",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "9",
+                         "screen":  "New farm",
+                         "control":  "Step 1 Tabs",
+                         "id":  "newfarm.tab.hair",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm"
+                                   ],
+                         "expect":  {
+                                        "prefix":  "newfarm.haircolour."
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "10",
+                         "screen":  "New farm",
+                         "control":  "Step 1 Option tiles",
+                         "id":  "newfarm.tile.skin.2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.tab.skin"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "11",
+                         "screen":  "New farm",
+                         "control":  "Step 1 Hair colour swatches",
+                         "id":  "newfarm.haircolour.1",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.tab.hair"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "12",
+                         "screen":  "New farm",
+                         "control":  "Next: name your farm",
+                         "id":  "newfarm.next",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm"
+                                   ],
+                         "expect":  {
+                                        "control":  "newfarm.begin"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "13",
+                         "screen":  "New farm",
+                         "control":  "Step 2 Your name / Farm name fields",
+                         "id":  "newfarm.farmname",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "14",
+                         "screen":  "New farm",
+                         "control":  "Step 2 Suggest",
+                         "id":  "newfarm.suggest",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "15",
+                         "screen":  "New farm",
+                         "control":  "Step 2 Relaxed / Classic",
+                         "id":  "newfarm.pace.classic",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "16",
+                         "screen":  "New farm",
+                         "control":  "Step 2 Change look",
+                         "id":  "newfarm.changelook2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
+                                   ],
+                         "expect":  {
+                                        "control":  "newfarm.next"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "17",
+                         "screen":  "New farm",
+                         "control":  "Step 2 Begin (the intro storybook opens first)",
+                         "id":  "newfarm.begin",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
+                                   ],
+                         "expect":  {
+                                        "screen":  "intro"
+                                    },
+                         "order":  2
+                     },
+                     {
+                         "row":  "18",
+                         "screen":  "Farm",
+                         "control":  "Drag anywhere on the farm",
+                         "id":  "farm.canvas",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P5-farm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "19",
+                         "screen":  "Farm",
+                         "control":  "+ / -",
+                         "id":  "farm.hud.zoomin",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "stay":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "20",
+                         "screen":  "Farm",
+                         "control":  "Overview button",
+                         "id":  "farm.hud.overview",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "control":  "farm.overview.map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "21",
+                         "screen":  "Farm",
+                         "control":  "Date and weather pill",
+                         "id":  "farm.hud.date",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "panel":  "calendar"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "22",
+                         "screen":  "Farm",
+                         "control":  "Task chip",
+                         "id":  "farm.hud.task",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "screen":  "journal"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "23",
+                         "screen":  "Farm",
+                         "control":  "Coins",
+                         "id":  "farm.hud.coins",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "stay":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "24",
+                         "screen":  "Farm",
+                         "control":  "Map",
+                         "id":  "farm.hud.map",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "screen":  "map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "25",
+                         "screen":  "Farm",
+                         "control":  "Satchel",
+                         "id":  "farm.hud.satchel",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "panel":  "satchel"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "26",
+                         "screen":  "Farm",
+                         "control":  "Menu",
+                         "id":  "farm.hud.menu",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "panel":  "menu"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "27",
+                         "screen":  "Farm",
+                         "control":  "Any crop plot",
+                         "id":  "farm.canvas",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "28",
+                         "screen":  "Farm",
+                         "control":  "Tool dock",
+                         "id":  "farm.dock.hoe",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "stay":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "29",
+                         "screen":  "Farm",
+                         "control":  "Seed chip",
+                         "id":  "farm.dock.seedchip",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P5-farm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "30",
+                         "screen":  "Farm",
+                         "control":  "Green action button",
+                         "id":  "farm.action",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P5-farm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "31",
+                         "screen":  "Farm",
+                         "control":  "Dig up / Clear with the hoe on a crop",
+                         "id":  "plotdetails.clear",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "32",
+                         "screen":  "Farm",
+                         "control":  "Field signs",
+                         "id":  "farm.tag.sign.field",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P5-farm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "33",
+                         "screen":  "Farm",
+                         "control":  "Field upgrades",
+                         "id":  "farm.sheet",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "34",
+                         "screen":  "Farm",
+                         "control":  "Build here lots",
+                         "id":  "farm.tag.lot.road",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "panel":  "farm.card.lot"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "35",
+                         "screen":  "Farm",
+                         "control":  "Build menu option",
+                         "id":  "build.panel",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "36",
+                         "screen":  "Farm",
+                         "control":  "Build menu Build for N",
+                         "id":  "build.panel",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "37",
+                         "screen":  "Farm",
+                         "control":  "Something you built",
+                         "id":  "farm.card",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "38",
+                         "screen":  "Farm",
+                         "control":  "For sale signs",
+                         "id":  "farm.tag.lot.east",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P5-farm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "39",
+                         "screen":  "Farm",
+                         "control":  "Cottage / Tool shed / Greenhouse / Coop sparkles",
+                         "id":  "farm.card",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "40",
+                         "screen":  "Farm",
+                         "control":  "Moon button",
+                         "id":  "farm.moon",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "panel":  "endofday"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "41",
+                         "screen":  "Plot details",
+                         "control":  "Close / tap the farm",
+                         "id":  "plotdetails.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "42",
+                         "screen":  "Plot details",
+                         "control":  "Harvest",
+                         "id":  "plotdetails.harvest",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "43",
+                         "screen":  "Plot details",
+                         "control":  "Water",
+                         "id":  "plotdetails.water",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "44",
+                         "screen":  "Plot details",
+                         "control":  "Compost x3",
+                         "id":  "plotdetails.compost",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "45",
+                         "screen":  "Satchel",
+                         "control":  "Close / tap the farm",
+                         "id":  "satchel.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen satchel"
+                                   ],
+                         "expect":  {
+                                        "closed":  "satchel"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "46",
+                         "screen":  "Satchel",
+                         "control":  "Produce / Seeds / Tools tabs",
+                         "id":  "satchel.tab.seeds",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen satchel"
+                                   ],
+                         "expect":  {
+                                        "stay":  "satchel"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "47",
+                         "screen":  "Satchel",
+                         "control":  "Any item",
+                         "id":  "satchel.selected",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "48",
+                         "screen":  "Satchel",
+                         "control":  "Store (Produce)",
+                         "id":  "satchel.store",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "49",
+                         "screen":  "Satchel",
+                         "control":  "To market (Produce)",
+                         "id":  "satchel.tomarket",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "50",
+                         "screen":  "Satchel",
+                         "control":  "Plant on farm (Seeds)",
+                         "id":  "satchel.plant",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "51",
+                         "screen":  "Satchel",
+                         "control":  "Upgrade at workshop (Tools)",
+                         "id":  "satchel.upgrade",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "52",
+                         "screen":  "Tool shed storage",
+                         "control":  "Close / tap outside",
+                         "id":  "storage.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen storage"
+                                   ],
+                         "expect":  {
+                                        "closed":  "storage"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "53",
+                         "screen":  "Tool shed storage",
+                         "control":  "Any item (either side)",
+                         "id":  "storage.shed.count",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "54",
+                         "screen":  "Tool shed storage",
+                         "control":  "Store all produce",
+                         "id":  "storage.storeall",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen storage"
+                                   ],
+                         "expect":  {
+                                        "stay":  "storage"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "55",
+                         "screen":  "Tool shed storage",
+                         "control":  "Upgrade shed",
+                         "id":  "storage.upgrade",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen storage"
+                                   ],
+                         "expect":  {
+                                        "screen":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "56",
+                         "screen":  "Wardrobe",
+                         "control":  "Close / Done",
+                         "id":  "wardrobe.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "57",
+                         "screen":  "Wardrobe",
+                         "control":  "Woman / Man / Non-binary",
+                         "id":  "wardrobe.farmer.man",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe"
+                                   ],
+                         "expect":  {
+                                        "stay":  "wardrobe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "58",
+                         "screen":  "Wardrobe",
+                         "control":  "Surprise me",
+                         "id":  "wardrobe.surprise",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe"
+                                   ],
+                         "expect":  {
+                                        "stay":  "wardrobe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "59",
+                         "screen":  "Wardrobe",
+                         "control":  "Tabs",
+                         "id":  "wardrobe.tab.hair",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe"
+                                   ],
+                         "expect":  {
+                                        "prefix":  "wardrobe.haircolour."
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "60",
+                         "screen":  "Wardrobe",
+                         "control":  "Option tiles",
+                         "id":  "wardrobe.tile.skin.2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe",
+                                       "tap:wardrobe.tab.skin"
+                                   ],
+                         "expect":  {
+                                        "stay":  "wardrobe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "61",
+                         "screen":  "Wardrobe",
+                         "control":  "Hair colour swatches",
+                         "id":  "wardrobe.haircolour.1",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe",
+                                       "tap:wardrobe.tab.hair"
+                                   ],
+                         "expect":  {
+                                        "stay":  "wardrobe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "62",
+                         "screen":  "Wardrobe",
+                         "control":  "Undo changes",
+                         "id":  "wardrobe.undo",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe"
+                                   ],
+                         "expect":  {
+                                        "stay":  "wardrobe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "63",
+                         "screen":  "End of day",
+                         "control":  "Sleep until",
+                         "id":  "endofday.sleep",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen endofday"
+                                   ],
+                         "expect":  {
+                                        "screen":  "morning"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "64",
+                         "screen":  "End of day",
+                         "control":  "Keep working / tap outside",
+                         "id":  "endofday.keepworking",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen endofday"
+                                   ],
+                         "expect":  {
+                                        "closed":  "endofday"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "65",
+                         "screen":  "Morning summary",
+                         "control":  "View plot",
+                         "id":  "morning.row0.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P6-shell.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "66",
+                         "screen":  "Morning summary",
+                         "control":  "Read it",
+                         "id":  "morning.row0.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "67",
+                         "screen":  "Morning summary",
+                         "control":  "Go to cafe",
+                         "id":  "morning.row0.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "68",
+                         "screen":  "Morning summary",
+                         "control":  "Start the day",
+                         "id":  "morning.start",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen morning"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "69",
+                         "screen":  "Calendar",
+                         "control":  "Close",
+                         "id":  "calendar.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen calendar"
+                                   ],
+                         "expect":  {
+                                        "closed":  "calendar"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "70",
+                         "screen":  "Calendar",
+                         "control":  "Any day",
+                         "id":  "calendar.day3",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen calendar"
+                                   ],
+                         "expect":  {
+                                        "stay":  "calendar"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "71",
+                         "screen":  "Calendar",
+                         "control":  "Day action button",
+                         "id":  "calendar.action",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen calendar"
+                                   ],
+                         "expect":  {
+                                        "closed":  "calendar"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "72",
+                         "screen":  "Village map",
+                         "control":  "Close",
+                         "id":  "map.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "73",
+                         "screen":  "Village map",
+                         "control":  "Any building or name tag",
+                         "id":  "map.building.store",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "control":  "map.card"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "74",
+                         "screen":  "Village map",
+                         "control":  "Go home (Your farm)",
+                         "id":  "map.card.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "tap:map.building.farm"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "75",
+                         "screen":  "Village map",
+                         "control":  "Go to workshop",
+                         "id":  "map.card.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "tap:map.building.workshop"
+                                   ],
+                         "expect":  {
+                                        "screen":  "workshop"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "76",
+                         "screen":  "Village map",
+                         "control":  "Help restore it (Cafe)",
+                         "id":  "map.card.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "tap:map.building.cafe"
+                                   ],
+                         "expect":  {
+                                        "screen":  "cafe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "77",
+                         "screen":  "Village map",
+                         "control":  "Go to the store",
+                         "id":  "map.card.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "tap:map.building.store"
+                                   ],
+                         "expect":  {
+                                        "screen":  "store"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "78",
+                         "screen":  "Village map",
+                         "control":  "Go to market",
+                         "id":  "map.card.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "tap:map.building.market"
+                                   ],
+                         "expect":  {
+                                        "screen":  "marketstall"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "79",
+                         "screen":  "Village map",
+                         "control":  "Bus stop / Mill / Co-op depot",
+                         "id":  "map.building.mill",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "control":  "map.card"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "80",
+                         "screen":  "Village map",
+                         "control":  "Close on the card",
+                         "id":  "map.card.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "tap:map.building.store"
+                                   ],
+                         "expect":  {
+                                        "stay":  "map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "81",
+                         "screen":  "General store",
+                         "control":  "Close (top right)",
+                         "id":  "store.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "screen store"
+                                   ],
+                         "expect":  {
+                                        "screen":  "map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "82",
+                         "screen":  "General store",
+                         "control":  "Order slip card",
+                         "id":  "store.title",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "83",
+                         "screen":  "General store",
+                         "control":  "Who keeps sending these?",
+                         "id":  "store.title",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "84",
+                         "screen":  "General store",
+                         "control":  "Sell 2 lettuce",
+                         "id":  "store.sell",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "85",
+                         "screen":  "General store",
+                         "control":  "Buy seeds and supplies",
+                         "id":  "store.seeds",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "screen store"
+                                   ],
+                         "expect":  {
+                                        "screen":  "counter"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "86",
+                         "screen":  "General store",
+                         "control":  "Just browsing leave",
+                         "id":  "store.leave",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "screen store"
+                                   ],
+                         "expect":  {
+                                        "screen":  "map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "87",
+                         "screen":  "Store counter",
+                         "control":  "Back",
+                         "id":  "counter.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "screen store",
+                                       "screen counter"
+                                   ],
+                         "expect":  {
+                                        "screen":  "store"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "88",
+                         "screen":  "Store counter",
+                         "control":  "Buy / Sell tabs",
+                         "id":  "counter.tab.sell",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen counter"
+                                   ],
+                         "expect":  {
+                                        "stay":  "counter"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "89",
+                         "screen":  "Store counter",
+                         "control":  "Any shelf item",
+                         "id":  "counter.item.seed.turnip",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen counter"
+                                   ],
+                         "expect":  {
+                                        "stay":  "counter"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "90",
+                         "screen":  "Store counter",
+                         "control":  "minus in the basket",
+                         "id":  "counter.basket",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "91",
+                         "screen":  "Store counter",
+                         "control":  "Buy for N",
+                         "id":  "counter.buy",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "92",
+                         "screen":  "Store counter",
+                         "control":  "Sell all",
+                         "id":  "counter.sellall",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "93",
+                         "screen":  "Market stall",
+                         "control":  "Back",
+                         "id":  "stall.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen marketstall"
+                                   ],
+                         "expect":  {
+                                        "screen":  "map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "94",
+                         "screen":  "Market stall",
+                         "control":  "A filled space",
+                         "id":  "stall.space0",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "95",
+                         "screen":  "Market stall",
+                         "control":  "An empty space",
+                         "id":  "stall.space0",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "item lettuce 6",
+                                       "screen marketstall"
+                                   ],
+                         "expect":  {
+                                        "control":  "stall.picker"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "96",
+                         "screen":  "Market stall",
+                         "control":  "Low / Fair / High",
+                         "id":  "stall.price.high",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen marketstall"
+                                   ],
+                         "expect":  {
+                                        "stay":  "marketstall"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "97",
+                         "screen":  "Market stall",
+                         "control":  "Upgrades",
+                         "id":  "stall.upgrades",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen marketstall"
+                                   ],
+                         "expect":  {
+                                        "screen":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "98",
+                         "screen":  "Market stall",
+                         "control":  "Open the stall (empty stall refuses; a stocked stall is covered by P7)",
+                         "id":  "stall.open",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen marketstall"
+                                   ],
+                         "expect":  {
+                                        "toast":  "Put something on the stall first"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "99",
+                         "screen":  "Market day results",
+                         "control":  "Chat with the regular",
+                         "id":  "results.chat",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "100",
+                         "screen":  "Market day results",
+                         "control":  "Open storage",
+                         "id":  "results.storage",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "101",
+                         "screen":  "Market day results",
+                         "control":  "Head home",
+                         "id":  "results.home",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "102",
+                         "screen":  "Market day results",
+                         "control":  "Stall upgrades",
+                         "id":  "results.upgrades",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P7-village.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "103",
+                         "screen":  "Deliver order slip",
+                         "control":  "Back",
+                         "id":  "deliver.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "104",
+                         "screen":  "Deliver order slip",
+                         "control":  "Pack crate",
+                         "id":  "deliver.pack",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "105",
+                         "screen":  "Deliver order slip",
+                         "control":  "Set off with the cart",
+                         "id":  "deliver.go",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "106",
+                         "screen":  "Deliver order slip",
+                         "control":  "Back to the farm (after)",
+                         "id":  "deliver.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "107",
+                         "screen":  "Deliver order slip",
+                         "control":  "Read in journal (after)",
+                         "id":  "deliver.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "108",
+                         "screen":  "Workshop",
+                         "control":  "Back",
+                         "id":  "workshop.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "screen workshop"
+                                   ],
+                         "expect":  {
+                                        "screen":  "map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "109",
+                         "screen":  "Workshop",
+                         "control":  "Tools / Farm items / Mill tabs",
+                         "id":  "workshop.tab.mill",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen workshop"
+                                   ],
+                         "expect":  {
+                                        "stay":  "workshop"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "110",
+                         "screen":  "Workshop",
+                         "control":  "A recipe",
+                         "id":  "workshop.recipe.can2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen workshop",
+                                       "tap:workshop.tab.tools"
+                                   ],
+                         "expect":  {
+                                        "stay":  "workshop"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "111",
+                         "screen":  "Workshop",
+                         "control":  "Craft",
+                         "id":  "workshop.make.can2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen workshop",
+                                       "tap:workshop.tab.tools"
+                                   ],
+                         "expect":  {
+                                        "stay":  "workshop"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "112",
+                         "screen":  "Workshop",
+                         "control":  "See the mill five levels",
+                         "id":  "workshop.tab.mill",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "113",
+                         "screen":  "Cafe restoration",
+                         "control":  "Back",
+                         "id":  "cafe.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "screen cafe"
+                                   ],
+                         "expect":  {
+                                        "screen":  "map"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "114",
+                         "screen":  "Cafe restoration",
+                         "control":  "Give N",
+                         "id":  "cafe.give.coins",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen cafe"
+                                   ],
+                         "expect":  {
+                                        "stay":  "cafe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "115",
+                         "screen":  "Cafe restoration",
+                         "control":  "Reopen the cafe",
+                         "id":  "cafe.reopen",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen cafe"
+                                   ],
+                         "expect":  {
+                                        "stay":  "cafe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "116",
+                         "screen":  "Cafe restoration",
+                         "control":  "Back to the map (after)",
+                         "id":  "cafe.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "117",
+                         "screen":  "Cafe restoration",
+                         "control":  "Cafe upgrades (after)",
+                         "id":  "cafe.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "118",
+                         "screen":  "Buildings and upgrades",
+                         "control":  "Back",
+                         "id":  "upgrades.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen upgrades"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "119",
+                         "screen":  "Buildings and upgrades",
+                         "control":  "Building buttons",
+                         "id":  "upgrades.building.shed",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen upgrades"
+                                   ],
+                         "expect":  {
+                                        "stay":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "120",
+                         "screen":  "Buildings and upgrades",
+                         "control":  "Level thumbnails",
+                         "id":  "upgrades.level.3",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen upgrades"
+                                   ],
+                         "expect":  {
+                                        "stay":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "121",
+                         "screen":  "Buildings and upgrades",
+                         "control":  "Ask the carpenter / Help fund this upgrade",
+                         "id":  "upgrades.book",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen upgrades"
+                                   ],
+                         "expect":  {
+                                        "stay":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "122",
+                         "screen":  "Buildings and upgrades",
+                         "control":  "Restore it at the cafe",
+                         "id":  "upgrades.building.cafe",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P8-build.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "123",
+                         "screen":  "Buildings and upgrades",
+                         "control":  "Greyed buttons",
+                         "id":  "upgrades.building.mill",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen upgrades"
+                                   ],
+                         "expect":  {
+                                        "stay":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "124",
+                         "screen":  "Journal",
+                         "control":  "Close",
+                         "id":  "journal.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "125",
+                         "screen":  "Journal",
+                         "control":  "Story / Order slips / Neighbours tabs",
+                         "id":  "journal.tab.order_slips",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal"
+                                   ],
+                         "expect":  {
+                                        "stay":  "journal"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "126",
+                         "screen":  "Journal",
+                         "control":  "Chapter buttons",
+                         "id":  "journal.chapter.1",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal",
+                                       "tap:journal.tab.story"
+                                   ],
+                         "expect":  {
+                                        "stay":  "journal"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "127",
+                         "screen":  "Journal",
+                         "control":  "Go / Deliver / Set up",
+                         "id":  "journal.go.c3a",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "128",
+                         "screen":  "Journal",
+                         "control":  "An order slip",
+                         "id":  "journal.slip",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "129",
+                         "screen":  "Journal",
+                         "control":  "Plan the delivery (slip 14)",
+                         "id":  "journal.deliver",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "130",
+                         "screen":  "Journal",
+                         "control":  "Grow it on the farm (slip 15)",
+                         "id":  "journal.go.c3a",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "131",
+                         "screen":  "Journal",
+                         "control":  "A neighbour",
+                         "id":  "journal.neighbour",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "132",
+                         "screen":  "Journal",
+                         "control":  "Show on map",
+                         "id":  "journal.map",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "133",
+                         "screen":  "Menu",
+                         "control":  "Close / tap outside / Resume",
+                         "id":  "menu.resume",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "closed":  "menu"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "134",
+                         "screen":  "Menu",
+                         "control":  "Journal",
+                         "id":  "menu.journal",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "screen":  "journal"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "135",
+                         "screen":  "Menu",
+                         "control":  "Calendar",
+                         "id":  "menu.calendar",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "panel":  "calendar"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "136",
+                         "screen":  "Menu",
+                         "control":  "Buildings",
+                         "id":  "menu.buildings",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "screen":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "137",
+                         "screen":  "Menu",
+                         "control":  "Wardrobe",
+                         "id":  "menu.wardrobe",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "screen":  "wardrobe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "138",
+                         "screen":  "Menu",
+                         "control":  "Storage",
+                         "id":  "menu.storage",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "panel":  "storage"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "139",
+                         "screen":  "Menu",
+                         "control":  "Settings",
+                         "id":  "menu.settings",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "screen":  "settings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "140",
+                         "screen":  "Menu",
+                         "control":  "Save and quit",
+                         "id":  "menu.savequit",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu"
+                                   ],
+                         "expect":  {
+                                        "screen":  "title"
+                                    },
+                         "order":  1
+                     },
+                     {
+                         "row":  "141",
+                         "screen":  "Settings",
+                         "control":  "Back",
+                         "id":  "settings.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen menu",
+                                       "tap:menu.settings"
+                                   ],
+                         "expect":  {
+                                        "panel":  "menu"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "142",
+                         "screen":  "Settings",
+                         "control":  "Switches",
+                         "id":  "settings.largetext",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings"
+                                   ],
+                         "expect":  {
+                                        "stay":  "settings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "143",
+                         "screen":  "Settings",
+                         "control":  "Language Change",
+                         "id":  "settings.language",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "hidden":  "English only (OWN C14, Appendix A row 22): the Language row is hidden by design."
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "144",
+                         "screen":  "Settings",
+                         "control":  "Pace Switch",
+                         "id":  "settings.pace",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings"
+                                   ],
+                         "expect":  {
+                                        "stay":  "settings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "145",
+                         "screen":  "Settings",
+                         "control":  "Back up / Choose",
+                         "id":  "settings.backup",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings",
+                                       "swipe:up"
+                                   ],
+                         "expect":  {
+                                        "panel":  "backup"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "146",
+                         "screen":  "Settings",
+                         "control":  "Credits View",
+                         "id":  "settings.credits",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings",
+                                       "swipe:up"
+                                   ],
+                         "expect":  {
+                                        "screen":  "credits"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D2.1",
+                         "screen":  "Settings (D2)",
+                         "control":  "Music volume slider",
+                         "id":  "settings.musicvolume",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings"
+                                   ],
+                         "expect":  {
+                                        "control":  "settings.musicvolume"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D2.2",
+                         "screen":  "Settings (D2)",
+                         "control":  "Sound effects volume slider",
+                         "id":  "settings.soundvolume",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings"
+                                   ],
+                         "expect":  {
+                                        "control":  "settings.soundvolume"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.1",
+                         "screen":  "Intro storybook",
+                         "control":  "Next page",
+                         "id":  "intro.next",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen intro"
+                                   ],
+                         "expect":  {
+                                        "stay":  "intro"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.2",
+                         "screen":  "Intro storybook",
+                         "control":  "Skip",
+                         "id":  "intro.skip",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen intro"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P9-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.3",
+                         "screen":  "Resident chat",
+                         "control":  "Chat",
+                         "id":  "talk.chat",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen map",
+                                       "screen store"
+                                   ],
+                         "expect":  {
+                                        "stay":  "store"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.4",
+                         "screen":  "Resident chat",
+                         "control":  "Give a gift",
+                         "id":  "talk.gift",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "item lettuce 6",
+                                       "screen map",
+                                       "screen store"
+                                   ],
+                         "expect":  {
+                                        "control":  "talk.giftpicker"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.5",
+                         "screen":  "Contract offer",
+                         "control":  "Keep the farm as it is",
+                         "id":  "contract.keep",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P10-late-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.6",
+                         "screen":  "Finale choice",
+                         "control":  "Choose the coop",
+                         "id":  "finale.coop",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P10-late-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.7",
+                         "screen":  "Ending",
+                         "control":  "Continue to credits",
+                         "id":  "ending.credits",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P10-late-story.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.8",
+                         "screen":  "Credits",
+                         "control":  "Back",
+                         "id":  "credits.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings",
+                                       "swipe:up",
+                                       "tap:settings.credits"
+                                   ],
+                         "expect":  {
+                                        "screen":  "settings"
+                                    },
+                         "order":  0
+                     }
+                 ]
 }

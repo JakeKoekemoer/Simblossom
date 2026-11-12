@@ -149,12 +149,12 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 12.2 | Back up / restore, damaged-save message | done | see 12.E | | Backup panel (share sheet) and Restore panel (file picker, slot choice, replace asks twice, old farm kept); damaged-save recovery message was in P4 |
 | 12.3 | Performance pass, PERFORMANCE.md | done | see 12.E | | Measure-Performance.ps1 at all five zooms; draw avg 4.4-5.0 ms; cache budget 96 to 64 MB; memory 258-303 MB (Debug) |
 | 12.4 | Release build, no-INTERNET check, dependency list | done | see 12.E | | Release builds, APK 32.7 MB, no INTERNET, only approved direct packages (docs/overnight/RELEASE.md) |
-| 12.E | Emulator check | done | (pending) | 1028/1028 | 18/18 in ui-checks-P12.json |
+| 12.E | Emulator check | done | 54c5833 | 1028/1028 | 18/18 in ui-checks-P12.json |
 
 ## Phase 13 — Full UI sweep, fixes and hand-over
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 13.1 | controls.json complete; Invoke-UiSweep; fixes | | | | |
+| 13.1 | controls.json complete; Invoke-UiSweep; fixes | done | (pending) | 1028/1028 | 156 rows: 100 tapped, 55 covered by phase checks, 1 hidden (Language), 0 failed; results in docs/overnight/ui-sweep-results.json |
 | 13.2 | Appendix F §F6; PROGRESS summary | | | | |
 | 13.3 | Final docs pass | | | | |
 

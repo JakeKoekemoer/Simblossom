@@ -157,6 +157,15 @@ public sealed class SettingsScreen : GameScreen
 
     public override void OnShown(string? argument) => Refresh();
 
+    /// <summary>Settings is opened from the Menu, so Back (‹ or the phone's button) puts the Menu back (Appendix D4).</summary>
+    public override bool OnBack()
+    {
+        if (_quick) return false;
+        Host.ShowFarm();
+        Host.Go("menu");
+        return true;
+    }
+
     private string Id(string name) => $"{(_quick ? "quicksettings" : "settings")}.{name}";
 
     private void Refresh()
