@@ -1,0 +1,247 @@
+[
+    {
+        "check":  "start: Begin opens the intro storybook, not the walkthrough",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "start: the arrival letter comes before any coaching",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "welcome: the walkthrough starts by itself on a new farm",
+        "status":  "pass",
+        "detail":  "Welcome to your farm"
+    },
+    {
+        "check":  "welcome: it says which step it is",
+        "status":  "pass",
+        "detail":  "STEP 1 OF 19"
+    },
+    {
+        "check":  "welcome: it can be skipped, and has a Next button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "welcome: no tip card gets in the way",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pan: the step asks the player to drag",
+        "status":  "pass",
+        "detail":  "Look around"
+    },
+    {
+        "check":  "pan: the message sits in the middle of the screen",
+        "status":  "pass",
+        "detail":  "card x=675 y=244 w=1050 h=593"
+    },
+    {
+        "check":  "pan: a sliding finger shows how",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pan: it waits (nothing happens until the player drags)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pan: dragging the farm moves on, even from the message",
+        "status":  "pass",
+        "detail":  "Zoom in"
+    },
+    {
+        "check":  "zoom: the + button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "zoom: tapping + moves on to zooming out",
+        "status":  "pass",
+        "detail":  "Zoom out"
+    },
+    {
+        "check":  "zoom: the minus button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: the step names the cottage",
+        "status":  "pass",
+        "detail":  "Your cottage"
+    },
+    {
+        "check":  "cottage: the cottage is on screen with the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: the message card is not covering the cottage",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: tapping it walks the farmer over; its scene plays first",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "card: then the cottage card step asks for it to be closed",
+        "status":  "pass",
+        "detail":  "The cottage card"
+    },
+    {
+        "check":  "card: the close button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "field: closing the card moves on; the camera shows the field",
+        "status":  "pass",
+        "detail":  "Your first field"
+    },
+    {
+        "check":  "tools: the dock has the ring round it",
+        "status":  "pass",
+        "detail":  "Your tools"
+    },
+    {
+        "check":  "plot: the step asks for a weedy plot, and the ring is round one",
+        "status":  "pass",
+        "detail":  "Choose a plot"
+    },
+    {
+        "check":  "plot: the message card is not covering the plots",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear: walking to the plot and arriving moves on to clearing",
+        "status":  "pass",
+        "detail":  "Clear the weeds"
+    },
+    {
+        "check":  "clear: the green button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "seeds: clearing the plot moves on to picking seeds",
+        "status":  "pass",
+        "detail":  "Pick your seeds"
+    },
+    {
+        "check":  "seeds: the seeds tool has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "plant: choosing seeds moves on to planting",
+        "status":  "pass",
+        "detail":  "Plant"
+    },
+    {
+        "check":  "plant: the button says Plant",
+        "status":  "pass",
+        "detail":  "Plant"
+    },
+    {
+        "check":  "can: planting moves on to the watering can",
+        "status":  "pass",
+        "detail":  "Pick the watering can"
+    },
+    {
+        "check":  "water: choosing the can moves on to watering",
+        "status":  "pass",
+        "detail":  "Water it"
+    },
+    {
+        "check":  "water: the button says Water",
+        "status":  "pass",
+        "detail":  "Water"
+    },
+    {
+        "check":  "stamina: watering moves on to stamina, with the ring on the bar",
+        "status":  "pass",
+        "detail":  "Stamina"
+    },
+    {
+        "check":  "task: the task chip has the ring round it",
+        "status":  "pass",
+        "detail":  "What to do next"
+    },
+    {
+        "check":  "moon: the moon has the ring round it",
+        "status":  "pass",
+        "detail":  "Going to bed"
+    },
+    {
+        "check":  "moon: the end-of-day panel opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sleep: Sleep goes to the morning summary",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "done: back on the farm, the last step says that is the basics",
+        "status":  "pass",
+        "detail":  "That\u0027s the basics"
+    },
+    {
+        "check":  "done: the last step says Finish",
+        "status":  "pass",
+        "detail":  "Finish"
+    },
+    {
+        "check":  "done: Finish ends it, and the coach is gone",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "after: no tip card for the farm (the walkthrough taught it)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "after: other places still get their tip card (the satchel)",
+        "status":  "pass",
+        "detail":  "Your satchel"
+    },
+    {
+        "check":  "skip: starting it again shows step 1",
+        "status":  "pass",
+        "detail":  "Welcome to your farm"
+    },
+    {
+        "check":  "skip: Skip removes it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "replay: How to play offers to replay the walkthrough",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "replay: it goes to the farm and starts from the welcome",
+        "status":  "pass",
+        "detail":  "Welcome to your farm"
+    },
+    {
+        "check":  "switch: with Tips off the coach steps aside",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "switch: with Tips on it is back where it was",
+        "status":  "pass",
+        "detail":  "Welcome to your farm"
+    }
+]

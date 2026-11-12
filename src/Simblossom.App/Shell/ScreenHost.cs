@@ -130,6 +130,7 @@ public sealed class ScreenHost : Grid
     private readonly Grid _panelLayer = new() { SafeAreaEdges = SafeAreaEdges.None, InputTransparent = true, CascadeInputTransparent = false };
     private readonly List<GameScreen> _panels = [];
     private readonly Stack<string> _history = new();
+    private readonly CoachOverlay _coach;
     private readonly Border _toast;
     private readonly Label _toastLabel;
     private int _toastToken;
@@ -146,6 +147,8 @@ public sealed class ScreenHost : Grid
         Children.Add(farm);
         Children.Add(_screenLayer);
         Children.Add(_panelLayer);
+        _coach = new CoachOverlay(this);
+        Children.Add(_coach);
 
         _toastLabel = Ui.Text("", 13, Fonts.NunitoBold, Palette.Page);
         _toastLabel.LineBreakMode = LineBreakMode.TailTruncation;
@@ -162,8 +165,10 @@ public sealed class ScreenHost : Grid
         farm.NavigateHandles = Knows;
         farm.Navigate += target => Go(target);
         farm.ToastOverride = Toast;
+        farm.ProbeExtra = () => UiProbe.Controls(_coach);
 
         game.SessionChanged += HookSession;
+        settings.Changed += () => Dispatcher.Dispatch(RefreshCoach); // Tips switched on or off: the walkthrough shows or hides
     }
 
     private Simblossom.Engine.GameSession? _hooked;
@@ -174,11 +179,13 @@ public sealed class ScreenHost : Grid
         if (_hooked is not null) _hooked.EventRaised -= OnGameEvent;
         _hooked = Game.Session;
         if (_hooked is not null) _hooked.EventRaised += OnGameEvent;
+        Dispatcher.Dispatch(RefreshCoach);
     }
 
     private void OnGameEvent(Simblossom.Contracts.IGameEvent e)
     {
         if (e is Simblossom.Contracts.ScenePending) Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), ShowPendingScene);
+        if (e is Simblossom.Contracts.TutorialChanged changed) Dispatcher.Dispatch(() => OnTutorialChanged(changed.Step));
         PlaySoundFor(e);
     }
 
@@ -229,7 +236,31 @@ public sealed class ScreenHost : Grid
     {
         ShowPendingScene();
         MaybeShowTip(CurrentScreen); // the first farm tip waits for the arrival letter to be read
+        RefreshCoach();              // and so does the walkthrough
     });
+
+    private static readonly string[] Cheers = ["Nice!", "Well done!", "That's it!", "Lovely.", "Perfect."];
+    private bool _coachPreviousWasAction;
+
+    /// <summary>The walkthrough moved on: cheer if the player just did something, fly the camera if the new step asks, and redraw it.</summary>
+    private void OnTutorialChanged(Simblossom.Contracts.TutorialStepInfo? step)
+    {
+        if (step is not null && _coachPreviousWasAction) Toast(Cheers[step.Number % Cheers.Length]);
+        _coachPreviousWasAction = step is { IsInfo: false };
+        if (step?.Camera is { } camera) FarmScreen.FlyTo(camera, clearOfMessage: step.Position != "centre");
+        RefreshCoach();
+    }
+
+    /// <summary>
+    /// Shows the walkthrough step on the farm, when Tips are on. It steps aside for story scenes, tip cards and any other
+    /// panel (except the end-of-day panel, where it explains the Sleep button), and for every screen but the farm.
+    /// </summary>
+    public void RefreshCoach()
+    {
+        var step = Game.Session?.TutorialStep;
+        bool show = step is not null && Settings.Tips && CurrentScreen == Farm && _panels.All(p => p.ScreenId == "endofday");
+        _coach.Update(show ? step : null);
+    }
 
     /// <summary>
     /// Shows the tutorial card for a place that just opened, once per farm, when tips are on and nothing more important is
@@ -439,6 +470,7 @@ public sealed class ScreenHost : Grid
     public void Report()
     {
         UpdateAudio();
+        RefreshCoach();
         Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(350), () =>
         {
             string[] panels = _panels.Select(p => p.ScreenId).ToArray();
@@ -449,6 +481,7 @@ public sealed class ScreenHost : Grid
             }
             UiProbe.Screen(CurrentScreen, panels);
             UiProbe.Controls(_panels.Count > 0 ? _panels[^1] : _screenLayer);
+            UiProbe.Controls(_coach);
         });
     }
 }

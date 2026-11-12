@@ -2441,6 +2441,63 @@
                                         "coveredBy":  "scripts/ui/checks/P13-tutorial.ps1"
                                     },
                          "order":  0
+                     },
+                     {
+                         "row":  "D3.19",
+                         "screen":  "How to play",
+                         "control":  "Replay the walkthrough",
+                         "id":  "guide.replay",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen guide"
+                                   ],
+                         "expect":  {
+                                        "screen":  "farm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.20",
+                         "screen":  "Walkthrough",
+                         "control":  "Next (information steps)",
+                         "id":  "tutorial.next",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-walkthrough.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.21",
+                         "screen":  "Walkthrough",
+                         "control":  "Skip tutorial",
+                         "id":  "tutorial.skip",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-walkthrough.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.22",
+                         "screen":  "Walkthrough",
+                         "control":  "Drag to look around, + and minus zoom, tap the cottage, clear, plant, water, the moon",
+                         "id":  "tutorial.card",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-walkthrough.ps1"
+                                    },
+                         "order":  0
                      }
                  ]
 }

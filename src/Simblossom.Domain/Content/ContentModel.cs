@@ -277,6 +277,8 @@ public sealed record GameContent
     public Domain.Story.StoryContent Story { get; init; } = Domain.Story.StoryContent.Empty;
     /// <summary>The tutorial cards and How to play topics (content/tips.json).</summary>
     public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
+    /// <summary>The guided walkthrough for a new farm (content/tutorial.json).</summary>
+    public Domain.Tips.TutorialDef Tutorial { get; init; } = new([], []);
 
     public RecipeDef Recipe(string id) =>
         Recipes.TryGetValue(id, out var r) ? r : throw new KeyNotFoundException($"Unknown recipe '{id}'.");

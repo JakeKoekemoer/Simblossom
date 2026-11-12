@@ -344,6 +344,7 @@ public sealed partial class FarmScreen
 
     private void CloseCards()
     {
+        bool wasOpen = _card.IsVisible || _sheet.IsVisible;
         _card.IsVisible = false;
         _sheet.IsVisible = false;
         _overviewPanel.IsVisible = false;
@@ -352,6 +353,7 @@ public sealed partial class FarmScreen
         Canvas.Scene.SelectedPlotId = null;
         Canvas.Wake();
         ReportProbeSoon();
+        if (wasOpen) _session?.Signal("card.closed"); // the walkthrough waits for the cottage card to be closed
     }
 
     private void ShowPlotCard(string plotId, bool keepArmed = false)

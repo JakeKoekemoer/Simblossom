@@ -27,12 +27,18 @@ public sealed partial class FarmScreen : Grid
         Children.Add(Canvas);
 
         Canvas.WorldTapped += OnWorldTapped;
+        // The walkthrough waits for the player to look around and zoom: tell the game when they do.
+        Canvas.Panned += () => _session?.Signal("pan");
+        Canvas.Zoomed += direction => _session?.Signal(direction > 0 ? "zoom.in" : "zoom.out");
         BuildHud();
         game.SessionChanged += () => Attach(game.Session);
         Attach(game.Session);
     }
 
     public FarmCanvasView Canvas { get; }
+
+    /// <summary>Debug builds: the host adds the controls it draws over the farm (the walkthrough) to the UI probe.</summary>
+    public Action? ProbeExtra { get; set; }
 
     private void Attach(GameSession? session)
     {
@@ -192,6 +198,12 @@ public sealed partial class FarmScreen : Grid
                 _session.State.Player.Stamina.Current = stamina;
                 _session.Touch();
                 break;
+            case "tutorial" when words.Length > 1:
+                // tutorial start | skip | <step number>
+                if (words[1] == "start") _session.Execute(new TutorialStart());
+                else if (words[1] is "skip" or "off") _session.Execute(new TutorialSkip());
+                else if (int.TryParse(words[1], out int step)) _session.TutorialJumpTo(step);
+                break;
             case "probe":
                 ReportProbe();
                 break;
@@ -206,6 +218,7 @@ public sealed partial class FarmScreen : Grid
         UiProbe.Screen("farm", OpenPanels());
         double density = DeviceDisplay.MainDisplayInfo.Density;
         ReportControls(density);
+        ProbeExtra?.Invoke();
         if (_session is null) return;
         foreach (var target in _session.Targets)
         {

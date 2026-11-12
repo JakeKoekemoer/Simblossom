@@ -73,6 +73,7 @@ public sealed class GuideScreen : GameScreen
     private readonly Label _legend;
     private readonly VerticalStackLayout _reader;
     private readonly UiButton _tips;
+    private readonly UiButton _replay;
     private string _selected = "";
     private bool _fromMenu;
 
@@ -84,6 +85,7 @@ public sealed class GuideScreen : GameScreen
         _legend = Ui.Text("A ✓ means you have seen that tip.", 11, Fonts.NunitoSemiBold, Palette.MutedText);
         _legend.AutomationId = "guide.legend";
         _tips = Ui.Button("guide.tips", "", ToggleTips, ButtonKind.Option, fontSize: 13);
+        _replay = Ui.Button("guide.replay", "Replay the walkthrough", Replay, ButtonKind.Option, fontSize: 13);
 
         Place(CloseButton("guide.back", back: true), 24, 14);
         Place(Ui.Heading("How to play", 22), 76, 12);
@@ -92,7 +94,7 @@ public sealed class GuideScreen : GameScreen
         Place(Ui.Panel("guide.list", new ScrollView { Content = _list, HeightRequest = 292, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(12, 10)), 24, 70, 290, 322);
 
         _reader = new VerticalStackLayout { Spacing = 8, Children = { _group, _title, _text } };
-        var tipsRow = new VerticalStackLayout { Spacing = 4, VerticalOptions = LayoutOptions.End, Children = { _legend, _tips } };
+        var tipsRow = new VerticalStackLayout { Spacing = 4, VerticalOptions = LayoutOptions.End, Children = { _legend, _replay, _tips } };
         var inside = new Grid { RowDefinitions = { new RowDefinition(GridLength.Star), new RowDefinition(GridLength.Auto) } };
         inside.Add(_reader, 0, 0);
         inside.Add(tipsRow, 0, 1);
@@ -117,6 +119,16 @@ public sealed class GuideScreen : GameScreen
 
     private IReadOnlyList<GuideTopic> Topics() =>
         Game.Session?.GuideTopics() ?? Game.Content.Tips.Select(t => new GuideTopic(t.Id, t.Group, t.Title, t.Text, false)).ToList();
+
+    /// <summary>Starts the guided walkthrough again on this farm and goes to the farm to play it.</summary>
+    private void Replay()
+    {
+        var session = Game.Session;
+        if (session is null) return;
+        Host.Settings.Tips = true; // the walkthrough is part of the tips; asking for it switches them on
+        session.Execute(new TutorialStart());
+        Host.ShowFarm();
+    }
 
     private void ToggleTips()
     {
@@ -161,6 +173,7 @@ public sealed class GuideScreen : GameScreen
         _title.Text = current.Title;
         _text.Text = current.Text;
         _legend.IsVisible = Game.Session is not null;
+        _replay.IsVisible = Game.Session is not null; // the walkthrough belongs to a farm
         bool on = Host.Settings.Tips;
         _tips.Text = $"Tips while you play: {(on ? "On" : "Off")}";
         _tips.Kind = on ? ButtonKind.Main : ButtonKind.Option;

@@ -35,7 +35,7 @@ public static class TipValidator
 {
     public const int MaxTextLength = 300;
 
-    private static readonly string[] TimedWords = ["hurry", "countdown", "timer", "o'clock", "a.m.", "p.m."];
+    internal static readonly string[] TimedWords =["hurry", "countdown", "timer", "o'clock", "a.m.", "p.m."];
 
     public static IReadOnlyList<string> Validate(IReadOnlyList<TipDef> tips)
     {

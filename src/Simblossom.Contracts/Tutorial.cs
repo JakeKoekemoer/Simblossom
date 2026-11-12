@@ -1,0 +1,26 @@
+namespace Simblossom.Contracts;
+
+/// <summary>The player pressed Next on an information step of the walkthrough.</summary>
+public sealed record TutorialNext : ICommand;
+
+/// <summary>The player skipped the walkthrough. It will not start again by itself.</summary>
+public sealed record TutorialSkip : ICommand;
+
+/// <summary>Start the walkthrough again from its first step (How to play, "Replay the walkthrough").</summary>
+public sealed record TutorialStart : ICommand;
+
+/// <summary>The screen reports something the walkthrough may be waiting for ("pan", "zoom.in", "panel.endofday"…).</summary>
+public sealed record TutorialSignal(string Kind) : ICommand;
+
+/// <summary>
+/// The walkthrough step to show now. <see cref="Wait"/> is what it waits for ("next" for an information step with a Next
+/// button), <see cref="Focus"/> what to point at, <see cref="Camera"/> where the camera flies to, <see cref="Position"/> where the
+/// message sits (centre, top or bottom).
+/// </summary>
+public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position)
+{
+    public bool IsInfo => Wait == "next";
+}
+
+/// <summary>The walkthrough moved to another step, or ended (<see cref="Step"/> is null).</summary>
+public sealed record TutorialChanged(TutorialStepInfo? Step) : IGameEvent;

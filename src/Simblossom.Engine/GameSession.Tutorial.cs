@@ -1,0 +1,92 @@
+using Simblossom.Contracts;
+using Simblossom.Domain.Tips;
+
+namespace Simblossom.Engine;
+
+/// <summary>The guided walkthrough: what the player is being asked to do now, and what the game's own events count as doing it.</summary>
+public sealed partial class GameSession
+{
+    private TutorialStepInfo? Info(TutorialStepDef? step) => step is null
+        ? null
+        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position);
+
+    /// <summary>The step to show now, or null when the walkthrough is not running (finished, skipped, or a farm that never had it).</summary>
+    public TutorialStepInfo? TutorialStep => Info(TutorialService.Current(Content.Tutorial.Steps, State.Flags));
+
+    public bool TutorialActive => TutorialService.Number(State.Flags) != 0;
+
+    /// <summary>The screen reports that the player did something. Returns true when that moved the walkthrough on.</summary>
+    public bool Signal(string kind)
+    {
+        if (!TutorialService.Signal(Content.Tutorial.Steps, State.Flags, kind)) return false;
+        AfterTutorialMove();
+        return true;
+    }
+
+    /// <summary>Puts the walkthrough on a given step (1-based; 0 ends it). For set-up in the Debug build and for tests.</summary>
+    public void TutorialJumpTo(int number)
+    {
+        if (number <= 0) State.Flags.Remove(TutorialService.StepFlag);
+        else State.Flags[TutorialService.StepFlag] = Math.Min(number, Content.Tutorial.Steps.Count);
+        AfterTutorialMove();
+    }
+
+    private CommandResult DoTutorialSignal(string kind)
+    {
+        Signal(kind);
+        return CommandResult.Done;
+    }
+
+    private CommandResult DoTutorialNext()
+    {
+        Signal(TutorialService.Next);
+        return CommandResult.Done;
+    }
+
+    private CommandResult DoTutorialSkip()
+    {
+        TutorialService.Skip(State.Flags);
+        AfterTutorialMove();
+        return CommandResult.Done;
+    }
+
+    private CommandResult DoTutorialStart()
+    {
+        if (Content.Tutorial.Steps.Count == 0) return CommandResult.Refused("There is no walkthrough to play.");
+        TutorialService.Start(State.Flags);
+        AfterTutorialMove();
+        return CommandResult.Done;
+    }
+
+    private void AfterTutorialMove()
+    {
+        if (!TutorialActive)
+        {
+            // What the walkthrough taught need not be taught again by a tip card.
+            foreach (string tip in Content.Tutorial.CompletesTips) State.Flags[TipService.FlagFor(tip)] = 1;
+        }
+        Touch();
+        Raise(new TutorialChanged(TutorialStep));
+    }
+
+    /// <summary>The game's own events count as doing what the walkthrough asks (clearing, planting, watering, the night…).</summary>
+    private void TutorialFrom(IGameEvent e)
+    {
+        if (!TutorialActive) return;
+        string? kind = e switch
+        {
+            Arrived a when a.Target.Kind == TargetId.Building && a.Target.Key == "cottage" => "arrived.building.cottage",
+            Arrived a when a.Target.Kind == TargetId.Plot => "arrived.plot",
+            PlotCleared => "plot.cleared",
+            Planted => "planted",
+            Watered => "watered",
+            DayEnded => "slept",
+            ToolSelected { Tool: Tool.Hoe } => "tool.hoe",
+            ToolSelected { Tool: Tool.Seeds } => "tool.seeds",
+            ToolSelected { Tool: Tool.WateringCan } => "tool.can",
+            ToolSelected { Tool: Tool.Basket } => "tool.basket",
+            _ => null,
+        };
+        if (kind is not null) Signal(kind);
+    }
+}

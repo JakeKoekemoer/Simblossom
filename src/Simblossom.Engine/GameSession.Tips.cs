@@ -8,7 +8,7 @@ public sealed partial class GameSession
 {
     /// <summary>The tip to show for a place that just opened (a screen or panel id), or null when there is none left.</summary>
     public TipInfo? NextTip(string place) =>
-        TipService.Next(Content.Tips, State.Flags, place) is { } tip ? new TipInfo(tip.Id, tip.Group, Say(tip.Title), Say(tip.Text)) : null;
+        !TutorialActive && TipService.Next(Content.Tips, State.Flags, place) is { } tip ? new TipInfo(tip.Id, tip.Group, Say(tip.Title), Say(tip.Text)) : null;
 
     /// <summary>Every topic of the guide in file order, with whether its card has been read on this farm.</summary>
     public IReadOnlyList<GuideTopic> GuideTopics() =>

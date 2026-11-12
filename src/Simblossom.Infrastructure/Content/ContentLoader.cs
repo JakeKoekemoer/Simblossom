@@ -44,6 +44,7 @@ public static class ContentLoader
         var scenes = Read(source, "story/scenes.json", ContentJson.Default.ScenesFile, problems);
         var slips = Read(source, "story/slips.json", ContentJson.Default.SlipsFile, problems);
         var tips = Read(source, "tips.json", ContentJson.Default.TipsFile, problems);
+        var tutorial = Read(source, "tutorial.json", ContentJson.Default.TutorialFileDef, problems);
 
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
@@ -60,6 +61,7 @@ public static class ContentLoader
         Require(scenes?.Scenes, "story/scenes.json", "scenes", problems);
         Require(slips?.Slips, "story/slips.json", "slips", problems);
         Require(tips?.Tips, "tips.json", "tips", problems);
+        Require(tutorial?.Steps, "tutorial.json", "steps", problems);
         if (farming is not null)
         {
             Require(farming.Water, "farming.json", "water", problems);
@@ -98,10 +100,12 @@ public static class ContentLoader
             Recipes = ToMap(recipes!.Recipes!, r => r.Id, "recipes.json", "recipe", problems),
             Story = new Domain.Story.StoryContent(chapters!.Chapters!.OrderBy(c => c.Number).ToList(), ToMap(scenes!.Scenes!, x => x.Id, "story/scenes.json", "scene", problems), slips!.Slips!.OrderBy(x => x.Id).ToList()),
             Tips = tips!.Tips!,
+            Tutorial = new Domain.Tips.TutorialDef(tutorial!.Steps, tutorial.CompletesTips ?? []),
         };
 
         problems.AddRange(ContentValidator.Validate(content));
         problems.AddRange(Domain.Tips.TipValidator.Validate(content.Tips));
+        problems.AddRange(Domain.Tips.TutorialValidator.Validate(content.Tutorial, content.Tips));
         if (problems.Count > 0) throw new ContentException(problems);
         return content;
     }
@@ -201,6 +205,9 @@ public sealed record SlipsFile(IReadOnlyList<Domain.Story.SlipDef>? Slips);
 
 public sealed record TipsFile(IReadOnlyList<Domain.Tips.TipDef>? Tips);
 
+/// <summary>The walkthrough file; its steps are nullable so a missing list is reported by name.</summary>
+public sealed record TutorialFileDef(IReadOnlyList<Domain.Tips.TutorialStepDef>? Steps, IReadOnlyList<string>? CompletesTips);
+
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     UseStringEnumConverter = true,
@@ -222,4 +229,5 @@ public sealed record TipsFile(IReadOnlyList<Domain.Tips.TipDef>? Tips);
 [JsonSerializable(typeof(ScenesFile))]
 [JsonSerializable(typeof(SlipsFile))]
 [JsonSerializable(typeof(TipsFile))]
+[JsonSerializable(typeof(TutorialFileDef))]
 internal sealed partial class ContentJson : JsonSerializerContext;

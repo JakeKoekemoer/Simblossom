@@ -1,0 +1,231 @@
+using Microsoft.Maui.Controls.Shapes;
+using Simblossom.App.Controls;
+using Simblossom.Contracts;
+
+namespace Simblossom.App.Shell;
+
+/// <summary>
+/// The guided walkthrough on screen: one message card (in the middle for the big first lessons, at the top otherwise), a
+/// pulsing ring around whatever the player is asked to use, and Next / Skip buttons. It never blocks the game: touches go
+/// straight through to the farm except on its own buttons. It decides nothing; the game says which step this is.
+/// </summary>
+public sealed class CoachOverlay : Grid
+{
+    private readonly ScreenHost _host;
+    private readonly AbsoluteLayout _ringLayer = new() { InputTransparent = true, SafeAreaEdges = SafeAreaEdges.None };
+    private readonly Border _ringOuter, _ringInner;
+    private readonly Border _card;
+    private readonly Label _stepLabel, _title, _text, _hint;
+    private readonly HorizontalStackLayout _gesture;
+    private readonly Border _dot;
+    private readonly UiButton _next, _skip;
+    private readonly IDispatcherTimer _timer;
+    private TutorialStepInfo? _step;
+    private bool _pulsing, _dotMoving;
+
+    public CoachOverlay(ScreenHost host)
+    {
+        _host = host;
+        SafeAreaEdges = SafeAreaEdges.None;
+        InputTransparent = true;
+        CascadeInputTransparent = false;
+        IsVisible = false;
+
+        // The ring: a dark outline under a gold one, so it shows on grass, sand and parchment alike.
+        _ringOuter = MakeRing(Palette.DarkInk, 9, "tutorial.ring");
+        _ringInner = MakeRing(Palette.Butter, 4, "tutorial.ring.inner");
+        _ringLayer.Children.Add(_ringOuter);
+        _ringLayer.Children.Add(_ringInner);
+        Children.Add(_ringLayer);
+
+        _stepLabel = Ui.Text("", 11, Fonts.NunitoExtraBold, Palette.SageDeep);
+        _stepLabel.AutomationId = "tutorial.step";
+        _title = Ui.Heading("", 21);
+        _title.AutomationId = "tutorial.title";
+        _text = Ui.Text("", 15, Fonts.NunitoSemiBold);
+        _text.AutomationId = "tutorial.text";
+        _hint = Ui.Text("Your turn: try it now.", 12.5, Fonts.NunitoExtraBold, Palette.SageDeep);
+        _hint.AutomationId = "tutorial.hint";
+        foreach (var label in new[] { _stepLabel, _title, _text, _hint }) label.InputTransparent = true;
+
+        // A finger that slides left and right: the picture for "drag to look around".
+        _dot = new Border
+        {
+            WidthRequest = 26, HeightRequest = 26, BackgroundColor = Palette.Page, Stroke = new SolidColorBrush(Palette.DarkInk), StrokeThickness = 2.5,
+            StrokeShape = new Ellipse(), InputTransparent = true, AutomationId = "tutorial.finger",
+        };
+        _gesture = new HorizontalStackLayout
+        {
+            Spacing = 10, HorizontalOptions = LayoutOptions.Center, InputTransparent = true,
+            Children =
+            {
+                Arrows("‹ ‹ ‹"), _dot, Arrows("› › ›"),
+            },
+        };
+
+        _next = Ui.Button("tutorial.next", "Next ›", OnNext, ButtonKind.Main, fontSize: 14);
+        _next.MinimumHeightRequest = 40;
+        _skip = Ui.Button("tutorial.skip", "Skip tutorial", OnSkip, ButtonKind.Option, fontSize: 12);
+        _skip.MinimumHeightRequest = 34;
+        var buttons = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 4, 0, 0) };
+        buttons.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        buttons.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        buttons.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        buttons.Add(_skip, 0);
+        buttons.Add(_next, 2);
+
+        var content = new VerticalStackLayout { Spacing = 5, Children = { _stepLabel, _title, _text, _gesture, _hint, buttons } };
+        _card = Ui.Panel("tutorial.card", content, radius: 22, padding: new Thickness(20, 14));
+        _card.WidthRequest = 400;
+        _card.HorizontalOptions = LayoutOptions.Center;
+        // Nothing on the card takes a touch except its two buttons, so a drag that starts on the card still moves the farm.
+        Children.Add(_card);
+
+        _timer = Dispatcher.CreateTimer();
+        _timer.Interval = TimeSpan.FromMilliseconds(200);
+        _timer.Tick += (_, _) => PlaceRing();
+    }
+
+    /// <summary>Shows this step, or hides the overlay when there is none (or it should not show right now).</summary>
+    public void Update(TutorialStepInfo? step)
+    {
+        _step = step;
+        if (step is null)
+        {
+            IsVisible = false;
+            _timer.Stop();
+            StopAnimations();
+            return;
+        }
+
+        _stepLabel.Text = $"STEP {step.Number} OF {step.Total}";
+        _title.Text = step.Title;
+        _text.Text = step.Text;
+        _gesture.IsVisible = step.Id == "pan";
+        _hint.IsVisible = !step.IsInfo;
+        _next.IsVisible = step.IsInfo;
+        _next.Text = step.Number == step.Total ? "Finish" : "Next ›";
+        _skip.IsVisible = step.Number < step.Total;
+        SemanticProperties.SetDescription(_card, $"Step {step.Number} of {step.Total}. {step.Title}. {step.Text}");
+
+        // The big first lessons sit in the middle. Everything else sits at the left, so the thing it points at can be shown on the right.
+        _card.VerticalOptions = step.Position switch { "centre" => LayoutOptions.Center, "bottom" => LayoutOptions.End, _ => LayoutOptions.Start };
+        _card.HorizontalOptions = step.Position == "centre" ? LayoutOptions.Center : LayoutOptions.Start;
+        _card.WidthRequest = step.Position == "centre" ? 400 : 370;
+        _card.Margin = step.Position switch { "bottom" => new Thickness(24, 0, 0, 74), "top" => new Thickness(24, 96, 0, 0), _ => new Thickness(0) };
+
+        IsVisible = true;
+        _host.FarmScreen.HideHint();
+        PlaceRing();
+        if (!_timer.IsRunning) _timer.Start();
+        if (step.Id == "pan") StartDot();
+        else StopDot();
+    }
+
+    private void OnNext() => _host.Game.Session?.Execute(new TutorialNext());
+
+    private void OnSkip()
+    {
+        _host.Game.Session?.Execute(new TutorialSkip());
+        _host.Toast("Skipped. You can replay it any time from How to play.");
+    }
+
+    /// <summary>Puts the ring round the thing the step points at; hides it when that is not on screen.</summary>
+    private void PlaceRing()
+    {
+        if (_step?.Focus is not { } focus || !IsVisible)
+        {
+            HideRing();
+            return;
+        }
+        var rect = _host.FarmScreen.FocusRect(focus);
+        if (rect is not { } r || r.Width < 2 || r.Height < 2 || r.Right < 0 || r.Bottom < 0 || r.X > Width || r.Y > Height)
+        {
+            HideRing();
+            return;
+        }
+
+        var padded = new Rect(r.X - 7, r.Y - 7, r.Width + 14, r.Height + 14);
+        foreach (var ring in new[] { _ringOuter, _ringInner })
+        {
+            AbsoluteLayout.SetLayoutBounds(ring, padded);
+            ring.StrokeShape = new RoundRectangle { CornerRadius = Math.Min(24, padded.Height / 2) };
+            ring.IsVisible = true;
+        }
+        StartPulse();
+    }
+
+    private void HideRing()
+    {
+        _ringOuter.IsVisible = false;
+        _ringInner.IsVisible = false;
+        StopPulse();
+    }
+
+    private void StartPulse()
+    {
+        if (_pulsing || _host.Settings.ReducedEffects) return;
+        _pulsing = true;
+        var pulse = new Animation();
+        pulse.Add(0, 0.5, new Animation(v => SetRingScale(v), 1.0, 1.07, Easing.SinInOut));
+        pulse.Add(0.5, 1, new Animation(v => SetRingScale(v), 1.07, 1.0, Easing.SinInOut));
+        pulse.Commit(this, "coach-pulse", 16, 1100, repeat: () => true);
+    }
+
+    private void StopPulse()
+    {
+        if (!_pulsing) return;
+        _pulsing = false;
+        this.AbortAnimation("coach-pulse");
+        SetRingScale(1);
+    }
+
+    private void SetRingScale(double v)
+    {
+        _ringOuter.Scale = v;
+        _ringInner.Scale = v;
+    }
+
+    private void StartDot()
+    {
+        if (_dotMoving || _host.Settings.ReducedEffects) return;
+        _dotMoving = true;
+        var slide = new Animation();
+        slide.Add(0, 0.5, new Animation(v => _dot.TranslationX = v, -22, 22, Easing.SinInOut));
+        slide.Add(0.5, 1, new Animation(v => _dot.TranslationX = v, 22, -22, Easing.SinInOut));
+        slide.Commit(this, "coach-dot", 16, 1600, repeat: () => true);
+    }
+
+    private void StopDot()
+    {
+        if (!_dotMoving) return;
+        _dotMoving = false;
+        this.AbortAnimation("coach-dot");
+        _dot.TranslationX = 0;
+    }
+
+    private void StopAnimations()
+    {
+        StopPulse();
+        StopDot();
+    }
+
+    private static Border MakeRing(Color colour, double thickness, string id) => new()
+    {
+        AutomationId = id,
+        BackgroundColor = Colors.Transparent,
+        Stroke = new SolidColorBrush(colour),
+        StrokeThickness = thickness,
+        StrokeShape = new RoundRectangle { CornerRadius = 16 },
+        InputTransparent = true,
+        IsVisible = false,
+    };
+
+    private static Label Arrows(string text)
+    {
+        var label = Ui.Text(text, 18, Fonts.NunitoExtraBold, Palette.SageDeep);
+        label.VerticalOptions = LayoutOptions.Center;
+        label.InputTransparent = true;
+        return label;
+    }
+}

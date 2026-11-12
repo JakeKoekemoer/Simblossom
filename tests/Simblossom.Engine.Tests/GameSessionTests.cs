@@ -20,6 +20,14 @@ public sealed class Farm
         Session.EventRaised += Events.Add;
     }
 
+    /// <summary>A farm built from a state the test prepared (for example one made with a different StartChapter).</summary>
+    public Farm(GameState state)
+    {
+        State = state;
+        Session = new GameSession(state, Content);
+        Session.EventRaised += Events.Add;
+    }
+
     public GameState State { get; }
 
     public GameSession Session { get; }

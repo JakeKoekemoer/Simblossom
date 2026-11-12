@@ -233,6 +233,7 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 11 Audio | `P11-audio.ps1` | 15/15 |
 | 12 System | `P12-system.ps1` | 18/18 |
 | 13 Tutorial | `P13-tutorial.ps1` | 31/31 |
+| 14 Walkthrough | `P14-walkthrough.ps1` | 49/49 |
 
 ### Not verified overnight (please check by hand)
 - Back up: the share sheet opens and Back returns safely. Restore: the file picker opens and cancelling is safe. Picking a real file and restoring it by tapping was not driven (the import itself is covered by tests).

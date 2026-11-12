@@ -3,8 +3,8 @@
 ## Summary
 _Run finished on 12 Nov 2026 (started 11 Nov 2026). Everything is on branch `development`; nothing was pushed and `live` is untouched._
 
-- **Done:** Phases 0 to 13, plus a tutorial (one-time tip cards and a How to play guide, switchable in Settings). The game plays from New farm through the intro, five chapters, both endings, credits and the post-game: farm, village, market, building, crafting, animals, story, audio, accessibility switches, back up and restore.
-- **Tests:** 1059 unit tests passing (Domain 544, Engine 250, Rendering 156, Infrastructure 86, Audio 23). UI: P5 49/49, P6 63/63, P7 51/51, P8 48/48, P9 42/42, P10 35/35, P11 15/15, P12 18/18, P13 tutorial 31/31 on the emulator, and the Phase 13 sweep over `tests/ui/controls.json`: 166 rows, 107 tapped and passed, 58 covered by the phase checks, 1 hidden by design (Language, English only), 0 failed. Results are in Appendix F section F6 (`docs/spec/F-morning-checklist.md`).
+- **Done:** Phases 0 to 13, plus a tutorial (a guided walkthrough that waits for the player, one-time tip cards and a How to play guide, switchable in Settings). The game plays from New farm through the intro, five chapters, both endings, credits and the post-game: farm, village, market, building, crafting, animals, story, audio, accessibility switches, back up and restore.
+- **Tests:** 1091 unit tests passing (Domain 560, Engine 260, Rendering 160, Infrastructure 88, Audio 23). UI: P5 49/49, P6 63/63, P7 51/51, P8 48/48, P9 42/42, P10 35/35, P11 15/15, P12 18/18, P13 tutorial 31/31, P14 walkthrough 49/49 on the emulator, and the Phase 13 sweep over `tests/ui/controls.json`: 166 rows, 107 tapped and passed, 58 covered by the phase checks, 1 hidden by design (Language, English only), 0 failed. Results are in Appendix F section F6 (`docs/spec/F-morning-checklist.md`).
 - **Builds:** Debug and Release succeed; the Release APK (32.4 MB) asks for no INTERNET permission (`scripts/Check-Permissions.ps1`); only approved packages (`scripts/Check-Dependencies.ps1`).
 - **Not verified, for the morning:** real backup and restore through Android's share sheet and file picker, how the audio sounds, the commercial ending (engine tests only), Release performance on a real phone. Debug-build emulator measurements are in `docs/overnight/PERFORMANCE.md`.
 - **Known gaps:** rail fence, planter and bench decorations, fence gate art for levels 1 and 2, hedge bushes on bought land (see `docs/overnight/DECISIONS.md`).
@@ -160,6 +160,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.2 | Appendix F §F6; PROGRESS summary | done | 5b9be87 | 1028/1028 | F6 written with all 156 rows; summary at the top rewritten |
 | 13.3 | Final docs pass | done | e5c8c06 | 1028/1028 | README refreshed; ARCHITECTURE, GAME_DESIGN, STORY_BIBLE, ART_GUIDE and NAMING_REGISTER written (they went in with the 13.1 commit) |
 | 13.5 | Tutorial: tip cards and How to play | done | 8ce66a0 | 1059/1059 | 31 unit tests added; P13-tutorial 31/31; sweep 166 rows, 0 failed |
+| 13.7 | Guided walkthrough (directional tutorial) | done | (pending) | 1091/1091 | 19 steps; P14 49/49; 32 unit tests added; sweep rerun pending (170 rows in controls.json) |
 
 ## Unfinished
 _None yet._

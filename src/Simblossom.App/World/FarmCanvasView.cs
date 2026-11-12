@@ -27,6 +27,9 @@ public sealed class FarmCanvasView : GraphicsView
     private bool _dragging, _pinching, _touchDown;
     private float _pinchStartDistance, _pinchStartZoom;
     private int _lastTilesBucket = -1;
+    private float _panDistance;
+    private bool _panReported;
+    private Vector2? _glideTarget;
 
     public FarmCanvasView(AssetCatalog catalog, BitmapCache cache, FarmLayout layout)
     {
@@ -66,6 +69,12 @@ public sealed class FarmCanvasView : GraphicsView
     /// <summary>The camera moved or zoomed: overlays reposition themselves.</summary>
     public event Action? CameraChanged;
 
+    /// <summary>The player dragged the farm a clear distance (once per touch). The walkthrough waits for this.</summary>
+    public event Action? Panned;
+
+    /// <summary>The zoom step changed: +1 for closer, -1 for further away.</summary>
+    public event Action<int>? Zoomed;
+
     /// <summary>Other animations (effects) that need the frame timer to keep running.</summary>
     public Func<float, bool>? AnimateEffects { get; set; }
 
@@ -89,6 +98,13 @@ public sealed class FarmCanvasView : GraphicsView
         }
     }
 
+    /// <summary>Flies the camera to a world point (the walkthrough shows the cottage, then the first field). A touch on the farm stops it.</summary>
+    public void GlideTo(Vector2 world)
+    {
+        _glideTarget = world;
+        Wake();
+    }
+
     public void ZoomIn() => ApplyZoom(Camera.ZoomIndex + 1, null);
 
     public void ZoomOut() => ApplyZoom(Camera.ZoomIndex - 1, null);
@@ -102,7 +118,9 @@ public sealed class FarmCanvasView : GraphicsView
 
     private void ApplyZoom(int index, Vector2? anchor)
     {
+        int before = Camera.ZoomIndex;
         if (!Camera.SetZoomIndex(index, anchor)) return;
+        Zoomed?.Invoke(Camera.ZoomIndex > before ? 1 : -1);
         CameraChanged?.Invoke();
         UiProbe.Note($"farm zoom step={Camera.ZoomIndex + 1} zoom={Camera.Zoom.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
         Wake();
@@ -115,6 +133,12 @@ public sealed class FarmCanvasView : GraphicsView
         _clock.Restart();
 
         bool busy = false;
+        if (_glideTarget is { } glide)
+        {
+            if (Camera.GlideToward(glide, dt)) CameraChanged?.Invoke();
+            else _glideTarget = null;
+            busy = _glideTarget is not null;
+        }
         if (_session is not null)
         {
             busy = _session.Tick(TimeSpan.FromSeconds(dt));
@@ -146,6 +170,9 @@ public sealed class FarmCanvasView : GraphicsView
     {
         if (e.Touches.Length == 0) return;
         _touchDown = true;
+        _glideTarget = null;
+        _panDistance = 0;
+        _panReported = false;
         _dragging = false;
         _downPoint = _lastPoint = e.Touches[0];
         if (e.Touches.Length >= 2) BeginPinch(e.Touches);
@@ -174,7 +201,13 @@ public sealed class FarmCanvasView : GraphicsView
         if (!_dragging && p.Distance(_downPoint) > TapSlop) _dragging = true;
         if (_dragging)
         {
+            _panDistance += MathF.Sqrt((p.X - _lastPoint.X) * (p.X - _lastPoint.X) + (p.Y - _lastPoint.Y) * (p.Y - _lastPoint.Y));
             Camera.PanByScreen(p.X - _lastPoint.X, p.Y - _lastPoint.Y);
+            if (!_panReported && _panDistance >= 60f)
+            {
+                _panReported = true;
+                Panned?.Invoke();
+            }
             CameraChanged?.Invoke();
             Invalidate();
         }

@@ -122,6 +122,25 @@ public sealed class Camera
     }
 
     /// <summary>
+    /// Flies the view toward a world point (the walkthrough shows the cottage, the first field). Call each frame; the move is an
+    /// exponential ease that is most of the way in about a third of a second, never overshoots, and stays inside the farm.
+    /// Returns true while the view is still moving.
+    /// </summary>
+    public bool GlideToward(Vector2 target, float dtSeconds)
+    {
+        var before = Centre;
+        float t = 1f - MathF.Exp(-6f * Math.Clamp(dtSeconds, 0f, 0.1f));
+        Centre = Vector2.Lerp(Centre, target, t);
+        Clamp();
+        if (Vector2.Distance(Centre, target) < 0.5f)
+        {
+            Centre = target;
+            Clamp();
+        }
+        return Vector2.DistanceSquared(before, Centre) > 1e-6f;
+    }
+
+    /// <summary>
     /// Eases the view so the farmer stays inside the middle 60% of it. Call each frame while the farmer walks,
     /// never during a drag. Returns true when the view moved.
     /// </summary>

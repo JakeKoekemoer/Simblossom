@@ -115,6 +115,7 @@ public sealed partial class GameSession
 
     internal void Raise(IGameEvent e)
     {
+        TutorialFrom(e);
         if (_executing > 0) _pendingEvents.Add(e);
         else EventRaised?.Invoke(e);
     }
