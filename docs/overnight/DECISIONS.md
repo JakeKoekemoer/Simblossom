@@ -35,3 +35,8 @@
 | 31 | P6 | Settings live in MAUI Preferences (per device), not in the save; Pace stays in the save. | They must work on the title screen before any farm is loaded. |
 | 32 | P6 | The farmer's look gains an optional held Item (wardrobe's Item tab); on the farm the hand shows the active tool instead. | Appendix E2 lists the item layer and the design has an Item tab. |
 | 33 | P6 | docs/reference/design-screen-text.md holds the text of all 22 design screens, read from the export. | Wording reference for the remaining phases; the browser pane could not take screenshots while hidden. |
+| 34 | P7 | The crowd preference shown on the stall is read from a copy of the market stream, so looking never uses a roll and the market then uses the same one. | The design shows "Crowd wants X today" before opening; determinism must hold. |
+| 35 | P7 | Until the story system sets it (P9), the chapter flag defaults to 1; residents appear from their `fromChapter`. | Everyday lines and who is in the village depend on the chapter. |
+| 36 | P7 | Selling to the shopkeeper gives no friendship; friendship comes only from chats, gifts and deliveries (B20), not the design's "+1 heart". | B20 takes precedence (A-precedence) and the numbers there are exact. |
+| 37 | P7 | Bus stop, Mill and Depot show as dashed "closed" tags until their building level is 2 or more; their cards explain how they open. | Appendix D says the card explains when they open; building work is Phase 8. |
+| 38 | P7 | Debug commands `date <n>`, `chapter <n>`, `stall <item> <quality> <n>` set up UI checks (Debug builds only). | Weekend and chapter states are otherwise days of play away. |

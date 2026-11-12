@@ -236,7 +236,7 @@ public sealed partial class GameSession
             residents.Add(new ResidentSnapshot(
                 r.Id, r.Name, r.About, r.Portrait,
                 FriendshipService.Hearts(state, Content), FriendshipService.HeartWords(state, Content), state.Met,
-                place is not null, place is null ? "Not out today" : PlaceName(place),
+                place is not null, place ?? "", place is null ? "Not out today" : PlaceName(place),
                 FriendshipService.ChattedToday(state, date), FriendshipService.GiftedThisWeek(state, date),
                 FriendshipService.IsBirthday(r, date), r.Likes));
         }
@@ -252,9 +252,36 @@ public sealed partial class GameSession
             return new StackSnapshot(s.ItemId, item.Name, (QualityLevel)s.Quality, s.Quantity,
                 PricingService.Market(item, s.Quality, State.StallPrice, Content), item.Kind.ToString());
         }).ToList();
+        // Today's crowd preference is read from a copy of the market stream: looking never uses up a roll.
+        var preview = new Pcg32(State.Rng.Get(RngStreams.Market).State);
+        var preference = MarketSimulator.RollPreference(preview);
+        int level = State.Level(Buildings.Stall);
+        string upgrade = level >= 5
+            ? $"Market hall · Lv {level}. The best stall there is."
+            : $"Stall · Lv {level}. Next level: {MarketSimulator.StallSpaces(level + 1, Content) - StallSpaces} more space(s) or a bigger crowd";
         return new StallSnapshot(stacks, StallSpaces, (StallPrice)State.StallPrice, State.Date.IsMarketDay, MarketOpenedToday,
-            State.Date.Weekday.ToString(), State.Forecast.Today.ToWords());
+            State.Date.Weekday.ToString(), State.Forecast.Today.ToWords(),
+            MarketSimulator.PreferenceWords(preference), MarketSimulator.PriceNote(State.StallPrice), upgrade);
     }
+
+    /// <summary>The store's shelves today: seeds in season, then goods.</summary>
+    public IReadOnlyList<ShelfItem> BuildShelf()
+    {
+        int storeLevel = State.Level(Buildings.Store);
+        var shelf = new List<ShelfItem>();
+        foreach (var crop in StoreCatalog.Seeds(State.Date.Season, storeLevel, Content))
+            shelf.Add(new ShelfItem(crop.Id, crop.SeedLabel, true, crop.SeedCost, "Goes straight into your satchel."));
+        foreach (var item in StoreCatalog.Goods(storeLevel, Content))
+        {
+            int? price = StoreCatalog.UnitPrice(new BasketLine(item.Id, false, 1), State.Date.Season, storeLevel, Content, StorePriceOverrides());
+            if (price is not null) shelf.Add(new ShelfItem(item.Id, item.Name, false, price.Value, ""));
+        }
+        return shelf;
+    }
+
+    public int BasketTotal(IReadOnlyList<BasketEntry> basket) =>
+        TransactionService.BasketTotal(basket.Select(b => new BasketLine(b.Id, b.IsSeed, b.Quantity)).ToList(),
+            State.Date.Season, State.Level(Buildings.Store), Content, StorePriceOverrides());
 
     public static string PlaceName(string place) => place switch
     {

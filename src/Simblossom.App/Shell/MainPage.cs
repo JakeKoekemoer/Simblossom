@@ -5,6 +5,7 @@ using Simblossom.App.Screens.Farm;
 using Simblossom.App.Screens.Gallery;
 using Simblossom.App.Screens.Start;
 using Simblossom.App.Screens.System;
+using Simblossom.App.Screens.Village;
 using Simblossom.App.Services;
 using Simblossom.Engine;
 using Simblossom.Rendering.Assets;
@@ -70,6 +71,13 @@ public sealed class MainPage : ContentPage
         _host.Register("menu", () => new MenuPanel(_host));
         _host.Register("settings", () => new SettingsScreen(_host, quick: false));
         _host.Register("quit", () => new QuitPanel(_host));
+        _host.Register("map", () => new VillageMapScreen(_host));
+        _host.Register("store", () => new ConversationScreen(_host, isStore: true));
+        _host.Register("resident", () => new ConversationScreen(_host, isStore: false));
+        _host.Register("counter", () => new StoreCounterScreen(_host));
+        _host.Register("marketstall", () => new MarketStallScreen(_host));
+        _host.Register("marketscene", () => new MarketSceneScreen(_host));
+        _host.Register("marketresults", () => new MarketResultsScreen(_host));
     }
 
     /// <summary>The Android back button: close the top panel, else go back a screen, else ask to quit (SPEC §3.5).</summary>

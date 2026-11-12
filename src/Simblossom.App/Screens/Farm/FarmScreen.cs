@@ -147,6 +147,18 @@ public sealed partial class FarmScreen : Grid
             case "day" when words.Length > 1 && int.TryParse(words[1], out int days):
                 for (int i = 0; i < days; i++) _session.Execute(new Sleep());
                 break;
+            case "date" when words.Length > 1 && int.TryParse(words[1], out int dayIndex):
+                _session.State.Date = Simblossom.Domain.Calendar.GameDate.Start.AddDays(Math.Max(0, dayIndex));
+                _session.Touch();
+                break;
+            case "chapter" when words.Length > 1 && int.TryParse(words[1], out int chapter):
+                _session.State.Flags[GameSession.ChapterFlag] = chapter;
+                _session.Touch();
+                break;
+            case "stall" when words.Length > 3 && int.TryParse(words[3], out int onStall):
+                _session.State.Inventory.Storage.AddUpTo(words[1], Enum.Parse<Simblossom.Domain.Content.Quality>(words[2], true), onStall);
+                _session.Touch();
+                break;
             case "level" when words.Length > 2 && int.TryParse(words[2], out int level):
                 _session.State.BuildingLevels[words[1]] = level;
                 _session.Touch();

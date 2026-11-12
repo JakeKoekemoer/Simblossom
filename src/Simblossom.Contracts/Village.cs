@@ -59,6 +59,7 @@ public sealed record ResidentSnapshot(
     string HeartWords,
     bool Met,
     bool HereToday,
+    string PlaceKey,
     string Where,
     bool ChattedToday,
     bool GiftedThisWeek,
@@ -72,7 +73,13 @@ public sealed record StallSnapshot(
     bool MarketDay,
     bool OpenedToday,
     string Weekday,
-    string WeatherWords);
+    string WeatherWords,
+    string PreferenceWords,
+    string PriceNote,
+    string UpgradeNote);
+
+/// <summary>One thing on the store's shelves.</summary>
+public sealed record ShelfItem(string Id, string Name, bool IsSeed, int Price, string Note);
 
 public sealed record VillageSnapshot(
     string Weekday,

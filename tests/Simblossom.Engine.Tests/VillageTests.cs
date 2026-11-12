@@ -253,6 +253,34 @@ public class VillageTests
     }
 
     [Fact]
+    public void TheCrowdPreference_ShownOnTheStall_IsTheOneTheMarketThenUses()
+    {
+        var farm = SaturdayFarm();
+        Stock(farm, "carrot", 3);
+        farm.Do(new StallPut("carrot", QualityLevel.Standard, 3));
+
+        string first = farm.Session.BuildStall().PreferenceWords;
+        string second = farm.Session.BuildStall().PreferenceWords; // looking twice uses up nothing
+        farm.Do(new OpenStall());
+
+        Assert.Equal(first, second);
+        Assert.Equal(first, farm.Last<MarketOpened>().Report.PreferenceWords);
+    }
+
+    [Fact]
+    public void Shelf_ListsSeedsInSeason_ThenGoods_WithPrices()
+    {
+        var farm = new Farm();
+
+        var shelf = farm.Session.BuildShelf();
+
+        Assert.Contains(shelf, s => s is { Id: "lettuce", IsSeed: true, Price: > 0 });
+        Assert.Contains(shelf, s => s is { Id: "compost", IsSeed: false });
+        Assert.Equal(2 * shelf.First(s => s.Id == "lettuce").Price,
+            farm.Session.BasketTotal([new BasketEntry("lettuce", true, 2)]));
+    }
+
+    [Fact]
     public void StallSnapshot_ShowsSpacesPriceAndMarketDay()
     {
         var farm = SaturdayFarm();

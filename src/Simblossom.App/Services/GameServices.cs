@@ -43,6 +43,9 @@ public sealed class GameServices
     /// <summary>The save slot of the current session (1–3).</summary>
     public int Slot { get; private set; } = 1;
 
+    /// <summary>The market day just worked out, for the market scene and the results screen to play back and show.</summary>
+    public Simblossom.Contracts.MarketReport? LastMarket { get; set; }
+
     /// <summary>Raised when a session starts or ends, so screens can attach to it.</summary>
     public event Action? SessionChanged;
 

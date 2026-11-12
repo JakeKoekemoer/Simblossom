@@ -94,12 +94,12 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 7 — Village, store and market
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 7.1 | Village map | | | | |
-| 7.2 | General store | | | | |
-| 7.3 | Store counter | | | | |
-| 7.4 | Market stall, MarketSimulator, market scene, results | partial | (pending) | 809/809 | Domain + engine + save done; village screens, market scene and UI checks still to do |
-| 7.5 | Resident chat, schedules, gifts, friendship | | | | |
-| 7.E | Emulator check: weekday sale, Saturday market | | | | |
+| 7.1 | Village map | done | see 7.E | | Map with walking token (VillagePaths Dijkstra, tested), name tags, closed places dashed, card with "Here today" and Chat |
+| 7.2 | General store | done | see 7.E | | Shared ConversationScreen: chat, gift picker, sell best stack, buy seeds, leave |
+| 7.3 | Store counter | done | see 7.E | | Buy/Sell tabs, basket with badge and minus, Buy for N, Sell all |
+| 7.4 | Market stall, MarketSimulator, market scene, results | done | 2dcc2ab, 95e4443, see 7.E | | Rules + engine in earlier commits; stall, ~27 s scene with Skip (reduced effects: quiet summary), results with regular chat |
+| 7.5 | Resident chat, schedules, gifts, friendship | done | see 7.E | | Seven residents, schedules, gifts once a week, thank-yous at 3 and 5 hearts, saved |
+| 7.E | Emulator check: weekday sale, Saturday market | done | (pending) | 815/815 | 51/51 in ui-checks-P7.json; looked at map, store, counter, stall picker, scene, results |
 
 ## Phase 8 — Building, crafting and animals
 | Step | What | Status | Commit | Tests | Notes |
