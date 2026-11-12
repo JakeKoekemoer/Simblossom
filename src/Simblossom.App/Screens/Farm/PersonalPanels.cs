@@ -486,33 +486,41 @@ public sealed class StoragePanel : GameScreen
 /// <summary>Change the farmer's look any time: the same choices as a new farm (Appendix D "Wardrobe").</summary>
 public sealed class WardrobeScreen : GameScreen
 {
-    private readonly DollView _preview;
-    private readonly Label _name, _pronouns;
+    private readonly FarmerCard _card;
     private readonly LookEditor _editor;
     private FarmerLook _original = new();
     private string _originalPronouns = "they";
 
     public WardrobeScreen(ScreenHost host) : base("wardrobe", host, isPanel: false)
     {
-        Place(Ui.Heading("Wardrobe", 22), 30, 14);
-        Place(Ui.Text("Changes are free. Shop and market finds appear here too.", 12, Fonts.NunitoSemiBold, Palette.MutedText), 32, 44);
-        Place(CloseButton("wardrobe.close"), 852, 14);
+        // The wardrobe of the character creator design of 12 Nov (design/updates/2026-11-12): the same editor as New farm.
+        var title = Ui.Heading("Wardrobe", 24);
+        title.AutomationId = "wardrobe.title";
+        Place(title, 24, 18);
+        var caption = Ui.Text("Changes are free. Shop and market finds appear here too.", 13, Fonts.NunitoBold, Palette.MutedText);
+        caption.HorizontalTextAlignment = TextAlignment.End;
+        caption.LineBreakMode = LineBreakMode.TailTruncation;
+        Place(caption, 250, 26, 450);
 
-        _preview = new DollView(_original, 190, 204);
-        _name = Ui.Heading("", 18);
-        _name.HorizontalTextAlignment = TextAlignment.Center;
-        _pronouns = Ui.Text("", 12, Fonts.NunitoBold, Palette.MutedText);
-        _pronouns.HorizontalTextAlignment = TextAlignment.Center;
-        var note = Ui.Text("This is how you look on the farm and in the village.", 10.5, Fonts.NunitoSemiBold, Palette.MutedText);
-        note.HorizontalTextAlignment = TextAlignment.Center;
-        Place(Ui.Panel("wardrobe.preview", new VerticalStackLayout { Spacing = 2, Children = { _preview, _name, _pronouns, note } }), 30, 76, 230, 300);
+        var surprise = Ui.Button("wardrobe.surprise", "✦ Surprise me", () => _editor!.Surprise(), ButtonKind.Option, fontSize: 14);
+        surprise.MinimumHeightRequest = 44;
+        surprise.Padding = new Thickness(14, 0);
+        Place(surprise, 708, 12, 130);
+        var close = CloseButton("wardrobe.close");
+        close.WidthRequest = 44;
+        close.HeightRequest = 44;
+        SemanticProperties.SetDescription(close, "Close wardrobe");
+        Place(close, 847, 12);
 
-        _editor = new LookEditor("wardrobe", _original);
+        _card = new FarmerCard("wardrobe.preview", _original, "This is how you look on the farm and in the village.");
+        Place(_card.Panel, 24, 66, 230, 330);
+
+        _editor = new LookEditor("wardrobe", _original, text => Host.Toast(text, atTop: true), "That’s everything. Tap Done when you’re happy");
         _editor.Changed += Apply;
-        Place(_editor, 284, 74, 600, 250);
+        Place(_editor, 270, 66, 621, 276);
 
-        Place(Ui.Button("wardrobe.undo", "Undo changes", Undo), 520, 356, 170);
-        Place(Ui.Button("wardrobe.done", "Done", () => Host.ShowFarm(), ButtonKind.Main), 702, 356, 184);
+        Place(Ui.Button("wardrobe.undo", "Undo changes", Undo, ButtonKind.Option), 270, 352, 150);
+        Place(Ui.Button("wardrobe.done", "Done", () => Host.ShowFarm(), ButtonKind.Main), 691, 352, 200);
     }
 
     public override void OnShown(string? argument)
@@ -522,6 +530,7 @@ public sealed class WardrobeScreen : GameScreen
         _original = player.Look;
         _originalPronouns = player.Pronouns;
         _editor.Look = player.Look;
+        _editor.ShowFirstCategory();
         RefreshPreview();
     }
 
@@ -544,7 +553,7 @@ public sealed class WardrobeScreen : GameScreen
         Game.Session?.Execute(new ChangeLook(new LookChoice(look.Skin, look.Face, look.HairStyle, look.HairColor, look.Top, look.Legs, look.Shoes, look.Hat, look.Item), _originalPronouns));
         _editor.Look = look;
         RefreshPreview();
-        Host.Toast("Your look is back as it was.");
+        Host.Toast("Back to how you looked", atTop: true);
         Host.Report();
     }
 
@@ -552,8 +561,7 @@ public sealed class WardrobeScreen : GameScreen
     {
         var player = Game.Session?.State.Player;
         if (player is null) return;
-        _preview.Look = player.Look;
-        _name.Text = player.Name;
-        _pronouns.Text = _editor.PronounWords;
+        _card.SetLook(player.Look);
+        _card.SetPerson(player.Name, $"{_editor.FarmerWord} · {_editor.PronounWords}");
     }
 }

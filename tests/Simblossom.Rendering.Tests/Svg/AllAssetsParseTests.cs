@@ -9,7 +9,7 @@ public class AllAssetsParseTests
     public void TheAssetFolder_HasTheExpectedNumberOfSvgs()
     {
         // 342 design SVGs + the derived base map (Appendix E1).
-        Assert.Equal(343, RepoPaths.AllSvgFiles().Count());
+        Assert.Equal(353, RepoPaths.AllSvgFiles().Count());
     }
 
     [Fact]

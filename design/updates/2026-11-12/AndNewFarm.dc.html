@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New farm</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Nunito:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4F6B56}a:hover{color:#3A5040}
+button{cursor:pointer}
+input:focus{outline: 3px solid #D9B25E; outline-offset: 1px}
+button:focus-visible,a:focus-visible{outline: 3px solid #D9B25E; outline-offset: 2px}
+</style>
+</helmet>
+<div style="position: relative; width: 915px; height: 412px; overflow: hidden; background: #F7EEDB; background-image: radial-gradient(#E6D6B4 1.2px, transparent 1.4px); background-size: 20px 20px; font-family: 'Nunito', system-ui, sans-serif; color: #4A372B">
+  <div style="position: absolute; left: 24px; top: 12px; right: 24px; display: flex; align-items: center; gap: 12px">
+    <sc-if value="{{step1}}" hint-placeholder-val="{{true}}"><a href="AndTitle.dc.html" aria-label="Back to the title screen" style="box-sizing: border-box; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(251, 245, 232, 0.96); border: 1.5px solid rgba(90, 67, 52, 0.5); box-shadow: 0 4px 12px rgba(59, 44, 34, 0.16); text-decoration: none; color: #4A372B; font: 800 20px Nunito, sans-serif; cursor: pointer; padding: 0">‹</a></sc-if>
+    <sc-if value="{{step2}}" hint-placeholder-val="{{false}}"><button onClick="{{toStep1}}" aria-label="Back to your farmer" style="box-sizing: border-box; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(251, 245, 232, 0.96); border: 1.5px solid rgba(90, 67, 52, 0.5); box-shadow: 0 4px 12px rgba(59, 44, 34, 0.16); text-decoration: none; color: #4A372B; font: 800 20px Nunito, sans-serif; cursor: pointer; padding: 0">‹</button></sc-if>
+    <span style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.15; flex-grow: 1">{{stepTitle}}</span>
+    <sc-if value="{{step1}}" hint-placeholder-val="{{true}}"><button onClick="{{surprise}}" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #FBF5E8; color: #4A372B; border: 1.5px solid rgba(90, 67, 52, 0.5); min-height: 44px; padding: 0 14px; font-size: 14px"><span aria-hidden="true">✦</span> Surprise me</button></sc-if>
+    <div aria-label="{{stepAria}}" style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; color: #6E5A49">
+      <span style="width: 26px; height: 8px; border-radius: 4px; background: #4F6B56"></span><span style="width: 26px; height: 8px; border-radius: 4px; background: {{dot2}}"></span>{{stepLabel}}
+    </div>
+  </div>
+  <div style="position: absolute; left: 24px; top: 66px; bottom: 16px; width: 230px; background: #FBF5E8; border: 1.5px solid rgba(90, 67, 52, 0.45); border-radius: 22px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 12px; overflow: hidden">
+    <div style="width: 196px; height: 196px; border-radius: 50%; background: radial-gradient(circle at 50% 70%, #E3ECCF 0, #E3ECCF 58%, #F7EEDB 59%); display: flex; align-items: flex-end; justify-content: center; border: 1.5px solid rgba(90, 67, 52, 0.3); flex-shrink: 0">
+      <div aria-label="{{lookAria}}" role="img" style="position: relative; width: 170px; height: 189px; flex-shrink: 0">
+        <sc-for list="{{layers}}" as="ly" hint-placeholder-count="9"><img src="{{ly.src}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%"></sc-for>
+      </div>
+    </div>
+    <span style="font-family: 'Fraunces', Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.2; text-align: center; margin-top: 4px">{{yourName}}</span>
+    <span style="font-size: 13px; font-weight: 700; color: #6E5A49; text-align: center">{{genderName}} · {{pronouns}}</span>
+    <sc-if value="{{step2}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; font-weight: 700; color: #6E5A49; text-align: center">of {{farmName}}</span></sc-if>
+  </div>
+  <sc-if value="{{step1}}" hint-placeholder-val="{{true}}">
+  <div style="position: absolute; left: 270px; right: 24px; top: 66px; bottom: 16px; display: flex; flex-direction: column; gap: 10px">
+<div role="tablist" aria-label="What to change" style="display: flex; gap: 4px; border-bottom: 1.5px solid rgba(90, 67, 52, 0.25)">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
+        <button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex: 1; min-height: 50px; border: none; border-bottom: 3px solid {{t.line}}; background: {{t.bg}}; border-radius: 12px 12px 0 0; padding: 3px 2px 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; font: 800 12.5px Nunito, sans-serif; color: {{t.color}}"><img src="{{t.icon}}" alt="" style="width: 24px; height: 24px; opacity: {{t.fade}}">{{t.name}}</button>
+      </sc-for>
+    </div>
+    <sc-if value="{{showColours}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="font-size: 13px; font-weight: 800; width: 72px">Hair colour</span>
+        <sc-for list="{{colours}}" as="c" hint-placeholder-count="5">
+          <button onClick="{{c.pick}}" aria-label="{{c.name}}" aria-pressed="{{c.on}}" style="width: 32px; height: 32px; border-radius: 50%; background: {{c.color}}; border: {{c.border}}; box-shadow: {{c.ring}}; padding: 0"></button>
+        </sc-for>
+        <span style="font-size: 13px; font-weight: 700; color: #6E5A49">{{colourName}}</span>
+      </div>
+    </sc-if>
+    <div role="tabpanel" aria-label="{{tabName}} options" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{opts}}" as="o" hint-placeholder-count="6">
+        <button onClick="{{o.pick}}" aria-pressed="{{o.on}}" aria-label="{{o.name}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px 5px; border-radius: 16px; background: {{o.bg}}; border: {{o.border}}; box-shadow: {{o.ring}}; font: 800 11.5px Nunito, sans-serif; color: #4A372B; line-height: 1.15; min-width: 0">
+          <span style="position: relative; display: block; width: 80px; height: 60px; overflow: hidden; border-radius: 12px; background: #F3EAD6">
+            <img src="{{o.s0}}" alt="" style="position: absolute; left: {{o.l}}; top: {{o.t}}; width: {{o.w}}; height: {{o.h}}; display: {{o.d0}}">
+            <img src="{{o.s1}}" alt="" style="position: absolute; left: {{o.l}}; top: {{o.t}}; width: {{o.w}}; height: {{o.h}}; display: {{o.d1}}">
+            <img src="{{o.s2}}" alt="" style="position: absolute; left: {{o.l}}; top: {{o.t}}; width: {{o.w}}; height: {{o.h}}; display: {{o.d2}}">
+            <img src="{{o.s3}}" alt="" style="position: absolute; left: {{o.l}}; top: {{o.t}}; width: {{o.w}}; height: {{o.h}}; display: {{o.d3}}">
+            <span style="position: absolute; inset: 0; display: {{o.dn}}; align-items: center; justify-content: center; font-size: 22px; color: #B9A88E">—</span>
+          </span>
+          <span style="max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{o.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="margin-top: auto"></div>
+    <div style="display: flex; align-items: center; justify-content: center; gap: 12px">
+      <button onClick="{{prevTab}}" aria-label="{{prevAria}}" aria-disabled="{{prevOff}}" style="box-sizing: border-box; min-height: 44px; width: 128px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 16px; font: 800 14px Nunito, sans-serif; background: {{prevBg}}; color: {{prevFg}}; border: 1.5px solid rgba(90, 67, 52, 0.5); padding: 0 10px"><span aria-hidden="true" style="font-size: 18px">‹</span><img src="{{prevIcon}}" alt="" style="width: 22px; height: 22px; opacity: {{prevFade}}">{{prevName}}</button>
+      <div role="radiogroup" aria-label="Farmer" style="width: 220px; display: flex; gap: 4px; background: #EFE2C6; border-radius: 999px; padding: 4px">
+        <sc-for list="{{genders}}" as="g" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{g.on}}" aria-label="{{g.name}}" title="{{g.name}}" onClick="{{g.pick}}" style="flex: 1; min-height: 40px; border: none; border-radius: 999px; background: {{g.bg}}; box-shadow: {{g.shadow}}; display: flex; align-items: center; justify-content: center; padding: 0"><img src="{{g.icon}}" alt="" style="width: 30px; height: 30px; opacity: {{g.fade}}"></button>
+        </sc-for>
+      </div>
+      <button onClick="{{nextTab}}" aria-label="{{nextAria}}" aria-disabled="{{nextOff}}" style="box-sizing: border-box; min-height: 44px; width: 128px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 16px; font: 800 14px Nunito, sans-serif; background: {{nextBg}}; color: {{nextFg}}; border: 1.5px solid rgba(90, 67, 52, 0.5); padding: 0 10px">{{nextName}}<img src="{{nextIcon}}" alt="" style="width: 22px; height: 22px; opacity: {{nextFade}}"><span aria-hidden="true" style="font-size: 18px">›</span></button>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center">
+      <span style="font-size: 12px; font-weight: 700; color: #6E5A49; flex-grow: 1">Change clothes any time from the Wardrobe in the menu.</span>
+      <button onClick="{{toStep2}}" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #4F6B56; color: #FBF5E8; border: 1.5px solid #3B2C22; width: 250px">Finish: Name your farm ›</button>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{step2}}" hint-placeholder-val="{{false}}">
+  <div style="position: absolute; left: 270px; right: 24px; top: 66px; bottom: 16px; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 800">Your name
+        <input value="{{yourName}}" onChange="{{setYourName}}" style="box-sizing: border-box; height: 44px; border-radius: 14px; border: 1.5px solid rgba(90, 67, 52, 0.5); background: #FFFBF2; padding: 0 12px; font: 700 15px 'Nunito', sans-serif; color: #4A372B">
+      </label>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <label for="farmname" style="font-size: 13px; font-weight: 800">Farm name</label>
+        <div style="display: flex; gap: 6px">
+          <input id="farmname" value="{{farmName}}" onChange="{{setFarmName}}" style="flex: 1; min-width: 0; box-sizing: border-box; height: 44px; border-radius: 14px; border: 1.5px solid rgba(90, 67, 52, 0.5); background: #FFFBF2; padding: 0 12px; font: 700 15px 'Nunito', sans-serif; color: #4A372B">
+          <button onClick="{{shuffle}}" aria-label="Suggest another farm name" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #FBF5E8; color: #4A372B; border: 1.5px solid rgba(90, 67, 52, 0.5); padding: 0 12px; font-size: 13px">Suggest</button>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; font-weight: 800">Pace</span>
+      <div role="radiogroup" aria-label="Pace" style="display: flex; gap: 6px; background: #EFE2C6; border-radius: 999px; padding: 4px">
+        <sc-for list="{{paces}}" as="p" hint-placeholder-count="2">
+          <button role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}" style="flex: 1; min-height: 40px; border: none; border-radius: 999px; background: {{p.bg}}; box-shadow: {{p.shadow}}; font: 800 14px Nunito, sans-serif; color: #4A372B">{{p.name}}</button>
+        </sc-for>
+      </div>
+      <span style="font-size: 13px; font-weight: 600; line-height: 1.4">{{paceNote}}</span>
+      <span style="font-size: 12px; font-weight: 700; color: #6E5A49">You can change the pace later in Settings.</span>
+    </div>
+    <div style="margin-top: auto; display: flex; gap: 10px; align-items: center">
+      <span style="font-size: 12px; font-weight: 700; color: #6E5A49; flex-grow: 1">Your farm saves on this phone. No account, no internet needed.</span>
+      <button onClick="{{toStep1}}" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #FBF5E8; color: #4A372B; border: 1.5px solid rgba(90, 67, 52, 0.5); width: 160px; white-space: nowrap">Change look</button>
+      <a href="AndFarm.dc.html" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #4F6B56; color: #FBF5E8; border: 1.5px solid #3B2C22; width: 170px">Begin</a>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div role="status" style="position: absolute; left: 50%; top: 66px; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 8px; background: #3B2C22; color: #FBF5E8; border-radius: 999px; padding: 9px 16px 9px 10px; font-size: 14px; font-weight: 800; box-shadow: 0 8px 20px rgba(30, 22, 17, 0.3); white-space: nowrap; pointer-events: none"><span style="width: 22px; height: 22px; border-radius: 50%; background: #86A86C; color: #1F2A1F; display: flex; align-items: center; justify-content: center; font-size: 13px">✓</span>{{toast}}</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":915,"height":412}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 1, yourName: 'Rowan', farmName: 'Hollyhock Farm', pace: 0, n: 0, toast: '', g: 0, skin: 1, style: 'pony', hc: 0, top: 'oat', legs: 'olive', shoes: 'boots', hat: 'straw', item: 'can', tab: 0 }; }
+  flash(msg, patch) {
+    clearTimeout(this._t);
+    this.setState(Object.assign({}, patch || {}, { toast: msg }));
+    this._t = setTimeout(() => this.setState({ toast: '' }), 2600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  lookVals() {
+    const s = this.state, D = {"face_man": "/_blob/286304c24ca44af9bdbb5e65c5d92c9e", "face_nb": "/_blob/9e10ac1a2068411d9c3efa38f40787ee", "face_woman": "/_blob/aa5efc7a8d4ea5c9dc79d403fd5b5697", "hairb_long_0": "/_blob/06c0f5c7657356df8bc5b840fef9cfbf", "hairb_long_1": "/_blob/803540bd45dac42a14cb4e3b74da3897", "hairb_long_2": "/_blob/c960050aac8aa3bb429173d4044e961f", "hairb_long_3": "/_blob/4f641cd05a501fa60b96e2139c6dd46d", "hairb_long_4": "/_blob/159858710d122876854ab6f4b5eafd01", "hairb_pony_0": "/_blob/77d8fe8e8cc6c4f7406fbabf3c32fcf9", "hairb_pony_1": "/_blob/078bbd3b2abf6cf2d2cb32fbfffdf607", "hairb_pony_2": "/_blob/e14d386e12784c40f0b62f0f07b3b85c", "hairb_pony_3": "/_blob/853ccd519e0e9c949592b8e9c5a35c33", "hairb_pony_4": "/_blob/1b5577667dda8a741aae5a4f52896f9a", "hairf_bun_0": "/_blob/9a8e100ddd7e83613880ef7ebaad32e5", "hairf_bun_1": "/_blob/4ad08433dd54cbc3806f2d7dbf0e0b05", "hairf_bun_2": "/_blob/e47ff17955e617e0ba4ff95f3e609372", "hairf_bun_3": "/_blob/0120e06064bdb01720a76a20b3b3fcc7", "hairf_bun_4": "/_blob/7b5544b3488fb57f6f9a024c8f3e186e", "hairf_crop_0": "/_blob/bfd16788c91dced776e657b6a695b5e2", "hairf_crop_1": "/_blob/6b81cebb8387e3cc994ce9024e0e7c9f", "hairf_crop_2": "/_blob/55af43202ba9cc783c1e1f0b440a604c", "hairf_crop_3": "/_blob/eff1417d63bdda46fe2f29e4d3f19d56", "hairf_crop_4": "/_blob/14e2b7bb3e8dcda7b56ef8f8f4b31686", "hairf_curly_0": "/_blob/c8506e6018b9cf625670b3f5d2e734d3", "hairf_curly_1": "/_blob/12623086f1db2187936a785a142c0afc", "hairf_curly_2": "/_blob/336ea984100c429b9fdf2859630a6e9b", "hairf_curly_3": "/_blob/3f1d66a06fbe1b332935da53f93083a0", "hairf_curly_4": "/_blob/6bb04d5757bb5e63672be9e9667bb694", "hairf_long_0": "/_blob/9e4023dcec58896ea6a6dc493cbe8c89", "hairf_long_1": "/_blob/281db71795d58598701e99286fddb03e", "hairf_long_2": "/_blob/c4b3c4b9a933710e8725834e29f76268", "hairf_long_3": "/_blob/b4b8e65afeb936f34e9be9b5ad8d5f29", "hairf_long_4": "/_blob/9ab101267339e0cdec20dcf454563dee", "hairf_pony_0": "/_blob/b2b0f8952b042d47c9eb0efbc0b94721", "hairf_pony_1": "/_blob/fd3a209a66c6e8e66290ede5d046167e", "hairf_pony_2": "/_blob/cc40b8abcf2dd537c5574e945d008010", "hairf_pony_3": "/_blob/31894368900ad6e64288cb8122d2aed5", "hairf_pony_4": "/_blob/1221d03087ad0f0786f2eacef6bba91a", "hairf_short_0": "/_blob/978b8be8af233a38f3e32daec65c7d61", "hairf_short_1": "/_blob/0bae4a2bfb735b620d55b77a9efdd9d1", "hairf_short_2": "/_blob/354d7734619064560f63959dc58c6450", "hairf_short_3": "/_blob/cbb7ede6cf247ebe9f875335391b0d90", "hairf_short_4": "/_blob/183b13480db9a4f32df4bf448cd752c9", "hat_cap": "/_blob/c9e7627084bfa77e773ee5e5a4491f27", "hat_flat": "/_blob/48916302e779a327ce43cb36078b0f3f", "hat_knit": "/_blob/2745feae27e2262eff2e1f15ef58fc98", "hat_straw": "/_blob/43f27a473122911ea3997ae0c61acd5c", "item_basket": "/_blob/97382407dcbb8f4a86bd8c478f0654f9", "item_can": "/_blob/32bb496d75dbe3cb354839eb3dd2ca1b", "item_crate": "/_blob/b5b55cd95849279e498dbe4333de793f", "item_hoe": "/_blob/f5794eae80380a8abd9c75b66c492f17", "item_pot": "/_blob/af818588d10e677178407b9f197510e8", "legs_charcoal": "/_blob/1929bc0f0d8a5d1d9834d3b374b60157", "legs_cord": "/_blob/f1b3ae52e9a6224bd6b173924013987a", "legs_denim": "/_blob/50e9aca8997098686b71eaab183cd5de", "legs_olive": "/_blob/deba9cefd92f1cc458952880fe759622", "legs_skirt": "/_blob/d6abf957a06211e9fdd828676f733ea0", "shadow": "/_blob/ac58445658567bcf4a09922b47207326", "shoes_boots": "/_blob/0d0750481d5d8a00ee9a496581ef44b8", "shoes_canvas": "/_blob/304bc0637f527adffa77ebb15aa26638", "shoes_clogs": "/_blob/74fd4206140da492e55f9710c6fbd8ea", "shoes_wellies": "/_blob/26b72689624da4ec70faae782fbe0245", "skin_0": "/_blob/fe454cdaa028500adddb49e7a564b802", "skin_1": "/_blob/733befde5b51d2e7be7f78a1ac399ccd", "skin_2": "/_blob/fbf8d072aaf4243d988d7158fd552b70", "skin_3": "/_blob/3eef113bf7fdd286f15e5375ae059e35", "skin_4": "/_blob/c6f977434737df8d646be96cdefa9df4", "top_berry": "/_blob/61379683c593f20663e373b85cd7abbb", "top_honey": "/_blob/140301cada2474e5dc53ca36daac7919", "top_oat": "/_blob/e54d0009181f10d3fc61d1ff976aa2c5", "top_plaid": "/_blob/b100009656a6cd91a93b541da498dcbc", "top_sage": "/_blob/28156fcae065e510106ad2f8fbccf36b", "top_stripe": "/_blob/398866d5b2aaa40f6423f6f16b8c0731"};
+    const G = [['woman', 'Woman', 'she/her'], ['man', 'Man', 'he/him'], ['nb', 'Non-binary', 'they/them']];
+    const SKIN = [['Fair', '#F6D7BE'], ['Peach', '#EFC7A6'], ['Tan', '#D9A57E'], ['Brown', '#B07A55'], ['Deep', '#7A5038']];
+    const HC = [['Chestnut', '#A0623C'], ['Black', '#3B2C22'], ['Blonde', '#E2B85C'], ['Ginger', '#C8653A'], ['Grey', '#B9B2A8']];
+    const ST = [['short', 'Short'], ['long', 'Long'], ['pony', 'Ponytail'], ['bun', 'Bun'], ['curly', 'Curly'], ['crop', 'Cropped']];
+    const TOP = [['oat', 'Oatmeal knit'], ['berry', 'Berry jumper'], ['sage', 'Sage cardigan'], ['stripe', 'Striped top'], ['plaid', 'Plaid shirt'], ['honey', 'Honey hoodie']];
+    const LEG = [['olive', 'Olive trousers'], ['denim', 'Denim jeans'], ['cord', 'Brown cords'], ['charcoal', 'Charcoal'], ['skirt', 'Floral skirt']];
+    const SH = [['boots', 'Leather boots'], ['wellies', 'Wellies'], ['canvas', 'Canvas shoes'], ['clogs', 'Wooden clogs']];
+    const HAT = [['none', 'No hat'], ['knit', 'Knit beanie'], ['straw', 'Straw hat'], ['cap', 'Cap'], ['flat', 'Flat cap']];
+    const IT = [['none', 'Empty hands'], ['can', 'Watering can'], ['hoe', 'Hoe'], ['basket', 'Basket'], ['pot', 'Flower pot'], ['crate', 'Crate']];
+    const g = G[s.g][0], hasBack = (st) => st === 'long' || st === 'pony';
+    const hairB = (st) => hasBack(st) ? D['hairb_' + st + '_' + s.hc] : '';
+    const hairF = (st) => D['hairf_' + st + '_' + s.hc];
+    const stack = ['shadow', hasBack(s.style) ? 'hairb_' + s.style + '_' + s.hc : '', 'legs_' + s.legs, 'shoes_' + s.shoes, 'top_' + s.top, 'skin_' + s.skin,
+      'face_' + g, 'hairf_' + s.style + '_' + s.hc, s.hat !== 'none' ? 'hat_' + s.hat : '', s.item !== 'none' ? 'item_' + s.item : ''].filter(Boolean);
+    const name = (L, k) => (L.find((x) => x[0] === k) || L[0])[1];
+    // thumbnail framing: centre (fx, fy) in the 110 x 122 doll frame, zoom z, inside an 80 x 60 window
+    const tile = (o, on, srcs, fx, fy, z, pick) => {
+      const r = { name: o, on: on ? 'true' : 'false', pick, bg: on ? '#FFFBF2' : '#FBF5E8',
+        border: on ? '2px solid #3B2C22' : '1.5px solid rgba(90, 67, 52, 0.35)', ring: on ? '0 0 0 3px #F6E3AE' : 'none',
+        l: (40 - fx * z) + 'px', t: (30 - fy * z) + 'px', w: (110 * z) + 'px', h: (122 * z) + 'px', dn: srcs.length ? 'none' : 'flex' };
+      for (let i = 0; i < 4; i++) { r['s' + i] = srcs[i] || ''; r['d' + i] = srcs[i] ? 'block' : 'none'; }
+      return r;
+    };
+    const set = (patch) => () => this.setState(patch);
+    const head = [D['skin_' + s.skin], D['face_' + g]];
+    const TABS = ['Skin', 'Hair', 'Top', 'Bottoms', 'Shoes', 'Hat', 'Item'];
+    const TI = ['7a44ccc551a3b40bc156b59c74f7c325', 'ef3372c29c4542bd8ed0baf3d606e694', '358ae2c20f2e57208df99733fec8c000', '501b68373d7639902f22ffcf95845b49',
+      'ffe721081c83acd515bec3ea8c73cdbb', '01438d0cbb9761591b0f103ed968cdd0', 'a7662d51ca7434528ca96c509c02befe'].map((x) => '/_blob/' + x);
+    const GI = ['85b3ee707fb8746c172cd876e49f73df', 'cb3eb26c5f65f11c5e6e6e21ed112393', '8fe09150383ca37cddff5fc09970615a'].map((x) => '/_blob/' + x);
+    let opts;
+    if (s.tab === 0) opts = SKIN.map((k, i) => tile(k[0], s.skin === i, [D['skin_' + i], D['face_' + g]], 54, 50, 1.25, set({ skin: i })));
+    else if (s.tab === 1) opts = ST.map((k) => tile(k[1], s.style === k[0], [hairB(k[0]), head[0], head[1], hairF(k[0])].filter(Boolean), 54, 52, 1.2, set({ style: k[0] })));
+    else if (s.tab === 2) opts = TOP.map((k) => tile(k[1], s.top === k[0], [D['top_' + k[0]]], 54, 82, 1.45, set({ top: k[0] })));
+    else if (s.tab === 3) opts = LEG.map((k) => tile(k[1], s.legs === k[0], [D['legs_' + k[0]]], 54, 102, 2.0, set({ legs: k[0] })));
+    else if (s.tab === 4) opts = SH.map((k) => tile(k[1], s.shoes === k[0], [D['shoes_' + k[0]]], 54, 108, 2.6, set({ shoes: k[0] })));
+    else if (s.tab === 5) opts = HAT.map((k) => tile(k[1], s.hat === k[0], k[0] === 'none' ? [head[0], head[1], hairF(s.style)] : [head[0], head[1], D['hat_' + k[0]]], 54, 46, 1.15, set({ hat: k[0] })));
+    else opts = IT.map((k) => tile(k[1], s.item === k[0], k[0] === 'none' ? [] : [D['item_' + k[0]]], k[0] === 'hoe' ? 78 : k[0] === 'crate' ? 72 : 76, k[0] === 'hoe' ? 70 : 90, k[0] === 'hoe' ? 0.8 : k[0] === 'crate' ? 1.15 : 1.35, set({ item: k[0] })));
+    const pickR = (n) => Math.floor(Math.random() * n);
+    return {
+      layers: stack.map((k) => ({ src: D[k] })),
+      pronouns: G[s.g][2],
+      lookAria: 'Your farmer: ' + [SKIN[s.skin][0] + ' skin', HC[s.hc][0].toLowerCase() + ' ' + name(ST, s.style).toLowerCase() + ' hair', name(TOP, s.top), name(LEG, s.legs), name(SH, s.shoes),
+        name(HAT, s.hat), name(IT, s.item)].join(', '),
+      genderName: G[s.g][1],
+      genders: G.map((x, i) => ({ name: x[1], icon: GI[i], fade: i === s.g ? 1 : 0.6, on: i === s.g ? 'true' : 'false', bg: i === s.g ? '#FBF5E8' : 'transparent',
+        shadow: i === s.g ? '0 2px 6px rgba(59, 44, 34, 0.15)' : 'none', pick: set({ g: i }) })),
+      surprise: () => this.setState({ skin: pickR(5), hc: pickR(5), style: ST[pickR(6)][0], top: TOP[pickR(6)][0], legs: LEG[pickR(5)][0],
+        shoes: SH[pickR(4)][0], hat: HAT[pickR(5)][0], item: IT[pickR(6)][0] }),
+      tabs: TABS.map((n, i) => ({ name: n, icon: TI[i], fade: i === s.tab ? 1 : 0.7, on: i === s.tab ? 'true' : 'false', line: i === s.tab ? '#4F6B56' : 'transparent',
+        bg: i === s.tab ? 'rgba(251, 245, 232, 0.9)' : 'transparent', color: i === s.tab ? '#3B2C22' : '#6E5A49', pick: set({ tab: i }) })),
+      tabName: TABS[s.tab],
+      prevName: s.tab === 0 ? 'Back' : TABS[s.tab - 1], nextName: s.tab === 6 ? 'Next' : TABS[s.tab + 1],
+      prevIcon: TI[Math.max(s.tab - 1, 0)], nextIcon: TI[Math.min(s.tab + 1, 6)],
+      prevOff: s.tab === 0 ? 'true' : 'false', nextOff: s.tab === 6 ? 'true' : 'false',
+      prevBg: s.tab === 0 ? '#EFE7D6' : '#FBF5E8', nextBg: s.tab === 6 ? '#EFE7D6' : '#FBF5E8',
+      prevFg: s.tab === 0 ? '#9C8B78' : '#4A372B', nextFg: s.tab === 6 ? '#9C8B78' : '#4A372B',
+      prevFade: s.tab === 0 ? 0 : 1, nextFade: s.tab === 6 ? 0 : 1,
+      prevAria: s.tab === 0 ? 'Previous category (you are on the first one)' : 'Previous category: ' + TABS[s.tab - 1],
+      nextAria: s.tab === 6 ? 'Next category (you are on the last one)' : 'Next category: ' + TABS[s.tab + 1],
+      prevTab: () => (s.tab > 0 ? this.setState({ tab: s.tab - 1 }) : this.flash ? this.flash('This is the first category') : null),
+      nextTab: () => (s.tab < 6 ? this.setState({ tab: s.tab + 1 }) : this.flash ? this.flash('That’s everything. Tap Finish when you’re happy') : null),
+      showColours: s.tab === 1,
+      colours: HC.map((c, i) => ({ name: c[0], color: c[1], on: i === s.hc ? 'true' : 'false', border: i === s.hc ? '3px solid #3B2C22' : '1.5px solid rgba(90, 67, 52, 0.5)',
+        ring: i === s.hc ? '0 0 0 2px #FBF5E8, 0 0 0 4px #D9B25E' : 'none', pick: set({ hc: i }) })),
+      colourName: HC[s.hc][0],
+      opts
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const P = [['Relaxed', 'Crops never wilt. Miss a day of watering and they simply wait for you.'], ['Classic', 'Dry crops slow down and lose freshness. Rain still helps.']];
+    const names = ['Hollyhock Farm', 'Bramble End', 'Willow Patch', 'Foxglove Farm', 'Little Ashby'];
+    return Object.assign(this.lookVals(), {
+      step1: s.step === 1, step2: s.step === 2, hasToast: !!s.toast, toast: s.toast,
+      stepTitle: s.step === 1 ? 'Your farmer' : 'Name your farm',
+      stepLabel: 'Step ' + s.step + ' of 2', stepAria: 'Step ' + s.step + ' of 2', dot2: s.step === 2 ? '#4F6B56' : '#E6D6B4',
+      toStep1: () => this.setState({ step: 1 }), toStep2: () => this.setState({ step: 2 }),
+      yourName: s.yourName, farmName: s.farmName,
+      setYourName: (e) => this.setState({ yourName: e.target.value }),
+      setFarmName: (e) => this.setState({ farmName: e.target.value }),
+      shuffle: () => { const n = (s.n + 1) % names.length; this.setState({ n, farmName: names[n] }); },
+      paces: P.map((p, i) => ({ name: p[0], on: i === s.pace ? 'true' : 'false', bg: i === s.pace ? '#FBF5E8' : 'transparent', shadow: i === s.pace ? '0 2px 6px rgba(59, 44, 34, 0.15)' : 'none', pick: () => this.setState({ pace: i }) })),
+      paceNote: P[s.pace][1]
+    });
+  }
+}
+</script>
+</body>
+</html>

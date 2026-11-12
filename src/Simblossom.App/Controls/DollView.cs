@@ -6,14 +6,31 @@ namespace Simblossom.App.Controls;
 /// <summary>The paper-doll farmer: the layers of a look in order (Appendix E2).</summary>
 public static class DollLayers
 {
+    // The names and colours are those of the character creator design of 12 Nov (design/updates/2026-11-12).
     public static readonly string[] SkinNames = ["Fair", "Peach", "Tan", "Brown", "Deep"];
-    public static readonly (string Id, string Name)[] HairStyles = [("short", "Short"), ("long", "Long"), ("pony", "Ponytail"), ("bun", "Bun"), ("curly", "Curly"), ("crop", "Crop")];
-    public static readonly (string Name, string Hex)[] HairColours = [("Chestnut", "#9A5B3C"), ("Black", "#3A2A22"), ("Blonde", "#E3B95A"), ("Ginger", "#C96A3A"), ("Grey", "#B8B2AA")];
-    public static readonly (string Id, string Name)[] Tops = [("oat", "Oat"), ("berry", "Berry"), ("sage", "Sage"), ("stripe", "Stripe"), ("plaid", "Plaid"), ("honey", "Honey")];
-    public static readonly (string Id, string Name)[] Bottoms = [("olive", "Olive"), ("denim", "Denim"), ("cord", "Cord"), ("charcoal", "Charcoal"), ("skirt", "Skirt")];
-    public static readonly (string Id, string Name)[] Shoes = [("boots", "Boots"), ("wellies", "Wellies"), ("canvas", "Canvas"), ("clogs", "Clogs")];
-    public static readonly (string? Id, string Name)[] Hats = [(null, "No hat"), ("knit", "Knit"), ("straw", "Straw"), ("cap", "Cap"), ("flat", "Flat cap")];
-    public static readonly (string? Id, string Name)[] Items = [(null, "Nothing"), ("can", "Can"), ("hoe", "Hoe"), ("basket", "Basket"), ("pot", "Pot"), ("crate", "Crate")];
+    public static readonly (string Id, string Name)[] HairStyles = [("short", "Short"), ("long", "Long"), ("pony", "Ponytail"), ("bun", "Bun"), ("curly", "Curly"), ("crop", "Cropped")];
+    public static readonly (string Name, string Hex)[] HairColours = [("Chestnut", "#A0623C"), ("Black", "#3B2C22"), ("Blonde", "#E2B85C"), ("Ginger", "#C8653A"), ("Grey", "#B9B2A8")];
+    public static readonly (string Id, string Name)[] Tops = [("oat", "Oatmeal knit"), ("berry", "Berry jumper"), ("sage", "Sage cardigan"), ("stripe", "Striped top"), ("plaid", "Plaid shirt"), ("honey", "Honey hoodie")];
+    public static readonly (string Id, string Name)[] Bottoms = [("olive", "Olive trousers"), ("denim", "Denim jeans"), ("cord", "Brown cords"), ("charcoal", "Charcoal"), ("skirt", "Floral skirt")];
+    public static readonly (string Id, string Name)[] Shoes = [("boots", "Leather boots"), ("wellies", "Wellies"), ("canvas", "Canvas shoes"), ("clogs", "Wooden clogs")];
+    public static readonly (string? Id, string Name)[] Hats = [(null, "No hat"), ("knit", "Knit beanie"), ("straw", "Straw hat"), ("cap", "Cap"), ("flat", "Flat cap")];
+    public static readonly (string? Id, string Name)[] Items = [(null, "Empty hands"), ("can", "Watering can"), ("hoe", "Hoe"), ("basket", "Basket"), ("pot", "Flower pot"), ("crate", "Crate")];
+
+    /// <summary>The farmer's head: skin and face (the base of the Hair and Hat thumbnails).</summary>
+    public static IEnumerable<string> Head(FarmerLook look)
+    {
+        yield return $"farmer/skin_{Math.Clamp(look.Skin, 0, 4)}";
+        yield return $"farmer/face_{look.Face}";
+    }
+
+    /// <summary>The hair behind the head (only long and ponytail have any), for a style in the look's colour.</summary>
+    public static IEnumerable<string> HairBack(string style, int colour)
+    {
+        if (style is "long" or "pony") yield return $"farmer/hairb_{style}_{Math.Clamp(colour, 0, 4)}";
+    }
+
+    /// <summary>The hair in front of the head for a style in a colour.</summary>
+    public static string HairFront(string style, int colour) => $"farmer/hairf_{style}_{Math.Clamp(colour, 0, 4)}";
 
     /// <summary>The asset keys of a look, bottom layer first.</summary>
     public static IEnumerable<string> For(FarmerLook look, string? itemOverride = null, bool withShadow = true)
@@ -78,5 +95,55 @@ public sealed class DollView : GraphicsView, IDrawable
                 new RectF(vb.X, vb.Y, vb.Width, vb.Height), (int)MathF.Ceiling(vb.Width * pixelScale), (int)MathF.Ceiling(vb.Height * pixelScale));
             canvas.DrawImage(image, x, y, w, h);
         }
+    }
+}
+
+/// <summary>
+/// A zoomed picture of some layers of the doll in a small rounded window: the option tiles of the character creator show
+/// just the piece being chosen (the top, the shoes, the hat…) on the farmer. (fx, fy) is the point of the 110 x 122 doll frame
+/// that sits in the middle of the window, and zoom is dp per frame unit.
+/// </summary>
+public sealed class DollThumb : GraphicsView, IDrawable
+{
+    private readonly string[] _keys;
+    private readonly float _fx, _fy, _zoom;
+
+    public DollThumb(IEnumerable<string> keys, float fx, float fy, float zoom, double width = 80, double height = 60)
+    {
+        _keys = keys.ToArray();
+        _fx = fx;
+        _fy = fy;
+        _zoom = zoom;
+        WidthRequest = width;
+        HeightRequest = height;
+        InputTransparent = true;
+        Drawable = this;
+    }
+
+    public void Draw(ICanvas canvas, RectF rect)
+    {
+        canvas.SaveState();
+        var clip = new PathF();
+        clip.AppendRoundedRectangle(rect, 12);
+        canvas.ClipPath(clip);
+        canvas.FillColor = Color.FromArgb("#F3EAD6");
+        canvas.FillRectangle(rect);
+
+        if (Ui.Catalog is not null && Ui.Cache is not null)
+        {
+            const float frameW = 110, frameH = 122;
+            float pixelScale = _zoom * Ui.Density;
+            float w = frameW * _zoom, h = frameH * _zoom;
+            float x = rect.Width / 2 - _fx * _zoom, y = rect.Height / 2 - _fy * _zoom;
+            foreach (string key in _keys)
+            {
+                var list = Ui.Catalog.GetDrawList(key);
+                var vb = list.ViewBox;
+                var image = Ui.Cache.GetOrRender(new BitmapKey("icon:" + key, ScaleBuckets.Bucket(pixelScale)), list,
+                    new RectF(vb.X, vb.Y, vb.Width, vb.Height), (int)MathF.Ceiling(vb.Width * pixelScale), (int)MathF.Ceiling(vb.Height * pixelScale));
+                canvas.DrawImage(image, x, y, w, h);
+            }
+        }
+        canvas.RestoreState();
     }
 }

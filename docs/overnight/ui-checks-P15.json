@@ -1,0 +1,167 @@
+[
+    {
+        "check":  "step 1: the top bar has the title, Surprise me and the step marks",
+        "status":  "pass",
+        "detail":  "Your farmer"
+    },
+    {
+        "check":  "step 1: the farmer card names the farmer and says Woman, she/her",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "step 1: all seven icon tabs are there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: the Skin tab shows five skin tiles",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: Previous is greyed on the first category and says Back",
+        "status":  "pass",
+        "detail":  "Back"
+    },
+    {
+        "check":  "step 1: Next says where it goes (Hair)",
+        "status":  "pass",
+        "detail":  "Hair"
+    },
+    {
+        "check":  "step 1: the three Woman / Man / Non-binary icons are there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: Previous on the first category gives a hint",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: Next moves to the Hair tab, with six style tiles and the colour swatches",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: now Previous says Skin and Next says Top",
+        "status":  "pass",
+        "detail":  "Skin / Top"
+    },
+    {
+        "check":  "step 1: the Top tab names its pieces in full",
+        "status":  "pass",
+        "detail":  "Oatmeal knit"
+    },
+    {
+        "check":  "step 1: the Bottoms tab has five",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: the Item tab has Empty hands and a crate",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: on the last category Next is greyed and says Next",
+        "status":  "pass",
+        "detail":  "Next"
+    },
+    {
+        "check":  "step 1: Next on the last category says to finish",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 1: Non-binary changes the card to they/them",
+        "status":  "pass",
+        "detail":  "Non-binary · they/them"
+    },
+    {
+        "check":  "step 1: Surprise me keeps the farmer choice",
+        "status":  "pass",
+        "detail":  "Non-binary · they/them"
+    },
+    {
+        "check":  "step 2: the title and step marks change",
+        "status":  "pass",
+        "detail":  "Name your farm"
+    },
+    {
+        "check":  "step 2: Surprise me is gone, the back arrow goes to the look",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: the card says of Hollyhock Farm",
+        "status":  "pass",
+        "detail":  "of Hollyhock Farm"
+    },
+    {
+        "check":  "step 2: Relaxed is explained",
+        "status":  "pass",
+        "detail":  "Crops never wilt. Miss a day of watering and they simply wait for you."
+    },
+    {
+        "check":  "step 2: Classic is explained",
+        "status":  "pass",
+        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
+    },
+    {
+        "check":  "step 2: Suggest gives another farm name, and the card follows",
+        "status":  "pass",
+        "detail":  "of Bramble End"
+    },
+    {
+        "check":  "step 2: the back arrow returns to step 1 with the choices kept",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fresh: opening New farm again starts from Rowan, Woman, on the Skin tab",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "wardrobe: the top bar has Wardrobe, Surprise me and close",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: same tabs, tiles and category buttons",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: the card says how you look",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "wardrobe: at the end the hint says to tap Done",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: Non-binary changes the card straight away",
+        "status":  "pass",
+        "detail":  "Non-binary · they/them"
+    },
+    {
+        "check":  "wardrobe: Undo puts it back and says so",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: after Undo the card says Woman again",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "wardrobe: Done returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

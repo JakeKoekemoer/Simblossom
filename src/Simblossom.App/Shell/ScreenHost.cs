@@ -437,10 +437,15 @@ public sealed class ScreenHost : Grid
         _instances.Clear();
     }
 
-    public void Toast(string text)
+    /// <summary>A short message in a dark pill: at the bottom, or (the character creator, as designed) near the top so it never covers the buttons along the bottom.</summary>
+    public void Toast(string text) => Toast(text, atTop: false);
+
+    public void Toast(string text, bool atTop)
     {
         UiProbe.Toast(text);
         _toastLabel.Text = text;
+        _toast.VerticalOptions = atTop ? LayoutOptions.Start : LayoutOptions.End;
+        _toast.Margin = atTop ? new Thickness(0, 66, 0, 0) : new Thickness(0, 0, 0, 22);
         _toast.IsVisible = true;
         int token = ++_toastToken;
         Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(2600), () =>

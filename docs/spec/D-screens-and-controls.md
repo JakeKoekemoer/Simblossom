@@ -1,6 +1,6 @@
 # Appendix D — Screens and every control
 
-The approved design is the source of truth for layout, look and behaviour. Open `design/exports/Simblossom — Android View.html` in a browser (it runs offline) and press Play on any screen to see it working. This appendix lists **every control** (146, from the design's own "Screen map & button guide") plus the changes and new screens this spec adds. The emulator UI sweep (SPEC Phase 13) must tap every row in these tables.
+The approved design is the source of truth for layout, look and behaviour. Open `design/exports/Simblossom — Android View.html` in a browser (it runs offline) and press Play on any screen to see it working. This appendix lists **every control** (148: 146 from the design's own "Screen map & button guide", plus 2 added by the character creator redesign of 12 Nov: see design/updates/2026-11-12/) plus the changes and new screens this spec adds. The emulator UI sweep (SPEC Phase 13) must tap every row in these tables.
 
 ## D1. Layout rules
 - Designed for an Android phone in **landscape**, 915 × 412 dp. Lock the activity to `SensorLandscape`. Lay screens out in device-independent units and scale with a uniform factor `min(width/915, height/412)`, centred, with the parchment background filling any spare edge. Respect safe areas (.NET 10 `SafeAreaEdges`; Android 16 edge-to-edge is enforced): HUD controls stay inside the safe area; backgrounds bleed to the edges.
@@ -50,7 +50,7 @@ The approved design is the source of truth for layout, look and behaviour. Open 
 | How to play | Journal (list left, page right) | Back (‹, returns to the Menu if opened from it), four sections of topics (Getting started, On the farm, Around the village, Neighbours and story) with a tick on the ones seen, the topic text, **Replay the walkthrough** (needs a farm) and **Tips while you play: On/Off**. Opens from the Menu header, the title screen, Settings and the tip card; needs no farm. |
 | Walkthrough (coach) | A message card over the farm | A new farm starts a guided walkthrough of 19 steps; each waits for the player to do the thing. Big first lessons (welcome, drag to look around, zoom in, zoom out, the end) put the message in the middle of the screen; the rest sit at the left, with a gold pulsing ring round what to use (the + and − buttons, the cottage, a weedy plot, the green button, the tool dock, the stamina bar, the task chip, the moon) and the camera flying to the cottage and the field, which are placed on the right so the card never hides them. Buttons: **Next ›** (information steps), **Skip tutorial**. Never blocks the game: touches pass through to the farm; it steps aside for story scenes, tip cards and other panels, and when Tips are off. Replay from How to play. Text in content/tutorial.json. |
 
-## D4. The design's control list (146 controls, verbatim from the design guide)
+## D4. The design's control list (148 controls, verbatim from the design guide; the Previous / Next category rows were added on 12 Nov)
 Notes: "stays here" means the screen does not change. "Goes to" lists every possible destination.
 
 ### Title — _Start, 5 controls_
@@ -66,7 +66,7 @@ Reached from: Menu, New farm
 | Settings panel: switches | Turn each setting on or off | stays here |
 | Settings panel: Done, ×, or tap outside | Closes the panel | stays here |
 
-### New farm — _Start, 12 controls_
+### New farm — _Start, 13 controls_
 Set up a new save in two steps: make your farmer, then name the farm and pick a pace.
 
 Reached from: Title
@@ -74,12 +74,13 @@ Reached from: Title
 | Control | Does | Goes to |
 |---|---|---|
 | ‹ Back (step 1) | Returns to the title screen | Title |
-| Step 1 · Woman / Man / Non-binary | Sets the farmer and their pronouns (she/her, he/him, they/them); villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
+| Step 1 · Woman / Man / Non-binary icons (bottom middle) | Sets the farmer and their pronouns (she/her, he/him, they/them), shown on the farmer card; villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
 | Step 1 · Surprise me | Rolls a random look (keeps the farmer choice) | stays here |
-| Step 1 · Tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
+| Step 1 · Icon tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
+| Step 1 · ‹ Previous / Next › (either side of the icons) | Step back or on through the categories; each shows where it goes. Greyed at the first and last category (a tap there says so) | stays here |
 | Step 1 · Option tiles | Put that piece on; the big preview updates at once | stays here |
 | Step 1 · Hair colour swatches (Hair tab) | Recolour the hair; style tiles update too | stays here |
-| Next: name your farm › | Goes to step 2 on this screen | stays here |
+| Finish: Name your farm › | Goes to step 2 on this screen | stays here |
 | Step 2 · Your name / Farm name fields | Type to rename; the preview card updates | stays here |
 | Step 2 · Suggest | Fills in another farm name idea | stays here |
 | Step 2 · Relaxed / Classic | Chooses how forgiving watering is; the note explains each | stays here |
@@ -156,7 +157,7 @@ Reached from: Farm, Market day results, Menu
 | Store all produce | Empties your satchel’s produce into the shed | stays here |
 | Upgrade shed | Opens buildings & upgrades | Buildings & upgrades |
 
-### Wardrobe — _Farm, 7 controls_
+### Wardrobe — _Farm, 8 controls_
 Change your farmer’s look any time: the same choices as a new farm.
 
 Reached from: Menu
@@ -164,9 +165,10 @@ Reached from: Menu
 | Control | Does | Goes to |
 |---|---|---|
 | × / Done | Keeps the look and returns to the farm | Farm |
-| Woman / Man / Non-binary | Sets the farmer and their pronouns (she/her, he/him, they/them); villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
+| Woman / Man / Non-binary icons (bottom middle) | Sets the farmer and their pronouns (she/her, he/him, they/them), shown on the farmer card; villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
 | Surprise me | Rolls a random look (keeps the farmer choice) | stays here |
-| Tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
+| Icon tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
+| ‹ Previous / Next › (either side of the icons) | Step back or on through the categories; each shows where it goes. Greyed at the first and last category | stays here |
 | Option tiles | Put that piece on; the big preview updates at once | stays here |
 | Hair colour swatches (Hair tab) | Recolour the hair; style tiles update too | stays here |
 | Undo changes | Puts back the look you had when you opened the wardrobe | stays here |

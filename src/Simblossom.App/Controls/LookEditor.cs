@@ -4,61 +4,65 @@ using Simblossom.Domain.State;
 namespace Simblossom.App.Controls;
 
 /// <summary>
-/// The farmer editor shared by New farm (step 1) and the Wardrobe: Woman / Man / Non-binary, Surprise me, the
-/// tabs (Skin · Hair · Top · Bottoms · Shoes · Hat · Item), option tiles and hair colour swatches. Every outfit
-/// and hairstyle is open to everyone. It only edits a look value; the screen decides what to do with it.
+/// The farmer editor shared by New farm (step 1) and the Wardrobe, as in the character creator design of 12 Nov
+/// (design/updates/2026-11-12): icon tabs (Skin · Hair · Top · Bottoms · Shoes · Hat · Item), hair colour swatches on the Hair tab,
+/// six option tiles that each show just that piece on the farmer, and a bottom bar with the previous and next category either side
+/// of Woman / Man / Non-binary. Every outfit and hairstyle is open to everyone. It only edits a look value; the screen decides
+/// what to do with it. Surprise me lives in the screen's top bar and calls <see cref="Surprise"/>.
 /// </summary>
-public sealed class LookEditor : VerticalStackLayout
+public sealed class LookEditor : Grid
 {
-    private static readonly string[] Tabs = ["Skin", "Hair", "Top", "Bottoms", "Shoes", "Hat", "Item"];
+    private static readonly (string Name, string Icon)[] Tabs =
+    [
+        ("Skin", "ui/icons/creator_tab_skin"), ("Hair", "ui/icons/creator_tab_hair"), ("Top", "ui/icons/creator_tab_top"),
+        ("Bottoms", "ui/icons/creator_tab_bottoms"), ("Shoes", "ui/icons/creator_tab_shoes"), ("Hat", "ui/icons/creator_tab_hat"), ("Item", "ui/icons/creator_tab_item"),
+    ];
+
+    private static readonly (string Face, string Name, string Pronouns)[] Farmers = [("woman", "Woman", "she/her"), ("man", "Man", "he/him"), ("nb", "Non-binary", "they/them")];
 
     private readonly string _idPrefix;
-    private readonly Dictionary<string, UiButton> _farmerButtons = [];
-    private readonly Dictionary<string, UiButton> _tabButtons = [];
-    private readonly FlexLayout _tiles = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start };
-    private readonly HorizontalStackLayout _swatches = new() { Spacing = 8, HeightRequest = 30 };
-    private string _tab = "Skin";
+    private readonly Action<string> _notify;
+    private readonly Grid _tabRow = new() { ColumnSpacing = 4 };
+    private readonly HorizontalStackLayout _swatches = new() { Spacing = 8, HeightRequest = 38 };
+    private readonly Grid _tiles = new() { ColumnSpacing = 8, RowSpacing = 8 };
+    private readonly Grid _bar = new() { ColumnSpacing = 12, HorizontalOptions = LayoutOptions.Center };
+    private readonly Segmented _farmers;
+    private int _tab;
     private FarmerLook _look;
     private ulong _roll = 0x9E3779B97F4A7C15UL;
 
-    public LookEditor(string idPrefix, FarmerLook look)
+    /// <param name="idPrefix">"newfarm" or "wardrobe": the start of every automation id.</param>
+    /// <param name="notify">Shows a short toast (the hint at the first and last category).</param>
+    /// <param name="lastCategoryHint">What the toast says when Next is tapped on the last category.</param>
+    public LookEditor(string idPrefix, FarmerLook look, Action<string> notify, string lastCategoryHint = "That’s everything. Tap Finish when you’re happy")
     {
         _idPrefix = idPrefix;
         _look = look;
-        Spacing = 8;
+        _notify = notify;
+        LastCategoryHint = lastCategoryHint;
+        RowSpacing = 10;
+        for (int i = 0; i < 4; i++) RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        RowDefinitions.Insert(3, new RowDefinition(GridLength.Star));
 
-        var farmers = new HorizontalStackLayout { Spacing = 6 };
-        foreach (var (face, label) in new[] { ("woman", "Woman"), ("man", "Man"), ("nb", "Non-binary") })
-        {
-            string captured = face;
-            var button = Ui.Button($"{idPrefix}.farmer.{face}", label, () => Set(_look with { Face = captured }), fontSize: 12.5);
-            Compact(button);
-            _farmerButtons[face] = button;
-            farmers.Children.Add(button);
-        }
-        var surprise = Ui.Button($"{idPrefix}.surprise", "✦ Surprise me", Surprise, ButtonKind.Suggested, fontSize: 12.5);
-        Compact(surprise);
-        farmers.Children.Add(surprise);
-        Children.Add(farmers);
+        for (int i = 0; i < Tabs.Length; i++) _tabRow.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        for (int i = 0; i < 6; i++) _tiles.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
 
-        var tabs = new HorizontalStackLayout { Spacing = 4 };
-        foreach (string tab in Tabs)
-        {
-            string captured = tab;
-            var button = Ui.Button($"{idPrefix}.tab.{tab.ToLowerInvariant()}", tab, () =>
-            {
-                _tab = captured;
-                Refresh();
-            }, fontSize: 11.5);
-            Compact(button, 34, 9);
-            _tabButtons[tab] = button;
-            tabs.Children.Add(button);
-        }
-        Children.Add(tabs);
-        Children.Add(_swatches);
-        Children.Add(_tiles);
+        _farmers = new Segmented($"{idPrefix}.farmers",
+            Farmers.Select(f => new Segmented.Choice($"{idPrefix}.farmer.{f.Face}", null, $"ui/icons/creator_gender_{f.Face}", f.Name)).ToList(),
+            220, 40, index => Set(_look with { Face = Farmers[index].Face }));
+
+        _bar.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        _bar.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        _bar.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+
+        this.Add(_tabRow, 0, 0);
+        this.Add(_swatches, 0, 1);
+        this.Add(_tiles, 0, 2);
+        this.Add(_bar, 0, 4);
         Refresh();
     }
+
+    public string LastCategoryHint { get; set; }
 
     public event Action<FarmerLook>? Changed;
 
@@ -73,13 +77,10 @@ public sealed class LookEditor : VerticalStackLayout
     }
 
     /// <summary>"she/her", "he/him" or "they/them" for the chosen farmer.</summary>
-    public string PronounWords => _look.Face switch { "woman" => "she/her", "man" => "he/him", _ => "they/them" };
+    public string PronounWords => Farmers.FirstOrDefault(f => f.Face == _look.Face).Pronouns ?? "they/them";
 
-    private static void Compact(UiButton button, double height = 38, double sidePadding = 12)
-    {
-        button.MinimumHeightRequest = height;
-        button.Padding = new Thickness(sidePadding, 2);
-    }
+    /// <summary>"Woman", "Man" or "Non-binary".</summary>
+    public string FarmerWord => Farmers.FirstOrDefault(f => f.Face == _look.Face).Name ?? "Non-binary";
 
     private void Set(FarmerLook look)
     {
@@ -88,8 +89,8 @@ public sealed class LookEditor : VerticalStackLayout
         Changed?.Invoke(look);
     }
 
-    /// <summary>Rolls a random look and keeps the farmer choice. Cosmetic only, so a tiny local generator is fine here.</summary>
-    private void Surprise()
+    /// <summary>Rolls a random look, keeping the farmer choice (Woman, Man or Non-binary). Cosmetic only, so a tiny local generator is fine here.</summary>
+    public void Surprise()
     {
         int Next(int bound)
         {
@@ -108,96 +109,255 @@ public sealed class LookEditor : VerticalStackLayout
             Legs = DollLayers.Bottoms[Next(DollLayers.Bottoms.Length)].Id,
             Shoes = DollLayers.Shoes[Next(DollLayers.Shoes.Length)].Id,
             Hat = DollLayers.Hats[Next(DollLayers.Hats.Length)].Id,
+            Item = DollLayers.Items[Next(DollLayers.Items.Length)].Id,
         });
+    }
+
+    /// <summary>Back to the first category (Skin), as when the screen opens.</summary>
+    public void ShowFirstCategory() => GoToTab(0);
+
+    private void GoToTab(int index)
+    {
+        _tab = index;
+        Refresh();
     }
 
     private void Refresh()
     {
-        foreach (var (face, button) in _farmerButtons) button.Kind = face == _look.Face ? ButtonKind.Main : ButtonKind.Option;
-        foreach (var (tab, button) in _tabButtons) button.Kind = tab == _tab ? ButtonKind.Suggested : ButtonKind.Option;
+        RefreshTabs();
+        RefreshSwatches();
+        RefreshTiles();
+        RefreshBar();
+        _farmers.Select(Math.Max(0, Array.FindIndex(Farmers, f => f.Face == _look.Face)));
+    }
 
-        _swatches.Children.Clear();
-        _swatches.IsVisible = _tab == "Hair";
-        if (_tab == "Hair")
+    // ---- the icon tabs ----
+
+    private void RefreshTabs()
+    {
+        _tabRow.Children.Clear();
+        for (int i = 0; i < Tabs.Length; i++)
         {
-            for (int i = 0; i < DollLayers.HairColours.Length; i++)
+            int index = i;
+            bool on = i == _tab;
+            var (name, icon) = Tabs[i];
+
+            var label = Ui.Text(name, 12.5, Fonts.NunitoExtraBold, on ? Palette.DarkInk : Palette.MutedText);
+            label.HorizontalTextAlignment = TextAlignment.Center;
+            label.InputTransparent = true;
+            var picture = new AssetIcon(icon, 24) { HorizontalOptions = LayoutOptions.Center, Opacity = on ? 1 : 0.7, InputTransparent = true };
+            var line = new BoxView { HeightRequest = 3, Color = on ? Palette.SageDeep : Colors.Transparent, VerticalOptions = LayoutOptions.End, InputTransparent = true };
+
+            var content = new Grid { RowDefinitions = { new RowDefinition(GridLength.Star), new RowDefinition(GridLength.Auto) } };
+            content.Add(new VerticalStackLayout { Spacing = 1, Padding = new Thickness(2, 3, 2, 2), VerticalOptions = LayoutOptions.Center, Children = { picture, label } }, 0, 0);
+            content.Add(line, 0, 1);
+
+            var tab = new Border
             {
-                int colour = i;
-                var (name, hex) = DollLayers.HairColours[i];
-                var swatch = new Border
-                {
-                    AutomationId = $"{_idPrefix}.haircolour.{i}",
-                    WidthRequest = 30,
-                    HeightRequest = 30,
-                    BackgroundColor = Color.FromArgb(hex),
-                    Stroke = new SolidColorBrush(colour == _look.HairColor ? Palette.DarkInk : Palette.OptionBorder),
-                    StrokeThickness = colour == _look.HairColor ? 3 : 1.5,
-                    StrokeShape = new Ellipse(),
-                };
-                SemanticProperties.SetDescription(swatch, name + (colour == _look.HairColor ? ", selected" : ""));
-                swatch.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Set(_look with { HairColor = colour })) });
-                _swatches.Children.Add(swatch);
-            }
-            // Never colour alone: the chosen colour is also named.
-            var label = Ui.Text(DollLayers.HairColours[Math.Clamp(_look.HairColor, 0, 4)].Name, 12, Fonts.NunitoBold, Palette.MutedText);
-            label.VerticalOptions = LayoutOptions.Center;
-            _swatches.Children.Add(label);
+                AutomationId = $"{_idPrefix}.tab.{name.ToLowerInvariant()}",
+                MinimumHeightRequest = 50,
+                BackgroundColor = on ? Color.FromRgba(251, 245, 232, 230) : Colors.Transparent,
+                StrokeThickness = 0,
+                StrokeShape = new RoundRectangle { CornerRadius = new CornerRadius(12, 12, 0, 0) },
+                Content = content,
+            };
+            SemanticProperties.SetDescription(tab, name + (on ? ", selected" : ""));
+            tab.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Ui.Audio?.Play(Simblossom.Audio.Sound.Tap); GoToTab(index); }) });
+            _tabRow.Add(tab, i);
+        }
+    }
+
+    // ---- hair colour ----
+
+    private void RefreshSwatches()
+    {
+        _swatches.Children.Clear();
+        _swatches.IsVisible = Tabs[_tab].Name == "Hair";
+        if (!_swatches.IsVisible) return;
+
+        var caption = Ui.Text("Hair colour", 13, Fonts.NunitoExtraBold);
+        caption.WidthRequest = 72;
+        caption.VerticalOptions = LayoutOptions.Center;
+        _swatches.Children.Add(caption);
+
+        for (int i = 0; i < DollLayers.HairColours.Length; i++)
+        {
+            int colour = i;
+            bool on = colour == _look.HairColor;
+            var (name, hex) = DollLayers.HairColours[i];
+            var disc = new Border
+            {
+                AutomationId = $"{_idPrefix}.haircolour.{i}",
+                WidthRequest = 32,
+                HeightRequest = 32,
+                BackgroundColor = Color.FromArgb(hex),
+                Stroke = new SolidColorBrush(on ? Palette.DarkInk : Palette.OptionBorder),
+                StrokeThickness = on ? 3 : 1.5,
+                StrokeShape = new Ellipse(),
+            };
+            SemanticProperties.SetDescription(disc, name + (on ? ", selected" : ""));
+            disc.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Ui.Audio?.Play(Simblossom.Audio.Sound.Tap); Set(_look with { HairColor = colour }); }) });
+            // The chosen one has a gold ring round it as well as the dark edge.
+            var halo = new Border
+            {
+                WidthRequest = 38,
+                HeightRequest = 38,
+                BackgroundColor = Colors.Transparent,
+                Stroke = new SolidColorBrush(on ? Color.FromArgb("#D9B25E") : Colors.Transparent),
+                StrokeThickness = 2,
+                StrokeShape = new Ellipse(),
+                Content = disc,
+                Padding = new Thickness(2),
+            };
+            _swatches.Children.Add(halo);
         }
 
+        // Never colour alone: the chosen colour is named as well.
+        var chosen = Ui.Text(DollLayers.HairColours[Math.Clamp(_look.HairColor, 0, 4)].Name, 13, Fonts.NunitoBold, Palette.MutedText);
+        chosen.VerticalOptions = LayoutOptions.Center;
+        _swatches.Children.Add(chosen);
+    }
+
+    // ---- the option tiles ----
+
+    private void RefreshTiles()
+    {
         _tiles.Children.Clear();
-        switch (_tab)
+        var head = DollLayers.Head(_look).ToArray();
+        int column = 0;
+        void Tile(string id, string name, IEnumerable<string> pieces, float fx, float fy, float zoom, FarmerLook change, bool selected) =>
+            AddTile(column++, id, name, pieces, fx, fy, zoom, change, selected);
+
+        switch (Tabs[_tab].Name)
         {
             case "Skin":
                 for (int i = 0; i < DollLayers.SkinNames.Length; i++)
-                {
-                    int skin = i;
-                    AddTile($"skin.{i}", DollLayers.SkinNames[i], _look with { Skin = skin }, _look.Skin == skin);
-                }
+                    Tile($"skin.{i}", DollLayers.SkinNames[i], [$"farmer/skin_{i}", $"farmer/face_{_look.Face}"], 54, 50, 1.25f, _look with { Skin = i }, _look.Skin == i);
                 break;
             case "Hair":
-                foreach (var (id, name) in DollLayers.HairStyles) AddTile($"hair.{id}", name, _look with { HairStyle = id }, _look.HairStyle == id);
+                foreach (var (id, name) in DollLayers.HairStyles)
+                    Tile($"hair.{id}", name, DollLayers.HairBack(id, _look.HairColor).Concat(head).Append(DollLayers.HairFront(id, _look.HairColor)), 54, 52, 1.2f, _look with { HairStyle = id }, _look.HairStyle == id);
                 break;
             case "Top":
-                foreach (var (id, name) in DollLayers.Tops) AddTile($"top.{id}", name, _look with { Top = id }, _look.Top == id);
+                foreach (var (id, name) in DollLayers.Tops) Tile($"top.{id}", name, [$"farmer/top_{id}"], 54, 82, 1.45f, _look with { Top = id }, _look.Top == id);
                 break;
             case "Bottoms":
-                foreach (var (id, name) in DollLayers.Bottoms) AddTile($"bottoms.{id}", name, _look with { Legs = id }, _look.Legs == id);
+                foreach (var (id, name) in DollLayers.Bottoms) Tile($"bottoms.{id}", name, [$"farmer/legs_{id}"], 54, 102, 2.0f, _look with { Legs = id }, _look.Legs == id);
                 break;
             case "Shoes":
-                foreach (var (id, name) in DollLayers.Shoes) AddTile($"shoes.{id}", name, _look with { Shoes = id }, _look.Shoes == id);
+                foreach (var (id, name) in DollLayers.Shoes) Tile($"shoes.{id}", name, [$"farmer/shoes_{id}"], 54, 108, 2.6f, _look with { Shoes = id }, _look.Shoes == id);
                 break;
             case "Hat":
-                foreach (var (id, name) in DollLayers.Hats) AddTile($"hat.{id ?? "none"}", name, _look with { Hat = id }, _look.Hat == id);
+                foreach (var (id, name) in DollLayers.Hats)
+                    Tile($"hat.{id ?? "none"}", name, id is null ? head.Append(DollLayers.HairFront(_look.HairStyle, _look.HairColor)) : head.Append($"farmer/hat_{id}"), 54, 46, 1.15f, _look with { Hat = id }, _look.Hat == id);
                 break;
             default:
-                foreach (var (id, name) in DollLayers.Items) AddTile($"item.{id ?? "none"}", name, _look with { Item = id }, _look.Item == id);
+                foreach (var (id, name) in DollLayers.Items)
+                {
+                    float fx = id == "hoe" ? 78 : id == "crate" ? 72 : 76, fy = id == "hoe" ? 70 : 90, zoom = id == "hoe" ? 0.8f : id == "crate" ? 1.15f : 1.35f;
+                    Tile($"item.{id ?? "none"}", name, id is null ? [] : [$"farmer/item_{id}"], fx, fy, zoom, _look with { Item = id }, _look.Item == id);
+                }
                 break;
         }
     }
 
-    /// <summary>An option tile: the farmer wearing that piece, with its name underneath.</summary>
-    private void AddTile(string id, string name, FarmerLook withPiece, bool selected)
+    /// <summary>An option tile: a zoomed picture of just that piece on the farmer, with its name underneath.</summary>
+    private void AddTile(int column, string id, string name, IEnumerable<string> pieces, float fx, float fy, float zoom, FarmerLook withPiece, bool selected)
     {
-        var label = Ui.Text(name, 10.5, Fonts.NunitoBold);
+        var keys = pieces.ToArray();
+        View picture = new DollThumb(keys, fx, fy, zoom) { HorizontalOptions = LayoutOptions.Center };
+        if (keys.Length == 0)
+        {
+            // "Empty hands": a plain window with a dash, so it reads as a choice and not a gap.
+            var dash = Ui.Text("—", 22, Fonts.NunitoSemiBold, Color.FromArgb("#B9A88E"));
+            dash.HorizontalOptions = LayoutOptions.Center;
+            dash.VerticalOptions = LayoutOptions.Center;
+            var window = new Grid { WidthRequest = 80, HeightRequest = 60, HorizontalOptions = LayoutOptions.Center };
+            window.Add(picture);
+            window.Add(dash);
+            picture = window;
+        }
+
+        var label = Ui.Text(name, 11.5, Fonts.NunitoExtraBold);
         label.HorizontalTextAlignment = TextAlignment.Center;
+        label.LineBreakMode = LineBreakMode.TailTruncation;
+        label.MaxLines = 1;
+
         var tile = new Border
         {
             AutomationId = $"{_idPrefix}.tile.{id}",
-            WidthRequest = 66,
-            HeightRequest = 84,
-            Margin = new Thickness(0, 0, 6, 6),
-            BackgroundColor = selected ? Palette.Butter : Palette.Page,
-            Stroke = new SolidColorBrush(selected ? Palette.Ink : Palette.OptionBorder),
+            BackgroundColor = selected ? Color.FromArgb("#FFFBF2") : Palette.Page,
+            Stroke = new SolidColorBrush(selected ? Palette.DarkInk : Color.FromRgba(90, 67, 52, 90)),
             StrokeThickness = selected ? 2 : 1.5,
-            StrokeShape = new RoundRectangle { CornerRadius = 12 },
-            Content = new VerticalStackLayout
-            {
-                Spacing = 0,
-                Padding = new Thickness(2, 3),
-                Children = { new DollView(withPiece, 60, 60) { HorizontalOptions = LayoutOptions.Center }, label },
-            },
+            StrokeShape = new RoundRectangle { CornerRadius = 16 },
+            Padding = new Thickness(2, 4, 2, 5),
+            Content = new VerticalStackLayout { Spacing = 2, Children = { picture, label } },
         };
-        tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Set(withPiece)) });
-        _tiles.Children.Add(tile);
+        SemanticProperties.SetDescription(tile, name + (selected ? ", selected" : ""));
+        tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Ui.Audio?.Play(Simblossom.Audio.Sound.Tap); Set(withPiece); }) });
+
+        // The chosen tile has a pale gold ring round it as well as the dark edge.
+        var ring = new Border { BackgroundColor = selected ? Color.FromArgb("#F6E3AE") : Colors.Transparent, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 19 }, Padding = new Thickness(3), Content = tile };
+        _tiles.Add(ring, column, 0);
+    }
+
+    // ---- the bottom bar ----
+
+    private void RefreshBar()
+    {
+        _bar.Children.Clear();
+        bool first = _tab == 0, last = _tab == Tabs.Length - 1;
+
+        _bar.Add(CategoryButton($"{_idPrefix}.category.prev", previous: true, first ? "Back" : Tabs[_tab - 1].Name, Tabs[Math.Max(_tab - 1, 0)].Icon, first,
+            first ? "Previous category (you are on the first one)" : $"Previous category: {Tabs[_tab - 1].Name}",
+            () =>
+            {
+                if (_tab > 0) GoToTab(_tab - 1);
+                else _notify("This is the first category");
+            }), 0);
+        _bar.Add(_farmers, 1);
+        _bar.Add(CategoryButton($"{_idPrefix}.category.next", previous: false, last ? "Next" : Tabs[_tab + 1].Name, Tabs[Math.Min(_tab + 1, Tabs.Length - 1)].Icon, last,
+            last ? "Next category (you are on the last one)" : $"Next category: {Tabs[_tab + 1].Name}",
+            () =>
+            {
+                if (_tab < Tabs.Length - 1) GoToTab(_tab + 1);
+                else _notify(LastCategoryHint);
+            }), 2);
+    }
+
+    /// <summary>"‹ Hair" or "Shoes ›": a button that says where it goes, greyed (but still tappable, with a hint) at the ends.</summary>
+    private static Border CategoryButton(string id, bool previous, string name, string icon, bool atEnd, string description, Action onTap)
+    {
+        var colour = atEnd ? Color.FromArgb("#9C8B78") : Palette.Text;
+        var arrow = Ui.Text(previous ? "‹" : "›", 18, Fonts.NunitoExtraBold, colour);
+        arrow.InputTransparent = true;
+        var label = Ui.Text(name, 14, Fonts.NunitoExtraBold, colour);
+        label.InputTransparent = true;
+        label.AutomationId = id + ".name"; // the checks read where the button goes
+        label.LineBreakMode = LineBreakMode.NoWrap;
+        var picture = new AssetIcon(icon, 22) { Opacity = atEnd ? 0 : 1, InputTransparent = true };
+
+        var row = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
+        foreach (var part in previous ? new View[] { arrow, picture, label } : new View[] { label, picture, arrow })
+        {
+            part.VerticalOptions = LayoutOptions.Center;
+            row.Children.Add(part);
+        }
+
+        var button = new Border
+        {
+            AutomationId = id,
+            WidthRequest = 128,
+            MinimumHeightRequest = 44,
+            BackgroundColor = atEnd ? Color.FromArgb("#EFE7D6") : Palette.Page,
+            Stroke = new SolidColorBrush(Palette.OptionBorder),
+            StrokeThickness = 1.5,
+            StrokeShape = new RoundRectangle { CornerRadius = 16 },
+            Padding = new Thickness(10, 0),
+            Content = row,
+        };
+        SemanticProperties.SetDescription(button, description);
+        button.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Ui.Audio?.Play(Simblossom.Audio.Sound.Tap); onTap(); }) });
+        return button;
     }
 }

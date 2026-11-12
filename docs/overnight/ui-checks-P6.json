@@ -37,7 +37,7 @@
     {
         "check":  "new farm: Man sets he/him",
         "status":  "pass",
-        "detail":  "he/him"
+        "detail":  "Man · he/him"
     },
     {
         "check":  "new farm: the Hair tab shows styles and colour swatches",
@@ -312,6 +312,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Bramble-Farm-2026-11-12.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug.json"
+        "detail":  "Bramble-End-2026-11-12-2.json Bramble-End-2026-11-12.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug.json"
     }
 ]

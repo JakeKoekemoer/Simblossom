@@ -2531,6 +2531,76 @@
    "present": true,
    "derived_from": "scenes/farm_world_map",
    "note": "Runtime base map. Baked-in farmer group and the cottage, tool shed, greenhouse and coop shapes removed (shapes fully inside each building hit box). Small leftovers behind the cottage are covered by the building sprite."
+  },
+  {
+   "key": "ui/icons/creator_tab_skin",
+   "file": "assets/ui/icons/creator_tab_skin.svg",
+   "blob": "7a44ccc551a3b40bc156b59c74f7c325",
+   "present": true,
+   "sha256": "fc58872abb43facb76293b1d3131e132b102761bc218ecdeb4176a25d545d6e9"
+  },
+  {
+   "key": "ui/icons/creator_tab_hair",
+   "file": "assets/ui/icons/creator_tab_hair.svg",
+   "blob": "ef3372c29c4542bd8ed0baf3d606e694",
+   "present": true,
+   "sha256": "1855c6bac8b0ecc395f03984420ac314292b2acea28381382317b420fd5cbb6e"
+  },
+  {
+   "key": "ui/icons/creator_tab_top",
+   "file": "assets/ui/icons/creator_tab_top.svg",
+   "blob": "358ae2c20f2e57208df99733fec8c000",
+   "present": true,
+   "sha256": "8d78bad58f581c9efbec08a5bfb6cb8b8b025bc83d1ecbc0f9e9e7718985283d"
+  },
+  {
+   "key": "ui/icons/creator_tab_bottoms",
+   "file": "assets/ui/icons/creator_tab_bottoms.svg",
+   "blob": "501b68373d7639902f22ffcf95845b49",
+   "present": true,
+   "sha256": "4d6399e74cfd5d5ab35632698c031eb39fde385e279bfd68dab2972b73897586"
+  },
+  {
+   "key": "ui/icons/creator_tab_shoes",
+   "file": "assets/ui/icons/creator_tab_shoes.svg",
+   "blob": "ffe721081c83acd515bec3ea8c73cdbb",
+   "present": true,
+   "sha256": "56c830b94bc744a14aaadad840ec1d6685c6f18bae601f764305068325a48438"
+  },
+  {
+   "key": "ui/icons/creator_tab_hat",
+   "file": "assets/ui/icons/creator_tab_hat.svg",
+   "blob": "01438d0cbb9761591b0f103ed968cdd0",
+   "present": true,
+   "sha256": "a867c047c5017e0b369232f11631f2b97b504280889b59ec2a7577eb1173255e"
+  },
+  {
+   "key": "ui/icons/creator_tab_item",
+   "file": "assets/ui/icons/creator_tab_item.svg",
+   "blob": "a7662d51ca7434528ca96c509c02befe",
+   "present": true,
+   "sha256": "9e6b6a18d21c567aa53a8f45b3abaf2987f0d69377b4daf52fbf6dc3f24ca3ab"
+  },
+  {
+   "key": "ui/icons/creator_gender_woman",
+   "file": "assets/ui/icons/creator_gender_woman.svg",
+   "blob": "85b3ee707fb8746c172cd876e49f73df",
+   "present": true,
+   "sha256": "b8ba9a11c5462c7a4430c5cf58a23d325379f4b6b410d5b188a32125d7c026fc"
+  },
+  {
+   "key": "ui/icons/creator_gender_man",
+   "file": "assets/ui/icons/creator_gender_man.svg",
+   "blob": "cb3eb26c5f65f11c5e6e6e21ed112393",
+   "present": true,
+   "sha256": "5a7f7892ef2b3b86ef9f877c2066da10f62611e272783e4edf4f771894772b4b"
+  },
+  {
+   "key": "ui/icons/creator_gender_nb",
+   "file": "assets/ui/icons/creator_gender_nb.svg",
+   "blob": "8fe09150383ca37cddff5fc09970615a",
+   "present": true,
+   "sha256": "cd057f90ba91eb215bbd183f946644dff4916be11d85364597a6f7cc1a4380de"
   }
  ]
 }

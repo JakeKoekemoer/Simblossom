@@ -36,11 +36,11 @@ public class AssetCatalogTests
     private static readonly AssetCatalog Real = AssetCatalog.Load(new RepoSource());
 
     [Fact]
-    public void RealManifest_ListsAll346Assets()
+    public void RealManifest_ListsAll356Assets()
     {
-        // 345 design assets + the derived base map (Appendix E1).
-        Assert.Equal(346, Real.Entries.Count);
-        Assert.Equal(343, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
+        // 345 design assets + the derived base map (Appendix E1) + 10 creator icons added when the character creator was redesigned (12 Nov).
+        Assert.Equal(356, Real.Entries.Count);
+        Assert.Equal(353, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
         Assert.Equal(3, Real.Entries.Count(e => e.Kind == AssetKind.Raster));
     }
 

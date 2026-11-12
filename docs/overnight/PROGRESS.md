@@ -160,7 +160,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.2 | Appendix F §F6; PROGRESS summary | done | 5b9be87 | 1028/1028 | F6 written with all 156 rows; summary at the top rewritten |
 | 13.3 | Final docs pass | done | e5c8c06 | 1028/1028 | README refreshed; ARCHITECTURE, GAME_DESIGN, STORY_BIBLE, ART_GUIDE and NAMING_REGISTER written (they went in with the 13.1 commit) |
 | 13.5 | Tutorial: tip cards and How to play | done | 8ce66a0 | 1059/1059 | 31 unit tests added; P13-tutorial 31/31; sweep 166 rows, 0 failed |
-| 13.7 | Guided walkthrough (directional tutorial) | done | (pending) | 1091/1091 | 19 steps; P14 49/49; 32 unit tests added; sweep rerun pending (170 rows in controls.json) |
+| 13.7 | Guided walkthrough (directional tutorial) | done | a17af93 | 1091/1091 | 19 steps; P14 49/49; 32 unit tests added; sweep rerun pending (170 rows in controls.json) |
+| 13.8 | Character creator redesign (12 Nov design) | done | (pending) | 1091/1091 | New farm and Wardrobe to the 12 Nov design; 148 controls; P15 33/33 |
 
 ## Unfinished
 _None yet._

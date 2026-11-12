@@ -30,7 +30,7 @@ Check 'title: Done closes the panel' (-not (Panel-Open 'quicksettings'))
 Check 'new farm: New farm opens step 1' (Screen-Is 'newfarm')
 Shot 'P6-03-newfarm-step1'
 [void](Tap-Id 'newfarm.farmer.man' 700)
-Check 'new farm: Man sets he/him' ((Label-Of 'newfarm.pronouns') -eq 'he/him') (Label-Of 'newfarm.pronouns')
+Check 'new farm: Man sets he/him' ((Label-Of 'newfarm.preview.detail') -eq ('Man ' + [char]0xB7 + ' he/him')) (Label-Of 'newfarm.preview.detail')
 [void](Tap-Id 'newfarm.tab.hair' 700)
 $map = Get-Map
 Check 'new farm: the Hair tab shows styles and colour swatches' ($map.Controls.ContainsKey('newfarm.tile.hair.curly') -and $map.Controls.ContainsKey('newfarm.haircolour.2'))
@@ -106,7 +106,7 @@ Check 'wardrobe: opens from the menu' (Screen-Is 'wardrobe')
 Shot 'P6-11-wardrobe'
 & $SbAdb logcat -c
 [void](Tap-Id 'wardrobe.undo' 800)
-Check 'wardrobe: Undo changes puts the look back' (@(Get-Toasts | Where-Object { $_ -like 'Your look is back*' }).Count -gt 0)
+Check 'wardrobe: Undo changes puts the look back' (@(Get-Toasts | Where-Object { $_ -like 'Back to how you looked*' }).Count -gt 0)
 [void](Tap-Id 'wardrobe.surprise' 600)
 [void](Tap-Id 'wardrobe.done' 1000)
 Check 'wardrobe: Done returns to the farm' (Screen-Is 'farm')

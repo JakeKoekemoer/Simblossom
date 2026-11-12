@@ -102,6 +102,20 @@
                          "order":  0
                      },
                      {
+                         "row":  "7a",
+                         "screen":  "New farm",
+                         "control":  "Step 1 Previous / Next category",
+                         "id":  "newfarm.category.next",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm"
+                                   ],
+                         "expect":  {
+                                        "prefix":  "newfarm.haircolour."
+                                    },
+                         "order":  0
+                     },
+                     {
                          "row":  "8",
                          "screen":  "New farm",
                          "control":  "Step 1 Surprise me",
@@ -162,7 +176,7 @@
                      {
                          "row":  "12",
                          "screen":  "New farm",
-                         "control":  "Next: name your farm",
+                         "control":  "Finish: Name your farm",
                          "id":  "newfarm.next",
                          "setup":  [
                                        "closepanels",
@@ -889,6 +903,21 @@
                                    ],
                          "expect":  {
                                         "stay":  "wardrobe"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "62a",
+                         "screen":  "Wardrobe",
+                         "control":  "Previous / Next category",
+                         "id":  "wardrobe.category.next",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe"
+                                   ],
+                         "expect":  {
+                                        "prefix":  "wardrobe.haircolour."
                                     },
                          "order":  0
                      },
