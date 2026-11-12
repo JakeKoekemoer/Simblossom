@@ -157,8 +157,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 13.1 | controls.json complete; Invoke-UiSweep; fixes | done | 29b57df | 1028/1028 | 156 rows: 100 tapped, 55 covered by phase checks, 1 hidden (Language), 0 failed; results in docs/overnight/ui-sweep-results.json |
-| 13.2 | Appendix F §F6; PROGRESS summary | done | (pending) | 1028/1028 | F6 written with all 156 rows; summary at the top rewritten |
-| 13.3 | Final docs pass | | | | |
+| 13.2 | Appendix F §F6; PROGRESS summary | done | 5b9be87 | 1028/1028 | F6 written with all 156 rows; summary at the top rewritten |
+| 13.3 | Final docs pass | done | (pending) | 1028/1028 | README refreshed; ARCHITECTURE, GAME_DESIGN, STORY_BIBLE, ART_GUIDE and NAMING_REGISTER written (they went in with the 13.1 commit) |
 
 ## Unfinished
 _None yet._
