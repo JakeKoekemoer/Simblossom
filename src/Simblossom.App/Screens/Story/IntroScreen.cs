@@ -77,6 +77,7 @@ public sealed class IntroScreen : GameScreen
         _text.Text = p.Text;
         _dots.Text = $"Page {_page + 1} of {Pages.Length}";
         _next.Text = _page == Pages.Length - 1 ? (_replay ? "Close" : "Begin") : "Next ›";
+        Host.Audio?.SetPlace(_page == Pages.Length - 1 ? Simblossom.Audio.MusicPlace.Evening : Simblossom.Audio.MusicPlace.IntroCity);
         _art.Page = _page;
         _art.Invalidate();
         Host.Report();
@@ -84,6 +85,7 @@ public sealed class IntroScreen : GameScreen
 
     private void Advance()
     {
+        Host.Audio?.Play(Simblossom.Audio.Sound.PageTurn);
         if (_page >= Pages.Length - 1) Finish();
         else
         {

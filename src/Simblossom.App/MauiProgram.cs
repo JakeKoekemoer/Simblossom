@@ -45,6 +45,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAssetSource>(sp => sp.GetRequiredService<PackageAssetSource>());
         builder.Services.AddSingleton<Services.GameServices>();
         builder.Services.AddSingleton<Services.AppSettings>();
+        builder.Services.AddSingleton(sp => new Simblossom.Audio.GameAudio(new AndroidAudioOutput(), sp.GetRequiredService<Services.AppSettings>()));
         builder.Services.AddSingleton(sp =>
         {
             var catalog = AssetCatalog.Load(sp.GetRequiredService<IAssetSource>());

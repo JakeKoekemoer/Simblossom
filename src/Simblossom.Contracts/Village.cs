@@ -263,3 +263,7 @@ public sealed record FinaleSeen : ICommand;
 
 /// <summary>The ending screen was shown.</summary>
 public sealed record EndingSeen : ICommand;
+
+/// <summary>The farmer took two steps (the app plays a very soft footstep).</summary>
+
+public sealed record Footstep : IGameEvent;

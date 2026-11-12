@@ -25,31 +25,38 @@ public sealed class MainPage : ContentPage
     private readonly GameServices _game;
     private readonly AppSettings _settings;
     private readonly ScreenHost _host;
+    private readonly Simblossom.Audio.GameAudio _audio;
     private AssetGalleryView? _gallery;
     private MapPerfView? _mapPerf;
 
-    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache, GameServices game, AppSettings settings)
+    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache, GameServices game, AppSettings settings, Simblossom.Audio.GameAudio audio)
     {
         _catalog = catalog;
         _cache = cache;
         _game = game;
         _settings = settings;
+        _audio = audio;
         BackgroundColor = (Color)Application.Current!.Resources["Parchment"];
         // Backgrounds bleed to the screen edges; each screen keeps its own controls inside the safe area (D1).
         SafeAreaEdges = SafeAreaEdges.None;
 
         var farm = new FarmScreen(game, catalog, cache);
-        _host = new ScreenHost(game, settings, farm);
+        _host = new ScreenHost(game, settings, farm, audio);
+        Controls.Ui.Audio = audio;
         RegisterScreens();
         Content = _host;
 
-        settings.Changed += () => SettingsApplier.Apply(settings, _host);
+        settings.Changed += () => { SettingsApplier.Apply(settings, _host); audio.ApplySettings(); };
         SettingsApplier.Apply(settings, _host);
         game.LoadMessage += _host.Toast;
 
         Loaded += (_, _) =>
         {
             log.LogInformation("MainPage loaded (first frame); {Count} assets in the catalog", catalog.Entries.Count);
+            bool audioStarted = audio.Start();
+            log.LogInformation("Audio output started: {Started}", audioStarted);
+            UiProbe.Note($"audio started={audioStarted}");
+            audio.SetPlace(Simblossom.Audio.MusicPlace.Farm);
             _host.Go(ScreenHost.Title);
         };
 
@@ -153,6 +160,9 @@ public sealed class MainPage : ContentPage
                 UiProbe.Screen("debug.mapperf");
                 bool half = words.Length > 1 && words[1] == "half";
                 Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), () => _mapPerf.Run(half));
+                break;
+            case "audio":
+                UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed}");
                 break;
             case "asset":
                 ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);

@@ -4,7 +4,7 @@ namespace Simblossom.App.Services;
 /// The player's settings (Appendix D "Settings", SPEC §3.12). Kept on the device with MAUI Preferences so they
 /// also apply on the title screen, before any farm is loaded. Every change takes effect straight away.
 /// </summary>
-public sealed class AppSettings
+public sealed class AppSettings : Simblossom.Audio.IAudioSettings
 {
     private const string Prefix = "settings.";
 

@@ -115,7 +115,7 @@ public sealed class UiButton : Border
         StrokeShape = new RoundRectangle { CornerRadius = 16 };
         Kind = kind;
         OnTap = onTap;
-        GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => OnTap?.Invoke()) });
+        GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Ui.Audio?.Play(Simblossom.Audio.Sound.Tap); OnTap?.Invoke(); }) });
     }
 
     public Action? OnTap { get; set; }
@@ -147,6 +147,9 @@ public sealed class UiButton : Border
 public static class Ui
 {
     public static AssetCatalog? Catalog { get; private set; }
+
+    /// <summary>The game's sound, for the small sounds of buttons (set once at start-up; may be null in tests).</summary>
+    public static Simblossom.Audio.GameAudio? Audio { get; set; }
 
     public static BitmapCache? Cache { get; private set; }
 
@@ -207,7 +210,7 @@ public static class Ui
             Content = content,
             Shadow = SoftShadow(),
         };
-        button.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(onTap) });
+        button.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Audio?.Play(Simblossom.Audio.Sound.Tap); onTap(); }) });
         return button;
     }
 

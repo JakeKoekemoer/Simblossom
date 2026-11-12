@@ -133,14 +133,14 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 10.3 | Chapter 5 + finale | done | see 10.E | | Lay them out (reveal with clue recap), depot meeting, big market (visitors x1.5), coordinated delivery, finale choice screen with Not yet |
 | 10.4 | Endings, credits, post-game | done | see 10.E | | Both ending scenes and screen, credits (also in the menu), distributor collection and bigger co-op orders |
 | 10.5 | Everyday lines, birthdays, thank-yous | done | see 10.E | | 3 lines x 7 residents x chapters 3, 4, 5 and post-game (story/lines.json); birthdays and thank-yous were already in residents.json |
-| 10.E | Emulator check: each chapter, both endings | done | (pending) | 997/997 | 35/35 in ui-checks-P10.json |
+| 10.E | Emulator check: each chapter, both endings | done | 4e8b2e0 | 997/997 | 35/35 in ui-checks-P10.json |
 
 ## Phase 11 — Audio
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 11.1 | Port PopBlocks audio engine + tests | | | | |
-| 11.2 | Profiles, SFX, hooks, ducking, settings | | | | |
-| 11.E | Emulator check: audio output started | | | | |
+| 11.1 | Port PopBlocks audio engine + tests | done | see 11.E | | Dsp, patches, voices, synth, reverb, engine, sequencer, cues, ambience, offline renderer, Android output copied from PopBlocks (namespaces changed); 23 audio tests |
+| 11.2 | Profiles, SFX, hooks, ducking, settings | done | see 11.E | | Six music profiles + a compact composer, 16 sounds in the music's key, GameAudio (places, dialogue duck 62%, volumes, focus rules), hooks in ScreenHost, footsteps |
+| 11.E | Emulator check: audio output started | done | (pending) | 1021/1021 | 15/15 in ui-checks-P11.json |
 
 ## Phase 12 — Accessibility, backup, performance, release
 | Step | What | Status | Commit | Tests | Notes |

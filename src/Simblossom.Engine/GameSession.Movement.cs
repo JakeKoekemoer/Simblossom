@@ -191,12 +191,22 @@ public sealed partial class GameSession
                 budget = 0;
             }
         }
+        // Every second step (about every 30 world units) makes a very soft sound.
+        _stepDistance += Vector2.Distance(Position, position);
+        if (_stepDistance >= StrideUnits * 2)
+        {
+            _stepDistance -= StrideUnits * 2;
+            Raise(new Footstep());
+        }
         State.Player.X = position.X;
         State.Player.Y = position.Y;
 
         if (_pathIndex >= _path.Count) Arrive();
         return IsWalking || State.Player.Sitting;
     }
+
+    private const float StrideUnits = 15f;
+    private float _stepDistance;
 
     private void Face(float dx)
     {

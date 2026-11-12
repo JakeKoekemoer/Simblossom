@@ -30,6 +30,9 @@ public partial class SimblossomApp : Application
         var game = _services.GetRequiredService<GameServices>();
         window.Stopped += (_, _) => game.Save("app stopped");
         window.Deactivated += (_, _) => game.Save("app deactivated");
+        var audio = _services.GetRequiredService<Simblossom.Audio.GameAudio>();
+        window.Stopped += (_, _) => audio.Pause();
+        window.Resumed += (_, _) => audio.Resume();
         return window;
     }
 }

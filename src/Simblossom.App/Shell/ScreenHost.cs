@@ -134,9 +134,10 @@ public sealed class ScreenHost : Grid
     private readonly Label _toastLabel;
     private int _toastToken;
 
-    public ScreenHost(GameServices game, AppSettings settings, FarmScreen farm)
+    public ScreenHost(GameServices game, AppSettings settings, FarmScreen farm, Simblossom.Audio.GameAudio? audio = null)
     {
         Game = game;
+        Audio = audio;
         Settings = settings;
         FarmScreen = farm;
         SafeAreaEdges = SafeAreaEdges.None;
@@ -178,9 +179,52 @@ public sealed class ScreenHost : Grid
     private void OnGameEvent(Simblossom.Contracts.IGameEvent e)
     {
         if (e is Simblossom.Contracts.ScenePending) Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), ShowPendingScene);
+        PlaySoundFor(e);
     }
 
     /// <summary>Called when a scene has been read to the end: the next one waiting may start.</summary>
+    /// <summary>Which music a screen has: the farm and its personal screens, the village, the market, the evening, the finale.</summary>
+    public static Simblossom.Audio.MusicPlace PlaceFor(string screen) => screen switch
+    {
+        "map" or "store" or "counter" or "resident" or "cafe" or "contract" or "deliver" => Simblossom.Audio.MusicPlace.Village,
+        "marketstall" or "marketscene" or "marketresults" => Simblossom.Audio.MusicPlace.Market,
+        "endofday" or "morning" => Simblossom.Audio.MusicPlace.Evening,
+        "intro" => Simblossom.Audio.MusicPlace.IntroCity,
+        "finale" or "ending" or "credits" => Simblossom.Audio.MusicPlace.Finale,
+        _ => Simblossom.Audio.MusicPlace.Farm,
+    };
+
+    private void UpdateAudio()
+    {
+        if (Audio is null) return;
+        // The intro chooses its own music page by page (the last page is the evening).
+        if (CurrentScreen != "intro") Audio.SetPlace(PlaceFor(_panels.Any(p => p.ScreenId == "endofday") ? "endofday" : CurrentScreen));
+        Audio.SetDialogue(_panels.Any(p => p.ScreenId == "scene") || CurrentScreen is "store" or "resident");
+    }
+
+    private void PlaySoundFor(Simblossom.Contracts.IGameEvent e)
+    {
+        if (Audio is null) return;
+        var sound = e switch
+        {
+            Simblossom.Contracts.Planted => Simblossom.Audio.Sound.PlopIn,
+            Simblossom.Contracts.PlotCleared or Simblossom.Contracts.Composted or Simblossom.Contracts.DebrisCleared => Simblossom.Audio.Sound.DirtPuff,
+            Simblossom.Contracts.Watered => Simblossom.Audio.Sound.Watering,
+            Simblossom.Contracts.Harvested => Simblossom.Audio.Sound.HarvestPick,
+            Simblossom.Contracts.DugUp => Simblossom.Audio.Sound.PlopOut,
+            Simblossom.Contracts.Sold or Simblossom.Contracts.Bought or Simblossom.Contracts.SlipDelivered or Simblossom.Contracts.MarketOpened => Simblossom.Audio.Sound.Coins,
+            Simblossom.Contracts.ErrorEvent => Simblossom.Audio.Sound.Error,
+            Simblossom.Contracts.ToastEvent t when t.Text.Contains("Collected", StringComparison.Ordinal) && t.Text.Contains("egg", StringComparison.Ordinal) => Simblossom.Audio.Sound.HenCluck,
+            Simblossom.Contracts.ToastEvent => Simblossom.Audio.Sound.Toast,
+            Simblossom.Contracts.Arrived a when a.Target.Kind == Simblossom.Contracts.TargetId.Building => Simblossom.Audio.Sound.Door,
+            Simblossom.Contracts.SatDown or Simblossom.Contracts.StoodUp => Simblossom.Audio.Sound.SitStand,
+            Simblossom.Contracts.Footstep => Simblossom.Audio.Sound.Footstep,
+            Simblossom.Contracts.LotBuilt or Simblossom.Contracts.BuildingFinished => Simblossom.Audio.Sound.PlopIn,
+            _ => (Simblossom.Audio.Sound?)null,
+        };
+        if (sound is { } s) Audio.Play(s);
+    }
+
     public void SceneFinished() => Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(300), ShowPendingScene);
 
     /// <summary>Shows the next waiting scene, when the player is somewhere calm.</summary>
@@ -205,6 +249,8 @@ public sealed class ScreenHost : Grid
         Game.Session?.PlaceOpened(place);
         ShowPendingScene();
     }
+
+    public Simblossom.Audio.GameAudio? Audio { get; }
 
     public GameServices Game { get; }
 
@@ -278,6 +324,7 @@ public sealed class ScreenHost : Grid
         if (_panels.Contains(panel)) _panels.Remove(panel);
         else _panelLayer.Children.Add(panel);
         _panels.Add(panel);
+        if (panel.ScreenId != "scene") Audio?.Play(Simblossom.Audio.Sound.PanelOpen);
         panel.OnShown(argument.Length == 0 ? null : argument);
         FadeIn(panel);
         Report();
@@ -288,6 +335,7 @@ public sealed class ScreenHost : Grid
     {
         if (_panels.Count == 0) return;
         var top = _panels[^1];
+        if (top.ScreenId != "scene") Audio?.Play(Simblossom.Audio.Sound.PanelClose);
         _panels.RemoveAt(_panels.Count - 1);
         _panelLayer.Children.Remove(top);
         if (CurrentScreen == Farm) FarmScreen.Canvas.Wake();
@@ -371,6 +419,7 @@ public sealed class ScreenHost : Grid
     /// <summary>Tells the UI probe what is on screen, once the layout has settled.</summary>
     public void Report()
     {
+        UpdateAudio();
         Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(350), () =>
         {
             string[] panels = _panels.Select(p => p.ScreenId).ToArray();

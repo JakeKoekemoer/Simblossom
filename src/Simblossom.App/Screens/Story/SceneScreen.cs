@@ -132,6 +132,7 @@ public sealed class SceneScreen : GameScreen
     private void Advance()
     {
         if (_scene is null) return;
+        Host.Audio?.Play(Simblossom.Audio.Sound.PageTurn);
 
         if (_reply is not null)
         {
