@@ -1,0 +1,77 @@
+[
+    {
+        "check":  "start: a new farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: the screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: every building is listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: the farmhouse shows 10 levels",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: it opens on the next level",
+        "status":  "pass",
+        "detail":  "Lv 2 Mended shack"
+    },
+    {
+        "check":  "upgrades: with no timber the button is greyed and says what is missing",
+        "status":  "pass",
+        "detail":  "You need 10 more timber."
+    },
+    {
+        "check":  "upgrades: a greyed button still answers with the reason",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: choosing a building shows it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: tapping a level previews it",
+        "status":  "pass",
+        "detail":  "Lv 5 Barn \u0026 silo"
+    },
+    {
+        "check":  "upgrades: a story project says when it opens",
+        "status":  "pass",
+        "detail":  "Opens in Chapter 3"
+    },
+    {
+        "check":  "upgrades: with materials the button is the green one",
+        "status":  "pass",
+        "detail":  "Ask the shopkeeper"
+    },
+    {
+        "check":  "upgrades: booking pays the coins",
+        "status":  "pass",
+        "detail":  "5000 -\u003e 4750"
+    },
+    {
+        "check":  "upgrades: the building is marked as building",
+        "status":  "pass",
+        "detail":  "Building ┬╖ ready in 2 days"
+    },
+    {
+        "check":  "upgrades: two nights later the farmhouse is Lv 2",
+        "status":  "pass",
+        "detail":  "Farmhouse Lv 2 of 10"
+    },
+    {
+        "check":  "upgrades: back leaves the screen",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

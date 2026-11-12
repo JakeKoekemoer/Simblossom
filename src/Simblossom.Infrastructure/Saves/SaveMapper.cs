@@ -64,6 +64,7 @@ public static class SaveMapper
                 BuildingLevels = Sorted(s.BuildingLevels),
                 Stall = s.StallStacks.Select(x => new StackData { Item = x.ItemId, Quality = x.Quality.ToString(), Quantity = x.Quantity }).ToList(),
                 StallPrice = s.StallPrice.ToString(),
+                Constructing = Sorted(s.Constructing),
             },
             Story = new StoryData { Flags = Sorted(s.Flags), Notes = new SortedDictionary<string, string>(s.Notes, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value) },
             Residents = ToResidents(s),
@@ -199,6 +200,8 @@ public static class SaveMapper
         if (data.Village is not null)
         {
             foreach (var (key, level) in data.Village.BuildingLevels) state.BuildingLevels[key] = Math.Max(1, level);
+            foreach (var (id, nights) in data.Village.Constructing)
+                if (content.Buildings.ContainsKey(id) && nights > 0) state.Constructing[id] = nights;
             foreach (var stack in data.Village.Stall)
             {
                 if (stack.Quantity <= 0) continue;

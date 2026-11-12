@@ -63,7 +63,7 @@ public sealed class MarketStallScreen : GameScreen
                 prices,
                 _priceNote,
                 _upgradeNote,
-                Ui.Button("stall.upgrades", "Upgrades", () => Host.Go("upgrades"), fontSize: 13),
+                Ui.Button("stall.upgrades", "Upgrades", () => Host.Go("upgrades:stall"), fontSize: 13),
                 _open,
                 _footer,
             },
@@ -429,7 +429,7 @@ public sealed class MarketResultsScreen : GameScreen
                 _best,
                 Ui.Button("results.storage", "Open storage", () => Host.Go("storage"), fontSize: 13),
                 Ui.Button("results.home", "Head home", () => Host.ShowFarm(), ButtonKind.Main),
-                Ui.Button("results.upgrades", "Stall upgrades", () => Host.Go("upgrades"), fontSize: 13),
+                Ui.Button("results.upgrades", "Stall upgrades", () => Host.Go("upgrades:stall"), fontSize: 13),
             },
         };
         Place(Ui.Panel("results.right", right, padding: new Thickness(20, 14)), 460, 40, 410, 330);

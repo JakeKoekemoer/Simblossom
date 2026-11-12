@@ -40,3 +40,5 @@
 | 36 | P7 | Selling to the shopkeeper gives no friendship; friendship comes only from chats, gifts and deliveries (B20), not the design's "+1 heart". | B20 takes precedence (A-precedence) and the numbers there are exact. |
 | 37 | P7 | Bus stop, Mill and Depot show as dashed "closed" tags until their building level is 2 or more; their cards explain how they open. | Appendix D says the card explains when they open; building work is Phase 8. |
 | 38 | P7 | Debug commands `date <n>`, `chapter <n>`, `stall <item> <quality> <n>` set up UI checks (Debug builds only). | Weekend and chapter states are otherwise days of play away. |
+| 39 | P8 | The Home field's fence levels stay on the field sign sheet (P5); the Buildings & upgrades list covers the eleven buildings, not the field. | The field already has its own upgrade sheet with per-plot costs (B6). |
+| 40 | P8 | Construction is saved in the village section (building id -> nights left) and counted down in night step 5 before any later job hook. | B2 step 5 lists construction with jobs. |

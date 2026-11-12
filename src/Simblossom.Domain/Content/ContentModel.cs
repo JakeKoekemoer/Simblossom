@@ -213,6 +213,28 @@ public sealed record ResidentDef(
     string BirthdayLine,
     IReadOnlyList<ThankYou> ThankYous);
 
+/// <summary>One level of a building: what it is called, what it does, what the upgrade to it costs (Appendix B17).</summary>
+public sealed record BuildingLevelDef(
+    int Level,
+    string Name,
+    string Effect,
+    int Coins = 0,
+    IReadOnlyDictionary<string, int>? Materials = null,
+    int MinChapter = 0)
+{
+    public IReadOnlyDictionary<string, int> Needs => Materials ?? new Dictionary<string, int>();
+}
+
+/// <summary>A farm building or village project with its levels (content/buildings.json).</summary>
+public sealed record BuildingDef(string Id, string Name, string Kind, IReadOnlyList<BuildingLevelDef> Levels, bool Restoration = false)
+{
+    public int MaxLevel => Levels.Count;
+
+    public BuildingLevelDef Level(int level) => Levels[Math.Clamp(level, 1, Levels.Count) - 1];
+
+    public BuildingLevelDef? Next(int level) => level >= Levels.Count ? null : Levels[level];
+}
+
 /// <summary>Satchel and storage sizes (content/items.json "inventory", Appendix B15).</summary>
 public sealed record InventoryRules(
     IReadOnlyList<int> SatchelSpaces,
@@ -235,6 +257,10 @@ public sealed record GameContent
     public required MarketRules Market { get; init; }
     public required FriendshipRules Friendship { get; init; }
     public required IReadOnlyDictionary<string, ResidentDef> Residents { get; init; }
+    public required IReadOnlyDictionary<string, BuildingDef> Buildings { get; init; }
+
+    public BuildingDef Building(string id) =>
+        Buildings.TryGetValue(id, out var b) ? b : throw new KeyNotFoundException($"Unknown building '{id}'.");
 
     public ResidentDef Resident(string id) =>
         Residents.TryGetValue(id, out var r) ? r : throw new KeyNotFoundException($"Unknown resident '{id}'.");

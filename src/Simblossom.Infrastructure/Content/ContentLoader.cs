@@ -37,6 +37,7 @@ public static class ContentLoader
         var stamina = Read(source, "stamina.json", ContentJson.Default.StaminaRules, problems);
         var market = Read(source, "market.json", ContentJson.Default.MarketFile, problems);
         var residents = Read(source, "residents.json", ContentJson.Default.ResidentsFile, problems);
+        var buildings = Read(source, "buildings.json", ContentJson.Default.BuildingsFile, problems);
 
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
@@ -47,6 +48,7 @@ public static class ContentLoader
         Require(market?.Market, "market.json", "market", problems);
         Require(residents?.Friendship, "residents.json", "friendship", problems);
         Require(residents?.Residents, "residents.json", "residents", problems);
+        Require(buildings?.Buildings, "buildings.json", "buildings", problems);
         if (farming is not null)
         {
             Require(farming.Water, "farming.json", "water", problems);
@@ -81,6 +83,7 @@ public static class ContentLoader
             Market = market.Market!,
             Friendship = residents!.Friendship!,
             Residents = ToMap(residents.Residents!, r => r.Id, "residents.json", "resident", problems),
+            Buildings = ToMap(buildings!.Buildings!, b => b.Id, "buildings.json", "building", problems),
         };
 
         problems.AddRange(ContentValidator.Validate(content));
@@ -148,6 +151,8 @@ public sealed record MarketFile(PricingRules? Pricing, MarketRules? Market);
 
 public sealed record ResidentsFile(FriendshipRules? Friendship, IReadOnlyList<ResidentDef>? Residents);
 
+public sealed record BuildingsFile(IReadOnlyList<BuildingDef>? Buildings);
+
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     UseStringEnumConverter = true,
@@ -162,4 +167,5 @@ public sealed record ResidentsFile(FriendshipRules? Friendship, IReadOnlyList<Re
 [JsonSerializable(typeof(StaminaRules))]
 [JsonSerializable(typeof(MarketFile))]
 [JsonSerializable(typeof(ResidentsFile))]
+[JsonSerializable(typeof(BuildingsFile))]
 internal sealed partial class ContentJson : JsonSerializerContext;

@@ -63,7 +63,11 @@ public static class NightRunner
         Step(report, "2 water drain", () => WaterDrain(session, report));
         Step(report, "3 nibbling", () => Nibbling(session, report));
         Step(report, "4 animals and trees", () => session.Night.AnimalsAndTrees?.Invoke(session, report));
-        Step(report, "5 jobs", () => session.Night.Jobs?.Invoke(session, report));
+        Step(report, "5 jobs", () =>
+        {
+            session.RunConstruction(report);
+            session.Night.Jobs?.Invoke(session, report);
+        });
         Step(report, "6 passive sales", () => session.Night.PassiveSales?.Invoke(session, report));
         Step(report, "7 story and orders", () => session.Night.StoryAndOrders?.Invoke(session, report));
         Step(report, "8 date", () => AdvanceDate(session, report));
@@ -201,6 +205,7 @@ public static class NightRunner
         foreach (var (id, r) in s.Residents.OrderBy(p => p.Key, StringComparer.Ordinal))
             sb.Append(inv, $"res.{id}={r.Points},{r.LastChatDay},{r.LastGiftWeek},{r.LineIndex},{r.LineChapter},{r.ThankedHearts},{r.Met};");
         foreach (var st in s.StallStacks) sb.Append(inv, $"stall.{st.ItemId}.{st.Quality}={st.Quantity};");
+        foreach (var (id, nights) in s.Constructing.OrderBy(p => p.Key, StringComparer.Ordinal)) sb.Append(inv, $"build.{id}={nights};");
         sb.Append(inv, $"stallprice={s.StallPrice};");
         foreach (var field in s.Fields.Values.OrderBy(f => f.Id, StringComparer.Ordinal))
         {

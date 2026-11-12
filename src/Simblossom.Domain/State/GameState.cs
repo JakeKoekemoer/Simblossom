@@ -99,6 +99,9 @@ public sealed class GameState
     /// <summary>Level of every farm and village building (1 = the starting state).</summary>
     public Dictionary<string, int> BuildingLevels { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>Upgrades being built: building id → nights left (Appendix B17). One at a time per building.</summary>
+    public Dictionary<string, int> Constructing { get; } = new(StringComparer.Ordinal);
+
     /// <summary>Free-form flags and counters for story and one-off facts (kept in the save).</summary>
     public Dictionary<string, int> Flags { get; } = new(StringComparer.Ordinal);
 

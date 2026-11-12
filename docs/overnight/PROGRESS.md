@@ -94,17 +94,17 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 7 — Village, store and market
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 7.1 | Village map | done | see 7.E | | Map with walking token (VillagePaths Dijkstra, tested), name tags, closed places dashed, card with "Here today" and Chat |
-| 7.2 | General store | done | see 7.E | | Shared ConversationScreen: chat, gift picker, sell best stack, buy seeds, leave |
-| 7.3 | Store counter | done | see 7.E | | Buy/Sell tabs, basket with badge and minus, Buy for N, Sell all |
-| 7.4 | Market stall, MarketSimulator, market scene, results | done | 2dcc2ab, 95e4443, see 7.E | | Rules + engine in earlier commits; stall, ~27 s scene with Skip (reduced effects: quiet summary), results with regular chat |
-| 7.5 | Resident chat, schedules, gifts, friendship | done | see 7.E | | Seven residents, schedules, gifts once a week, thank-yous at 3 and 5 hearts, saved |
-| 7.E | Emulator check: weekday sale, Saturday market | done | (pending) | 815/815 | 51/51 in ui-checks-P7.json; looked at map, store, counter, stall picker, scene, results |
+| 7.1 | Village map | done | 89d09ba | | Map with walking token (VillagePaths Dijkstra, tested), name tags, closed places dashed, card with "Here today" and Chat |
+| 7.2 | General store | done | 89d09ba | | Shared ConversationScreen: chat, gift picker, sell best stack, buy seeds, leave |
+| 7.3 | Store counter | done | 89d09ba | | Buy/Sell tabs, basket with badge and minus, Buy for N, Sell all |
+| 7.4 | Market stall, MarketSimulator, market scene, results | done | 2dcc2ab, 95e4443, 89d09ba | | Rules + engine in earlier commits; stall, ~27 s scene with Skip (reduced effects: quiet summary), results with regular chat |
+| 7.5 | Resident chat, schedules, gifts, friendship | done | 89d09ba | | Seven residents, schedules, gifts once a week, thank-yous at 3 and 5 hearts, saved |
+| 7.E | Emulator check: weekday sale, Saturday market | done | 89d09ba | 815/815 | 51/51 in ui-checks-P7.json; looked at map, store, counter, stall picker, scene, results |
 
 ## Phase 8 — Building, crafting and animals
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 8.1 | Buildings & upgrades, ConstructionService | | | | |
+| 8.1 | Buildings & upgrades, ConstructionService | done | (pending) | 839/839 | ConstructionService + screen; 15/15 UI checks in ui-checks-P8.json (more rows added as P8 grows) |
 | 8.2 | Build menu, land, lots, polytunnel, shed, farm stand | | | | |
 | 8.3 | Fences per field, gates | | | | |
 | 8.4 | Materials, debris | | | | |

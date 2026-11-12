@@ -561,3 +561,22 @@ public class SaveMigrationTests
         File.WriteAllText(target, SaveRepository.Serialize(TempSaves.PlayedFarm().State));
     }
 }
+
+public class ConstructionSaveTests
+{
+    [Fact]
+    public void WorkUnderWay_SurvivesTheRoundTrip()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.State.Wallet.Coins = 5000;
+        InventoryService.Add(session.State.Inventory, "timber", Quality.Standard, 30);
+        Assert.True(session.Execute(new UpgradeBuilding("bus")).Ok);
+        saves.Repository.Save(1, session.State);
+
+        var s = saves.Repository.Load(1).State!;
+
+        Assert.Equal(2, s.Constructing["bus"]);
+        Assert.Equal(NightRunner.Digest(session.State), NightRunner.Digest(s));
+    }
+}

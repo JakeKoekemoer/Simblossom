@@ -22,8 +22,34 @@ public static class ContentValidator
         ValidateInventory(content.Inventory, errors);
         ValidateMarket(content.Market, errors);
         ValidateResidents(content, errors);
+        ValidateBuildings(content, errors);
 
         return errors;
+    }
+
+    private static void ValidateBuildings(GameContent content, List<string> errors)
+    {
+        foreach (var (key, b) in content.Buildings)
+        {
+            string where = $"buildings.json: building '{key}'";
+            if (b.Id != key) errors.Add($"{where}: its id does not match its key.");
+            if (string.IsNullOrWhiteSpace(b.Name)) errors.Add($"{where}: name is empty.");
+            if (b.Levels.Count < 2) errors.Add($"{where}: it needs at least two levels.");
+            for (int i = 0; i < b.Levels.Count; i++)
+            {
+                var level = b.Levels[i];
+                if (level.Level != i + 1) errors.Add($"{where}: level {i + 1} is numbered {level.Level}.");
+                if (string.IsNullOrWhiteSpace(level.Name) || string.IsNullOrWhiteSpace(level.Effect)) errors.Add($"{where} level {i + 1}: name and effect must not be empty.");
+                if (i > 0 && level.Coins <= 0 && level.Needs.Count == 0) errors.Add($"{where} level {i + 1}: an upgrade must cost something.");
+                foreach (var (item, n) in level.Needs)
+                {
+                    if (!content.Items.ContainsKey(item)) errors.Add($"{where} level {i + 1}: material '{item}' is not an item.");
+                    if (n <= 0) errors.Add($"{where} level {i + 1}: material '{item}' needs a quantity above 0.");
+                }
+            }
+        }
+        foreach (string id in new[] { "cottage", "shed", "greenhouse", "stall", "coop", "store", "cafe", "workshop", "mill", "depot", "bus" })
+            if (!content.Buildings.ContainsKey(id)) errors.Add($"buildings.json: building '{id}' is missing.");
     }
 
     private static void ValidateCrops(GameContent content, List<string> errors)

@@ -87,3 +87,32 @@ public sealed record VillageSnapshot(
     StallSnapshot Stall,
     bool StoreOpen,
     int Coins);
+
+// Buildings & upgrades (Phase 8)
+
+/// <summary>Pay for a building's next level and book the work.</summary>
+public sealed record UpgradeBuilding(string BuildingId) : ICommand;
+
+public sealed record BuildingFinished(string BuildingId, string Name, int Level) : IGameEvent;
+
+public sealed record MaterialNeed(string ItemId, string Name, int Need, int Have);
+
+/// <summary>One row of the Buildings &amp; upgrades screen.</summary>
+public sealed record UpgradeRow(
+    string Id,
+    string Name,
+    string Kind,
+    int Level,
+    int MaxLevel,
+    string LevelName,
+    string Effect,
+    string? NextName,
+    string? NextEffect,
+    int Coins,
+    IReadOnlyList<MaterialNeed> Materials,
+    string Status,
+    bool CanAfford,
+    string? Locked,
+    string? Missing);
+
+public sealed record UpgradesSnapshot(IReadOnlyList<UpgradeRow> Rows, int Coins);

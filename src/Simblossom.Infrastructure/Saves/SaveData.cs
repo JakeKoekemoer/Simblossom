@@ -140,6 +140,7 @@ public sealed class VillageData
     public Dictionary<string, int> BuildingLevels { get; set; } = [];
     public List<StackData> Stall { get; set; } = [];
     public string StallPrice { get; set; } = "Fair";
+    public Dictionary<string, int> Constructing { get; set; } = [];
 }
 
 public sealed class StoryData

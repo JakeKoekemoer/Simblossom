@@ -28,6 +28,7 @@ public sealed partial class GameSession
         StallTake c => DoStallTake(c.ItemId, (Quality)c.Quality),
         SetStallPrice c => DoSetStallPrice(c.Price),
         OpenStall => DoOpenStall(),
+        UpgradeBuilding c => DoUpgrade(c.BuildingId),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 
