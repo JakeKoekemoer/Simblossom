@@ -10,10 +10,15 @@ public interface IAudioSettings
     bool SoundEffects { get; }
 
     int SoundVolume { get; }
+
+    /// <summary>Character voices on or off (they speak the dialogue).</summary>
+    bool Voices { get; }
+
+    int VoiceVolume { get; }
 }
 
 /// <summary>The audio choices as plain numbers (for tests and defaults).</summary>
-public sealed record FixedAudioSettings(bool Music = true, int MusicVolume = 70, bool SoundEffects = true, int SoundVolume = 80) : IAudioSettings;
+public sealed record FixedAudioSettings(bool Music = true, int MusicVolume = 70, bool SoundEffects = true, int SoundVolume = 80, bool Voices = true, int VoiceVolume = 80) : IAudioSettings;
 
 /// <summary>
 /// Simblossom's sound, in one place: the engine, the output, the music of the current place and the little sounds.
@@ -26,6 +31,8 @@ public sealed class GameAudio : IDisposable
     public const float DialogueDuck = 0.62f;
 
     private readonly Dictionary<MusicPlace, MusicScore> _scores = [];
+    private readonly Dictionary<(string Voice, string Text), float[]> _speech = [];
+    private int _speechToken;
     private readonly IAudioSettings _settings;
     private bool _started, _dialogue, _disposed;
     private MusicPlace? _place;
@@ -98,6 +105,65 @@ public sealed class GameAudio : IDisposable
         }
     }
 
+    /// <summary>How many lines have been spoken, and the last voice and how long it ran (for the Debug probe and the tests).</summary>
+    public int LinesSpoken { get; private set; }
+
+    public string? LastVoice { get; private set; }
+
+    public double LastLineSeconds { get; private set; }
+
+    /// <summary>
+    /// A character says a line. The voice is the speaker's ("shopkeeper"â€¦, or "farmer" with the look's face); the narrator and letters
+    /// have none, so nothing is said. The sound is calculated in the background (and kept for next time) so a long line never holds
+    /// up the screen. A new line takes over from one still playing. Voices off, or at 0, say nothing.
+    /// </summary>
+    public void Speak(string speaker, string text, string farmerFace = "woman", float gain = 1f, bool inBackground = true)
+    {
+        if (Voices.For(speaker, farmerFace) is { } voice) Speak(voice, text, gain, inBackground);
+    }
+
+    public void Speak(VoiceProfile voice, string text, float gain = 1f, bool inBackground = true)
+    {
+        if (_disposed || !_settings.Voices || _settings.VoiceVolume <= 0 || string.IsNullOrWhiteSpace(text)) return;
+        int token = Interlocked.Increment(ref _speechToken);
+        LinesSpoken++;
+        LastVoice = voice.Id;
+
+        void Run()
+        {
+            try
+            {
+                float[] clip;
+                lock (_speech)
+                {
+                    if (!_speech.TryGetValue((voice.Id, text), out clip!))
+                    {
+                        clip = Speech.Render(text, voice, Engine.SampleRate);
+                        if (_speech.Count >= 96) _speech.Clear();
+                        _speech[(voice.Id, text)] = clip;
+                    }
+                }
+                LastLineSeconds = clip.Length / (double)Engine.SampleRate;
+                if (clip.Length > 0 && token == Volatile.Read(ref _speechToken)) Engine.PlayVoice(clip, 0.8f * gain);
+            }
+            catch
+            {
+                // silence is fine
+            }
+        }
+
+        if (inBackground) Task.Run(Run);
+        else Run();
+    }
+
+    /// <summary>The line moved on or the scene ended: a voice still speaking fades out, and one still being calculated is dropped.</summary>
+    public void StopSpeaking()
+    {
+        if (_disposed) return;
+        Interlocked.Increment(ref _speechToken);
+        try { Engine.StopVoice(); } catch { }
+    }
+
     /// <summary>Someone is talking (a scene is open): the music steps back, and comes back after.</summary>
     public void SetDialogue(bool talking)
     {
@@ -121,6 +187,8 @@ public sealed class GameAudio : IDisposable
             Engine.SetBusGain(Bus.Music, _settings.Music ? Dsp.VolumeToGain(_settings.MusicVolume / 100f) : 0f);
             Engine.SetBusGain(Bus.Ambience, _settings.Music ? Dsp.VolumeToGain(_settings.MusicVolume / 100f) : 0f);
             Engine.SetBusGain(Bus.Sfx, _settings.SoundEffects ? Dsp.VolumeToGain(_settings.SoundVolume / 100f) : 0f);
+            Engine.SetVoiceGain(_settings.Voices ? Dsp.VolumeToGain(_settings.VoiceVolume / 100f) : 0f);
+            if (!_settings.Voices) StopSpeaking();
             // Holding the phone's audio focus pauses other apps' music, so it is only held while the game's music can be heard.
             Output.SetFocusWanted(_settings.Music && _settings.MusicVolume > 0);
         }

@@ -54,6 +54,15 @@
         "screenshot":  "docs/overnight/screens/sweep-7-newfarm.farmer.man.png"
     },
     {
+        "row":  "7a",
+        "id":  "newfarm.category.next",
+        "screen":  "New farm",
+        "control":  "Step 1 Previous / Next category",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-7a-newfarm.category.next.png"
+    },
+    {
         "row":  "8",
         "id":  "newfarm.surprise",
         "screen":  "New farm",
@@ -93,7 +102,7 @@
         "row":  "12",
         "id":  "newfarm.next",
         "screen":  "New farm",
-        "control":  "Next: name your farm",
+        "control":  "Finish: Name your farm",
         "status":  "pass",
         "detail":  "",
         "screenshot":  "docs/overnight/screens/sweep-12-newfarm.next.png"
@@ -538,6 +547,15 @@
         "status":  "pass",
         "detail":  "",
         "screenshot":  "docs/overnight/screens/sweep-62-wardrobe.undo.png"
+    },
+    {
+        "row":  "62a",
+        "id":  "wardrobe.category.next",
+        "screen":  "Wardrobe",
+        "control":  "Previous / Next category",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-62a-wardrobe.category.next.png"
     },
     {
         "row":  "63",
@@ -1467,6 +1485,60 @@
         "screenshot":  ""
     },
     {
+        "row":  "D3.19",
+        "id":  "guide.replay",
+        "screen":  "How to play",
+        "control":  "Replay the practice farm and walkthrough",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.19-guide.replay.png"
+    },
+    {
+        "row":  "D3.20",
+        "id":  "tutorial.next",
+        "screen":  "Walkthrough",
+        "control":  "Next (information steps)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-walkthrough.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.21",
+        "id":  "tutorial.skip",
+        "screen":  "Walkthrough",
+        "control":  "Skip tutorial",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-walkthrough.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.22",
+        "id":  "tutorial.card",
+        "screen":  "Walkthrough",
+        "control":  "Drag to look around, + and minus zoom, tap the cottage, clear, plant, water, the moon",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-walkthrough.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.23",
+        "id":  "settings.voices",
+        "screen":  "Settings (voices)",
+        "control":  "Character voices switch",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.23-settings.voices.png"
+    },
+    {
+        "row":  "D3.24",
+        "id":  "settings.voicevolume",
+        "screen":  "Settings (voices)",
+        "control":  "Voices volume slider",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.24-settings.voicevolume.png"
+    },
+    {
         "row":  "1",
         "id":  "title.slot1.continue",
         "screen":  "Title",
@@ -1488,7 +1560,7 @@
         "row":  "17",
         "id":  "newfarm.begin",
         "screen":  "New farm",
-        "control":  "Step 2 Begin (the intro storybook opens first)",
+        "control":  "Step 2 Begin (the practice farm opens first)",
         "status":  "pass",
         "detail":  "",
         "screenshot":  "docs/overnight/screens/sweep-17-newfarm.begin.png"

@@ -131,7 +131,7 @@ Use Central Package Management (`Directory.Packages.props`). Adding anything els
 - Replace the region profiles with **Simblossom music profiles** (data, like PopBlocks): Farm (C major pentatonic, 72 BPM, soft pluck + warm pad, light birdsong ambience), Village (F major, 80 BPM, wooden marimba), Market (G major, 92 BPM, plucks + light percussion pulse), Evening (E♭ major, 60 BPM, pad + bell) for End of day and the intro's last page, Intro city (A minor pentatonic, 66 BPM, muted), Finale (C major, 70 BPM, full arrangement).
 - SFX (tuned to the current key, PopBlocks style): tap, panel open/close, plop in, plop out, dirt puff, watering, harvest pick, coins, error (soft low tone), toast chime, footsteps (very soft, every second step), door, hen cluck (filtered noise burst), page turn, sit/stand.
 - **Amended 12 Nov (owner):** the music profiles above sounded exactly like PopBlocks, so the soundtrack was rewritten: written folk tunes for a countryside band (whistle, fiddle, accordion, guitar, upright bass, harp, music box, felt piano, shaker, clave, stomps), with a waltz, a jig and a lullaby among them. See docs/AUDIO.md. The profile keys and tempos in the line above no longer apply.
-- Dialogue ducks music to about 62% (PopBlocks behaviour). Settings: Music on/off + volume, Sound effects on/off + volume (D2). Audio failures only ever mean silence.
+- Dialogue ducks music to about 62% (PopBlocks behaviour). Settings: Music on/off + volume, Sound effects on/off + volume, Character voices on/off + volume (D2). Dialogue is spoken by synthesised babble (docs/AUDIO.md). Audio failures only ever mean silence.
 - Port PopBlocks' audio tests that still apply into `tests/Simblossom.Audio.Tests`.
 
 ## 3.10 Testing (OWN E20: TDD + emulator)

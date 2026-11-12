@@ -184,6 +184,11 @@ public sealed class SettingsScreen : GameScreen
         if (!_quick) _rows.Children.Add(Volume("musicvolume", "Music volume", s.MusicVolume, v => s.MusicVolume = v));
         _rows.Children.Add(Switch("sound", "Sound effects", "Birds, tools, footsteps", s.SoundEffects, v => s.SoundEffects = v));
         if (!_quick) _rows.Children.Add(Volume("soundvolume", "Sound effects volume", s.SoundVolume, v => s.SoundVolume = v));
+        if (!_quick) // the title screen's short list stays as it was; voices only matter in dialogue
+        {
+            _rows.Children.Add(Switch("voices", "Character voices", "Neighbours murmur as they talk", s.Voices, v => s.Voices = v));
+            _rows.Children.Add(Volume("voicevolume", "Voices volume", s.VoiceVolume, v => s.VoiceVolume = v));
+        }
         _rows.Children.Add(Switch("largetext", "Large text", "Bigger dialogue and labels", s.LargeText, v => s.LargeText = v));
         _rows.Children.Add(Switch("reducedeffects", "Reduced effects", "Less motion and sparkle", s.ReducedEffects, v => s.ReducedEffects = v));
         if (_quick) return;

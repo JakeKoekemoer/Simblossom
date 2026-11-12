@@ -8,7 +8,7 @@ $t = [string][char]96   # a backtick, for Markdown code spans
 $lines = New-Object System.Collections.Generic.List[string]
 $lines.Add('## F6. Verified by Claude Code on the emulator')
 $lines.Add('')
-$lines.Add(('Debug build on {0}emulator-5554{0} (Pixel 7, API 36), run with {0}scripts/ui/Invoke-UiSweep.ps1{0} over {0}tests/ui/controls.json{0}. {1} rows: every control of Appendix D4 (146) plus the D2 and D3 additions (10).' -f $t, $results.Count))
+$lines.Add(('Debug build on {0}emulator-5554{0} (Pixel 7, API 36), run with {0}scripts/ui/Invoke-UiSweep.ps1{0} over {0}tests/ui/controls.json{0}. {1} rows: every control of Appendix D4 (148) plus the D2 and D3 additions ({2}).' -f $t, $results.Count, ($results.Count - 148)))
 $lines.Add('')
 $lines.Add(('- **tapped:** {1} rows. The sweep set up the state with debug commands, tapped the control by its automation id and checked the screen, panel or control that should result. Screenshot in {0}docs/overnight/screens/sweep-<row>-<id>.png{0}.' -f $t, (Count-Of 'pass')))
 $lines.Add(('- **covered:** {1} rows. These need a state the sweep cannot cheaply build (a planted crop, a market run, a delivery, the finale), so the phase check script named in the table drives them; the sweep passes the row only if that script''s results file ({0}docs/overnight/ui-checks-P*.json{0}) has no failures. Their screenshots are {0}docs/overnight/screens/P*-*.png{0}.' -f $t, (Count-Of 'covered')))

@@ -177,7 +177,7 @@ public sealed class MainPage : ContentPage
                 Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), () => _mapPerf.Run(half));
                 break;
             case "audio":
-                UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed}");
+                UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed} voices={_settings.Voices} voicevolume={_settings.VoiceVolume} spoken={_audio.LinesSpoken} lastvoice={_audio.LastVoice ?? "-"} lastline={_audio.LastLineSeconds:0.0}s speaking={_audio.Engine.VoicePlaying}");
                 break;
             case "asset":
                 ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);
@@ -197,6 +197,7 @@ public sealed class MainPage : ContentPage
         {
             case "music": _settings.Music = on; break;
             case "sound": _settings.SoundEffects = on; break;
+            case "voices": _settings.Voices = on; break;
             case "largetext": _settings.LargeText = on; break;
             case "reducedeffects": _settings.ReducedEffects = on; break;
             case "haptics": _settings.Haptics = on; break;

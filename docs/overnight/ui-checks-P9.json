@@ -67,7 +67,7 @@
     {
         "check":  "journal: Chapter 1 is sealed",
         "status":  "pass",
-        "detail":  "Chapter 1 ┬╖ sealed"
+        "detail":  "Chapter 1 · sealed"
     },
     {
         "check":  "journal: a sealed chapter says why",
@@ -137,7 +137,7 @@
     {
         "check":  "store: a choice gets its reply",
         "status":  "pass",
-        "detail":  "Fresh things. We lost the bus most days, then the caf├⌐, then half the shelves. Bring me greens and I\u0027ll sell them."
+        "detail":  "Fresh things. We lost the bus most days, then the café, then half the shelves. Bring me greens and I\u0027ll sell them."
     },
     {
         "check":  "store: a used choice is gone, the other stays",
@@ -197,7 +197,7 @@
     {
         "check":  "deliver: a packed crate says so",
         "status":  "pass",
-        "detail":  "Packed ┬╖ tap to unpack"
+        "detail":  "Packed · tap to unpack"
     },
     {
         "check":  "deliver: the counter counts crates",

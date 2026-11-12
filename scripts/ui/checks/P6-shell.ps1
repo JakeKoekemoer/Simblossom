@@ -68,7 +68,16 @@ Check 'menu: Resume closes it' (-not (Panel-Open 'menu'))
 [void](Tap-Id 'menu.settings' 1000)
 Check 'menu: Settings opens the settings screen' (Screen-Is 'settings')
 Shot 'P6-08-settings'
-foreach ($name in 'music','sound','largetext','reducedeffects') {
+foreach ($name in 'music','sound') {
+    $before = Label-Of "settings.$name"
+    [void](Tap-Id "settings.$name" 900)
+    $after = Label-Of "settings.$name"
+    Check "settings: the $name switch changes straight away" ($before -ne $after -and $after -in 'On','Off') "$before -> $after"
+    [void](Tap-Id "settings.$name" 900)
+}
+& $SbAdb shell input swipe 1200 800 1200 500 300
+Start-Sleep -Milliseconds 800
+foreach ($name in 'voices','largetext','reducedeffects') {
     $before = Label-Of "settings.$name"
     [void](Tap-Id "settings.$name" 900)
     $after = Label-Of "settings.$name"

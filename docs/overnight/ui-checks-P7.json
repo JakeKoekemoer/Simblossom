@@ -17,7 +17,7 @@
     {
         "check":  "map: the title says the day",
         "status":  "pass",
-        "detail":  "Village ┬╖ Tue, Day 3"
+        "detail":  "Village · Tue, Day 3"
     },
     {
         "check":  "map: tapping the store tag opens its card",
@@ -87,7 +87,7 @@
     {
         "check":  "store: Sell offers the best stack on a weekday",
         "status":  "pass",
-        "detail":  "Sell 5 lettuce ┬╖ +55"
+        "detail":  "Sell 5 lettuce · +55"
     },
     {
         "check":  "store: selling removes the choice",
@@ -152,7 +152,7 @@
     {
         "check":  "resident: the name is shown",
         "status":  "pass",
-        "detail":  "Caf├⌐ owner"
+        "detail":  "Café owner"
     },
     {
         "check":  "resident: Chat adds a heart level of friendship in words",
@@ -172,7 +172,7 @@
     {
         "check":  "stall: the title names the day",
         "status":  "pass",
-        "detail":  "Market square ┬╖ Saturday"
+        "detail":  "Market square · Saturday"
     },
     {
         "check":  "stall: the crowd preference is shown",
@@ -192,12 +192,12 @@
     {
         "check":  "stall: tapping a stack puts it out",
         "status":  "pass",
-        "detail":  "Strawberry ├ù10 ┬╖ 32 each"
+        "detail":  "Strawberry ×10 · 32 each"
     },
     {
         "check":  "stall: a filled space takes its produce off",
         "status":  "pass",
-        "detail":  "Lettuce ├ù9 ┬╖ 14 each"
+        "detail":  "Lettuce ×9 · 14 each"
     },
     {
         "check":  "stall: High prices change the note",

@@ -24,6 +24,10 @@ public sealed class SceneScreen : GameScreen
     private int _line;
     private IReadOnlyList<LineDef>? _reply;
     private int _replyIndex;
+    private int _replyChoice;
+    private readonly HashSet<int> _spoken = [];
+    private int _voiceToken;
+    private double _voiceDelay;
 
     public SceneScreen(ScreenHost host) : base("scene", host, isPanel: true)
     {
@@ -57,6 +61,8 @@ public sealed class SceneScreen : GameScreen
         _scene = Game.Session?.Scene(argument ?? "");
         _line = 0;
         _reply = null;
+        _spoken.Clear();
+        _voiceDelay = 0;
         if (_scene is null)
         {
             Host.ClosePanel();
@@ -109,6 +115,11 @@ public sealed class SceneScreen : GameScreen
             }
         }
 
+        // The voice: each line is spoken once (coming back to the line's choices after a reply does not repeat it).
+        int key = _line * 1000 + (_reply is null ? 0 : 1 + _replyChoice * 10 + _replyIndex);
+        if (_spoken.Add(key)) Voice(line, text, _voiceDelay);
+        _voiceDelay = 0;
+
         bool lastReply = _reply is not null && _replyIndex >= _reply.Count - 1;
         _next.Text = _choices.Children.Count > 0 ? "Carry on ›" : _reply is not null && !lastReply ? "Next ›" : lastLine && _reply is null ? "Done" : "Next ›";
         Host.Report();
@@ -121,18 +132,50 @@ public sealed class SceneScreen : GameScreen
 
         var picked = _scene.Lines[_line].Choices![choice];
         session.Execute(new PickChoice(_scene.Id, _line, choice));
+
+        // The farmer says what they picked; a reply waits until they have finished.
+        var said = new LineDef("farmer", session.Say(picked.Text));
+        Voice(said, said.Text, 0);
+        _voiceDelay = picked.Reply is { Count: > 0 } ? VoiceSeconds(said.Text) + 0.3 : 0;
+
         if (picked.Reply is { Count: > 0 })
         {
             _reply = picked.Reply;
             _replyIndex = 0;
+            _replyChoice = choice;
         }
         Render();
+    }
+
+    private string FarmerFace => Game.Session?.State.Player.Look.Face ?? "woman";
+
+    private double VoiceSeconds(string text) => Simblossom.Audio.Speech.EstimateSeconds(text, Simblossom.Audio.Voices.ForFarmer(FarmerFace));
+
+    /// <summary>Speaks a line in its speaker's voice (the farmer's thoughts and choices a little softer), after an optional wait.</summary>
+    private void Voice(LineDef line, string text, double delay)
+    {
+        var audio = Host.Audio;
+        if (audio is null) return;
+        int token = ++_voiceToken;
+        float gain = line.Speaker == "farmer" ? 0.75f : 1f;
+        string face = FarmerFace;
+        if (delay <= 0.01)
+        {
+            audio.Speak(line.Speaker, text, face, gain);
+            return;
+        }
+        Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(delay), () =>
+        {
+            if (token == _voiceToken) audio.Speak(line.Speaker, text, face, gain);
+        });
     }
 
     private void Advance()
     {
         if (_scene is null) return;
         Host.Audio?.Play(Simblossom.Audio.Sound.PageTurn);
+        _voiceToken++; // a reply still waiting to be spoken is dropped
+        Host.Audio?.StopSpeaking();
 
         if (_reply is not null)
         {
@@ -164,6 +207,7 @@ public sealed class SceneScreen : GameScreen
         var session = Game.Session;
         string? id = _scene?.Id;
         _scene = null;
+        _voiceToken++;
         if (session is not null && id is not null) session.Execute(new FinishScene(id));
         Host.ClosePanel();
         Host.SceneFinished();

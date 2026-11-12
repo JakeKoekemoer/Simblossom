@@ -45,10 +45,10 @@ Claude Code updates this file at the end of the run: it ticks what it verified o
 
 ## F6. Verified by Claude Code on the emulator
 
-Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-UiSweep.ps1` over `tests/ui/controls.json`. 166 rows: every control of Appendix D4 (146) plus the D2 and D3 additions (20, including the tutorial).
+Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-UiSweep.ps1` over `tests/ui/controls.json`. 174 rows: every control of Appendix D4 (148) plus the D2 and D3 additions (26).
 
-- **tapped:** 107 rows. The sweep set up the state with debug commands, tapped the control by its automation id and checked the screen, panel or control that should result. Screenshot in `docs/overnight/screens/sweep-<row>-<id>.png`.
-- **covered:** 58 rows. These need a state the sweep cannot cheaply build (a planted crop, a market run, a delivery, the finale), so the phase check script named in the table drives them; the sweep passes the row only if that script's results file (`docs/overnight/ui-checks-P*.json`) has no failures. Their screenshots are `docs/overnight/screens/P*-*.png`.
+- **tapped:** 112 rows. The sweep set up the state with debug commands, tapped the control by its automation id and checked the screen, panel or control that should result. Screenshot in `docs/overnight/screens/sweep-<row>-<id>.png`.
+- **covered:** 61 rows. These need a state the sweep cannot cheaply build (a planted crop, a market run, a delivery, the finale), so the phase check script named in the table drives them; the sweep passes the row only if that script's results file (`docs/overnight/ui-checks-P*.json`) has no failures. Their screenshots are `docs/overnight/screens/P*-*.png`.
 - **hidden:** 1 row. Settings, Language: English only by decision (Appendix A row 22), so the row is not in the app.
 - **failed:** 0 rows.
 
@@ -60,11 +60,12 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 5 | Title | Settings panel: Done | pass (tapped) | `docs/overnight/screens/sweep-5-quicksettings.done.png` |
 | 6 | New farm | Back (step 1) | pass (tapped) | `docs/overnight/screens/sweep-6-newfarm.back.png` |
 | 7 | New farm | Step 1 Woman / Man / Non-binary | pass (tapped) | `docs/overnight/screens/sweep-7-newfarm.farmer.man.png` |
+| 7a | New farm | Step 1 Previous / Next category | pass (tapped) | `docs/overnight/screens/sweep-7a-newfarm.category.next.png` |
 | 8 | New farm | Step 1 Surprise me | pass (tapped) | `docs/overnight/screens/sweep-8-newfarm.surprise.png` |
 | 9 | New farm | Step 1 Tabs | pass (tapped) | `docs/overnight/screens/sweep-9-newfarm.tab.hair.png` |
 | 10 | New farm | Step 1 Option tiles | pass (tapped) | `docs/overnight/screens/sweep-10-newfarm.tile.skin.2.png` |
 | 11 | New farm | Step 1 Hair colour swatches | pass (tapped) | `docs/overnight/screens/sweep-11-newfarm.haircolour.1.png` |
-| 12 | New farm | Next: name your farm | pass (tapped) | `docs/overnight/screens/sweep-12-newfarm.next.png` |
+| 12 | New farm | Finish: Name your farm | pass (tapped) | `docs/overnight/screens/sweep-12-newfarm.next.png` |
 | 13 | New farm | Step 2 Your name / Farm name fields | pass (tapped) | `docs/overnight/screens/sweep-13-newfarm.farmname.png` |
 | 14 | New farm | Step 2 Suggest | pass (tapped) | `docs/overnight/screens/sweep-14-newfarm.suggest.png` |
 | 15 | New farm | Step 2 Relaxed / Classic | pass (tapped) | `docs/overnight/screens/sweep-15-newfarm.pace.classic.png` |
@@ -114,6 +115,7 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 60 | Wardrobe | Option tiles | pass (tapped) | `docs/overnight/screens/sweep-60-wardrobe.tile.skin.2.png` |
 | 61 | Wardrobe | Hair colour swatches | pass (tapped) | `docs/overnight/screens/sweep-61-wardrobe.haircolour.1.png` |
 | 62 | Wardrobe | Undo changes | pass (tapped) | `docs/overnight/screens/sweep-62-wardrobe.undo.png` |
+| 62a | Wardrobe | Previous / Next category | pass (tapped) | `docs/overnight/screens/sweep-62a-wardrobe.category.next.png` |
 | 63 | End of day | Sleep until | pass (tapped) | `docs/overnight/screens/sweep-63-endofday.sleep.png` |
 | 64 | End of day | Keep working / tap outside | pass (tapped) | `docs/overnight/screens/sweep-64-endofday.keepworking.png` |
 | 65 | Morning summary | View plot | pass (covered) | `scripts/ui/checks/P6-shell.ps1` |
@@ -217,15 +219,21 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | D3.16 | Tip card | Got it | pass (covered) | `scripts/ui/checks/P13-tutorial.ps1` |
 | D3.17 | Tip card | Turn tips off | pass (covered) | `scripts/ui/checks/P13-tutorial.ps1` |
 | D3.18 | Tip card | How to play link | pass (covered) | `scripts/ui/checks/P13-tutorial.ps1` |
+| D3.19 | How to play | Replay the practice farm and walkthrough | pass (tapped) | `docs/overnight/screens/sweep-D3.19-guide.replay.png` |
+| D3.20 | Walkthrough | Next (information steps) | pass (covered) | `scripts/ui/checks/P14-walkthrough.ps1` |
+| D3.21 | Walkthrough | Skip tutorial | pass (covered) | `scripts/ui/checks/P14-walkthrough.ps1` |
+| D3.22 | Walkthrough | Drag to look around, + and minus zoom, tap the cottage, clear, plant, water, the moon | pass (covered) | `scripts/ui/checks/P14-walkthrough.ps1` |
+| D3.23 | Settings (voices) | Character voices switch | pass (tapped) | `docs/overnight/screens/sweep-D3.23-settings.voices.png` |
+| D3.24 | Settings (voices) | Voices volume slider | pass (tapped) | `docs/overnight/screens/sweep-D3.24-settings.voicevolume.png` |
 | 1 | Title | Continue card | pass (tapped) | `docs/overnight/screens/sweep-1-title.slot1.continue.png` |
 | 140 | Menu | Save and quit | pass (tapped) | `docs/overnight/screens/sweep-140-menu.savequit.png` |
-| 17 | New farm | Step 2 Begin (the intro storybook opens first) | pass (tapped) | `docs/overnight/screens/sweep-17-newfarm.begin.png` |
+| 17 | New farm | Step 2 Begin (the practice farm opens first) | pass (tapped) | `docs/overnight/screens/sweep-17-newfarm.begin.png` |
 
 ### Phase checks (all green on the emulator)
 | Phase | Script | Result |
 |---|---|---|
 | 5 Farm | `scripts/ui/checks/P5-farm.ps1` | 49/49 |
-| 6 Shell | `P6-shell.ps1` | 63/63 |
+| 6 Shell | `P6-shell.ps1` | 65/65 |
 | 7 Village | `P7-village.ps1` | 51/51 |
 | 8 Build | `P8-build.ps1` | 48/48 |
 | 9 Story | `P9-story.ps1` | 42/42 |
@@ -233,11 +241,13 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 11 Audio | `P11-audio.ps1` | 15/15 |
 | 12 System | `P12-system.ps1` | 18/18 |
 | 13 Tutorial | `P13-tutorial.ps1` | 31/31 |
-| 14 Walkthrough | `P14-walkthrough.ps1` | 49/49 |
+| 14 Walkthrough and practice farm | `P14-walkthrough.ps1` | 62/62 |
+| 15 Character creator | `P15-creator.ps1` | 33/33 |
+| 16 Voices | `P16-voices.ps1` | 24/24 |
 
 ### Not verified overnight (please check by hand)
 - Back up: the share sheet opens and Back returns safely. Restore: the file picker opens and cancelling is safe. Picking a real file and restoring it by tapping was not driven (the import itself is covered by tests).
-- Audio: the engine runs and obeys Settings (levels and cue counts in logcat), but nobody listened to it.
+- Audio: the engine runs and obeys Settings (levels and cue counts in logcat), and the voice engine is asked, plays and stops as it should, but nobody listened to the music or the voices. WAV samples were rendered for the owner to audition (`docs/AUDIO.md`).
 - The commercial ending is covered by engine tests; the cooperative ending was played through on the emulator.
 - Performance was measured on a Debug build in the emulator (draw time average 4 to 5 ms; memory 258 to 303 MB); see `docs/overnight/PERFORMANCE.md`. Try a Release build on a real phone.
 - Known gaps (see `docs/overnight/DECISIONS.md`): rail fence, planter and bench decorations are not built; fence gate art for levels 1 and 2 is not authored; hedge bushes on bought land are not modelled.

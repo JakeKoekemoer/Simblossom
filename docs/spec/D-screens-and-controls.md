@@ -24,7 +24,7 @@ The approved design is the source of truth for layout, look and behaviour. Open 
 | General store | Adds "Pay the lease (400)" (Chapter 1) and contract-opinion choice (Chapter 4) when relevant. | C4, C7 |
 | Buildings & upgrades | "Ask the carpenter" is labelled "Ask the shopkeeper". Real costs from B17 replace "[cost]/[materials]". | OWN C12, B17 |
 | Plot details | Shows "Soil · {label}", "Quality so far · {grade}", "Out of season: resting until {season}" when relevant. | B5, B7, B8 |
-| Settings | Language row hidden (English only). Music and Sound effects rows gain a volume slider each. | OWN C14, V2 §18 |
+| Settings | Language row hidden (English only). Music and Sound effects rows gain a volume slider each. A Character voices switch and a Voices volume slider follow them (full Settings only). | OWN C14, V2 §18 |
 | Journal | Story tab: "Read the beginning again" (intro). Order slips tab: "Lay them out" in Chapter 5. | C2, C8 |
 | Menu | Adds "Credits" only after an ending (also in Settings). | C8 |
 

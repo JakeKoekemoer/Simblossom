@@ -84,7 +84,7 @@ public sealed class ConversationScreen : GameScreen
 
         session.Execute(new OpenChat(_residentId)); // opening the chat counts as meeting them
         var resident = session.Content.Resident(_residentId);
-        _line.Text = FirstLine(session, resident);
+        Say(FirstLine(session, resident));
         Refresh();
     }
 
@@ -101,6 +101,13 @@ public sealed class ConversationScreen : GameScreen
         var state = session.State.Resident(resident.Id);
         if (Simblossom.Domain.Village.FriendshipService.ChattedToday(state, session.State.Date)) return session.ChatLine(resident.Id);
         return state.Met ? "Hello again." : "Oh, hello. You must be the one with the lettuce.";
+    }
+
+    /// <summary>Shows what the resident says, and says it in their voice.</summary>
+    private void Say(string text)
+    {
+        _line.Text = text;
+        Host.Audio?.Speak(_residentId, text);
     }
 
     private void Leave()
@@ -176,7 +183,7 @@ public sealed class ConversationScreen : GameScreen
         if (session is null) return;
         var result = session.Execute(new ChatWith(_residentId));
         if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
-        _line.Text = session.ChatLine(_residentId);
+        Say(session.ChatLine(_residentId));
         Refresh();
     }
 
@@ -189,7 +196,7 @@ public sealed class ConversationScreen : GameScreen
         else
         {
             _soldHere = true;
-            _line.Text = "Good produce. I'll have it on the shelf by noon.";
+            Say("Good produce. I'll have it on the shelf by noon.");
         }
         Refresh();
     }
@@ -239,7 +246,7 @@ public sealed class ConversationScreen : GameScreen
         var result = session.Execute(new GiveGift(_residentId, stack.ItemId, stack.Quality));
         _giftPicker.IsVisible = false;
         if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
-        else _line.Text = result.Note?.Split(" +")[0] ?? _line.Text;
+        else Say(result.Note?.Split(" +")[0] ?? _line.Text);
         Refresh();
     }
 }

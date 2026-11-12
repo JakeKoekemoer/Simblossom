@@ -30,7 +30,7 @@ public sealed class AudioEngine
     private const int MaxPendingNotes = 256;
     private const float Threshold = 0.9f;
 
-    private enum Kind : byte { LoadScore, Layers, State, BusVolume, MusicDuck, AmbienceDuck, MasterFade, PlayCue, Reverb, Ambience, Panic }
+    private enum Kind : byte { LoadScore, Layers, State, BusVolume, MusicDuck, AmbienceDuck, MasterFade, PlayCue, Reverb, Ambience, Panic, PlayVoice, StopVoice, VoiceVolume }
 
     private struct Command
     {
@@ -54,6 +54,9 @@ public sealed class AudioEngine
     private readonly Synth _synth;
     private readonly MusicSequencer _sequencer;
     private readonly AmbienceGenerator _ambience;
+    private readonly ClipPlayer _voice = new();
+    private readonly float[] _voiceBuf = new float[MaxChunk];
+    private volatile bool _voicePlaying;
     private readonly Reverb[] _reverbs = new Reverb[3];
 
     private readonly float[][] _busL = new float[3][];
@@ -73,6 +76,7 @@ public sealed class AudioEngine
     private readonly Smooth _crossfade = new(0f);
     private readonly Smooth _cueDuck = new(1f);
     private readonly Smooth _master = new(1f);
+    private readonly Smooth _voiceUser = new(1f);
 
     // A change of piece waits here until the old one has faded out.
     private ScoreRequest? _waiting;
@@ -190,6 +194,18 @@ public sealed class AudioEngine
         Post(new Command { Kind = Kind.PlayCue, Obj = cue, F1 = volume, F2 = semitones, I1 = quantizeTicks });
     }
 
+    /// <summary>Plays a character's voice (a clip calculated by <see cref="Speech"/>). A new line takes over from the one still playing.</summary>
+    public void PlayVoice(float[] clip, float gain = 1f) => Post(new Command { Kind = Kind.PlayVoice, Obj = clip, F1 = gain });
+
+    /// <summary>Fades the voice that is playing out (a scene moved on).</summary>
+    public void StopVoice(float seconds = 0.06f) => Post(new Command { Kind = Kind.StopVoice, F1 = seconds });
+
+    /// <summary>The voices' own volume as a gain (0 = silent), apart from the music and the sound effects.</summary>
+    public void SetVoiceGain(float gain, float rampSeconds = 0.03f) => Post(new Command { Kind = Kind.VoiceVolume, F1 = gain, F2 = rampSeconds });
+
+    /// <summary>True while a voice is sounding, as of the last block.</summary>
+    public bool VoicePlaying => _voicePlaying;
+
     /// <summary>Stops every sound with a very short fade.</summary>
     public void Panic() => Post(new Command { Kind = Kind.Panic });
 
@@ -227,6 +243,7 @@ public sealed class AudioEngine
         _barSnapshot = _sequencer.CurrentBar;
         _beatSnapshot = _sequencer.CurrentBeat;
         _voiceSnapshot = _synth.ActiveCount;
+        _voicePlaying = _voice.Playing;
     }
 
     private void Drain()
@@ -286,8 +303,21 @@ public sealed class AudioEngine
                 ScheduleCue((SfxCue)c.Obj!, c.F1, c.F2, c.I1);
                 break;
 
+            case Kind.PlayVoice:
+                _voice.Play((float[])c.Obj!, Math.Max(0f, c.F1), _rate);
+                break;
+
+            case Kind.StopVoice:
+                _voice.Stop(Math.Max(0.01f, c.F1), _rate);
+                break;
+
+            case Kind.VoiceVolume:
+                _voiceUser.Set(Math.Max(0f, c.F1), c.F2, _rate);
+                break;
+
             case Kind.Panic:
                 _synth.KillAll(0.02f);
+                _voice.Stop(0.02f, _rate);
                 _pendingCount = 0;
                 break;
         }
@@ -358,6 +388,8 @@ public sealed class AudioEngine
         }
 
         _synth.Render(n, _busL, _busR, _send);
+        Array.Clear(_voiceBuf, 0, n);
+        _voice.Render(n, _voiceBuf, _rate);
         _ambience.RenderBed(n, _busL[(int)Bus.Ambience], _busR[(int)Bus.Ambience]);
 
         for (int b = 0; b < 3; b++)
@@ -377,9 +409,10 @@ public sealed class AudioEngine
             float sfx = _user[1].Step();
             float amb = _user[2].Step() * _ambienceDuck.Step();
             float master = _master.Step();
+            float voice = _voiceBuf[i] * _voiceUser.Step();   // the voices have their own level and do not step back for the dialogue
 
-            float l = (musicL[i] * music + sfxL[i] * sfx + ambL[i] * amb) * master;
-            float r = (musicR[i] * music + sfxR[i] * sfx + ambR[i] * amb) * master;
+            float l = (musicL[i] * music + sfxL[i] * sfx + ambL[i] * amb + voice) * master;
+            float r = (musicR[i] * music + sfxR[i] * sfx + ambR[i] * amb + voice) * master;
 
             // Final limiter: pulls the level down smoothly if the mix would pass the threshold, then a soft clip as a last guard.
             float p = MathF.Max(MathF.Abs(l), MathF.Abs(r));

@@ -6,6 +6,8 @@ function Screen-Is([string]$Id) { (Get-Map).Screen -eq $Id }
 function Panel-Open([string]$Id) { (Get-Map).Panels -contains $Id }
 function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
 function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
+# A story scene (the cafe reopening) can open over the screen; read it through so the screen underneath can be checked.
+function Clear-Scenes { for ($i = 0; $i -lt 12; $i++) { if (-not (Panel-Open 'scene')) { break }; [void](Tap-Id 'scene.next' 700) } }
 function Coins-Now { $m = [regex]::Match((Label-Of 'upgrades.coins'), '[\d,]+'); if ($m.Success) { [int]($m.Value -replace ',', '') } else { -1 } }
 
 Restart-App
@@ -114,6 +116,7 @@ foreach ($item in 'timber','stone','paint','coins') { [void](Tap-Id "cafe.give.$
 Check 'cafe: giving fills the bars' ((Label-Of 'cafe.words.timber') -like '40 of 40*') (Label-Of 'cafe.words.timber')
 Shot 'P8-10-cafe-full'
 [void](Tap-Id 'cafe.reopen' 1000)
+Clear-Scenes
 Check 'cafe: reopening opens the café' ((Label-Of 'cafe.state') -like 'Open*') (Label-Of 'cafe.state')
 Shot 'P8-11-cafe-open'
 

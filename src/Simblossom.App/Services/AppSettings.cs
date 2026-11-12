@@ -20,6 +20,12 @@ public sealed class AppSettings : Simblossom.Audio.IAudioSettings
     /// <summary>0–100.</summary>
     public int SoundVolume { get => Get(nameof(SoundVolume), 80); set => Set(nameof(SoundVolume), Math.Clamp(value, 0, 100)); }
 
+    /// <summary>Character voices: the neighbours and the farmer speak the dialogue (made-up babble, calculated like the music).</summary>
+    public bool Voices { get => Get(nameof(Voices), true); set => Set(nameof(Voices), value); }
+
+    /// <summary>0–100.</summary>
+    public int VoiceVolume { get => Get(nameof(VoiceVolume), 80); set => Set(nameof(VoiceVolume), Math.Clamp(value, 0, 100)); }
+
     public bool LargeText { get => Get(nameof(LargeText), false); set => Set(nameof(LargeText), value); }
 
     public bool ReducedEffects { get => Get(nameof(ReducedEffects), false); set => Set(nameof(ReducedEffects), value); }

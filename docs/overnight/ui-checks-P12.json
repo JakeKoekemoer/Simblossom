@@ -12,12 +12,12 @@
     {
         "check":  "backup: slot 1 shows the saved farm",
         "status":  "pass",
-        "detail":  "Slot 1 ┬╖ Hedgerow Farm ┬╖ Sunday, Spring 1, Year 1"
+        "detail":  "Slot 1 · Hedgerow Farm · Sunday, Spring 1, Year 1"
     },
     {
         "check":  "backup: an empty slot says so",
         "status":  "pass",
-        "detail":  "Slot 2 ┬╖ empty"
+        "detail":  "Slot 2 · empty"
     },
     {
         "check":  "backup: an empty slot has nothing to back up",
@@ -27,12 +27,12 @@
     {
         "check":  "backup: the share sheet opens (the game is no longer in front)",
         "status":  "pass",
-        "detail":  "  mCurrentFocus=Window{8fd7104 u0 com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher}"
+        "detail":  "  mCurrentFocus=Window{7276e08 u0 com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher}"
     },
     {
         "check":  "backup: Back closes the share sheet and the game is still there",
         "status":  "pass",
-        "detail":  "  mCurrentFocus=Window{31d35fc u0 com.koekemoer.simblossom/com.koekemoer.simblossom.MainActivity}"
+        "detail":  "  mCurrentFocus=Window{c4198e6 u0 com.koekemoer.simblossom/com.koekemoer.simblossom.MainActivity}"
     },
     {
         "check":  "backup: the panel is still open and the farm is unharmed",
@@ -47,12 +47,12 @@
     {
         "check":  "restore: the file picker opens (the game is no longer in front)",
         "status":  "pass",
-        "detail":  "  mCurrentFocus=Window{c122786 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}"
+        "detail":  "  mCurrentFocus=Window{b6d6689 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}"
     },
     {
         "check":  "restore: cancelling the picker returns to the game, nothing changed",
         "status":  "pass",
-        "detail":  "  mCurrentFocus=Window{31d35fc u0 com.koekemoer.simblossom/com.koekemoer.simblossom.MainActivity} panel=True"
+        "detail":  "  mCurrentFocus=Window{c4198e6 u0 com.koekemoer.simblossom/com.koekemoer.simblossom.MainActivity} panel=True"
     },
     {
         "check":  "large text: the date pill grows when Large text is on",

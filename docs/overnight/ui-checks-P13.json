@@ -57,7 +57,7 @@
     {
         "check":  "guide: a topic that was seen is marked with a tick",
         "status":  "pass",
-        "detail":  "Γ£ô  Getting around"
+        "detail":  "✓  Getting around"
     },
     {
         "check":  "guide: a topic not seen has no tick",
@@ -152,6 +152,6 @@
     {
         "check":  "save: How to play still shows the tick on Getting around",
         "status":  "pass",
-        "detail":  "Γ£ô  Getting around"
+        "detail":  "✓  Getting around"
     }
 ]

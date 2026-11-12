@@ -7,6 +7,8 @@ function Screen-Is([string]$Id) { (Get-Map).Screen -eq $Id }
 function Panel-Open([string]$Id) { (Get-Map).Panels -contains $Id }
 function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
 function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
+# A story scene (the first meeting with someone) can open over a chat; read it through so the screen underneath can be checked.
+function Clear-Scenes { for ($i = 0; $i -lt 12; $i++) { if (-not (Panel-Open 'scene')) { break }; [void](Tap-Id 'scene.next' 700) } }
 function Coins-Now { $m = [regex]::Match((Label-Of 'counter.coins'), '[\d,]+'); if ($m.Success) { [int]($m.Value -replace ',', '') } else { -1 } }
 
 Restart-App
@@ -49,6 +51,7 @@ Check 'map: Go home returns to the farm' (Screen-Is 'farm')
 Send-Debug 'screen map' 1200
 [void](Tap-Id 'map.tag.store' 3500)
 [void](Tap-Id 'map.card.go' 1200)
+Clear-Scenes
 Check 'store: Go to the store opens the General store' (Screen-Is 'store')
 Check 'store: the shopkeeper shows with hearts in words' ((Label-Of 'talk.hearts') -like '0 of 5 hearts')
 Shot 'P7-04-store'
@@ -95,6 +98,7 @@ Check 'store: Just browsing returns to the map' (Screen-Is 'map')
 
 # ---- Resident chat ----
 Send-Debug 'screen resident:cafe_owner' 1200
+Clear-Scenes
 Check 'resident: a resident chat opens' (Screen-Is 'resident')
 Check 'resident: the name is shown' ((Label-Of 'talk.name') -like '*owner*') (Label-Of 'talk.name')
 [void](Tap-Id 'talk.chat' 900)

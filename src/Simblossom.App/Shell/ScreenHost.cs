@@ -390,6 +390,7 @@ public sealed class ScreenHost : Grid
 
     private void ShowScreen(GameScreen screen, string argument)
     {
+        Audio?.StopSpeaking(); // whoever was talking on the screen we are leaving falls silent
         CloseAllPanels();
         if (CurrentScreen.Length > 0 && CurrentScreen != screen.ScreenId) _history.Push(CurrentScreen);
         _screenLayer.Children.Clear();
@@ -417,7 +418,8 @@ public sealed class ScreenHost : Grid
     {
         if (_panels.Count == 0) return;
         var top = _panels[^1];
-        if (top.ScreenId != "scene") Audio?.Play(Simblossom.Audio.Sound.PanelClose);
+        if (top.ScreenId == "scene") Audio?.StopSpeaking();
+        else Audio?.Play(Simblossom.Audio.Sound.PanelClose);
         _panels.RemoveAt(_panels.Count - 1);
         _panelLayer.Children.Remove(top);
         if (CurrentScreen == Farm) FarmScreen.Canvas.Wake();
@@ -426,6 +428,7 @@ public sealed class ScreenHost : Grid
 
     public void CloseAllPanels()
     {
+        if (_panels.Count > 0) Audio?.StopSpeaking();
         _panels.Clear();
         _panelLayer.Children.Clear();
     }
@@ -449,6 +452,7 @@ public sealed class ScreenHost : Grid
         if (CurrentScreen == Title || CurrentScreen.Length == 0) return false;
         if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen current && current.OnBack()) return true;
 
+        Audio?.StopSpeaking();
         string previous = _history.Count > 0 ? _history.Pop() : Farm;
         if (previous == Farm) ShowFarm();
         else

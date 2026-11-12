@@ -51,7 +51,7 @@ src/Simblossom.Contracts       snapshots, commands, events, ids
 src/Simblossom.Engine          GameSession, night pipeline, movement, story runner
 src/Simblossom.Rendering       SVG reader, draw lists, camera, bitmap cache
 src/Simblossom.Infrastructure  content loading, saves, backup
-src/Simblossom.Audio           procedural music and sound (from PopBlocks)
+src/Simblossom.Audio           procedural music, sound and character voices (synth core from PopBlocks)
 src/Simblossom.App             the MAUI app (screens, HUD, Android pieces)
 tests/                         xUnit projects per layer + tests/ui/controls.json
 assets/  design/               the approved art, fonts and design exports

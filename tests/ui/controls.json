@@ -2527,6 +2527,37 @@
                                         "coveredBy":  "scripts/ui/checks/P14-walkthrough.ps1"
                                     },
                          "order":  0
+                     },
+                     {
+                         "row":  "D3.23",
+                         "screen":  "Settings (voices)",
+                         "control":  "Character voices switch",
+                         "id":  "settings.voices",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings"
+                                   ],
+                         "expect":  {
+                                        "stay":  "settings"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.24",
+                         "screen":  "Settings (voices)",
+                         "control":  "Voices volume slider",
+                         "id":  "settings.voicevolume",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings",
+                                       "swipe:up"
+                                   ],
+                         "expect":  {
+                                        "control":  "settings.voicevolume"
+                                    },
+                         "order":  0
                      }
                  ]
 }

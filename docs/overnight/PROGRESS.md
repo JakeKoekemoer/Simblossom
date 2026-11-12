@@ -4,7 +4,7 @@
 _Run finished on 12 Nov 2026 (started 11 Nov 2026). Everything is on branch `development`; nothing was pushed and `live` is untouched._
 
 - **Done:** Phases 0 to 13, plus a tutorial (a guided walkthrough that waits for the player, one-time tip cards and a How to play guide, switchable in Settings). The game plays from New farm through the intro, five chapters, both endings, credits and the post-game: farm, village, market, building, crafting, animals, story, audio, accessibility switches, back up and restore.
-- **Tests:** 1107 unit tests passing (Domain 562, Engine 273, Rendering 160, Infrastructure 89, Audio 23). UI: P5 49/49, P6 63/63, P7 51/51, P8 48/48, P9 42/42, P10 35/35, P11 15/15, P12 18/18, P13 tutorial 31/31, P14 practice farm and walkthrough 62/62, P15 creator 33/33 on the emulator, and the Phase 13 sweep over `tests/ui/controls.json`: 166 rows, 107 tapped and passed, 58 covered by the phase checks, 1 hidden by design (Language, English only), 0 failed. Results are in Appendix F section F6 (`docs/spec/F-morning-checklist.md`).
+- **Tests:** 1144 unit tests passing (Domain 562, Engine 273, Rendering 160, Infrastructure 89, Audio 60). UI: P5 49/49, P6 65/65, P7 51/51, P8 48/48, P9 42/42, P10 35/35, P11 15/15, P12 18/18, P13 tutorial 31/31, P14 practice farm and walkthrough 62/62, P15 creator 33/33, P16 voices 24/24 on the emulator, and the Phase 13 sweep over `tests/ui/controls.json`: 174 rows, 112 tapped and passed, 61 covered by the phase checks, 1 hidden by design (Language, English only), 0 failed. Results are in Appendix F section F6 (`docs/spec/F-morning-checklist.md`).
 - **Builds:** Debug and Release succeed; the Release APK (32.4 MB) asks for no INTERNET permission (`scripts/Check-Permissions.ps1`); only approved packages (`scripts/Check-Dependencies.ps1`).
 - **Not verified, for the morning:** real backup and restore through Android's share sheet and file picker, how the audio sounds, the commercial ending (engine tests only), Release performance on a real phone. Debug-build emulator measurements are in `docs/overnight/PERFORMANCE.md`.
 - **Known gaps:** rail fence, planter and bench decorations, fence gate art for levels 1 and 2, hedge bushes on bought land (see `docs/overnight/DECISIONS.md`).
@@ -163,7 +163,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.7 | Guided walkthrough (directional tutorial) | done | a17af93 | 1091/1091 | 19 steps; P14 49/49; 32 unit tests added; sweep rerun pending (170 rows in controls.json) |
 | 13.8 | Character creator redesign (12 Nov design) | done | 51e4e9a | 1091/1091 | New farm and Wardrobe to the 12 Nov design; 148 controls; P15 33/33 |
 | 13.9 | Practice farm: the tutorial split out of the game | done | e243489 | 1107/1107 | practice farm; 22 steps; P14 62/62; sweep rerun pending |
-| 13.10 | New soundtrack: written folk tunes, new instruments | done | (pending) | 1119/1119 | written folk tunes, 12 new instruments; 35 audio tests; WAVs rendered for the owner |
+| 13.10 | New soundtrack: written folk tunes, new instruments | done | debbf32 | 1119/1119 | written folk tunes, 12 new instruments; 35 audio tests; WAVs rendered for the owner |
+| 13.11 | Character voices: synthesised speech for all dialogue | done | (pending) | 1144/1144 | 24 speech and voice-engine tests added (60 audio in all); P16 24/24; voices switch and volume in Settings; sweep 174 rows, 0 failed; P7 and P8 now read through story scenes |
 
 ## Unfinished
 _None yet._
