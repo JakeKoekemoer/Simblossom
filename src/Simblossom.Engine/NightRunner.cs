@@ -198,6 +198,10 @@ public static class NightRunner
         foreach (var (key, count) in s.Inventory.Seeds.OrderBy(p => p.Key, StringComparer.Ordinal)) sb.Append(inv, $"seed.{key}={count};");
         foreach (var st in s.Inventory.Satchel.Stacks) sb.Append(inv, $"sat.{st.ItemId}.{st.Quality}={st.Quantity};");
         foreach (var st in s.Inventory.Storage.Stacks) sb.Append(inv, $"sto.{st.ItemId}.{st.Quality}={st.Quantity};");
+        foreach (var (id, r) in s.Residents.OrderBy(p => p.Key, StringComparer.Ordinal))
+            sb.Append(inv, $"res.{id}={r.Points},{r.LastChatDay},{r.LastGiftWeek},{r.LineIndex},{r.LineChapter},{r.ThankedHearts},{r.Met};");
+        foreach (var st in s.StallStacks) sb.Append(inv, $"stall.{st.ItemId}.{st.Quality}={st.Quantity};");
+        sb.Append(inv, $"stallprice={s.StallPrice};");
         foreach (var field in s.Fields.Values.OrderBy(f => f.Id, StringComparer.Ordinal))
         {
             sb.Append(inv, $"field.{field.Id}.fence={field.FenceLevel};");

@@ -138,6 +138,8 @@ public sealed class EconomyData
 public sealed class VillageData
 {
     public Dictionary<string, int> BuildingLevels { get; set; } = [];
+    public List<StackData> Stall { get; set; } = [];
+    public string StallPrice { get; set; } = "Fair";
 }
 
 public sealed class StoryData
@@ -153,6 +155,10 @@ public sealed class ResidentsData
     public Dictionary<string, int> Points { get; set; } = [];
     public Dictionary<string, int> LastChat { get; set; } = [];
     public Dictionary<string, int> LastGift { get; set; } = [];
+    public Dictionary<string, int> LineIndex { get; set; } = [];
+    public Dictionary<string, string> LineChapter { get; set; } = [];
+    public Dictionary<string, int> ThankedHearts { get; set; } = [];
+    public List<string> Met { get; set; } = [];
 }
 
 /// <summary>What the title screen shows for a slot without opening the save itself.</summary>

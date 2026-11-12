@@ -97,7 +97,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 7.1 | Village map | | | | |
 | 7.2 | General store | | | | |
 | 7.3 | Store counter | | | | |
-| 7.4 | Market stall, MarketSimulator, market scene, results | partial | (pending) | 792/792 | Domain rules + content only; engine state, village graph and screens still to do |
+| 7.4 | Market stall, MarketSimulator, market scene, results | partial | (pending) | 809/809 | Domain + engine + save done; village screens, market scene and UI checks still to do |
 | 7.5 | Resident chat, schedules, gifts, friendship | | | | |
 | 7.E | Emulator check: weekday sale, Saturday market | | | | |
 

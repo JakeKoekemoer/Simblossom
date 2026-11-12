@@ -106,6 +106,53 @@ public class SaveRoundTripTests
     }
 
     [Fact]
+    public void Friendship_AndTheStall_SurviveTheRoundTrip()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.State.Date = GameDate.Start.AddDays(40);
+        InventoryService.Add(session.State.Inventory, "lettuce", Quality.Fresh, 4);
+        session.Execute(new ChatWith("shopkeeper"));
+        session.Execute(new ChatWith("cafe_owner"));
+        session.Execute(new GiveGift("cafe_owner", "lettuce", QualityLevel.Fresh));
+        session.Execute(new StallPut("potato", QualityLevel.Standard, 2));
+        session.Execute(new StallPut("lettuce", QualityLevel.Fresh, 3));
+        session.Execute(new SetStallPrice(StallPrice.High));
+        saves.Repository.Save(1, session.State);
+
+        var s = saves.Repository.Load(1).State!;
+
+        var cafe = s.Resident("cafe_owner");
+        var was = session.State.Resident("cafe_owner");
+        Assert.Equal((was.Points, was.LastChatDay, was.LastGiftWeek, was.LineIndex, was.LineChapter, was.Met), (cafe.Points, cafe.LastChatDay, cafe.LastGiftWeek, cafe.LineIndex, cafe.LineChapter, cafe.Met));
+        Assert.Equal(60, cafe.Points);
+        Assert.Equal(20, s.Resident("shopkeeper").Points);
+        Assert.Equal(session.State.StallStacks, s.StallStacks);
+        Assert.Contains(s.StallStacks, x => x is { ItemId: "lettuce", Quantity: 3 });
+        Assert.Equal(Simblossom.Domain.Economy.PriceSetting.High, s.StallPrice);
+        Assert.Equal(NightRunner.Digest(session.State), NightRunner.Digest(s));
+    }
+
+    [Fact]
+    public void ASaveWithoutAnyVillageData_StillLoads()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        saves.Repository.Save(1, session.State);
+        var json = JsonNode.Parse(File.ReadAllText(saves.SaveFile(1)))!.AsObject();
+        json.Remove("residents");
+        ((JsonObject)json["village"]!).Remove("stall");
+        ((JsonObject)json["village"]!).Remove("stallPrice");
+        File.WriteAllText(saves.SaveFile(1), json.ToJsonString());
+
+        var loaded = saves.Repository.Load(1);
+
+        Assert.Equal(LoadStatus.Ok, loaded.Status);
+        Assert.Empty(loaded.State!.Residents);
+        Assert.Empty(loaded.State.StallStacks);
+    }
+
+    [Fact]
     public void AfterLoading_TheGameContinuesExactlyAsItWouldHave()
     {
         using var saves = new TempSaves();

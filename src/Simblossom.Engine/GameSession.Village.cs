@@ -1,0 +1,270 @@
+using Simblossom.Contracts;
+using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Content;
+using Simblossom.Domain.Economy;
+using Simblossom.Domain.Farming;
+using Simblossom.Domain.Inventory;
+using Simblossom.Domain.Market;
+using Simblossom.Domain.Rng;
+using Simblossom.Domain.State;
+using Simblossom.Domain.Village;
+
+namespace Simblossom.Engine;
+
+/// <summary>The village: residents, friendship and the market stall (Appendix B10, B20).</summary>
+public sealed partial class GameSession
+{
+    public const string ChapterFlag = "chapter";
+    public const string MarketOpenedFlag = "market.opened";
+
+    /// <summary>The story chapter (Prologue = 0 .. Chapter 5). Phase 9 keeps this up to date; until then everyday lines use Chapter 1.</summary>
+    public int Chapter => State.Flags.GetValueOrDefault(ChapterFlag, 1);
+
+    private CommandResult DispatchVillage(ICommand command) => command switch
+    {
+        ChatWith c => DoChat(c.ResidentId),
+        GiveGift c => DoGift(c.ResidentId, c.ItemId, (Quality)c.Quality),
+        StallPut c => DoStallPut(c.ItemId, (Quality)c.Quality, c.Quantity),
+        StallTake c => DoStallTake(c.ItemId, (Quality)c.Quality),
+        SetStallPrice c => DoSetStallPrice(c.Price),
+        OpenStall => DoOpenStall(),
+        _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
+    };
+
+    // ---- residents ----
+
+    private CommandResult DoChat(string residentId)
+    {
+        if (!Content.Residents.TryGetValue(residentId, out var resident)) return CommandResult.Refused("There's nobody by that name here.");
+
+        var state = State.Resident(residentId);
+        var outcome = FriendshipService.Chat(state, resident, State.Date, Chapter, Content);
+        ApplyThankYou(outcome.ThankYou);
+        if (outcome.PointsGained > 0) Raise(new FriendshipChanged(residentId, FriendshipService.Hearts(state, Content), outcome.PointsGained));
+        RequestAutosave("chat");
+
+        return new CommandResult(true, Note: outcome.PointsGained > 0 ? $"+{outcome.PointsGained} friendship" : null);
+    }
+
+    /// <summary>The line the last chat said, for the chat panel (the same line again if asked twice in a day).</summary>
+    public string ChatLine(string residentId)
+    {
+        if (!Content.Residents.TryGetValue(residentId, out var resident)) return "";
+        var state = State.Resident(residentId);
+        if (FriendshipService.IsBirthday(resident, State.Date) && state.LastGiftWeek == FriendshipService.WeekIndex(State.Date) && state.LastChatDay == State.Date.DayIndex)
+            return resident.BirthdayLine;
+        var lines = FriendshipService.LinesFor(resident, Chapter);
+        int index = Math.Clamp(state.LineIndex - 1, 0, lines.Count - 1);
+        return lines[index];
+    }
+
+    private CommandResult DoGift(string residentId, string itemId, Quality quality)
+    {
+        if (!Content.Residents.TryGetValue(residentId, out var resident)) return CommandResult.Refused("There's nobody by that name here.");
+        if (!Content.Items.ContainsKey(itemId)) return CommandResult.Refused("That isn't something to give.");
+        var state = State.Resident(residentId);
+        if (FriendshipService.GiftedThisWeek(state, State.Date)) return CommandResult.Refused(FriendshipService.AlreadyGifted);
+        if (!TakeAnywhere(itemId, quality, 1)) return CommandResult.Refused("You don't have any of that to give.");
+
+        var outcome = FriendshipService.Gift(state, resident, itemId, State.Date, Content);
+        ApplyThankYou(outcome.ThankYou);
+        Raise(new FriendshipChanged(residentId, FriendshipService.Hearts(state, Content), outcome.PointsGained));
+        RequestAutosave("gift");
+        return new CommandResult(true, Note: $"{outcome.Line} +{outcome.PointsGained} friendship");
+    }
+
+    /// <summary>A delivery to a resident's address counts toward friendship (Phase 9 slips call this).</summary>
+    internal void AddDeliveryFriendship(string residentId)
+    {
+        if (!Content.Residents.TryGetValue(residentId, out var resident)) return;
+        var state = State.Resident(residentId);
+        int gained = FriendshipService.Delivery(state, Content);
+        ApplyThankYou(FriendshipService.PendingThankYou(state, resident, Content));
+        Raise(new FriendshipChanged(residentId, FriendshipService.Hearts(state, Content), gained));
+    }
+
+    private void ApplyThankYou(ThankYou? thanks)
+    {
+        if (thanks is null) return;
+        if (thanks.Item == "coins")
+        {
+            State.Wallet.Coins += thanks.Quantity;
+            Raise(new CoinsChanged(State.Wallet.Coins));
+        }
+        else if (thanks.Item.StartsWith("seed:", StringComparison.Ordinal))
+        {
+            InventoryService.AddSeeds(State.Inventory, thanks.Item["seed:".Length..], thanks.Quantity);
+        }
+        else
+        {
+            InventoryService.Add(State.Inventory, thanks.Item, Quality.Standard, thanks.Quantity);
+        }
+        Raise(new ToastEvent(thanks.Line));
+    }
+
+    /// <summary>Takes items from the satchel first, then the shed. All or nothing.</summary>
+    private bool TakeAnywhere(string itemId, Quality quality, int quantity)
+    {
+        var inv = State.Inventory;
+        int have = inv.Satchel.Count(itemId, quality) + inv.Storage.Count(itemId, quality);
+        if (have < quantity) return false;
+        int fromSatchel = Math.Min(quantity, inv.Satchel.Count(itemId, quality));
+        if (fromSatchel > 0) inv.Satchel.Remove(itemId, quality, fromSatchel);
+        if (quantity - fromSatchel > 0) inv.Storage.Remove(itemId, quality, quantity - fromSatchel);
+        return true;
+    }
+
+    // ---- the stall ----
+
+    private int StallSpaces => MarketSimulator.StallSpaces(State.Level(Buildings.Stall), Content);
+
+    private CommandResult DoStallPut(string itemId, Quality quality, int quantity)
+    {
+        if (quantity <= 0) return CommandResult.Refused("Choose how many to put out.");
+        if (!Content.Items.TryGetValue(itemId, out var item) || item.Market <= 0) return CommandResult.Refused("That can't be sold at the market.");
+
+        int existing = State.StallStacks.FindIndex(s => s.ItemId == itemId && s.Quality == quality);
+        if (existing < 0 && State.StallStacks.Count >= StallSpaces) return CommandResult.Refused("The stall is full. Take something off first.");
+        if (!TakeAnywhere(itemId, quality, quantity)) return CommandResult.Refused("You don't have that many.");
+
+        if (existing >= 0) State.StallStacks[existing] = State.StallStacks[existing] with { Quantity = State.StallStacks[existing].Quantity + quantity };
+        else State.StallStacks.Add(new StallStack(itemId, quality, quantity));
+        RequestAutosave("stall");
+        return CommandResult.Done;
+    }
+
+    private CommandResult DoStallTake(string itemId, Quality quality)
+    {
+        int index = State.StallStacks.FindIndex(s => s.ItemId == itemId && s.Quality == quality);
+        if (index < 0) return CommandResult.Refused("That isn't on the stall.");
+
+        var stack = State.StallStacks[index];
+        if (State.Inventory.Storage.Free + State.Inventory.Satchel.Free < stack.Quantity)
+            return CommandResult.Refused("No room in the shed or the satchel for that.");
+
+        State.StallStacks.RemoveAt(index);
+        ReturnToStore(stack);
+        RequestAutosave("stall");
+        return CommandResult.Done;
+    }
+
+    /// <summary>Unsold goods go back to the shed, overflowing to the satchel. Never lost.</summary>
+    private void ReturnToStore(StallStack stack)
+    {
+        int left = stack.Quantity - State.Inventory.Storage.AddUpTo(stack.ItemId, stack.Quality, stack.Quantity);
+        if (left > 0) left -= State.Inventory.Satchel.AddUpTo(stack.ItemId, stack.Quality, left);
+        if (left > 0)
+        {
+            // Both are full (only possible if capacities shrank): keep the rest on the stall rather than lose it.
+            State.StallStacks.Add(stack with { Quantity = left });
+        }
+    }
+
+    private CommandResult DoSetStallPrice(StallPrice price)
+    {
+        State.StallPrice = (PriceSetting)price;
+        RequestAutosave("stall");
+        return CommandResult.Done;
+    }
+
+    public bool MarketOpenedToday => State.Flags.GetValueOrDefault(MarketOpenedFlag, -1) == State.Date.DayIndex;
+
+    private CommandResult DoOpenStall()
+    {
+        if (!State.Date.IsMarketDay) return CommandResult.Refused("The market only opens on Saturday and Sunday.");
+        if (MarketOpenedToday) return CommandResult.Refused("You've already opened the stall today.");
+        if (State.StallStacks.Count == 0) return CommandResult.Refused("Put something on the stall first.");
+
+        var input = new MarketInput(
+            State.StallStacks.ToList(),
+            State.StallPrice,
+            State.Forecast.Today,
+            State.Date.Weekday,
+            StallLevel: State.Level(Buildings.Stall),
+            BusLevel: State.Level(Buildings.Bus),
+            RegularHearts: State.Residents.TryGetValue("market_regular", out var regular) ? FriendshipService.Hearts(regular, Content) : 0,
+            FarmhouseLevel: State.Level(Buildings.Farmhouse),
+            CafeOpen: State.Level(Buildings.Cafe) >= 2);
+
+        var outcome = MarketSimulator.Run(input, Content, State.Rng.Get(RngStreams.Market));
+
+        State.Flags[MarketOpenedFlag] = State.Date.DayIndex;
+        State.Wallet.Coins += outcome.Takings;
+        AddEarnings(outcome.Takings);
+
+        // Unsold goods go back; sold ones are gone.
+        var stacks = State.StallStacks.ToList();
+        State.StallStacks.Clear();
+        int wentBack = 0;
+        for (int i = 0; i < stacks.Count; i++)
+        {
+            int unsold = outcome.Lines[i].Unsold;
+            if (unsold <= 0) continue;
+            wentBack += unsold;
+            ReturnToStore(stacks[i] with { Quantity = unsold });
+        }
+
+        string Name(string id) => Content.Item(id).Name;
+        var report = new MarketReport(
+            MarketSimulator.PreferenceWords(outcome.Preference),
+            MarketSimulator.PriceNote(State.StallPrice),
+            outcome.Visitors,
+            outcome.Lines.Select(l => new MarketRow(l.ItemId, Name(l.ItemId), (QualityLevel)l.Quality, l.Offered, l.Sold, l.Coins)).ToList(),
+            outcome.Sales.Select(s => new MarketSaleRow(s.Visitor, s.ItemId, Name(s.ItemId), (QualityLevel)s.Quality, s.Price)).ToList(),
+            outcome.Takings,
+            outcome.BestSellerItemId is null ? "" : Name(outcome.BestSellerItemId),
+            MarketSimulator.Feedback(outcome),
+            wentBack);
+
+        Raise(new MarketOpened(report));
+        Raise(new CoinsChanged(State.Wallet.Coins));
+        RequestAutosave("market");
+        return CommandResult.Done;
+    }
+
+    // ---- what the village screens read ----
+
+    public VillageSnapshot BuildVillage()
+    {
+        var date = State.Date;
+        var residents = new List<ResidentSnapshot>();
+        foreach (var r in Content.Residents.Values.OrderBy(r => r.Id, StringComparer.Ordinal))
+        {
+            if (Chapter < r.FromChapter) continue;
+            var state = State.Residents.GetValueOrDefault(r.Id) ?? new ResidentState();
+            string? place = FriendshipService.LocationOn(r, date);
+            residents.Add(new ResidentSnapshot(
+                r.Id, r.Name, r.About, r.Portrait,
+                FriendshipService.Hearts(state, Content), FriendshipService.HeartWords(state, Content), state.Met,
+                place is not null, place is null ? "Not out today" : PlaceName(place),
+                FriendshipService.ChattedToday(state, date), FriendshipService.GiftedThisWeek(state, date),
+                FriendshipService.IsBirthday(r, date), r.Likes));
+        }
+
+        return new VillageSnapshot(date.Weekday.ToString(), residents, BuildStall(), true, State.Wallet.Coins);
+    }
+
+    public StallSnapshot BuildStall()
+    {
+        var stacks = State.StallStacks.Select(s =>
+        {
+            var item = Content.Item(s.ItemId);
+            return new StackSnapshot(s.ItemId, item.Name, (QualityLevel)s.Quality, s.Quantity,
+                PricingService.Market(item, s.Quality, State.StallPrice, Content), item.Kind.ToString());
+        }).ToList();
+        return new StallSnapshot(stacks, StallSpaces, (StallPrice)State.StallPrice, State.Date.IsMarketDay, MarketOpenedToday,
+            State.Date.Weekday.ToString(), State.Forecast.Today.ToWords());
+    }
+
+    public static string PlaceName(string place) => place switch
+    {
+        "store" => "General store",
+        "cafe" => "Outside the café",
+        "market" => "Market square",
+        "bus" => "Bus stop",
+        "mill" => "The mill",
+        "depot" => "The depot",
+        "workshop" => "The workshop",
+        _ => "On the farm",
+    };
+}

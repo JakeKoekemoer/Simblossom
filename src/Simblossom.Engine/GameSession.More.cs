@@ -26,7 +26,7 @@ public sealed partial class GameSession
         StandUp => DoStandUp(),
         UpgradeFence c => DoUpgradeFence(c.FieldId),
         ChangeLook c => DoChangeLook(c.Look, c.Pronouns),
-        _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
+        _ => DispatchVillage(command),
     };
 
     /// <summary>Field upgrades (Appendix B6): one level at a time, price = plots x coins per plot, built at once.</summary>

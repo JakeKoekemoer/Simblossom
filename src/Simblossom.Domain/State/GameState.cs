@@ -109,6 +109,20 @@ public sealed class GameState
     public int StorageSheds { get; set; }
     public int HarvestCrates { get; set; }
 
+    /// <summary>Friendship with each resident met so far (residents never met have no entry).</summary>
+    public Dictionary<string, Village.ResidentState> Residents { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>What is on the market stall, one entry per space in use.</summary>
+    public List<Market.StallStack> StallStacks { get; } = [];
+
+    public Economy.PriceSetting StallPrice { get; set; } = Economy.PriceSetting.Fair;
+
+    public Village.ResidentState Resident(string id)
+    {
+        if (!Residents.TryGetValue(id, out var r)) Residents[id] = r = new Village.ResidentState();
+        return r;
+    }
+
     public int Level(string building) => BuildingLevels.GetValueOrDefault(building, 1);
 
     public Plot? FindPlot(string plotId, out FieldState? field)

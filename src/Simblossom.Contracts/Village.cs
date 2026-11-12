@@ -1,0 +1,82 @@
+namespace Simblossom.Contracts;
+
+public enum StallPrice
+{
+    Low,
+    Fair,
+    High,
+}
+
+// Commands of the village (Phase 7)
+
+/// <summary>Chat with a resident (once a day earns friendship).</summary>
+public sealed record ChatWith(string ResidentId) : ICommand;
+
+/// <summary>Give a resident something from the satchel or the shed (once a week earns friendship).</summary>
+public sealed record GiveGift(string ResidentId, string ItemId, QualityLevel Quality) : ICommand;
+
+/// <summary>Put some of a stack on the stall (from the satchel first, then the shed). Needs a free space or a matching stack.</summary>
+public sealed record StallPut(string ItemId, QualityLevel Quality, int Quantity) : ICommand;
+
+/// <summary>Take a whole stack back off the stall; it goes to the shed (overflow to the satchel).</summary>
+public sealed record StallTake(string ItemId, QualityLevel Quality) : ICommand;
+
+public sealed record SetStallPrice(StallPrice Price) : ICommand;
+
+/// <summary>"Open the stall": works the market out and publishes <see cref="MarketOpened"/>. Once per market day.</summary>
+public sealed record OpenStall : ICommand;
+
+// Events
+
+public sealed record MarketSaleRow(int Visitor, string ItemId, string Name, QualityLevel Quality, int Price);
+
+public sealed record MarketRow(string ItemId, string Name, QualityLevel Quality, int Offered, int Sold, int Coins);
+
+/// <summary>The finished market day. The scene plays <see cref="Sales"/> back; the results screen shows the rest.</summary>
+public sealed record MarketReport(
+    string PreferenceWords,
+    string PriceNote,
+    int Visitors,
+    IReadOnlyList<MarketRow> Rows,
+    IReadOnlyList<MarketSaleRow> Sales,
+    int Takings,
+    string BestSeller,
+    string Feedback,
+    int WentBack);
+
+public sealed record MarketOpened(MarketReport Report) : IGameEvent;
+
+public sealed record FriendshipChanged(string ResidentId, int Hearts, int PointsGained) : IGameEvent;
+
+// Snapshots (asked for by the village screens)
+
+public sealed record ResidentSnapshot(
+    string Id,
+    string Name,
+    string About,
+    string Portrait,
+    int Hearts,
+    string HeartWords,
+    bool Met,
+    bool HereToday,
+    string Where,
+    bool ChattedToday,
+    bool GiftedThisWeek,
+    bool Birthday,
+    IReadOnlyList<string> Likes);
+
+public sealed record StallSnapshot(
+    IReadOnlyList<StackSnapshot> Stacks,
+    int Spaces,
+    StallPrice Price,
+    bool MarketDay,
+    bool OpenedToday,
+    string Weekday,
+    string WeatherWords);
+
+public sealed record VillageSnapshot(
+    string Weekday,
+    IReadOnlyList<ResidentSnapshot> Residents,
+    StallSnapshot Stall,
+    bool StoreOpen,
+    int Coins);

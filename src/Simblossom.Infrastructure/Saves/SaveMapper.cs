@@ -59,9 +59,14 @@ public static class SaveMapper
                 },
             },
             Economy = new EconomyData { Coins = s.Wallet.Coins },
-            Village = new VillageData { BuildingLevels = Sorted(s.BuildingLevels) },
+            Village = new VillageData
+            {
+                BuildingLevels = Sorted(s.BuildingLevels),
+                Stall = s.StallStacks.Select(x => new StackData { Item = x.ItemId, Quality = x.Quality.ToString(), Quantity = x.Quantity }).ToList(),
+                StallPrice = s.StallPrice.ToString(),
+            },
             Story = new StoryData { Flags = Sorted(s.Flags), Notes = new SortedDictionary<string, string>(s.Notes, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value) },
-            Residents = new ResidentsData(),
+            Residents = ToResidents(s),
         };
 
         foreach (var (name, rng) in s.Rng.Export().OrderBy(p => p.Key, StringComparer.Ordinal))
@@ -192,7 +197,17 @@ public static class SaveMapper
 
         foreach (string building in Buildings.All) state.BuildingLevels[building] = 1;
         if (data.Village is not null)
+        {
             foreach (var (key, level) in data.Village.BuildingLevels) state.BuildingLevels[key] = Math.Max(1, level);
+            foreach (var stack in data.Village.Stall)
+            {
+                if (stack.Quantity <= 0) continue;
+                var item = FromStack(stack, content);
+                state.StallStacks.Add(new Domain.Market.StallStack(item.ItemId, item.Quality, item.Quantity));
+            }
+            state.StallPrice = Enum.TryParse<Domain.Economy.PriceSetting>(data.Village.StallPrice, out var price) ? price : Domain.Economy.PriceSetting.Fair;
+        }
+        if (data.Residents is not null) FromResidents(data.Residents, state, content);
         if (data.Story is not null)
         {
             foreach (var (key, value) in data.Story.Flags) state.Flags[key] = value;
@@ -200,6 +215,40 @@ public static class SaveMapper
         }
 
         return state;
+    }
+
+    private static ResidentsData ToResidents(GameState s)
+    {
+        var data = new ResidentsData();
+        foreach (var (id, r) in s.Residents.OrderBy(p => p.Key, StringComparer.Ordinal))
+        {
+            data.Points[id] = r.Points;
+            data.LastChat[id] = r.LastChatDay;
+            data.LastGift[id] = r.LastGiftWeek;
+            data.LineIndex[id] = r.LineIndex;
+            data.LineChapter[id] = r.LineChapter;
+            data.ThankedHearts[id] = r.ThankedHearts;
+            if (r.Met) data.Met.Add(id);
+        }
+        return data;
+    }
+
+    private static void FromResidents(ResidentsData data, GameState state, GameContent content)
+    {
+        foreach (var (id, points) in data.Points)
+        {
+            if (!content.Residents.ContainsKey(id)) continue; // a resident this version doesn't know: ignore, never fail
+            var r = state.Resident(id);
+            r.Points = Math.Clamp(points, 0, content.Friendship.MaxPoints);
+            r.LastChatDay = data.LastChat.GetValueOrDefault(id, -1);
+            r.LastGiftWeek = data.LastGift.GetValueOrDefault(id, -1);
+            r.LineIndex = Math.Max(0, data.LineIndex.GetValueOrDefault(id));
+            r.LineChapter = data.LineChapter.GetValueOrDefault(id, "");
+            r.ThankedHearts = data.ThankedHearts.GetValueOrDefault(id);
+            r.Met = data.Met.Contains(id) || r.Points > 0;
+        }
+        foreach (string id in data.Met)
+            if (content.Residents.ContainsKey(id)) state.Resident(id).Met = true;
     }
 
     private static StackData ToStack(ItemStack s) => new() { Item = s.ItemId, Quality = s.Quality.ToString(), Quantity = s.Quantity };
