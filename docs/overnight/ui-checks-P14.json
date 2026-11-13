@@ -70,6 +70,11 @@
         "detail":  "Look around"
     },
     {
+        "check":  "pan: nothing is pointed at, so nothing is greyed out",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "pan: the message sits in the middle of the screen",
         "status":  "pass",
         "detail":  "card x=675 y=244 w=1050 h=593"
@@ -110,6 +115,11 @@
         "detail":  "Your cottage"
     },
     {
+        "check":  "cottage: everything but the cottage is greyed out under the message and ring",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "cottage: the cottage is on screen with the ring round it",
         "status":  "pass",
         "detail":  ""
@@ -143,6 +153,11 @@
         "check":  "tools: the dock has the ring round it",
         "status":  "pass",
         "detail":  "Your tools"
+    },
+    {
+        "check":  "tools: the veil is on while the dock is pointed at",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "plot: the step asks for a weedy plot, and the ring is round one",
@@ -238,6 +253,11 @@
         "check":  "moon: the moon has the ring round it",
         "status":  "pass",
         "detail":  "Going to bed"
+    },
+    {
+        "check":  "moon: the veil is on while the moon is pointed at",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "moon: the end-of-day panel opens",

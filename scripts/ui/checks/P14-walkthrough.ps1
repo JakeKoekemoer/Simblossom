@@ -11,6 +11,7 @@ function Panel-Open([string]$Id) { (Get-Map).Panels -contains $Id }
 function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
 function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
 function Title-Is([string]$Text) { (Label-Of 'tutorial.title') -eq $Text }
+function Veil-On { Has 'tutorial.spotlight' }   # the light grey veil over everything except what the step points at
 
 # True when the middle of a control (or of any control whose id starts with the prefix) sits inside the gold ring.
 function Ring-Around([string]$IdOrPrefix) {
@@ -94,6 +95,7 @@ Check 'continue: a farm that has not had its practice starts it again' ((Screen-
 
 # ---- Pan: the message is in the middle, and it waits ----
 Check 'pan: the step asks the player to drag' (Title-Is 'Look around') (Label-Of 'tutorial.title')
+Check 'pan: nothing is pointed at, so nothing is greyed out' (-not (Veil-On))
 $card = (Get-Map).Controls['tutorial.card']
 $middleX = [int]($card.X + $card.W / 2)
 Check 'pan: the message sits in the middle of the screen' ([Math]::Abs(($card.Y + $card.H / 2) - 540) -lt 220 -and [Math]::Abs($middleX - 1200) -lt 120) "card x=$($card.X) y=$($card.Y) w=$($card.W) h=$($card.H)"
@@ -115,6 +117,8 @@ Check 'zoom: the minus button has the ring round it' (Ring-Around 'farm.hud.zoom
 
 # ---- The cottage: the camera flies there, the ring shows it, the player taps it ----
 Check 'cottage: the step names the cottage' (Wait-Step 'Your cottage' 5) (Label-Of 'tutorial.title')
+Check 'cottage: everything but the cottage is greyed out under the message and ring' (Veil-On)
+Shot 'P14-veil-cottage'
 Start-Sleep -Milliseconds 2500
 Check 'cottage: the cottage is on screen with the ring round it' (Ring-Around 'farm.world.building:cottage')
 Check 'cottage: the message card is not covering the cottage' (Not-Covered 'farm.world.building:cottage')
@@ -133,6 +137,8 @@ Start-Sleep -Milliseconds 2500
 Shot 'P14-05-field'
 [void](Tap-Id 'tutorial.next' 900)
 Check 'tools: the dock has the ring round it' ((Title-Is 'Your tools') -and (Ring-Around 'farm.dock')) (Label-Of 'tutorial.title')
+Check 'tools: the veil is on while the dock is pointed at' (Veil-On)
+Shot 'P14-veil-tools'
 [void](Tap-Id 'tutorial.next' 900)
 
 # ---- Clear, plant, water ----
@@ -181,6 +187,7 @@ Check 'village: tapping the map in practice says it is for the real farm' (@((Ge
 
 # ---- Bed ----
 Check 'moon: the moon has the ring round it' ((Title-Is 'Going to bed') -and (Ring-Around 'farm.moon')) (Label-Of 'tutorial.title')
+Check 'moon: the veil is on while the moon is pointed at' (Veil-On)
 [void](Tap-Id 'farm.moon' 1500)
 Check 'moon: the end-of-day panel opens' (Panel-Open 'endofday')
 [void](Tap-Id 'endofday.sleep' 2500)

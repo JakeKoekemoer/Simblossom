@@ -12,6 +12,8 @@ namespace Simblossom.App.Shell;
 public sealed class CoachOverlay : Grid
 {
     private readonly ScreenHost _host;
+    private readonly SpotlightDrawable _spotlightShape = new();
+    private readonly GraphicsView _spotlight;
     private readonly AbsoluteLayout _ringLayer = new() { InputTransparent = true, SafeAreaEdges = SafeAreaEdges.None };
     private readonly Border _ringOuter, _ringInner;
     private readonly Border _card;
@@ -31,9 +33,18 @@ public sealed class CoachOverlay : Grid
         CascadeInputTransparent = false;
         IsVisible = false;
 
-        // The ring: a dark outline under a gold one, so it shows on grass, sand and parchment alike.
-        _ringOuter = MakeRing(Palette.DarkInk, 9, "tutorial.ring");
-        _ringInner = MakeRing(Palette.Butter, 4, "tutorial.ring.inner");
+        // The spotlight: a light grey veil over everything except the thing to use, drawn under the ring and the message card.
+        // It only draws; touches go straight through it to the farm and the buttons.
+        _spotlight = new GraphicsView
+        {
+            Drawable = _spotlightShape, InputTransparent = true, IsVisible = false, AutomationId = "tutorial.spotlight",
+        };
+        Children.Add(_spotlight);
+
+        // The ring: a dark outline under a gold one, so it still shows on grass, sand and parchment alike. Slimmer than before: the
+        // veil now does most of the pointing, and a heavy black ring made the lit area look like a hole in the picture.
+        _ringOuter = MakeRing(Palette.DarkInk, 6, "tutorial.ring");
+        _ringInner = MakeRing(Palette.Butter, 3, "tutorial.ring.inner");
         _ringLayer.Children.Add(_ringOuter);
         _ringLayer.Children.Add(_ringInner);
         Children.Add(_ringLayer);
@@ -145,11 +156,12 @@ public sealed class CoachOverlay : Grid
             return;
         }
 
+        ShowSpotlight(new RectF((float)r.X, (float)r.Y, (float)r.Width, (float)r.Height));
         var padded = new Rect(r.X - 7, r.Y - 7, r.Width + 14, r.Height + 14);
         foreach (var ring in new[] { _ringOuter, _ringInner })
         {
             AbsoluteLayout.SetLayoutBounds(ring, padded);
-            ring.StrokeShape = new RoundRectangle { CornerRadius = Math.Min(24, padded.Height / 2) };
+            ring.StrokeShape = new RoundRectangle { CornerRadius = Simblossom.Rendering.Spotlight.CornerRadius(new RectF(0, 0, (float)padded.Width, (float)padded.Height)) };
             ring.IsVisible = true;
         }
         StartPulse();
@@ -159,7 +171,26 @@ public sealed class CoachOverlay : Grid
     {
         _ringOuter.IsVisible = false;
         _ringInner.IsVisible = false;
+        _spotlight.IsVisible = false;
+        _spotlightShape.Layers = [];
         StopPulse();
+    }
+
+    /// <summary>Greys everything out except the target (re-drawn only when the target has moved).</summary>
+    private void ShowSpotlight(RectF target)
+    {
+        var layers = Simblossom.Rendering.Spotlight.Layers(target, (float)Width, (float)Height);
+        if (layers.Count == 0)
+        {
+            _spotlight.IsVisible = false;
+            _spotlightShape.Layers = [];
+            return;
+        }
+        bool moved = !_spotlight.IsVisible || _spotlightShape.Target != target;
+        _spotlightShape.Target = target;
+        _spotlightShape.Layers = layers;
+        _spotlight.IsVisible = true;
+        if (moved) _spotlight.Invalidate();
     }
 
     private void StartPulse()
@@ -220,6 +251,29 @@ public sealed class CoachOverlay : Grid
         InputTransparent = true,
         IsVisible = false,
     };
+
+    /// <summary>Paints the veil: each layer is the whole screen with a rounded hole in it (even-odd fill), light grey and see-through.</summary>
+    private sealed class SpotlightDrawable : IDrawable
+    {
+        // A light neutral grey, so the dimmed farm still reads, only calmer, and the lit target stands out.
+        private static readonly Color Grey = Color.FromRgb(0x6E, 0x6E, 0x6E);
+
+        public IReadOnlyList<Simblossom.Rendering.Spotlight.Layer> Layers { get; set; } = [];
+
+        public RectF Target { get; set; }
+
+        public void Draw(ICanvas canvas, RectF dirty)
+        {
+            foreach (var layer in Layers)
+            {
+                var path = new PathF();
+                path.AppendRectangle(dirty.X - 2, dirty.Y - 2, dirty.Width + 4, dirty.Height + 4);
+                path.AppendRoundedRectangle(layer.Hole.X, layer.Hole.Y, layer.Hole.Width, layer.Hole.Height, layer.Radius);
+                canvas.FillColor = Grey.WithAlpha(layer.Alpha);
+                canvas.FillPath(path, WindingMode.EvenOdd);
+            }
+        }
+    }
 
     private static Label Arrows(string text)
     {
