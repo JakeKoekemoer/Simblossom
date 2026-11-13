@@ -17,7 +17,7 @@
     {
         "check":  "chat: the line is a sensible length",
         "status":  "pass",
-        "detail":  "1.1s"
+        "detail":  "0.8s"
     },
     {
         "check":  "chat: the voice is sounding",

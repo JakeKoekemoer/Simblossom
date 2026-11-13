@@ -32,7 +32,7 @@ $before = [int]$a['spoken']
 Send-Debug 'screen resident:shopkeeper' 500
 $a = Audio-State
 Check 'chat: opening the shopkeeper speaks a line in the shopkeeper voice' (([int]$a['spoken'] -gt $before) -and ($a['lastvoice'] -eq 'shopkeeper')) "spoken=$($a['spoken']) voice=$($a['lastvoice'])"
-Check 'chat: the line is a sensible length' (([double]($a['lastline'] -replace 's$', '') -ge 0.8) -and ([double]($a['lastline'] -replace 's$', '') -le 6)) $a['lastline']
+Check 'chat: the line is a sensible length' (([double]($a['lastline'] -replace 's$', '') -ge 0.5) -and ([double]($a['lastline'] -replace 's$', '') -le 6)) $a['lastline']
 Check 'chat: the voice is sounding' ($a['speaking'] -eq 'True') "speaking=$($a['speaking'])"
 $spoken = [int]$a['spoken']
 

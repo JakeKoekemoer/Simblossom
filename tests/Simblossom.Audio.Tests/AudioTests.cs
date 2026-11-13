@@ -154,7 +154,8 @@ public class ComposerTests
         var farm = Score(MusicProfiles.Farm);
         var finale = Score(MusicProfiles.Finale);
 
-        Assert.Equal(farm.Events.Where(e => e.Layer == Layer.Melody).Select(e => (int)e.Midi), finale.Events.Where(e => e.Layer == Layer.Melody).Select(e => (int)e.Midi));
+        // The first time through (sixteen bars) it is the same tune, note for note; after that each piece arranges it its own way.
+        Assert.Equal(In(farm, Layer.Melody, 0, 16).Select(e => (int)e.Midi), In(finale, Layer.Melody, 0, 16).Select(e => (int)e.Midi));
         Assert.NotEqual(MusicProfiles.Farm.LeadPatch, MusicProfiles.Finale.LeadPatch);
         Assert.True(finale.Events.Count(e => e.Layer == Layer.Counter) > farm.Events.Count(e => e.Layer == Layer.Counter));
     }
@@ -216,7 +217,8 @@ public class ComposerTests
         {
             int from = bar * farm.TicksPerBar, to = from + farm.TicksPerBar;
             Assert.Equal(8, farm.Events.Count(e => e.Layer == Layer.Pad && e.Start >= from && e.Start < to));
-            Assert.Equal(2, farm.Events.Count(e => e.Layer == Layer.Bass && e.Start >= from && e.Start < to));
+            // Two bass notes a bar; the fourth bar adds two more that walk up into the next phrase.
+            Assert.Equal(bar == 3 ? 4 : 2, farm.Events.Count(e => e.Layer == Layer.Bass && e.Start >= from && e.Start < to));
         }
     }
 
@@ -238,9 +240,11 @@ public class ComposerTests
         var evening = Score(MusicProfiles.Evening);
 
         int BarOf(MusicScore s, NoteEvent e) => e.Start / s.TicksPerBar;
-        Assert.All(farm.Events.Where(e => e.Layer == Layer.Counter), e => Assert.Contains(BarOf(farm, e), new[] { 8, 9, 10, 11, 15 }));
+        // The farm's fiddle drone is in bars 9 to 12 and 16; its harmony phrase is bars 21 to 24. Nowhere else.
+        Assert.All(farm.Events.Where(e => e.Layer == Layer.Counter), e => Assert.Contains(BarOf(farm, e), new[] { 8, 9, 10, 11, 15, 20, 21, 22, 23 }));
         Assert.All(village.Events.Where(e => e.Layer == Layer.Counter), e => Assert.InRange(BarOf(village, e), 16, 31)); // the second time round
-        Assert.Equal(16, finale.Events.Where(e => e.Layer == Layer.Counter).Select(e => BarOf(finale, e)).Distinct().Count());
+        // The finale's accordion holds its chords all through the first time (sixteen bars), and is still there the second.
+        Assert.Equal(16, finale.Events.Where(e => e.Layer == Layer.Counter && e.Start < 16 * finale.TicksPerBar).Select(e => BarOf(finale, e)).Distinct().Count());
         Assert.DoesNotContain(evening.Events, e => e.Layer == Layer.Counter);
     }
 
@@ -265,6 +269,146 @@ public class ComposerTests
         Assert.True(farm[(int)Layer.Pulse] > 0f && farm[(int)Layer.Counter] > 0f && farm[(int)Layer.Melody] > 0f);
         Assert.Equal(0f, evening[(int)Layer.Pulse]);
         Assert.Equal(0f, evening[(int)Layer.Counter]);
+    }
+
+    // ---- variety (13 Nov): the owner found the music better but still very monotone, so the arrangement now changes every phrase ----
+
+    private static List<NoteEvent> In(MusicScore s, Layer layer, int fromBar, int toBarExclusive) =>
+        s.Events.Where(e => e.Layer == layer && e.Start >= fromBar * s.TicksPerBar && e.Start < toBarExclusive * s.TicksPerBar).OrderBy(e => e.Start).ToList();
+
+    [Fact]
+    public void EveryPlace_ChangesItsArrangement_PhraseByPhrase()
+    {
+        foreach (var profile in MusicProfiles.All)
+        {
+            var form = Composer.ParseArrangement(profile.Arrangement, 4 * profile.Repeat);
+
+            Assert.Equal(4 * profile.Repeat, form.Length);                          // one texture for every four bars
+            Assert.True(form.Distinct().Count() >= 3, $"{profile.Name} only has {form.Distinct().Count()} texture(s)");
+            Assert.Equal('t', form[0]);                                             // every piece opens with the plain tune
+            // And it never sits on one texture for more than two phrases after the first time through.
+            for (int i = 4; i + 2 < form.Length; i++) Assert.False(form[i] == form[i + 1] && form[i + 1] == form[i + 2], profile.Name);
+        }
+    }
+
+    [Fact]
+    public void EveryTune_PlaysAtLeastTwice_SoTheLoopIsLongEnoughNotToTire()
+    {
+        foreach (var profile in MusicProfiles.All.Where(p => p.Place != MusicPlace.IntroCity)) // the city piece only plays under the short intro
+        {
+            Assert.True(profile.Repeat >= 2, profile.Name);
+            Assert.True(Score(profile).LoopSeconds >= 50, $"{profile.Name} loops after {Score(profile).LoopSeconds:F0}s");
+        }
+    }
+
+    [Fact]
+    public void WhenTheOtherInstrumentTakesTheTune_ItPlaysTheSameNotes_AndTheLeadRests()
+    {
+        var p = MusicProfiles.Farm;
+        var farm = Score(p);
+        Assert.Equal('c', Composer.ParseArrangement(p.Arrangement, 8)[4]);            // the fifth phrase: bars 17 to 20
+
+        var first = In(farm, Layer.Melody, 0, 4);
+        var handed = In(farm, Layer.Melody, 16, 20);
+
+        Assert.All(first, e => Assert.Equal(0, e.Patch));                             // the whistle
+        Assert.All(handed, e => Assert.Equal(3, e.Patch));                            // the fiddle
+        Assert.Equal(first.Select(e => (int)e.Midi), handed.Select(e => (int)e.Midi));
+        Assert.Equal(first.Select(e => e.Start), handed.Select(e => e.Start - 16 * farm.TicksPerBar));
+    }
+
+    [Fact]
+    public void InAHarmonyPhrase_TheSecondInstrumentPlaysAThirdBelowTheTune()
+    {
+        var p = MusicProfiles.Farm;
+        var farm = Score(p);
+        Assert.Equal('h', Composer.ParseArrangement(p.Arrangement, 8)[5]);            // bars 21 to 24
+        var mode = p.Scale.Select(s => (p.RootMidi + s) % 12).ToHashSet();
+
+        var tune = In(farm, Layer.Melody, 20, 24);
+        var under = In(farm, Layer.Counter, 20, 24);
+
+        Assert.Equal(tune.Count, under.Count);
+        for (int i = 0; i < tune.Count; i++)
+        {
+            Assert.Equal(tune[i].Start, under[i].Start);
+            Assert.Contains(tune[i].Midi - under[i].Midi, new[] { 3, 4 });              // a minor or a major third below
+            Assert.Contains(under[i].Midi % 12, mode);                                  // and still in the key
+            Assert.True(under[i].Velocity < tune[i].Velocity);                          // under the tune, not over it
+        }
+    }
+
+    [Fact]
+    public void AnOrnamentedPhrase_AddsGraceNotes_AndPlaysOut()
+    {
+        var p = MusicProfiles.Farm;
+        var farm = Score(p);
+        Assert.Equal('o', Composer.ParseArrangement(p.Arrangement, 8)[6]);            // bars 25 to 28: the middle of the tune again
+
+        var plain = In(farm, Layer.Melody, 8, 12);
+        var ornamented = In(farm, Layer.Melody, 24, 28);
+        int unit = MusicScore.TicksPerBeat / p.UnitsPerBeat;
+
+        Assert.True(ornamented.Count > plain.Count, "no notes were added");
+        Assert.Contains(ornamented, e => e.Duration < unit / 2);                        // the quick grace notes
+        Assert.DoesNotContain(plain, e => e.Duration < unit / 2);
+        Assert.True(ornamented.Average(e => (double)e.Velocity) > plain.Where(e => e.Duration >= unit / 2).Average(e => (double)e.Velocity) - 1);
+        // Take the grace notes away and the tune is the same.
+        Assert.Equal(plain.Select(e => (int)e.Midi), ornamented.Where(e => e.Duration >= unit / 2).Select(e => (int)e.Midi));
+    }
+
+    [Fact]
+    public void AQuietPhrase_DropsThePercussion_AndEveryonePlaysSofter()
+    {
+        var p = MusicProfiles.Farm;
+        var farm = Score(p);
+        Assert.Equal('q', Composer.ParseArrangement(p.Arrangement, 8)[7]);            // the last four bars, before the loop starts again
+
+        Assert.Empty(In(farm, Layer.Pulse, 28, 32));
+        Assert.NotEmpty(In(farm, Layer.Pulse, 12, 16));
+        Assert.True(In(farm, Layer.Melody, 28, 32).Average(e => (double)e.Velocity) < In(farm, Layer.Melody, 12, 16).Average(e => (double)e.Velocity) - 6);
+        Assert.True(In(farm, Layer.Pad, 28, 32).Average(e => (double)e.Velocity) < In(farm, Layer.Pad, 12, 16).Average(e => (double)e.Velocity) - 4);
+        Assert.Equal(In(farm, Layer.Melody, 12, 16).Select(e => (int)e.Midi), In(farm, Layer.Melody, 28, 32).Select(e => (int)e.Midi)); // the same tune
+    }
+
+    [Fact]
+    public void ThePhrase_Swells_ThenFallsAway()
+    {
+        var farm = Score(MusicProfiles.Farm);
+
+        // Bars 1 and 3 of Morning Dew have the same rhythm, so the only difference in loudness is the shape of the phrase.
+        double first = In(farm, Layer.Melody, 0, 1).Average(e => (double)e.Velocity);
+        double third = In(farm, Layer.Melody, 2, 3).Average(e => (double)e.Velocity);
+        double fourth = In(farm, Layer.Melody, 3, 4).Max(e => (double)e.Velocity);
+
+        Assert.True(third >= first + 4, $"{first} then {third}");
+        Assert.True(fourth < In(farm, Layer.Melody, 2, 3).Max(e => (double)e.Velocity));
+    }
+
+    [Fact]
+    public void TheBass_WalksUpIntoTheNextPhrase()
+    {
+        var p = MusicProfiles.Farm;
+        var farm = Score(p);
+        var mode = p.Scale.Select(s => (p.RootMidi + s) % 12).ToHashSet();
+
+        var bar4 = In(farm, Layer.Bass, 3, 4);
+        var next = In(farm, Layer.Bass, 4, 5)[0];
+
+        Assert.Equal(4, bar4.Count);                                                   // the two usual notes and two walking ones
+        var walk = bar4.Skip(2).ToList();
+        Assert.All(walk, e => Assert.Contains(e.Midi % 12, mode));
+        Assert.True(walk[0].Midi < walk[1].Midi);                                      // rising
+        Assert.InRange(((next.Midi - walk[1].Midi) % 12 + 12) % 12, 1, 2);             // and ending a step below the note it lands on
+        Assert.All(walk, e => Assert.True(e.Start >= 3 * farm.TicksPerBar + 6 * (MusicScore.TicksPerBeat / 2)));          // on the last beat
+    }
+
+    [Fact]
+    public void ABadArrangement_IsRefused()
+    {
+        Assert.Throws<FormatException>(() => Composer.ParseArrangement("t t x t", 4));   // no such texture
+        Assert.Throws<FormatException>(() => Composer.ParseArrangement("t t t", 4));     // not one for every phrase
+        Assert.Equal("tttt", new string(Composer.ParseArrangement("", 4)));              // nothing written: the plain tune throughout
     }
 
     [Fact]

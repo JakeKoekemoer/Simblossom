@@ -30,6 +30,7 @@ public sealed class FarmCanvasView : GraphicsView
     private float _panDistance;
     private bool _panReported;
     private Vector2? _glideTarget;
+    private bool _following, _wasWalking;
 
     public FarmCanvasView(AssetCatalog catalog, BitmapCache cache, FarmLayout layout)
     {
@@ -141,11 +142,23 @@ public sealed class FarmCanvasView : GraphicsView
         }
         if (_session is not null)
         {
-            busy = _session.Tick(TimeSpan.FromSeconds(dt));
-            if (_session.IsWalking)
+            if (_session.Tick(TimeSpan.FromSeconds(dt))) busy = true;
+            bool walking = _session.IsWalking;
+            if (walking)
             {
                 _drawable.Time += dt;
-                if (!_touchDown && Camera.Follow(new Vector2(_session.Farmer.X, _session.Farmer.Y), dt)) CameraChanged?.Invoke();
+                if (!_wasWalking) _following = true; // a walk has just begun (a tap on a building, a plot or the ground)
+            }
+            _wasWalking = walking;
+
+            // The camera centres on the farmer while they walk, and finishes centring after they arrive. A drag lets go of it
+            // until the next walk; the walkthrough's own camera move comes first.
+            if (_following && !_touchDown && _glideTarget is null)
+            {
+                bool moved = Camera.CentreOn(new Vector2(_session.Farmer.X, _session.Farmer.Y), dt);
+                if (moved) CameraChanged?.Invoke();
+                if (!walking && !moved) _following = false;
+                if (_following) busy = true;
             }
         }
         if (AnimateEffects is not null && AnimateEffects(dt)) busy = true;
@@ -201,6 +214,7 @@ public sealed class FarmCanvasView : GraphicsView
         if (!_dragging && p.Distance(_downPoint) > TapSlop) _dragging = true;
         if (_dragging)
         {
+            _following = false; // the player is looking around: the camera stays where they put it until the next walk
             _panDistance += MathF.Sqrt((p.X - _lastPoint.X) * (p.X - _lastPoint.X) + (p.Y - _lastPoint.Y) * (p.Y - _lastPoint.Y));
             Camera.PanByScreen(p.X - _lastPoint.X, p.Y - _lastPoint.Y);
             if (!_panReported && _panDistance >= 60f)
@@ -224,6 +238,7 @@ public sealed class FarmCanvasView : GraphicsView
 
         var world = Camera.ScreenToWorld(new Vector2(_downPoint.X, _downPoint.Y));
         WorldTapped?.Invoke(world, _session.TargetAt(world.X, world.Y));
+        if (_session.IsWalking) _following = true; // the tap sent the farmer somewhere (also when they were already walking)
     }
 
     private void BeginPinch(PointF[] touches)

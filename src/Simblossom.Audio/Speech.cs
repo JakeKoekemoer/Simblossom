@@ -1,62 +1,60 @@
 namespace Simblossom.Audio;
 
 /// <summary>
-/// Who is talking, as numbers: how high and how wide their voice is, the size of their vocal tract, how fast they talk, how breathy
-/// and rough they sound, and how much their voice rises and falls. Nothing here is a recording; <see cref="Speech"/> calculates the sound.
+/// Who is talking, as numbers: how high their voice sits, how far it moves, how bright or hollow it sounds, how fast they talk
+/// and how much their voice rises and falls. Nothing here is a recording; <see cref="Speech"/> calculates the sound.
 /// </summary>
 /// <param name="PitchHz">The middle of their speaking pitch.</param>
-/// <param name="PitchRangeSemitones">How far their pitch wanders from word to word.</param>
-/// <param name="FormantScale">1 is an average adult; below 1 a bigger, deeper vocal tract, above 1 a smaller, brighter one.</param>
+/// <param name="PitchRangeSemitones">How far the voice moves between its lowest and highest vowel.</param>
+/// <param name="Brightness">0 to 1: a dark, mellow tone or a bright, clear one (how strong the upper harmonics are).</param>
+/// <param name="Hollow">0 to 1: a woody, hollow tone (weaker even harmonics, like a clarinet) rather than a full one.</param>
 /// <param name="Rate">Syllables per second, relative: 1 is average, 1.25 brisk, 0.8 slow.</param>
-/// <param name="Breathiness">0 to 1: air in the voice.</param>
-/// <param name="Roughness">0 to 1: gravel (a wobble in the pitch and loudness).</param>
-/// <param name="VibratoCents">A slow waver on long vowels.</param>
+/// <param name="VibratoCents">A slow waver on long syllables.</param>
 /// <param name="Expression">1 is average: how much the voice lifts on stressed syllables and questions.</param>
-/// <param name="Nasal">0 to 1: a pinched, nasal colour.</param>
+/// <param name="Softness">0 to 1: how gently each syllable starts (0 crisp, 1 very soft).</param>
 public sealed record VoiceProfile(
     string Id,
     float PitchHz,
     float PitchRangeSemitones,
-    float FormantScale,
+    float Brightness,
+    float Hollow,
     float Rate,
-    float Breathiness,
-    float Roughness,
     float VibratoCents,
     float Expression,
-    float Nasal = 0f);
+    float Softness = 0.5f);
 
 /// <summary>The voices of Simblossom: seven neighbours and the farmer. The narrator and letters are not spoken.</summary>
 public static class Voices
 {
     /// <summary>Warm, low and unhurried: the shopkeeper who has heard everything first.</summary>
-    public static readonly VoiceProfile Shopkeeper = new("shopkeeper", 118, 2.5f, 0.92f, 0.90f, 0.06f, 0.10f, 8, 0.9f);
+    public static readonly VoiceProfile Shopkeeper = new("shopkeeper", 140, 4.0f, 0.35f, 0.25f, 0.90f, 6, 0.9f, 0.6f);
 
-    /// <summary>Bright and warm, a little fluttery when she is nervous.</summary>
-    public static readonly VoiceProfile CafeOwner = new("cafe_owner", 215, 4.0f, 1.12f, 1.00f, 0.10f, 0.00f, 14, 1.2f);
+    /// <summary>Bright and warm, with a lilt.</summary>
+    public static readonly VoiceProfile CafeOwner = new("cafe_owner", 250, 6.0f, 0.60f, 0.00f, 1.00f, 12, 1.25f, 0.5f);
 
-    /// <summary>Quick and clipped: a cook with sixty lunches to get out.</summary>
-    public static readonly VoiceProfile SchoolCook = new("school_cook", 185, 3.0f, 1.05f, 1.28f, 0.04f, 0.05f, 4, 1.0f);
+    /// <summary>Quick and crisp: a cook with sixty lunches to get out.</summary>
+    public static readonly VoiceProfile SchoolCook = new("school_cook", 215, 4.0f, 0.70f, 0.10f, 1.25f, 3, 1.0f, 0.2f);
 
-    /// <summary>Soft, slow and breathy: someone who talks to people who are listening hard.</summary>
-    public static readonly VoiceProfile CareWorker = new("care_worker", 205, 3.5f, 1.10f, 0.84f, 0.26f, 0.00f, 10, 1.0f);
+    /// <summary>Soft, slow and mellow: someone who talks to people who are listening hard.</summary>
+    public static readonly VoiceProfile CareWorker = new("care_worker", 235, 5.0f, 0.30f, 0.30f, 0.84f, 9, 1.0f, 0.9f);
 
-    /// <summary>Low and rough, brisk like someone used to being on the road.</summary>
-    public static readonly VoiceProfile DeliveryDriver = new("delivery_driver", 100, 3.0f, 0.88f, 1.12f, 0.08f, 0.40f, 3, 1.0f);
+    /// <summary>Low, clear and brisk, like someone used to being on the road.</summary>
+    public static readonly VoiceProfile DeliveryDriver = new("delivery_driver", 125, 4.0f, 0.55f, 0.00f, 1.12f, 3, 0.9f, 0.3f);
 
-    /// <summary>Slow, gravelly and a little wavering: the neighbour who has been farming for decades.</summary>
-    public static readonly VoiceProfile NeighbouringGrower = new("neighbouring_grower", 135, 2.5f, 0.95f, 0.80f, 0.10f, 0.32f, 22, 0.85f);
+    /// <summary>Slow, woody and a little wavering: the neighbour who has been farming for decades.</summary>
+    public static readonly VoiceProfile NeighbouringGrower = new("neighbouring_grower", 155, 3.5f, 0.30f, 0.50f, 0.80f, 16, 0.85f, 0.7f);
 
-    /// <summary>Nasal, bright and very expressive: opinions, loudly.</summary>
-    public static readonly VoiceProfile MarketRegular = new("market_regular", 170, 6.5f, 1.00f, 1.05f, 0.05f, 0.05f, 12, 1.5f, Nasal: 0.55f);
+    /// <summary>Bright and very expressive: opinions, with feeling.</summary>
+    public static readonly VoiceProfile MarketRegular = new("market_regular", 200, 8.0f, 0.85f, 0.00f, 1.05f, 8, 1.5f, 0.3f);
 
     /// <summary>The player's voice when the farmer is a woman.</summary>
-    public static readonly VoiceProfile FarmerWoman = new("farmer_woman", 198, 3.0f, 1.08f, 1.00f, 0.08f, 0.00f, 6, 1.0f);
+    public static readonly VoiceProfile FarmerWoman = new("farmer_woman", 225, 5.0f, 0.50f, 0.10f, 1.00f, 5, 1.0f, 0.5f);
 
     /// <summary>The player's voice when the farmer is a man.</summary>
-    public static readonly VoiceProfile FarmerMan = new("farmer_man", 122, 3.0f, 0.93f, 1.00f, 0.06f, 0.05f, 5, 1.0f);
+    public static readonly VoiceProfile FarmerMan = new("farmer_man", 135, 5.0f, 0.50f, 0.10f, 1.00f, 5, 1.0f, 0.5f);
 
     /// <summary>The player's voice when the farmer is non-binary: in between.</summary>
-    public static readonly VoiceProfile FarmerNonBinary = new("farmer_nb", 158, 3.0f, 1.00f, 1.00f, 0.07f, 0.02f, 6, 1.0f);
+    public static readonly VoiceProfile FarmerNonBinary = new("farmer_nb", 180, 5.0f, 0.50f, 0.10f, 1.00f, 5, 1.0f, 0.5f);
 
     public static IReadOnlyList<VoiceProfile> All { get; } =
         [Shopkeeper, CafeOwner, SchoolCook, CareWorker, DeliveryDriver, NeighbouringGrower, MarketRegular, FarmerWoman, FarmerMan, FarmerNonBinary];
@@ -79,78 +77,58 @@ public static class Voices
 }
 
 /// <summary>
-/// Calculates a character's voice for a line of text, with the same oscillators, filters and random source as the music and effects.
-/// It is the babble of an invented language, not speech: each syllable of the text becomes a pitched, vowel-coloured sound with
-/// consonant bursts and hisses in front, the words keep their stress, commas and full stops give pauses, a question lifts at the end,
-/// a statement falls. The same text with the same voice always gives the same sound.
+/// Calculates a character's voice for a line of text. It is the sing-song babble of an invented language, not speech: every syllable
+/// of the text becomes one soft, clear note, so a line sounds like someone humming the shape of the sentence. The words keep their
+/// rhythm and stress, commas and full stops give pauses, a question lifts at the end and a statement falls. The same text with the
+/// same voice always gives the same sound.
 ///
-/// How a syllable is made: a glottal pulse train (the buzz of the vocal cords) goes through three resonators tuned to the vowel's
-/// formants (scaled by the speaker's vocal-tract size), with a little noise for breath; the vowel's formants glide from the last
-/// vowel's into this one's so the sound flows. Consonants are shaped noise: plosives a short burst, fricatives a hiss, nasals a low hum.
+/// How a syllable is made (second version, 13 Nov: the first used buzzing pulses, ringing filters and bursts of noise for the
+/// consonants, and came out as a garbled mess): the voice is only ever a sum of pure tones, the harmonics of one pitch, exactly like
+/// the instruments of the music. The vowel decides which harmonics are strong ("ee" bright, "oh" dark) and nudges the pitch (an "ee"
+/// sits higher than an "oo"); a consonant is a short dip in loudness, never a hiss or a click; pitch and loudness always glide, so
+/// nothing ever jumps. There is no noise anywhere in it.
 /// </summary>
 public static class Speech
 {
-    /// <summary>The most syllables spoken for a line; a longer line is spoken to this point and then fades out.</summary>
-    public const int MaxSyllables = 40;
+    /// <summary>The most syllables spoken for a line; a longer line is spoken to this point and trails off.</summary>
+    public const int MaxSyllables = 28;
 
-    // Vowel formants of an average adult (Hz): F1, F2, F3.
-    private static readonly Dictionary<char, (float F1, float F2, float F3)> Vowels = new()
+    /// <summary>The highest harmonic the voice ever sounds, so it stays soft (and nothing can alias).</summary>
+    private const float TopHz = 4200f;
+
+    private const int MaxHarmonics = 32;
+
+    // Where each vowel's colour sits (Hz): its two strongest regions, and how far it nudges the pitch (in units of the voice's range).
+    private static readonly Dictionary<char, (float F1, float F2, float Step)> Vowels = new()
     {
-        ['a'] = (730, 1090, 2440),
-        ['e'] = (530, 1840, 2480),
-        ['i'] = (270, 2290, 3010),
-        ['o'] = (570, 840, 2410),
-        ['u'] = (300, 870, 2240),
+        ['a'] = (750, 1200, 0.00f),
+        ['e'] = (500, 1900, 0.22f),
+        ['i'] = (300, 2300, 0.45f),
+        ['o'] = (500, 850, -0.30f),
+        ['u'] = (330, 800, -0.50f),
     };
 
     internal enum Onset { None, Plosive, Fricative, Nasal, Liquid }
 
     internal readonly record struct Syllable(Onset Onset, char Place, bool Voiced, char Vowel, bool Stressed, bool WordEnd, int PauseAfterMs, int Ending, char Tail);
 
+    /// <summary>One syllable as it will be sung: a dip for its consonant, the note, and the silence after a word or sentence.</summary>
+    private readonly record struct Note(float DipSeconds, float DipLevel, float DipDull, float Seconds, float StartSemis, float EndSemis, char Vowel, float Loudness, float GapSeconds, bool Long);
+
     /// <summary>Renders <paramref name="text"/> in a voice as mono samples in -1..1, or an empty array when there is nothing to say.</summary>
     public static float[] Render(string text, VoiceProfile voice, int sampleRate = 44100)
     {
-        var syllables = Syllabify(text);
-        if (syllables.Count == 0) return [];
-        if (syllables.Count > MaxSyllables) syllables.RemoveRange(MaxSyllables, syllables.Count - MaxSyllables);
+        var notes = Plan(text, voice, out bool cut);
+        if (notes.Count == 0) return [];
 
-        var rng = new Rng(HashOf(text) ^ HashOf(voice.Id));
+        var clip = Sing(notes, voice, sampleRate);
 
-        // A long line is said a little faster, so even the longest takes about as long to say as to read.
-        float pace = syllables.Count > 24 ? 1f + (syllables.Count - 24) / 32f : 1f;
-        float rate = Math.Max(0.4f, voice.Rate) * pace;
-        var samples = new List<float>(sampleRate * 3);
-        var synth = new Formants(sampleRate, voice, rng);
-        float sentencePitch = 1f;
-
-        for (int i = 0; i < syllables.Count; i++)
+        // A line longer than the cap trails off; every clip starts and stops without a click and leaves headroom.
+        if (cut)
         {
-            var s = syllables[i];
-            bool last = i == syllables.Count - 1 || s.PauseAfterMs >= 250;
-
-            // Pitch: the stressed syllable lifts, the line gently falls; a question lifts at the end and a statement falls.
-            float semis = voice.PitchRangeSemitones * 0.5f * (rng.NextFloat() * 2f - 1f);
-            if (s.Stressed) semis += 2.2f * voice.Expression;
-            semis += (s.WordEnd ? -0.8f : 0f);
-            float startPitch = sentencePitch * MathF.Pow(2f, semis / 12f);
-            float endPitch = startPitch * MathF.Pow(2f, (s.Ending == 1 ? 3.6f * voice.Expression : s.Ending == 2 ? 1.4f * voice.Expression : last ? -2.4f : -0.4f) / 12f);
-            sentencePitch *= MathF.Pow(2f, -0.22f / 12f);
-            if (s.PauseAfterMs >= 250) sentencePitch = 1f;
-
-            // Length: the written pace, with the stressed and the last syllable of a word and of a line a little longer.
-            float length = 0.098f / rate * (s.Stressed ? 1.18f : 1f) * (s.WordEnd ? 1.12f : 1f) * (last ? 1.3f : 1f);
-            float loudness = (s.Stressed ? 1f : 0.82f) * (s.Ending == 2 ? 1.12f : 1f) * (last ? 0.85f : 1f);
-
-            synth.Onset(samples, s, rate);
-            synth.Vowel(samples, s.Vowel, voice.PitchHz * startPitch, voice.PitchHz * endPitch, length, loudness);
-            synth.Tail(samples, s, rate);
-
-            int gap = (int)(sampleRate * (s.PauseAfterMs > 0 ? s.PauseAfterMs / 1000f : s.WordEnd ? 0.028f / rate : 0.004f));
-            synth.Silence(samples, gap);
+            int trail = Math.Min(clip.Length, (int)(sampleRate * 0.35f));
+            for (int i = 0; i < trail; i++) clip[clip.Length - trail + i] *= 1f - i / (float)trail;
         }
-
-        // A short fade at both ends so the clip starts and stops without a click, then a level that leaves headroom.
-        var clip = samples.ToArray();
         int fade = Math.Min(clip.Length / 2, (int)(sampleRate * 0.012f));
         for (int i = 0; i < fade; i++)
         {
@@ -171,12 +149,67 @@ public static class Speech
     /// <summary>How long a line takes to say, in seconds, without making the sound.</summary>
     public static float EstimateSeconds(string text, VoiceProfile voice)
     {
-        var syllables = Syllabify(text);
-        if (syllables.Count > MaxSyllables) syllables.RemoveRange(MaxSyllables, syllables.Count - MaxSyllables);
+        var notes = Plan(text, voice, out _);
         float seconds = 0;
-        float pace = syllables.Count > 24 ? 1f + (syllables.Count - 24) / 32f : 1f;
-        foreach (var s in syllables) seconds += (0.098f * 1.2f + 0.05f) / (Math.Max(0.4f, voice.Rate) * pace) + s.PauseAfterMs / 1000f;
+        for (int i = 0; i < notes.Count; i++) seconds += notes[i].DipSeconds + notes[i].Seconds + (i < notes.Count - 1 ? notes[i].GapSeconds : TailSeconds);
         return seconds;
+    }
+
+    /// <summary>The quiet moment kept after the last note so its release is never cut.</summary>
+    private const float TailSeconds = 0.07f;
+
+    /// <summary>Turns the text into the notes to sing: lengths, pitches (in semitones from the voice's middle), loudness and pauses.</summary>
+    private static List<Note> Plan(string text, VoiceProfile voice, out bool cut)
+    {
+        var syllables = Syllabify(text);
+        cut = syllables.Count > MaxSyllables;
+        if (cut) syllables.RemoveRange(MaxSyllables, syllables.Count - MaxSyllables);
+        var notes = new List<Note>(syllables.Count);
+        if (syllables.Count == 0) return notes;
+
+        var rng = new Rng(HashOf(text) ^ HashOf(voice.Id));
+
+        // A long line is said a little faster, so even the longest takes about as long to say as to read.
+        float pace = syllables.Count > 18 ? 1f + (syllables.Count - 18) / 40f : 1f;
+        float rate = Math.Max(0.4f, voice.Rate) * pace;
+        float range = voice.PitchRangeSemitones;
+        float drift = 0f;            // the line gently falls as it goes, and starts again after a full stop
+        bool wordStart = true;
+
+        for (int i = 0; i < syllables.Count; i++)
+        {
+            var s = syllables[i];
+            bool sentenceEnd = i == syllables.Count - 1 || s.PauseAfterMs >= 250;
+
+            // The pitch: the vowel's place in the voice's range, a lift on the stressed syllable, a small personal wander.
+            float semis = Vowels[s.Vowel].Step * range + drift + (rng.NextFloat() - 0.5f) * 0.6f * voice.Expression;
+            if (s.Stressed) semis += 1.2f * voice.Expression;
+            float end = semis;
+            if (s.Ending == 1) end += 4.5f * voice.Expression;                      // a question lifts
+            else if (s.Ending == 2) { semis += 1.5f * voice.Expression; end = semis + 0.5f; }     // an exclamation jumps up
+            else if (sentenceEnd) end -= 3.0f;                                      // a statement falls
+            drift -= 0.18f;
+            if (s.PauseAfterMs >= 250) drift = 0f;
+
+            // The consonant in front: a dip in loudness, deeper and longer for a stop than for an "m" or an "l". Never a noise.
+            var (dipSeconds, dipLevel, dipDull) = s.Onset switch
+            {
+                Onset.Plosive => (0.034f, 0.00f, 0.0f),
+                Onset.Fricative => (0.030f, 0.10f, 0.0f),
+                Onset.Nasal => (0.036f, 0.42f, 1.0f),
+                Onset.Liquid => (0.030f, 0.55f, 0.7f),
+                _ => (0.016f, 0.72f, 0.0f),
+            };
+            if (wordStart) dipSeconds = 0f; // a word starts from the silence before it
+
+            float seconds = 0.108f / rate * (s.Stressed ? 1.15f : 1f) * (s.WordEnd ? 1.10f : 1f) * (sentenceEnd ? 1.40f : 1f);
+            float loudness = (s.Stressed ? 1f : 0.84f) * (s.Ending == 2 ? 1.1f : 1f) * (sentenceEnd ? 0.9f : 1f);
+            float gap = s.PauseAfterMs > 0 ? s.PauseAfterMs / 1000f : s.WordEnd ? 0.050f / rate : 0f;
+
+            notes.Add(new Note(dipSeconds / rate, dipLevel, dipDull, seconds, semis, end, s.Vowel, loudness, gap, sentenceEnd || s.Stressed));
+            wordStart = s.WordEnd;
+        }
+        return notes;
     }
 
     // ------------------------------------------------------------------------------------------------ the text
@@ -266,7 +299,6 @@ public static class Speech
             string group = w[v0..p];
             char vowel = VowelOf(group);
 
-            // A single consonant between vowels goes with the next vowel; two or more are split (the first ends this syllable).
             var (onset, place, voiced) = OnsetOf(consonants.Length > 0 ? consonants : "");
             list.Add(new Syllable(onset, place, voiced, vowel, false, false, 0, 0, ' '));
         }
@@ -304,200 +336,135 @@ public static class Speech
     // ------------------------------------------------------------------------------------------------ the sound
 
     /// <summary>
-    /// The voice's sound sources and filters: a glottal pulse, three formant resonators and some noise. It keeps its filter state from
-    /// one syllable to the next so the sound runs on without clicks.
+    /// Sings the notes: one running pitch whose harmonics are added up, like every instrument of the music. Loudness, pitch and
+    /// the strength of each harmonic are all eased towards their targets, so a consonant's dip, a new vowel or a new note never
+    /// arrives as a jump. There is no noise source and no filter that could ring.
     /// </summary>
-    private sealed class Formants
+    private static float[] Sing(List<Note> notes, VoiceProfile voice, int rate)
     {
-        private readonly int _rate;
-        private readonly VoiceProfile _voice;
-        private readonly Rng _rng;
-        private float _phase, _vibratoPhase;
-        private float _f1 = 500, _f2 = 1500, _f3 = 2500;
-        private float _y1a, _y2a, _y1b, _y2b, _y1c, _y2c;
-        private float _lastPulse;
-        private float _pitchWobble, _ampWobble = 1f, _airBefore;
+        float total = TailSeconds;
+        for (int i = 0; i < notes.Count; i++) total += notes[i].DipSeconds + notes[i].Seconds + (i < notes.Count - 1 ? notes[i].GapSeconds : 0f);
+        var output = new float[(int)(total * rate) + 1];
 
-        public Formants(int rate, VoiceProfile voice, Rng rng)
+        // Easing speeds. Loudness rises as softly as the voice asks and always falls gently; pitch and colour glide.
+        float attack = 1f - MathF.Exp(-1f / ((0.004f + 0.016f * Math.Clamp(voice.Softness, 0f, 1f)) * rate));
+        float release = 1f - MathF.Exp(-1f / (0.011f * rate));
+        float pitchGlide = 1f - MathF.Exp(-1f / (0.014f * rate));
+        const int Block = 32;                                   // the harmonics' strengths are refreshed every 32 samples
+        float colourGlide = 1f - MathF.Exp(-Block / (0.022f * rate));
+
+        var target = new float[MaxHarmonics + 1];
+        var strength = new float[MaxHarmonics + 1];
+        float amp = 0f, ampTarget = 0f, dull = 0f, dullTarget = 0f;
+        float semis = notes[0].StartSemis, semisTarget = semis;
+        double phase = 0;
+        float vibratoPhase = 0f, vibratoDepth = 0f;
+        int at = 0;
+        char vowel = notes[0].Vowel;
+
+        void Run(int samples, float fromSemis, float toSemis, bool vibrato)
         {
-            _rate = rate;
-            _voice = voice;
-            _rng = rng;
-        }
-
-        private float Rng1() => _rng.NextFloat() * 2f - 1f;
-
-        public void Silence(List<float> output, int samples)
-        {
-            for (int i = 0; i < samples; i++)
+            for (int i = 0; i < samples && at < output.Length; i++, at++)
             {
-                output.Add(Resonate(0f));
-            }
-        }
+                semisTarget = fromSemis + (toSemis - fromSemis) * (samples > 1 ? i / (float)(samples - 1) : 1f);
+                semis += (semisTarget - semis) * pitchGlide;
+                amp += (ampTarget - amp) * (ampTarget > amp ? attack : release);
+                dull += (dullTarget - dull) * release;
 
-        /// <summary>One vowel sound: a buzz through the formants, gliding from the last vowel's to this one's, at a pitch that moves from start to end.</summary>
-        public void Vowel(List<float> output, char vowel, float startHz, float endHz, float seconds, float loudness)
-        {
-            var (a, b, c) = Vowels[vowel];
-            float scale = _voice.FormantScale;
-            float nasal = _voice.Nasal;
-            // A nasal voice lowers F1 and brings F2 and F3 together a little: a pinched colour.
-            float t1 = a * scale * (1f - 0.18f * nasal), t2 = b * scale * (1f - 0.08f * nasal), t3 = c * scale * (1f - 0.04f * nasal);
-            int n = Math.Max(8, (int)(seconds * _rate));
-            int attack = Math.Min(n / 3, (int)(_rate * 0.012f));
-            int release = Math.Min(n / 2, (int)(_rate * 0.03f));
-            float glide = 0.035f * _rate;
-            for (int i = 0; i < n; i++)
-            {
-                float t = i / (float)n;
-                float hz = startHz + (endHz - startHz) * t;
+                // A slow waver that only grows on the longer notes.
+                vibratoDepth += ((vibrato && i > 0.07f * rate ? 1f : 0f) - vibratoDepth) * 0.0008f;
+                vibratoPhase += 5.4f / rate;
+                if (vibratoPhase >= 1f) vibratoPhase -= 1f;
+                float cents = voice.VibratoCents * vibratoDepth * Dsp.Sin(vibratoPhase);
+                float hz = voice.PitchHz * MathF.Pow(2f, (semis + cents / 100f) / 12f);
 
-                // Vibrato on the long vowels, and a roughness that wobbles pitch and loudness a little.
-                float vibrato = _voice.VibratoCents * 0.000578f * Dsp.Sin(_vibratoPhase) * MathF.Min(1f, i / (0.12f * _rate));
-                _vibratoPhase += 5.3f / _rate;
-                if (_vibratoPhase >= 1f) _vibratoPhase -= 1f;
-                if (i % 24 == 0)
+                if (at % Block == 0)
                 {
-                    _pitchWobble += (Rng1() * 0.025f * _voice.Roughness - _pitchWobble) * 0.35f;
-                    _ampWobble += ((1f - 0.45f * _voice.Roughness * (_rng.NextFloat())) - _ampWobble) * 0.5f;
+                    Colour(target, vowel, hz, voice, dull);
+                    for (int h = 1; h <= MaxHarmonics; h++) strength[h] += (target[h] - strength[h]) * colourGlide;
                 }
-                float f0 = hz * (1f + vibrato + _pitchWobble);
 
-                // The formants glide towards the vowel's.
-                float k = MathF.Min(1f, 1f / glide * 4f);
-                _f1 += (t1 - _f1) * k; _f2 += (t2 - _f2) * k; _f3 += (t3 - _f3) * k;
+                phase += hz / rate;
+                if (phase >= 1) phase -= 1;
 
-                float source = Pulse(f0) * (1f - 0.55f * _voice.Breathiness) + Rng1() * 0.22f * _voice.Breathiness;
-                float env = 1f;
-                if (i < attack) env = i / (float)attack;
-                else if (i > n - release) env = (n - i) / (float)release;
-                env *= 0.92f + 0.08f * (1f - t);
-                float air = Rng1();
-                float hiss = _voice.Breathiness * 0.20f * (air - _airBefore) * env * loudness;
-                _airBefore = air;
-                output.Add(Resonate(source * env * loudness * _ampWobble) + hiss);
-            }
-        }
-
-        /// <summary>The consonant before a vowel: a burst, a hiss, a hum, or a glide.</summary>
-        public void Onset(List<float> output, Syllable s, float rate)
-        {
-            switch (s.Onset)
-            {
-                case Speech.Onset.Plosive:
+                // The harmonics, by the recurrence sin(n x) = 2 cos(x) sin((n-1) x) - sin((n-2) x): one sine and one cosine a sample.
+                float x = (float)(2 * Math.PI * phase);
+                float s1 = MathF.Sin(x), c2 = 2f * MathF.Cos(x), s0 = 0f, sum = 0f;
+                for (int h = 1; h <= MaxHarmonics; h++)
                 {
-                    Silence(output, (int)(_rate * 0.012f));
-                    float lo = s.Place switch { 'p' => 600f, 't' => 3800f, _ => 1900f };
-                    Noise(output, (int)(_rate * 0.014f / rate), lo, 1.1f, s.Voiced ? 0.33f : 0.55f, formantColoured: false);
-                    break;
+                    if (strength[h] > 1e-5f) sum += strength[h] * s1;
+                    float next = c2 * s1 - s0;
+                    s0 = s1;
+                    s1 = next;
                 }
-                case Speech.Onset.Fricative:
-                {
-                    float centre = s.Place switch { 's' => 6200f, 'h' => 3200f, 'f' => 4200f, 't' => 5200f, _ => 1800f };
-                    float amount = s.Place switch { 's' => 0.36f, 'h' => 0.36f, 'f' => 0.2f, 't' => 0.24f, _ => 0.28f };
-                    Noise(output, (int)(_rate * 0.060f / rate), centre, s.Place == 'f' || s.Place == 'a' ? 0.5f : 0.9f, amount, formantColoured: s.Place == 'a');
-                    break;
-                }
-                case Speech.Onset.Nasal:
-                    Hum(output, (int)(_rate * 0.042f / rate), s.Place == 'm' ? 250f : 270f, s.Place == 'm' ? 1000f : 1450f);
-                    break;
-                case Speech.Onset.Liquid:
-                {
-                    var (f1, f2) = s.Place switch { 'l' => (360f, 1050f), 'r' => (340f, 1350f), 'w' => (300f, 700f), _ => (280f, 2150f) };
-                    Hum(output, (int)(_rate * 0.034f / rate), f1, f2);
-                    break;
-                }
+                output[at] = sum * amp;
             }
         }
 
-        /// <summary>The sound a word ends on: a small hiss for s, a tiny click for t, a hum for n or m.</summary>
-        public void Tail(List<float> output, Syllable s, float rate)
+        // Start with the first vowel's colour already in place (nothing to glide from).
+        Colour(strength, vowel, voice.PitchHz * MathF.Pow(2f, semis / 12f), voice, 0f);
+
+        for (int n = 0; n < notes.Count; n++)
         {
-            if (!s.WordEnd) return;
-            switch (s.Tail)
+            var note = notes[n];
+
+            // The consonant: loudness dips (and an "m" or an "l" goes dull) while the pitch moves to the new note.
+            if (note.DipSeconds > 0f)
             {
-                case 's' or 'z' or 'x':
-                    Noise(output, (int)(_rate * 0.04f / rate), 6200f, 0.9f, 0.2f, formantColoured: false);
-                    break;
-                case 't' or 'd' or 'k' or 'p' or 'c':
-                    Noise(output, (int)(_rate * 0.012f / rate), 3000f, 1.1f, 0.2f, formantColoured: false);
-                    break;
-                case 'n' or 'm':
-                    Hum(output, (int)(_rate * 0.03f / rate), 260f, 1200f);
-                    break;
-                case 'h' or 'f' or 'v':
-                    Noise(output, (int)(_rate * 0.03f / rate), 4200f, 0.5f, 0.14f, formantColoured: false);
-                    break;
+                ampTarget = note.DipLevel * note.Loudness;
+                dullTarget = note.DipDull;
+                Run((int)(note.DipSeconds * rate), note.StartSemis, note.StartSemis, false);
             }
-        }
-
-        private void Hum(List<float> output, int samples, float f1, float f2)
-        {
-            float scale = _voice.FormantScale;
-            float basePitch = _voice.PitchHz;
-            float glide = 0.02f * _rate;
-            for (int i = 0; i < samples; i++)
+            else
             {
-                float k = MathF.Min(1f, 1f / glide * 4f);
-                _f1 += (f1 * scale - _f1) * k; _f2 += (f2 * scale - _f2) * k; _f3 += (2400f * scale - _f3) * k;
-                float env = MathF.Min(1f, MathF.Min(i, samples - 1 - i) / (0.008f * _rate));
-                output.Add(Resonate(Pulse(basePitch * (1f + _pitchWobble)) * 0.55f * env));
+                semis = note.StartSemis; // out of a silence the voice simply starts on its note
             }
-        }
 
-        private void Noise(List<float> output, int samples, float centreHz, float q, float amount, bool formantColoured)
-        {
-            // A band of noise: a two-pole band-pass on white noise, centred where this consonant hisses.
-            float w = 2f * MathF.PI * Math.Clamp(centreHz * (formantColoured ? 1f : Math.Clamp(_voice.FormantScale, 0.9f, 1.1f)), 200f, _rate * 0.45f) / _rate;
-            float alpha = MathF.Sin(w) / (2f * Math.Max(0.3f, q));
-            float b0 = alpha, b2 = -alpha, a0 = 1f + alpha, a1 = -2f * MathF.Cos(w), a2 = 1f - alpha;
-            float x1 = 0, x2 = 0, y1 = 0, y2 = 0;
-            for (int i = 0; i < samples; i++)
+            // The note itself.
+            vowel = note.Vowel;
+            ampTarget = note.Loudness;
+            dullTarget = 0f;
+            Run((int)(note.Seconds * rate), note.StartSemis, note.EndSemis, note.Long);
+
+            // The silence after a word or a sentence (the voice lets go; nothing is cut).
+            float gap = n < notes.Count - 1 ? note.GapSeconds : TailSeconds;
+            if (gap > 0f)
             {
-                float x = Rng1();
-                float y = (b0 * x + b2 * x2 - a1 * y1 - a2 * y2) / a0;
-                x2 = x1; x1 = x; y2 = y1; y1 = y;
-                float env = MathF.Min(1f, MathF.Min(i, samples - 1 - i) / (0.003f * _rate)) * MathF.Exp(-1.2f * i / Math.Max(1, samples));
-                float v = y * amount * 3.2f * env;
-                output.Add(formantColoured ? Resonate(v * 0.8f) : Resonate(0f) + v);
+                ampTarget = 0f;
+                Run((int)(gap * rate), note.EndSemis, note.EndSemis, false);
             }
         }
+        return output;
+    }
 
-        /// <summary>The buzz of the vocal cords: a pulse that rises slowly and closes fast (richer in harmonics than a sine), as its slope.</summary>
-        private float Pulse(float hz)
+    /// <summary>
+    /// How strong each harmonic is for a vowel at a pitch: a smooth roll-off (the voice's brightness), lifted gently where the
+    /// vowel's colour sits, with the even harmonics held back for a hollow voice. Harmonics above <see cref="TopHz"/> are silent.
+    /// The strengths are scaled so every vowel is about as loud as every other.
+    /// </summary>
+    private static void Colour(float[] strength, char vowel, float hz, VoiceProfile voice, float dull)
+    {
+        var (f1, f2, _) = Vowels[vowel];
+        float slope = 2.1f - 1.2f * Math.Clamp(voice.Brightness, 0f, 1f);
+        float even = 1f - 0.75f * Math.Clamp(voice.Hollow, 0f, 1f);
+        float energy = 0f;
+        for (int h = 1; h <= MaxHarmonics; h++)
         {
-            _phase += hz / _rate;
-            if (_phase >= 1f) _phase -= 1f;
-            const float open = 0.62f;
-            float g;
-            if (_phase < open * 0.62f) g = 0.5f * (1f - MathF.Cos(MathF.PI * _phase / (open * 0.62f)));
-            else if (_phase < open) g = MathF.Cos(MathF.PI * 0.5f * (_phase - open * 0.62f) / (open * 0.38f));
-            else g = 0f;
-            float slope = g - _lastPulse;      // the sound that leaves the lips is the slope of the flow
-            _lastPulse = g;
-            return slope * 14f;
+            float f = h * hz;
+            if (f > TopHz)
+            {
+                strength[h] = 0f;
+                continue;
+            }
+            float a = (f - f1) / (150f + 0.20f * f1), b = (f - f2) / (240f + 0.10f * f2);
+            float lift = 0.22f + 1.0f * MathF.Exp(-0.5f * a * a) + 0.85f * MathF.Exp(-0.5f * b * b);
+            float v = MathF.Pow(h, -slope) * lift * (h % 2 == 0 ? even : 1f);
+            if (h > 2) v *= 1f - 0.8f * dull;                // a hum ("m", "n", "l") keeps only its lowest tones
+            if (f > TopHz * 0.8f) v *= (TopHz - f) / (TopHz * 0.2f); // the top fades out rather than stopping dead
+            strength[h] = v;
+            energy += v * v;
         }
-
-        /// <summary>Three resonators in a row (F1, F2, F3) and a fixed fourth for brightness.</summary>
-        private float Resonate(float x)
-        {
-            float y = Resonator(x, _f1, 80f + _f1 * 0.05f, ref _y1a, ref _y2a);
-            y = Resonator(y, _f2, 100f + _f2 * 0.05f, ref _y1b, ref _y2b);
-            y = Resonator(y, _f3, 140f + _f3 * 0.05f, ref _y1c, ref _y2c);
-            return Dsp.Flush(y);
-        }
-
-        private float Resonator(float x, float hz, float bandwidth, ref float y1, ref float y2)
-        {
-            float f = Math.Clamp(hz, 90f, _rate * 0.45f);
-            float r = MathF.Exp(-MathF.PI * bandwidth / _rate);
-            float c = -r * r;
-            float b = 2f * r * MathF.Cos(2f * MathF.PI * f / _rate);
-            float a = 1f - b - c;
-            float y = a * x + b * y1 + c * y2;
-            y2 = y1;
-            y1 = y;
-            return y;
-        }
+        float scale = energy > 0f ? 0.5f / MathF.Sqrt(energy) : 0f;
+        for (int h = 1; h <= MaxHarmonics; h++) strength[h] *= scale;
     }
 }

@@ -4,8 +4,9 @@ namespace Simblossom.Audio.Tests;
 
 /// <summary>
 /// The character voices. Nobody can listen to a unit test, so these measure what the synthesis claims: the pitch of each voice
-/// (by autocorrelation), the way a question ends higher than a statement, the formants that make an "i" bright and an "o" dark
-/// (by spectral energy), the speaking rate, the pauses, and that every clip is finite, quiet enough and never longer than the cap.
+/// (by autocorrelation), the way a question ends higher than a statement, the colour that makes an "i" bright and an "o" dark
+/// (by spectral energy), the speaking rate, the pauses, that every clip is finite, quiet enough and never longer than the cap,
+/// and (second version) that the sound is clean: always a pitched tone, no hiss, no clicks, and not a gabble.
 /// </summary>
 public class SpeechTests
 {
@@ -131,7 +132,7 @@ public class SpeechTests
         double huge = Seconds(Say(string.Join(' ', Enumerable.Repeat("the quick brown fox jumps over the lazy dog and keeps running", 40)), Voices.Shopkeeper));
 
         Assert.True(twelve > three * 2, $"{three} vs {twelve}");
-        Assert.InRange(huge, 4, 9);
+        Assert.InRange(huge, 3, 7);
     }
 
     [Fact]
@@ -188,14 +189,112 @@ public class SpeechTests
     }
 
     [Fact]
-    public void ASmallerVocalTract_SoundsBrighter_AtTheSamePitch()
+    public void ABrightVoice_HasStrongerUpperHarmonics_ThanAMellowOne_AtTheSamePitch()
     {
-        var deep = Voices.FarmerNonBinary with { Id = "deep", FormantScale = 0.85f };
-        var small = Voices.FarmerNonBinary with { Id = "small", FormantScale = 1.2f };
+        var mellow = Voices.FarmerNonBinary with { Id = "mellow", Brightness = 0.1f };
+        var bright = Voices.FarmerNonBinary with { Id = "bright", Brightness = 0.9f };
 
-        double Tilt(float[] x) => Band(x, 2200, 3600) / Band(x, 300, 1200);
+        double Tilt(float[] x) => Band(x, 2200, 3600) / Band(x, 150, 1200);
 
-        Assert.True(Tilt(Say("pepe pepe pepe", small)) > Tilt(Say("pepe pepe pepe", deep)) * 1.3);
+        Assert.True(Tilt(Say("pepe pepe pepe", bright)) > Tilt(Say("pepe pepe pepe", mellow)) * 2);
+    }
+
+    [Fact]
+    public void AHollowVoice_HasWeakerEvenHarmonics()
+    {
+        // "papa" at about 180 Hz: the second harmonic (about 360 Hz) against the first and third.
+        var full = Voices.FarmerNonBinary with { Id = "full", Hollow = 0f, PitchRangeSemitones = 0f, Expression = 0f, VibratoCents = 0f };
+        var hollow = full with { Id = "hollow", Hollow = 1f };
+
+        double Evenness(float[] x) => Band(x, 330, 390) / (Band(x, 150, 210) + Band(x, 510, 570));
+
+        Assert.True(Evenness(Say("papa papa papa papa", hollow)) < Evenness(Say("papa papa papa papa", full)) * 0.5);
+    }
+
+    // ---- the voices are clean: the first version hissed, buzzed and clicked, and the owner called it a garbled mess ----
+
+    /// <summary>How periodic a stretch of sound is: 1 for a pure pitched tone, near 0 for noise.</summary>
+    private static double Periodicity(float[] x, int start, int length)
+    {
+        int minLag = Rate / 420, maxLag = Rate / 70;
+        if (start < 0 || start + length + maxLag >= x.Length) return 0;
+        double energy = 0;
+        for (int i = 0; i < length; i++) energy += x[start + i] * x[start + i];
+        if (energy < 1e-6) return 0;
+        double best = 0;
+        for (int lag = minLag; lag <= maxLag; lag++)
+        {
+            double sum = 0, other = 0;
+            for (int i = 0; i < length; i++)
+            {
+                sum += x[start + i] * x[start + i + lag];
+                other += x[start + i + lag] * x[start + i + lag];
+            }
+            best = Math.Max(best, sum / Math.Sqrt(energy * Math.Max(other, 1e-9)));
+        }
+        return best;
+    }
+
+    [Fact]
+    public void EveryVoice_IsAPitchedTone_NeverNoise()
+    {
+        foreach (var voice in Voices.All)
+        {
+            var clip = Say("Is that the whole crate? She sells fresh fish, sixty of them, such a fuss!", voice);
+            var values = new List<double>();
+            int window = (int)(Rate * 0.03), hop = (int)(Rate * 0.015);
+            for (int at = 0; at + window < clip.Length; at += hop)
+                if (Rms(clip, at, at + window) > 0.05f) values.Add(Periodicity(clip, at, window));
+
+            Assert.True(values.Count >= 20, voice.Id);
+            values.Sort();
+            // Even the least tone-like tenth of the sounding moments (the s, sh, f and t of this line) is clearly pitched.
+            Assert.True(values[values.Count / 10] > 0.85, $"{voice.Id}: the least pitched moments score {values[values.Count / 10]:F2}");
+            Assert.True(values[values.Count / 2] > 0.95, $"{voice.Id}: median {values[values.Count / 2]:F2}");
+        }
+    }
+
+    [Fact]
+    public void NoVoice_Hisses()
+    {
+        foreach (var voice in Voices.All)
+        {
+            var clip = Say("She sells fresh fish, sixty of them, such a fuss!", voice);
+
+            double hiss = Band(clip, 5500, 9000) / Band(clip, 100, 4500);
+            Assert.True(hiss < 0.0005, $"{voice.Id}: {hiss:E2} of the sound is above 5.5 kHz");
+        }
+    }
+
+    [Fact]
+    public void NoVoice_Clicks()
+    {
+        foreach (var voice in Voices.All)
+        {
+            var clip = Say("Pick it up, Pat! Take the bucket. Did Kate get back to the top paddock?", voice);
+
+            // A click is a jump between two neighbouring samples that stands out from the voice's ordinary movement. So: the
+            // largest step is small in itself, and no bigger than the steps the voice takes all the time (its 99.9th percentile:
+            // a bright voice moves faster than a mellow one, but neither ever leaps).
+            var steps = new float[clip.Length - 1];
+            for (int i = 1; i < clip.Length; i++) steps[i - 1] = Math.Abs(clip[i] - clip[i - 1]);
+            Array.Sort(steps);
+            float largest = steps[^1], usual = steps[(int)(steps.Length * 0.999)];
+            Assert.True(largest < 0.2f, $"{voice.Id}: a jump of {largest:F3}");
+            Assert.True(largest < usual * 1.5f, $"{voice.Id}: a jump of {largest:F3} where the usual largest step is {usual:F3}");
+        }
+    }
+
+    [Fact]
+    public void TheVoicesTakeTheirTime()
+    {
+        // Calm, not a gabble: between four and nine syllables a second for every voice (the first version ran past ten).
+        const string line = "the weather is lovely today and the garden is growing";   // sixteen syllables, no pauses
+        foreach (var voice in Voices.All)
+        {
+            double perSecond = 16 / Seconds(Say(line, voice));
+            Assert.InRange(perSecond, 4.0, 9.0);
+        }
     }
 
     [Fact]
@@ -208,15 +307,15 @@ public class SpeechTests
     }
 
     [Fact]
-    public void ABreathyVoice_HasMoreNoiseBetweenTheHarmonics_ThanAClearOne()
+    public void ASoftVoice_StartsItsSyllablesMoreGently_ThanACrispOne()
     {
-        var clear = Voices.FarmerNonBinary with { Id = "clear", Breathiness = 0f };
-        var breathy = Voices.FarmerNonBinary with { Id = "breathy", Breathiness = 0.6f };
+        var crisp = Voices.FarmerNonBinary with { Id = "crisp", Softness = 0f };
+        var soft = Voices.FarmerNonBinary with { Id = "soft", Softness = 1f };
 
-        double Hiss(float[] x) => Band(x, 5000, 8000) / Band(x, 200, 3000);
+        // How loud the first eight milliseconds are, against the loudest part of the first syllable.
+        float Onset(float[] x) => Rms(x, 0, Rate * 8 / 1000) / Rms(x, Rate * 50 / 1000, Rate * 90 / 1000);
 
-        double b = Hiss(Say("pepe pepe pepe pepe", breathy)), c = Hiss(Say("pepe pepe pepe pepe", clear));
-        Assert.True(b > c * 1.5, $"breathy {b:F4} vs clear {c:F4}");
+        Assert.True(Onset(Say("papa papa", soft)) < Onset(Say("papa papa", crisp)) * 0.7f);
     }
 
     [Fact]
@@ -227,7 +326,7 @@ public class SpeechTests
             double real = Seconds(Say(Sentence, voice));
             double guess = Speech.EstimateSeconds(Sentence, voice);
 
-            Assert.InRange(guess, real * 0.6, real * 1.5);
+            Assert.InRange(guess, real * 0.97, real * 1.03);
         }
     }
 

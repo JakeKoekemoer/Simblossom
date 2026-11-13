@@ -5,7 +5,7 @@ namespace Simblossom.Rendering;
 
 /// <summary>
 /// The farm view's camera (SPEC §3.5): five zoom steps, dragging with a little overscroll past every edge,
-/// and gently following the farmer. World units are the design's farm pixels; screen units are dp.
+/// and centring on the farmer while they walk. World units are the design's farm pixels; screen units are dp.
 /// It holds view state only: no game state.
 /// </summary>
 public sealed class Camera
@@ -141,25 +141,21 @@ public sealed class Camera
     }
 
     /// <summary>
-    /// Eases the view so the farmer stays inside the middle 60% of it. Call each frame while the farmer walks,
-    /// never during a drag. Returns true when the view moved.
+    /// Eases the view so the farmer is in the middle of it (the owner's rule: after a tap on a building or on the ground the
+    /// camera centres on the farmer as they walk). Call each frame while the farmer walks and until it settles, never during a
+    /// drag. It trails a little behind a walking farmer and stays inside the farm. Returns true while the view is still moving.
     /// </summary>
-    public bool Follow(Vector2 farmer, float dtSeconds)
+    public bool CentreOn(Vector2 farmer, float dtSeconds)
     {
-        float halfW = ViewWidth / Zoom * 0.3f, halfH = ViewHeight / Zoom * 0.3f;
-        var target = Centre;
-        if (farmer.X < Centre.X - halfW) target.X = farmer.X + halfW;
-        else if (farmer.X > Centre.X + halfW) target.X = farmer.X - halfW;
-        if (farmer.Y < Centre.Y - halfH) target.Y = farmer.Y + halfH;
-        else if (farmer.Y > Centre.Y + halfH) target.Y = farmer.Y - halfH;
-
-        if (target == Centre) return false;
-
-        // Exponential ease: most of the way there in about a third of a second.
-        float t = 1f - MathF.Exp(-8f * Math.Clamp(dtSeconds, 0f, 0.1f));
         var before = Centre;
-        Centre = Vector2.Lerp(Centre, target, t);
+        float t = 1f - MathF.Exp(-5f * Math.Clamp(dtSeconds, 0f, 0.1f));
+        Centre = Vector2.Lerp(Centre, farmer, t);
         Clamp();
+        if (Vector2.Distance(Centre, farmer) < 0.5f)
+        {
+            Centre = farmer;
+            Clamp();
+        }
         return Vector2.DistanceSquared(before, Centre) > 1e-6f;
     }
 

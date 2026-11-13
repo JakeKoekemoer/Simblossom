@@ -37,6 +37,11 @@ public enum Accompaniment
 /// </param>
 /// <param name="LeadShift">Semitones to move the tune up for the instrument that plays it (a music box sits an octave high).</param>
 /// <param name="CounterBars">The bars (1-based, "9-12 16") where the counter instrument joins in; empty for none.</param>
+/// <param name="Arrangement">
+/// How the piece changes as it goes, one letter for every four bars of the whole loop: t the plain tune with the band, q quiet
+/// (no percussion, softer), c the counter instrument takes the tune, h the counter instrument plays a third below the tune,
+/// o ornamented (grace notes, played out). See <see cref="Composer.ParseArrangement"/>.
+/// </param>
 public sealed record MusicProfile(
     MusicPlace Place,
     string Name,
@@ -60,7 +65,8 @@ public sealed record MusicProfile(
     bool CounterTriad,
     bool Percussion,
     float ReverbWet,
-    AmbienceStyle? Ambience);
+    AmbienceStyle? Ambience,
+    string Arrangement = "");
 
 /// <summary>
 /// The six places of Simblossom, in the sound of a countryside folk band: whistle, fiddle, accordion, guitar, upright bass, harp,
@@ -97,11 +103,15 @@ public static class MusicProfiles
         "6:2 1+:2 1+:2 7:1 6:1 | 6:2 1+:1 2+:1 1+:2 6:2 | 5:2 3:2 5:2 1+:2 | 2+:3 1+:1 7:2 5:2 |" +
         "5:2 3:1 5:1 6:2 5:2 | 6:2 1+:1 6:1 5:2 3:2 | 7:2 6:1 7:1 2+:2 5:2 | 1+:4 5:2 3:2";
 
-    /// <summary>Farm: G major, 92 BPM, whistle over fingerpicked guitar, upright bass and a shaker; a fiddle drone in the middle.</summary>
-    public static MusicProfile Farm { get; } = new(MusicPlace.Farm, "Morning Dew", 67, Major, false, 92, 4, 2, 1,
+    /// <summary>
+    /// Farm: G major, 92 BPM, whistle over fingerpicked guitar, upright bass and a shaker; a fiddle drone in the middle.
+    /// The second time through, the fiddle takes the verse, then whistle and fiddle play it in thirds, the whistle ornaments the
+    /// middle, and the last four bars are quiet before it all starts again.
+    /// </summary>
+    public static MusicProfile Farm { get; } = new(MusicPlace.Farm, "Morning Dew", 67, Major, false, 92, 4, 2, 2,
         FarmChords, FarmMelody, 0, Accompaniment.FingerPicking,
         Patches.Whistle.Id, Patches.NylonGuitar.Id, Patches.UprightBass.Id, Patches.Fiddle.Id, "9-12 16", 0, false,
-        Percussion: true, ReverbWet: 0.14f, Birdsong);
+        Percussion: true, ReverbWet: 0.14f, Birdsong, Arrangement: "t t t t | c h o q");
 
     /// <summary>Village: D major waltz, 112 BPM, fiddle over accordion chords; the second time round a guitar joins.</summary>
     public static MusicProfile Village { get; } = new(MusicPlace.Village, "Market Lane Waltz", 62, Major, false, 112, 3, 2, 2,
@@ -112,10 +122,10 @@ public static class MusicProfiles
         "1+:2 5:2 3:2 | 4:2 6:2 2+:2 | 7:2 5:2 2:2 | 1:6",
         0, Accompaniment.Waltz,
         Patches.Fiddle.Id, Patches.Accordion.Id, Patches.UprightBass.Id, Patches.NylonGuitar.Id, "17-32", 0, true,
-        Percussion: true, ReverbWet: 0.12f, Breeze);
+        Percussion: true, ReverbWet: 0.12f, Breeze, Arrangement: "t t q t | c t h o");
 
     /// <summary>Market: A major jig in 6/8, 112 BPM, fiddle, strummed guitar, boot stomps and a clave; an accordion joins the second time.</summary>
-    public static MusicProfile Market { get; } = new(MusicPlace.Market, "Saturday Jig", 57, Major, false, 112, 2, 3, 2,
+    public static MusicProfile Market { get; } = new(MusicPlace.Market, "Saturday Jig", 57, Major, false, 112, 2, 3, 3,
         "I I IV V | I I V I | vi IV I V | I IV V I",
         "5:1 5:1 3:1 5:1 1+:1 5:1 | 3:1 3:1 1:1 3:1 5:1 3:1 | 4:1 4:1 6:1 4:1 1+:1 6:1 | 5:1 7:1 2+:1 7:1 5:1 7:1 |" +
         "5:1 5:1 3:1 5:1 1+:1 5:1 | 1+:1 5:1 3:1 5:3 | 7:1 5:1 7:1 2+:3 | 1+:3 3:3 |" +
@@ -123,10 +133,10 @@ public static class MusicProfiles
         "5:1 5:1 3:1 5:1 1+:1 5:1 | 6:1 6:1 4:1 6:1 1+:1 6:1 | 7:1 7:1 5:1 7:1 2+:1 7:1 | 1+:3 5:3",
         12, Accompaniment.Jig,
         Patches.Fiddle.Id, Patches.NylonGuitar.Id, Patches.UprightBass.Id, Patches.Accordion.Id, "17-32", -12, true,
-        Percussion: true, ReverbWet: 0.10f, null);
+        Percussion: true, ReverbWet: 0.10f, null, Arrangement: "t t q t | h t c o | t h o q");
 
     /// <summary>Evening: F major lullaby in 3/4, 58 BPM, a music box over a harp.</summary>
-    public static MusicProfile Evening { get; } = new(MusicPlace.Evening, "Lullaby for the Field", 65, Major, false, 58, 3, 2, 1,
+    public static MusicProfile Evening { get; } = new(MusicPlace.Evening, "Lullaby for the Field", 65, Major, false, 58, 3, 2, 2,
         "I IV I V | I IV V I | vi IV I V | I IV V I",
         "3:2 5:2 3:2 | 4:2 6:2 4:2 | 3:2 5:2 1+:2 | 2+:3 7:1 5:2 |" +
         "3:2 5:2 3:2 | 4:2 6:2 1+:2 | 7:2 5:2 2:2 | 1:6 |" +
@@ -134,7 +144,7 @@ public static class MusicProfiles
         "3:2 5:2 1+:2 | 6:2 4:2 6:2 | 7:2 5:2 2:2 | 1:6",
         12, Accompaniment.Lullaby,
         Patches.MusicBox.Id, Patches.Harp.Id, Patches.UprightBass.Id, Patches.Whistle.Id, "", 0, false,
-        Percussion: false, ReverbWet: 0.2f, Breeze);
+        Percussion: false, ReverbWet: 0.2f, Breeze, Arrangement: "t t t t | o c t q");
 
     /// <summary>Intro city: A minor, 4/4, 66 BPM, a lonely felt piano over a ticking clave.</summary>
     public static MusicProfile IntroCity { get; } = new(MusicPlace.IntroCity, "The Last Commute", 57, NaturalMinor, true, 66, 4, 2, 1,
@@ -145,13 +155,13 @@ public static class MusicProfiles
         "5:2 r:2 3:2 5:2 | 6:2 5:1 4:1 3:4 | 5:3 3:1 2:4 | 2:2 3:2 1:4",
         12, Accompaniment.Ostinato,
         Patches.FeltPiano.Id, Patches.FeltPiano.Id, Patches.UprightBass.Id, Patches.Fiddle.Id, "", 0, false,
-        Percussion: true, ReverbWet: 0.16f, null);
+        Percussion: true, ReverbWet: 0.16f, null, Arrangement: "t t c q");
 
     /// <summary>Finale: the Farm's tune again in G major, 84 BPM, played by the whole band: fiddle, strummed guitar, stomps and a held accordion.</summary>
-    public static MusicProfile Finale { get; } = new(MusicPlace.Finale, "A Different Kind of Success", 67, Major, false, 84, 4, 2, 1,
+    public static MusicProfile Finale { get; } = new(MusicPlace.Finale, "A Different Kind of Success", 67, Major, false, 84, 4, 2, 2,
         FarmChords, FarmMelody, 0, Accompaniment.Strum,
-        Patches.Fiddle.Id, Patches.NylonGuitar.Id, Patches.UprightBass.Id, Patches.Accordion.Id, "1-16", -12, true,
-        Percussion: true, ReverbWet: 0.16f, Birdsong);
+        Patches.Fiddle.Id, Patches.NylonGuitar.Id, Patches.UprightBass.Id, Patches.Accordion.Id, "1-32", -12, true,
+        Percussion: true, ReverbWet: 0.16f, Birdsong, Arrangement: "t t t t | h o c t");
 
     public static IReadOnlyList<MusicProfile> All { get; } = [Farm, Village, Market, Evening, IntroCity, Finale];
 

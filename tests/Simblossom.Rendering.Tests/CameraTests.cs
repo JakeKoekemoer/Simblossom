@@ -131,45 +131,54 @@ public class CameraTests
     }
 
     [Fact]
-    public void Follow_DoesNothing_WhileTheFarmerIsInTheMiddleSixtyPercent()
+    public void CentreOn_EasesTheFarmerToTheMiddleOfTheView_EvenFromInsideIt()
     {
         var camera = Farm();
         camera.JumpTo(new Vector2(700, 350));
-
-        bool moved = camera.Follow(new Vector2(700 + 915 * 0.29f, 350 - 412 * 0.29f), 0.016f);
-
-        Assert.False(moved);
-        Assert.Equal(new Vector2(700, 350), camera.Centre);
-    }
-
-    [Fact]
-    public void Follow_EasesTowardsAFarmerWhoLeavesTheMiddle_UntilTheyAreBackInside()
-    {
-        var camera = Farm();
-        camera.JumpTo(new Vector2(700, 350));
-        var farmer = new Vector2(1150, 350);
+        var farmer = new Vector2(820, 300);   // well inside the view, but not in the middle
 
         float first = 0;
-        for (int i = 0; i < 120; i++)
+        bool moved = false;
+        for (int i = 0; i < 180; i++)
         {
-            camera.Follow(farmer, 1 / 60f);
+            moved = camera.CentreOn(farmer, 1 / 60f);
             if (i == 0) first = camera.Centre.X - 700;
         }
 
-        Assert.InRange(first, 1f, 60f);                       // a step, not a jump
-        Assert.True(farmer.X <= camera.Centre.X + 915 * 0.3f + 1);
-        Assert.Equal(350, camera.Centre.Y, 1);
+        Assert.InRange(first, 0.5f, 30f);                     // a step, not a jump
+        Assert.Equal(farmer.X, camera.Centre.X, 0.5f);         // and then the farmer is in the middle
+        Assert.Equal(farmer.Y, camera.Centre.Y, 0.5f);
+        Assert.False(moved);                                   // settled: nothing left to move
     }
 
     [Fact]
-    public void Follow_NeverLeavesTheWorldLimits()
+    public void CentreOn_KeepsUpWithAFarmerWhoIsWalking()
+    {
+        var camera = Farm();
+        camera.JumpTo(new Vector2(500, 350));
+        var farmer = new Vector2(500, 350);
+
+        // The farmer walks to the right at 90 world units a second for three seconds.
+        for (int i = 0; i < 180; i++)
+        {
+            farmer.X += 90f / 60f;
+            camera.CentreOn(farmer, 1 / 60f);
+        }
+
+        // The view trails a little behind, never far: the farmer stays close to the middle.
+        Assert.InRange(farmer.X - camera.Centre.X, 0f, 915 * 0.06f);
+    }
+
+    [Fact]
+    public void CentreOn_NeverLeavesTheWorldLimits()
     {
         var camera = Farm();
 
-        for (int i = 0; i < 300; i++) camera.Follow(new Vector2(1470, 690), 1 / 60f);
+        for (int i = 0; i < 300; i++) camera.CentreOn(new Vector2(1470, 690), 1 / 60f);
 
         Assert.True(camera.VisibleWorld.Right <= 1480 + 80 + 0.01f);
         Assert.True(camera.VisibleWorld.Bottom <= 700 + 80 + 0.01f);
+        Assert.False(camera.CentreOn(new Vector2(1470, 690), 1 / 60f)); // at the limit it stops asking for frames
     }
 
     [Fact]

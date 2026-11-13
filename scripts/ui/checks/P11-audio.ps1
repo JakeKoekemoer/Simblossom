@@ -50,7 +50,7 @@ Check 'audio: back on the farm the farm music returns' ($a['place'] -eq 'Farm') 
 
 # Settings take effect.
 Send-Debug 'setting music off' 1200
-Start-Sleep -Seconds 2
+Start-Sleep -Seconds 6   # the engine's peak meter falls slowly: give it time to show the silence (2 s was borderline)
 $a = Audio-State
 Check 'settings: turning Music off is applied' ($a['music'] -eq 'False') $a['music']
 Check 'settings: with Music off the engine falls quiet' ([double]$a['peak'] -lt 0.01) $a['peak']

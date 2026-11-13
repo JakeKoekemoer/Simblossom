@@ -84,6 +84,28 @@ public static class Composer
         return set;
     }
 
+    /// <summary>The textures an arrangement may name, one per four-bar phrase.</summary>
+    public const string Textures = "tqcho";
+
+    /// <summary>
+    /// Reads an arrangement: one letter for every four-bar phrase of the whole loop ("t t t t | c h o q"). t: the plain tune with
+    /// the full band. q: quiet (no percussion, everyone softer). c: the counter instrument takes the tune and the lead rests.
+    /// h: harmony (the counter instrument plays a third below the tune). o: ornamented (grace notes, played out).
+    /// Nothing written means the plain tune throughout.
+    /// </summary>
+    public static char[] ParseArrangement(string arrangement, int phrases)
+    {
+        var tokens = arrangement.Replace('|', ' ').Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (tokens.Length == 0) return Enumerable.Repeat('t', phrases).ToArray();
+        if (tokens.Length != phrases) throw new FormatException($"The arrangement names {tokens.Length} phrases; the piece has {phrases}.");
+        foreach (string token in tokens)
+            if (token.Length != 1 || !Textures.Contains(token[0])) throw new FormatException($"Unknown texture '{token}' in the arrangement.");
+        return tokens.Select(x => x[0]).ToArray();
+    }
+
+    /// <summary>How a four-bar phrase swells and falls away: added to the tune's loudness in bars one to four.</summary>
+    private static readonly int[] PhraseArc = [0, 3, 6, 1];
+
     public static MusicScore Compose(MusicProfile profile)
     {
         var rng = new Rng(SeedOf(profile.Name));
@@ -103,10 +125,35 @@ public static class Composer
         int bars = writtenBars * profile.Repeat;
         int loopTicks = bars * barTicks;
         var events = new List<NoteEvent>();
+        var form = ParseArrangement(profile.Arrangement, bars / 4);
+        float bandScale = 1f;   // how loudly the band (chords and bass) plays in this phrase
+        bool drums = true;      // whether the percussion plays in this phrase
+        int[] scale = profile.Scale;
+
+        // The note a number of scale steps away from a written degree (a third below is two steps down), in the tune's octave.
+        int Pitch(int degree, int octave, int steps, int shift)
+        {
+            int index = degree - 1 + steps;
+            int wrapped = ((index % 7) + 7) % 7;
+            return profile.RootMidi + shift + scale[wrapped] + 12 * ((index - wrapped) / 7 + octave);
+        }
+
+        // The scale note a number of steps below a pitch that is in the key (the bass walks up through these).
+        int StepsBelow(int midi, int steps)
+        {
+            int pitchClass = ((midi - profile.RootMidi) % 12 + 12) % 12;
+            int index = Array.IndexOf(scale, pitchClass);
+            if (index < 0) return midi - 2 * steps;
+            int target = index - steps;
+            int wrapped = ((target % 7) + 7) % 7;
+            return midi - pitchClass + scale[wrapped] + 12 * ((target - wrapped) / 7);
+        }
 
         // A note that never runs past the end of the loop, so the loop joins up cleanly.
         void Add(int start, int duration, int midi, int velocity, Layer layer, byte patch, int pan)
         {
+            if (layer == Layer.Pulse && !drums) return;
+            if (layer is Layer.Pad or Layer.Bass) velocity = (int)MathF.Round(velocity * bandScale);
             start = Math.Clamp(start, 0, loopTicks - 1);
             duration = Math.Max(6, Math.Min(duration, loopTicks - start));
             events.Add(new NoteEvent(start, duration, (byte)Math.Clamp(midi, 0, 127), (byte)Math.Clamp(velocity, 1, 127), layer, patch, (sbyte)Math.Clamp(pan, -100, 100), StateMask.All));
@@ -126,21 +173,51 @@ public static class Composer
                 int root = profile.RootMidi + chord.Root;
                 int next = profile.RootMidi + chords[(bar + 1) % writtenBars].Root;
 
-                // The tune.
+                // The arrangement of this phrase.
+                char texture = form[absolute / 4];
+                int phraseBar = absolute % 4;
+                bandScale = texture switch { 'q' => 0.8f, 'c' => 0.92f, 'o' => 1.04f, _ => 1f };
+                drums = texture != 'q';
+
+                // The tune: on the lead, or handed to the counter instrument; with a third below it, or with grace notes.
+                // (An instrument that takes over or joins in plays in the ordinary octave, not up where a music box sits.)
+                byte tunePatch = texture == 'c' ? Counter : Lead;
+                int otherShift = profile.LeadShift >= 12 ? profile.LeadShift - 12 : profile.LeadShift;
+                int shift = texture == 'c' ? otherShift : profile.LeadShift;
                 foreach (var note in tune.Where(n => n.Bar == bar))
                 {
-                    int midi = profile.RootMidi + profile.LeadShift + profile.Scale[note.Degree - 1] + 12 * note.Octave;
+                    int midi = Pitch(note.Degree, note.Octave, 0, shift);
                     bool strong = note.Unit % (unitsPerBar / Math.Max(1, profile.BeatsPerBar)) == 0;
-                    int velocity = 62 + (strong ? 8 : 0) + (note.Length >= 3 ? 4 : 0);
-                    Add(start + note.Unit * unit, note.Length * unit - 5, midi, velocity, Layer.Melody, Lead, 0);
+                    int velocity = 62 + (strong ? 8 : 0) + (note.Length >= 3 ? 4 : 0) + PhraseArc[phraseBar];
+                    if (texture == 'q') velocity = (int)(velocity * 0.82f);
+                    if (texture == 'o') velocity += 8;
+                    int at = start + note.Unit * unit, length = note.Length * unit - 5;
+
+                    if (texture == 'o' && strong && note.Length >= 2)
+                    {
+                        // A grace note: the note above, very short, on the beat; the written note follows at once.
+                        int grace = unit / 4;
+                        Add(at, grace - 2, Pitch(note.Degree, note.Octave, 1, shift), velocity - 6, Layer.Melody, tunePatch, 0);
+                        Add(at + grace, length - grace, midi, velocity, Layer.Melody, tunePatch, 0);
+                    }
+                    else
+                    {
+                        Add(at, length, midi, velocity, Layer.Melody, tunePatch, 0);
+                    }
+
+                    // Harmony: the counter instrument a third below (two scale steps down), under the tune.
+                    if (texture == 'h') Add(at, length, Pitch(note.Degree, note.Octave, -2, shift), velocity - 16, Layer.Counter, Counter, 22);
                 }
+
+                // In the fourth bar of a phrase the bass walks up into the next one (the four-beat styles only).
+                int[]? walk = phraseBar == 3 && texture != 'q' ? [StepsBelow(next - 24, 2), StepsBelow(next - 24, 1)] : null;
 
                 // The band.
                 switch (profile.Style)
                 {
                     case Accompaniment.FingerPicking:
                         FingerPicking(Add, Loose, rng, start, unit, root - 12, third, absolute % 2 == 0);
-                        Bass4(Add, Loose, start, unit, root - 24, root - 24 + 7, absolute % 2 == 1);
+                        Bass4(Add, Loose, start, unit, root - 24, root - 24 + 7, absolute % 2 == 1, walk);
                         for (int u = 0; u < unitsPerBar; u++) Add(start + u * unit, unit / 2, 0, u % 2 == 1 ? 34 : 22, Layer.Pulse, Shaker, 12);
                         break;
 
@@ -183,7 +260,7 @@ public static class Composer
                     case Accompaniment.Strum:
                         foreach (var (u, v) in new[] { (0, 62), (2, 44), (3, 52), (4, 62), (6, 44), (7, 52) })
                             Strum(Add, start + u * unit + Loose(2), new[] { root - 12, root - 12 + 7, root + third - 12 + 12, root + 7, root + 12 }, v + rng.Range(-3, 3), Chord, 14);
-                        Bass4(Add, Loose, start, unit, root - 24, root - 24 + 7, absolute % 2 == 1);
+                        Bass4(Add, Loose, start, unit, root - 24, root - 24 + 7, absolute % 2 == 1, walk);
                         Add(start, unit, StompMidi, 58, Layer.Pulse, Stomp, 0);
                         Add(start + 4 * unit, unit, StompMidi, 58, Layer.Pulse, Stomp, 0);
                         for (int u = 0; u < unitsPerBar; u++) Add(start + u * unit, unit / 2, 0, u % 2 == 1 ? 36 : 24, Layer.Pulse, Shaker, 12);
@@ -227,11 +304,14 @@ public static class Composer
             add(start + u * unit + loose(2), 4 * unit, pattern[u], (u % 4 == 0 ? 58 : 44) + (brighter ? 4 : 0) + rng.Range(-3, 3), Layer.Pad, Chord, (u % 2 == 0 ? -12 : 12));
     }
 
-    /// <summary>Bass on beats one and three of a four-beat bar: the root, then the root or the fifth.</summary>
-    private static void Bass4(Action<int, int, int, int, Layer, byte, int> add, Func<int, int> loose, int start, int unit, int root, int fifth, bool useFifth)
+    /// <summary>Bass on beats one and three of a four-beat bar: the root, then the root or the fifth; with a walk, two more notes on the last beat.</summary>
+    private static void Bass4(Action<int, int, int, int, Layer, byte, int> add, Func<int, int> loose, int start, int unit, int root, int fifth, bool useFifth, int[]? walk)
     {
         add(start + loose(2), 4 * unit - 8, root, 62, Layer.Bass, Bass, 0);
-        add(start + 4 * unit + loose(2), 4 * unit - 8, useFifth ? fifth : root, 52, Layer.Bass, Bass, 0);
+        add(start + 4 * unit + loose(2), (walk is null ? 4 : 2) * unit - 8, useFifth ? fifth : root, 52, Layer.Bass, Bass, 0);
+        if (walk is null) return;
+        add(start + 6 * unit + loose(2), unit - 4, walk[0], 50, Layer.Bass, Bass, 0);
+        add(start + 7 * unit + loose(2), unit - 4, walk[1], 56, Layer.Bass, Bass, 0);
     }
 
     /// <summary>A strum: the notes of a chord one after another, a few ticks apart.</summary>
@@ -248,7 +328,7 @@ public static class Composer
         targets[(int)Layer.Pad] = 1f;
         targets[(int)Layer.Bass] = 0.9f;
         targets[(int)Layer.Melody] = 1f;
-        targets[(int)Layer.Counter] = profile.CounterBars.Length > 0 ? 0.85f : 0f;
+        targets[(int)Layer.Counter] = profile.CounterBars.Length > 0 || profile.Arrangement.Contains('h') ? 0.85f : 0f;
         targets[(int)Layer.Pulse] = profile.Percussion ? 0.7f : 0f;
         return targets;
     }

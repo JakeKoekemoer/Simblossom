@@ -30,47 +30,85 @@ I cannot listen to it: the checks are structural (the tunes repeat and answer, t
 the Finale plays the Farm's tune) and acoustic (finite, never clipping, sensible levels). Please listen and tell me what to change.
 The tunes are plain text, so a note or a chord is a one-line edit.
 
-## Character voices (added 12 Nov)
+### Variety (13 Nov)
 
-Every line of dialogue is spoken. There are no recordings and no speech engine: the same synthesiser library that makes the tones makes
-the voices, so what you hear is a made-up murmur, a "Sims-style" babble that follows the shape of the sentence. You can never make out
-the words; they are on screen.
+The owner found the new soundtrack better but still very monotone: one instrument played the tune at one loudness over one pattern,
+and the loop came round after sixteen bars. Now every tune plays at least twice before the loop starts again (the Market's jig three
+times; only the short city piece once), and the arrangement changes every four bars. A profile's `Arrangement` is one letter per phrase:
 
-**How a line becomes sound** (`Speech.cs`, calculated off the main thread and kept for next time):
+| Letter | What happens for those four bars |
+|---|---|
+| t | the plain tune with the full band |
+| q | quiet: no percussion, everyone softer |
+| c | the other instrument takes the tune and the lead rests (the fiddle for the whistle, the guitar for the fiddle, a whistle for the music box) |
+| h | harmony: the other instrument plays a third below the tune |
+| o | ornamented: grace notes on the long notes, played out a little louder |
 
-1. The text is cut into words and syllables, with a pause after a comma and a longer one after a full stop. A question mark lifts the
-   pitch over the last syllables; a full stop lets it fall; an exclamation pushes it up and louder.
-2. Each syllable is a vowel with consonants round it. The vowel is a pulse train at the speaker's pitch (a little vibrato and drift)
-   run through formant filters, so an "i" is bright, an "o" is dark and an "a" is open. Consonants are short bands of noise
-   (a hiss for "s", a burst for "p" and "t", a hum for "m" and "n").
-3. A voice is a small profile: pitch, how much the pitch moves, vocal-tract size (formant scale), speed, breathiness, roughness, vibrato,
-   how expressive, and nasal. The same line in the same voice is always the same sound.
-4. Long lines are capped at forty syllables (a few seconds) so a paragraph never drones; the sound is faded in and out so it never clicks.
+| Place | Loop | Arrangement |
+|---|---|---|
+| Farm | 32 bars, 83 s | `t t t t / c h o q`: the fiddle takes the verse, whistle and fiddle in thirds, the whistle ornaments the middle, a quiet close |
+| Village | 32 bars, 51 s | `t t q t / c t h o` |
+| Market | 48 bars, 51 s | `t t q t / h t c o / t h o q` |
+| Evening | 32 bars, 99 s | `t t t t / o c t q` |
+| Intro city | 16 bars, 58 s | `t t c q` |
+| Finale | 32 bars, 91 s | `t t t t / h o c t` |
+
+Two smaller things happen all the time: each four-bar phrase swells towards its third bar and falls away in the fourth, and in the
+four-beat pieces the bass walks up two notes into the next phrase. Tests check each of these (the handed-over tune is the same notes,
+the harmony is a third below and in the key, the grace notes leave the tune intact, the quiet phrase has no percussion, the phrase swells,
+the bass lands a step below where it is going).
+
+## Character voices (rebuilt 13 Nov)
+
+Every line of dialogue is voiced. There are no recordings and no speech engine: the same library that makes the tones makes the voices.
+
+**The first version (12 Nov) was a garbled mess**, in the owner's words. It tried to imitate speech: a buzzing pulse through ringing
+filters, with bursts and hisses of noise for the consonants, at more than ten syllables a second. It has been replaced.
+
+**The second version is a sing-song babble**, the kind cosy games use: every syllable of the text becomes one soft, clear note, so a
+line sounds like someone humming the shape of the sentence. You cannot make out words; they are on screen.
+
+How a line becomes sound (`Speech.cs`, calculated off the main thread and kept for next time):
+
+1. The text is cut into words and syllables. A comma is a short pause, a full stop a longer one. A question lifts over its last
+   syllable, a statement falls, an exclamation jumps up; the line drifts gently downwards as it goes.
+2. Each syllable is one note made only of pure tones (the harmonics of its pitch, like every instrument in the music). The vowel
+   decides which harmonics are strong, so an "ee" is bright and an "oh" is dark, and it nudges the pitch: an "ee" sits higher than an "oo".
+3. A consonant is a short dip in loudness, deep for a "p" or a "t", shallow and dull for an "m" or an "l". It is never a hiss or a click.
+   There is no noise source anywhere in the voice, and nothing that can ring.
+4. Pitch, loudness and tone colour always glide to their next value, so nothing jumps. The pace is calm: about six or seven syllables
+   a second. A line is capped at twenty-eight syllables and trails off.
+
+A voice is one line of numbers in `Voices`: pitch, how far the pitch moves, brightness, hollowness (a woody tone), speed, vibrato,
+expression and softness.
 
 | Voice | Pitch | Speed | Character |
 |---|---|---|---|
-| Shopkeeper | 118 Hz | 0.90 | warm, low, unhurried |
-| Cafe owner | 215 Hz | 1.00 | bright, a little fluttery |
-| School cook | 185 Hz | 1.28 | quick and clipped |
-| Care worker | 205 Hz | 0.84 | soft, slow, breathy |
-| Delivery driver | 100 Hz | 1.12 | low, rough, brisk |
-| Neighbouring grower | 135 Hz | 0.80 | slow, gravelly, wavering |
-| Market regular | 170 Hz | 1.05 | nasal, bright, very expressive |
-| Farmer (woman / non-binary / man) | 198 / 158 / 122 Hz | 1.00 | follows the face chosen in the creator |
+| Shopkeeper | 140 Hz | 0.90 | warm, low, unhurried |
+| Cafe owner | 250 Hz | 1.00 | bright, with a lilt |
+| School cook | 215 Hz | 1.25 | quick and crisp |
+| Care worker | 235 Hz | 0.84 | soft, slow, mellow |
+| Delivery driver | 125 Hz | 1.12 | low, clear, brisk |
+| Neighbouring grower | 155 Hz | 0.80 | slow, woody, wavering |
+| Market regular | 200 Hz | 1.05 | bright, very expressive |
+| Farmer (woman / non-binary / man) | 225 / 180 / 135 Hz | 1.00 | follows the face chosen in the creator |
 
-The narrator and letters have no voice. In a story scene the neighbour speaks each line; the farmer's thoughts and the option the
-player picks are spoken in the farmer's voice (a little softer), and a neighbour's reply waits until the farmer has finished. Resident
+The narrator and letters have no voice. In a story scene the neighbour voices each line; the farmer's thoughts and the option the
+player picks are voiced in the farmer's voice (a little softer), and a neighbour's reply waits until the farmer has finished. Resident
 chats and the shopkeeper speak when they open and each time you press Chat or give a gift. Leaving the screen, pressing Next or closing
 the scene fades the voice out at once.
 
 **Mixing:** voices are a fourth channel with their own level, apart from the music and the sound effects, and they do not step back
-when the dialogue ducks the music (that is what lets you hear them over it). Settings, "Character voices" and "Voices volume"
-(default on, 80). Turning voices off mid-line silences it.
+when the dialogue ducks the music. Settings has "Character voices" and "Voices volume" (default on, 80). Turning voices off mid-line
+silences it.
 
-**Checks:** `SpeechTests` measure what the synthesis claims, by autocorrelation (each voice sits at its pitch, a question ends higher
-than a statement), by spectral energy (an "i" is brighter than an "o", a smaller vocal tract is brighter, a breathy voice has more hiss)
-and by length (a brisk cook is quicker than the slow care worker, commas pause). `VoiceEngineTests` run the lines through the mixer
-(audible, finishes, narrator silent, switch and volume obey, a new line takes over, stopping fades without a click). On the emulator
-`scripts/ui/checks/P16-voices.ps1` proves the voice engine is asked, plays and obeys in chats and scenes.
+**Checks:** `SpeechTests` measure what the synthesis claims: each voice sits at its pitch and a question ends higher than a statement
+(autocorrelation); an "i" is brighter than an "o", a bright voice has stronger upper harmonics, a hollow one weaker even harmonics
+(spectral energy); a brisk cook is quicker than the slow care worker and commas pause. The new ones are about being clean: every
+sounding moment of every voice is a clearly pitched tone (never noise), almost nothing sounds above 5.5 kHz (no hiss), no sample jumps
+out of line with its neighbours (no clicks), and every voice speaks at four to nine syllables a second (no gabble).
+`VoiceEngineTests` run the lines through the mixer. On the emulator `scripts/ui/checks/P16-voices.ps1` proves the voice engine is
+asked, plays and obeys in chats and scenes.
 
-I cannot listen to it. Please listen and tell me which voices to change; each is one line of numbers in `Voices` (`Speech.cs`).
+I cannot listen to it. Those checks prove it is clean and calm; they cannot prove it is pleasant. Please listen and tell me which
+voices to change.

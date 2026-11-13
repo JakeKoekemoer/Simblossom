@@ -11,3 +11,5 @@
 **Authored in code.** Intro pictures, decorations the design leaves out, small icons: drawn with the same palette and ink outlines, explained in code comments.
 
 **Rules.** Colour is never the only cue (add a label, shape or word). No clocks or countdowns in any picture. Large text and Strong outlines settings must keep every screen readable.
+
+**Changed after extraction.** The level 1 field border (the wild hedgerow, `assets/farm/fences/fence_*_1_*.svg`) stands lower and thinner than in the design export: the owner asked for it to be visually smaller (13 Nov). It was not redrawn. `scripts/art/Shrink-Hedge.ps1` scaled every bush of the design's art to 62% about its own centre, so colours, outline weight, flowers and positions are the design's.
