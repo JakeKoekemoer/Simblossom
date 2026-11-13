@@ -4,11 +4,18 @@ namespace Simblossom.Domain.Tips;
 /// One step of the guided walkthrough (content/tutorial.json). The step shows a message and waits for the player to do one
 /// thing: a signal such as "pan", "zoom.in" or "planted", or the Next button ("next").
 /// </summary>
-/// <param name="Focus">What to point at: "hud:&lt;control id&gt;" or "world:&lt;target id&gt;" (a world target, "world:plot-overgrown" for the first weedy plot).</param>
+/// <param name="Focus">
+/// What to point at: "hud:&lt;control id&gt;" or "world:&lt;target id&gt;" (a world target, "world:plot-overgrown" for the first weedy plot).
+/// A step that sends the player to two things names both, separated by a comma ("world:plot-ripe,hud:farm.action"): at most two.
+/// </param>
 /// <param name="Camera">Where the camera flies to when the step starts: "building:&lt;id&gt;" or "field:home".</param>
 /// <param name="Position">Where the message sits: "centre" (the big message in the middle), "top" or "bottom".</param>
 /// <param name="Button">The words on the Next button of an information step ("Next ›" when empty).</param>
-public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null);
+public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null)
+{
+    /// <summary>Everything the step points at, in the order named (the first is the main one).</summary>
+    public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+}
 
 /// <summary>The walkthrough, and the tip cards it has already taught (they are marked read when it ends).</summary>
 public sealed record TutorialDef(IReadOnlyList<TutorialStepDef> Steps, IReadOnlyList<string> CompletesTips);
@@ -123,8 +130,10 @@ public static class TutorialValidator
             if (step.Text is { Length: > MaxTextLength }) problems.Add($"{name} is too long ({step.Text.Length} characters; at most {MaxTextLength}).");
             if (!TutorialService.Signals.Contains(step.Wait)) problems.Add($"{name} waits for '{step.Wait}', which is not something the game reports.");
             if (!Positions.Contains(step.Position)) problems.Add($"{name} has position '{step.Position}'; use centre, top or bottom.");
-            if (step.Focus is { } focus && !(focus.StartsWith("hud:", StringComparison.Ordinal) || focus.StartsWith("world:", StringComparison.Ordinal)))
-                problems.Add($"{name} has focus '{focus}'; it must start with hud: or world:.");
+            foreach (string focus in step.Foci)
+                if (!(focus.StartsWith("hud:", StringComparison.Ordinal) || focus.StartsWith("world:", StringComparison.Ordinal)))
+                    problems.Add($"{name} has focus '{focus}'; it must start with hud: or world:.");
+            if (step.Foci.Count > 2) problems.Add($"{name} points at {step.Foci.Count} things; at most two.");
             if (step.Camera is { } camera && !(camera.StartsWith("building:", StringComparison.Ordinal) || camera.StartsWith("field:", StringComparison.Ordinal)))
                 problems.Add($"{name} has camera '{camera}'; it must start with building: or field:.");
             foreach (string word in TipValidator.TimedWords)

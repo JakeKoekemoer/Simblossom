@@ -168,6 +168,10 @@ Shot 'P14-07-harvest'
 $deadline = (Get-Date).AddSeconds(20)
 while ((Get-Date) -lt $deadline -and (Label-Of 'farm.action') -ne 'Harvest') { Start-Sleep -Milliseconds 700 }
 Check 'harvest: the green button says Harvest' ((Label-Of 'farm.action') -eq 'Harvest') (Label-Of 'farm.action')
+# SB-5: the text says "then press the green Harvest button", so that button is lit (second ring and an opening in the veil), not dimmed.
+function Ring2-Around([string]$Id) { $m = Get-Map; $ring = $m.Controls['tutorial.ring.2']; $t = $m.Controls[$Id]; if (-not $ring -or -not $t) { return $false }; $cx = $t.X + $t.W / 2; $cy = $t.Y + $t.H / 2; return ($cx -ge $ring.X -and $cx -le $ring.X + $ring.W -and $cy -ge $ring.Y -and $cy -le $ring.Y + $ring.H) }
+Check 'harvest: the Harvest button has its own ring, so it is lit under the veil' (Ring2-Around 'farm.action')
+Shot 'P14-veil-harvest'
 [void](Tap-Id 'farm.action' 1500)
 Check 'satchel: picking a lettuce moves on to the satchel, with the ring on it' ((Wait-Step 'Your satchel' 8) -and (Ring-Around 'farm.hud.satchel')) (Label-Of 'tutorial.title')
 Shot 'P14-08-satchel-step'

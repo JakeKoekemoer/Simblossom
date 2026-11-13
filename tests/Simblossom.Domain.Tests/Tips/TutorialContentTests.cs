@@ -64,10 +64,20 @@ public class TutorialContentTests
     }
 
     [Fact]
-    public void ThePickingLesson_PointsAtARipePlot()
+    public void ThePickingLesson_PointsAtARipePlot_AndAtTheHarvestButtonItTellsThePlayerToPress()
     {
-        Assert.Equal("world:plot-ripe", Tutorial.Steps.Single(s => s.Id == "harvest").Focus);
+        // SB-5: the text says "then press the green Harvest button", so the button must be lit as well as the plot.
+        var harvest = Tutorial.Steps.Single(s => s.Id == "harvest");
+        Assert.Equal(["world:plot-ripe", "hud:farm.action"], harvest.Foci);
         Assert.Equal("world:plot-overgrown", Tutorial.Steps.Single(s => s.Id == "tap-plot").Focus);
+    }
+
+    [Fact]
+    public void AStepThatNamesAThingToPress_LightsThatThing()
+    {
+        // Every step whose words send the player to the green button (or to a plot first) points at both.
+        foreach (var step in Tutorial.Steps.Where(s => s.Text.Contains("green", StringComparison.OrdinalIgnoreCase) && s.Text.Contains("button", StringComparison.OrdinalIgnoreCase)))
+            Assert.Contains("hud:farm.action", step.Foci);
     }
 
     [Fact]

@@ -32,7 +32,7 @@
       "text": "Press the green Water button." },
     { "id": "basket", "wait": "tool.basket", "position": "top", "focus": "hud:farm.dock.basket", "title": "Time to harvest",
       "text": "Some of the lettuce here is ready to pick. Tap the basket tool." },
-    { "id": "harvest", "wait": "harvested", "position": "top", "focus": "world:plot-ripe", "title": "Pick a lettuce",
+    { "id": "harvest", "wait": "harvested", "position": "top", "focus": "world:plot-ripe,hud:farm.action", "title": "Pick a lettuce",
       "text": "Tap a lettuce that is ready. Your farmer walks over; then press the green Harvest button." },
     { "id": "satchel", "wait": "panel.satchel", "position": "top", "focus": "hud:farm.hud.satchel", "title": "Your satchel",
       "text": "Whatever you pick goes into your satchel. Tap it to look inside, then close it with the ×." },

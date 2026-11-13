@@ -15,7 +15,7 @@ public sealed class CoachOverlay : Grid
     private readonly SpotlightDrawable _spotlightShape = new();
     private readonly GraphicsView _spotlight;
     private readonly AbsoluteLayout _ringLayer = new() { InputTransparent = true, SafeAreaEdges = SafeAreaEdges.None };
-    private readonly Border _ringOuter, _ringInner;
+    private readonly Border _ringOuter, _ringInner, _ring2Outer, _ring2Inner;
     private readonly Border _card;
     private readonly Label _stepLabel, _title, _text, _hint;
     private readonly HorizontalStackLayout _gesture;
@@ -47,6 +47,11 @@ public sealed class CoachOverlay : Grid
         _ringInner = MakeRing(Palette.Butter, 3, "tutorial.ring.inner");
         _ringLayer.Children.Add(_ringOuter);
         _ringLayer.Children.Add(_ringInner);
+        // A second ring for a step that points at two things (the ripe plot and the green button).
+        _ring2Outer = MakeRing(Palette.DarkInk, 6, "tutorial.ring.2");
+        _ring2Inner = MakeRing(Palette.Butter, 3, "tutorial.ring.2.inner");
+        _ringLayer.Children.Add(_ring2Outer);
+        _ringLayer.Children.Add(_ring2Inner);
         Children.Add(_ringLayer);
 
         _stepLabel = Ui.Text("", 11, Fonts.NunitoExtraBold, Palette.SageDeep);
@@ -144,50 +149,66 @@ public sealed class CoachOverlay : Grid
     /// <summary>Puts the ring round the thing the step points at; hides it when that is not on screen.</summary>
     private void PlaceRing()
     {
-        if (_step?.Focus is not { } focus || !IsVisible)
-        {
-            HideRing();
-            return;
-        }
-        var rect = _host.FarmScreen.FocusRect(focus);
-        if (rect is not { } r || r.Width < 2 || r.Height < 2 || r.Right < 0 || r.Bottom < 0 || r.X > Width || r.Y > Height)
+        if (_step is not { } step || step.Foci.Count == 0 || !IsVisible)
         {
             HideRing();
             return;
         }
 
-        ShowSpotlight(new RectF((float)r.X, (float)r.Y, (float)r.Width, (float)r.Height));
-        var padded = new Rect(r.X - 7, r.Y - 7, r.Width + 14, r.Height + 14);
-        foreach (var ring in new[] { _ringOuter, _ringInner })
+        // Everything the step points at that is on screen right now (the green button is only there once a plot is chosen).
+        var rects = new List<Rect>();
+        foreach (string focus in step.Foci.Take(2))
         {
-            AbsoluteLayout.SetLayoutBounds(ring, padded);
-            ring.StrokeShape = new RoundRectangle { CornerRadius = Simblossom.Rendering.Spotlight.CornerRadius(new RectF(0, 0, (float)padded.Width, (float)padded.Height)) };
-            ring.IsVisible = true;
+            if (_host.FarmScreen.FocusRect(focus) is { } r && r.Width >= 2 && r.Height >= 2 && r.Right >= 0 && r.Bottom >= 0 && r.X <= Width && r.Y <= Height)
+                rects.Add(r);
+        }
+        if (rects.Count == 0)
+        {
+            HideRing();
+            return;
+        }
+
+        ShowSpotlight(rects.Select(r => new RectF((float)r.X, (float)r.Y, (float)r.Width, (float)r.Height)).ToList());
+        var pairs = new[] { (_ringOuter, _ringInner), (_ring2Outer, _ring2Inner) };
+        for (int i = 0; i < pairs.Length; i++)
+        {
+            bool on = i < rects.Count;
+            var (outer, inner) = pairs[i];
+            outer.IsVisible = inner.IsVisible = on;
+            if (!on) continue;
+            var r = rects[i];
+            var padded = new Rect(r.X - 7, r.Y - 7, r.Width + 14, r.Height + 14);
+            foreach (var ring in new[] { outer, inner })
+            {
+                AbsoluteLayout.SetLayoutBounds(ring, padded);
+                ring.StrokeShape = new RoundRectangle { CornerRadius = Simblossom.Rendering.Spotlight.CornerRadius(new RectF(0, 0, (float)padded.Width, (float)padded.Height)) };
+            }
         }
         StartPulse();
     }
 
     private void HideRing()
     {
-        _ringOuter.IsVisible = false;
-        _ringInner.IsVisible = false;
+        foreach (var ring in new[] { _ringOuter, _ringInner, _ring2Outer, _ring2Inner }) ring.IsVisible = false;
         _spotlight.IsVisible = false;
         _spotlightShape.Layers = [];
+        _spotlightShape.Targets = [];
         StopPulse();
     }
 
-    /// <summary>Greys everything out except the target (re-drawn only when the target has moved).</summary>
-    private void ShowSpotlight(RectF target)
+    /// <summary>Greys everything out except the targets (re-drawn only when one has moved).</summary>
+    private void ShowSpotlight(IReadOnlyList<RectF> targets)
     {
-        var layers = Simblossom.Rendering.Spotlight.Layers(target, (float)Width, (float)Height);
+        var layers = Simblossom.Rendering.Spotlight.Layers(targets, (float)Width, (float)Height);
         if (layers.Count == 0)
         {
             _spotlight.IsVisible = false;
             _spotlightShape.Layers = [];
+            _spotlightShape.Targets = [];
             return;
         }
-        bool moved = !_spotlight.IsVisible || _spotlightShape.Target != target;
-        _spotlightShape.Target = target;
+        bool moved = !_spotlight.IsVisible || !_spotlightShape.Targets.SequenceEqual(targets);
+        _spotlightShape.Targets = targets;
         _spotlightShape.Layers = layers;
         _spotlight.IsVisible = true;
         if (moved) _spotlight.Invalidate();
@@ -213,8 +234,7 @@ public sealed class CoachOverlay : Grid
 
     private void SetRingScale(double v)
     {
-        _ringOuter.Scale = v;
-        _ringInner.Scale = v;
+        foreach (var ring in new[] { _ringOuter, _ringInner, _ring2Outer, _ring2Inner }) ring.Scale = v;
     }
 
     private void StartDot()
@@ -260,7 +280,8 @@ public sealed class CoachOverlay : Grid
 
         public IReadOnlyList<Simblossom.Rendering.Spotlight.Layer> Layers { get; set; } = [];
 
-        public RectF Target { get; set; }
+        /// <summary>Where the things are, to tell whether the picture has to be drawn again.</summary>
+        public IReadOnlyList<RectF> Targets { get; set; } = [];
 
         public void Draw(ICanvas canvas, RectF dirty)
         {
@@ -268,7 +289,8 @@ public sealed class CoachOverlay : Grid
             {
                 var path = new PathF();
                 path.AppendRectangle(dirty.X - 2, dirty.Y - 2, dirty.Width + 4, dirty.Height + 4);
-                path.AppendRoundedRectangle(layer.Hole.X, layer.Hole.Y, layer.Hole.Width, layer.Hole.Height, layer.Radius);
+                foreach (var opening in layer.Openings)
+                    path.AppendRoundedRectangle(opening.Rect.X, opening.Rect.Y, opening.Rect.Width, opening.Rect.Height, opening.Radius);
                 canvas.FillColor = Grey.WithAlpha(layer.Alpha);
                 canvas.FillPath(path, WindingMode.EvenOdd);
             }

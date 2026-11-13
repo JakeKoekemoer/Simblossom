@@ -16,8 +16,68 @@ public class SpotlightTests
     {
         float clear = 1f;
         foreach (var layer in layers)
-            if (!layer.Hole.Contains(x, y)) clear *= 1f - layer.Alpha;
+            if (!layer.Openings.Any(o => o.Rect.Contains(x, y))) clear *= 1f - layer.Alpha;
         return 1f - clear;
+    }
+
+    // ---- two things at once (SB-5: the harvest step names a plot AND the green Harvest button) ----
+
+    private static readonly RectF Plot = new(300, 150, 120, 70);
+    private static readonly RectF Button = new(820, 330, 70, 70);
+
+    [Fact]
+    public void TwoTargets_AreBothClear_AndTheSpaceBetweenThemIsVeiled()
+    {
+        var layers = Spotlight.Layers([Plot, Button], 915, 412, alpha: 0.6f);
+
+        Assert.Equal(0f, Veil(layers, 360, 185), 3);               // the plot
+        Assert.Equal(0f, Veil(layers, 855, 365), 3);               // the button
+        Assert.Equal(0.6f, Veil(layers, 600, 250), 2);             // the farm between them is dimmed
+        Assert.Equal(0.6f, Veil(layers, 20, 20), 2);
+        Assert.All(layers, l => Assert.True(l.Openings.Count is 1 or 2));
+        Assert.Equal(2, layers.Last().Openings.Count);             // the clearest layer has one opening for each
+    }
+
+    [Fact]
+    public void TargetsThatWouldOverlap_AreJoinedIntoOneOpening_SoNothingFlipsBackToVeil()
+    {
+        var a = new RectF(100, 100, 80, 80);
+        var b = new RectF(200, 100, 80, 80);      // 20 apart: the margins of the outer layers run into each other
+        var layers = Spotlight.Layers([a, b], 915, 412, alpha: 0.6f);
+
+        Assert.True(layers.First().Openings.Count == 1, "the widest layer joins them");
+        // No layer has two openings that overlap (an even-odd fill would turn the overlap back into veil).
+        foreach (var layer in layers)
+            for (int i = 0; i < layer.Openings.Count; i++)
+                for (int j = i + 1; j < layer.Openings.Count; j++)
+                    Assert.False(layer.Openings[i].Rect.IntersectsWith(layer.Openings[j].Rect));
+        // The gap between two close targets is only lightly veiled (the soft edges of both), never the full veil.
+        Assert.InRange(Veil(layers, 190, 140), 0f, 0.6f * 0.4f);
+        Assert.Equal(0f, Veil(layers, 140, 140), 3);
+        Assert.Equal(0f, Veil(layers, 240, 140), 3);
+    }
+
+    [Fact]
+    public void ATargetThatIsNotThere_IsLeftOut_AndTheRestStillShows()
+    {
+        var one = Spotlight.Layers([Plot], 915, 412);
+        var withMissing = Spotlight.Layers([Plot, new RectF(0, 0, 0, 0), new RectF(5000, 5000, 80, 80)], 915, 412);
+
+        Assert.Equal(one.Count, withMissing.Count);
+        Assert.All(withMissing, l => Assert.Single(l.Openings));
+        Assert.Equal(Veil(one, 600, 250), Veil(withMissing, 600, 250), 4);
+        Assert.Empty(Spotlight.Layers([new RectF(0, 0, 0, 0), new RectF(5000, 5000, 80, 80)], 915, 412));
+        Assert.Empty(Spotlight.Layers(Array.Empty<RectF>(), 915, 412));
+    }
+
+    [Fact]
+    public void ARoundButtonStaysACircle_NextToABigPlot()
+    {
+        var layers = Spotlight.Layers([Plot, Button], 915, 412);
+        var last = layers.Last();
+
+        var circle = last.Openings.Single(o => o.Rect.Contains(855, 365));
+        Assert.Equal(Math.Min(circle.Rect.Width, circle.Rect.Height) / 2, circle.Radius, 1);
     }
 
     [Fact]

@@ -220,6 +220,11 @@
         "detail":  "Harvest"
     },
     {
+        "check":  "harvest: the Harvest button has its own ring, so it is lit under the veil",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "satchel: picking a lettuce moves on to the satchel, with the ring on it",
         "status":  "pass",
         "detail":  "Your satchel"

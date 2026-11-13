@@ -20,6 +20,9 @@ public sealed record TutorialSignal(string Kind) : ICommand;
 public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null)
 {
     public bool IsInfo => Wait == "next";
+
+    /// <summary>Everything the step points at, in order (the first is the main one); one or two, or none.</summary>
+    public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 }
 
 /// <summary>The walkthrough moved to another step, or ended (<see cref="Step"/> is null).</summary>
