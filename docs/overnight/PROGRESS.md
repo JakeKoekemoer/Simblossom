@@ -165,7 +165,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.9 | Practice farm: the tutorial split out of the game | done | e243489 | 1107/1107 | practice farm; 22 steps; P14 62/62; sweep rerun pending |
 | 13.10 | New soundtrack: written folk tunes, new instruments | done | debbf32 | 1119/1119 | written folk tunes, 12 new instruments; 35 audio tests; WAVs rendered for the owner |
 | 13.11 | Character voices: synthesised speech for all dialogue | done | af8f60a | 1144/1144 | 24 speech and voice-engine tests added (60 audio in all); P16 24/24; voices switch and volume in Settings; sweep 174 rows, 0 failed; P7 and P8 now read through story scenes |
-| 13.12 | Owner notes 13 Nov: voices rebuilt, music variety, smaller hedge, camera centres on the farmer | done | (pending) | 1158/1158 | voices rebuilt as clean tonal babble (new clean tests); arrangement changes every 4 bars; hedge scaled to 62%; camera centres on the walking farmer; 74 audio tests; P5 P6 P8 P9 P11 P14 P16 green; full sweep not rerun (no controls changed) |
+| 13.12 | Owner notes 13 Nov: voices rebuilt, music variety, smaller hedge, camera centres on the farmer | done | ae0c5a4 | 1158/1158 | voices rebuilt as clean tonal babble (new clean tests); arrangement changes every 4 bars; hedge scaled to 62%; camera centres on the walking farmer; 74 audio tests; P5 P6 P8 P9 P11 P14 P16 green; full sweep not rerun (no controls changed) |
 
 ## Unfinished
 _None yet._
