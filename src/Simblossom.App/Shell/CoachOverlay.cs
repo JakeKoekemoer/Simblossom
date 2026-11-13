@@ -97,9 +97,32 @@ public sealed class CoachOverlay : Grid
         // Nothing on the card takes a touch except its two buttons, so a drag that starts on the card still moves the farm.
         Children.Add(_card);
 
+        // SB-3: while the farmer walks to what was just tapped, the card shrinks to three dots in the same place.
+        var dots = Ui.Text("• • •", 20, Fonts.NunitoExtraBold, Palette.SageDeep);
+        dots.InputTransparent = true;
+        _waiting = Ui.Pill("tutorial.waiting", dots, height: 40);
+        _waiting.IsVisible = false;
+        _waiting.InputTransparent = true;
+        SemanticProperties.SetDescription(_waiting, "Walking there. The next step appears when you arrive.");
+        Children.Add(_waiting);
+
         _timer = Dispatcher.CreateTimer();
         _timer.Interval = TimeSpan.FromMilliseconds(200);
-        _timer.Tick += (_, _) => PlaceRing();
+        _timer.Tick += (_, _) =>
+        {
+            UpdatePrompt();
+            PlaceRing();
+        };
+    }
+
+    private readonly Border _waiting;
+
+    /// <summary>The card, or three dots in its place while the farmer is on the way to what the step asked for (see <see cref="TutorialStepInfo.PromptMinimised"/>).</summary>
+    private void UpdatePrompt()
+    {
+        bool minimised = IsVisible && _step?.PromptMinimised(_host.Game.Session?.IsWalking == true) == true;
+        _card.IsVisible = !minimised;
+        _waiting.IsVisible = minimised;
     }
 
     /// <summary>Shows this step, or hides the overlay when there is none (or it should not show right now).</summary>
@@ -109,6 +132,7 @@ public sealed class CoachOverlay : Grid
         if (step is null)
         {
             IsVisible = false;
+            _waiting.IsVisible = false;
             _timer.Stop();
             StopAnimations();
             return;
@@ -130,8 +154,14 @@ public sealed class CoachOverlay : Grid
         _card.WidthRequest = step.Position == "centre" ? 400 : 370;
         _card.Margin = step.Position switch { "bottom" => new Thickness(24, 0, 0, 74), "top" => new Thickness(24, 96, 0, 0), _ => new Thickness(0) };
 
+        // The three dots sit where the card does.
+        _waiting.VerticalOptions = _card.VerticalOptions;
+        _waiting.HorizontalOptions = _card.HorizontalOptions;
+        _waiting.Margin = _card.Margin;
+
         IsVisible = true;
         _host.FarmScreen.HideHint();
+        UpdatePrompt();
         PlaceRing();
         if (!_timer.IsRunning) _timer.Start();
         if (step.Id == "pan") StartDot();

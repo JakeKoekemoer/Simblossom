@@ -295,11 +295,14 @@ public sealed partial class FarmScreen
     private void UseAction()
     {
         _hint.IsVisible = false;
-        if (Canvas.Scene.SelectedPlotId is not { } plotId)
+        // The tile the player tapped, or else the one the farmer is standing on (SB-4).
+        string? plotId = Canvas.Scene.SelectedPlotId ?? _session?.PlotUnderFarmer();
+        if (plotId is null)
         {
-            ShowToast("Tap a plot first, then use the tool.");
+            ShowToast("Walk onto a plot, or tap one, then use the tool.");
             return;
         }
+        if (Canvas.Scene.SelectedPlotId is null) SelectPlot(plotId);
         Do(new UseTool(plotId));
     }
 
@@ -441,6 +444,11 @@ public sealed partial class FarmScreen
             case TargetId.Plot:
                 Canvas.Scene.SelectedPlotId = target.Key;
                 ShowPlotCard(target.Key);
+                break;
+
+            case TargetId.Ground:
+                // SB-4: nobody has to pick a tile. Walk onto the field and stop, and the tile under the farmer is the one selected.
+                if (_session.PlotUnderFarmer() is { } under) SelectPlot(under);
                 break;
 
             case TargetId.Building:

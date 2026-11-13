@@ -64,6 +64,51 @@ public class TutorialEngineTests
         Assert.True(Practice().Session.TutorialStep!.IsInfo);
     }
 
+    // ---- SB-3: while the farmer is walking to the thing the player just tapped, the prompt has nothing more to say ----
+
+    [Fact]
+    public void ATapStepThatWaitsForTheFarmerToArrive_MinimisesItsPrompt_WhileTheyWalk()
+    {
+        var farm = Practice();
+        GoToStep(farm, "cottage");
+        var step = farm.Session.TutorialStep!;
+
+        Assert.True(step.WaitsForArrival);
+        Assert.False(step.PromptMinimised(farmerWalking: false));   // standing: "Tap it" is still the message
+        Assert.True(step.PromptMinimised(farmerWalking: true));     // already tapped, on the way: just "..." until the next step is ready
+    }
+
+    [Fact]
+    public void OnlyTheTwoStepsThatWaitForAnArrival_EverMinimise()
+    {
+        var steps = Farm.Content.Tutorial.Steps;
+
+        Assert.Equal(["cottage", "tap-plot"], steps.Where(s => s.Wait.StartsWith("arrived.")).Select(s => s.Id));
+        foreach (var def in steps)
+        {
+            var farm = Practice();
+            GoToStep(farm, def.Id);
+            var step = farm.Session.TutorialStep!;
+            Assert.Equal(def.Wait.StartsWith("arrived."), step.WaitsForArrival);
+            // A step that is not waiting for an arrival keeps its message even while the farmer walks (an information step has a button to press).
+            if (!step.WaitsForArrival) Assert.False(step.PromptMinimised(farmerWalking: true), def.Id);
+        }
+    }
+
+    [Fact]
+    public void TheNextStepArrives_WithItsPromptShowing_WhenTheFarmerGetsThere()
+    {
+        var farm = Practice();
+        GoToStep(farm, "cottage");
+
+        farm.Session.Signal("arrived.building.cottage");
+
+        var next = farm.Session.TutorialStep!;
+        Assert.Equal("card", next.Id);
+        Assert.False(next.WaitsForArrival);
+        Assert.False(next.PromptMinimised(farmerWalking: false));
+    }
+
     [Fact]
     public void TheLastStep_HandsOverToTheRealFarm_InItsOwnWords()
     {

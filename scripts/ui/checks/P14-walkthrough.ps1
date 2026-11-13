@@ -124,10 +124,14 @@ Check 'cottage: the cottage is on screen with the ring round it' (Ring-Around 'f
 Check 'cottage: the message card is not covering the cottage' (Not-Covered 'farm.world.building:cottage')
 Shot 'P14-04-cottage'
 [void](Tap-Id 'farm.world.building:cottage' 500)
+# SB-3: already tapped and walking over, so "Tap it" has nothing more to say: the card shrinks to three dots until the next step is ready.
+Check 'cottage: once tapped, the message shrinks to three dots while the farmer walks' ((Has 'tutorial.waiting') -and -not (Has 'tutorial.card'))
+Shot 'P14-waiting-dots'
 $deadline = (Get-Date).AddSeconds(25)
 while ((Get-Date) -lt $deadline -and -not (Has 'farm.card.close')) { Start-Sleep -Milliseconds 700 }
 Check 'cottage: tapping it walks the farmer over and the card opens, with no story scene in the way' ((Has 'farm.card.close') -and -not (Panel-Open 'scene'))
 Check 'card: the cottage card step asks for it to be closed' (Wait-Step 'The cottage card' 5) (Label-Of 'tutorial.title')
+Check 'card: when the farmer arrives the dots give way to the next message' ((Has 'tutorial.card') -and -not (Has 'tutorial.waiting'))
 Check 'card: the close button has the ring round it' (Ring-Around 'farm.card.close')
 [void](Tap-Id 'farm.card.close' 1200)
 

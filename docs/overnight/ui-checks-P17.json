@@ -1,0 +1,42 @@
+[
+    {
+        "check":  "start: the farm is open with no card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "field: the plots are on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tap a plot: its card opens (as before)",
+        "status":  "pass",
+        "detail":  "D3 · Overgrown"
+    },
+    {
+        "check":  "close the card: nothing is selected",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "another plot is in view to walk to",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "walk and stop on the field: the tile under the farmer is selected without tapping it",
+        "status":  "pass",
+        "detail":  "B2 · Overgrown"
+    },
+    {
+        "check":  "the green button uses the tile under the farmer, not a toast asking to tap one",
+        "status":  "pass",
+        "detail":  "Clear -\u003e B2 · Empty soil"
+    },
+    {
+        "check":  "walk off the field to a building: the building opens, not a plot",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

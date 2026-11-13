@@ -61,6 +61,30 @@ public sealed partial class GameSession
 
     private Vector2 Position => new(State.Player.X, State.Player.Y);
 
+    /// <summary>
+    /// The plot whose tile the farmer is standing on, or null on open ground (SB-4: the player does not have to pick a tile; the one
+    /// under the farmer is the one the game works on). A tile is the diamond of the field's grid round the plot's centre, so the paths
+    /// between the soil squares belong to the nearer one; where two meet, the nearer centre wins. Only the farmer's feet count: the
+    /// answer is meant to be read when they stop.
+    /// </summary>
+    public string? PlotUnderFarmer()
+    {
+        string? best = null;
+        float bestScore = float.MaxValue;
+        foreach (var target in Targets)
+        {
+            if (target.Id.Kind != TargetId.Plot) continue;
+            float cx = target.Bounds.X + target.Bounds.W / 2, cy = target.Bounds.Y + target.Bounds.H / 2;
+            float score = MathF.Abs(State.Player.X - cx) / FarmLayout.GridStepX + MathF.Abs(State.Player.Y - cy) / FarmLayout.GridStepY;
+            if (score <= 1f && score < bestScore)
+            {
+                bestScore = score;
+                best = target.Id.Key;
+            }
+        }
+        return best;
+    }
+
     /// <summary>Is the farmer standing where this target is used from?</summary>
     public bool IsNear(TargetId target)
     {

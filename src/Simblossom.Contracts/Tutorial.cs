@@ -21,6 +21,15 @@ public sealed record TutorialStepInfo(int Number, int Total, string Id, string T
 {
     public bool IsInfo => Wait == "next";
 
+    /// <summary>The step is over when the farmer gets somewhere ("tap the cottage": arrived.building.cottage).</summary>
+    public bool WaitsForArrival => Wait.StartsWith("arrived.", StringComparison.Ordinal);
+
+    /// <summary>
+    /// SB-3: once the player has tapped and the farmer is on the way, "Tap it" is no longer the message and there is nothing else to say
+    /// until they arrive. The message then shrinks to three dots, and the next step's message replaces them when it is ready.
+    /// </summary>
+    public bool PromptMinimised(bool farmerWalking) => WaitsForArrival && farmerWalking;
+
     /// <summary>Everything the step points at, in order (the first is the main one); one or two, or none.</summary>
     public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 }

@@ -130,6 +130,11 @@
         "detail":  ""
     },
     {
+        "check":  "cottage: once tapped, the message shrinks to three dots while the farmer walks",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "cottage: tapping it walks the farmer over and the card opens, with no story scene in the way",
         "status":  "pass",
         "detail":  ""
@@ -138,6 +143,11 @@
         "check":  "card: the cottage card step asks for it to be closed",
         "status":  "pass",
         "detail":  "The cottage card"
+    },
+    {
+        "check":  "card: when the farmer arrives the dots give way to the next message",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "card: the close button has the ring round it",
