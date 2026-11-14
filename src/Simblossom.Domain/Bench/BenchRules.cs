@@ -16,6 +16,11 @@ public sealed record BenchRules
     public float ThoughtShowSeconds { get; init; } = 6f;
     public int ThoughtsRemembered { get; init; } = 5;
 
+    /// <summary>SB-29: stay seated this long after the bar is full and the next few tool actions cost nothing.</summary>
+    public float RestedAfterSeconds { get; init; } = 10f;
+    public int RestedCharges { get; init; } = 3;
+    public string RestedText { get; init; } = "You feel properly rested.";
+
     public ChimeRules Chimes { get; init; } = new();
 
     public VisitorRules Visitors { get; init; } = new();

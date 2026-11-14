@@ -17,6 +17,9 @@ public sealed class BenchSession
     private readonly Func<ThoughtDef?> _pickThought;
     private readonly Action<IGameEvent> _raise;
     private readonly Func<string?> _rollVisitor;
+    private readonly Func<bool> _grantRested;
+    private float _fullFor;
+    private bool _restedDone;
     private bool _visitorRolled;
     private string? _visitor;
     private float _visitorArrivedAt = -1, _reactUntil = -1;
@@ -27,8 +30,9 @@ public sealed class BenchSession
     private int _sinceEcho;
     private float _echoTimer = -1;
 
-    public BenchSession(string benchId, BenchRules rules, Func<ThoughtDef?> pickThought, Func<string?> rollVisitor, Action<IGameEvent> raise)
+    public BenchSession(string benchId, BenchRules rules, Func<ThoughtDef?> pickThought, Func<string?> rollVisitor, Func<bool> grantRested, Action<IGameEvent> raise)
     {
+        _grantRested = grantRested;
         _rollVisitor = rollVisitor;
         BenchId = benchId;
         _rules = rules;
@@ -66,6 +70,20 @@ public sealed class BenchSession
             }
         }
         if (_thought is not null && SecondsSat >= _thoughtShownAt + _rules.ThoughtShowSeconds) _thought = null;
+
+        // SB-29: stay seated ten seconds after the bar is full and the farmer is rested. Once a sit; never while one is still active.
+        if (full) _fullFor += seconds;
+        if (!_restedDone && _fullFor >= _rules.RestedAfterSeconds - 1e-4f)
+        {
+            _restedDone = true;
+            if (_grantRested())
+            {
+                _thoughtDone = true; // the rested line is the thought of this sit
+                _thought = new ThoughtDef("rested", _rules.RestedText);
+                _thoughtShownAt = SecondsSat;
+                _raise(new ThoughtShown("rested", _rules.RestedText));
+            }
+        }
 
         // SB-28: one roll for a visitor, a few seconds in. Never more than one a sit.
         if (!_visitorRolled && SecondsSat >= _rules.Visitors.DelaySeconds)

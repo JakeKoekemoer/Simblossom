@@ -1,6 +1,7 @@
 using Simblossom.Contracts;
 using Simblossom.Domain.Bench;
 using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Player;
 using Simblossom.Domain.Rng;
 using Simblossom.Domain.State;
 
@@ -13,10 +14,19 @@ public sealed partial class GameSession
     public const string RecentThoughtsNote = "bench.recent";
 
     private BenchSession NewBenchSession(string benchId, string set, Pt anchor) =>
-        new(benchId, Content.Bench, () => PickThought(set), () => RollVisitor(benchId), Raise) { HasChimes = benchId == "cottage", AnchorX = anchor.X, AnchorY = anchor.Y };
+        new(benchId, Content.Bench, () => PickThought(set), () => RollVisitor(benchId), GrantRested, Raise) { HasChimes = benchId == "cottage", AnchorX = anchor.X, AnchorY = anchor.Y };
 
     /// <summary>"cottage", "garden" (any "garden:&lt;spot&gt;") or "village".</summary>
     private static string BenchKind(string benchId) => benchId.StartsWith("garden", StringComparison.Ordinal) ? "garden" : benchId;
+
+    private bool GrantRested()
+    {
+        if (!StaminaService.GrantRested(State.Player.Stamina, Content.Bench.RestedCharges)) return false;
+        Raise(new RestedGranted(Content.Bench.RestedCharges));
+        RaiseStamina();
+        Touch();
+        return true;
+    }
 
     private string? RollVisitor(string benchId) =>
         VisitorRoller.Roll(Content.Bench.Visitors, State.Date.Season, State.Level(Buildings.Farmhouse), BenchKind(benchId), State.Rng.Get(RngStreams.Bench))?.Id;

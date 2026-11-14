@@ -55,7 +55,7 @@ public sealed partial class GameSession
                     // One cost for the whole row: the first plot already paid the Lv2 price.
                     int extra = StaminaService.Cost(StaminaAction.WaterRow, State.Pace, Content, State.Tools.CanLevel)
                                 - StaminaService.Cost(StaminaAction.Water, State.Pace, Content, State.Tools.CanLevel);
-                    if (extra > 0) StaminaService.Spend(State.Player.Stamina, extra, Content);
+                    if (extra > 0) StaminaService.SpendRest(State.Player.Stamina, extra, Content);
                     RaiseStamina();
                 }
                 break;

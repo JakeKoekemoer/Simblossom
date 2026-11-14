@@ -62,6 +62,7 @@ public static class SnapshotBuilder
             Coins: state.Wallet.Coins,
             Stamina: state.Player.Stamina.Current,
             StaminaMax: state.Player.Stamina.Max,
+            RestedCharges: state.Player.Stamina.RestedCharges,
             SelectedTool: (Tool)state.Tools.Selected,
             ToolVerb: ToolVerb(state.Tools.Selected),
             SelectedSeed: seed,

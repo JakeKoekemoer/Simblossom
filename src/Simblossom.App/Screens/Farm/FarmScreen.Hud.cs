@@ -128,7 +128,7 @@ public sealed partial class FarmScreen
 
         _staminaLabel = Ui.Text("", 11, Fonts.NunitoBold, Palette.Page);
         _staminaBarHost = new Grid { VerticalOptions = LayoutOptions.Center };
-        Place(Ui.Pill("farm.hud.stamina", Row(6, _staminaLabel, _staminaBarHost), dark: true, height: 28), 578, 58, 144);
+        Place(Ui.Pill("farm.hud.stamina", Row(6, _staminaLabel, _staminaBarHost), dark: true, height: 28), 578, 58);
 
         // SB-21: the charm pill sits beside the stamina pill and opens the Charm sheet.
         _charmLabel = Ui.Text("", 11.5, Fonts.NunitoBold, Palette.Page);
@@ -259,7 +259,7 @@ public sealed partial class FarmScreen
         _weatherLabel.Text = $"{tomorrow.ToWords()} tomorrow";
         _taskLabel.Text = hud.TaskText;
         _coinsLabel.Text = hud.Coins.ToString("N0", CultureInfo.InvariantCulture);
-        _staminaLabel.Text = $"Stamina {hud.Stamina} / {hud.StaminaMax}";
+        _staminaLabel.Text = StaminaPresenter.Words(hud.Stamina, hud.StaminaMax, hud.RestedCharges);
         _charmLabel.Text = CharmPresenter.PillText(hud.Charm);
         _staminaBarHost.Children.Clear();
         _staminaBarHost.Children.Add(Ui.Bar(hud.StaminaMax == 0 ? 0 : hud.Stamina / (double)hud.StaminaMax, Palette.Sage, 36, 7));

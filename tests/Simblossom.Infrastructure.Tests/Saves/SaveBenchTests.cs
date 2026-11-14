@@ -35,3 +35,26 @@ public class SaveBenchTests
         Assert.False(loaded.Notes.ContainsKey("bench.recent"));
     }
 }
+
+public class SaveRestedTests
+{
+    [Fact]
+    public void TheRestedCharges_SurviveTheRoundTrip()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.State.Player.Stamina.RestedCharges = 2;
+        saves.Repository.Save(1, session.State);
+        Assert.Equal(2, saves.Repository.Load(1).State!.Player.Stamina.RestedCharges);
+    }
+
+    [Fact]
+    public void AnOlderSave_HasNone()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        var root = System.Text.Json.Nodes.JsonNode.Parse(SaveRepository.Serialize(session.State))!.AsObject();
+        root["player"]!.AsObject().Remove("restedCharges");
+        Assert.Equal(0, saves.Repository.Parse(root.ToJsonString()).Player.Stamina.RestedCharges);
+    }
+}

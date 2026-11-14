@@ -36,6 +36,14 @@ public sealed class Stamina
     /// <summary>Thousandths of a point carried over between bench ticks, so slow frames lose nothing.</summary>
     public int RefillRemainderMs { get; set; }
 
+    /// <summary>SB-29: how many of the next tool actions that would cost stamina cost nothing (0 to 3). Earned by sitting on after the bar is full; cleared by sleep.</summary>
+    public int RestedCharges { get; set; }
+
+    /// <summary>Was the last <see cref="StaminaService.Spend"/> free (a free action, or paid for with a rested charge)? Lets a two-part action (the row of three) charge once.</summary>
+    public bool LastSpendWasFree { get; private set; }
+
+    internal void NoteSpend(bool free) => LastSpendWasFree = free;
+
     public bool IsFull => Current >= Max;
 
     public bool IsWornOut => Current <= 0;
@@ -74,7 +82,19 @@ public static class StaminaService
     /// </summary>
     public static ActionResult Spend(Stamina stamina, int cost, GameContent content)
     {
-        if (cost <= 0) return ActionResult.Done;
+        if (cost <= 0)
+        {
+            stamina.NoteSpend(true);
+            return ActionResult.Done;
+        }
+        if (stamina.RestedCharges > 0)
+        {
+            // Rested: the action is free, and uses up one charge instead.
+            stamina.RestedCharges--;
+            stamina.NoteSpend(true);
+            return ActionResult.Done;
+        }
+        stamina.NoteSpend(false);
         if (stamina.IsWornOut) return ActionResult.Refused(content.Stamina.WornOutMessage);
 
         stamina.Current = Math.Max(0, stamina.Current - cost);
@@ -83,7 +103,19 @@ public static class StaminaService
 
     /// <summary>Can the action be started at all?</summary>
     public static ActionResult Check(Stamina stamina, GameContent content) =>
-        stamina.IsWornOut ? ActionResult.Refused(content.Stamina.WornOutMessage) : ActionResult.Done;
+        stamina.IsWornOut && stamina.RestedCharges <= 0 ? ActionResult.Refused(content.Stamina.WornOutMessage) : ActionResult.Done;
+
+    /// <summary>The second part of an action that already paid its first part (watering a row): free when the first part was.</summary>
+    public static ActionResult SpendRest(Stamina stamina, int extra, GameContent content) =>
+        stamina.LastSpendWasFree ? ActionResult.Done : Spend(stamina, extra, content);
+
+    /// <summary>SB-29: sets the buff. Refused while one is active, so it can never stack or be refreshed.</summary>
+    public static bool GrantRested(Stamina stamina, int charges)
+    {
+        if (stamina.RestedCharges > 0 || charges <= 0) return false;
+        stamina.RestedCharges = charges;
+        return true;
+    }
 
     /// <summary>
     /// Sitting on the bench: 15 points a second. The elapsed time comes from the App's animation clock; the game
@@ -111,6 +143,7 @@ public static class StaminaService
     {
         stamina.Current = stamina.Max;
         stamina.RefillRemainderMs = 0;
+        stamina.RestedCharges = 0;
     }
 
     /// <summary>A farmhouse upgrade raises the maximum; the bar keeps what it had.</summary>
@@ -121,5 +154,5 @@ public static class StaminaService
     }
 
     /// <summary>"Stamina 64 / 100": always numbers and words, never colour alone.</summary>
-    public static string Words(Stamina stamina) => $"Stamina {stamina.Current} / {stamina.Max}";
+    public static string Words(Stamina stamina) => $"Stamina {stamina.Current} / {stamina.Max}" + (stamina.RestedCharges > 0 ? $" · Rested ×{stamina.RestedCharges}" : "");
 }

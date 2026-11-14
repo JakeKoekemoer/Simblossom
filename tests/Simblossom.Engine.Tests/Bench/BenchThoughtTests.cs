@@ -44,7 +44,8 @@ public class BenchThoughtTests
     {
         var w = Seated();
         Sit(w, 40f);
-        Assert.Single(w.Farm.Events.OfType<ThoughtShown>());
+        // SB-29 adds the one-off "You feel properly rested." once the bar has been full for a while; the ordinary thought is still one.
+        Assert.Single(w.Farm.Events.OfType<ThoughtShown>(), t => t.Id != "rested");
     }
 
     [Fact]

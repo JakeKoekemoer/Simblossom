@@ -114,3 +114,14 @@ public class BenchPresenterTests
     public void TheRestBarSaysRestingThenRested() =>
         Assert.Equal(("Resting", "Rested"), (BenchPresenter.RestWords(false), BenchPresenter.RestWords(true)));
 }
+
+public class StaminaPresenterTests
+{
+    [Fact]
+    public void ThePillSaysRestedWithTheChargesLeft()
+    {
+        Assert.Equal("Stamina 64 / 100", StaminaPresenter.Words(64, 100, 0));
+        Assert.Equal("Stamina 100 / 100 · Rested ×3", StaminaPresenter.Words(100, 100, 3));
+        Assert.Equal("Stamina 100 / 100 · Rested ×1", StaminaPresenter.Words(100, 100, 1));
+    }
+}

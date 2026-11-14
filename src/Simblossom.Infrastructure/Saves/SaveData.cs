@@ -63,6 +63,8 @@ public sealed class PlayerData
     public LookData Look { get; set; } = new();
     public int Stamina { get; set; }
     public int StaminaMax { get; set; }
+    /// <summary>SB-29: the rested charges left (0 to 3). Missing in older saves: none.</summary>
+    public int RestedCharges { get; set; }
     public float X { get; set; }
     public float Y { get; set; }
 }

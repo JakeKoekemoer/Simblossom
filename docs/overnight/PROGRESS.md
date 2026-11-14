@@ -193,8 +193,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.4a | Bench: sitting view (SB-25) | done | 40d9a8d | 1638 | HUD fade, camera ease to look-at, rest bar, Get up, vignette; a full bar no longer stands up; emulator look in 14.4f |
 | 14.4b | Bench: farmer thoughts (SB-27) | done | ffe9041 | 1668 | 93 lines in bench-thoughts.json, ThoughtSelector, validator, thought card; emulator look in 14.4f |
 | 14.4c | Bench: musical chimes (SB-26) | done | 05420be | 1684 | ChimeScale, echo, TapChime, bell-flower art (3 frames), note glyph; emulator look in 14.4f |
-| 14.4d | Bench: small visitors (SB-28) | done | (next commit) | 1711 | VisitorRoller, almanac note, VisitorMotion, 8 SVGs, Journal Visitors tab, Debug visitor command; emulator look in 14.4f |
-| 14.4e | Bench: rested buff (SB-29) | | | | |
+| 14.4d | Bench: small visitors (SB-28) | done | 576028f | 1711 | VisitorRoller, almanac note, VisitorMotion, 8 SVGs, Journal Visitors tab, Debug visitor command; emulator look in 14.4f |
+| 14.4e | Bench: rested buff (SB-29) | done | (next commit) | 1731 | RestedCharges, StaminaPresenter, save, grant at 10 s; emulator look in 14.4f |
 | 14.4f | Bench: audio, parity, sweep, docs (SB-30) | | | | |
 
 ## Unfinished

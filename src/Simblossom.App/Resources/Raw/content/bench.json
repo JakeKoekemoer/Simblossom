@@ -5,6 +5,9 @@
   "thoughtDelaySeconds": 2,
   "thoughtShowSeconds": 6,
   "thoughtsRemembered": 5,
+  "restedAfterSeconds": 10,
+  "restedCharges": 3,
+  "restedText": "You feel properly rested.",
   "visitors": {
     "delaySeconds": 4,
     "chancePercent": 40,

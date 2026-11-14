@@ -17,7 +17,8 @@ public sealed record HudSnapshot(
     int SelectedSeedCount,
     PaceSetting Pace,
     string TaskText,
-    CharmSnapshot Charm);
+    CharmSnapshot Charm,
+    int RestedCharges = 0);
 
 public enum PlotStatus
 {

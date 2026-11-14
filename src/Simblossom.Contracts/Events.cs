@@ -25,6 +25,9 @@ public sealed record VisitorArrived(string Id) : IGameEvent;
 public sealed record VisitorReacted(string Id, bool First) : IGameEvent;
 public sealed record VisitorLeft(string Id) : IGameEvent;
 
+/// <summary>SB-29: the bench has rested the farmer: the next few tool actions cost no stamina.</summary>
+public sealed record RestedGranted(int Charges) : IGameEvent;
+
 /// <summary>SB-26: a chime was struck (0 to 4 flowers, 5 to 7 tubes). The App plays the note and bends the flower.</summary>
 public sealed record ChimeTapped(int Index) : IGameEvent;
 

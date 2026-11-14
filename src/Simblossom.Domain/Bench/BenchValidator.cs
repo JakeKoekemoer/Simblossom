@@ -13,6 +13,7 @@ public static class BenchValidator
         if (b.Camera.Zoom <= 0 || b.Camera.Zoom > 3) errors.Add($"{file}: camera.zoom must be above 0 and at most 3.");
         if (b.Camera.EaseSeconds < 0 || b.Camera.EaseSeconds > 5) errors.Add($"{file}: camera.easeSeconds must be 0 to 5.");
         if (b.HudFadeSeconds < 0 || b.HudFadeSeconds > 5) errors.Add($"{file}: hudFadeSeconds must be 0 to 5.");
+        if (b.RestedAfterSeconds <= 0 || b.RestedCharges < 1 || string.IsNullOrWhiteSpace(b.RestedText)) errors.Add($"{file}: the rested numbers (restedAfterSeconds, restedCharges, restedText) are not sensible.");
         var c = b.Chimes;
         if (c.Flowers != 5 || c.Tubes != 3) errors.Add($"{file}: chimes needs five flowers and three tubes.");
         if (c.EchoDelaySeconds <= 0 || c.EchoMinNotes < 1 || c.EchoBuffer < c.EchoMinNotes) errors.Add($"{file}: chimes echo numbers are not sensible.");
