@@ -26,7 +26,9 @@ public static class CharmReader
         var lotBuildings = state.Notes.Where(n => n.Key.StartsWith("lot.", StringComparison.Ordinal)).Select(n => n.Value).ToList();
         bool blossom = lotBuildings.Contains("orchard") && state.Date.Season == Domain.Calendar.Season.Spring;
 
-        return new CharmInput(overgrown, debris, 0, state.BuildingLevels, fences, lotBuildings, flowers, blossom, 0, 0);
+        int clutter = layout is null ? 0 : ClutterField.Present(layout, state).Sum(s => content.Clutter.Kinds.TryGetValue(s.Kind, out var k) ? k.Penalty : 0);
+
+        return new CharmInput(overgrown, debris, clutter, state.BuildingLevels, fences, lotBuildings, flowers, blossom, 0, 0);
     }
 
     public static CharmSnapshot ToSnapshot(CharmResult r) =>

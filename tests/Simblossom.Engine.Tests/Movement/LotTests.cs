@@ -194,6 +194,7 @@ public class LotTests
         var a1 = WalkingFarm.Layout.FindPlot("A1")!;
         var nearest = WalkingFarm.Layout.Lots.OrderBy(l => Math.Pow(l.Centre.X - a1.X, 2) + Math.Pow(l.Centre.Y - a1.Y, 2)).First();
         w.Farm.State.Flags["lot.owned." + nearest.Key] = 1;
+        foreach (var clutter in WalkingFarm.Layout.ClutterSpots.Where(c => c.Lot == nearest.Key)) w.Farm.State.ClearedClutter.Add(clutter.Id);
         w.Farm.Do(new BuildOnLot(nearest.Key, "hives"));
 
         Assert.Equal(1, w.Farm.State.Flags[AnimalService.Hives]);

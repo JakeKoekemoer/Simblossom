@@ -1,0 +1,42 @@
+# SB-18 and later charm UI checks: the starting clutter stands on the farm, can be tapped, shows its card, and clearing it works.
+#   .\scripts\ui\checks\P14-charm.ps1
+. "$PSScriptRoot\Common.ps1"
+
+function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
+function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
+function Wait-Until([scriptblock]$Condition, [int]$Seconds = 14) {
+    $deadline = (Get-Date).AddSeconds($Seconds)
+    while ((Get-Date) -lt $deadline) { if (& $Condition) { return $true }; Start-Sleep -Milliseconds 600 }
+    return $false
+}
+
+Restart-App
+Send-Debug 'deleteslots' 1500
+Send-Debug 'newfarm 2026 1' 5000
+Send-Debug 'date 2' 400
+Check 'start: the farm is open' ((Get-Map).Screen -eq 'farm')
+
+# 1. Clutter stands on the meadow. Look at the rubbish pile at the west edge.
+Send-Debug 'look 60 200' 1200
+Shot 'P14-charm-01-clutter-seen'
+$id = 'farm.world.clutter:yard3'
+Check 'clutter: the rubbish pile is a tap target' (Has $id)
+
+# 2. Tap it: the farmer walks there and its card opens, in words.
+[void](Tap-Id $id 400)
+$opened = Wait-Until { Has 'farm.clutter.clear' } 20
+Check 'clutter: tapping it opens its card with a Clear button' $opened
+$title = Label-Of 'farm.card.title'
+Check 'clutter: the card names it and the stamina cost' ($title -like 'Rubbish pile*stamina*') $title
+Shot 'P14-charm-02-clutter-card'
+
+# 3. Clear it: it goes, and the stamina drops.
+$before = Label-Of 'farm.hud.stamina'
+[void](Tap-Id 'farm.clutter.clear' 1500)
+$gone = Wait-Until { -not (Has $id) } 8
+Check 'clutter: clearing it removes it from the farm' $gone
+$after = Label-Of 'farm.hud.stamina'
+Check 'clutter: clearing it costs stamina' ($before -ne $after) "$before -> $after"
+Shot 'P14-charm-03-clutter-cleared'
+
+Finish-Checks 'P14-charm'

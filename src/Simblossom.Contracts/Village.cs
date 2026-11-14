@@ -148,6 +148,13 @@ public sealed record ClearDebris(string SpotId) : ICommand;
 
 public sealed record DebrisCleared(string SpotId) : IGameEvent;
 
+// Clutter (SB-18)
+
+/// <summary>Clear a piece of starting clutter (walks there first). It never grows back.</summary>
+public sealed record ClearClutter(string SpotId) : ICommand;
+
+public sealed record ClutterCleared(string SpotId, string Kind) : IGameEvent;
+
 // Lots, land and the farm's animals (Phase 8)
 
 public sealed record BuyLand(string LotKey) : ICommand;

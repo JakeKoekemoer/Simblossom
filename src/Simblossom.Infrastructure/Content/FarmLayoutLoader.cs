@@ -19,7 +19,7 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source) };
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
@@ -39,6 +39,21 @@ public static class FarmLayoutLoader
             string kind = Str(s, "kind");
             if (kind is not ("rock" or "stump" or "mushrooms")) throw new InvalidOperationException($"debris spot kind '{kind}' must be rock, stump or mushrooms.");
             spots.Add(new DebrisSpot(Str(s, "id"), kind, (float)s.GetProperty("x").GetDouble(), (float)s.GetProperty("y").GetDouble()));
+        }
+        return spots;
+    }
+
+    /// <summary>The starting clutter spots (content/farm-clutter.json "spots"). The file is optional: without it the farm starts tidy.</summary>
+    private static List<ClutterSpot> ReadClutter(IContentSource source)
+    {
+        using var stream = source.Open("farm-clutter.json");
+        if (stream is null) return [];
+        using var doc = JsonDocument.Parse(stream, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        var spots = new List<ClutterSpot>();
+        foreach (var s in doc.RootElement.GetProperty("spots").EnumerateArray())
+        {
+            string? lot = s.TryGetProperty("lot", out var l) ? l.GetString() : null;
+            spots.Add(new ClutterSpot(Str(s, "id"), Str(s, "kind"), (float)s.GetProperty("x").GetDouble(), (float)s.GetProperty("y").GetDouble(), lot));
         }
         return spots;
     }

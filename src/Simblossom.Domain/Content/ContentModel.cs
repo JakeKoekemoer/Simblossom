@@ -140,6 +140,7 @@ public sealed record StaminaRules(
     int WaterRowCanLevel3,
     int ClearWeeds,
     int ClearDebris,
+    int ClearClutter,
     int Plant,
     int Harvest,
     int DigUp,
@@ -277,6 +278,8 @@ public sealed record GameContent
     public Domain.Story.StoryContent Story { get; init; } = Domain.Story.StoryContent.Empty;
     /// <summary>The farm charm numbers (content/charm.json).</summary>
     public Domain.Charm.CharmRules Charm { get; init; } = Domain.Charm.CharmRules.Empty;
+    /// <summary>The clutter kinds (content/farm-clutter.json).</summary>
+    public Domain.Charm.ClutterRules Clutter { get; init; } = Domain.Charm.ClutterRules.Empty;
     /// <summary>The tutorial cards and How to play topics (content/tips.json).</summary>
     public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
     /// <summary>The guided walkthrough for a new farm (content/tutorial.json).</summary>

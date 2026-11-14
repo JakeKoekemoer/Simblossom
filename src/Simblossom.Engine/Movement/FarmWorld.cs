@@ -70,6 +70,9 @@ public sealed class FarmWorld
         foreach (var spot in Layout.Debris)
             if (!state.ClearedDebris.Contains(spot.Id)) grid.BlockEllipse(spot.X, spot.Y, 10, 6);
 
+        foreach (var spot in ClutterField.Present(Layout, state))
+            grid.BlockEllipse(spot.X, spot.Y, 10, 6);
+
         // Things built on lots (a hutch, a shed, a stand…) block the ground under them.
         foreach (var lot in Layout.Lots)
         {
@@ -178,6 +181,11 @@ public sealed class FarmWorld
             {
                 var spot = Layout.Debris.FirstOrDefault(d => d.Id == target.Key);
                 return spot is null || state.ClearedDebris.Contains(spot.Id) ? null : new Vector2(spot.X, spot.Y + 14);
+            }
+            case TargetId.Clutter:
+            {
+                var spot = Layout.ClutterSpots.FirstOrDefault(c => c.Id == target.Key);
+                return spot is null || !ClutterField.IsPresent(spot, state) ? null : new Vector2(spot.X, spot.Y + 14);
             }
             case TargetId.OrderBox:
                 return new Vector2(Layout.OrderBox.X, Layout.OrderBox.Y + 12);

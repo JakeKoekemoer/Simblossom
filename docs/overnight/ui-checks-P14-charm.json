@@ -1,0 +1,32 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: the rubbish pile is a tap target",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: tapping it opens its card with a Clear button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: the card names it and the stamina cost",
+        "status":  "pass",
+        "detail":  "Rubbish pile · Clear it (2 stamina)"
+    },
+    {
+        "check":  "clutter: clearing it removes it from the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: clearing it costs stamina",
+        "status":  "pass",
+        "detail":  "Stamina 100 / 100 -\u003e Stamina 98 / 100"
+    }
+]

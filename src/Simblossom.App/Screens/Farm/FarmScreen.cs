@@ -89,6 +89,14 @@ public sealed partial class FarmScreen : Grid
             case DugUp dug:
                 PuffAt(dug.PlotId, EffectKind.DirtPuff);
                 break;
+            case ClutterCleared tidied:
+                if (_game.Layout.ClutterSpots.FirstOrDefault(c => c.Id == tidied.SpotId) is { } gone) _effects.Add(EffectKind.DirtPuff, gone.X, gone.Y);
+                break;
+            case CharmChanged charm:
+                ShowToast(charm.Improved
+                    ? $"Your farm looks {charm.NewLabel} now, up from {charm.OldLabel}."
+                    : $"Your farm looks {charm.NewLabel} now, down from {charm.OldLabel}.");
+                break;
             case Watered watered:
                 PuffAt(watered.PlotId, EffectKind.WaterSparkle);
                 break;

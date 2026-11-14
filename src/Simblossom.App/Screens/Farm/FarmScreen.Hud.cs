@@ -483,6 +483,10 @@ public sealed partial class FarmScreen
             case TargetId.Debris:
                 ShowDebrisCard(target.Key);
                 break;
+
+            case TargetId.Clutter:
+                ShowClutterCard(target.Key);
+                break;
         }
     }
 
@@ -497,6 +501,21 @@ public sealed partial class FarmScreen
             ("farm.card.clear", picking ? "Pick them" : "Clear it", ButtonKind.Main, () =>
             {
                 Do(new ClearDebris(spotId));
+                CloseCards();
+            }));
+    }
+
+    private void ShowClutterCard(string spotId)
+    {
+        var spot = _game.Layout.ClutterSpots.FirstOrDefault(c => c.Id == spotId);
+        if (spot is null || _session is null || !Simblossom.Engine.ClutterField.IsPresent(spot, _session.State)) return;
+        if (!_game.Content.Clutter.Kinds.TryGetValue(spot.Kind, out var kind)) return;
+
+        int cost = Simblossom.Domain.Player.StaminaService.Cost(Simblossom.Domain.Player.StaminaAction.ClearClutter, _session.State.Pace, _game.Content);
+        ShowCard("clutter", $"{kind.Name} · Clear it ({cost} stamina)", kind.Text,
+            ("farm.clutter.clear", "Clear", ButtonKind.Main, () =>
+            {
+                Do(new ClearClutter(spotId));
                 CloseCards();
             }));
     }

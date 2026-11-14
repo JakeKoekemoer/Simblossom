@@ -46,6 +46,7 @@ public static class ContentLoader
         var tips = Read(source, "tips.json", ContentJson.Default.TipsFile, problems);
         var tutorial = Read(source, "tutorial.json", ContentJson.Default.TutorialFileDef, problems);
         var charm = Read(source, "charm.json", ContentJson.Default.CharmRules, problems);
+        var clutter = Read(source, "farm-clutter.json", ContentJson.Default.ClutterFile, problems);
 
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
@@ -64,6 +65,7 @@ public static class ContentLoader
         Require(tips?.Tips, "tips.json", "tips", problems);
         Require(tutorial?.Steps, "tutorial.json", "steps", problems);
         Require(charm?.Labels, "charm.json", "labels", problems);
+        Require(clutter?.Kinds, "farm-clutter.json", "kinds", problems);
         Require(charm?.Buildings, "charm.json", "buildings", problems);
         Require(charm?.LotBuildings, "charm.json", "lotBuildings", problems);
         if (farming is not null)
@@ -106,6 +108,7 @@ public static class ContentLoader
             Tips = tips!.Tips!,
             Tutorial = new Domain.Tips.TutorialDef(tutorial!.Steps, tutorial.CompletesTips ?? []),
             Charm = charm!,
+            Clutter = new Domain.Charm.ClutterRules(clutter!.Kinds ?? new Dictionary<string, Domain.Charm.ClutterKindDef>()),
         };
 
         problems.AddRange(ContentValidator.Validate(content));
@@ -208,6 +211,9 @@ public sealed record ScenesFile(IReadOnlyList<Domain.Story.SceneDef>? Scenes);
 
 public sealed record SlipsFile(IReadOnlyList<Domain.Story.SlipDef>? Slips);
 
+/// <summary>The kinds of clutter; the spots in the same file are read by the farm layout loader.</summary>
+public sealed record ClutterFile(IReadOnlyDictionary<string, Domain.Charm.ClutterKindDef>? Kinds);
+
 public sealed record TipsFile(IReadOnlyList<Domain.Tips.TipDef>? Tips);
 
 /// <summary>The walkthrough file; its steps are nullable so a missing list is reported by name.</summary>
@@ -236,4 +242,5 @@ public sealed record TutorialFileDef(IReadOnlyList<Domain.Tips.TutorialStepDef>?
 [JsonSerializable(typeof(TipsFile))]
 [JsonSerializable(typeof(TutorialFileDef))]
 [JsonSerializable(typeof(Domain.Charm.CharmRules))]
+[JsonSerializable(typeof(ClutterFile))]
 internal sealed partial class ContentJson : JsonSerializerContext;

@@ -29,6 +29,7 @@ public sealed partial class GameSession
 
         State.Wallet.Coins -= lot.Price;
         State.Flags[$"lot.owned.{lotKey}"] = 1;
+        World!.Rebuild(State); // the clutter that came with the land now blocks and counts
         Raise(new CoinsChanged(State.Wallet.Coins));
         RequestAutosave("land");
         return new CommandResult(true, Note: $"{lot.Name} is yours. It's an empty lot you can build on.");
@@ -42,6 +43,7 @@ public sealed partial class GameSession
         if (layout is null || lot is null || item is null) return CommandResult.Refused("That can't be built here.");
         if (lot.IsParcel && State.Flags.GetValueOrDefault($"lot.owned.{lotKey}") == 0) return CommandResult.Refused("You don't own this land yet.");
         if (State.Fields.ContainsKey(lotKey) || BuiltOn(lotKey) is not null) return CommandResult.Refused("There is already something here. One building per lot.");
+        if (ClutterField.OnLot(layout, State, lotKey) > 0) return CommandResult.Refused("There is still clutter on this lot. Clear it first.");
         if (itemKey == "farmland" && !layout.Fields.ContainsKey(lotKey)) return CommandResult.Refused("There is no room for plots on this lot.");
         if (itemKey == "stand" && State.Flags.GetValueOrDefault(AnimalService.StandBuilt) != 0) return CommandResult.Refused("One farm stand is plenty.");
         if (State.Wallet.Coins < item.Cost) return CommandResult.Refused($"You need {item.Cost - State.Wallet.Coins} more coins.");

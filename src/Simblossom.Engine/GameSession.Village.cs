@@ -39,6 +39,7 @@ public sealed partial class GameSession
         Craft c => DoCraft(c.RecipeId),
         FeedCompostBay => DoFeedBay(),
         ClearDebris c => DoClearDebris(c.SpotId),
+        ClearClutter c => DoClearClutter(c.SpotId),
         BuyLand c => DoBuyLand(c.LotKey),
         BuildOnLot c => DoBuildOnLot(c.LotKey, c.ItemKey),
         ClearLot c => DoClearLot(c.LotKey),

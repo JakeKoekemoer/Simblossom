@@ -12,6 +12,8 @@ public enum StaminaAction
     ClearWeeds,
     /// <summary>A rock, a stump or a hedge bush.</summary>
     ClearDebris,
+    /// <summary>A piece of starting clutter (SB-18).</summary>
+    ClearClutter,
     Plant,
     Harvest,
     DigUp,
@@ -56,6 +58,7 @@ public static class StaminaService
             StaminaAction.WaterRow => s.WaterRowCanLevel3,
             StaminaAction.ClearWeeds => s.ClearWeeds,
             StaminaAction.ClearDebris => s.ClearDebris,
+            StaminaAction.ClearClutter => s.ClearClutter,
             StaminaAction.Plant => s.Plant,
             StaminaAction.Harvest => s.Harvest,
             StaminaAction.DigUp => s.DigUp,

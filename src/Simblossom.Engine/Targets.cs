@@ -84,6 +84,9 @@ public static class TargetBuilder
             targets.Add(WorldTarget.Rect(new TargetId(TargetId.Debris, spot.Id), Around(spot.X, spot.Y - 8, PropSize + 12, PropSize + 6), Domain.Construction.DebrisService.Name(spot.Kind)));
         }
 
+        foreach (var spot in ClutterField.Present(layout, state).OrderBy(c => c.Y).Where(_ => !practice))
+            targets.Add(WorldTarget.Rect(new TargetId(TargetId.Clutter, spot.Id), Around(spot.X, spot.Y - 8, PropSize + 12, PropSize + 6), "Clutter"));
+
         targets.Add(WorldTarget.Rect(new TargetId(TargetId.Bench), Around(layout.Bench.X, layout.Bench.Y - 6, PropSize + 8, PropSize), "Bench"));
         targets.Add(WorldTarget.Rect(new TargetId(TargetId.OrderBox), Around(layout.OrderBox.X, layout.OrderBox.Y - 12, PropSize, PropSize + 8), "Order box"));
 

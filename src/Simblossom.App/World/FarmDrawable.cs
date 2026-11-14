@@ -20,6 +20,7 @@ public sealed class FarmDrawable : IDrawable
     public const float FarmerScale = 0.5f;
     public const float BenchScale = 0.62f;
     public const float DebrisScale = 0.62f;
+    public const float ClutterScale = 0.62f;
     private const float CullMargin = 64f;
     private const int MaxSprites = 256;
 
@@ -174,6 +175,11 @@ public sealed class FarmDrawable : IDrawable
         {
             if (state.ClearedDebris.Contains(spot.Id) || !cull.Contains(spot.X, spot.Y)) continue;
             Add(SpriteKind.Prop, spot.Kind switch { "rock" => "props/rock", "stump" => "props/stump", _ => "props/mushrooms" }, spot.X, spot.Y, DebrisScale, spot.Y);
+        }
+        foreach (var spot in Simblossom.Engine.ClutterField.Present(Layout, state))
+        {
+            if (!cull.Contains(spot.X, spot.Y)) continue;
+            Add(SpriteKind.Prop, "props/clutter_" + spot.Kind, spot.X, spot.Y, ClutterScale, spot.Y);
         }
         if (BuiltObjects is not null)
         {

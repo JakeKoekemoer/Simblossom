@@ -250,7 +250,7 @@ public sealed class ScreenHost : Grid
         var sound = e switch
         {
             Simblossom.Contracts.Planted => Simblossom.Audio.Sound.PlopIn,
-            Simblossom.Contracts.PlotCleared or Simblossom.Contracts.Composted or Simblossom.Contracts.DebrisCleared => Simblossom.Audio.Sound.DirtPuff,
+            Simblossom.Contracts.PlotCleared or Simblossom.Contracts.Composted or Simblossom.Contracts.DebrisCleared or Simblossom.Contracts.ClutterCleared => Simblossom.Audio.Sound.DirtPuff,
             Simblossom.Contracts.Watered => Simblossom.Audio.Sound.Watering,
             Simblossom.Contracts.Harvested => Simblossom.Audio.Sound.HarvestPick,
             Simblossom.Contracts.DugUp => Simblossom.Audio.Sound.PlopOut,

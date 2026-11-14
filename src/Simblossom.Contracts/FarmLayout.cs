@@ -45,6 +45,9 @@ public sealed record BuildingLayout(string Id, string Name, Box HitBox, Pt Origi
 public sealed record BuildItemLayout(string Key, string Name, string Effect, int Cost, float W, float H, float AnchorX, float AnchorY, string? Asset);
 
 /// <summary>Something that blocks walking: an ellipse (circle) or a rectangle, in world units.</summary>
+/// <summary>One piece of starting clutter (content/farm-clutter.json). A spot with a <see cref="Lot"/> belongs to that purchasable parcel.</summary>
+public sealed record ClutterSpot(string Id, string Kind, float X, float Y, string? Lot = null);
+
 /// <summary>A rock, stump or mushroom patch on the meadow (content/farm-debris.json).</summary>
 public sealed record DebrisSpot(string Id, string Kind, float X, float Y);
 
@@ -68,11 +71,14 @@ public sealed record FarmLayout(
     Pt Spawn,
     Pt Bench,
     Pt OrderBox,
-    IReadOnlyList<DebrisSpot>? DebrisSpots = null)
+    IReadOnlyList<DebrisSpot>? DebrisSpots = null,
+    IReadOnlyList<ClutterSpot>? ClutterSpotList = null)
 {
     public const string HomeField = "field";
 
     public IReadOnlyList<DebrisSpot> Debris => DebrisSpots ?? [];
+
+    public IReadOnlyList<ClutterSpot> ClutterSpots => ClutterSpotList ?? [];
 
     /// <summary>Half the size of a plot's tap diamond (SPEC §3.5).</summary>
     public const float PlotHalfWidth = 18.4f, PlotHalfHeight = 9.2f;

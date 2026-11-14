@@ -25,9 +25,28 @@ public static class ContentValidator
         ValidateBuildings(content, errors);
         ValidateRecipes(content, errors);
         ValidateCharm(content, errors);
+        ValidateClutter(content, errors);
         errors.AddRange(Story.StoryValidator.Validate(content));
 
         return errors;
+    }
+
+    private static void ValidateClutter(GameContent content, List<string> errors)
+    {
+        foreach (var (id, k) in content.Clutter.Kinds)
+        {
+            string where = $"farm-clutter.json: kind '{id}'";
+            if (string.IsNullOrWhiteSpace(k.Name) || string.IsNullOrWhiteSpace(k.Text)) errors.Add($"{where}: name and text must not be empty.");
+            if (k.Penalty >= 0) errors.Add($"{where}: penalty must be below zero.");
+            if (k.Tool is not ("hand" or "hoe")) errors.Add($"{where}: tool '{k.Tool}' must be hand or hoe.");
+            if (k.Coins < 0) errors.Add($"{where}: coins must be zero or above.");
+            if (string.IsNullOrWhiteSpace(k.Asset)) errors.Add($"{where}: asset must name a prop.");
+            foreach (var r in k.Items)
+            {
+                if (!content.Items.ContainsKey(r.Item)) errors.Add($"{where}: reward item '{r.Item}' is not in items.json.");
+                if (r.Min < 1 || r.Max < r.Min) errors.Add($"{where}: reward '{r.Item}' needs 1 <= min <= max.");
+            }
+        }
     }
 
     private static void ValidateCharm(GameContent content, List<string> errors)

@@ -7,6 +7,7 @@
   "waterRowCanLevel3": 2,
   "clearWeeds": 4,
   "clearDebris": 6,
+  "clearClutter": 3,
   "plant": 1,
   "harvest": 1,
   "digUp": 1,

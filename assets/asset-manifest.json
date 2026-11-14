@@ -2601,6 +2601,54 @@
    "blob": "8fe09150383ca37cddff5fc09970615a",
    "present": true,
    "sha256": "cd057f90ba91eb215bbd183f946644dff4916be11d85364597a6f7cc1a4380de"
+  },
+  {
+   "key": "props/clutter_rubbish",
+   "file": "assets/props/clutter_rubbish.svg",
+   "blob": "200e7d3e9b0d691894c9bb497c227950",
+   "present": true,
+   "sha256": "06c7dc06d05298684405ced88bfc0cec9dbcd3151cef5e4bb39c6ce25dcba48b",
+   "source": "authored for SB-18 (14 Nov 2026)"
+  },
+  {
+   "key": "props/clutter_crate",
+   "file": "assets/props/clutter_crate.svg",
+   "blob": "412a90bcd22fc0c8399672fe427bfa59",
+   "present": true,
+   "sha256": "8b95b806b9632878b51fe676db49dde11e8d460594665a05135691167d8012b6",
+   "source": "authored for SB-18 (14 Nov 2026)"
+  },
+  {
+   "key": "props/clutter_tyre",
+   "file": "assets/props/clutter_tyre.svg",
+   "blob": "3caa8a097a519c9cc081aaabae3fba51",
+   "present": true,
+   "sha256": "e4a259d06bc6e4991b1f1267e4b2b0d92060784fe8a795ff692bf6b6cb9eb993",
+   "source": "authored for SB-18 (14 Nov 2026)"
+  },
+  {
+   "key": "props/clutter_bathtub",
+   "file": "assets/props/clutter_bathtub.svg",
+   "blob": "4e4ef0441a9608dc2a077e0a7b992d84",
+   "present": true,
+   "sha256": "01a26463ab53bb6497a74ec4cd0bceddd3d025f61dd95bd1614727dedc80ff21",
+   "source": "authored for SB-18 (14 Nov 2026)"
+  },
+  {
+   "key": "props/clutter_branch",
+   "file": "assets/props/clutter_branch.svg",
+   "blob": "f1a75430ceecf2f677fe9f81b27d0a94",
+   "present": true,
+   "sha256": "1ae6600e94b0af73120152858d239171946e25b55c7c3dc55b9ebc058fef35d3",
+   "source": "authored for SB-18 (14 Nov 2026)"
+  },
+  {
+   "key": "props/clutter_bramble",
+   "file": "assets/props/clutter_bramble.svg",
+   "blob": "31b3945899917a3070dfc9c35899110f",
+   "present": true,
+   "sha256": "4a212f0fba9292c53d3094e7e88ae33374fc3ca4975c69dd6007d2e104ad4c9f",
+   "source": "authored for SB-18 (14 Nov 2026)"
   }
  ]
 }

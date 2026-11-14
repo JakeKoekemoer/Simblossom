@@ -17,14 +17,14 @@ public class CharmEngineTests
     }
 
     [Fact]
-    public void ANewFarm_StartsWithSixteenOvergrownPlotsAndEightDebrisSpots()
+    public void ANewFarm_StartsAtMinusOneHundred_SixteenPlotsEightDebrisSpotsTwelveClutterSpots()
     {
         var farm = NewFarmWithWorld();
         var charm = farm.Session.Charm;
         Assert.Equal(-16, charm.Lines.Single(l => l.Name == "Overgrown plots").Value);
-        Assert.Equal(-16, charm.Lines.Single(l => l.Name == "Clutter").Value);
-        Assert.Equal(-32, charm.Score);
-        Assert.Equal("Untidy", charm.Label);
+        Assert.Equal(-16 - 68, charm.Lines.Single(l => l.Name == "Clutter").Value); // 8 debris spots at -2, 12 clutter spots at -68
+        Assert.Equal(-100, charm.Score);
+        Assert.Equal("Neglected", charm.Label);
     }
 
     [Fact]
@@ -33,8 +33,8 @@ public class CharmEngineTests
         var farm = NewFarmWithWorld();
         var hud = farm.Session.Snapshot.Hud.Charm;
         Assert.Equal(farm.Session.Charm.Score, hud.Score);
-        Assert.Equal("Untidy", hud.Label);
-        Assert.Equal(-6, hud.Percent);
+        Assert.Equal("Neglected", hud.Label);
+        Assert.Equal(-20, hud.Percent);
         Assert.Equal(7, hud.Lines.Count);
         Assert.Equal(farm.Session.Charm.ToNext, hud.ToNext);
     }
@@ -79,11 +79,12 @@ public class CharmEngineTests
     {
         var farm = NewFarmWithWorld();
         _ = farm.Session.Snapshot; // the label so far is known
-        farm.State.BuildingLevels["cottage"] = 8; // +21: Untidy to Plain
+        farm.State.BuildingLevels["cottage"] = 8; // +21: Neglected (-100) to Neglected (-79)? no: -79 is Untidy
+        farm.State.BuildingLevels["shed"] = 8;     // +21 more: -58, Untidy
         farm.Session.Touch();
         var changed = farm.Last<CharmChanged>();
-        Assert.Equal("Untidy", changed.OldLabel);
-        Assert.Equal("Plain", changed.NewLabel);
+        Assert.Equal("Neglected", changed.OldLabel);
+        Assert.Equal("Untidy", changed.NewLabel);
         Assert.True(changed.Improved);
     }
 
@@ -92,7 +93,7 @@ public class CharmEngineTests
     {
         var farm = NewFarmWithWorld();
         _ = farm.Session.Snapshot;
-        farm.State.BuildingLevels["cottage"] = 2; // +3, still Untidy
+        farm.State.BuildingLevels["cottage"] = 2; // +3, still Neglected
         farm.Session.Touch();
         Assert.Empty(farm.Events.OfType<CharmChanged>());
     }

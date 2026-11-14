@@ -105,6 +105,9 @@ public sealed class GameState
     /// <summary>Debris spots cleared this week (they refill on Monday morning).</summary>
     public HashSet<string> ClearedDebris { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>Clutter spots cleared for good (SB-18); clutter never grows back.</summary>
+    public HashSet<string> ClearedClutter { get; } = new(StringComparer.Ordinal);
+
     /// <summary>Overnight jobs: workshop work, the compost bay and the mill (Appendix B16).</summary>
     public List<Job> Jobs { get; } = [];
 
