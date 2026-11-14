@@ -58,7 +58,7 @@ public sealed class NewFarmScreen : GameScreen
         _stepLabel = Ui.Text("Step 1 of 2", 13, Fonts.NunitoExtraBold, Palette.MutedText);
         _stepLabel.AutomationId = "newfarm.step";
         _stepLabel.VerticalOptions = LayoutOptions.Center;
-        Place(new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center, Children = { firstBar, _stepTwoBar, _stepLabel } }, 748, 26);
+        _stepMarks = Place(new HorizontalStackLayout { Spacing = 6, VerticalOptions = LayoutOptions.Center, Children = { firstBar, _stepTwoBar, _stepLabel } }, 748, 26);
 
         Place(_s1, 0, 0, DesignWidth, DesignHeight);
         Place(_s2, 0, 0, DesignWidth, DesignHeight);
@@ -73,8 +73,8 @@ public sealed class NewFarmScreen : GameScreen
             RefreshCard();
         };
         Add(_s1, _editor, 270, 66, 621, 276);
-        Add(_s1, Ui.Text("Change clothes any time from the Wardrobe in the menu.", 12, Fonts.NunitoBold, Palette.MutedText), 270, 354, 350);
-        Add(_s1, Ui.Button("newfarm.next", "Finish: Name your farm ›", () => ShowStep(2), ButtonKind.Main), 641, 352, 250);
+        _hint1 = Add(_s1, Ui.Text("Change clothes any time from the Wardrobe in the menu.", 12, Fonts.NunitoBold, Palette.MutedText), 270, 354, 350);
+        _finish = Add(_s1, Ui.Button("newfarm.next", "Finish: Name your farm ›", () => ShowStep(2), ButtonKind.Main), 641, 352, 250);
 
         // ---- step 2: the farm ----
         _nameEntry = Field("newfarm.name", "Rowan", 14);
@@ -82,17 +82,17 @@ public sealed class NewFarmScreen : GameScreen
         _nameEntry.TextChanged += (_, _) => RefreshCard();
         _farmEntry.TextChanged += (_, _) => RefreshCard();
 
-        Add(_s2, Ui.Text("Your name", 13, Fonts.NunitoExtraBold), 270, 66);
-        Add(_s2, FieldBox(_nameEntry), 270, 87, 304, 44);
-        Add(_s2, Ui.Text("Farm name", 13, Fonts.NunitoExtraBold), 586, 66);
-        Add(_s2, FieldBox(_farmEntry), 586, 87, 205, 44);
+        _lblName = Add(_s2, Ui.Text("Your name", 13, Fonts.NunitoExtraBold), 270, 66);
+        _boxName = Add(_s2, FieldBox(_nameEntry), 270, 87, 304, 44);
+        _lblFarm = Add(_s2, Ui.Text("Farm name", 13, Fonts.NunitoExtraBold), 586, 66);
+        _boxFarm = Add(_s2, FieldBox(_farmEntry), 586, 87, 205, 44);
         var suggest = Ui.Button("newfarm.suggest", "Suggest", Suggest, ButtonKind.Option, fontSize: 13);
         suggest.MinimumHeightRequest = 44;
         suggest.Padding = new Thickness(12, 0);
         SemanticProperties.SetDescription(suggest, "Suggest another farm name");
-        Add(_s2, suggest, 797, 87, 94);
+        _suggestButton = Add(_s2, suggest, 797, 87, 94);
 
-        Add(_s2, Ui.Text("Pace", 13, Fonts.NunitoExtraBold), 270, 145);
+        _lblPace = Add(_s2, Ui.Text("Pace", 13, Fonts.NunitoExtraBold), 270, 145);
         _pacePill = new Segmented("newfarm.pace",
             [new Segmented.Choice("newfarm.pace.relaxed", "Relaxed", null, "Relaxed pace"), new Segmented.Choice("newfarm.pace.classic", "Classic", null, "Classic pace")],
             621, 40, index => SetPace(index == 0 ? Pace.Relaxed : Pace.Classic));
@@ -100,14 +100,54 @@ public sealed class NewFarmScreen : GameScreen
         _paceNote = Ui.Text("", 13, Fonts.NunitoSemiBold);
         _paceNote.AutomationId = "newfarm.pacenote";
         Add(_s2, _paceNote, 270, 222, 621);
-        Add(_s2, Ui.Text("You can change the pace later in Settings.", 12, Fonts.NunitoBold, Palette.MutedText), 270, 262, 621);
+        _paceLater = Add(_s2, Ui.Text("You can change the pace later in Settings.", 12, Fonts.NunitoBold, Palette.MutedText), 270, 262, 621);
 
-        Add(_s2, Ui.Text("Your farm saves on this phone. No account, no internet needed.", 12, Fonts.NunitoBold, Palette.MutedText), 270, 354, 330);
-        Add(_s2, Ui.Button("newfarm.changelook2", "Change look", () => ShowStep(1), ButtonKind.Option), 611, 352, 130);
-        Add(_s2, Ui.Button("newfarm.begin", "Begin", Begin, ButtonKind.Main), 751, 352, 140);
+        _saves = Add(_s2, Ui.Text("Your farm saves on this phone. No account, no internet needed.", 12, Fonts.NunitoBold, Palette.MutedText), 270, 354, 330);
+        _changeLook = Add(_s2, Ui.Button("newfarm.changelook2", "Change look", () => ShowStep(1), ButtonKind.Option), 611, 352, 130);
+        _begin = Add(_s2, Ui.Button("newfarm.begin", "Begin", Begin, ButtonKind.Main), 751, 352, 140);
 
         SetPace(Pace.Relaxed);
         ShowStep(1);
+    }
+
+    // The views that move when the phone is held upright.
+    private readonly View _stepMarks = null!, _hint1 = null!, _finish = null!, _lblName = null!, _boxName = null!, _lblFarm = null!, _boxFarm = null!,
+        _suggestButton = null!, _lblPace = null!, _paceLater = null!, _saves = null!, _changeLook = null!, _begin = null!;
+
+    protected override bool SupportsPortrait => true;
+
+    /// <summary>
+    /// Held upright (412 by 915) the creator is one column: the farmer card, then the editor, then Finish. On the naming step the two
+    /// text fields come first, at the top, so the keyboard never covers what is being typed, with the card under them as it fills in.
+    /// </summary>
+    protected override void ApplyLayout(bool portrait)
+    {
+        _editor.SetPortrait(portrait);
+        _pacePill.WidthRequest = portrait ? 380 : 621; // the Relaxed / Classic pill is as wide as the column it sits in
+        if (!portrait)
+        {
+            Move(_back1, 24, 12); Move(_back2, 24, 12); Move(_title, 80, 18); Move(_surprise, 606, 12, 130); Move(_stepMarks, 748, 26);
+            Move(_s1, 0, 0, DesignWidth, DesignHeight); Move(_s2, 0, 0, DesignWidth, DesignHeight);
+            Move(_card.Panel, 24, 66, 230, 330);
+            Move(_editor, 270, 66, 621, 276); Move(_hint1, 270, 354, 350); Move(_finish, 641, 352, 250);
+            Move(_lblName, 270, 66); Move(_boxName, 270, 87, 304, 44); Move(_lblFarm, 586, 66); Move(_boxFarm, 586, 87, 205, 44); Move(_suggestButton, 797, 87, 94);
+            Move(_lblPace, 270, 145); Move(_pacePill, 270, 165, 621); Move(_paceNote, 270, 222, 621); Move(_paceLater, 270, 262, 621);
+            Move(_saves, 270, 354, 330); Move(_changeLook, 611, 352, 130); Move(_begin, 751, 352, 140);
+            return;
+        }
+
+        Move(_back1, 16, 12); Move(_back2, 16, 12); Move(_title, 72, 18); Move(_stepMarks, 18, 70); Move(_surprise, 266, 60, 130);
+        Move(_s1, 0, 0, 412, 915); Move(_s2, 0, 0, 412, 915);
+
+        // Step 1: the card, the editor, a reminder and Finish.
+        Move(_editor, 16, 418, 380, 400); Move(_hint1, 16, 830, 380); Move(_finish, 16, 852, 380);
+
+        // Step 2: name and farm first, the card as it fills in, then the pace and the buttons.
+        Move(_lblName, 16, 112); Move(_boxName, 16, 134, 380, 44);
+        Move(_lblFarm, 16, 190); Move(_boxFarm, 16, 212, 288, 44); Move(_suggestButton, 312, 212, 84);
+        Move(_lblPace, 16, 590); Move(_pacePill, 16, 612, 380); Move(_paceNote, 16, 662, 380); Move(_paceLater, 16, 728, 380);
+        Move(_saves, 16, 784, 380); Move(_changeLook, 16, 846, 150); Move(_begin, 176, 846, 220);
+        Move(_card.Panel, 91, _step == 1 ? 108 : 272, 230, 300);
     }
 
     public override void OnShown(string? argument)
@@ -150,10 +190,11 @@ public sealed class NewFarmScreen : GameScreen
         VerticalOptions = LayoutOptions.Center,
     };
 
-    private static void Add(AbsoluteLayout layout, View view, double x, double y, double width = -1, double height = -1)
+    private static T Add<T>(AbsoluteLayout layout, T view, double x, double y, double width = -1, double height = -1) where T : View
     {
         AbsoluteLayout.SetLayoutBounds(view, new Rect(x, y, width < 0 ? AbsoluteLayout.AutoSize : width, height < 0 ? AbsoluteLayout.AutoSize : height));
         layout.Children.Add(view);
+        return view;
     }
 
     private static Entry Field(string id, string text, int maxLength) => new()
@@ -190,6 +231,7 @@ public sealed class NewFarmScreen : GameScreen
         _stepLabel.Text = $"Step {step} of 2";
         SemanticProperties.SetDescription(_stepLabel, $"Step {step} of 2");
         _stepTwoBar.BackgroundColor = step == 2 ? Palette.SageDeep : Color.FromArgb("#E6D6B4");
+        if (Portrait) ApplyLayout(true); // the card sits in a different place on each step when held upright
         RefreshCard();
         Host.Report();
     }

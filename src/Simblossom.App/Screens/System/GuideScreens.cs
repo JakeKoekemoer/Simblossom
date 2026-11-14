@@ -87,18 +87,47 @@ public sealed class GuideScreen : GameScreen
         _tips = Ui.Button("guide.tips", "", ToggleTips, ButtonKind.Option, fontSize: 13);
         _replay = Ui.Button("guide.replay", "Replay the walkthrough", Replay, ButtonKind.Option, fontSize: 13);
 
-        Place(CloseButton("guide.back", back: true), 24, 14);
-        Place(Ui.Heading("How to play", 22), 76, 12);
-        Place(Ui.Text("Tap a topic to read it. Nothing here is timed.", 12, Fonts.NunitoSemiBold, Palette.MutedText), 78, 42);
+        _back = Place(CloseButton("guide.back", back: true), 24, 14);
+        _heading = Place(Ui.Heading("How to play", 22), 76, 12);
+        _sub = Place(Ui.Text("Tap a topic to read it. Nothing here is timed.", 12, Fonts.NunitoSemiBold, Palette.MutedText), 78, 42);
 
-        Place(Ui.Panel("guide.list", new ScrollView { Content = _list, HeightRequest = 292, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(12, 10)), 24, 70, 290, 322);
+        _listScroll = new ScrollView { Content = _list, HeightRequest = 292, VerticalScrollBarVisibility = ScrollBarVisibility.Never };
+        _listPanel = Place(Ui.Panel("guide.list", _listScroll, padding: new Thickness(12, 10)), 24, 70, 290, 322);
 
         _reader = new VerticalStackLayout { Spacing = 8, Children = { _group, _title, _text } };
         var tipsRow = new VerticalStackLayout { Spacing = 4, VerticalOptions = LayoutOptions.End, Children = { _legend, _replay, _tips } };
         var inside = new Grid { RowDefinitions = { new RowDefinition(GridLength.Star), new RowDefinition(GridLength.Auto) } };
         inside.Add(_reader, 0, 0);
         inside.Add(tipsRow, 0, 1);
-        Place(Ui.Panel("guide.reader", inside, padding: new Thickness(22, 16)), 328, 70, 562, 322);
+        _readerPanel = Place(Ui.Panel("guide.reader", inside, padding: new Thickness(22, 16)), 328, 70, 562, 322);
+    }
+
+    private readonly View _back, _heading, _sub, _listPanel, _readerPanel;
+    private readonly ScrollView _listScroll;
+
+    protected override bool SupportsPortrait => true;
+
+    /// <summary>Held upright, the topics are a list across the top and the chosen one is read underneath.</summary>
+    protected override void ApplyLayout(bool portrait)
+    {
+        if (portrait)
+        {
+            Move(_back, 16, 14);
+            Move(_heading, 68, 12);
+            Move(_sub, 70, 42);
+            _listScroll.HeightRequest = 330;
+            Move(_listPanel, 16, 76, 380, 362);
+            Move(_readerPanel, 16, 452, 380, 430);
+        }
+        else
+        {
+            Move(_back, 24, 14);
+            Move(_heading, 76, 12);
+            Move(_sub, 78, 42);
+            _listScroll.HeightRequest = 292;
+            Move(_listPanel, 24, 70, 290, 322);
+            Move(_readerPanel, 328, 70, 562, 322);
+        }
     }
 
     public override void OnShown(string? argument)

@@ -146,7 +146,8 @@ public sealed class SettingsScreen : GameScreen
             header.Add(Ui.Heading("Settings", 20), 0);
             header.Add(CloseButton("quicksettings.close"), 1);
             scroll.HeightRequest = 200;
-            Place(Ui.Panel("quicksettings.panel", new VerticalStackLayout
+            _scroll = scroll;
+            _quickBox = Place(Ui.Panel("quicksettings.panel", new VerticalStackLayout
             {
                 Spacing = 8,
                 Children = { header, scroll, Ui.Button("quicksettings.done", "Done", () => Host.ClosePanel(), ButtonKind.Main) },
@@ -159,6 +160,20 @@ public sealed class SettingsScreen : GameScreen
             Place(Ui.Text("Changes apply straight away", 12, Fonts.NunitoSemiBold, Palette.MutedText), 78, 42);
             Place(Ui.Panel("settings.panel", scroll, padding: new Thickness(18, 10)), 108, 70, 700, 326);
         }
+    }
+
+    private Border? _quickBox;
+    private ScrollView? _scroll;
+
+    /// <summary>Only the title's short list turns upright; the full Settings is part of the game, and the game is landscape.</summary>
+    protected override bool SupportsPortrait => _quick;
+
+    protected override void ApplyLayout(bool portrait)
+    {
+        if (_quickBox is null || _scroll is null) return;
+        _scroll.HeightRequest = portrait ? 232 : 200;
+        if (portrait) Move(_quickBox, 16, 240, 380, 364);
+        else Move(_quickBox, 238, 40, 440, 332);
     }
 
     public override void OnShown(string? argument) => Refresh();

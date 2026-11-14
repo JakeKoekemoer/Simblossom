@@ -45,7 +45,7 @@ public sealed class LookEditor : Grid
         RowDefinitions.Insert(3, new RowDefinition(GridLength.Star));
 
         for (int i = 0; i < Tabs.Length; i++) _tabRow.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-        for (int i = 0; i < 6; i++) _tiles.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        SetTileColumns(6);
 
         _farmers = new Segmented($"{idPrefix}.farmers",
             Farmers.Select(f => new Segmented.Choice($"{idPrefix}.farmer.{f.Face}", null, $"ui/icons/creator_gender_{f.Face}", f.Name)).ToList(),
@@ -63,6 +63,30 @@ public sealed class LookEditor : Grid
     }
 
     public string LastCategoryHint { get; set; }
+
+    private bool _portrait;
+
+    /// <summary>
+    /// Held upright the editor is 380 wide, not 621: the option tiles run three across in two rows instead of six in one, the tab
+    /// names are a little smaller, and the bottom bar is two rows (Woman / Man / Non-binary, then previous and next category).
+    /// </summary>
+    public void SetPortrait(bool portrait)
+    {
+        if (_portrait == portrait) return;
+        _portrait = portrait;
+        SetTileColumns(portrait ? 3 : 6);
+        _swatches.Spacing = portrait ? 4 : 8;
+        _bar.HorizontalOptions = portrait ? LayoutOptions.Fill : LayoutOptions.Center;
+        Refresh();
+    }
+
+    private void SetTileColumns(int columns)
+    {
+        _tiles.ColumnDefinitions.Clear();
+        _tiles.RowDefinitions.Clear();
+        for (int i = 0; i < columns; i++) _tiles.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        for (int i = 0; i < 6 / columns; i++) _tiles.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+    }
 
     public event Action<FarmerLook>? Changed;
 
@@ -142,8 +166,9 @@ public sealed class LookEditor : Grid
             bool on = i == _tab;
             var (name, icon) = Tabs[i];
 
-            var label = Ui.Text(name, 12.5, Fonts.NunitoExtraBold, on ? Palette.DarkInk : Palette.MutedText);
+            var label = Ui.Text(name, _portrait ? 10.5 : 12.5, Fonts.NunitoExtraBold, on ? Palette.DarkInk : Palette.MutedText);
             label.HorizontalTextAlignment = TextAlignment.Center;
+            label.LineBreakMode = LineBreakMode.NoWrap;
             label.InputTransparent = true;
             var picture = new AssetIcon(icon, 24) { HorizontalOptions = LayoutOptions.Center, Opacity = on ? 1 : 0.7, InputTransparent = true };
             var line = new BoxView { HeightRequest = 3, Color = on ? Palette.SageDeep : Colors.Transparent, VerticalOptions = LayoutOptions.End, InputTransparent = true };
@@ -176,7 +201,7 @@ public sealed class LookEditor : Grid
         if (!_swatches.IsVisible) return;
 
         var caption = Ui.Text("Hair colour", 13, Fonts.NunitoExtraBold);
-        caption.WidthRequest = 72;
+        caption.WidthRequest = _portrait ? 66 : 72;
         caption.VerticalOptions = LayoutOptions.Center;
         _swatches.Children.Add(caption);
 
@@ -298,7 +323,8 @@ public sealed class LookEditor : Grid
 
         // The chosen tile has a pale gold ring round it as well as the dark edge.
         var ring = new Border { BackgroundColor = selected ? Color.FromArgb("#F6E3AE") : Colors.Transparent, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 19 }, Padding = new Thickness(3), Content = tile };
-        _tiles.Add(ring, column, 0);
+        int columns = _tiles.ColumnDefinitions.Count;
+        _tiles.Add(ring, column % columns, column / columns);
     }
 
     // ---- the bottom bar ----
@@ -306,27 +332,56 @@ public sealed class LookEditor : Grid
     private void RefreshBar()
     {
         _bar.Children.Clear();
+        _bar.ColumnDefinitions.Clear();
+        _bar.RowDefinitions.Clear();
         bool first = _tab == 0, last = _tab == Tabs.Length - 1;
+        double buttonWidth = _portrait ? 184 : 128;
 
-        _bar.Add(CategoryButton($"{_idPrefix}.category.prev", previous: true, first ? "Back" : Tabs[_tab - 1].Name, Tabs[Math.Max(_tab - 1, 0)].Icon, first,
+        var previous = CategoryButton($"{_idPrefix}.category.prev", previous: true, first ? "Back" : Tabs[_tab - 1].Name, Tabs[Math.Max(_tab - 1, 0)].Icon, first,
             first ? "Previous category (you are on the first one)" : $"Previous category: {Tabs[_tab - 1].Name}",
             () =>
             {
                 if (_tab > 0) GoToTab(_tab - 1);
                 else _notify("This is the first category");
-            }), 0);
-        _bar.Add(_farmers, 1);
-        _bar.Add(CategoryButton($"{_idPrefix}.category.next", previous: false, last ? "Next" : Tabs[_tab + 1].Name, Tabs[Math.Min(_tab + 1, Tabs.Length - 1)].Icon, last,
+            }, buttonWidth);
+        var next = CategoryButton($"{_idPrefix}.category.next", previous: false, last ? "Next" : Tabs[_tab + 1].Name, Tabs[Math.Min(_tab + 1, Tabs.Length - 1)].Icon, last,
             last ? "Next category (you are on the last one)" : $"Next category: {Tabs[_tab + 1].Name}",
             () =>
             {
                 if (_tab < Tabs.Length - 1) GoToTab(_tab + 1);
                 else _notify(LastCategoryHint);
-            }), 2);
+            }, buttonWidth);
+
+        if (_portrait)
+        {
+            // Two rows: who the farmer is, then back and forward through the categories.
+            _bar.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            _bar.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            _bar.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            _bar.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            _bar.RowSpacing = 10;
+            _farmers.HorizontalOptions = LayoutOptions.Center;
+            _bar.Add(_farmers, 0, 0);
+            Grid.SetColumnSpan(_farmers, 2);
+            previous.HorizontalOptions = LayoutOptions.Start;
+            next.HorizontalOptions = LayoutOptions.End;
+            _bar.Add(previous, 0, 1);
+            _bar.Add(next, 1, 1);
+            return;
+        }
+
+        _bar.RowSpacing = 0;
+        Grid.SetColumnSpan(_farmers, 1);
+        for (int i = 0; i < 3; i++) _bar.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        previous.HorizontalOptions = LayoutOptions.Fill;
+        next.HorizontalOptions = LayoutOptions.Fill;
+        _bar.Add(previous, 0);
+        _bar.Add(_farmers, 1);
+        _bar.Add(next, 2);
     }
 
     /// <summary>"‹ Hair" or "Shoes ›": a button that says where it goes, greyed (but still tappable, with a hint) at the ends.</summary>
-    private static Border CategoryButton(string id, bool previous, string name, string icon, bool atEnd, string description, Action onTap)
+    private static Border CategoryButton(string id, bool previous, string name, string icon, bool atEnd, string description, Action onTap, double width = 128)
     {
         var colour = atEnd ? Color.FromArgb("#9C8B78") : Palette.Text;
         var arrow = Ui.Text(previous ? "‹" : "›", 18, Fonts.NunitoExtraBold, colour);
@@ -347,7 +402,7 @@ public sealed class LookEditor : Grid
         var button = new Border
         {
             AutomationId = id,
-            WidthRequest = 128,
+            WidthRequest = width,
             MinimumHeightRequest = 44,
             BackgroundColor = atEnd ? Color.FromArgb("#EFE7D6") : Palette.Page,
             Stroke = new SolidColorBrush(Palette.OptionBorder),
