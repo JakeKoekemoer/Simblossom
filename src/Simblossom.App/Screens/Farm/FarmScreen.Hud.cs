@@ -71,6 +71,7 @@ public sealed partial class FarmScreen
         {
             _hudBuiltOnce = true;
             Canvas.Scene.Effects = _effects;
+            Canvas.Scene.DecorDefs = _game.Content.Decor;
             Canvas.AnimateEffects = _effects.Advance;
             Canvas.CameraChanged += PositionTags;
             Canvas.CameraChanged += () =>
@@ -296,6 +297,7 @@ public sealed partial class FarmScreen
         }
 
         if (_cardKind == "plot" && Canvas.Scene.SelectedPlotId is { } plotId) ShowPlotCard(plotId, keepArmed: true);
+        RefreshDecorHints();
         RefreshTags(snapshot);
     }
 
@@ -486,6 +488,10 @@ public sealed partial class FarmScreen
 
             case TargetId.Clutter:
                 ShowClutterCard(target.Key);
+                break;
+
+            case TargetId.Decor:
+                OnDecorSpot(target.Key);
                 break;
         }
     }

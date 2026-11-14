@@ -73,6 +73,12 @@ public sealed class FarmWorld
         foreach (var spot in ClutterField.Present(Layout, state))
             grid.BlockEllipse(spot.X, spot.Y, 10, 6);
 
+        foreach (var (spotId, _) in state.PlacedDecor)
+        {
+            var spot = Layout.DecorSpots.FirstOrDefault(s => s.Id == spotId);
+            if (spot is not null && !spot.Wall) grid.BlockEllipse(spot.X, spot.Y, 10, 6);
+        }
+
         // Things built on lots (a hutch, a shed, a stand…) block the ground under them.
         foreach (var lot in Layout.Lots)
         {
@@ -186,6 +192,12 @@ public sealed class FarmWorld
             {
                 var spot = Layout.ClutterSpots.FirstOrDefault(c => c.Id == target.Key);
                 return spot is null || !ClutterField.IsPresent(spot, state) ? null : new Vector2(spot.X, spot.Y + 14);
+            }
+            case TargetId.Decor:
+            {
+                var spot = Layout.DecorSpots.FirstOrDefault(s => s.Id == target.Key);
+                if (spot is null || !DecorField.Exists(spot, state)) return null;
+                return spot.Wall && Layout.Buildings.TryGetValue("cottage", out var cottage) ? Doorstep(cottage) : new Vector2(spot.X, spot.Y + 14);
             }
             case TargetId.OrderBox:
                 return new Vector2(Layout.OrderBox.X, Layout.OrderBox.Y + 12);

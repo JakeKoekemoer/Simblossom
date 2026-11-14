@@ -47,6 +47,7 @@ public static class ContentLoader
         var tutorial = Read(source, "tutorial.json", ContentJson.Default.TutorialFileDef, problems);
         var charm = Read(source, "charm.json", ContentJson.Default.CharmRules, problems);
         var clutter = Read(source, "farm-clutter.json", ContentJson.Default.ClutterFile, problems);
+        var decor = Read(source, "decorations.json", ContentJson.Default.DecorationsFile, problems);
 
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
@@ -66,6 +67,7 @@ public static class ContentLoader
         Require(tutorial?.Steps, "tutorial.json", "steps", problems);
         Require(charm?.Labels, "charm.json", "labels", problems);
         Require(clutter?.Kinds, "farm-clutter.json", "kinds", problems);
+        Require(decor?.Decorations, "decorations.json", "decorations", problems);
         Require(charm?.Buildings, "charm.json", "buildings", problems);
         Require(charm?.LotBuildings, "charm.json", "lotBuildings", problems);
         if (farming is not null)
@@ -108,6 +110,7 @@ public static class ContentLoader
             Tips = tips!.Tips!,
             Tutorial = new Domain.Tips.TutorialDef(tutorial!.Steps, tutorial.CompletesTips ?? []),
             Charm = charm!,
+            Decor = new Domain.Charm.DecorRules(ToMap(decor!.Decorations ?? [], d => d.Id, "decorations.json", "decoration", problems)),
             Clutter = new Domain.Charm.ClutterRules(clutter!.Kinds ?? new Dictionary<string, Domain.Charm.ClutterKindDef>()),
         };
 
@@ -243,4 +246,5 @@ public sealed record TutorialFileDef(IReadOnlyList<Domain.Tips.TutorialStepDef>?
 [JsonSerializable(typeof(TutorialFileDef))]
 [JsonSerializable(typeof(Domain.Charm.CharmRules))]
 [JsonSerializable(typeof(ClutterFile))]
+[JsonSerializable(typeof(Domain.Charm.DecorationsFile))]
 internal sealed partial class ContentJson : JsonSerializerContext;

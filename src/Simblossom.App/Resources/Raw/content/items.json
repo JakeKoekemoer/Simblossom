@@ -31,6 +31,18 @@
     { "id": "crop_scrap",     "name": "Crop scraps",     "kind": "Material", "wholesale": 0,   "market": 0 },
 
     { "id": "compost",        "name": "Compost",         "kind": "Goods",    "wholesale": 0,   "market": 0,   "buyPrice": 15 },
-    { "id": "fence_panel",    "name": "Fence panel",     "kind": "Goods",    "wholesale": 0,   "market": 0,   "buyPrice": 20 }
+    { "id": "fence_panel",    "name": "Fence panel",     "kind": "Goods",    "wholesale": 0,   "market": 0,   "buyPrice": 20 },
+
+    { "id": "planter_box", "name": "Planter box", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_planter_box" },
+    { "id": "garden_bench", "name": "Garden bench", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/bench" },
+    { "id": "rail_fence", "name": "Rail fence", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/rail_fence" },
+    { "id": "flower_bed", "name": "Flower bed", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/flower_bed" },
+    { "id": "bird_bath", "name": "Bird bath", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_bird_bath" },
+    { "id": "lantern_post", "name": "Lantern post", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/lantern_post" },
+    { "id": "bunting", "name": "Bunting", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_bunting", "buyPrice": 90, "storeLevel": 2 },
+    { "id": "stepping_stones", "name": "Stepping stones", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_stepping_stones", "buyPrice": 128, "storeLevel": 2 },
+    { "id": "wind_chime", "name": "Wind chime", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_wind_chime" },
+    { "id": "scarecrow", "name": "Scarecrow", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/scarecrow" },
+    { "id": "framed_print", "name": "Framed fish print", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_framed_print" }
   ]
 }

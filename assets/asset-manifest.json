@@ -2649,6 +2649,54 @@
    "present": true,
    "sha256": "4a212f0fba9292c53d3094e7e88ae33374fc3ca4975c69dd6007d2e104ad4c9f",
    "source": "authored for SB-18 (14 Nov 2026)"
+  },
+  {
+   "key": "props/decor_planter_box",
+   "file": "assets/props/decor_planter_box.svg",
+   "blob": "33a8ba14e63b43e3d9f81e7e794a28a3",
+   "present": true,
+   "sha256": "d2516377172db9ccae25137e00881f8e6d45dd372e3ec218624c270f95d496af",
+   "source": "authored for SB-19 (14 Nov 2026)"
+  },
+  {
+   "key": "props/decor_bird_bath",
+   "file": "assets/props/decor_bird_bath.svg",
+   "blob": "bab2c8d01fe79a4d142962d8b5135a64",
+   "present": true,
+   "sha256": "10a3511571377977fc0121b1c648b17a32f46c123edbae1d598dcea70f82e905",
+   "source": "authored for SB-19 (14 Nov 2026)"
+  },
+  {
+   "key": "props/decor_bunting",
+   "file": "assets/props/decor_bunting.svg",
+   "blob": "e97a362a98cd7d55a2b287cf29a10b2c",
+   "present": true,
+   "sha256": "e46156f0bc1a78634fc3740a9f06201301a92bfeea097e45ef939c36e888f4bb",
+   "source": "authored for SB-19 (14 Nov 2026)"
+  },
+  {
+   "key": "props/decor_stepping_stones",
+   "file": "assets/props/decor_stepping_stones.svg",
+   "blob": "2fa6ddc1d15469f7d6a0b4007bcb2bb1",
+   "present": true,
+   "sha256": "c5c47a73075343dd4a8bedd1d96b0dd5d2ebb716325743eee5ccaa6a2fae4fc9",
+   "source": "authored for SB-19 (14 Nov 2026)"
+  },
+  {
+   "key": "props/decor_wind_chime",
+   "file": "assets/props/decor_wind_chime.svg",
+   "blob": "d2961712e4e8dfa68c7bc0b403b8f752",
+   "present": true,
+   "sha256": "a2e054e91b4256c7bdba858fa0662a24c6494f0c5d0a7f933b9f7ccae08a547f",
+   "source": "authored for SB-19 (14 Nov 2026)"
+  },
+  {
+   "key": "props/decor_framed_print",
+   "file": "assets/props/decor_framed_print.svg",
+   "blob": "f85650c18ff22c9006b27009c48cfc9e",
+   "present": true,
+   "sha256": "559dff4925a64d1d8aa3d0a28f8f08e7377c1b5009c7b12bea48fa97e495ebe0",
+   "source": "authored for SB-19 (14 Nov 2026)"
   }
  ]
 }

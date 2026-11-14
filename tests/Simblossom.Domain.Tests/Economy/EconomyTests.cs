@@ -113,7 +113,7 @@ public class StoreCatalogTests
         var level2 = StoreCatalog.Goods(2, Content).Select(i => i.Id).Order().ToArray();
 
         Assert.Equal(["compost", "fence_panel", "paint", "stone", "timber"], level1);
-        Assert.Equal(["compost", "fence_panel", "iron", "paint", "stone", "timber", "wicker"], level2);
+        Assert.Equal(["bunting", "compost", "fence_panel", "iron", "paint", "stepping_stones", "stone", "timber", "wicker"], level2); // bunting and stepping stones: SB-19
     }
 
     [Fact]

@@ -38,9 +38,9 @@ public class AssetCatalogTests
     [Fact]
     public void RealManifest_ListsAllTheAssets()
     {
-        // 345 design assets + the derived base map (Appendix E1) + 10 creator icons added when the character creator was redesigned (12 Nov) + 6 clutter props authored for SB-18.
-        Assert.Equal(362, Real.Entries.Count);
-        Assert.Equal(359, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
+        // 345 design assets + the derived base map (Appendix E1) + 10 creator icons added when the character creator was redesigned (12 Nov) + 6 clutter props (SB-18) + 6 decoration props (SB-19).
+        Assert.Equal(368, Real.Entries.Count);
+        Assert.Equal(365, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
         Assert.Equal(3, Real.Entries.Count(e => e.Kind == AssetKind.Raster));
     }
 

@@ -28,7 +28,9 @@ public static class CharmReader
 
         int clutter = layout is null ? 0 : ClutterField.Present(layout, state).Sum(s => content.Clutter.Kinds.TryGetValue(s.Kind, out var k) ? k.Penalty : 0);
 
-        return new CharmInput(overgrown, debris, clutter, state.BuildingLevels, fences, lotBuildings, flowers, blossom, 0, 0);
+        var (decorations, special) = DecorationService.Values(state.PlacedDecor, content.Decor);
+
+        return new CharmInput(overgrown, debris, clutter, state.BuildingLevels, fences, lotBuildings, flowers, blossom, decorations, special);
     }
 
     public static CharmSnapshot ToSnapshot(CharmResult r) =>

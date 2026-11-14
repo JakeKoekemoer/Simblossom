@@ -79,6 +79,12 @@ public sealed class FarmDrawable : IDrawable
 
     public bool ReducedEffects { get; set; }
 
+    /// <summary>The decorations by id (art, scale), set by the farm screen.</summary>
+    public Simblossom.Domain.Charm.DecorRules? DecorDefs { get; set; }
+
+    /// <summary>SB-19: faint dashed circles on empty decor spots, only while there is something to place or move.</summary>
+    public bool ShowEmptyDecorSpots { get; set; }
+
     public bool StrongOutlines { get; set; }
 
     /// <summary>Debug builds: draw the blocked cells and the current path over the farm.</summary>
@@ -176,6 +182,14 @@ public sealed class FarmDrawable : IDrawable
             if (state.ClearedDebris.Contains(spot.Id) || !cull.Contains(spot.X, spot.Y)) continue;
             Add(SpriteKind.Prop, spot.Kind switch { "rock" => "props/rock", "stump" => "props/stump", _ => "props/mushrooms" }, spot.X, spot.Y, DebrisScale, spot.Y);
         }
+        if (DecorDefs is not null)
+        {
+            foreach (var spot in Layout.DecorSpots)
+            {
+                if (!state.PlacedDecor.TryGetValue(spot.Id, out string? decorId) || !DecorDefs.Decorations.TryGetValue(decorId, out var def) || !cull.Contains(spot.X, spot.Y)) continue;
+                Add(SpriteKind.Prop, def.Asset, spot.X, spot.Y, def.Scale, spot.Wall ? spot.Y + 400 : spot.Y);
+            }
+        }
         foreach (var spot in Simblossom.Engine.ClutterField.Present(Layout, state))
         {
             if (!cull.Contains(spot.X, spot.Y)) continue;
@@ -207,6 +221,7 @@ public sealed class FarmDrawable : IDrawable
 
         // 7. Selection outline, effects, debug overlay.
         if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
+        if (ShowEmptyDecorSpots) DrawEmptyDecorSpots(canvas, state, cull);
         Effects?.Draw(canvas, camera);
         if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
 
@@ -307,6 +322,21 @@ public sealed class FarmDrawable : IDrawable
     }
 
     // ---- outlines ----
+
+    private void DrawEmptyDecorSpots(ICanvas canvas, GameState state, RectF cull)
+    {
+        canvas.StrokeColor = Page;
+        canvas.StrokeSize = (StrongOutlines ? 2.5f : 1.6f) * MathF.Max(1f, Camera.Zoom);
+        canvas.StrokeDashPattern = DashPattern;
+        foreach (var spot in Simblossom.Engine.DecorField.Present(Layout, state))
+        {
+            if (state.PlacedDecor.ContainsKey(spot.Id) || !cull.Contains(spot.X, spot.Y)) continue;
+            var c = Camera.WorldToScreen(new Vector2(spot.X, spot.Y));
+            float rx = 13 * Camera.Zoom, ry = 8 * Camera.Zoom;
+            canvas.DrawEllipse(c.X - rx, c.Y - ry, rx * 2, ry * 2);
+        }
+        canvas.StrokeDashPattern = null!;
+    }
 
     private void DrawPlotOutline(ICanvas canvas, PlotSpot spot)
     {

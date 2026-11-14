@@ -1,0 +1,28 @@
+{
+  "_comment": "SB-19 decor spots, farm-world units on open meadow (a test checks each is on a free, reachable cell away from plots, buildings, debris and clutter). 'zone' is only a note. A spot with a 'lot' belongs to that purchasable parcel and exists once the parcel is bought. The 'wall' spot is the cottage wall: only wall decorations (the Framed fish print) hang there and it never blocks walking.",
+  "spots": [
+    { "id": "door1", "zone": "cottage door", "x": 700, "y": 350 },
+    { "id": "door2", "zone": "cottage door", "x": 850, "y": 350 },
+    { "id": "path1", "zone": "path edge", "x": 580, "y": 330 },
+    { "id": "path2", "zone": "path edge", "x": 630, "y": 260 },
+    { "id": "path3", "zone": "path edge", "x": 1150, "y": 335 },
+    { "id": "path4", "zone": "path edge", "x": 1150, "y": 200 },
+    { "id": "field1", "zone": "between fields", "x": 420, "y": 420 },
+    { "id": "field2", "zone": "between fields", "x": 800, "y": 430 },
+    { "id": "field3", "zone": "between fields", "x": 740, "y": 640 },
+    { "id": "field4", "zone": "between fields", "x": 1000, "y": 480 },
+    { "id": "pond1", "zone": "pond bank", "x": 240, "y": 560 },
+    { "id": "pond2", "zone": "pond bank", "x": 100, "y": 520 },
+    { "id": "gate1", "zone": "by the gate", "x": 1230, "y": 620 },
+    { "id": "gate2", "zone": "by the gate", "x": 1100, "y": 660 },
+
+    { "id": "wall", "zone": "cottage wall", "wall": true, "x": 720, "y": 300 },
+
+    { "id": "east1", "lot": "east", "x": 730, "y": 515 },
+    { "id": "east2", "lot": "east", "x": 790, "y": 560 },
+    { "id": "west1", "lot": "west", "x": 408, "y": 312 },
+    { "id": "west2", "lot": "west", "x": 440, "y": 328 },
+    { "id": "south1", "lot": "south", "x": 385, "y": 535 },
+    { "id": "south2", "lot": "south", "x": 450, "y": 500 }
+  ]
+}

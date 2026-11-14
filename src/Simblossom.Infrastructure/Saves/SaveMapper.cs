@@ -67,6 +67,7 @@ public static class SaveMapper
                 Constructing = Sorted(s.Constructing),
                 ClearedDebris = s.ClearedDebris.Order(StringComparer.Ordinal).ToList(),
                 ClearedClutter = s.ClearedClutter.Order(StringComparer.Ordinal).ToList(),
+                PlacedDecor = new SortedDictionary<string, string>(s.PlacedDecor, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value),
                 Jobs = s.Jobs.Select(j => new JobData { Recipe = j.Recipe, NightsLeft = j.NightsLeft, Quality = j.Quality.ToString() }).ToList(),
             },
             Story = new StoryData { Flags = Sorted(s.Flags), Notes = new SortedDictionary<string, string>(s.Notes, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value) },
@@ -207,6 +208,8 @@ public static class SaveMapper
                 if (content.Buildings.ContainsKey(id) && nights > 0) state.Constructing[id] = nights;
             foreach (string spot in data.Village.ClearedDebris) state.ClearedDebris.Add(spot);
             foreach (string spot in data.Village.ClearedClutter) state.ClearedClutter.Add(spot);
+            foreach (var (spot, id) in data.Village.PlacedDecor)
+                if (content.Decor.Decorations.ContainsKey(id)) state.PlacedDecor[spot] = id;
             foreach (var job in data.Village.Jobs)
                 if (content.Recipes.ContainsKey(job.Recipe) && job.NightsLeft > 0)
                     state.Jobs.Add(new Job { Recipe = job.Recipe, NightsLeft = job.NightsLeft, Quality = Enum.TryParse<Quality>(job.Quality, out var jq) ? jq : Quality.Standard });

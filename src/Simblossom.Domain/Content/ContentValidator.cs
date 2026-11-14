@@ -26,9 +26,26 @@ public static class ContentValidator
         ValidateRecipes(content, errors);
         ValidateCharm(content, errors);
         ValidateClutter(content, errors);
+        ValidateDecorations(content, errors);
         errors.AddRange(Story.StoryValidator.Validate(content));
 
         return errors;
+    }
+
+    private static void ValidateDecorations(GameContent content, List<string> errors)
+    {
+        foreach (var (id, d) in content.Decor.Decorations)
+        {
+            string where = $"decorations.json: decoration '{id}'";
+            if (string.IsNullOrWhiteSpace(d.Name) || string.IsNullOrWhiteSpace(d.Text)) errors.Add($"{where}: name and text must not be empty.");
+            if (d.Charm < 0) errors.Add($"{where}: charm must be zero or above.");
+            if (string.IsNullOrWhiteSpace(d.Asset)) errors.Add($"{where}: asset must name a prop.");
+            if (d.Scale <= 0) errors.Add($"{where}: scale must be above zero.");
+            if (!content.Items.TryGetValue(id, out var item)) errors.Add($"{where}: there is no item with this id in items.json.");
+            else if (item.Kind != ItemKind.Decoration) errors.Add($"{where}: its item in items.json must be kind Decoration.");
+        }
+        foreach (var item in content.Items.Values.Where(i => i.Kind == ItemKind.Decoration))
+            if (!content.Decor.Decorations.ContainsKey(item.Id)) errors.Add($"items.json: decoration item '{item.Id}' is not in decorations.json.");
     }
 
     private static void ValidateClutter(GameContent content, List<string> errors)

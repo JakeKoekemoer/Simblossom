@@ -155,6 +155,23 @@ public sealed record ClearClutter(string SpotId) : ICommand;
 
 public sealed record ClutterCleared(string SpotId, string Kind) : IGameEvent;
 
+// Decorations (SB-19)
+
+/// <summary>Stand a decoration you own on a decor spot (walks there first).</summary>
+public sealed record PlaceDecoration(string SpotId, string DecorationId) : ICommand;
+
+/// <summary>Move a placed decoration to another empty decor spot.</summary>
+public sealed record MoveDecoration(string SpotId, string ToSpotId) : ICommand;
+
+/// <summary>Take a placed decoration back to storage.</summary>
+public sealed record PutAwayDecoration(string SpotId) : ICommand;
+
+public sealed record DecorationPlaced(string SpotId, string DecorationId) : IGameEvent;
+
+public sealed record DecorationMoved(string FromSpotId, string ToSpotId) : IGameEvent;
+
+public sealed record DecorationPutAway(string SpotId, string DecorationId) : IGameEvent;
+
 // Lots, land and the farm's animals (Phase 8)
 
 public sealed record BuyLand(string LotKey) : ICommand;

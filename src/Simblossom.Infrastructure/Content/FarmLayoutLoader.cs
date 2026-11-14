@@ -19,7 +19,7 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source) };
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
@@ -54,6 +54,22 @@ public static class FarmLayoutLoader
         {
             string? lot = s.TryGetProperty("lot", out var l) ? l.GetString() : null;
             spots.Add(new ClutterSpot(Str(s, "id"), Str(s, "kind"), (float)s.GetProperty("x").GetDouble(), (float)s.GetProperty("y").GetDouble(), lot));
+        }
+        return spots;
+    }
+
+    /// <summary>The decor spots (content/farm-decor.json). The file is optional: without it there is nowhere to place anything.</summary>
+    private static List<DecorSpot> ReadDecor(IContentSource source)
+    {
+        using var stream = source.Open("farm-decor.json");
+        if (stream is null) return [];
+        using var doc = JsonDocument.Parse(stream, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        var spots = new List<DecorSpot>();
+        foreach (var s in doc.RootElement.GetProperty("spots").EnumerateArray())
+        {
+            string? lot = s.TryGetProperty("lot", out var l) ? l.GetString() : null;
+            bool wall = s.TryGetProperty("wall", out var w) && w.GetBoolean();
+            spots.Add(new DecorSpot(Str(s, "id"), (float)s.GetProperty("x").GetDouble(), (float)s.GetProperty("y").GetDouble(), lot, wall));
         }
         return spots;
     }

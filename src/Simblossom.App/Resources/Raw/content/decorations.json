@@ -1,0 +1,16 @@
+{
+  "_comment": "SB-19 decorations (Appendix B22). 'charm' is what a placed one adds. 'special' ones count on the Special line of the Charm sheet and have no recipe (the Framed fish print is a reward). 'wall' ones hang on the cottage wall spot only; every other one stands on an ordinary decor spot and blocks walking. Each id is also an item (items.json, kind Decoration); a stored one takes one storage space, a placed one none. Recipes are in recipes.json.",
+  "decorations": [
+    { "id": "planter_box", "name": "Planter box", "charm": 6, "asset": "props/decor_planter_box", "scale": 0.62, "text": "Sunflowers by the door." },
+    { "id": "garden_bench", "name": "Garden bench", "charm": 8, "asset": "props/bench", "scale": 0.62, "text": "A second bench by the fields." },
+    { "id": "rail_fence", "name": "Rail fence", "charm": 1, "asset": "props/rail_fence", "scale": 0.42, "text": "One short run of rail fence. It takes four to make a tidy edge." },
+    { "id": "flower_bed", "name": "Flower bed", "charm": 6, "asset": "props/flower_bed", "scale": 0.62, "text": "A bed of cheerful flowers." },
+    { "id": "bird_bath", "name": "Bird bath", "charm": 8, "asset": "props/decor_bird_bath", "scale": 0.62, "text": "Somewhere for the robins to splash." },
+    { "id": "lantern_post", "name": "Lantern post", "charm": 5, "asset": "props/lantern_post", "scale": 0.62, "text": "A warm light on a post." },
+    { "id": "bunting", "name": "Bunting", "charm": 4, "asset": "props/decor_bunting", "scale": 0.62, "text": "Little flags between two posts." },
+    { "id": "stepping_stones", "name": "Stepping stones", "charm": 5, "asset": "props/decor_stepping_stones", "scale": 0.62, "text": "A tidy line of flat stones." },
+    { "id": "wind_chime", "name": "Wind chime", "charm": 5, "asset": "props/decor_wind_chime", "scale": 0.62, "text": "It rings softly in the breeze." },
+    { "id": "scarecrow", "name": "Scarecrow", "charm": 6, "asset": "props/scarecrow", "scale": 0.62, "text": "He keeps watch, mostly." },
+    { "id": "framed_print", "name": "Framed fish print", "charm": 10, "asset": "props/decor_framed_print", "scale": 0.62, "special": true, "wall": true, "text": "A print of every fish you have caught." }
+  ]
+}

@@ -95,6 +95,10 @@ public static class TargetBuilder
 
         if (extras is not null) targets.AddRange(extras);
 
+        // Decor spots: empty ones (the farmer can tap them to place something) and those with a decoration standing on them.
+        foreach (var spot in DecorField.Present(layout, state).Where(_ => !practice))
+            targets.Add(WorldTarget.Rect(new TargetId(TargetId.Decor, spot.Id), Around(spot.X, spot.Y - 8, PropSize + 6, PropSize + 6), state.PlacedDecor.ContainsKey(spot.Id) ? "Decoration" : "Decor spot"));
+
         // Field signs sit on top of everything.
         foreach (var field in state.Fields.Values)
         {

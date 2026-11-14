@@ -146,6 +146,9 @@ public sealed class VillageData
 
     /// <summary>Cleared clutter spots (SB-18). Saves without it load with all clutter still there.</summary>
     public List<string> ClearedClutter { get; set; } = [];
+
+    /// <summary>Decorations standing on the farm, spot to decoration (SB-19). Saves without it load with none placed.</summary>
+    public Dictionary<string, string> PlacedDecor { get; set; } = [];
 }
 
 public sealed class StoryData

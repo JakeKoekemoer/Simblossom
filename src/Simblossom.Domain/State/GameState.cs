@@ -108,6 +108,9 @@ public sealed class GameState
     /// <summary>Clutter spots cleared for good (SB-18); clutter never grows back.</summary>
     public HashSet<string> ClearedClutter { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>The decorations standing on the farm (SB-19): decor spot id to decoration id. One per spot.</summary>
+    public Dictionary<string, string> PlacedDecor { get; } = new(StringComparer.Ordinal);
+
     /// <summary>Overnight jobs: workshop work, the compost bay and the mill (Appendix B16).</summary>
     public List<Job> Jobs { get; } = [];
 

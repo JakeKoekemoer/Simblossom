@@ -28,5 +28,30 @@
         "check":  "clutter: clearing it costs stamina",
         "status":  "pass",
         "detail":  "Stamina 100 / 100 -\u003e Stamina 98 / 100"
+    },
+    {
+        "check":  "decor: an empty decor spot is a tap target",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "decor: tapping an empty spot offers what you own",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "decor: placing it closes the sheet",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "decor: tapping it shows the card with Move and Put away",
+        "status":  "pass",
+        "detail":  "Bird bath · +8 charm"
+    },
+    {
+        "check":  "decor: Put away takes it back",
+        "status":  "pass",
+        "detail":  ""
     }
 ]

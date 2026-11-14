@@ -39,4 +39,23 @@ $after = Label-Of 'farm.hud.stamina'
 Check 'clutter: clearing it costs stamina' ($before -ne $after) "$before -> $after"
 Shot 'P14-charm-03-clutter-cleared'
 
+# 4. SB-19 decorations: own a bird bath, the empty decor spots show, place it, put it away.
+Send-Debug 'item bird_bath 1' 600
+Send-Debug 'look 700 350' 1200
+$spot = 'farm.world.decor:door1'
+Check 'decor: an empty decor spot is a tap target' (Has $spot)
+Shot 'P14-charm-04-decor-spots'
+[void](Tap-Id $spot 400)
+$sheet = Wait-Until { Has 'farm.decor.sheet' } 20
+Check 'decor: tapping an empty spot offers what you own' $sheet
+Shot 'P14-charm-05-decor-sheet'
+[void](Tap-Id 'farm.decor.place.bird_bath' 1500)
+Check 'decor: placing it closes the sheet' (-not (Has 'farm.decor.sheet'))
+[void](Tap-Id $spot 400)
+$card = Wait-Until { Has 'farm.decor.putaway' } 12
+Check 'decor: tapping it shows the card with Move and Put away' ($card -and (Has 'farm.decor.move')) (Label-Of 'farm.card.title')
+Shot 'P14-charm-06-decor-card'
+[void](Tap-Id 'farm.decor.putaway' 1200)
+Check 'decor: Put away takes it back' (-not (Has 'farm.decor.putaway'))
+
 Finish-Checks 'P14-charm'
