@@ -174,7 +174,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 14 — Small moments (owner tickets SB-6 to SB-30)
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 14.1 | SB-6: icons instead of words on the farm world tags | | | | |
+| 14.1 | SB-6: icons instead of words on the farm world tags | done | 7bfa6e6 | 1220/1220 | WorldTagPresenter (8 tests); P14-icons 8/8 |
 | 14.2a | Charm: CharmService, charm.json (SB-17) | | | | |
 | 14.2b | Charm: starting clutter (SB-18) | | | | |
 | 14.2c | Charm: decorations (SB-19) | | | | |
