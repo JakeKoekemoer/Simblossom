@@ -13,6 +13,10 @@ public static class BenchValidator
         if (b.Camera.Zoom <= 0 || b.Camera.Zoom > 3) errors.Add($"{file}: camera.zoom must be above 0 and at most 3.");
         if (b.Camera.EaseSeconds < 0 || b.Camera.EaseSeconds > 5) errors.Add($"{file}: camera.easeSeconds must be 0 to 5.");
         if (b.HudFadeSeconds < 0 || b.HudFadeSeconds > 5) errors.Add($"{file}: hudFadeSeconds must be 0 to 5.");
+        var c = b.Chimes;
+        if (c.Flowers != 5 || c.Tubes != 3) errors.Add($"{file}: chimes needs five flowers and three tubes.");
+        if (c.EchoDelaySeconds <= 0 || c.EchoMinNotes < 1 || c.EchoBuffer < c.EchoMinNotes) errors.Add($"{file}: chimes echo numbers are not sensible.");
+        if (c.EchoVolume is <= 0 or > 1 || c.DuckGain is <= 0 or > 1 || c.DuckSeconds < 0 || c.BendSeconds < 0 || c.EchoStepMs <= 0) errors.Add($"{file}: chimes volume, duck, bend and step numbers are not sensible.");
         ValidateThoughts(content, errors);
         return errors;
     }

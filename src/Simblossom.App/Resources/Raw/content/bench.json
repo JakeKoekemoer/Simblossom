@@ -4,5 +4,17 @@
   "hudFadeSeconds": 0.15,
   "thoughtDelaySeconds": 2,
   "thoughtShowSeconds": 6,
-  "thoughtsRemembered": 5
+  "thoughtsRemembered": 5,
+  "chimes": {
+    "flowers": 5,
+    "tubes": 3,
+    "echoDelaySeconds": 2,
+    "echoMinNotes": 3,
+    "echoBuffer": 8,
+    "echoVolume": 0.5,
+    "duckGain": 0.5,
+    "duckSeconds": 1.5,
+    "bendSeconds": 0.3,
+    "echoStepMs": 220
+  }
 }

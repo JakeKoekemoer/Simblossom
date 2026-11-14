@@ -259,6 +259,17 @@ public sealed class ScreenHost : Grid
         if (e is Simblossom.Contracts.CastStarted && Audio is not null) Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(600), () => Audio?.Play(Simblossom.Audio.Sound.BobberPlop));
         if (e is Simblossom.Contracts.CharmChanged { Improved: true }) Settings.Buzz(); // a small tick when the farm looks better, never when it looks worse
         if (Audio is null) return;
+        // SB-26: chimes in the key of the music; the echo at half volume (Sound effects off: silence, the flower still bends).
+        if (e is Simblossom.Contracts.ChimeTapped chime)
+        {
+            var rules = Game.Content.Bench.Chimes;
+            Audio.PlayChime(chime.Index, rules.DuckGain, rules.DuckSeconds);
+        }
+        else if (e is Simblossom.Contracts.ChimeEcho echo)
+        {
+            var rules = Game.Content.Bench.Chimes;
+            Audio.PlayChimeEcho(echo.Notes, rules.EchoVolume, rules.EchoStepMs);
+        }
         var sound = e switch
         {
             Simblossom.Contracts.Planted => Simblossom.Audio.Sound.PlopIn,

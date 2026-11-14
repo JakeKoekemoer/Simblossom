@@ -56,6 +56,13 @@ public sealed partial class FarmScreen : Grid
         if (_session is null) return;
         // SB-25: any tap on the world stands the farmer up first; the tap is then handled as usual (walk there).
         // A tap on the bench itself only stands up. Chime flowers and visitors take their own taps (later tasks).
+        // SB-26: a tap on a bell-flower or a Wind chime tube plays it and does not stand the farmer up.
+        if (_session.Farmer.Sitting && ChimeAt(world) is { } chime)
+        {
+            _lastTapX = world.X;
+            Do(new TapChime(chime));
+            return;
+        }
         if (_session.Farmer.Sitting && target is { Id.Kind: TargetId.Bench })
         {
             Do(new StandUp());
@@ -76,6 +83,7 @@ public sealed partial class FarmScreen : Grid
 
     private void OnGameEvent(IGameEvent e)
     {
+        OnBenchEvent(e);
         OnFishingEvent(e);
         switch (e)
         {

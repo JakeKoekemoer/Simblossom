@@ -2753,6 +2753,30 @@
    "present": true,
    "sha256": "ab924992bdfbb15f23f9bc02e6a594d6f455425b7cce1849e5aac69e6ca8df6d",
    "source": "SB-12 authored for the pond fish (14 Nov 2026)"
+  },
+  {
+   "key": "props/bell_flower_still",
+   "file": "assets/props/bell_flower_still.svg",
+   "blob": "e49d5dd7c658407f030691a61c7a41c0",
+   "present": true,
+   "sha256": "9b23aa812050c76e2b5b9d5fddf4a3e63ade12d4e3b02ab23266616070c45771",
+   "source": "SB-26 authored bell-flower, three frames"
+  },
+  {
+   "key": "props/bell_flower_left",
+   "file": "assets/props/bell_flower_left.svg",
+   "blob": "fbe96e10773b1b2a88e1ee44cd1844ad",
+   "present": true,
+   "sha256": "900527a481abc83f25b84c50ee6a5ceaf642d5b86d3b4c98428fbd5b45ff4937",
+   "source": "SB-26 authored bell-flower, three frames"
+  },
+  {
+   "key": "props/bell_flower_right",
+   "file": "assets/props/bell_flower_right.svg",
+   "blob": "f05efb37d5dfa53af69f9e2bf6bff4ae",
+   "present": true,
+   "sha256": "2c09efcfb26a067f9b380a95a8baa61c9fa4921cbb9798a60a535a052d79fdd3",
+   "source": "SB-26 authored bell-flower, three frames"
   }
  ]
 }

@@ -1,4 +1,5 @@
 using Simblossom.App.Controls;
+using Simblossom.App.World;
 using Simblossom.Contracts;
 
 namespace Simblossom.App.Screens.Farm;
@@ -11,6 +12,56 @@ public sealed partial class FarmScreen
     private Border _thoughtCard = null!;
     private Label _thoughtLabel = null!;
     private string? _thoughtShown;
+    private float _lastTapX;
+
+    /// <summary>How near (in world units) a tap must be to a chime to play it.</summary>
+    private const float ChimeReach = 15f;
+
+    /// <summary>Where the three tubes of a Wind chime hang, relative to the decor spot (world units).</summary>
+    private static readonly (float X, float Y)[] TubeOffsets = [(10f, -30f), (16f, -22f), (22f, -26f)];
+
+    /// <summary>The chime under a world point (0 to 4 flowers at the cottage bench, 5 to 7 tubes of a placed Wind chime), or null.</summary>
+    private int? ChimeAt(global::System.Numerics.Vector2 world)
+    {
+        if (_session is null) return null;
+        if (_session.Bench is { BenchId: "cottage" } && _game.Layout.BenchPlace is { } place)
+        {
+            for (int i = 0; i < place.Flowers.Count; i++)
+                if (Math.Abs(place.Flowers[i].X - world.X) <= ChimeReach && Math.Abs(place.Flowers[i].Y - 12 - world.Y) <= ChimeReach + 6) return i;
+        }
+        if (_session.Bench is not null && _session.WindChimeSpot is { } spot)
+        {
+            for (int t = 0; t < TubeOffsets.Length; t++)
+                if (Math.Abs(spot.X + TubeOffsets[t].X - world.X) <= 8f && Math.Abs(spot.Y + TubeOffsets[t].Y - world.Y) <= 14f) return 5 + t;
+        }
+        return null;
+    }
+
+    /// <summary>A chime was struck: the flower leans toward the tap for a moment and a note floats up. Reduced effects: neither. SFX off still bends it.</summary>
+    private void OnBenchEvent(IGameEvent e)
+    {
+        if (e is not ChimeTapped tapped || _session is null || _effects.Reduced) return;
+        float x, y;
+        if (tapped.Index < 5 && _game.Layout.BenchPlace is { } place && tapped.Index < place.Flowers.Count)
+        {
+            x = place.Flowers[tapped.Index].X;
+            y = place.Flowers[tapped.Index].Y;
+            Canvas.Scene.FlowerBend[tapped.Index] = _lastTapX < x ? -1 : 1;
+            int index = tapped.Index;
+            Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(_game.Content.Bench.Chimes.BendSeconds), () =>
+            {
+                Canvas.Scene.FlowerBend[index] = 0;
+                Canvas.Wake();
+            });
+        }
+        else if (_session.WindChimeSpot is { } spot && tapped.Index - 5 is >= 0 and < 3)
+        {
+            x = spot.X + TubeOffsets[tapped.Index - 5].X;
+            y = spot.Y + TubeOffsets[tapped.Index - 5].Y + 10;
+        }
+        else return;
+        _effects.Add(EffectKind.Note, x, y);
+    }
     private readonly List<View> _benchHidden = [];
 
     /// <summary>What stays on screen while the farmer sits.</summary>

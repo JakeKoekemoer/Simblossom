@@ -19,6 +19,10 @@ public sealed class FarmDrawable : IDrawable
     public const float TileScale = 0.778f;
     public const float FarmerScale = 0.5f;
     public const float BenchScale = 0.62f;
+    public const float FlowerScale = 0.45f;
+
+    /// <summary>SB-26: the lean of each bell-flower (-1 left, 0 still, 1 right), set by the farm screen for a moment after a tap. Never set with Reduced effects.</summary>
+    public int[] FlowerBend { get; } = new int[5];
     public const float DebrisScale = 0.62f;
     public const float ClutterScale = 0.62f;
     private const float CullMargin = 64f;
@@ -202,6 +206,14 @@ public sealed class FarmDrawable : IDrawable
         {
             foreach (var (key, x, y, scale) in BuiltObjects())
                 if (cull.Contains(x, y)) Add(SpriteKind.Built, key, x, y, scale, y);
+        }
+
+        // SB-26: the bell-flowers at the cottage bench's feet, drawn only while sitting there.
+        if (session.Bench is { BenchId: "cottage" } && Layout.BenchPlace is { } place)
+        {
+            for (int i = 0; i < place.Flowers.Count && i < FlowerBend.Length; i++)
+                Add(SpriteKind.Prop, FlowerBend[i] switch { < 0 => "props/bell_flower_left", > 0 => "props/bell_flower_right", _ => "props/bell_flower_still" },
+                    place.Flowers[i].X, place.Flowers[i].Y, FlowerScale, place.Flowers[i].Y);
         }
 
         var farmer = session.Farmer;

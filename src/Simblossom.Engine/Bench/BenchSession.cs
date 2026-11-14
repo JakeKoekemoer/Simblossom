@@ -18,6 +18,9 @@ public sealed class BenchSession
     private bool _thoughtDone;
     private float _thoughtShownAt;
     private ThoughtDef? _thought;
+    private readonly List<int> _played = [];
+    private int _sinceEcho;
+    private float _echoTimer = -1;
 
     public BenchSession(string benchId, BenchRules rules, Func<ThoughtDef?> pickThought, Action<IGameEvent> raise)
     {
@@ -28,6 +31,9 @@ public sealed class BenchSession
     }
 
     public string BenchId { get; }
+
+    /// <summary>Only the cottage bench has the bell-flowers at its feet (SB-30).</summary>
+    public bool HasChimes { get; init; }
 
     public float SecondsSat { get; private set; }
 
@@ -50,6 +56,31 @@ public sealed class BenchSession
             }
         }
         if (_thought is not null && SecondsSat >= _thoughtShownAt + _rules.ThoughtShowSeconds) _thought = null;
+
+        // SB-26: call and response. Two seconds after the last tap, with at least three notes played, the last eight come back.
+        if (_echoTimer >= 0)
+        {
+            _echoTimer += seconds;
+            if (_echoTimer >= _rules.Chimes.EchoDelaySeconds - 1e-4f)
+            {
+                _echoTimer = -1;
+                if (_sinceEcho >= _rules.Chimes.EchoMinNotes)
+                {
+                    _sinceEcho = 0;
+                    _raise(new ChimeEcho(_played.ToArray()));
+                }
+            }
+        }
+    }
+
+    /// <summary>A chime was struck: remembered for the echo (the last few only), the two seconds start over.</summary>
+    public void Tap(int index)
+    {
+        _played.Add(index);
+        if (_played.Count > _rules.Chimes.EchoBuffer) _played.RemoveAt(0);
+        _sinceEcho++;
+        _echoTimer = 0;
+        _raise(new ChimeTapped(index));
     }
 
     public BenchView View => new(BenchId, SecondsSat, Full, _thought?.Id, _thought?.Text);

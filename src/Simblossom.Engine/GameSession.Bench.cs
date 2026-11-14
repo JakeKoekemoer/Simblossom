@@ -1,3 +1,4 @@
+using Simblossom.Contracts;
 using Simblossom.Domain.Bench;
 using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Rng;
@@ -12,7 +13,24 @@ public sealed partial class GameSession
     public const string RecentThoughtsNote = "bench.recent";
 
     private BenchSession NewBenchSession(string benchId, string set) =>
-        new(benchId, Content.Bench, () => PickThought(set), Raise);
+        new(benchId, Content.Bench, () => PickThought(set), Raise) { HasChimes = benchId == "cottage" };
+
+    /// <summary>The decoration spot with a Wind chime standing on it, or null. Its tubes can be played from any bench (SB-26).</summary>
+    public DecorSpot? WindChimeSpot =>
+        World?.Layout.DecorSpots.FirstOrDefault(s => State.PlacedDecor.TryGetValue(s.Id, out string? id) && id == "wind_chime" && DecorField.Exists(s, State));
+
+    private CommandResult DoTapChime(int index)
+    {
+        var chimes = Content.Bench.Chimes;
+        if (_bench is null) return CommandResult.Refused("Sit down first.");
+        bool flower = index >= 0 && index < chimes.Flowers;
+        bool tube = index >= chimes.Flowers && index < chimes.Flowers + chimes.Tubes;
+        if (flower && !_bench.HasChimes) return CommandResult.Refused("There are no bell-flowers here.");
+        if (tube && WindChimeSpot is null) return CommandResult.Refused("There is no wind chime to play.");
+        if (!flower && !tube) return CommandResult.Refused("That isn't a chime.");
+        _bench.Tap(index);
+        return CommandResult.Done;
+    }
 
     /// <summary>What a thought may ask about (see <see cref="ThoughtFacts"/>). Worked out from the state each time; nothing is stored.</summary>
     public IReadOnlyDictionary<string, int> ThoughtFactsNow()

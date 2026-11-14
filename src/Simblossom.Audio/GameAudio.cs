@@ -105,6 +105,34 @@ public sealed class GameAudio : IDisposable
         }
     }
 
+    /// <summary>SB-26: a struck bell-flower or chime tube, in the key of the music playing. Sound effects off: silence.</summary>
+    public void PlayChime(int index, float duckGain = 0.5f, float duckSeconds = 1.5f)
+    {
+        if (_disposed || !_settings.SoundEffects) return;
+        try
+        {
+            Engine.PlayCue(ChimeScale.Tap(MusicProfiles.For(_place ?? MusicPlace.Farm), index, duckGain, duckSeconds), 1f, 0f);
+        }
+        catch
+        {
+            // silence is fine
+        }
+    }
+
+    /// <summary>SB-26: the echo of the last notes, at half volume (<paramref name="volume"/>).</summary>
+    public void PlayChimeEcho(IReadOnlyList<int> notes, float volume = 0.5f, int stepMs = 220)
+    {
+        if (_disposed || !_settings.SoundEffects || notes.Count == 0) return;
+        try
+        {
+            Engine.PlayCue(ChimeScale.Echo(MusicProfiles.For(_place ?? MusicPlace.Farm), notes, stepMs), volume, 0f);
+        }
+        catch
+        {
+            // silence is fine
+        }
+    }
+
     /// <summary>How many lines have been spoken, and the last voice and how long it ran (for the Debug probe and the tests).</summary>
     public int LinesSpoken { get; private set; }
 

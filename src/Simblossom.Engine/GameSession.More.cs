@@ -25,6 +25,7 @@ public sealed partial class GameSession
         WalkToPoint c => DoWalkToPoint(c.X, c.Y),
         Sit => DoSit(),
         StandUp => DoStandUp(),
+        TapChime c => DoTapChime(c.Index),
         UpgradeFence c => DoUpgradeFence(c.FieldId),
         ChangeLook c => DoChangeLook(c.Look, c.Pronouns),
         _ => DispatchVillage(command),

@@ -20,6 +20,12 @@ public sealed record Arrived(TargetId Target) : IGameEvent;
 public sealed record SatDown : IGameEvent;
 public sealed record StoodUp : IGameEvent;
 
+/// <summary>SB-26: a chime was struck (0 to 4 flowers, 5 to 7 tubes). The App plays the note and bends the flower.</summary>
+public sealed record ChimeTapped(int Index) : IGameEvent;
+
+/// <summary>SB-26: the quiet echo of the last notes played (at most eight, in order).</summary>
+public sealed record ChimeEcho(IReadOnlyList<int> Notes) : IGameEvent;
+
 /// <summary>SB-27: the farmer's thought on the bench (the App shows it as an italic card).</summary>
 public sealed record ThoughtShown(string Id, string Text) : IGameEvent;
 public sealed record ErrorEvent(string Text) : IGameEvent;

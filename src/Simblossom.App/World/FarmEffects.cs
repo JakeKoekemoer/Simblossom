@@ -11,6 +11,8 @@ public enum EffectKind : byte
     WaterSparkle,
     /// <summary>A ring that opens out: a harvest.</summary>
     HarvestPop,
+    /// <summary>SB-26: a small musical note floats up from a struck chime and fades.</summary>
+    Note,
 }
 
 /// <summary>
@@ -55,7 +57,7 @@ public sealed class FarmEffects
         for (int i = 0; i < Max; i++)
         {
             if (_effects[i].Alive) continue;
-            _effects[i] = new Effect { Kind = kind, X = worldX, Y = worldY, Age = 0, Life = Reduced ? 0.25f : kind == EffectKind.WaterSparkle ? 0.7f : 0.5f, Alive = true };
+            _effects[i] = new Effect { Kind = kind, X = worldX, Y = worldY, Age = 0, Life = Reduced ? 0.25f : kind == EffectKind.Note ? 1.1f : kind == EffectKind.WaterSparkle ? 0.7f : 0.5f, Alive = true };
             return;
         }
     }
@@ -143,6 +145,21 @@ public sealed class FarmEffects
                         canvas.FillEllipse(p.X + dx - r, p.Y - 22 * z + fall - r, r * 2, r * 2.6f);
                     }
                     break;
+
+                case EffectKind.Note:
+                {
+                    // A note head, a stem and a flag, drifting up and a little sideways. Shape as well as sound: never only colour.
+                    float rise = 34f * t * z, sway = MathF.Sin(t * 5f) * 4f * z;
+                    float nx = p.X + sway, ny = p.Y - 24 * z - rise;
+                    canvas.Alpha = fade;
+                    canvas.FillColor = DustInk;
+                    canvas.FillEllipse(nx - 3.6f * z, ny - 2.4f * z, 7.2f * z, 4.8f * z);
+                    canvas.StrokeColor = DustInk;
+                    canvas.StrokeSize = 1.6f * z;
+                    canvas.DrawLine(nx + 3.4f * z, ny, nx + 3.4f * z, ny - 11 * z);
+                    canvas.DrawLine(nx + 3.4f * z, ny - 11 * z, nx + 8 * z, ny - 7 * z);
+                    break;
+                }
 
                 case EffectKind.HarvestPop:
                     canvas.Alpha = fade;
