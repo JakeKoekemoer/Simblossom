@@ -85,3 +85,26 @@ public sealed record FishRow(
 
 public sealed record FishKept(string SpeciesId, int LengthCm) : IGameEvent;
 public sealed record FishReleased(string SpeciesId, bool SatchelWasFull) : IGameEvent;
+
+// SB-13: the Catch card and the Pond almanac.
+
+public enum FishTierName
+{
+    Common,
+    Uncommon,
+    Rare,
+    VeryRare,
+    Legendary,
+}
+
+/// <summary>What the Catch card shows for the fish just landed: it is tinted at 2x, named, measured in words and priced in words.</summary>
+public sealed record CatchCardSnapshot(FishRow Fish, FishTierName Tier, string TierWords, string LengthWords, string PriceWords, bool NewRecord, string? SpecialLine);
+
+/// <summary>One of the fourteen slots of the Pond almanac.</summary>
+/// <param name="Caught">Kept at least once: the best catch is shown tinted. Otherwise a "?" with the hint.</param>
+/// <param name="Resting">The Legendary only: this season's is already taken ("seen, not biting").</param>
+public sealed record AlmanacSlot(
+    string SpeciesId, string Name, FishTierName Tier, bool Seen, bool Caught, int TimesCaught, int BestLengthCm,
+    int Hue, int Saturation, int Lightness, int PatternSeed, bool FixedColours, string Shape, string ArtKey, string Note, string Hint, bool Resting);
+
+public sealed record AlmanacSnapshot(IReadOnlyList<AlmanacSlot> Slots, int CaughtCount, int Total, string Summary);

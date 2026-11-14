@@ -65,7 +65,7 @@ public class FishCatalogTests
     {
         var three = FishCatalog.TierWeightsFor(Rules, 3);
         Assert.Equal(30, three[FishTier.VeryRare]);
-        Assert.Equal(558, three[FishTier.Common]);
+        Assert.Equal(556, three[FishTier.Common]); // SB-13: the Fine rod also doubles the Legendary (2 to 4), taken from Common
         Assert.Equal(1000, three.Values.Sum());
         Assert.Equal(2, Rules.Rod(3)!.LegendaryMultiplier);
     }

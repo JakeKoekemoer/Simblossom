@@ -159,15 +159,16 @@ public static class SnapshotBuilder
     public static List<FishRow> FishRows(GameState state, GameContent content, int charmPerMille)
     {
         var rows = new List<FishRow>();
-        for (int i = 0; i < state.Inventory.Fish.Count; i++)
-        {
-            var item = state.Inventory.Fish[i];
-            var def = content.Fish.Find(item.Fish.SpeciesId)!;
-            int store = FishInventory.StorePrice(def, item.Fish.LengthCm, charmPerMille);
-            int market = FishInventory.MarketPrice(def, item.Fish.LengthCm, state.StallPrice, content, charmPerMille);
-            rows.Add(new FishRow(i, def.Id, def.Name, item.Fish.LengthCm, item.Fish.Colour.H, item.Fish.Colour.S, item.Fish.Colour.L, item.Fish.PatternSeed,
-                (FishWhere)(int)item.Place, store, market, FishInventory.Words(def, item.Fish.LengthCm, store), def.FixedColours, def.Shape, content.Fish.ArtKey(def)));
-        }
+        for (int i = 0; i < state.Inventory.Fish.Count; i++) rows.Add(FishRow(i, state.Inventory.Fish[i], state, content, charmPerMille));
         return rows;
+    }
+
+    public static FishRow FishRow(int index, FishItem item, GameState state, GameContent content, int charmPerMille)
+    {
+        var def = content.Fish.Find(item.Fish.SpeciesId)!;
+        int store = FishInventory.StorePrice(def, item.Fish.LengthCm, charmPerMille);
+        int market = FishInventory.MarketPrice(def, item.Fish.LengthCm, state.StallPrice, content, charmPerMille);
+        return new FishRow(index, def.Id, def.Name, item.Fish.LengthCm, item.Fish.Colour.H, item.Fish.Colour.S, item.Fish.Colour.L, item.Fish.PatternSeed,
+            (FishWhere)(int)item.Place, store, market, FishInventory.Words(def, item.Fish.LengthCm, store), def.FixedColours, def.Shape, content.Fish.ArtKey(def));
     }
 }

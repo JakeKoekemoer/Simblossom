@@ -6,7 +6,7 @@ using Simblossom.Domain.Rng;
 namespace Simblossom.Engine.Fishing;
 
 /// <summary>What one cast needs from the farm: the day, the rod, the pace and the "fishing" random stream.</summary>
-public sealed record FishingContext(Season Season, WeatherKind Weather, int RodLevel, bool Relaxed, bool ReducedEffects, Pcg32 Rng);
+public sealed record FishingContext(Season Season, WeatherKind Weather, int RodLevel, bool Relaxed, bool ReducedEffects, Pcg32 Rng, FishLuck Luck = default);
 
 /// <summary>
 /// SB-10: cast, wait, bite, reel. Idle, Casting, Waiting, Bite, Reeling, then the fish is caught or slips away and it is Idle again.
@@ -137,7 +137,7 @@ public sealed class FishingSession(FishRules rules, Action<IGameEvent> raise)
     private void BeginBite()
     {
         var c = _ctx!;
-        Rolled = FishRoller.Roll(rules, c.Season, c.Weather, c.RodLevel, c.Rng);
+        Rolled = FishRoller.Roll(rules, c.Season, c.Weather, c.RodLevel, c.Rng, c.Luck);
         Phase = FishingPhase.Bite;
         _timerMs = _windowMs;
         raise(new BiteStarted());

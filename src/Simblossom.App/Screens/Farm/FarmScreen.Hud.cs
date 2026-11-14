@@ -375,6 +375,7 @@ public sealed partial class FarmScreen
         bool wasOpen = _card.IsVisible || _sheet.IsVisible;
         _card.IsVisible = false;
         _sheet.IsVisible = false;
+        if (_sheetStroke is not null) { _sheet.Stroke = _sheetStroke; _sheet.StrokeThickness = _sheetThickness; }
         _overviewPanel.IsVisible = false;
         _cardKind = null;
         _digUpArmed = false;
@@ -893,7 +894,7 @@ public sealed partial class FarmScreen
     {
         var open = new List<string>();
         if (_card is { IsVisible: true }) open.Add(_cardKind == "pond" ? "farm.pond.card" : "farm.card." + _cardKind);
-        if (_sheet is { IsVisible: true }) open.Add("farm.sheet");
+        if (_sheet is { IsVisible: true }) open.Add(_cardKind == "catch" ? "farm.catch.card" : "farm.sheet");
         if (_rest is { IsVisible: true }) open.Add("farm.rest");
         if (_overviewPanel is { IsVisible: true }) open.Add("farm.overview");
         return open.ToArray();

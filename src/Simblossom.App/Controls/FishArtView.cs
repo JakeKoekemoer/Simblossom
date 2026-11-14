@@ -25,8 +25,16 @@ public sealed class FishArtView : GraphicsView, IDrawable
         ? Color.FromArgb("#D9B25E")
         : Color.FromHsla(fish.Hue / 360.0, fish.Saturation / 100.0, fish.Lightness / 100.0);
 
+    /// <summary>An ink-only outline for a fish not caught yet (the almanac).</summary>
+    public bool Silhouette { get; init; }
+
     public void Draw(ICanvas canvas, RectF dirty)
     {
+        if (Silhouette)
+        {
+            DrawSilhouette(canvas, dirty);
+            return;
+        }
         if (TryDrawArt(canvas, dirty)) return;
         DrawFallback(canvas, dirty);
     }
@@ -50,6 +58,22 @@ public sealed class FishArtView : GraphicsView, IDrawable
         float w = vb.Width * fit, h = vb.Height * fit;
         canvas.DrawImage(image, (dirty.Width - w) / 2, (dirty.Height - h) / 2, w, h);
         return true;
+    }
+
+    private void DrawSilhouette(ICanvas canvas, RectF dirty)
+    {
+        float w = dirty.Width, h = dirty.Height;
+        float cx = w * 0.46f, cy = h / 2;
+        var (fw, fh) = Family(_fish.Shape);
+        float bodyW = w * 0.62f * fw, bodyH = h * 0.5f * fh;
+        canvas.FillColor = Palette.Ink.WithAlpha(0.22f);
+        canvas.FillEllipse(cx - bodyW / 2, cy - bodyH / 2, bodyW, bodyH);
+        var tail = new PathF();
+        tail.MoveTo(cx + bodyW * 0.42f, cy);
+        tail.LineTo(cx + bodyW * 0.42f + w * 0.2f, cy - bodyH * 0.55f);
+        tail.LineTo(cx + bodyW * 0.42f + w * 0.2f, cy + bodyH * 0.55f);
+        tail.Close();
+        canvas.FillPath(tail);
     }
 
     private void DrawFallback(ICanvas canvas, RectF dirty)

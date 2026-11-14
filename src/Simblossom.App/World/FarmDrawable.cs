@@ -79,6 +79,9 @@ public sealed class FarmDrawable : IDrawable
 
     public bool ReducedEffects { get; set; }
 
+    /// <summary>The Legendary catch's golden glow, 0 to about 0.35 (SB-13).</summary>
+    public float ShimmerAlpha { get; set; }
+
     /// <summary>The decorations by id (art, scale), set by the farm screen.</summary>
     public Simblossom.Domain.Charm.DecorRules? DecorDefs { get; set; }
 
@@ -224,6 +227,11 @@ public sealed class FarmDrawable : IDrawable
         if (ShowEmptyDecorSpots) DrawEmptyDecorSpots(canvas, state, cull);
         if (session.FishingActive && Layout.Pond is { } pond) DrawFishing(canvas, session, pond);
         Effects?.Draw(canvas, camera);
+        if (ShimmerAlpha > 0.001f)
+        {
+            canvas.FillColor = Color.FromRgba(246, 227, 174, (int)(Math.Clamp(ShimmerAlpha, 0f, 1f) * 255));
+            canvas.FillRectangle(dirtyRect);
+        }
         if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
 
         NeedsAnotherFrame = _tiles.Unfinished;

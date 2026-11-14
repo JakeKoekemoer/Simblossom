@@ -21,6 +21,8 @@ public sealed class SaveData
     public VillageData? Village { get; set; }
     public StoryData? Story { get; set; }
     public ResidentsData? Residents { get; set; }
+    /// <summary>Optional: the Pond almanac (saves from before it have none).</summary>
+    public FishingData? Fishing { get; set; }
     public Dictionary<string, string> Settings { get; set; } = [];
 }
 
@@ -132,6 +134,26 @@ public sealed class FishData
     public int L { get; set; }
     public int PatternSeed { get; set; }
     public string Place { get; set; } = "Satchel";
+}
+
+public sealed class SpeciesRecordData
+{
+    public int TimesCaught { get; set; }
+    public bool Seen { get; set; }
+    public int BestLengthCm { get; set; }
+    public int H { get; set; }
+    public int S { get; set; }
+    public int L { get; set; }
+}
+
+public sealed class FishingData
+{
+    public Dictionary<string, SpeciesRecordData> Species { get; set; } = [];
+    public int CatchesSinceLegendary { get; set; }
+    public int LegendarySeason { get; set; } = -1;
+    public bool NewsPending { get; set; }
+    public bool PrintPending { get; set; }
+    public bool PrintGiven { get; set; }
 }
 
 public sealed class InventoryData

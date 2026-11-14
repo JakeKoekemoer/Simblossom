@@ -77,6 +77,7 @@ public sealed partial class GameSession
         State.Notes["charm.morning"] = charm.Label;
         foreach (string note in _morningNotes) report.ExtraRows.Add(new MorningRow("ui/icons/journal", note, "journal"));
         _morningNotes.Clear();
+        RunFishingNight(report);
         RunSlipsNight(report);
     }
 

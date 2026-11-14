@@ -61,6 +61,14 @@
       "Legendary": { "speedPerMillePerSecond": 700, "holdMinMs": 400, "holdMaxMs": 800 }
     }
   },
+  "words": { "tiddlerBelowPercent": 20, "goodSizeFromPercent": 60 },
+  "legendary": {
+    "_comment": "SB-13. Odds: the Legendary tier weight (2 per mille) times the rod's multiplier; after pityAfter catches without one the odds rise by pityPerMille for every further pityStep catches. One Legendary per season. The news reaches the village next morning: every resident met gains newsFriendship points.",
+    "pityAfter": 400, "pityStep": 50, "pityPerMille": 1, "newsFriendship": 40,
+    "catchLine": "A Golden Blossom Carp. The shopkeeper will not believe you.",
+    "newsRow": "Word of your golden carp has reached the village",
+    "printRow": "The shopkeeper framed a print of your catches"
+  },
   "rods": [
     { "level": 1, "name": "Battered rod", "biteWindowBonusMs": 0, "biteWaitReductionMs": 0, "tierShifts": {}, "legendaryMultiplier": 1 },
     { "level": 2, "name": "Mended rod", "biteWindowBonusMs": 300, "biteWaitReductionMs": 1000, "tierShifts": { "Rare": 30 }, "legendaryMultiplier": 1 },

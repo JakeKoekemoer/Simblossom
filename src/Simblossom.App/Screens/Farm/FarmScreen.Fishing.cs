@@ -130,12 +130,8 @@ public sealed partial class FarmScreen
             case BiteStarted:
                 Canvas.Wake();
                 break;
-            case FishCaught caught:
-                // SB-13 turns this into the Catch card (Keep or Release); until then the catch is named in a toast and kept.
-                string name = _game.Content.Fish.Find(caught.SpeciesId)?.Name ?? caught.SpeciesId;
-                ShowToast($"{name} · {caught.LengthCm} cm");
-                _session?.Execute(new KeepCatch());
-                ShowPondCard();
+            case FishCaught:
+                ShowCatchCard();
                 break;
             case FishSlipped:
             case BiteMissed:

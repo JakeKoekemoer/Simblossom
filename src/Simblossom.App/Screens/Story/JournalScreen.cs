@@ -26,10 +26,10 @@ public sealed class JournalScreen : GameScreen
         Place(Ui.RoundButton("journal.close", null, () => Host.ShowFarm(), size: 44, glyph: "×"), 851, 12);
 
         var tabs = new HorizontalStackLayout { Spacing = 6 };
-        foreach (string tab in new[] { "Story", "Order slips", "Neighbours" })
+        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Pond" })
         {
             string captured = tab;
-            var button = Ui.Button($"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 13);
+            var button = Ui.Button(tab == "Pond" ? "journal.pond.tab" : $"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 13);
             button.MinimumHeightRequest = 38;
             _tabs[tab] = button;
             tabs.Children.Add(button);
@@ -45,6 +45,7 @@ public sealed class JournalScreen : GameScreen
         if (argument == "slips") _tab = "Order slips";
         else if (argument == "neighbours") _tab = "Neighbours";
         else if (argument == "story") _tab = "Story";
+        else if (argument == "pond") _tab = "Pond";
         var session = Game.Session;
         if (session is not null)
         {
@@ -73,6 +74,7 @@ public sealed class JournalScreen : GameScreen
         {
             case "Story": StoryTab(session); break;
             case "Order slips": SlipsTab(session); break;
+            case "Pond": PondTab(session); break;
             default: NeighboursTab(session); break;
         }
         Host.Report();
@@ -151,6 +153,87 @@ public sealed class JournalScreen : GameScreen
 
         if (shown.Number == 0)
             _page.Children.Add(Ui.Button("journal.intro", "Read the beginning again", () => Host.Go("intro:replay"), ButtonKind.Option, fontSize: 13));
+    }
+
+    // ---- Pond almanac (SB-13) ----
+
+    private bool _showFishingTips;
+
+    private void PondTab(GameSession session)
+    {
+        var almanac = session.BuildAlmanac();
+
+        var summary = Ui.Heading("Pond almanac", 17);
+        summary.AutomationId = "journal.pond.heading";
+        var count = Ui.Text(almanac.Summary, 13, Fonts.NunitoBold, Palette.MutedText);
+        count.AutomationId = "journal.pond.summary";
+        _left.Children.Add(summary);
+        _left.Children.Add(count);
+        _left.Children.Add(Ui.Text("Keep a fish to write it in. A fish you let go still counts as seen.", 11.5, Fonts.NunitoSemiBold, Palette.MutedText));
+        _left.Children.Add(Ui.Button("journal.pond.tutorial", _showFishingTips ? "Hide how to fish" : "How to fish", () =>
+        {
+            _showFishingTips = !_showFishingTips;
+            Refresh();
+        }, ButtonKind.Option, fontSize: 12.5));
+        _left.Children.Add(Ui.Button("journal.pond.go", "Go to the pond", () => { Host.ShowFarm(); session.Execute(new WalkTo(new TargetId(TargetId.Pond))); }, ButtonKind.Option, fontSize: 12.5));
+
+        if (_showFishingTips)
+        {
+            var tips = new VerticalStackLayout { Spacing = 4, Children =
+            {
+                Ui.Heading("How to fish", 17),
+                Ui.Text("Walk to the pond and tap Cast a line. It costs no stamina and never moves the day.", 12.5, Fonts.NunitoSemiBold),
+                Ui.Text("Wait for the bobber to dip, then tap the big button before the ripple fades.", 12.5, Fonts.NunitoSemiBold),
+                Ui.Text("Hold the button to lift the green zone and keep the fish inside it until the strip fills.", 12.5, Fonts.NunitoSemiBold),
+                Ui.Text("On Relaxed pace a fish is never lost. A better rod gives longer bites and finer fish.", 12.5, Fonts.NunitoSemiBold),
+            } };
+            tips.AutomationId = "journal.pond.tips";
+            _page.Children.Add(tips);
+            return;
+        }
+
+        var grid = new FlexLayout { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, Direction = Microsoft.Maui.Layouts.FlexDirection.Row };
+        foreach (var slot in almanac.Slots)
+        {
+            var s = slot;
+            var row = new FishRow(0, s.SpeciesId, s.Name, s.BestLengthCm, s.Hue, s.Saturation, s.Lightness, s.PatternSeed, FishWhere.Satchel, 0, 0, s.Name, s.FixedColours, s.Shape, s.ArtKey);
+            var art = new FishArtView(row, 30) { Silhouette = !s.Caught, HorizontalOptions = LayoutOptions.Center };
+            string line1 = s.Caught ? s.Name : s.Seen ? $"{s.Name} (seen)" : "?";
+            string line2 = s.Caught ? $"Best {s.BestLengthCm} cm · caught {s.TimesCaught}" : s.Resting ? "Seen, not biting this season" : s.Hint;
+            var name = Ui.Text(line1, 11.5, Fonts.NunitoExtraBold);
+            name.HorizontalTextAlignment = TextAlignment.Center;
+            name.LineBreakMode = LineBreakMode.TailTruncation;
+            var detail = Ui.Text(line2, 9.5, Fonts.NunitoSemiBold, Palette.MutedText);
+            detail.HorizontalTextAlignment = TextAlignment.Center;
+            detail.MaxLines = 2;
+            detail.LineBreakMode = LineBreakMode.TailTruncation;
+            var note = s.Caught ? Ui.Text(s.Note, 9, Fonts.NunitoSemiBold, Palette.MutedText) : null;
+            if (note is not null)
+            {
+                note.HorizontalTextAlignment = TextAlignment.Center;
+                note.MaxLines = 3;
+                note.LineBreakMode = LineBreakMode.TailTruncation;
+            }
+            var stack = new VerticalStackLayout { Spacing = 1, Children = { new Grid { HeightRequest = 42, Children = { art } }, name, detail } };
+            if (note is not null) stack.Children.Add(note);
+            var tile = new Border
+            {
+                AutomationId = $"journal.pond.slot.{s.SpeciesId}",
+                WidthRequest = 138,
+                MinimumHeightRequest = 108,
+                Margin = new Thickness(0, 0, 6, 6),
+                Padding = new Thickness(4, 4),
+                BackgroundColor = s.Caught ? Palette.Page : Palette.PageShade,
+                Stroke = new SolidColorBrush(s.Tier == FishTierName.Legendary && s.Caught ? Palette.Thatch : Palette.OptionBorder),
+                StrokeThickness = s.Tier >= FishTierName.VeryRare && s.Caught ? 3 : 1.5,
+                StrokeDashArray = s.Caught ? null : new DoubleCollection { 3, 2 },
+                StrokeShape = new RoundRectangle { CornerRadius = 12 },
+                Content = stack,
+            };
+            SemanticProperties.SetDescription(tile, s.Caught ? $"{s.Name}, best {s.BestLengthCm} centimetres, caught {s.TimesCaught} times" : $"Not caught yet. {s.Hint}");
+            grid.Children.Add(tile);
+        }
+        _page.Children.Add(grid);
     }
 
     // ---- Order slips ----

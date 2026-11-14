@@ -55,6 +55,8 @@ public static class ContentLoader
         Require(fish?.Species, "fish.json", "species", problems);
         Require(fish?.Rods, "fish.json", "rods", problems);
         Require(fish?.Minigame, "fish.json", "minigame", problems);
+        Require(fish?.Legendary, "fish.json", "legendary", problems);
+        Require(fish?.Words, "fish.json", "words", problems);
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
         Require(items?.Items, "items.json", "items", problems);

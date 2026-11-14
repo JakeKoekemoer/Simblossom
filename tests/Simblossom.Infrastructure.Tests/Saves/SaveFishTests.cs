@@ -53,4 +53,37 @@ public class SaveFishTests
         root["inventory"]!["fish"]![0]!["species"] = "sturgeon";
         Assert.Empty(saves.Repository.Parse(root.ToJsonString()).Inventory.Fish);
     }
+
+    [Fact]
+    public void TheAlmanac_SurvivesTheRoundTrip_WithThePityAndTheSeason()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        var r = session.State.FishRecords;
+        r.Kept(Fish("perch", 31, 101, 12), TempSaves.Content.Fish);
+        r.Kept(Fish("perch", 22, 99, 12), TempSaves.Content.Fish);
+        r.Of("pike").Seen = true;
+        r.CatchesSinceLegendary = 77;
+        r.LegendarySeason = 6;
+        r.NewsPending = true;
+        r.PrintGiven = true;
+        saves.Repository.Save(1, session.State);
+
+        var loaded = saves.Repository.Load(1).State!.FishRecords;
+
+        Assert.Equal((2, 31, new FishColour(101, 41, 37)), (loaded.Find("perch")!.TimesCaught, loaded.Find("perch")!.BestLengthCm, loaded.Find("perch")!.BestColour));
+        Assert.True(loaded.Find("pike")!.Seen);
+        Assert.Equal((77, 6, true, true), (loaded.CatchesSinceLegendary, loaded.LegendarySeason, loaded.NewsPending, loaded.PrintGiven));
+    }
+
+    [Fact]
+    public void ASaveWithoutAnAlmanac_StillLoads_Empty()
+    {
+        using var saves = new TempSaves();
+        var root = JsonNode.Parse(SaveRepository.Serialize(TempSaves.PlayedFarm().State))!.AsObject();
+        root.Remove("fishing");
+        var loaded = saves.Repository.Parse(root.ToJsonString());
+        Assert.Empty(loaded.FishRecords.Species);
+        Assert.Equal(-1, loaded.FishRecords.LegendarySeason);
+    }
 }

@@ -1,3 +1,7 @@
+using Simblossom.Domain.Content;
+using Simblossom.Domain.Inventory;
+using Simblossom.Domain.Story;
+using Simblossom.Domain.Village;
 using Simblossom.Domain.Economy;
 using Simblossom.Contracts;
 using Simblossom.Domain.Fishing;
@@ -28,9 +32,15 @@ public sealed partial class GameSession
     public FishingSession Fishing => _fishing ??= new FishingSession(Content.Fish, e =>
     {
         // The fish just landed waits to be kept or released (the Catch card, SB-13).
-        if (e is FishCaught c) PendingCatch = new FishInstance(c.SpeciesId, c.LengthCm, new FishColour(c.Hue, c.Saturation, c.Lightness), c.PatternSeed, 0);
+        if (e is FishCaught c) OnLanded(new FishInstance(c.SpeciesId, c.LengthCm, new FishColour(c.Hue, c.Saturation, c.Lightness), c.PatternSeed, 0));
         Raise(e);
     });
+
+    private void OnLanded(FishInstance fish)
+    {
+        PendingCatch = fish;
+        if (Content.Fish.Find(fish.SpeciesId) is { } landed) State.FishRecords.Landed(landed, State.Date);
+    }
 
     /// <summary>The fish just landed, until it is kept or released. Null when there is none.</summary>
     public FishInstance? PendingCatch { get; private set; }
@@ -51,7 +61,7 @@ public sealed partial class GameSession
 
         _holdingRod = true;
         Fishing.Cast(new FishingContext(State.Date.Season, State.Forecast.Today.Kind, State.Tools.RodLevel,
-            State.Pace == Domain.Content.Pace.Relaxed, FishingReducedEffects, State.Rng.Get(RngStreams.Fishing)));
+            State.Pace == Domain.Content.Pace.Relaxed, FishingReducedEffects, State.Rng.Get(RngStreams.Fishing), State.FishRecords.Luck(State.Date)));
         return CommandResult.Done;
     }
 
@@ -65,9 +75,83 @@ public sealed partial class GameSession
             Raise(new FishReleased(fish.SpeciesId, SatchelWasFull: true));
             return CommandResult.Refused(FishInventory.SatchelFull);
         }
+        State.FishRecords.Kept(fish, Content.Fish);
         Raise(new FishKept(fish.SpeciesId, fish.LengthCm));
         RequestAutosave("fish");
         return CommandResult.Done;
+    }
+
+    private static FishTierName TierName(FishTier tier) => (FishTierName)(int)tier;
+
+    /// <summary>What the Catch card shows for the fish just landed (null when there is none).</summary>
+    public CatchCardSnapshot? CatchCard
+    {
+        get
+        {
+            if (PendingCatch is not { } fish || Content.Fish.Find(fish.SpeciesId) is not { } def) return null;
+            bool record = State.FishRecords.WouldBeRecord(def.Id, fish.LengthCm);
+            var row = SnapshotBuilder.FishRow(0, new FishItem(fish, FishPlace.Satchel), State, Content, Charm.MultiplierPerMille);
+            var w = Content.Fish.Words;
+            var tier = TierName(def.Tier);
+            return new CatchCardSnapshot(row, tier, CatchPresenter.TierWords(tier),
+                CatchPresenter.LengthWords(fish.LengthCm, def.MinCm, def.MaxCm, record, w.TiddlerBelowPercent, w.GoodSizeFromPercent),
+                CatchPresenter.PriceWords(row.StorePrice), record, def.Tier == FishTier.Legendary ? Content.Fish.Legendary.CatchLine : null);
+        }
+    }
+
+    /// <summary>The Pond almanac: fourteen slots with the best catch of each, or a hint where it is not caught yet.</summary>
+    public AlmanacSnapshot BuildAlmanac()
+    {
+        var slots = new List<AlmanacSlot>();
+        foreach (var def in Content.Fish.Species)
+        {
+            var record = State.FishRecords.Find(def.Id);
+            bool caught = record is { TimesCaught: > 0 };
+            var colour = caught ? record!.BestColour : def.BaseColour;
+            var seasons = def.Seasons.Select(s => s.ToString()).ToList();
+            slots.Add(new AlmanacSlot(def.Id, def.Name, TierName(def.Tier), record is { Seen: true } || caught, caught, record?.TimesCaught ?? 0, record?.BestLengthCm ?? 0,
+                colour.H, colour.S, colour.L, 0, def.FixedColours, def.Shape, Content.Fish.ArtKey(def), def.Note,
+                CatchPresenter.Hint(seasons, def.Weather?.ToString()),
+                def.Tier == FishTier.Legendary && State.FishRecords.LegendaryResting(State.Date)));
+        }
+        int count = slots.Count(s => s.Caught);
+        return new AlmanacSnapshot(slots, count, slots.Count, $"{count} of {slots.Count} fish caught");
+    }
+
+    /// <summary>Night step: the news of a Legendary reaches the village, and a full almanac is framed (SB-13).</summary>
+    internal void RunFishingNight(NightReport report)
+    {
+        var records = State.FishRecords;
+        if (records.NewsPending)
+        {
+            records.NewsPending = false;
+            var l = Content.Fish.Legendary;
+            report.ExtraRows.Add(new MorningRow("ui/icons/friendship", l.NewsRow, "journal"));
+            foreach (var (id, resident) in State.Residents)
+                if (resident.Met && Content.Residents.ContainsKey(id)) FriendshipService.Add(resident, l.NewsFriendship, Content);
+            StoryService.Enqueue(State, "golden_carp");
+        }
+        if (records.PrintPending && !records.PrintGiven)
+        {
+            records.PrintPending = false;
+            records.PrintGiven = true;
+            if (Content.Items.ContainsKey("framed_print"))
+            {
+                var added = InventoryService.AddToStorageFirst(State.Inventory, "framed_print", Quality.Standard, 1);
+                if (!added.Result.Ok) InventoryService.Add(State.Inventory, "framed_print", Quality.Standard, 1);
+            }
+            report.ExtraRows.Add(new MorningRow("props/decor_framed_print", Content.Fish.Legendary.PrintRow, "farm"));
+        }
+    }
+
+    /// <summary>Debug builds: a fish of this species lands now, with the Catch card to follow. Not a rule; it never touches the "fishing" stream.</summary>
+    public bool DebugCatch(string speciesId)
+    {
+        if (Content.Fish.Find(speciesId) is not { } def) return false;
+        var fish = FishRoller.RollSpecies(def, new Domain.Rng.Pcg32(Domain.Rng.Pcg32.Seeded((ulong)(State.FishRecords.CatchesSinceLegendary + 1) * 7919UL, 3).State));
+        OnLanded(fish);
+        Raise(new FishCaught(fish.SpeciesId, fish.LengthCm, fish.Colour.H, fish.Colour.S, fish.Colour.L, fish.PatternSeed));
+        return true;
     }
 
     private CommandResult DoReleaseCatch()

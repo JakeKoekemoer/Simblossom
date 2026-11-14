@@ -134,6 +134,9 @@ public sealed class GameState
 
     public Economy.PriceSetting StallPrice { get; set; } = Economy.PriceSetting.Fair;
 
+    /// <summary>The Pond almanac and the Legendary bookkeeping (SB-13).</summary>
+    public Domain.Fishing.FishingRecords FishRecords { get; } = new();
+
     public Village.ResidentState Resident(string id)
     {
         if (!Residents.TryGetValue(id, out var r)) Residents[id] = r = new Village.ResidentState();

@@ -33,6 +33,13 @@
       ]
     },
     {
+      "id": "golden_carp", "location": "store",
+      "trigger": null,
+      "lines": [
+        { "speaker": "shopkeeper", "text": "A golden carp? With blossom on its fins? Pull the other one. ...Oh. You're serious. Well. I'll put it in the window, if you like, in spirit." }
+      ]
+    },
+    {
       "id": "ch1_lease", "location": "store",
       "trigger": { "on": "afterObjective", "id": "c1g" },
       "lines": [

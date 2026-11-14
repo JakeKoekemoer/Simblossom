@@ -77,6 +77,11 @@ public static class ContentValidator
         }
         if (f.Rods.Count == 0) errors.Add($"{file}: rods must not be empty.");
 
+        if (f.Words.TiddlerBelowPercent < 0 || f.Words.GoodSizeFromPercent <= f.Words.TiddlerBelowPercent || f.Words.GoodSizeFromPercent > 100) errors.Add($"{file}: words tiddlerBelowPercent must be below goodSizeFromPercent, which is at most 100.");
+        var lg = f.Legendary;
+        if (lg.PityAfter < 1 || lg.PityStep < 1 || lg.PityPerMille < 0 || lg.NewsFriendship < 0) errors.Add($"{file}: legendary pityAfter and pityStep must be at least 1, pityPerMille and newsFriendship zero or above.");
+        if (string.IsNullOrWhiteSpace(lg.CatchLine) || string.IsNullOrWhiteSpace(lg.NewsRow) || string.IsNullOrWhiteSpace(lg.PrintRow)) errors.Add($"{file}: legendary catchLine, newsRow and printRow must not be empty.");
+
         var m = f.Minigame;
         if (m.CastMs <= 0 || m.BiteWindowClassicMs <= 0 || m.BiteWindowRelaxedMs <= 0 || m.SlipMs <= 0 || m.ZoneEaseMs <= 0) errors.Add($"{file}: minigame times (castMs, biteWindowClassicMs, biteWindowRelaxedMs, slipMs, zoneEaseMs) must be above zero.");
         if (m.WaitMinMs <= 0 || m.WaitMaxMs < m.WaitMinMs) errors.Add($"{file}: minigame waitMinMs must be above zero and not above waitMaxMs.");

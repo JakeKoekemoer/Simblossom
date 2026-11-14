@@ -78,18 +78,32 @@ public sealed record MinigameRules(
         new Dictionary<FishTier, MarkerRules>());
 }
 
+/// <summary>The Legendary fish's extra rules and its words (SB-13). After <see cref="PityAfter"/> catches without one, the odds rise by PityPerMille per further PityStep catches.</summary>
+public sealed record LegendaryRules(int PityAfter, int PityStep, int PityPerMille, int NewsFriendship, string CatchLine, string NewsRow, string PrintRow)
+{
+    public static readonly LegendaryRules Empty = new(400, 50, 1, 40, "", "", "");
+}
+
+/// <summary>Where the length words change (percent of the way from the species' shortest to longest): a tiddler below the first, a good size from the second.</summary>
+public sealed record WordsRules(int TiddlerBelowPercent, int GoodSizeFromPercent)
+{
+    public static readonly WordsRules Empty = new(20, 60);
+}
+
 /// <summary>Everything content/fish.json holds. Weights are per mille (a tenth of a percent) so 0.2% stays a whole number.</summary>
 public sealed record FishRules(
     IReadOnlyDictionary<FishTier, int> TierWeights,
     IReadOnlyDictionary<string, string> Shapes,
     IReadOnlyList<FishDefinition> Species,
     IReadOnlyList<RodDef> Rods,
-    MinigameRules Minigame)
+    MinigameRules Minigame,
+    LegendaryRules Legendary,
+    WordsRules Words)
 {
     public static readonly string[] ShapeFamilies = ["slim", "round", "long", "big"];
 
     public static readonly FishRules Empty = new(
-        new Dictionary<FishTier, int>(), new Dictionary<string, string>(), [], [], MinigameRules.Empty);
+        new Dictionary<FishTier, int>(), new Dictionary<string, string>(), [], [], MinigameRules.Empty, LegendaryRules.Empty, WordsRules.Empty);
 
     /// <summary>The art of the Golden Blossom Carp and any other species with fixed colours: it ignores the tint.</summary>
     public const string FixedColourArt = "fish/blossom_carp";

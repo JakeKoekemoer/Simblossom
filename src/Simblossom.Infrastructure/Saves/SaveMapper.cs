@@ -77,6 +77,16 @@ public static class SaveMapper
             },
             Story = new StoryData { Flags = Sorted(s.Flags), Notes = new SortedDictionary<string, string>(s.Notes, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value) },
             Residents = ToResidents(s),
+            Fishing = new FishingData
+            {
+                Species = s.FishRecords.Species.OrderBy(p => p.Key, StringComparer.Ordinal).ToDictionary(p => p.Key, p => new SpeciesRecordData
+                {
+                    TimesCaught = p.Value.TimesCaught, Seen = p.Value.Seen, BestLengthCm = p.Value.BestLengthCm,
+                    H = p.Value.BestColour.H, S = p.Value.BestColour.S, L = p.Value.BestColour.L,
+                }),
+                CatchesSinceLegendary = s.FishRecords.CatchesSinceLegendary, LegendarySeason = s.FishRecords.LegendarySeason,
+                NewsPending = s.FishRecords.NewsPending, PrintPending = s.FishRecords.PrintPending, PrintGiven = s.FishRecords.PrintGiven,
+            },
         };
 
         foreach (var (name, rng) in s.Rng.Export().OrderBy(p => p.Key, StringComparer.Ordinal))
@@ -237,6 +247,23 @@ public static class SaveMapper
             state.StallPrice = Enum.TryParse<Domain.Economy.PriceSetting>(data.Village.StallPrice, out var price) ? price : Domain.Economy.PriceSetting.Fair;
         }
         if (data.Residents is not null) FromResidents(data.Residents, state, content);
+        if (data.Fishing is { } fishing)
+        {
+            foreach (var (id, r) in fishing.Species)
+            {
+                if (content.Fish.Find(id) is null) continue;
+                var record = state.FishRecords.Of(id);
+                record.TimesCaught = Math.Max(0, r.TimesCaught);
+                record.Seen = r.Seen || r.TimesCaught > 0;
+                record.BestLengthCm = Math.Max(0, r.BestLengthCm);
+                record.BestColour = new Domain.Fishing.FishColour(Math.Clamp(r.H, 0, 359), Math.Clamp(r.S, 0, 100), Math.Clamp(r.L, 0, 100));
+            }
+            state.FishRecords.CatchesSinceLegendary = Math.Max(0, fishing.CatchesSinceLegendary);
+            state.FishRecords.LegendarySeason = fishing.LegendarySeason;
+            state.FishRecords.NewsPending = fishing.NewsPending;
+            state.FishRecords.PrintPending = fishing.PrintPending;
+            state.FishRecords.PrintGiven = fishing.PrintGiven;
+        }
         if (data.Story is not null)
         {
             foreach (var (key, value) in data.Story.Flags) state.Flags[key] = value;
