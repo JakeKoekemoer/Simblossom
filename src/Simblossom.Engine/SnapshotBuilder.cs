@@ -149,7 +149,7 @@ public static class SnapshotBuilder
             Stacks(state.Inventory.Satchel), state.Inventory.Satchel.Used, state.Inventory.Satchel.Capacity,
             Stacks(state.Inventory.Storage), state.Inventory.Storage.Used, state.Inventory.Storage.Capacity,
             seeds,
-            new ToolLevelsSnapshot(state.Tools.CanLevel, state.Tools.HoeLevel, state.Tools.BasketLevel, state.Tools.SatchelLevel),
+            new ToolLevelsSnapshot(state.Tools.CanLevel, state.Tools.HoeLevel, state.Tools.BasketLevel, state.Tools.SatchelLevel, state.Tools.RodLevel),
             state.Inventory.CountEverywhere("compost"));
     }
 }

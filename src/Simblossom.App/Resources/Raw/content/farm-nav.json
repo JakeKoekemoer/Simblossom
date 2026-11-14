@@ -1,6 +1,8 @@
 {
  "_source": "Starting blocker data for the farm nav grid, in farm-world units (1480 x 700). Tree footprints come from the 0.12-opacity shadow ellipses in the design map (two shadows lying outside the world were dropped). Other props were placed by eye from a render of the map and must be checked with the debug nav overlay (Phase 4.3) and adjusted.",
  "cellSize": 8,
+  "pondFishingSpot": { "x": 152, "y": 340, "_note": "SB-9: the south bank, a free cell; the farmer fishes from here" },
+  "pondLookAt": { "x": 165, "y": 300, "_note": "SB-9: the water the farmer faces (decides the mirror)" },
  "blockers": {
   "trees": [
    {

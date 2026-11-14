@@ -51,6 +51,9 @@ public sealed record DecorSpot(string Id, float X, float Y, string? Lot = null, 
 /// <summary>One piece of starting clutter (content/farm-clutter.json). A spot with a <see cref="Lot"/> belongs to that purchasable parcel.</summary>
 public sealed record ClutterSpot(string Id, string Kind, float X, float Y, string? Lot = null);
 
+/// <summary>The pond: its water (an ellipse, which also blocks walking), where the farmer fishes from on the south bank, and what they look at (SB-9).</summary>
+public sealed record PondLayout(Pt Centre, float Rx, float Ry, Pt FishingSpot, Pt LookAt);
+
 /// <summary>A rock, stump or mushroom patch on the meadow (content/farm-debris.json).</summary>
 public sealed record DebrisSpot(string Id, string Kind, float X, float Y);
 
@@ -76,7 +79,8 @@ public sealed record FarmLayout(
     Pt OrderBox,
     IReadOnlyList<DebrisSpot>? DebrisSpots = null,
     IReadOnlyList<ClutterSpot>? ClutterSpotList = null,
-    IReadOnlyList<DecorSpot>? DecorSpotList = null)
+    IReadOnlyList<DecorSpot>? DecorSpotList = null,
+    PondLayout? Pond = null)
 {
     public const string HomeField = "field";
 

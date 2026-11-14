@@ -7,7 +7,7 @@ using Simblossom.Engine.Movement;
 namespace Simblossom.Engine;
 
 /// <summary>Where the farmer is and what they are doing right now. Read every frame; not part of the cached snapshot.</summary>
-public readonly record struct FarmerPose(float X, float Y, bool FacingLeft, bool Walking, bool Sitting);
+public readonly record struct FarmerPose(float X, float Y, bool FacingLeft, bool Walking, bool Sitting, bool HoldingRod = false);
 
 public sealed partial class GameSession
 {
@@ -19,13 +19,14 @@ public sealed partial class GameSession
     private TargetId _walkTarget;
     private ICommand? _onArrival;
     private bool _facingLeft;
+    private bool _holdingRod;
 
     /// <summary>The farm as a place to walk. Null in rule tests that need no walking: commands then act at once.</summary>
     public FarmWorld? World { get; private set; }
 
     public bool IsWalking => _path is not null;
 
-    public FarmerPose Farmer => new(State.Player.X, State.Player.Y, _facingLeft, IsWalking, State.Player.Sitting);
+    public FarmerPose Farmer => new(State.Player.X, State.Player.Y, _facingLeft, IsWalking, State.Player.Sitting, _holdingRod);
 
     /// <summary>The rest of the current path, for the debug nav overlay.</summary>
     public IReadOnlyList<Vector2> CurrentPath => _path is null ? [] : _path.Skip(Math.Max(0, _pathIndex - 1)).ToList();
@@ -119,6 +120,7 @@ public sealed partial class GameSession
     private CommandResult StartWalkTo(Vector2 destination, TargetId target, ICommand? then)
     {
         if (State.Player.Sitting) StandNow();
+        _holdingRod = false;
 
         // Tapping during a walk re-targets from where the farmer is now.
         var path = World!.FindPath(Position, destination);
@@ -248,6 +250,11 @@ public sealed partial class GameSession
         _onArrival = null;
         Touch();
         Stats.Bump(State, Stats.Arrived(target.ToString()));
+        if (target.Kind == TargetId.Pond && World?.Layout.Pond is { } pond)
+        {
+            Face(pond.LookAt.X - State.Player.X);
+            _holdingRod = State.Tools.RodLevel > 0;
+        }
         Raise(new Arrived(target));
         RunStory();
         if (then is not null) Execute(then);

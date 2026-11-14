@@ -201,6 +201,8 @@ public sealed class FarmWorld
             }
             case TargetId.OrderBox:
                 return new Vector2(Layout.OrderBox.X, Layout.OrderBox.Y + 12);
+            case TargetId.Pond:
+                return Layout.Pond is { } pond ? new Vector2(pond.FishingSpot.X, pond.FishingSpot.Y) : null;
             default:
                 return null;
         }

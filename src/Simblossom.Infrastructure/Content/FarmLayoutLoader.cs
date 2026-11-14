@@ -19,12 +19,20 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source) };
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
             throw new ContentException([$"{LayoutFile} / {NavFile}: {e.Message}"]);
         }
+    }
+
+    /// <summary>The pond (the "pond" blocker of farm-nav.json) with its fishing spot and look-at point. Optional: without them there is no pond to fish.</summary>
+    private static PondLayout? ReadPond(JsonElement nav)
+    {
+        if (!nav.GetProperty("blockers").TryGetProperty("pond", out var pond) || !nav.TryGetProperty("pondFishingSpot", out var spot) || !nav.TryGetProperty("pondLookAt", out var look)) return null;
+        return new PondLayout(new Pt(Opt(pond, "cx"), Opt(pond, "cy")), Opt(pond, "rx"), Opt(pond, "ry"),
+            new Pt(Opt(spot, "x"), Opt(spot, "y")), new Pt(Opt(look, "x"), Opt(look, "y")));
     }
 
     /// <summary>The debris spots (content/farm-debris.json). The file is optional: without it the meadow is clear.</summary>

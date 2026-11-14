@@ -299,6 +299,7 @@ public sealed class FarmDrawable : IDrawable
             ToolKind.Basket => "farmer/item_basket",
             _ => null,
         };
+        if (pose.HoldingRod) item = "farmer/item_rod"; // SB-9: at the pond with the rod, it replaces the tool in hand
         if (item is not null && !pose.Sitting) Layer(canvas, item, x, y, mirror);
     }
 
@@ -430,6 +431,18 @@ public sealed class FarmDrawable : IDrawable
         {
             var p = Camera.WorldToScreen(gate);
             canvas.FillEllipse(p.X - 4, p.Y - 4, 8, 8);
+        }
+
+        if (world.Layout.Pond is { } pond)
+        {
+            // SB-9: the fishing spot and what the farmer looks at.
+            canvas.FillColor = Color.FromRgba(110, 154, 148, 230);
+            var spot = Camera.WorldToScreen(new Vector2(pond.FishingSpot.X, pond.FishingSpot.Y));
+            canvas.FillEllipse(spot.X - 5, spot.Y - 5, 10, 10);
+            var look = Camera.WorldToScreen(new Vector2(pond.LookAt.X, pond.LookAt.Y));
+            canvas.StrokeColor = Color.FromRgba(110, 154, 148, 230);
+            canvas.StrokeSize = 1.5f;
+            canvas.DrawLine(spot.X, spot.Y, look.X, look.Y);
         }
 
         var path = session.CurrentPath;

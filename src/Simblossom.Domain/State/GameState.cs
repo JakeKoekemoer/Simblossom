@@ -48,6 +48,8 @@ public sealed class ToolState
     public int HoeLevel { get; set; } = 1;
     public int BasketLevel { get; set; } = 1;
     public int SatchelLevel { get; set; } = 1;
+    /// <summary>The fishing rod: 0 until it is found in the Prologue, then 1 to 3 (SB-9). Used from the Pond card only, never from the tool dock.</summary>
+    public int RodLevel { get; set; }
     public ToolKind Selected { get; set; } = ToolKind.Hoe;
     public string? SelectedSeed { get; set; }
 }

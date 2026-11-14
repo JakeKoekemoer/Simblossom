@@ -13,8 +13,10 @@
       "trigger": { "on": "afterObjective", "id": "p1" },
       "lines": [
         { "speaker": "farmer", "text": "One room, a hard bed, and a tin roof that sings when it rains. It's a start." },
-        { "speaker": "narration", "text": "A paper bag on the step, already in your satchel: 12 lettuce seeds, 6 turnip seeds, and a note. \"Welcome. Lettuce is quick, turnips are forgiving. The shop.\"" }
-      ]
+        { "speaker": "narration", "text": "A paper bag on the step, already in your satchel: 12 lettuce seeds, 6 turnip seeds, and a note. \"Welcome. Lettuce is quick, turnips are forgiving. The shop.\"" },
+        { "speaker": "narration", "text": "Behind the door: a battered fishing rod and a tin of hooks." }
+      ],
+      "effects": [ { "type": "tool", "name": "rod", "value": 1 } ]
     },
     {
       "id": "ch1_shop_first", "location": "store",

@@ -76,7 +76,7 @@ public sealed record InventorySnapshot(
     ToolLevelsSnapshot Tools,
     int CompostCount);
 
-public sealed record ToolLevelsSnapshot(int WateringCan, int Hoe, int Basket, int Satchel);
+public sealed record ToolLevelsSnapshot(int WateringCan, int Hoe, int Basket, int Satchel, int Rod = 0);
 
 public sealed record SeedSnapshot(string CropId, string Name, int Count);
 

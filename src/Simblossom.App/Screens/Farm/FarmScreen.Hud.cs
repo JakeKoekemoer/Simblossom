@@ -415,8 +415,13 @@ public sealed partial class FarmScreen
         ShowCard("plot", title, detail, buttons.ToArray());
     }
 
+    /// <summary>Automation ids for the next card's title, detail and close button, when it is not the common ones (the pond card).</summary>
+    private (string Title, string Detail, string Close)? _cardIds;
+
     private void ShowCard(string kind, string title, string detail, params (string Id, string Text, ButtonKind Kind, Action OnTap)[] buttons)
     {
+        var ids = _cardIds ?? ("farm.card.title", "farm.card.detail", "farm.card.close");
+        _cardIds = null;
         _cardKind = kind;
         _sheet.IsVisible = false;
 
@@ -424,10 +429,10 @@ public sealed partial class FarmScreen
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         var titleLabel = Ui.Text(title, 14, Fonts.FrauncesBold);
         titleLabel.LineBreakMode = LineBreakMode.TailTruncation;
-        titleLabel.AutomationId = "farm.card.title";
+        titleLabel.AutomationId = ids.Title;
         var detailLabel = Ui.Text(detail, 11.5, Fonts.NunitoSemiBold, Palette.MutedText);
         detailLabel.LineBreakMode = LineBreakMode.TailTruncation;
-        detailLabel.AutomationId = "farm.card.detail";
+        detailLabel.AutomationId = ids.Detail;
         grid.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { titleLabel, detailLabel } }, 0);
 
         int column = 1;
@@ -441,7 +446,7 @@ public sealed partial class FarmScreen
             grid.Add(button, column++);
         }
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        var close = Ui.RoundButton("farm.card.close", null, CloseCards, size: 34, glyph: "×");
+        var close = Ui.RoundButton(ids.Close, null, CloseCards, size: 34, glyph: "×");
         close.Shadow = null!;
         close.VerticalOptions = LayoutOptions.Center;
         grid.Add(close, column);
@@ -497,6 +502,10 @@ public sealed partial class FarmScreen
 
             case TargetId.Decor:
                 OnDecorSpot(target.Key);
+                break;
+
+            case TargetId.Pond:
+                ShowPondCard();
                 break;
         }
     }
@@ -874,7 +883,7 @@ public sealed partial class FarmScreen
     private string[] OpenPanels()
     {
         var open = new List<string>();
-        if (_card is { IsVisible: true }) open.Add("farm.card." + _cardKind);
+        if (_card is { IsVisible: true }) open.Add(_cardKind == "pond" ? "farm.pond.card" : "farm.card." + _cardKind);
         if (_sheet is { IsVisible: true }) open.Add("farm.sheet");
         if (_rest is { IsVisible: true }) open.Add("farm.rest");
         if (_overviewPanel is { IsVisible: true }) open.Add("farm.overview");

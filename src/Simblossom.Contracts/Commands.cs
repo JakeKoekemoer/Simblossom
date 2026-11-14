@@ -22,6 +22,7 @@ public readonly record struct TargetId(string Kind, string Key = "")
     public const string Clutter = "clutter";
     public const string Decor = "decor";
     public const string Bench = "bench";
+    public const string Pond = "pond";
     public const string OrderBox = "orderbox";
     public const string Ground = "ground";
 

@@ -54,7 +54,7 @@ public static class SaveMapper
                 Seeds = Sorted(s.Inventory.Seeds),
                 Tools = new ToolsData
                 {
-                    Can = s.Tools.CanLevel, Hoe = s.Tools.HoeLevel, Basket = s.Tools.BasketLevel, Satchel = s.Tools.SatchelLevel,
+                    Can = s.Tools.CanLevel, Hoe = s.Tools.HoeLevel, Basket = s.Tools.BasketLevel, Satchel = s.Tools.SatchelLevel, Rod = s.Tools.RodLevel,
                     Selected = s.Tools.Selected.ToString(), SelectedSeed = s.Tools.SelectedSeed,
                 },
             },
@@ -165,6 +165,7 @@ public static class SaveMapper
         state.Tools.HoeLevel = inventory.Tools.Hoe;
         state.Tools.BasketLevel = inventory.Tools.Basket;
         state.Tools.SatchelLevel = inventory.Tools.Satchel;
+        state.Tools.RodLevel = Math.Clamp(inventory.Tools.Rod, 0, 3);
         state.Tools.Selected = ParseEnum<ToolKind>(inventory.Tools.Selected, "inventory.tools.selected");
         state.Tools.SelectedSeed = inventory.Tools.SelectedSeed is { } seed && content.Crops.ContainsKey(seed) ? seed : null;
 
@@ -228,6 +229,8 @@ public static class SaveMapper
             foreach (var (key, value) in data.Story.Notes) state.Notes[key] = value;
         }
 
+        // SB-9: a farm saved before the rod existed that has already left the cottage scene finds it now.
+        if (state.Tools.RodLevel == 0 && Domain.Story.StoryService.Seen(state, "p1_cottage")) state.Tools.RodLevel = 1;
         return state;
     }
 

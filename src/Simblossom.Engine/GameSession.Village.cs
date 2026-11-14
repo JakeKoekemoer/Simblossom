@@ -40,6 +40,7 @@ public sealed partial class GameSession
         FeedCompostBay => DoFeedBay(),
         ClearDebris c => DoClearDebris(c.SpotId),
         ClearClutter c => DoClearClutter(c.SpotId),
+        CastLine => DoCastLine(),
         PlaceDecoration c => DoPlaceDecoration(c.SpotId, c.DecorationId),
         MoveDecoration c => DoMoveDecoration(c.SpotId, c.ToSpotId),
         PutAwayDecoration c => DoPutAwayDecoration(c.SpotId),

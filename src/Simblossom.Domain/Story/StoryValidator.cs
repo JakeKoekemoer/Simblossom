@@ -8,7 +8,7 @@ namespace Simblossom.Domain.Story;
 /// </summary>
 public static class StoryValidator
 {
-    private static readonly string[] EffectTypes = ["flag", "bump", "coins", "item", "seeds", "friendship", "hen", "greenhouse"];
+    private static readonly string[] EffectTypes = ["flag", "bump", "coins", "item", "seeds", "friendship", "hen", "greenhouse", "tool"];
     private static readonly string[] TriggerKinds = ["afterObjective", "afterChapter", "chapterStart", "open"];
 
     public static IReadOnlyList<string> Validate(GameContent content)
@@ -125,6 +125,7 @@ public static class StoryValidator
             if (e.Type == "item" && (e.Item is null || !content.Items.ContainsKey(e.Item))) errors.Add($"{where}: an item effect names '{e.Item}', which is not an item.");
             if (e.Type == "seeds" && (e.Item is null || !content.Crops.ContainsKey(e.Item))) errors.Add($"{where}: a seeds effect names '{e.Item}', which is not a crop.");
             if (e.Type == "friendship" && (e.Resident is null || !content.Residents.ContainsKey(e.Resident))) errors.Add($"{where}: a friendship effect names '{e.Resident}', who is not a resident.");
+            if (e.Type == "tool" && (e.Name != "rod" || content.Fish.Rod(e.Value) is null || content.Fish.Rod(e.Value)!.Level != e.Value)) errors.Add($"{where}: a tool effect names the rod and a level that fish.json has.");
             if (e.Type is "flag" or "bump" && string.IsNullOrEmpty(e.Name)) errors.Add($"{where}: a {e.Type} effect needs a name.");
         }
     }

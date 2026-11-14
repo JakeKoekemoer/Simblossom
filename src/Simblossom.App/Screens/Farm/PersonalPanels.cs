@@ -318,11 +318,7 @@ public sealed class SatchelPanel : GameScreen
             }
             default:
             {
-                foreach (var (id, name, level, icon) in new[]
-                         {
-                             ("can", "Watering can", inv.Tools.WateringCan, "ui/icons/watering_can"), ("hoe", "Hoe", inv.Tools.Hoe, "ui/icons/hoe"),
-                             ("basket", "Harvest basket", inv.Tools.Basket, "ui/icons/basket"), ("satchel", "Satchel", inv.Tools.Satchel, "ui/icons/satchel"),
-                         })
+                foreach (var (id, name, level, icon) in ToolRows(inv, session))
                 {
                     string captured = id;
                     var label = Ui.Text($"Lv {level}", 12, Fonts.NunitoExtraBold);
@@ -362,6 +358,16 @@ public sealed class SatchelPanel : GameScreen
                 break;
             }
         }
+    }
+
+    /// <summary>The tools the satchel lists. The rod (SB-9) shows once it is found; it is used from the Pond card, never the tool dock.</summary>
+    private static IEnumerable<(string Id, string Name, int Level, string Icon)> ToolRows(InventorySnapshot inv, Simblossom.Engine.GameSession session)
+    {
+        yield return ("can", "Watering can", inv.Tools.WateringCan, "ui/icons/watering_can");
+        yield return ("hoe", "Hoe", inv.Tools.Hoe, "ui/icons/hoe");
+        yield return ("basket", "Harvest basket", inv.Tools.Basket, "ui/icons/basket");
+        yield return ("satchel", "Satchel", inv.Tools.Satchel, "ui/icons/satchel");
+        if (inv.Tools.Rod > 0) yield return ("rod", session.RodName ?? "Fishing rod", inv.Tools.Rod, "ui/icons/rod");
     }
 
     private static UiButton Small(UiButton button)

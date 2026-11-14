@@ -157,6 +157,10 @@ public sealed partial class FarmScreen : Grid
                 _session.State.Wallet.Coins = coins;
                 _session.Touch();
                 break;
+            case "item" when words.Length > 2 && words[1] == "rod" && int.TryParse(words[2], out int rodLevel):
+                _session.State.Tools.RodLevel = Math.Clamp(rodLevel, 0, 3);
+                _session.Touch();
+                break;
             case "item" when words.Length > 2 && int.TryParse(words[2], out int n):
                 Simblossom.Domain.Inventory.InventoryService.Add(_session.State.Inventory, words[1], Simblossom.Domain.Content.Quality.Standard, n);
                 _session.Touch();

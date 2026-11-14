@@ -66,6 +66,9 @@ public static class TargetBuilder
             targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Lot, lot.Key), lot.Polygon, label));
         }
 
+        // The pond (SB-9): a tap anywhere on the water walks to the fishing spot on the bank.
+        if (!practice && layout.Pond is { } pond) targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Pond), PondOutline(pond), "The pond"));
+
         // Plots of every field that exists, back to front.
         foreach (var field in state.Fields.Values)
         {
@@ -107,6 +110,18 @@ public static class TargetBuilder
         }
 
         return targets;
+    }
+
+    /// <summary>The water as a 24-sided outline, a little wider than the nav blocker so a tap on the shore reeds still counts.</summary>
+    public static List<Pt> PondOutline(PondLayout pond)
+    {
+        var points = new List<Pt>(24);
+        for (int i = 0; i < 24; i++)
+        {
+            double a = i * Math.PI * 2 / 24;
+            points.Add(new Pt(pond.Centre.X + (float)Math.Cos(a) * (pond.Rx + 4), pond.Centre.Y + (float)Math.Sin(a) * (pond.Ry + 3)));
+        }
+        return points;
     }
 
     private static Box Around(float cx, float cy, float w, float h) => new(cx - w / 2, cy - h / 2, w, h);

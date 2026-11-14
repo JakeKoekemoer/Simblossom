@@ -2697,6 +2697,22 @@
    "present": true,
    "sha256": "559dff4925a64d1d8aa3d0a28f8f08e7377c1b5009c7b12bea48fa97e495ebe0",
    "source": "authored for SB-19 (14 Nov 2026)"
+  },
+  {
+   "key": "farmer/item_rod",
+   "file": "assets/farmer/item_rod.svg",
+   "blob": "fbe3b6895ae2dc220e4b29c4117d9bdc",
+   "present": true,
+   "sha256": "e157b1226d157c3fb442c568cdf05f788bf0d655861797f83ff83db2d68ebe88",
+   "source": "SB-9 authored for the fishing rod (14 Nov 2026)"
+  },
+  {
+   "key": "ui/icons/rod",
+   "file": "assets/ui/icons/rod.svg",
+   "blob": "70b52609354270d9a9389d27f9372540",
+   "present": true,
+   "sha256": "705e889ec5fc0e6779c359ae19443c96018687be1a3c88eaf4b708b812e00c15",
+   "source": "SB-9 authored for the fishing rod (14 Nov 2026)"
   }
  ]
 }

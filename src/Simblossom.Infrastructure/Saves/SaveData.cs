@@ -116,6 +116,8 @@ public sealed class ToolsData
     public int Hoe { get; set; } = 1;
     public int Basket { get; set; } = 1;
     public int Satchel { get; set; } = 1;
+    /// <summary>The fishing rod level, 0 when not found yet (SB-9). Optional: older saves have none.</summary>
+    public int Rod { get; set; }
     public string Selected { get; set; } = "Hoe";
     public string? SelectedSeed { get; set; }
 }

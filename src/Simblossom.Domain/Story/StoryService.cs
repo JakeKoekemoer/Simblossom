@@ -327,6 +327,14 @@ public static class StoryService
                     notes.Add("a hen has arrived");
                     break;
                 case "greenhouse": s.Flags["greenhouse.open"] = 1; break;
+                case "tool" when e.Name == "rod":
+                    if (s.Tools.RodLevel < e.Value)
+                    {
+                        s.Tools.RodLevel = e.Value;
+                        string rodName = content.Fish.Rod(e.Value)?.Name ?? "rod";
+                        notes.Add($"You found a {rodName.ToLowerInvariant()}");
+                    }
+                    break;
             }
         }
         return notes.Count == 0 ? null : string.Join(" · ", notes);

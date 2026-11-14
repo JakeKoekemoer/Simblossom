@@ -257,7 +257,7 @@ public class StoryTests
 
         Assert.Empty(StoryService.Pending(s));
         Assert.True(StoryService.Seen(s, "p1_cottage"));
-        Assert.Null(note);
+        Assert.Equal("You found a battered rod", note); // SB-9: the scene now gives the rod (it was null before)
     }
 
     [Fact]
