@@ -246,6 +246,7 @@ public sealed class ScreenHost : Grid
 
     private void PlaySoundFor(Simblossom.Contracts.IGameEvent e)
     {
+        if (e is Simblossom.Contracts.CharmChanged { Improved: true }) Settings.Buzz(); // a small tick when the farm looks better, never when it looks worse
         if (Audio is null) return;
         var sound = e switch
         {

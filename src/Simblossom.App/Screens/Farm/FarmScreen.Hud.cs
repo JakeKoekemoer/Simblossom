@@ -22,7 +22,7 @@ public sealed partial class FarmScreen
     private AssetIcon _weatherIcon = null!, _tomorrowIcon = null!, _actionIcon = null!, _seedIcon = null!;
     private Grid _staminaBarHost = null!;
     private Border _seedChip = null!, _hint = null!, _toast = null!, _card = null!, _sheet = null!, _rest = null!, _overviewPanel = null!;
-    private Label _toastLabel = null!, _restLabel = null!;
+    private Label _toastLabel = null!, _restLabel = null!, _charmLabel = null!;
     private Grid _restBarHost = null!;
     private readonly Dictionary<Tool, Border> _toolButtons = [];
     private int _toastToken;
@@ -120,6 +120,10 @@ public sealed partial class FarmScreen
         _staminaLabel = Ui.Text("", 11, Fonts.NunitoBold, Palette.Page);
         _staminaBarHost = new Grid { VerticalOptions = LayoutOptions.Center };
         Place(Ui.Pill("farm.hud.stamina", Row(6, _staminaLabel, _staminaBarHost), dark: true, height: 28), 578, 58, 144);
+
+        // SB-21: the charm pill sits beside the stamina pill and opens the Charm sheet.
+        _charmLabel = Ui.Text("", 11.5, Fonts.NunitoBold, Palette.Page);
+        Place(Ui.Pill("farm.hud.charm", Row(6, new AssetIcon("ui/icons/seeds", 16) { VerticalOptions = LayoutOptions.Center }, _charmLabel), dark: true, onTap: ShowCharmSheet, height: 28), 420, 58);
 
         Place(Ui.RoundButton("farm.hud.map", "ui/icons/map", () => Navigate?.Invoke("map")), 735, 12);
         Place(Ui.RoundButton("farm.hud.satchel", "ui/icons/satchel", () => Navigate?.Invoke("satchel")), 787, 12);
@@ -257,6 +261,7 @@ public sealed partial class FarmScreen
         _taskLabel.Text = hud.TaskText;
         _coinsLabel.Text = hud.Coins.ToString("N0", CultureInfo.InvariantCulture);
         _staminaLabel.Text = $"Stamina {hud.Stamina} / {hud.StaminaMax}";
+        _charmLabel.Text = CharmPresenter.PillText(hud.Charm);
         _staminaBarHost.Children.Clear();
         _staminaBarHost.Children.Add(Ui.Bar(hud.StaminaMax == 0 ? 0 : hud.Stamina / (double)hud.StaminaMax, Palette.Sage, 36, 7));
 
@@ -703,7 +708,10 @@ public sealed partial class FarmScreen
             Canvas.JumpTo(new Vector2(wx, wy));
             map.Invalidate();
         };
-        _overviewPanel = Ui.Panel("farm.overview", map, radius: 14, padding: new Thickness(6));
+        _clutterLegend = Ui.Text("Dark dot: clutter · pale dot: empty decor spot", 10.5, Fonts.NunitoSemiBold, Palette.MutedText);
+        _clutterLegend.AutomationId = "farm.overview.legend";
+        _clutterLegend.IsVisible = false;
+        _overviewPanel = Ui.Panel("farm.overview", new VerticalStackLayout { Spacing = 4, Children = { map, _clutterLegend } }, radius: 14, padding: new Thickness(6));
         _overviewPanel.IsVisible = false;
         Place(_overviewPanel, 598, 104);
         _overviewMap = map;
@@ -738,6 +746,21 @@ public sealed partial class FarmScreen
                 canvas.StrokeSize = 1;
                 canvas.FillEllipse(lot.Centre.X * sx - 4, lot.Centre.Y * sy - 4, 8, 8);
                 canvas.DrawEllipse(lot.Centre.X * sx - 4, lot.Centre.Y * sy - 4, 8, 8);
+            }
+
+            if (screen._showClutterDots)
+            {
+                canvas.StrokeColor = Palette.Ink;
+                canvas.StrokeSize = 0.8f;
+                canvas.FillColor = Palette.Ink;
+                foreach (var spot in Simblossom.Engine.ClutterField.Present(layout, session.State))
+                    canvas.FillEllipse(spot.X * sx - 2.5f, spot.Y * sy - 2.5f, 5, 5);
+                canvas.FillColor = Palette.Page;
+                foreach (var spot in Simblossom.Engine.DecorField.Present(layout, session.State).Where(s => !session.State.PlacedDecor.ContainsKey(s.Id)))
+                {
+                    canvas.FillEllipse(spot.X * sx - 2.5f, spot.Y * sy - 2.5f, 5, 5);
+                    canvas.DrawEllipse(spot.X * sx - 2.5f, spot.Y * sy - 2.5f, 5, 5);
+                }
             }
 
             var farmer = session.Farmer;

@@ -68,4 +68,26 @@ Check 'prices: the Sell tab says prices are down and why' ($hint -like '*Prices 
 Shot 'P14-charm-07-sell-hint'
 Send-Debug 'screen farm' 1000
 
+# 6. SB-21 the HUD pill and the Charm sheet, at Neglected, Plain and Lovely (the debug command forces a score; Debug builds only).
+Check 'pill: the charm pill is on the HUD' (Has 'farm.hud.charm') (Label-Of 'farm.hud.charm')
+[void](Tap-Id 'farm.hud.charm' 900)
+Check 'sheet: tapping the pill opens the Charm sheet' (Has 'charm.sheet') (Label-Of 'charm.sheet')
+Check 'sheet: it lists the seven breakdown rows' ((Has 'charm.sheet.row.clutter') -and (Has 'charm.sheet.row.special') -and (Has 'charm.sheet.row.overgrown-plots'))
+Check 'sheet: it says how far the next label is' ((Label-Of 'charm.sheet.next') -like '*more to*') (Label-Of 'charm.sheet.next')
+Shot 'P14-charm-08-sheet-neglected'
+[void](Tap-Id 'charm.sheet.where' 900)
+[void](Tap-Id 'charm.sheet.close' 600)
+[void](Tap-Id 'farm.hud.overview' 900)
+Check 'overview: the legend names the dots in words' ((Label-Of 'farm.overview.legend') -like '*clutter*decor*') (Label-Of 'farm.overview.legend')
+Shot 'P14-charm-09-overview-dots'
+[void](Tap-Id 'farm.hud.overview' 500)
+Send-Debug 'charm 0' 900
+Check 'pill: at score 0 it says Plain' ((Label-Of 'farm.hud.charm') -eq 'Plain') (Label-Of 'farm.hud.charm')
+Shot 'P14-charm-10-plain'
+Send-Debug 'charm 70' 900
+Check 'pill: at score 70 it says Lovely with a plus percent' ((Label-Of 'farm.hud.charm') -like 'Lovely +*%') (Label-Of 'farm.hud.charm')
+[void](Tap-Id 'farm.hud.charm' 900)
+Shot 'P14-charm-11-sheet-lovely'
+[void](Tap-Id 'charm.sheet.close' 600)
+
 Finish-Checks 'P14-charm'

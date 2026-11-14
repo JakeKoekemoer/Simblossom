@@ -130,6 +130,13 @@ public sealed partial class FarmScreen : Grid
                 while (Canvas.Camera.ZoomIndex < step - 1) Canvas.ZoomIn();
                 while (Canvas.Camera.ZoomIndex > step - 1) Canvas.ZoomOut();
                 break;
+#if DEBUG
+            case "charm" when words.Length > 1 && int.TryParse(words[1], out int forcedCharm):
+                _session.DebugCharmScore = forcedCharm;
+                _session.Touch();
+                RefreshHud();
+                break;
+#endif
             case "nav":
                 Canvas.Scene.ShowNavOverlay = words.Length < 2 || words[1] != "off";
                 break;
