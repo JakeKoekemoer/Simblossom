@@ -322,6 +322,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Bramble-End-2026-11-13.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug.json Hollyhock-Farm-debug.json"
+        "detail":  "Bramble-End-2026-11-14.json"
     }
 ]

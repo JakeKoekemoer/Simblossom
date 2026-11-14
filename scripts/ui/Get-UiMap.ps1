@@ -5,6 +5,7 @@ param([switch]$Raw)
 $lines = & $SbAdb logcat -d -v raw -s SBUI:V 2>$null
 if ($Raw) { return $lines }
 
+$viewW = 2400; $viewH = 1080   # device pixels; the app reports its real view size with every screen (1080 by 2400 when held upright)
 $screen = $null; $controls = @{}; $toasts = New-Object System.Collections.Generic.List[string]; $panels = New-Object System.Collections.Generic.List[string]
 foreach ($line in $lines) {
     if ($line -match '^screen=(\S+)(?:\s+panels=(\S*))?') {
@@ -19,6 +20,7 @@ foreach ($line in $lines) {
             Enabled = ($Matches[6] -eq 'true'); Label = $Matches[7]
         }
     }
+    elseif ($line -match '^note view w=(\d+) h=(\d+)') { $viewW = [int]$Matches[1]; $viewH = [int]$Matches[2] }
     elseif ($line -match '^toast="(.*)"$') { $toasts.Add($Matches[1]) }
 }
-[pscustomobject]@{ Screen = $screen; Panels = $panels; Controls = $controls; Toasts = $toasts }
+[pscustomobject]@{ Screen = $screen; Panels = $panels; Controls = $controls; Toasts = $toasts; ViewW = $viewW; ViewH = $viewH }
