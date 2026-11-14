@@ -11,8 +11,9 @@ public sealed class RngStreams
     public const string Market = "market";
     public const string Events = "events";
     public const string Orders = "orders";
+    public const string Fishing = "fishing";
 
-    public static readonly IReadOnlyList<string> Names = [Weather, Yield, Market, Events, Orders];
+    public static readonly IReadOnlyList<string> Names = [Weather, Yield, Market, Events, Orders, Fishing];
 
     private readonly Dictionary<string, Pcg32> _streams = new(StringComparer.Ordinal);
 

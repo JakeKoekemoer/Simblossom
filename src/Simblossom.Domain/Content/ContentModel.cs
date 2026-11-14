@@ -284,6 +284,8 @@ public sealed record GameContent
     public Domain.Charm.ClutterRules Clutter { get; init; } = Domain.Charm.ClutterRules.Empty;
     /// <summary>The decorations (content/decorations.json).</summary>
     public Domain.Charm.DecorRules Decor { get; init; } = Domain.Charm.DecorRules.Empty;
+    /// <summary>The pond: fish, tier weights and rods (content/fish.json).</summary>
+    public Domain.Fishing.FishRules Fish { get; init; } = Domain.Fishing.FishRules.Empty;
     /// <summary>The tutorial cards and How to play topics (content/tips.json).</summary>
     public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
     /// <summary>The guided walkthrough for a new farm (content/tutorial.json).</summary>

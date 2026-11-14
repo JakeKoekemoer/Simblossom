@@ -309,7 +309,7 @@ From Chapter 3 the Neighbouring grower offers goods at the **supplier board** (b
 Points 0–500, hearts = points / 100. Gains: chat once per resident per day +20 (DES: chat then button becomes "Chatted"); a liked item given as a gift (once per week per resident) +40, other gifts +15; delivery +30; birthday doubles a gift. Never decreases. Hearts unlock nothing required, only extra lines and a thank-you gift at 3 and 5 hearts (Appendix C §C1).
 
 ## B21. Randomness
-One save-level seed (from `Guid` at new farm). Named streams derived with SplitMix64 (`weather`, `yield`, `market`, `events`, `orders`). Implement our own PCG32 (≈30 lines) — never `System.Random` or `Random.Shared` in Domain/Engine — so results are identical across .NET versions. Each stream stores its state in the save.
+One save-level seed (from `Guid` at new farm). Named streams derived with SplitMix64 (`weather`, `yield`, `market`, `events`, `orders`, `fishing`). Implement our own PCG32 (≈30 lines) — never `System.Random` or `Random.Shared` in Domain/Engine — so results are identical across .NET versions. Each stream stores its state in the save.
 
 ## B22. Farm charm (SB-17 to SB-23; numbers in `content/charm.json`, `farm-clutter.json`, `decorations.json`, `farm-decor.json`)
 One whole-number **charm** for the farm, worked out from its state every time it is needed (never a stored total): Clutter (each starting clutter spot while it stands, per kind: rubbish pile -6, broken crate -5, old tyre -8, rusty bathtub -10, fallen branch -4, bramble thicket -3; each filled debris spot -2) + Overgrown plots (-1 each) + Buildings (+3 per level above 1 for the farmhouse, shed, greenhouse and coop; lot buildings Orchard +8, Beehives +4, Farm stand +3, Polytunnel +2, Storage shed +1, Chicken hutch +2) + Fences (+1 per level above 1 per field) + Decorations (placed ones) + Flowers (+1 per sunflower plot at stage 3 or more, cap +10; spring orchard blossom +2) + Special (the Framed fish print +10).
@@ -318,3 +318,23 @@ One whole-number **charm** for the farm, worked out from its state every time it
 **Clutter.** 12 spots on open meadow (3 rubbish, 2 crates, 2 tyres, 1 bathtub, 2 branches, 2 brambles), each blocks walking until cleared. Clearing: 3 stamina (Relaxed 2); rubbish gives nothing, a crate 2 timber, a tyre 4 coins, the bathtub 3 iron, a branch 1 to 2 timber, a bramble 1 wicker. Clutter never grows back. Each parcel (east, west, south) arrives with 3 or 4 spots once bought; a parcel cannot be built on until they are cleared.
 **Decorations.** 14 decor spots, 2 more per bought parcel, and the cottage wall. One per spot; a stored decoration takes 1 storage space, a placed one none. Charm: planter box +6, garden bench +8, rail fence +1 each (4 per recipe), flower bed +6, bird bath +8, lantern post +5, bunting +4, stepping stones +5, wind chime +5, scarecrow +6, Framed fish print +10 (reward only). Recipes at the Workshop; bunting (90) and stepping stones (128) also at the store from level 2.
 **Prices.** Every sale of produce (store counter, market stall, farm stand, egg stand) is multiplied by the charm multiplier and rounded once per stack line (7 lettuce at 11 x 0.92 = 70.84, so 71); a market sale is rounded per customer. Order slips, lease, purchases, friendship and gifts are untouched.
+
+## B23. Pond fishing (SB-7 to SB-15; numbers in `content/fish.json`)
+14 species, five tiers. **Tier weights** (per mille, before season and weather): Common 600, Uncommon 280, Rare 100, Very rare 18, Legendary 2. Within a tier every species in season is equally likely and a species whose weather boost matches today counts double; a tier with nothing in season hands its weight to the next tier down (winter has no Very rare fish: Rare takes 118). Winter leaves minnow, stickleback, gudgeon, perch, pike and the Golden Blossom Carp in season.
+| Fish | Tier | Seasons | Boost | cm | Store | Market | Shape |
+|---|---|---|---|---|---|---|---|
+| Minnow | Common | all | none | 4-8 | 6 | 7 | slim |
+| Stickleback | Common | all | Rain | 4-7 | 7 | 8 | slim |
+| Gudgeon | Common | all | Cloudy | 6-12 | 8 | 9 | long |
+| Roach | Common | Spring, Summer, Autumn | none | 10-25 | 9 | 11 | round |
+| Rudd | Common | Summer, Autumn | Sunny | 12-28 | 10 | 12 | round |
+| Perch | Uncommon | all | Cloudy | 15-35 | 16 | 19 | round |
+| Bream | Uncommon | Spring, Summer | Rain | 25-50 | 18 | 22 | big |
+| Tench | Uncommon | Summer | Rain | 30-55 | 22 | 26 | big |
+| Crucian carp | Uncommon | Spring, Summer, Autumn | none | 20-40 | 24 | 29 | round |
+| Eel | Rare | Summer, Autumn | Rain | 40-80 | 40 | 48 | long |
+| Pike | Rare | Autumn, Winter | Cloudy | 45-100 | 45 | 54 | long |
+| Brown trout | Rare | Spring, Autumn | Cloudy | 25-55 | 50 | 60 | slim |
+| Mirror carp | Very rare | Summer, Autumn | Sunny | 45-75 | 120 | 150 | big |
+| Golden Blossom Carp | Legendary | all | Sunny | 50-70 | 800 | 1000 | big (fixed colours) |
+Each species also has a base colour (HSL), a colour jitter (hue plus or minus degrees, saturation and lightness plus or minus percent) and a one-line almanac note. **Rods** (per level): bite-window bonus, bite-wait reduction, tier weight shifts taken from Common, legendary multiplier: Battered rod (Lv1) none; Mended rod (Lv2) +0.3 s, -1 s, Rare +30; Fine rod (Lv3) +0.3 s, -2 s, Rare +30, Very rare +12, legendary x2.

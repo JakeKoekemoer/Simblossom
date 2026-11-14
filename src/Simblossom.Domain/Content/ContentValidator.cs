@@ -25,11 +25,57 @@ public static class ContentValidator
         ValidateBuildings(content, errors);
         ValidateRecipes(content, errors);
         ValidateCharm(content, errors);
+        ValidateFish(content, errors);
         ValidateClutter(content, errors);
         ValidateDecorations(content, errors);
         errors.AddRange(Story.StoryValidator.Validate(content));
 
         return errors;
+    }
+
+    private static void ValidateFish(GameContent content, List<string> errors)
+    {
+        var f = content.Fish;
+        const string file = "fish.json";
+        foreach (var tier in Enum.GetValues<Fishing.FishTier>())
+            if (!f.TierWeights.ContainsKey(tier)) errors.Add($"{file}: tierWeights has no entry for {tier}.");
+        foreach (var (tier, w) in f.TierWeights)
+            if (w < 0) errors.Add($"{file}: tierWeights {tier} must be zero or above.");
+        if (f.TierWeights.Values.Sum() != 1000) errors.Add($"{file}: tierWeights must add up to 1000 (100 percent), not {f.TierWeights.Values.Sum()}.");
+        foreach (string family in Fishing.FishRules.ShapeFamilies)
+            if (!f.Shapes.TryGetValue(family, out string? asset) || string.IsNullOrWhiteSpace(asset)) errors.Add($"{file}: shapes has no art for '{family}'.");
+        foreach (string family in f.Shapes.Keys)
+            if (!Fishing.FishRules.ShapeFamilies.Contains(family)) errors.Add($"{file}: shapes names '{family}', which is not a shape family (slim, round, long, big).");
+
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var s in f.Species)
+        {
+            string where = $"{file}: species '{s.Id}'";
+            if (string.IsNullOrWhiteSpace(s.Id) || !seen.Add(s.Id)) errors.Add($"{where}: the id is empty or used twice.");
+            if (string.IsNullOrWhiteSpace(s.Name) || string.IsNullOrWhiteSpace(s.Note)) errors.Add($"{where}: name and note must not be empty.");
+            if (!Enum.IsDefined(s.Tier)) errors.Add($"{where}: unknown tier.");
+            if (s.Seasons.Count == 0) errors.Add($"{where}: seasons must name at least one season.");
+            if (s.MinCm <= 0 || s.MinCm >= s.MaxCm) errors.Add($"{where}: minCm must be above zero and below maxCm.");
+            if (s.StorePrice <= 0 || s.MarketBase <= 0) errors.Add($"{where}: storePrice and marketBase must be above zero.");
+            if (!Fishing.FishRules.ShapeFamilies.Contains(s.Shape)) errors.Add($"{where}: shape '{s.Shape}' is not a shape family (slim, round, long, big).");
+            var c = s.BaseColour;
+            if (c.H is < 0 or > 359 || c.S is < 0 or > 100 || c.L is < 0 or > 100) errors.Add($"{where}: baseColour needs h 0 to 359, s and l 0 to 100.");
+            if (s.Jitter.Hue < 0 || s.Jitter.Saturation < 0 || s.Jitter.Lightness < 0) errors.Add($"{where}: jitter values must be zero or above.");
+        }
+        if (f.Species.Count(s => s.Tier == Fishing.FishTier.Legendary) > 1) errors.Add($"{file}: only one species may be Legendary.");
+
+        int level = 0;
+        foreach (var r in f.Rods.OrderBy(r => r.Level))
+        {
+            string where = $"{file}: rod {r.Level}";
+            if (r.Level != ++level) errors.Add($"{where}: rod levels must run 1, 2, 3 with no gaps.");
+            if (string.IsNullOrWhiteSpace(r.Name)) errors.Add($"{where}: name must not be empty.");
+            if (r.BiteWindowBonusMs < 0 || r.BiteWaitReductionMs < 0) errors.Add($"{where}: bonuses must be zero or above.");
+            if (r.LegendaryMultiplier < 1) errors.Add($"{where}: legendaryMultiplier must be at least 1.");
+            foreach (var (tier, shift) in r.TierShifts)
+                if (shift < 0 || tier == Fishing.FishTier.Common) errors.Add($"{where}: tierShifts {tier} must be zero or above and cannot name Common.");
+        }
+        if (f.Rods.Count == 0) errors.Add($"{file}: rods must not be empty.");
     }
 
     private static void ValidateDecorations(GameContent content, List<string> errors)

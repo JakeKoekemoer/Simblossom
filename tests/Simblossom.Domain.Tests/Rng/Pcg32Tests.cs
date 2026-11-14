@@ -175,7 +175,7 @@ public class RngStreamsTests
     {
         var streams = RngStreams.FromSeed(1);
 
-        Assert.Equal(["events", "market", "orders", "weather", "yield"], streams.Export().Keys.Order(StringComparer.Ordinal));
+        Assert.Equal(["events", "fishing", "market", "orders", "weather", "yield"], streams.Export().Keys.Order(StringComparer.Ordinal));
     }
 
     [Fact]
