@@ -5,6 +5,17 @@
   "thoughtDelaySeconds": 2,
   "thoughtShowSeconds": 6,
   "thoughtsRemembered": 5,
+  "visitors": {
+    "delaySeconds": 4,
+    "chancePercent": 40,
+    "reactSeconds": 1.2,
+    "kinds": [
+      { "id": "robin", "name": "Robin", "seasons": ["Spring", "Summer", "Autumn", "Winter"], "minFarmhouse": 1, "benches": ["cottage", "garden", "village"], "text": "A small brown bird with a chest like a tiny lantern. It sits on the bench arm as if it had paid for the seat." },
+      { "id": "butterfly", "name": "Butterfly", "seasons": ["Spring", "Summer"], "minFarmhouse": 1, "benches": ["cottage", "garden"], "text": "Orange wings, no plans at all. It drifts past the bell-flowers as though they were exactly what it was after." },
+      { "id": "hedgehog", "name": "Hedgehog", "seasons": ["Autumn"], "minFarmhouse": 1, "benches": ["cottage", "garden"], "text": "A hedgehog, trundling along the path edge with the dignity of someone carrying a lot of cushions." },
+      { "id": "cat", "name": "Cat", "seasons": ["Spring", "Summer", "Autumn", "Winter"], "minFarmhouse": 3, "benches": ["cottage", "garden"], "text": "A cat that is not yours, but is quite sure you are hers. It sits beside you and purrs." }
+    ]
+  },
   "chimes": {
     "flowers": 5,
     "tubes": 3,

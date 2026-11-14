@@ -20,6 +20,11 @@ public sealed class FarmDrawable : IDrawable
     public const float FarmerScale = 0.5f;
     public const float BenchScale = 0.62f;
     public const float FlowerScale = 0.45f;
+    public const float VisitorScale = 0.5f;
+    public const float LeaveSeconds = 0.5f;
+
+    /// <summary>SB-28: a visitor that has just left (the robin flies off), fading out for half a second. Set and aged by the farm screen.</summary>
+    public (string Id, float X, float Y, bool FacingLeft, float Age)? LeavingVisitor { get; set; }
 
     /// <summary>SB-26: the lean of each bell-flower (-1 left, 0 still, 1 right), set by the farm screen for a moment after a tap. Never set with Reduced effects.</summary>
     public int[] FlowerBend { get; } = new int[5];
@@ -50,7 +55,8 @@ public sealed class FarmDrawable : IDrawable
 
     private struct Sprite
     {
-        public float SortY, X, Y, Scale;
+        public float SortY, X, Y, Scale, Alpha;
+        public bool Mirror;
         public string Key;
         public SpriteKind Kind;
     }
@@ -216,6 +222,24 @@ public sealed class FarmDrawable : IDrawable
                     place.Flowers[i].X, place.Flowers[i].Y, FlowerScale, place.Flowers[i].Y);
         }
 
+        // SB-28: the small visitor, if one has come. Its path and frames are pure functions of its age (VisitorMotion).
+        if (session.Bench is { VisitorId: { } visitorId } visiting && Layout.BenchPlace is { } visitPlace)
+        {
+            var pose = VisitorMotion.Pose(visitorId, visitPlace, Layout.Bench, new Pt(visiting.AnchorX, visiting.AnchorY), visiting.VisitorAge, visiting.VisitorReacting, ReducedEffects);
+            Add(SpriteKind.Prop, string.Concat("props/visitor_", visitorId, pose.Frame == 0 ? "_a" : "_b"), pose.X, pose.Y, VisitorScale, pose.Y + 0.4f);
+            ref var sprite = ref _batch[_count - 1];
+            sprite.Alpha = pose.Alpha;
+            sprite.Mirror = pose.FacingLeft;
+        }
+        if (LeavingVisitor is { } leaving)
+        {
+            float fly = leaving.Id is "robin" or "butterfly" ? leaving.Age * 70f : 0f;
+            Add(SpriteKind.Prop, string.Concat("props/visitor_", leaving.Id, "_b"), leaving.X, leaving.Y - fly, VisitorScale, leaving.Y + 0.4f);
+            ref var sprite = ref _batch[_count - 1];
+            sprite.Alpha = Math.Clamp(1f - leaving.Age / LeaveSeconds, 0f, 1f);
+            sprite.Mirror = leaving.FacingLeft;
+        }
+
         var farmer = session.Farmer;
         Add(SpriteKind.Farmer, "", farmer.X, farmer.Y, FarmerScale, farmer.Y + 0.5f);
 
@@ -224,7 +248,7 @@ public sealed class FarmDrawable : IDrawable
         {
             ref var s = ref _batch[i];
             if (s.Kind == SpriteKind.Farmer) DrawFarmer(canvas, state, farmer);
-            else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale);
+            else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale, s.Mirror, s.Alpha);
         }
 
         // 6. Fence front halves, over the crops.
@@ -279,6 +303,8 @@ public sealed class FarmDrawable : IDrawable
         if (_count >= MaxSprites) return;
         ref var s = ref _batch[_count++];
         s.Kind = kind;
+        s.Alpha = 1f;
+        s.Mirror = false;
         s.Key = key;
         s.X = x;
         s.Y = y;

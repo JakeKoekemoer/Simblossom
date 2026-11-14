@@ -17,11 +17,26 @@ public static class BenchValidator
         if (c.Flowers != 5 || c.Tubes != 3) errors.Add($"{file}: chimes needs five flowers and three tubes.");
         if (c.EchoDelaySeconds <= 0 || c.EchoMinNotes < 1 || c.EchoBuffer < c.EchoMinNotes) errors.Add($"{file}: chimes echo numbers are not sensible.");
         if (c.EchoVolume is <= 0 or > 1 || c.DuckGain is <= 0 or > 1 || c.DuckSeconds < 0 || c.BendSeconds < 0 || c.EchoStepMs <= 0) errors.Add($"{file}: chimes volume, duck, bend and step numbers are not sensible.");
+        var v = b.Visitors;
+        if (v.DelaySeconds <= 0 || v.ChancePercent is < 0 or > 100 || v.ReactSeconds < 0) errors.Add($"{file}: visitors delay, chance and react numbers are not sensible.");
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var k in v.Kinds)
+        {
+            if (!ids.Add(k.Id)) errors.Add($"{file}: visitor '{k.Id}' is listed twice.");
+            if (k.Seasons.Count == 0) errors.Add($"{file}: visitor '{k.Id}' comes in no season.");
+            if (k.MinFarmhouse < 1) errors.Add($"{file}: visitor '{k.Id}' minFarmhouse must be at least 1.");
+            if (k.Benches.Count == 0 || k.Benches.Any(x => x is not ("cottage" or "garden" or "village"))) errors.Add($"{file}: visitor '{k.Id}' benches must be cottage, garden or village.");
+            if (string.IsNullOrWhiteSpace(k.Name) || string.IsNullOrWhiteSpace(k.Text)) errors.Add($"{file}: visitor '{k.Id}' needs a name and a text.");
+        }
+        foreach (string required in VisitorIds) if (!ids.Contains(required)) errors.Add($"{file}: visitor '{required}' is missing.");
         ValidateThoughts(content, errors);
         return errors;
     }
 
     /// <summary>Per-bucket minimums from SB-27: 10 plain lines a season, 3 a chapter (0 to 5) and 3 for the finale, 12 for the village square.</summary>
+    /// <summary>The four visitors the game draws.</summary>
+    public static readonly string[] VisitorIds = ["robin", "butterfly", "hedgehog", "cat"];
+
     public const int PerSeason = 10, PerChapter = 3, ForFinale = 3, ForVillage = 12, LastChapter = 5;
 
     private static readonly string[] ClockWords = ["o'clock", "minute", "hour", "countdown", "deadline", "stopwatch"];

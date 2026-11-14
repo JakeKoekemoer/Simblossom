@@ -83,6 +83,9 @@ public sealed record StandUp : ICommand;
 /// <summary>SB-26: play a chime while sitting. 0 to 4 are the bell-flowers at the bench's feet, 5 to 7 the tubes of a placed Wind chime.</summary>
 public sealed record TapChime(int Index) : ICommand;
 
+/// <summary>SB-28: tap the small visitor on the bench. It reacts, and the Journal's Visitors page records it.</summary>
+public sealed record TapVisitor : ICommand;
+
 // Inventory
 public sealed record MoveStack(bool FromSatchel, string ItemId, QualityLevel Quality) : ICommand;
 public sealed record StoreAllProduce : ICommand;

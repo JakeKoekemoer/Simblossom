@@ -18,6 +18,8 @@ public sealed record BenchRules
 
     public ChimeRules Chimes { get; init; } = new();
 
+    public VisitorRules Visitors { get; init; } = new();
+
     public static BenchRules Empty { get; } = new();
 }
 
@@ -37,4 +39,19 @@ public sealed record ChimeRules
     public float BendSeconds { get; init; } = 0.3f;
     /// <summary>The gap between notes of the echo.</summary>
     public int EchoStepMs { get; init; } = 220;
+}
+
+/// <summary>One small animal that may come to a bench (SB-28). It comes in the listed seasons, from this farmhouse level, to the listed kinds of bench ("cottage", "garden", "village").</summary>
+public sealed record VisitorDef(string Id, string Name, IReadOnlyList<Calendar.Season> Seasons, int MinFarmhouse, IReadOnlyList<string> Benches, string Text);
+
+/// <summary>SB-28: four seconds into a sit, one roll; 40 percent a visitor comes, chosen evenly among those allowed.</summary>
+public sealed record VisitorRules
+{
+    public float DelaySeconds { get; init; } = 4f;
+    public int ChancePercent { get; init; } = 40;
+    public IReadOnlyList<VisitorDef> Kinds { get; init; } = [];
+    /// <summary>How long the tap reaction lasts (the App animates it).</summary>
+    public float ReactSeconds { get; init; } = 1.2f;
+
+    public VisitorDef? Find(string id) => Kinds.FirstOrDefault(v => v.Id == id);
 }

@@ -40,8 +40,8 @@ public class AssetCatalogTests
     {
         // 345 design assets + the derived base map (Appendix E1) + 10 creator icons added when the character creator was redesigned (12 Nov) + 6 clutter props (SB-18) + 6 decoration props (SB-19).
         // SB-9 added farmer/item_rod and ui/icons/rod (two SVGs); SB-12 added the five fish bodies under fish/.
-        Assert.Equal(378, Real.Entries.Count);
-        Assert.Equal(375, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
+        Assert.Equal(386, Real.Entries.Count);
+        Assert.Equal(383, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
         Assert.Equal(3, Real.Entries.Count(e => e.Kind == AssetKind.Raster));
     }
 

@@ -26,10 +26,10 @@ public sealed class JournalScreen : GameScreen
         Place(Ui.RoundButton("journal.close", null, () => Host.ShowFarm(), size: 44, glyph: "×"), 851, 12);
 
         var tabs = new HorizontalStackLayout { Spacing = 6 };
-        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Pond" })
+        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Pond", "Visitors" })
         {
             string captured = tab;
-            var button = Ui.Button(tab == "Pond" ? "journal.pond.tab" : $"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 13);
+            var button = Ui.Button(tab == "Pond" ? "journal.pond.tab" : tab == "Visitors" ? "journal.visitors.tab" : $"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 13);
             button.MinimumHeightRequest = 38;
             _tabs[tab] = button;
             tabs.Children.Add(button);
@@ -46,6 +46,7 @@ public sealed class JournalScreen : GameScreen
         else if (argument == "neighbours") _tab = "Neighbours";
         else if (argument == "story") _tab = "Story";
         else if (argument == "pond") _tab = "Pond";
+        else if (argument == "visitors") _tab = "Visitors";
         var session = Game.Session;
         if (session is not null)
         {
@@ -75,6 +76,7 @@ public sealed class JournalScreen : GameScreen
             case "Story": StoryTab(session); break;
             case "Order slips": SlipsTab(session); break;
             case "Pond": PondTab(session); break;
+            case "Visitors": VisitorsTab(session); break;
             default: NeighboursTab(session); break;
         }
         Host.Report();
@@ -231,6 +233,50 @@ public sealed class JournalScreen : GameScreen
                 Content = stack,
             };
             SemanticProperties.SetDescription(tile, s.Caught ? $"{s.Name}, best {s.BestLengthCm} centimetres, caught {s.TimesCaught} times" : $"Not caught yet. {s.Hint}");
+            grid.Children.Add(tile);
+        }
+        _page.Children.Add(grid);
+    }
+
+    // ---- Visitors almanac (SB-28) ----
+
+    private void VisitorsTab(GameSession session)
+    {
+        var almanac = session.BuildVisitorAlmanac();
+        var heading = Ui.Heading("Visitors", 17);
+        heading.AutomationId = "journal.visitors.heading";
+        var count = Ui.Text(almanac.Summary, 13, Fonts.NunitoBold, Palette.MutedText);
+        count.AutomationId = "journal.visitors.summary";
+        _left.Children.Add(heading);
+        _left.Children.Add(count);
+        _left.Children.Add(Ui.Text("Sit on a bench and keep still. Tap a visitor to write it in.", 11.5, Fonts.NunitoSemiBold, Palette.MutedText));
+
+        var grid = new FlexLayout { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, Direction = Microsoft.Maui.Layouts.FlexDirection.Row };
+        foreach (var slot in almanac.Slots)
+        {
+            var s = slot;
+            var art = new AssetIcon(s.ArtKey, 52) { HorizontalOptions = LayoutOptions.Center, Opacity = s.Met ? 1 : 0.28 };
+            var name = Ui.Text(s.Name, 13, Fonts.NunitoExtraBold);
+            name.HorizontalTextAlignment = TextAlignment.Center;
+            var when = Ui.Text(s.FirstSeen, 10.5, Fonts.NunitoBold, Palette.MutedText);
+            when.HorizontalTextAlignment = TextAlignment.Center;
+            var text = Ui.Text(s.Met ? s.Text : s.Hint, 10, Fonts.NunitoSemiBold, Palette.MutedText);
+            text.HorizontalTextAlignment = TextAlignment.Center;
+            var tile = new Border
+            {
+                AutomationId = $"journal.visitors.slot.{s.Id}",
+                WidthRequest = 190,
+                MinimumHeightRequest = 150,
+                Margin = new Thickness(0, 0, 8, 8),
+                Padding = new Thickness(8, 6),
+                BackgroundColor = s.Met ? Palette.Page : Palette.PageShade,
+                Stroke = new SolidColorBrush(Palette.OptionBorder),
+                StrokeThickness = 1.5,
+                StrokeDashArray = s.Met ? null : new DoubleCollection { 3, 2 },
+                StrokeShape = new RoundRectangle { CornerRadius = 12 },
+                Content = new VerticalStackLayout { Spacing = 2, Children = { art, name, when, text } },
+            };
+            SemanticProperties.SetDescription(tile, s.Met ? $"{s.Name}. {s.FirstSeen}. {s.Text}" : $"Not met yet. {s.Hint}");
             grid.Children.Add(tile);
         }
         _page.Children.Add(grid);

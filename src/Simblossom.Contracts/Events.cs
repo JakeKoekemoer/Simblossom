@@ -20,6 +20,11 @@ public sealed record Arrived(TargetId Target) : IGameEvent;
 public sealed record SatDown : IGameEvent;
 public sealed record StoodUp : IGameEvent;
 
+/// <summary>SB-28: a small visitor came to the bench / reacted to a tap (<see cref="First"/> when it is new to the almanac) / left when the farmer stood.</summary>
+public sealed record VisitorArrived(string Id) : IGameEvent;
+public sealed record VisitorReacted(string Id, bool First) : IGameEvent;
+public sealed record VisitorLeft(string Id) : IGameEvent;
+
 /// <summary>SB-26: a chime was struck (0 to 4 flowers, 5 to 7 tubes). The App plays the note and bends the flower.</summary>
 public sealed record ChimeTapped(int Index) : IGameEvent;
 

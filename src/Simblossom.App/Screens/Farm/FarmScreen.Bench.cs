@@ -37,6 +37,48 @@ public sealed partial class FarmScreen
         return null;
     }
 
+    /// <summary>Is the small visitor under this world point? Its place is the one the drawing uses.</summary>
+    private bool VisitorAt(global::System.Numerics.Vector2 world)
+    {
+        if (_session?.Bench is not { VisitorId: { } id } view || _game.Layout.BenchPlace is not { } place) return false;
+        var pose = VisitorMotion.Pose(id, place, _game.Layout.Bench, new Pt(view.AnchorX, view.AnchorY), view.VisitorAge, view.VisitorReacting, _effects.Reduced);
+        return Math.Abs(pose.X - world.X) <= 22f && world.Y <= pose.Y + 8f && world.Y >= pose.Y - 36f;
+    }
+
+    private float _leaveAge = -1;
+    private string? _lastVisitor;
+    private (float X, float Y, bool Left)? _lastVisitorSpot;
+
+    /// <summary>Every frame while sitting: remembers where the visitor is so that, when it leaves, it can be drawn flying or fading off.</summary>
+    private void TrackVisitor(float dt)
+    {
+        var scene = Canvas.Scene;
+        if (_session?.Bench is { VisitorId: { } id } view && _game.Layout.BenchPlace is { } place)
+        {
+            var pose = VisitorMotion.Pose(id, place, _game.Layout.Bench, new Pt(view.AnchorX, view.AnchorY), view.VisitorAge, view.VisitorReacting, _effects.Reduced);
+            _lastVisitor = id;
+            _lastVisitorSpot = (pose.X, pose.Y, pose.FacingLeft);
+            scene.LeavingVisitor = null;
+            _leaveAge = -1;
+            return;
+        }
+        if (_lastVisitor is { } gone && _lastVisitorSpot is { } spot)
+        {
+            _lastVisitor = null;
+            _leaveAge = 0;
+            scene.LeavingVisitor = (gone, spot.X, spot.Y, spot.Left, 0f);
+        }
+        else if (_leaveAge >= 0 && scene.LeavingVisitor is { } leaving)
+        {
+            _leaveAge += dt;
+            scene.LeavingVisitor = _leaveAge >= FarmDrawable.LeaveSeconds ? null : (leaving.Id, leaving.X, leaving.Y, leaving.FacingLeft, _leaveAge);
+            if (_leaveAge >= FarmDrawable.LeaveSeconds) _leaveAge = -1;
+        }
+    }
+
+    /// <summary>True while a visitor is there or still leaving, so the frame timer keeps running.</summary>
+    private bool VisitorBusy => _session?.Bench?.VisitorId is not null || Canvas.Scene.LeavingVisitor is not null;
+
     /// <summary>A chime was struck: the flower leans toward the tap for a moment and a note floats up. Reduced effects: neither. SFX off still bends it.</summary>
     private void OnBenchEvent(IGameEvent e)
     {

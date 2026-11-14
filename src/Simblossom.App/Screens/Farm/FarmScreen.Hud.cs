@@ -78,6 +78,8 @@ public sealed partial class FarmScreen
                 bool busy = _effects.Advance(dt);
                 UpdateFishing();
                 UpdateBenchThought();
+                TrackVisitor(dt);
+                if (VisitorBusy) busy = true;
                 return busy;
             };
             Canvas.CameraChanged += PositionTags;

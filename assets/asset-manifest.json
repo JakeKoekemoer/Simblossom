@@ -2777,6 +2777,70 @@
    "present": true,
    "sha256": "2c09efcfb26a067f9b380a95a8baa61c9fa4921cbb9798a60a535a052d79fdd3",
    "source": "SB-26 authored bell-flower, three frames"
+  },
+  {
+   "key": "props/visitor_robin_a",
+   "file": "assets/props/visitor_robin_a.svg",
+   "blob": "47b8a9d7b1bbfc92abea5ee939d35cbb",
+   "present": true,
+   "sha256": "a2f6066a329c291f069d5e8a15a559bc9aa6e69bcf5186d41b6ec13fd6c49e57",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/visitor_robin_b",
+   "file": "assets/props/visitor_robin_b.svg",
+   "blob": "b7b1e4f297d6c1a4d01d8d8e9f988931",
+   "present": true,
+   "sha256": "7dcb4dd5fe1d32ee5a2627c0f8c6923ad852180bed574725c6b5553638212d92",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/visitor_butterfly_a",
+   "file": "assets/props/visitor_butterfly_a.svg",
+   "blob": "d4a1c1d476b264098810a66532a44bad",
+   "present": true,
+   "sha256": "ae8d8c638a2248b67454f9c44a235d0060810d6f6c155786897180204559f6b3",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/visitor_butterfly_b",
+   "file": "assets/props/visitor_butterfly_b.svg",
+   "blob": "2e96323c5dc6f4207afede71d8032a44",
+   "present": true,
+   "sha256": "29190be4ad415c09d21c815de092cbcfd4fd3d9d228f5da3ebb5a55dad5b0089",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/visitor_hedgehog_a",
+   "file": "assets/props/visitor_hedgehog_a.svg",
+   "blob": "30b25368eb4ab5856dbd6928856414d8",
+   "present": true,
+   "sha256": "6503bfaec8e0265edcd1ba0b81a49c22961d9b68653d7afb25f717ac7a9de702",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/visitor_hedgehog_b",
+   "file": "assets/props/visitor_hedgehog_b.svg",
+   "blob": "9446945f9c4e79d14cffba1f22f1d91b",
+   "present": true,
+   "sha256": "59336ca734bbb065d0ae6a607ecc8008200ae86914e05e34398171edc3614b79",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/visitor_cat_a",
+   "file": "assets/props/visitor_cat_a.svg",
+   "blob": "c7af8696fabcd13d610da0244ab49a49",
+   "present": true,
+   "sha256": "e60e1fca0f3f095b1128e52c945f9f9fbadfc3010aad00eca6c4f155020a1ebf",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/visitor_cat_b",
+   "file": "assets/props/visitor_cat_b.svg",
+   "blob": "a8b0292d5b7c4f3217cbb29361b45551",
+   "present": true,
+   "sha256": "978bb984c5b2df79acab5521c44015904721863b6744490a6a171e74344dd9c8",
+   "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
   }
  ]
 }

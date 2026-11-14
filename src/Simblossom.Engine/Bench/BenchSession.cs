@@ -4,7 +4,8 @@ using Simblossom.Domain.Bench;
 namespace Simblossom.Engine;
 
 /// <summary>What the App reads each frame while the farmer sits: the scene's own clock, whether the rest bar is full and the thought showing now.</summary>
-public sealed record BenchView(string BenchId, float SecondsSat, bool Full, string? ThoughtId = null, string? ThoughtText = null);
+public sealed record BenchView(string BenchId, float SecondsSat, bool Full, string? ThoughtId = null, string? ThoughtText = null,
+    string? VisitorId = null, float VisitorAge = 0, bool VisitorReacting = false, float AnchorX = 0, float AnchorY = 0);
 
 /// <summary>
 /// SB-25 to SB-29: one sit on one bench. Everything that happens while sitting (timers, thoughts, visitors, chimes, the buff) is
@@ -15,6 +16,10 @@ public sealed class BenchSession
     private readonly BenchRules _rules;
     private readonly Func<ThoughtDef?> _pickThought;
     private readonly Action<IGameEvent> _raise;
+    private readonly Func<string?> _rollVisitor;
+    private bool _visitorRolled;
+    private string? _visitor;
+    private float _visitorArrivedAt = -1, _reactUntil = -1;
     private bool _thoughtDone;
     private float _thoughtShownAt;
     private ThoughtDef? _thought;
@@ -22,8 +27,9 @@ public sealed class BenchSession
     private int _sinceEcho;
     private float _echoTimer = -1;
 
-    public BenchSession(string benchId, BenchRules rules, Func<ThoughtDef?> pickThought, Action<IGameEvent> raise)
+    public BenchSession(string benchId, BenchRules rules, Func<ThoughtDef?> pickThought, Func<string?> rollVisitor, Action<IGameEvent> raise)
     {
+        _rollVisitor = rollVisitor;
         BenchId = benchId;
         _rules = rules;
         _pickThought = pickThought;
@@ -34,6 +40,10 @@ public sealed class BenchSession
 
     /// <summary>Only the cottage bench has the bell-flowers at its feet (SB-30).</summary>
     public bool HasChimes { get; init; }
+
+    /// <summary>Where this bench's seat is (the visitors' places are offsets from it).</summary>
+    public float AnchorX { get; init; }
+    public float AnchorY { get; init; }
 
     public float SecondsSat { get; private set; }
 
@@ -57,6 +67,13 @@ public sealed class BenchSession
         }
         if (_thought is not null && SecondsSat >= _thoughtShownAt + _rules.ThoughtShowSeconds) _thought = null;
 
+        // SB-28: one roll for a visitor, a few seconds in. Never more than one a sit.
+        if (!_visitorRolled && SecondsSat >= _rules.Visitors.DelaySeconds)
+        {
+            _visitorRolled = true;
+            if (_rollVisitor() is { } id) Arrive(id);
+        }
+
         // SB-26: call and response. Two seconds after the last tap, with at least three notes played, the last eight come back.
         if (_echoTimer >= 0)
         {
@@ -73,6 +90,37 @@ public sealed class BenchSession
         }
     }
 
+    private void Arrive(string id)
+    {
+        _visitor = id;
+        _visitorArrivedAt = SecondsSat;
+        _raise(new VisitorArrived(id));
+    }
+
+    /// <summary>Debug builds and tests: a visitor comes now (and no roll is made later this sit).</summary>
+    public bool ForceVisitor(string id)
+    {
+        if (_rules.Visitors.Find(id) is null || _visitor is not null) return false;
+        _visitorRolled = true;
+        Arrive(id);
+        return true;
+    }
+
+    /// <summary>The visitor reacts to a tap. Returns its id, or null when there is none.</summary>
+    public string? TapVisitor()
+    {
+        if (_visitor is null) return null;
+        _reactUntil = SecondsSat + _rules.Visitors.ReactSeconds;
+        return _visitor;
+    }
+
+    /// <summary>The farmer stood up: the visitor leaves.</summary>
+    public void End()
+    {
+        if (_visitor is { } id) _raise(new VisitorLeft(id));
+        _visitor = null;
+    }
+
     /// <summary>A chime was struck: remembered for the echo (the last few only), the two seconds start over.</summary>
     public void Tap(int index)
     {
@@ -83,5 +131,6 @@ public sealed class BenchSession
         _raise(new ChimeTapped(index));
     }
 
-    public BenchView View => new(BenchId, SecondsSat, Full, _thought?.Id, _thought?.Text);
+    public BenchView View => new(BenchId, SecondsSat, Full, _thought?.Id, _thought?.Text,
+        _visitor, _visitor is null ? 0 : SecondsSat - _visitorArrivedAt, _visitor is not null && SecondsSat < _reactUntil, AnchorX, AnchorY);
 }

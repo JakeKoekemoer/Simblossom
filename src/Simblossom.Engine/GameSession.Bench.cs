@@ -12,8 +12,41 @@ public sealed partial class GameSession
     /// <summary>The last thoughts shown, newest last, comma separated, kept in the save's notes.</summary>
     public const string RecentThoughtsNote = "bench.recent";
 
-    private BenchSession NewBenchSession(string benchId, string set) =>
-        new(benchId, Content.Bench, () => PickThought(set), Raise) { HasChimes = benchId == "cottage" };
+    private BenchSession NewBenchSession(string benchId, string set, Pt anchor) =>
+        new(benchId, Content.Bench, () => PickThought(set), () => RollVisitor(benchId), Raise) { HasChimes = benchId == "cottage", AnchorX = anchor.X, AnchorY = anchor.Y };
+
+    /// <summary>"cottage", "garden" (any "garden:&lt;spot&gt;") or "village".</summary>
+    private static string BenchKind(string benchId) => benchId.StartsWith("garden", StringComparison.Ordinal) ? "garden" : benchId;
+
+    private string? RollVisitor(string benchId) =>
+        VisitorRoller.Roll(Content.Bench.Visitors, State.Date.Season, State.Level(Buildings.Farmhouse), BenchKind(benchId), State.Rng.Get(RngStreams.Bench))?.Id;
+
+    private CommandResult DoTapVisitor()
+    {
+        if (_bench?.TapVisitor() is not { } id) return CommandResult.Refused("There's nobody here.");
+        bool first = VisitorAlmanac.Record(State.Notes, id, State.Date.Season);
+        Raise(new VisitorReacted(id, first));
+        if (first) RequestAutosave("almanac");
+        return CommandResult.Done;
+    }
+
+    /// <summary>Debug builds and tests: a visitor comes to the bench now. False when the farmer is not sitting or one is already there.</summary>
+    public bool DebugVisitor(string id) => _bench?.ForceVisitor(id) ?? false;
+
+    /// <summary>The Journal's Visitors page: the four small visitors, met or not, with the season each was first seen in.</summary>
+    public VisitorAlmanacSnapshot BuildVisitorAlmanac()
+    {
+        var met = VisitorsMet;
+        var slots = Content.Bench.Visitors.Kinds.Select(k =>
+            met.TryGetValue(k.Id, out var season)
+                ? new VisitorSlot(k.Id, k.Name, true, $"First met in {season}", k.Text, "props/visitor_" + k.Id + "_a", "")
+                : new VisitorSlot(k.Id, "?", false, "Not met yet", "", "props/visitor_" + k.Id + "_a", "Sit quietly on a bench and see who comes.")).ToList();
+        int count = slots.Count(s => s.Met);
+        return new VisitorAlmanacSnapshot(slots, count, slots.Count, $"{count} of {slots.Count} visitors met");
+    }
+
+    /// <summary>The visitors met so far and the season each was first seen (the Journal's Visitors page).</summary>
+    public IReadOnlyDictionary<string, Domain.Calendar.Season> VisitorsMet => VisitorAlmanac.Read(State.Notes);
 
     /// <summary>The decoration spot with a Wind chime standing on it, or null. Its tubes can be played from any bench (SB-26).</summary>
     public DecorSpot? WindChimeSpot =>

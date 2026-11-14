@@ -26,6 +26,7 @@ public sealed partial class GameSession
         Sit => DoSit(),
         StandUp => DoStandUp(),
         TapChime c => DoTapChime(c.Index),
+        TapVisitor => DoTapVisitor(),
         UpgradeFence c => DoUpgradeFence(c.FieldId),
         ChangeLook c => DoChangeLook(c.Look, c.Pronouns),
         _ => DispatchVillage(command),
@@ -56,6 +57,7 @@ public sealed partial class GameSession
         Stats.Bump(State, Stats.Nights);
         State.Flags[EarnedYesterdayFlag] = EarnedToday;
         State.Flags.Remove(EarnedTodayFlag);
+        if (State.Player.Sitting) StandNow(); // the bench scene ends (and a visitor leaves) before the night
         var report = NightRunner.Run(this);
         var summary = NightRunner.BuildSummary(this, report);
         LastNight = report;

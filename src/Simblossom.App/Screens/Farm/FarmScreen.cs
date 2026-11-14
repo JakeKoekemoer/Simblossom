@@ -63,6 +63,12 @@ public sealed partial class FarmScreen : Grid
             Do(new TapChime(chime));
             return;
         }
+        // SB-28: a tap on the small visitor makes it react and puts it in the almanac.
+        if (_session.Farmer.Sitting && VisitorAt(world))
+        {
+            Do(new TapVisitor());
+            return;
+        }
         if (_session.Farmer.Sitting && target is { Id.Kind: TargetId.Bench })
         {
             Do(new StandUp());
@@ -173,6 +179,16 @@ public sealed partial class FarmScreen : Grid
             case "coins" when words.Length > 1 && int.TryParse(words[1], out int coins):
                 _session.State.Wallet.Coins = coins;
                 _session.Touch();
+                break;
+            case "visitor" when words.Length > 1:
+                // Debug: go to the cottage bench, sit and have this visitor come at once (for screenshots).
+                if (!_session.Farmer.Sitting)
+                {
+                    var seat = _session.World?.StandPoint(new TargetId(TargetId.Bench), _session.State);
+                    if (seat is not null) _session.PlaceFarmer(seat.Value.X, seat.Value.Y);
+                    _session.Execute(new Sit());
+                }
+                _session.DebugVisitor(words[1]);
                 break;
             case "catch" when words.Length > 1:
                 _session.DebugCatch(words[1]);

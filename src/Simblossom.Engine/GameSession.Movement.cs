@@ -160,7 +160,7 @@ public sealed partial class GameSession
 
         State.Player.Sitting = true;
         State.Player.Stamina.RefillRemainderMs = 0;
-        _bench = NewBenchSession("cottage", "farm");
+        _bench = NewBenchSession("cottage", "farm", World?.Layout.Bench ?? default);
         if (World?.Layout.BenchPlace is { } place) _facingLeft = place.FacingLeft;
         Raise(new SatDown());
         return CommandResult.Done;
@@ -176,6 +176,7 @@ public sealed partial class GameSession
     private void StandNow()
     {
         State.Player.Sitting = false;
+        _bench?.End();
         _bench = null;
         Raise(new StoodUp());
     }
