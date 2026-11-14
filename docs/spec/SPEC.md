@@ -383,6 +383,14 @@ UI checks: logcat shows the audio output started; settings switches take effect.
 13.1 Complete `tests/ui/controls.json` for all 146 design controls + D2/D3 additions, then run `Invoke-UiSweep.ps1`. Fix failures (commit per fix); anything unfixable goes in BLOCKERS.
 13.2 Fill Appendix F §F6 with results and screenshot paths; update `PROGRESS.md` with a summary at the top (what's done, what's not, test totals, the key blockers).
 13.3 Final docs pass (`README.md`, `docs/ARCHITECTURE.md`, `GAME_DESIGN.md`, `STORY_BIBLE.md`, `ART_GUIDE.md`).
+## Phase 14 — Small moments (owner tickets SB-6 to SB-30, AskyTasky project SB)
+Source: the open tickets of project SimBlossom in AskyTasky, pulled 14 Nov 2026. Order: charm first, then fishing, then bench moments (later stories read the earlier ones: fish prices use the charm multiplier, the Framed fish print and Wind chime are decorations, bench thoughts read charm and fishing flags). Every step follows §5.0; all numbers live in content JSON.
+14.1 SB-6 Icons instead of words on the farm's world tags (a setting).
+14.2 Farm charm (story SB-16): 14.2a CharmService and charm.json (SB-17) · 14.2b starting clutter (SB-18) · 14.2c decorations (SB-19) · 14.2d price modifier (SB-20) · 14.2e HUD pill and Charm sheet (SB-21) · 14.2f story hooks (SB-22) · 14.2g integration tests, sweep, docs (SB-23). A new farm starts at **-100** (owner decision 14 Nov: debris spots count -2 each).
+14.3 Pond fishing (story SB-7): 14.3a fish.json (SB-8) · 14.3b pond target and rod (SB-9) · 14.3c mini-game (SB-10) · 14.3d fish items, selling, market category (SB-11) · 14.3e tintable fish rendering (SB-12) · 14.3f legendary, Catch card, Pond almanac (SB-13) · 14.3g rod upgrades (SB-14) · 14.3h audio, sweep, docs (SB-15).
+14.4 Bench moments (story SB-24): 14.4a sitting view (SB-25) · 14.4b farmer thoughts (SB-27) · 14.4c musical chimes (SB-26) · 14.4d small visitors (SB-28) · 14.4e rested buff (SB-29) · 14.4f audio, bench parity, sweep, docs (SB-30).
+UI checks: one check file per story (`ui-checks-P14-charm.json`, `-fishing.json`, `-bench.json`; `ui-checks-P14.json` is the Phase 13 walkthrough), screenshots `docs/overnight/screens/P14-<story>-*.png`.
+
 Exit gate (= the /goal): every phase done or recorded with a fallback; build and tests green; the app runs on the emulator; PROGRESS.md complete; nothing pushed.
 
 ---

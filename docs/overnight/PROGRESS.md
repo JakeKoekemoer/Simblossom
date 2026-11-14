@@ -171,5 +171,31 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.15 | SB-3 and SB-4: the walkthrough prompt minimises while walking; the tile under the farmer is selected | done | 6f9d50f | 1183/1183 | PlotUnderFarmer (8 tests), prompt rule (3 tests); P17 8/8; P14 69/69 |
 | 13.16 | Phone rotation: title, New farm and How to play follow the phone; the game is landscape | done | b2e97d1..de3c59c | 1212/1212 | OrientationPolicy (29 tests); P18 34/34 upright on the emulator; P6 P12 P13 P14 P15 P17 rerun green; five commits by area (rule, mechanism, layouts, checks, docs) |
 
+## Phase 14 — Small moments (owner tickets SB-6 to SB-30)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 14.1 | SB-6: icons instead of words on the farm world tags | | | | |
+| 14.2a | Charm: CharmService, charm.json (SB-17) | | | | |
+| 14.2b | Charm: starting clutter (SB-18) | | | | |
+| 14.2c | Charm: decorations (SB-19) | | | | |
+| 14.2d | Charm: price modifier (SB-20) | | | | |
+| 14.2e | Charm: HUD pill and Charm sheet (SB-21) | | | | |
+| 14.2f | Charm: story hooks (SB-22) | | | | |
+| 14.2g | Charm: integration tests, sweep, docs (SB-23) | | | | |
+| 14.3a | Fishing: fish.json (SB-8) | | | | |
+| 14.3b | Fishing: pond target and rod (SB-9) | | | | |
+| 14.3c | Fishing: mini-game (SB-10) | | | | |
+| 14.3d | Fishing: fish items, selling, market category (SB-11) | | | | |
+| 14.3e | Fishing: tintable fish rendering (SB-12) | | | | |
+| 14.3f | Fishing: legendary, Catch card, almanac (SB-13) | | | | |
+| 14.3g | Fishing: rod upgrades (SB-14) | | | | |
+| 14.3h | Fishing: audio, sweep, docs (SB-15) | | | | |
+| 14.4a | Bench: sitting view (SB-25) | | | | |
+| 14.4b | Bench: farmer thoughts (SB-27) | | | | |
+| 14.4c | Bench: musical chimes (SB-26) | | | | |
+| 14.4d | Bench: small visitors (SB-28) | | | | |
+| 14.4e | Bench: rested buff (SB-29) | | | | |
+| 14.4f | Bench: audio, parity, sweep, docs (SB-30) | | | | |
+
 ## Unfinished
 _None yet._
