@@ -376,3 +376,14 @@ Reached from: Menu
 | Pace · Switch | Relaxed ↔ Classic watering rules | stays here |
 | Back up / Choose | Saves a backup file / opens the phone’s file picker to restore one | stays here |
 | Credits · View | Plays the credits | stays here |
+
+### D3 additions for the farm charm (SB-18 to SB-22)
+| Screen | Built like | Contents and controls |
+|---|---|---|
+| Settings, Icons instead of words | Settings switch | `settings.iconlabels`: the tags on the farm show only icons. |
+| Farm HUD, charm pill | The stamina pill, tappable | `farm.hud.charm`: label and percent in words ("Untidy -9%"). Opens the Charm sheet. |
+| Charm sheet | Field sheet | `charm.sheet` heading, seven breakdown rows `charm.sheet.row.*`, `charm.sheet.next`, buttons `charm.sheet.where` (sparkles and overview dots for about 10 seconds), `charm.sheet.decorations`, `charm.sheet.close`. |
+| Clutter card | Debris card | `farm.clutter.clear`: "Rubbish pile · Clear it (2 stamina)". |
+| Decor sheet and card | Field sheet and card | `farm.decor.sheet`, `farm.decor.place.<id>`, `farm.decor.close`; the card has `farm.decor.move` and `farm.decor.putaway`. Empty decor spots show a faint dashed circle only while something can be placed or moved. |
+| Sell lists and market results | Store counter, market stall | One hint line: "Prices -9% · your farm looks Untidy. Tidy up to earn more." (none when Plain); market results add "Shoppers liked the look of your farm." when charm is above zero. |
+| Morning summary row | Morning summary | "Your farm now looks Tidy · prices +4%" with a See why button that opens the Charm sheet. |

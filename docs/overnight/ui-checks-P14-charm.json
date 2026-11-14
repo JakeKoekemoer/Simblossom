@@ -67,7 +67,7 @@
     {
         "check":  "sheet: tapping the pill opens the Charm sheet",
         "status":  "pass",
-        "detail":  "Your farm looks Neglected · Neglected −19%"
+        "detail":  "Your farm looks Neglected · prices −19%"
     },
     {
         "check":  "sheet: it lists the seven breakdown rows",

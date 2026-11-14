@@ -2573,6 +2573,149 @@
                                         "stay":  "settings"
                                     },
                          "order":  0
+                     },
+                     {
+                         "row":  "D3.26",
+                         "screen":  "Farm (charm)",
+                         "control":  "Charm pill",
+                         "id":  "farm.hud.charm",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "control":  "charm.sheet"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.27",
+                         "screen":  "Charm sheet",
+                         "control":  "Where's the clutter?",
+                         "id":  "charm.sheet.where",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "tap:farm.hud.charm"
+                                   ],
+                         "expect":  {
+                                        "control":  "charm.sheet"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.28",
+                         "screen":  "Charm sheet",
+                         "control":  "Decorations",
+                         "id":  "charm.sheet.decorations",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "tap:farm.hud.charm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.29",
+                         "screen":  "Charm sheet",
+                         "control":  "Close",
+                         "id":  "charm.sheet.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "tap:farm.hud.charm"
+                                   ],
+                         "expect":  {
+                                        "control":  "farm.hud.charm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.30",
+                         "screen":  "Clutter card",
+                         "control":  "Clear",
+                         "id":  "farm.clutter.clear",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.31",
+                         "screen":  "Decorations",
+                         "control":  "Place sheet",
+                         "id":  "farm.decor.sheet",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.32",
+                         "screen":  "Decorations",
+                         "control":  "Place",
+                         "id":  "farm.decor.place.bird_bath",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.33",
+                         "screen":  "Decorations",
+                         "control":  "Close the sheet",
+                         "id":  "farm.decor.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.34",
+                         "screen":  "Decorations",
+                         "control":  "Move",
+                         "id":  "farm.decor.move",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.35",
+                         "screen":  "Decorations",
+                         "control":  "Put away",
+                         "id":  "farm.decor.putaway",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
                      }
                  ]
 }
