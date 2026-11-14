@@ -180,7 +180,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.2c | Charm: decorations (SB-19) | done | 7385786 | 1346/1346 | 44 new tests; P14-charm 11/11 |
 | 14.2d | Charm: price modifier (SB-20) | done | 2ee34ad | 1368/1368 | rounding once per line; 6 old expectations updated (new farm sells at about 0.97); P14-charm 12/12 |
 | 14.2e | Charm: HUD pill and Charm sheet (SB-21) | done | df73c78 | 1380/1380 | CharmPresenter (11 tests); P14-charm 19/19 |
-| 14.2f | Charm: story hooks (SB-22) | | | | |
+| 14.2f | Charm: story hooks (SB-22) | done | 88a15f0 | 1398/1398 | 18 new tests; emulator look in the 14.2g sweep |
 | 14.2g | Charm: integration tests, sweep, docs (SB-23) | | | | |
 | 14.3a | Fishing: fish.json (SB-8) | | | | |
 | 14.3b | Fishing: pond target and rod (SB-9) | | | | |
