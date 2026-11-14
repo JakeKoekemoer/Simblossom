@@ -176,7 +176,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 14.1 | SB-6: icons instead of words on the farm world tags | done | 7bfa6e6 | 1220/1220 | WorldTagPresenter (8 tests); P14-icons 8/8 |
 | 14.2a | Charm: CharmService, charm.json (SB-17) | done | 2ea6ce8 | 1280/1280 | 17 Domain + 9 Engine + 9 content tests; a new farm is -32 until the clutter lands |
-| 14.2b | Charm: starting clutter (SB-18) | | | | |
+| 14.2b | Charm: starting clutter (SB-18) | done | a9cf663 | 1302/1302 | 21 new tests; new farm now -100; P14-charm 6/6 |
 | 14.2c | Charm: decorations (SB-19) | | | | |
 | 14.2d | Charm: price modifier (SB-20) | | | | |
 | 14.2e | Charm: HUD pill and Charm sheet (SB-21) | | | | |
