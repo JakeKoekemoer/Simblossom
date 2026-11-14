@@ -139,7 +139,7 @@ public class StoryTests
 
         Assert.All(ObjectiveEvaluator.KnownTypes, t => Assert.True(ObjectiveEvaluator.Progress(s, new PredicateDef(t, Count: 1, Amount: 1, Level: 2)).Target >= 1));
         Assert.False(ObjectiveEvaluator.IsDone(s, new PredicateDef("Nonsense")));
-        Assert.Equal(21, ObjectiveEvaluator.KnownTypes.Count);
+        Assert.Equal(22, ObjectiveEvaluator.KnownTypes.Count); // + ClutterCleared (SB-22)
     }
 
     // ---- the runner ----
@@ -350,7 +350,7 @@ public class StoryTests
         Assert.Empty(StoryValidator.Validate(Content));
         Assert.Equal(["prologue", "ch1", "ch2", "ch3", "ch4", "ch5"], Content.Story.Chapters.Select(c => c.Id));
         Assert.Equal([7, 6, 3], [Content.Story.Chapter(3)!.Objectives.Count, Content.Story.Chapter(4)!.Objectives.Count, Content.Story.Chapter(5)!.Objectives.Count]);
-        Assert.Equal(5, Content.Story.Chapter(0)!.Objectives.Count);
+        Assert.Equal(6, Content.Story.Chapter(0)!.Objectives.Count); // five steps + the optional "Tidy the yard" (SB-22)
         Assert.Equal(7, Content.Story.Chapter(1)!.Objectives.Count);
         Assert.Equal(4, Content.Story.Chapter(2)!.Objectives.Count);
         Assert.Equal([13, 14, 20], Content.Story.Slips.Select(x => x.Id));

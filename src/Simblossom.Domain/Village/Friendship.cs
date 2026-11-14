@@ -55,8 +55,11 @@ public static class FriendshipService
         resident.Schedule.TryGetValue(date.Weekday, out string? place) ? place : null;
 
     /// <summary>The chapter's everyday lines, falling back to the nearest earlier chapter that has some.</summary>
-    public static IReadOnlyList<string> LinesFor(ResidentDef resident, int chapter)
+    public static IReadOnlyList<string> LinesFor(ResidentDef resident, int chapter, bool bunting = false)
     {
+        // SB-22: from Chapter 3, a resident who has a "bunting" line says it too (after the chapter's own lines) while Bunting stands on the farm.
+        if (bunting && chapter >= 3 && resident.Lines.TryGetValue("bunting", out var extra) && extra.Count > 0)
+            return [.. LinesFor(resident, chapter), .. extra];
         for (int c = chapter; c >= 0; c--)
         {
             if (resident.Lines.TryGetValue($"ch{c}", out var lines) && lines.Count > 0) return lines;
@@ -70,10 +73,10 @@ public static class FriendshipService
     /// A chat: once a day it earns points; the everyday lines are said in order and the last one repeats.
     /// A second chat on the same day still gets a line, but no points.
     /// </summary>
-    public static FriendshipOutcome Chat(ResidentState state, ResidentDef resident, GameDate date, int chapter, GameContent content, int extraPoints = 0)
+    public static FriendshipOutcome Chat(ResidentState state, ResidentDef resident, GameDate date, int chapter, GameContent content, int extraPoints = 0, bool bunting = false)
     {
         state.Met = true;
-        var lines = LinesFor(resident, chapter);
+        var lines = LinesFor(resident, chapter, bunting);
         string chapterKey = $"ch{chapter}";
         if (state.LineChapter != chapterKey)
         {

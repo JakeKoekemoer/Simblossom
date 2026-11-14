@@ -166,6 +166,7 @@
       "where": "Market square on market days",
       "schedule": { "Saturday": "market", "Sunday": "market" },
       "lines": {
+        "bunting": [ "Walked past your place. The bunting's a nice touch." ],
         "ch1": [
           "Best berries in the square. Same again next week?",
           "I come for the bread and stay for the gossip. There's no bread yet. Fix that.",

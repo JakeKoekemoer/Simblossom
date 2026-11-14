@@ -26,6 +26,7 @@
             { "text": "What does the village need?", "reply": [ { "speaker": "shopkeeper", "text": "Fresh things. We lost the bus most days, then the café, then half the shelves. Bring me greens and I'll sell them." } ] },
             { "text": "Any advice?", "reply": [ { "speaker": "shopkeeper", "text": "Water in the morning, sell on weekdays, and the market's busier when the sun's out." } ] }
           ] },
+        { "speaker": "shopkeeper", "text": "And clear that rubbish by the gate. Folk pay more for greens from a farm that looks cared for." },
         { "speaker": "narration", "text": "The store buys produce on weekdays at a steady price. The weekend market pays more." }
       ]
     },

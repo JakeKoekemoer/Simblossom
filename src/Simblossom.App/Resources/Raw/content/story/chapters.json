@@ -11,7 +11,8 @@
         { "id": "p2", "text": "Clear the first field", "hint": "Clear 6 overgrown plots with the hoe", "predicate": { "type": "ClearPlots", "count": 6 }, "goTo": "farm" },
         { "id": "p3", "text": "Plant your first seeds", "hint": "Pick Seeds, then press Plant", "predicate": { "type": "PlantCount", "count": 6 }, "goTo": "farm" },
         { "id": "p4", "text": "Water them", "hint": "Pick the watering can", "predicate": { "type": "WaterCount", "count": 6 }, "goTo": "farm" },
-        { "id": "p5", "text": "Go to bed", "hint": "Tap the moon, or the cottage", "predicate": { "type": "DayEnded", "count": 1 }, "goTo": "farm" }
+        { "id": "p5", "text": "Go to bed", "hint": "Tap the moon, or the cottage", "predicate": { "type": "DayEnded", "count": 1 }, "goTo": "farm" },
+        { "id": "x_tidy", "text": "Tidy the yard", "hint": "Optional: clear the rubbish and old things lying about", "optional": true, "after": "p1", "predicate": { "type": "ClutterCleared", "count": 12 }, "goTo": "farm", "effects": [ { "type": "friendship", "resident": "shopkeeper", "amount": 20 } ], "toast": "The yard looks like someone lives here." }
       ]
     },
     {

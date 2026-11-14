@@ -119,6 +119,7 @@ public sealed class MorningSummaryScreen : GameScreen
                 "calendar" => ("Calendar", "calendar"),
                 "market" => ("Go to market", "marketstall"),
                 "journal" => ("Read it", "journal:slips"),
+                "charm" => ("See why", "charm"),
                 "" => (null, null),
                 var other when other.StartsWith("plot:", StringComparison.Ordinal) => ("View plot", "plotdetails:" + other[5..]),
                 var other => ("Go", other),
@@ -128,6 +129,12 @@ public sealed class MorningSummaryScreen : GameScreen
                 string destination = target;
                 var button = Ui.Button($"morning.row{i}.go", label, () =>
                 {
+                    if (destination == "charm")
+                    {
+                        Host.ShowFarm();
+                        Host.FarmScreen.ShowCharmSheet();
+                        return;
+                    }
                     if (destination.StartsWith("plotdetails", StringComparison.Ordinal) || destination == "calendar") Host.ShowFarm();
                     Host.Go(destination);
                 }, fontSize: 12);

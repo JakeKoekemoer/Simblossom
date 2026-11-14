@@ -44,6 +44,7 @@ public sealed partial class GameSession
                 Raise(new ObjectiveCompleted(done.Id, done.Text));
                 if (done.Id.StartsWith('c') || done.Id.StartsWith('p')) Raise(new ToastEvent($"Done: {done.Text}"));
             }
+            foreach (string toast in update.Toasts) Raise(new ToastEvent(toast));
             foreach (var chapter in update.ChaptersCompleted)
             {
                 if (Content.Story.Chapter(chapter.Number + 1) is { } next) Raise(new ChapterUnlocked(next.Number, next.Label, next.Title));
@@ -66,6 +67,14 @@ public sealed partial class GameSession
     {
         if (IsPractice) return; // no story and no order slips overnight on the practice farm
         RunStory();
+        // SB-22: when the farm's label changed since the last morning, say so, with a shortcut to the Charm sheet.
+        var charm = Charm;
+        if (State.Notes.TryGetValue("charm.morning", out string? last) && last != charm.Label)
+        {
+            var snap = CharmReader.ToSnapshot(charm);
+            report.ExtraRows.Add(new MorningRow("ui/icons/seeds", $"Your farm now looks {charm.Label} · {CharmPresenter.PricesText(snap)}", "charm"));
+        }
+        State.Notes["charm.morning"] = charm.Label;
         foreach (string note in _morningNotes) report.ExtraRows.Add(new MorningRow("ui/icons/journal", note, "journal"));
         _morningNotes.Clear();
         RunSlipsNight(report);
@@ -145,9 +154,10 @@ public sealed partial class GameSession
                 foreach (var o in chapter.Objectives)
                 {
                     bool done = StoryService.IsDone(State, o.Id);
-                    if (state == "Current" && !done && !showing.Contains(o.Id)) continue; // later steps of a sequential chapter stay hidden
+                    if (o.Optional && !done && o.After is not null && !StoryService.IsDone(State, o.After)) continue; // an extra shows once the step before it is done
+                    if (!o.Optional && state == "Current" && !done && !showing.Contains(o.Id)) continue; // later steps of a sequential chapter stay hidden
                     var (have, need) = ObjectiveEvaluator.Progress(State, o.Predicate);
-                    objectives.Add(new ObjectiveRow(o.Id, o.Text, o.Hint, done ? need : have, need, done, o.GoTo));
+                    objectives.Add(new ObjectiveRow(o.Id, o.Text, o.Hint, done ? need : have, need, done, o.GoTo, o.Optional));
                 }
             }
             rows.Add(new ChapterRow(chapter.Number, chapter.Label, chapter.Title, chapter.Blurb, state, objectives));

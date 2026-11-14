@@ -21,7 +21,13 @@ public sealed record PredicateDef(
 public sealed record EffectDef(string Type, string? Item = null, int Amount = 0, string? Resident = null, string? Name = null, int Value = 1);
 
 /// <summary>One objective of a chapter: what the journal and the task chip say, and how it is completed.</summary>
-public sealed record ObjectiveDef(string Id, string Text, string Hint, PredicateDef Predicate, string? GoTo = null);
+/// <summary>
+/// One objective of a chapter: what the journal and the task chip say, and how it is completed. An <see cref="Optional"/> one is never
+/// the current step and no chapter waits for it; it shows once <see cref="After"/> is done, can be finished in a later chapter too, and
+/// gives its <see cref="Effects"/> and <see cref="Toast"/> once.
+/// </summary>
+public sealed record ObjectiveDef(string Id, string Text, string Hint, PredicateDef Predicate, string? GoTo = null,
+    bool Optional = false, string? After = null, IReadOnlyList<EffectDef>? Effects = null, string? Toast = null);
 
 /// <summary>A chapter. The Prologue is chapter 0. Sequential chapters show one objective at a time.</summary>
 public sealed record ChapterDef(

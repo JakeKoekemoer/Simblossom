@@ -233,7 +233,7 @@ public sealed record VisitGreenhouse : ICommand;
 
 // The journal (Phase 9)
 
-public sealed record ObjectiveRow(string Id, string Text, string Hint, int Current, int Target, bool Done, string? GoTo);
+public sealed record ObjectiveRow(string Id, string Text, string Hint, int Current, int Target, bool Done, string? GoTo, bool Optional = false);
 
 /// <summary>One chapter of the journal. State: Done, Current or Sealed (sealed chapters show only their name).</summary>
 public sealed record ChapterRow(int Number, string Label, string Title, string Blurb, string State, IReadOnlyList<ObjectiveRow> Objectives);

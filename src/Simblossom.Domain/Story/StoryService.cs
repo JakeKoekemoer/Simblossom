@@ -14,6 +14,8 @@ public static class Stats
     public const string MarketRuns = "stat.marketruns", MarketDistinct = "stat.marketdistinct", Compost = "stat.compost";
     public const string Supplier = "stat.supplier", Opinions = "stat.opinions", StallDistinct = "stat.stalldistinct";
     public const string RecurringBase = "stat.recurring.base";
+    /// <summary>Pieces of starting clutter cleared (SB-22).</summary>
+    public const string Clutter = "stat.clutter";
     public const string MarketRunsChapter = "stat.marketruns.chapter", MarketDistinctChapter = "stat.marketdistinct.chapter";
 
     public static string Arrived(string target) => $"stat.arrived.{target}";
@@ -38,7 +40,7 @@ public static class ObjectiveEvaluator
     [
         "ArriveAt", "ClearPlots", "PlantCount", "WaterCount", "DayEnded", "HarvestAny", "Harvest", "SellToStore", "OpenChat",
         "BuildingLevel", "DeliverSlip", "RecurringSlipsDelivered", "PayLease", "MarketRun", "CompostUses", "SupplierGoodSold",
-        "SceneSeen", "OpinionsHeard", "StallDistinctItems", "Flag", "AllOf",
+        "SceneSeen", "OpinionsHeard", "StallDistinctItems", "Flag", "AllOf", "ClutterCleared",
     ];
 
     public static (int Current, int Target) Progress(GameState s, PredicateDef p)
@@ -67,6 +69,7 @@ public static class ObjectiveEvaluator
             case "SceneSeen": return (StoryService.Seen(s, p.Id ?? "") ? 1 : 0, 1);
             case "OpinionsHeard": return Counted(Stats.Opinions);
             case "StallDistinctItems": return Counted(Stats.StallDistinct);
+            case "ClutterCleared": return Counted(Stats.Clutter);
             case "Flag":
             {
                 int need = Math.Max(1, p.Amount);
@@ -96,6 +99,8 @@ public sealed class StoryUpdate
     public List<ChapterDef> ChaptersCompleted { get; } = [];
     public List<string> ScenesQueued { get; } = [];
     public List<string> Notes { get; } = [];
+    /// <summary>Words to show now (an optional task finished: "The yard looks like someone lives here.").</summary>
+    public List<string> Toasts { get; } = [];
     public bool Changed => Completed.Count > 0 || ChaptersCompleted.Count > 0 || ScenesQueued.Count > 0;
 }
 
@@ -168,8 +173,18 @@ public static class StoryService
         var chapter = story.Chapter(Chapter(s));
         if (chapter is null) return [];
 
-        var open = chapter.Objectives.Where(o => !IsDone(s, o.Id)).ToList();
+        var open = chapter.Objectives.Where(o => !o.Optional && !IsDone(s, o.Id)).ToList();
         return chapter.Sequential ? open.Take(1).ToList() : open;
+    }
+
+    /// <summary>Optional tasks the player can see now: from this chapter or an earlier one, once the step they come after is done.</summary>
+    public static IReadOnlyList<ObjectiveDef> Extras(GameState s, StoryContent story)
+    {
+        int current = Chapter(s);
+        return story.Chapters.Where(c => c.Number <= current)
+            .SelectMany(c => c.Objectives)
+            .Where(o => o.Optional && (o.After is null || IsDone(s, o.After)))
+            .ToList();
     }
 
     /// <summary>The task chip text: the first showing objective, or null when the chapter is waiting on something else.</summary>
@@ -187,6 +202,19 @@ public static class StoryService
             var chapter = story.Chapter(Chapter(s));
             if (chapter is null) break;
 
+            foreach (var extra in Extras(s, story).Where(o => !IsDone(s, o.Id)).ToList())
+            {
+                if (!ObjectiveEvaluator.IsDone(s, extra.Predicate)) continue;
+                var finished = Set(s, DoneNote);
+                finished.Add(extra.Id);
+                Store(s, DoneNote, finished);
+                update.Completed.Add(extra);
+                if (Apply(s, content, extra.Effects) is { Length: > 0 } words && extra.Toast is null) update.Toasts.Add(words);
+                if (extra.Toast is not null) update.Toasts.Add(extra.Toast);
+                QueueTriggered(s, story, "afterObjective", extra.Id, update);
+                progressed = true;
+            }
+
             foreach (var objective in Showing(s, story).ToList())
             {
                 if (!ObjectiveEvaluator.IsDone(s, objective.Predicate)) continue;
@@ -200,7 +228,7 @@ public static class StoryService
                 if (chapter.Sequential) break; // the next one may be done already: look again
             }
 
-            if (chapter.Objectives.All(o => IsDone(s, o.Id)) && story.Chapter(chapter.Number + 1) is not null && Chapter(s) == chapter.Number)
+            if (chapter.Objectives.Where(o => !o.Optional).All(o => IsDone(s, o.Id)) && story.Chapter(chapter.Number + 1) is not null && Chapter(s) == chapter.Number)
             {
                 update.ChaptersCompleted.Add(chapter);
                 if (chapter.EndScene is not null) { Queue(s, chapter.EndScene); update.ScenesQueued.Add(chapter.EndScene); }
@@ -213,7 +241,7 @@ public static class StoryService
                 QueueTriggered(s, story, "chapterStart", story.Chapter(chapter.Number + 1)!.Id, update);
                 progressed = true;
             }
-            else if (chapter.Objectives.All(o => IsDone(s, o.Id)) && story.Chapter(chapter.Number + 1) is null && s.Flags.GetValueOrDefault(EndedFlag) == 0)
+            else if (chapter.Objectives.Where(o => !o.Optional).All(o => IsDone(s, o.Id)) && story.Chapter(chapter.Number + 1) is null && s.Flags.GetValueOrDefault(EndedFlag) == 0)
             {
                 // The last chapter: its end is the finale; the story runner only records it.
                 s.Flags[EndedFlag] = 1;

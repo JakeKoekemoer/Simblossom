@@ -122,7 +122,7 @@ public sealed class JournalScreen : GameScreen
         foreach (var o in shown.Objectives)
         {
             var objective = o;
-            var text = Ui.Text(o.Text + (o.Target > 1 && !o.Done ? $" · {o.Current} of {o.Target}" : ""), 14, Fonts.NunitoExtraBold, o.Done ? Palette.MutedText : Palette.Text);
+            var text = Ui.Text((o.Optional ? "Extra: " : "") + o.Text + (o.Target > 1 && !o.Done ? $" · {o.Current} of {o.Target}" : ""), 14, Fonts.NunitoExtraBold, o.Done ? Palette.MutedText : Palette.Text);
             text.AutomationId = $"journal.task.{o.Id}";
             if (o.Done) text.TextDecorations = TextDecorations.Strikethrough;
             var hint = Ui.Text(o.Done ? "Done" : o.Hint, 11.5, Fonts.NunitoSemiBold, Palette.MutedText);

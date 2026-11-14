@@ -5,6 +5,7 @@ using Simblossom.Domain.Farming;
 using Simblossom.Domain.Inventory;
 using Simblossom.Domain.Player;
 using Simblossom.Domain.Rng;
+using Simblossom.Domain.Story;
 
 namespace Simblossom.Engine;
 
@@ -36,6 +37,7 @@ public sealed partial class GameSession
         State.Wallet.Coins += gain.Coins;
         StaminaService.Spend(State.Player.Stamina, StaminaService.Cost(StaminaAction.ClearClutter, State.Pace, Content), Content);
         State.ClearedClutter.Add(spotId);
+        Stats.Bump(State, Stats.Clutter);
         World!.Rebuild(State);
         Raise(new ClutterCleared(spotId, spot.Kind));
         if (gain.Coins > 0) Raise(new CoinsChanged(State.Wallet.Coins));

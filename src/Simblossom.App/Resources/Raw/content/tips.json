@@ -5,6 +5,8 @@
       "text": "Drag to look around. Use + and − to zoom, or the little farm button to see everything. Tap a plot, a building or anything with a ✦ and your farmer walks there and gets on with the work." },
     { "id": "farm-tools", "group": "Getting started", "place": "farm", "after": ["farm-basics"], "title": "The tool dock",
       "text": "Pick a tool at the bottom: the hoe clears and digs up, seeds plant, the can waters and the basket harvests. The big green button on the right does that job on the plot you tapped." },
+    { "id": "farm-charm", "group": "On the farm", "place": "farm", "after": ["farm-tools"], "title": "Farm charm",
+      "text": "A tidy, pretty farm sells better. Clearing rubbish and weeds, upgrading buildings and fences, and placing decorations raise your charm. Tap the pill by the stamina bar to see how, and why prices move." },
     { "id": "farm-stamina", "group": "Getting started", "place": "farm", "after": ["farm-tools"], "title": "Stamina, not time",
       "text": "Work uses stamina. Nothing here is timed, so take it slowly. When stamina runs low, sit on the bench for a short rest, or tap the moon to end the day. Your task chip at the top says what to do next." },
     { "id": "plot-card", "group": "On the farm", "place": "plotdetails", "title": "The plot card",

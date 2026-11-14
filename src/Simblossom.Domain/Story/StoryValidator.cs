@@ -35,7 +35,11 @@ public static class StoryValidator
                 if (!objectiveIds.Add(o.Id)) errors.Add($"{ow}: the id is used twice.");
                 if (string.IsNullOrWhiteSpace(o.Text)) errors.Add($"{ow}: text is empty.");
                 ValidatePredicate(content, story, o.Predicate, ow, errors);
+                CheckEffects(content, o.Effects, ow, errors);
+                if (o.After is not null && !chapter.Objectives.Any(x => x.Id == o.After)) errors.Add($"{ow}: it comes after '{o.After}', which is not an objective of this chapter.");
+                if (o.Optional && o.After is null) errors.Add($"{ow}: an optional objective needs an 'after' step so it does not show before the story starts.");
             }
+            if (chapter.Objectives.All(x => x.Optional)) errors.Add($"{where}: every objective is optional, so the chapter could never end.");
         }
         if (story.Chapters.Select(c => c.Id).Distinct().Count() != story.Chapters.Count) errors.Add("story/chapters.json: a chapter id is used twice.");
 
@@ -86,7 +90,7 @@ public static class StoryValidator
             case "Harvest": Need(p.Item is not null && content.Items.ContainsKey(p.Item), "a real item"); Need(p.Count > 0, "a count above 0"); break;
             case "SellToStore": Need(p.Item is null || content.Items.ContainsKey(p.Item), "a real item or none"); Need(p.Count > 0, "a count above 0"); break;
             case "ClearPlots": case "PlantCount": case "WaterCount": case "DayEnded": case "RecurringSlipsDelivered":
-            case "CompostUses": case "OpinionsHeard": case "StallDistinctItems":
+            case "CompostUses": case "OpinionsHeard": case "StallDistinctItems": case "ClutterCleared":
                 Need(p.Count > 0, "a count above 0"); break;
             case "OpenChat": Need(p.Resident is not null && content.Residents.ContainsKey(p.Resident), "a resident"); break;
             case "BuildingLevel":

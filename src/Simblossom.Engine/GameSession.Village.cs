@@ -75,7 +75,7 @@ public sealed partial class GameSession
         if (!Content.Residents.TryGetValue(residentId, out var resident)) return CommandResult.Refused("There's nobody by that name here.");
 
         var state = State.Resident(residentId);
-        var outcome = FriendshipService.Chat(state, resident, State.Date, ChatChapter, Content);
+        var outcome = FriendshipService.Chat(state, resident, State.Date, ChatChapter, Content, bunting: State.Flags.GetValueOrDefault(BuntingFlag) != 0);
         ApplyThankYou(outcome.ThankYou);
         if (outcome.PointsGained > 0) Raise(new FriendshipChanged(residentId, FriendshipService.Hearts(state, Content), outcome.PointsGained));
         RequestAutosave("chat");
@@ -90,7 +90,7 @@ public sealed partial class GameSession
         var state = State.Resident(residentId);
         if (FriendshipService.IsBirthday(resident, State.Date) && state.LastGiftWeek == FriendshipService.WeekIndex(State.Date) && state.LastChatDay == State.Date.DayIndex)
             return resident.BirthdayLine;
-        var lines = FriendshipService.LinesFor(resident, ChatChapter);
+        var lines = FriendshipService.LinesFor(resident, ChatChapter, State.Flags.GetValueOrDefault(BuntingFlag) != 0);
         int index = Math.Clamp(state.LineIndex - 1, 0, lines.Count - 1);
         return lines[index];
     }

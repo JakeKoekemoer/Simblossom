@@ -10,7 +10,8 @@ public sealed partial class FarmScreen
     private Label _clutterLegend = null!;
     private bool _showClutterDots;
 
-    private void ShowCharmSheet()
+    /// <summary>Opens the Charm sheet (the HUD pill, and the Morning summary's shortcut).</summary>
+    public void ShowCharmSheet()
     {
         if (_session is null) return;
         var charm = _session.Snapshot.Hud.Charm;
