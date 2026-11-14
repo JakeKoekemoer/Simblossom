@@ -378,7 +378,7 @@ public sealed partial class GameSession
 
     private CommandResult DoSell(string itemId, Quality quality)
     {
-        var sale = TransactionService.SellStack(State.Wallet, State.Inventory, itemId, quality, State.Date, State.Level(Buildings.Store), Content);
+        var sale = TransactionService.SellStack(State.Wallet, State.Inventory, itemId, quality, State.Date, State.Level(Buildings.Store), Content, Charm.MultiplierPerMille);
         if (!sale.Result.Ok) return From(sale.Result);
 
         AddEarnings(sale.Coins);

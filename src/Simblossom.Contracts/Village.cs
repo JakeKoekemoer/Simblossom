@@ -42,7 +42,8 @@ public sealed record MarketReport(
     int Takings,
     string BestSeller,
     string Feedback,
-    int WentBack);
+    int WentBack,
+    string CharmFeedback = "");
 
 public sealed record MarketOpened(MarketReport Report) : IGameEvent;
 

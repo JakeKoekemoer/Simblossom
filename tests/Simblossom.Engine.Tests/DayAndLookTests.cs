@@ -18,12 +18,12 @@ public class EarningsTests
 
         farm.Do(new SellStack("lettuce", QualityLevel.Standard));
         farm.Do(new SellStack("turnip", QualityLevel.Standard));
-        Assert.Equal(44 + 18, farm.Session.EarnedToday);
+        Assert.Equal(43 + 17, farm.Session.EarnedToday);
 
         farm.Do(new Sleep());
 
         Assert.Equal(0, farm.Session.EarnedToday);
-        Assert.Equal(62, farm.Session.EarnedYesterday);
+        Assert.Equal(60, farm.Session.EarnedYesterday);
     }
 
     [Fact]

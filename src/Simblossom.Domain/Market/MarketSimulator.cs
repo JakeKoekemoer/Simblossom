@@ -20,7 +20,8 @@ public sealed record MarketInput(
     int FarmhouseLevel = 1,
     bool CafeOpen = false,
     int ExtraVisitors = 0,
-    int VisitorPercent = 100);
+    int VisitorPercent = 100,
+    int CharmPerMille = 1000);
 
 /// <summary>One purchase, in the order it happened: the market scene plays these back.</summary>
 public readonly record struct MarketSale(int Visitor, string ItemId, Quality Quality, int Price);
@@ -139,7 +140,7 @@ public static class MarketSimulator
                 }
 
                 // Step 4: the price paid.
-                int price = PricingService.Market(content.Item(itemId), input.Stacks[picked].Quality, input.Price, content);
+                int price = PricingService.Market(content.Item(itemId), input.Stacks[picked].Quality, input.Price, content, input.CharmPerMille);
                 left[picked]--;
                 sold[picked]++;
                 coins[picked] += price;

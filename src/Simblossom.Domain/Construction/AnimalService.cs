@@ -165,7 +165,7 @@ public static class AnimalService
     // ---- passive sales (step 6) ----
 
     /// <summary>The egg stand sells the whole tray at wholesale; the farm stand sells up to 4 items. Returns the coins.</summary>
-    public static int PassiveSales(GameState s, GameContent content, out List<string> lines)
+    public static int PassiveSales(GameState s, GameContent content, out List<string> lines, int charmPerMille = 1000)
     {
         lines = [];
         int coins = 0;
@@ -173,8 +173,8 @@ public static class AnimalService
         if (HasEggStand(s))
         {
             int eggs = Flag(s, EggTray), duck = Flag(s, DuckTray);
-            int e = eggs * PricingService.Wholesale(content.Item("egg"), Quality.Standard, s.Level(Buildings.Store), content);
-            int d = duck * PricingService.Wholesale(content.Item("duck_egg"), Quality.Standard, s.Level(Buildings.Store), content);
+            int e = PricingService.WholesaleTotal(content.Item("egg"), Quality.Standard, s.Level(Buildings.Store), eggs, charmPerMille, content);
+            int d = PricingService.WholesaleTotal(content.Item("duck_egg"), Quality.Standard, s.Level(Buildings.Store), duck, charmPerMille, content);
             if (eggs + duck > 0)
             {
                 coins += e + d;
@@ -192,8 +192,7 @@ public static class AnimalService
             {
                 var stack = stand[i];
                 int take = Math.Min(StandSellsPerNight - sold, stack.Quantity);
-                int each = PricingService.Wholesale(content.Item(stack.ItemId), stack.Quality, s.Level(Buildings.Store), content);
-                earned += take * each;
+                earned += PricingService.WholesaleTotal(content.Item(stack.ItemId), stack.Quality, s.Level(Buildings.Store), take, charmPerMille, content);
                 sold += take;
                 if (take == stack.Quantity) stand.RemoveAt(i);
                 else

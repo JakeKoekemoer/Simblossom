@@ -192,6 +192,32 @@ public class AnimalServiceTests
     }
 
     [Fact]
+    public void TheFarmStand_SellsAtTheCharmPrice_RoundedOncePerStackLine()
+    {
+        var s = NewState();
+        s.Flags[AnimalService.StandBuilt] = 1;
+        InventoryService.Add(s.Inventory, "lettuce", Quality.Standard, 4);
+        Assert.True(AnimalService.Stock(s, Content, "lettuce", Quality.Standard, 4).Ok);
+
+        int coins = AnimalService.PassiveSales(s, Content, out var lines, 920); // 4 x 11 x 0.92 = 40.48
+
+        Assert.Equal(40, coins);
+        Assert.Contains("for 40 coins", lines.Single());
+    }
+
+    [Fact]
+    public void TheEggStand_SellsAtTheCharmPrice()
+    {
+        var s = WithHens(5);
+        s.Flags[AnimalService.EggTray] = 6;
+        int expected = PricingService.WholesaleTotal(Content.Item("egg"), Quality.Standard, 1, 6, 1200, Content);
+
+        int coins = AnimalService.PassiveSales(s, Content, out _, 1200);
+
+        Assert.Equal(expected, coins);
+    }
+
+    [Fact]
     public void TheStand_NeedsBuilding_AndWhatYouHave()
     {
         var s = NewState();

@@ -306,7 +306,7 @@ public class TransactionServiceTests
     public void SaleValue_IsWhatSellAllShows()
     {
         Assert.Equal(33, TransactionService.SaleValue(new ItemStack("lettuce", Quality.Standard, 3), 1, Content));
-        Assert.Equal(78, TransactionService.SaleValue(new ItemStack("strawberry", Quality.Standard, 3), 3, Content)); // annex
+        Assert.Equal(79, TransactionService.SaleValue(new ItemStack("strawberry", Quality.Standard, 3), 3, Content)); // annex: 3 x 24 x 1.1 = 79.2, rounded once for the line (SB-20)
     }
 
     [Fact]
@@ -326,13 +326,13 @@ public class TransactionServiceTests
     [Fact]
     public void FirstHarvest_PaysForItself()
     {
-        // 12 lettuce seeds (a gift) give at least 24 Fresh lettuce: 24 × 14 = 336 coins at the counter.
+        // 12 lettuce seeds (a gift) give at least 24 Fresh lettuce: 24 x 11 x 1.25 = 330 coins at the counter (rounded once for the line, SB-20).
         var wallet = new Wallet(150);
         var inv = Inventory();
         InventoryService.Add(inv, "lettuce", Quality.Fresh, 24);
 
         TransactionService.SellStack(wallet, inv, "lettuce", Quality.Fresh, Monday, 1, Content);
 
-        Assert.Equal(150 + 336, wallet.Coins);
+        Assert.Equal(150 + 330, wallet.Coins);
     }
 }

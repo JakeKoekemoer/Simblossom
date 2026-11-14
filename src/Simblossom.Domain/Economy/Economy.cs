@@ -32,11 +32,22 @@ public static class PricingService
         return RoundDivide((long)item.Wholesale * p.QualityPercent(quality) * annex, 100 * 100);
     }
 
-    /// <summary>What a market visitor pays for one item: market base × quality × the stall's price setting.</summary>
-    public static int Market(ItemDef item, Quality quality, PriceSetting setting, GameContent content)
+    /// <summary>
+    /// What the store pays for a whole stack (SB-20): wholesale × quality × annex × the farm's charm (in thousandths, 1000 = no change) × the
+    /// quantity, rounded once at the end for the line, never item by item (7 lettuce at 11 × 0.92 = 70.84, so 71).
+    /// </summary>
+    public static int WholesaleTotal(ItemDef item, Quality quality, int storeLevel, int quantity, int charmPerMille, GameContent content)
     {
         var p = content.Pricing;
-        return RoundDivide((long)item.Market * p.QualityPercent(quality) * SettingPercent(setting, p), 100 * 100);
+        int annex = storeLevel >= p.AnnexStoreLevel ? 100 + p.AnnexBonusPercent : 100;
+        return RoundDivide((long)item.Wholesale * p.QualityPercent(quality) * annex * charmPerMille * quantity, 100L * 100 * 1000);
+    }
+
+    /// <summary>What a market visitor pays for one item: market base × quality × the stall's price setting × the farm's charm (thousandths).</summary>
+    public static int Market(ItemDef item, Quality quality, PriceSetting setting, GameContent content, int charmPerMille = 1000)
+    {
+        var p = content.Pricing;
+        return RoundDivide((long)item.Market * p.QualityPercent(quality) * SettingPercent(setting, p) * charmPerMille, 100L * 100 * 1000);
     }
 
     public static int SettingPercent(PriceSetting setting, PricingRules p) => setting switch
@@ -136,12 +147,12 @@ public static class TransactionService
     }
 
     /// <summary>What "Sell all · +N" would pay for a stack.</summary>
-    public static int SaleValue(ItemStack stack, int storeLevel, GameContent content) =>
-        PricingService.Wholesale(content.Item(stack.ItemId), stack.Quality, storeLevel, content) * stack.Quantity;
+    public static int SaleValue(ItemStack stack, int storeLevel, GameContent content, int charmPerMille = 1000) =>
+        PricingService.WholesaleTotal(content.Item(stack.ItemId), stack.Quality, storeLevel, stack.Quantity, charmPerMille, content);
 
     /// <summary>"Sell all" for one stack in the satchel. Weekdays only; no daily limit.</summary>
     public static SaleOutcome SellStack(Wallet wallet, PlayerInventory inventory, string itemId, Quality quality, GameDate date,
-        int storeLevel, GameContent content)
+        int storeLevel, GameContent content, int charmPerMille = 1000)
     {
         if (!date.IsStoreBuyingDay) return new SaleOutcome(ActionResult.Refused(WeekendSelling), 0, 0);
         if (!content.Items.TryGetValue(itemId, out var item) || !item.CanBeSold) return new SaleOutcome(ActionResult.Refused(NotForSale), 0, 0);
@@ -149,7 +160,7 @@ public static class TransactionService
         int quantity = inventory.Satchel.Count(itemId, quality);
         if (quantity == 0) return new SaleOutcome(ActionResult.Refused("You have none of that in your satchel."), 0, 0);
 
-        int coins = SaleValue(new ItemStack(itemId, quality, quantity), storeLevel, content);
+        int coins = SaleValue(new ItemStack(itemId, quality, quantity), storeLevel, content, charmPerMille);
         inventory.Satchel.Remove(itemId, quality, quantity);
         wallet.Coins += coins;
         return new SaleOutcome(ActionResult.Done, coins, quantity);

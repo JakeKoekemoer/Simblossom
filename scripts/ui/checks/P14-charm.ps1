@@ -58,4 +58,14 @@ Shot 'P14-charm-06-decor-card'
 [void](Tap-Id 'farm.decor.putaway' 1200)
 Check 'decor: Put away takes it back' (-not (Has 'farm.decor.putaway'))
 
+# 5. SB-20 price modifier: on a new farm (Neglected) the store pays less and says why.
+Send-Debug 'item lettuce 7' 600
+Send-Debug 'date 3' 400
+Send-Debug 'screen counter' 1500
+[void](Tap-Id 'counter.tab.sell' 800)
+$hint = Label-Of 'counter.hint'
+Check 'prices: the Sell tab says prices are down and why' ($hint -like '*Prices ?*your farm looks*Tidy up to earn more*') $hint
+Shot 'P14-charm-07-sell-hint'
+Send-Debug 'screen farm' 1000
+
 Finish-Checks 'P14-charm'

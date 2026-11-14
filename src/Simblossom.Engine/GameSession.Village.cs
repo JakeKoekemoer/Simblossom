@@ -223,7 +223,8 @@ public sealed partial class GameSession
             RegularHearts: State.Residents.TryGetValue("market_regular", out var regular) ? FriendshipService.Hearts(regular, Content) : 0,
             FarmhouseLevel: State.Level(Buildings.Farmhouse),
             CafeOpen: State.Level(Buildings.Cafe) >= 2,
-            VisitorPercent: big ? 150 : 100);
+            VisitorPercent: big ? 150 : 100,
+            CharmPerMille: Charm.MultiplierPerMille);
 
         var outcome = MarketSimulator.Run(input, Content, State.Rng.Get(RngStreams.Market));
 
@@ -253,7 +254,8 @@ public sealed partial class GameSession
             outcome.Takings,
             outcome.BestSellerItemId is null ? "" : Name(outcome.BestSellerItemId),
             MarketSimulator.Feedback(outcome),
-            wentBack);
+            wentBack,
+            CharmPricing.MarketFeedback(CharmReader.ToSnapshot(Charm)));
 
         Stats.Bump(State, Stats.MarketRuns);
         Stats.Bump(State, Stats.MarketRunsChapter);
@@ -297,7 +299,7 @@ public sealed partial class GameSession
         {
             var item = Content.Item(s.ItemId);
             return new StackSnapshot(s.ItemId, item.Name, (QualityLevel)s.Quality, s.Quantity,
-                PricingService.Market(item, s.Quality, State.StallPrice, Content), item.Kind.ToString());
+                PricingService.Market(item, s.Quality, State.StallPrice, Content, Charm.MultiplierPerMille), item.Kind.ToString());
         }).ToList();
         // Today's crowd preference is read from a copy of the market stream: looking never uses up a roll.
         var preview = new Pcg32(State.Rng.Get(RngStreams.Market).State);

@@ -193,7 +193,7 @@ public sealed partial class GameSession
     /// <summary>Night step 6: the egg stand and the farm stand sell while you sleep.</summary>
     internal void RunPassiveSales(NightReport report)
     {
-        int coins = AnimalService.PassiveSales(State, Content, out var lines);
+        int coins = AnimalService.PassiveSales(State, Content, out var lines, Charm.MultiplierPerMille);
         if (coins <= 0) return;
         State.Flags[EarnedYesterdayFlag] = EarnedYesterday + coins; // sold overnight: part of the day that just ended
         foreach (string line in lines) report.ExtraRows.Add(new MorningRow("ui/icons/coins", line, "farm"));

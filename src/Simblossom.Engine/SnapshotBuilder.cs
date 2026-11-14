@@ -24,7 +24,7 @@ public static class SnapshotBuilder
             BuildHud(session),
             plots,
             state.Fields.Values.Where(f => !f.Indoor).Select(f => BuildField(f, content)).ToList(),
-            BuildInventory(state, content),
+            BuildInventory(state, content, session.Charm.MultiplierPerMille),
             state.Player.X,
             state.Player.Y,
             state.Player.Sitting);
@@ -126,7 +126,7 @@ public static class SnapshotBuilder
             canUpgrade ? content.Fence(field.FenceLevel + 1).CostPerPlot * field.Plots.Count : 0, levels);
     }
 
-    private static InventorySnapshot BuildInventory(GameState state, GameContent content)
+    private static InventorySnapshot BuildInventory(GameState state, GameContent content, int charmPerMille)
     {
         int storeLevel = state.Level(Buildings.Store);
 
@@ -135,7 +135,7 @@ public static class SnapshotBuilder
             {
                 var item = content.Item(s.ItemId);
                 return new StackSnapshot(s.ItemId, item.Name, (QualityLevel)s.Quality, s.Quantity,
-                    item.CanBeSold ? TransactionService.SaleValue(s, storeLevel, content) : 0, item.Kind.ToString());
+                    item.CanBeSold ? TransactionService.SaleValue(s, storeLevel, content, charmPerMille) : 0, item.Kind.ToString());
             })
             .ToList();
 

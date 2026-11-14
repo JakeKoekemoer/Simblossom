@@ -107,7 +107,7 @@ public sealed class MarketStallScreen : GameScreen
 
         _title.Text = $"Market square · {stall.Weekday}";
         _preference.Text = stall.PreferenceWords;
-        _priceNote.Text = stall.PriceNote;
+        _priceNote.Text = stall.PriceNote + (Simblossom.Contracts.CharmPricing.Hint(session.Snapshot.Hud.Charm) is { } charmHint ? "\n" + charmHint : "");
         _upgradeNote.Text = stall.UpgradeNote;
         foreach (var (setting, button) in _priceButtons) button.Kind = setting == stall.Price ? ButtonKind.Suggested : ButtonKind.Option;
 
@@ -469,7 +469,7 @@ public sealed class MarketResultsScreen : GameScreen
         _wentBack.Text = went.Count == 0
             ? "Nothing went back. You sold out!"
             : $"{JoinWords(went)} went back to the shed";
-        _best.Text = (report.BestSeller.Length > 0 ? $"Best seller: {report.BestSeller.ToLowerInvariant()}. " : "") + report.Feedback;
+        _best.Text = (report.BestSeller.Length > 0 ? $"Best seller: {report.BestSeller.ToLowerInvariant()}. " : "") + report.Feedback + (report.CharmFeedback.Length > 0 ? " " + report.CharmFeedback : "");
 
         RefreshRegular(session);
     }

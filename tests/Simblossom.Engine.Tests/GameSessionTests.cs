@@ -332,7 +332,7 @@ public class GameSessionPlotTests
         Assert.False(clear.Ok);
         Assert.Equal("You're worn out. Sit on the bench for a moment, or go to bed.", clear.Reason);
         Assert.True(sell.Ok);
-        Assert.Equal(172, farm.State.Wallet.Coins);
+        Assert.Equal(171, farm.State.Wallet.Coins);
     }
 
     [Fact]
@@ -452,9 +452,9 @@ public class GameSessionStoreTests
         Assert.False(sunday.Ok);
         Assert.Equal("The store buys produce on weekdays", sunday.Reason);
         Assert.True(monday.Ok);
-        Assert.Equal("Sold 3 · +42 coins", monday.Note);
-        Assert.Equal(new Sold("lettuce", 3, 42), farm.Last<Sold>());
-        Assert.Equal(192, farm.State.Wallet.Coins);
+        Assert.Equal("Sold 3 · +40 coins", monday.Note);
+        Assert.Equal(new Sold("lettuce", 3, 40), farm.Last<Sold>());
+        Assert.Equal(190, farm.State.Wallet.Coins);
     }
 
     [Fact]
@@ -604,7 +604,8 @@ public class SnapshotTests
         var inv = farm.Session.Snapshot.Inventory;
 
         Assert.Equal((6, 40, 0, 60), (inv.SatchelUsed, inv.SatchelCapacity, inv.StorageUsed, inv.StorageCapacity));
-        Assert.Equal(new StackSnapshot("strawberry", "Strawberry", QualityLevel.Fresh, 4, 120, "Produce"), inv.Satchel[0]);
+        // A new farm has 16 overgrown plots: charm -16, so produce sells at 0.968 of its list price (SB-20).
+        Assert.Equal(new StackSnapshot("strawberry", "Strawberry", QualityLevel.Fresh, 4, 116, "Produce"), inv.Satchel[0]);
         Assert.Equal(0, inv.Satchel[1].SellValue);
         Assert.Equal([new SeedSnapshot("lettuce", "Lettuce seeds", 12), new SeedSnapshot("turnip", "Turnip seeds", 6)], inv.Seeds);
     }

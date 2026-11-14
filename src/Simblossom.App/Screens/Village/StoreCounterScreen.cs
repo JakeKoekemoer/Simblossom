@@ -158,6 +158,7 @@ public sealed class StoreCounterScreen : GameScreen
         var stacks = inv.Satchel.Concat(inv.Storage).Where(s => s.SellValue > 0).ToList();
         bool weekday = session.State.Date.IsStoreBuyingDay;
         _hint.Text = weekday ? "The store pays the wholesale price. The market pays more on weekends." : "The store buys produce on weekdays. Try the market stall today.";
+        if (Simblossom.Contracts.CharmPricing.Hint(session.Snapshot.Hud.Charm) is { } charmHint) _hint.Text += "\n" + charmHint;
         _total.Text = stacks.Count == 0 ? "Nothing to sell" : "Sell a whole stack";
         _buy.Text = "Open the stall";
         _buy.Kind = ButtonKind.Option;

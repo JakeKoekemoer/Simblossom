@@ -53,5 +53,10 @@
         "check":  "decor: Put away takes it back",
         "status":  "pass",
         "detail":  ""
+    },
+    {
+        "check":  "prices: the Sell tab says prices are down and why",
+        "status":  "pass",
+        "detail":  "The store pays the wholesale price. The market pays more on weekends. Prices −19% · your farm looks Neglected. Tidy up to earn more."
     }
 ]
