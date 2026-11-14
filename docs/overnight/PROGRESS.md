@@ -169,6 +169,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 13.13 | Walkthrough spotlight: light grey veil over everything except the target | done | 67b5712 | 1167/1167 | light grey veil with soft cut-out over everything except the target; ring slimmer; 9 Spotlight tests; P14 66/66 |
 | 13.14 | SB-5: the walkthrough lights every thing a step names (plot and Harvest button) | done | 4cfca8d | 1172/1172 | Spotlight takes several targets; harvest step has two; P14 67/67 |
 | 13.15 | SB-3 and SB-4: the walkthrough prompt minimises while walking; the tile under the farmer is selected | done | 6f9d50f | 1183/1183 | PlotUnderFarmer (8 tests), prompt rule (3 tests); P17 8/8; P14 69/69 |
+| 13.16 | Phone rotation: title, New farm and How to play follow the phone; the game is landscape | done | b2e97d1..de3c59c | 1212/1212 | OrientationPolicy (29 tests); P18 34/34 upright on the emulator; P6 P12 P13 P14 P15 P17 rerun green; five commits by area (rule, mechanism, layouts, checks, docs) |
 
 ## Unfinished
 _None yet._

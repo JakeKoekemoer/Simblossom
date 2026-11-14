@@ -7,7 +7,7 @@ Simblossom is a C# / .NET 10 / .NET MAUI (Android only) game. Seven source proje
 | `Simblossom.Domain` | Pure rules: calendar, weather, crops, soil, water, quality, inventory, economy, market, friendship, construction, crafting, animals, story model and evaluator, slips, PCG32 random streams | nothing |
 | `Simblossom.Contracts` | Snapshots, commands, events, ids (what the UI may read and ask for) | nothing |
 | `Simblossom.Engine` | `GameSession` (partial classes per area), `NightRunner` (the night pipeline and state digest), movement (nav grid, A*, village paths), story runner | Domain, Contracts |
-| `Simblossom.Rendering` | SVG reader, draw lists, painter, camera, bitmap cache, map tiles. Never changes state | Contracts |
+| `Simblossom.Rendering` | SVG reader, draw lists, painter, camera, bitmap cache, map tiles, the walkthrough spotlight shape and the rotation rule (`OrientationPolicy`). Never changes state | Contracts |
 | `Simblossom.Infrastructure` | Content loading and validation, `SaveRepository`, `SaveMapper`, backup and restore parsing | Domain, Contracts |
 | `Simblossom.Audio` | Procedural synth, music sequencer, speech babble for the character voices, Simblossom profiles and sounds (core ported from PopBlocks) | nothing |
 | `Simblossom.App` | MAUI shell: `ScreenHost`, C# screens on a 915 x 412 design-unit surface, HUD, world drawing, Android pieces, Debug-only probe and receiver | all of the above |

@@ -77,7 +77,7 @@ Use Central Package Management (`Directory.Packages.props`). Adding anything els
 ## 3.3 App identity and Android settings
 - `ApplicationTitle` Simblossom, `ApplicationId` `com.koekemoer.simblossom`, `ApplicationDisplayVersion` 0.1.0, `ApplicationVersion` 1.
 - App icon (`MauiIcon`): `assets/brand/app_icon_background.svg` + foreground `app_icon_foreground.svg` (adaptive icon, DES). Splash: logo on Parchment `#F7EEDB`.
-- Main activity: `ScreenOrientation = SensorLandscape`, `ConfigurationChanges` including orientation and screen size, a fixed `Name = "com.koekemoer.simblossom.MainActivity"` so adb can start it (`am start -n com.koekemoer.simblossom/.MainActivity`).
+- Main activity: starts `ScreenOrientation = FullSensor`; the app asks for `SensorLandscape` whenever a farm is open and for free rotation again when none is (owner, 13 Nov: see 3.13), `ConfigurationChanges` including orientation and screen size, a fixed `Name = "com.koekemoer.simblossom.MainActivity"` so adb can start it (`am start -n com.koekemoer.simblossom/.MainActivity`).
 - No `INTERNET` permission in Release (copy PopBlocks' `scripts/Check-Permissions.ps1` and run it in Phase 12). Release builds produce an `.apk` (`AndroidPackageFormat` apk).
 - Edge-to-edge is enforced on Android 16: handle safe areas explicitly (D1).
 

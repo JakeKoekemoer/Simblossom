@@ -4,7 +4,7 @@ A cozy, offline, single-player farming and community game for Android, written i
 You leave the city, take on a small farm, grow and sell crops, get to know seven neighbours and follow a story
 through five chapters to one of two endings. No internet, no accounts, no ads, no purchases.
 
-- **App id:** `com.koekemoer.simblossom` · landscape · Android 7.0 (API 24) and up, targeting API 36
+- **App id:** `com.koekemoer.simblossom` · landscape game (the title, New farm and How to play also work upright) · Android 7.0 (API 24) and up, targeting API 36
 - **Spec:** [docs/spec/SPEC.md](docs/spec/SPEC.md) and its appendices A–G
 - **Progress of the build:** [docs/overnight/PROGRESS.md](docs/overnight/PROGRESS.md) · blockers: [docs/BLOCKERS.md](docs/BLOCKERS.md)
 
