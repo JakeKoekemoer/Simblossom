@@ -207,6 +207,7 @@ public sealed class SettingsScreen : GameScreen
         _rows.Children.Add(Switch("largetext", "Large text", "Bigger dialogue and labels", s.LargeText, v => s.LargeText = v));
         _rows.Children.Add(Switch("reducedeffects", "Reduced effects", "Less motion and sparkle", s.ReducedEffects, v => s.ReducedEffects = v));
         if (_quick) return;
+        _rows.Children.Add(Switch("iconlabels", "Icons instead of words", "Farm tags show only icons", s.IconLabels, v => s.IconLabels = v));
 
         _rows.Children.Add(Group("CONTROLS"));
         _rows.Children.Add(Switch("haptics", "Haptics", "Small buzz on harvest", s.Haptics, v => s.Haptics = v));
@@ -313,7 +314,7 @@ public static class SettingsApplier
         bool rebuild = Ui.TextScale != (settings.LargeText ? 1.25 : 1.0) || Ui.StrongOutlines != settings.StrongOutlines;
         Ui.TextScale = settings.LargeText ? 1.25 : 1.0;
         Ui.StrongOutlines = settings.StrongOutlines;
-        host.FarmScreen.ApplySettings(settings.ReducedEffects, settings.StrongOutlines, settings.LeftHanded, rebuild);
+        host.FarmScreen.ApplySettings(settings.ReducedEffects, settings.StrongOutlines, settings.LeftHanded, rebuild, settings.IconLabels);
         if (rebuild) host.RebuildScreens();
     }
 }

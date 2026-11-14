@@ -30,6 +30,9 @@ public sealed class AppSettings : Simblossom.Audio.IAudioSettings
 
     public bool ReducedEffects { get => Get(nameof(ReducedEffects), false); set => Set(nameof(ReducedEffects), value); }
 
+    /// <summary>SB-6: the tags on the farm (field signs, lots for sale, build spots) show only their icon, without words.</summary>
+    public bool IconLabels { get => Get(nameof(IconLabels), false); set => Set(nameof(IconLabels), value); }
+
     public bool Haptics { get => Get(nameof(Haptics), true); set => Set(nameof(Haptics), value); }
 
     public bool LeftHanded { get => Get(nameof(LeftHanded), false); set => Set(nameof(LeftHanded), value); }

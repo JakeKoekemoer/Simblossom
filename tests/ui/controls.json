@@ -2558,6 +2558,21 @@
                                         "control":  "settings.voicevolume"
                                     },
                          "order":  0
+                     },
+                     {
+                         "row":  "D3.25",
+                         "screen":  "Settings (icons)",
+                         "control":  "Icons instead of words switch",
+                         "id":  "settings.iconlabels",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen settings"
+                                   ],
+                         "expect":  {
+                                        "stay":  "settings"
+                                    },
+                         "order":  0
                      }
                  ]
 }

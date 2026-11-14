@@ -1,0 +1,42 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "words: at least one tag is on screen",
+        "status":  "pass",
+        "detail":  "farm.tag.lot.east, farm.tag.lot.road"
+    },
+    {
+        "check":  "icons: the same tags are still there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "icons: every tag is much narrower without its words",
+        "status":  "pass",
+        "detail":  "farm.tag.lot.east 295 -\u003e 90; farm.tag.lot.road 205 -\u003e 90"
+    },
+    {
+        "check":  "icons: a tag can still be tapped",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "settings: the switch is there and says On",
+        "status":  "pass",
+        "detail":  "On"
+    },
+    {
+        "check":  "settings: switching it off says Off",
+        "status":  "pass",
+        "detail":  "Off"
+    },
+    {
+        "check":  "words again: the tags are back to their first widths",
+        "status":  "pass",
+        "detail":  "farm.tag.lot.east 295; farm.tag.lot.south 321; farm.tag.sign.field 364; farm.tag.lot.road 205"
+    }
+]

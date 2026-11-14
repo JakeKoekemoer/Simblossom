@@ -211,6 +211,7 @@ public sealed class MainPage : ContentPage
             case "lefthanded": _settings.LeftHanded = on; break;
             case "strongoutlines": _settings.StrongOutlines = on; break;
             case "tips": _settings.Tips = on; break;
+            case "iconlabels": _settings.IconLabels = on; break;
         }
         _host.Report();
     }

@@ -29,15 +29,24 @@ public sealed partial class FarmScreen
     private string? _cardKind;
     private bool _digUpArmed;
 
-    private bool _hudBuiltOnce, _leftHanded;
+    private bool _hudBuiltOnce, _leftHanded, _iconLabels;
     private GraphicsView? _overviewMap;
 
     /// <summary>Settings changed: effects, outlines and the handed layout apply at once; text size rebuilds the HUD.</summary>
-    public void ApplySettings(bool reducedEffects, bool strongOutlines, bool leftHanded, bool rebuild)
+    public void ApplySettings(bool reducedEffects, bool strongOutlines, bool leftHanded, bool rebuild, bool iconLabels = false)
     {
         _effects.Reduced = reducedEffects;
         Canvas.Scene.ReducedEffects = reducedEffects;
         Canvas.Scene.StrongOutlines = strongOutlines;
+        bool iconsChanged = iconLabels != _iconLabels;
+        _iconLabels = iconLabels;
+        if (iconsChanged && !rebuild && leftHanded == _leftHanded)
+        {
+            // SB-6: only the tags change, so they are drawn again and the rest of the HUD stays.
+            foreach (var pill in _tagViews.Values) _tags.Children.Remove(pill);
+            _tagViews.Clear();
+            RefreshHud();
+        }
         if (rebuild || leftHanded != _leftHanded)
         {
             _leftHanded = leftHanded;
@@ -722,11 +731,11 @@ public sealed partial class FarmScreen
 
     private void RefreshTags(GameSnapshot snapshot)
     {
-        var wanted = new Dictionary<string, (string Text, string Icon, Pt At, TargetId Target)>(StringComparer.Ordinal);
+        var wanted = new Dictionary<string, (WorldTagView Tag, string Icon, Pt At, TargetId Target)>(StringComparer.Ordinal);
         foreach (var field in snapshot.Fields)
         {
             if (_game.Layout.Fields.TryGetValue(field.Id, out var fl))
-                wanted[$"farm.tag.sign.{field.Id}"] = (field.SignText + (field.CanUpgrade ? " ↑" : ""), "ui/icons/hoe", fl.Sign, new TargetId(TargetId.Sign, field.Id));
+                wanted[$"farm.tag.sign.{field.Id}"] = (WorldTagPresenter.Present(field.SignText, _iconLabels, field.CanUpgrade), "ui/icons/hoe", fl.Sign, new TargetId(TargetId.Sign, field.Id));
         }
         // The practice farm has no lots for sale.
         foreach (var lot in _game.Layout.Lots.Where(_ => _session?.IsPractice != true))
@@ -734,8 +743,8 @@ public sealed partial class FarmScreen
             if (_session!.State.Fields.ContainsKey(lot.Key) || _session.State.Flags.GetValueOrDefault($"lot.built.{lot.Key}") != 0) continue;
             bool forSale = lot.IsParcel && _session.State.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;
             wanted[$"farm.tag.lot.{lot.Key}"] = forSale
-                ? ($"For sale · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)}", "ui/icons/coins", lot.Sign ?? lot.Centre, new TargetId(TargetId.Lot, lot.Key))
-                : ("+ Build", "ui/icons/storage", lot.Centre, new TargetId(TargetId.Lot, lot.Key));
+                ? (WorldTagPresenter.Present($"For sale · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)}", _iconLabels), "ui/icons/coins", lot.Sign ?? lot.Centre, new TargetId(TargetId.Lot, lot.Key))
+                : (WorldTagPresenter.Present("+ Build", _iconLabels), "ui/icons/storage", lot.Centre, new TargetId(TargetId.Lot, lot.Key));
         }
 
         foreach (string id in _tagViews.Keys.Where(k => !wanted.ContainsKey(k)).ToList())
@@ -748,12 +757,16 @@ public sealed partial class FarmScreen
         {
             if (_tagViews.TryGetValue(id, out var existing))
             {
-                ((Label)((HorizontalStackLayout)existing.Content!).Children[1]).Text = tag.Text;
+                var existingLabel = (Label)((HorizontalStackLayout)existing.Content!).Children[1];
+                existingLabel.Text = tag.Tag.Visible;
+                existingLabel.IsVisible = tag.Tag.ShowsText;
+                SemanticProperties.SetDescription(existing, tag.Tag.Words);
                 existing.BindingContext = tag.At;
                 continue;
             }
             var target = tag.Target;
-            var label = Ui.Text(tag.Text, 11.5, Fonts.NunitoExtraBold);
+            var label = Ui.Text(tag.Tag.Visible, 11.5, Fonts.NunitoExtraBold);
+            label.IsVisible = tag.Tag.ShowsText;
             var pill = Ui.Pill(id, Row(5, new AssetIcon(tag.Icon, 15) { VerticalOptions = LayoutOptions.Center }, label), height: 26, onTap: () =>
             {
                 if (_session is null) return;
@@ -762,6 +775,7 @@ public sealed partial class FarmScreen
                 Canvas.Wake();
             });
             pill.Padding = new Thickness(8, 0);
+            SemanticProperties.SetDescription(pill, tag.Tag.Words);
             pill.BindingContext = tag.At;
             AbsoluteLayout.SetLayoutBounds(pill, new Rect(0, 0, AbsoluteLayout.AutoSize, 26));
             _tagViews[id] = pill;
