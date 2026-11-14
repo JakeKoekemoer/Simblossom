@@ -186,7 +186,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.3b | Fishing: pond target and rod (SB-9) | done | 92bf5bf | 1444 | pond target, spot reachable, rod RodLevel + tool effect, Pond card (emulator look in 14.3h) |
 | 14.3c | Fishing: mini-game (SB-10) | done | c7b3006 | 1493 | FishingSession state machine, roller, reel UI (emulator look in 14.3h) |
 | 14.3d | Fishing: fish items, selling, market category (SB-11) | done | a13411a | 1527 | fish items, Fish crowd, Smoked fish, saves (emulator look in 14.3h) |
-| 14.3e | Fishing: tintable fish rendering (SB-12) | | | | |
+| 14.3e | Fishing: tintable fish rendering (SB-12) | done | HASH | 1574 | tint slots, patterns, bucketed cache; gallery P14-fishing-00 looked at (perf rerun in 14.3h) |
 | 14.3f | Fishing: legendary, Catch card, almanac (SB-13) | | | | |
 | 14.3g | Fishing: rod upgrades (SB-14) | | | | |
 | 14.3h | Fishing: audio, sweep, docs (SB-15) | | | | |

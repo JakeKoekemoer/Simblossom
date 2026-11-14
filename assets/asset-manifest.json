@@ -2713,6 +2713,46 @@
    "present": true,
    "sha256": "705e889ec5fc0e6779c359ae19443c96018687be1a3c88eaf4b708b812e00c15",
    "source": "SB-9 authored for the fishing rod (14 Nov 2026)"
+  },
+  {
+   "key": "fish/body_slim",
+   "file": "assets/fish/body_slim.svg",
+   "blob": "52b9619e0c4d27bdce617b9e11cf0f75",
+   "present": true,
+   "sha256": "2eacbc01a91bd8d86d6a2e9fb9c27b22627c6ef5f854ea762159ef991c83d9c5",
+   "source": "SB-12 authored for the pond fish (14 Nov 2026)"
+  },
+  {
+   "key": "fish/body_round",
+   "file": "assets/fish/body_round.svg",
+   "blob": "d744a6355e50f816157b408839f5ca73",
+   "present": true,
+   "sha256": "445f86e0338db6dec35b203835d86d0c4eca8c09138f40e7a4d779c501bd89f5",
+   "source": "SB-12 authored for the pond fish (14 Nov 2026)"
+  },
+  {
+   "key": "fish/body_long",
+   "file": "assets/fish/body_long.svg",
+   "blob": "6170a63933e9a5d3445c097ab52d90c2",
+   "present": true,
+   "sha256": "a2a506590efb88fb1a685dcded165147a285d4802d7ba332903d0f8a0f23bb5a",
+   "source": "SB-12 authored for the pond fish (14 Nov 2026)"
+  },
+  {
+   "key": "fish/body_big",
+   "file": "assets/fish/body_big.svg",
+   "blob": "b6b46efd50e78db19bfafd9411515783",
+   "present": true,
+   "sha256": "f4100f6477cbad8d2692fc178aa1f5cdf93b8b47006cd2ef64cced0f757fb82d",
+   "source": "SB-12 authored for the pond fish (14 Nov 2026)"
+  },
+  {
+   "key": "fish/blossom_carp",
+   "file": "assets/fish/blossom_carp.svg",
+   "blob": "7d9db80c669ae359d1c2789d247eff8d",
+   "present": true,
+   "sha256": "ab924992bdfbb15f23f9bc02e6a594d6f455425b7cce1849e5aac69e6ca8df6d",
+   "source": "SB-12 authored for the pond fish (14 Nov 2026)"
   }
  ]
 }

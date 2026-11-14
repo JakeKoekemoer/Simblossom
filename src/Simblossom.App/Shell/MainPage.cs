@@ -186,6 +186,10 @@ public sealed class MainPage : ContentPage
             case "audio":
                 UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed} voices={_settings.Voices} voicevolume={_settings.VoiceVolume} spoken={_audio.LinesSpoken} lastvoice={_audio.LastVoice ?? "-"} lastline={_audio.LastLineSeconds:0.0}s speaking={_audio.Engine.VoicePlaying}");
                 break;
+            case "fishgallery":
+                Content = new Simblossom.App.Screens.Gallery.FishGalleryView();
+                UiProbe.Screen("debug.fishgallery");
+                break;
             case "asset":
                 ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);
                 break;

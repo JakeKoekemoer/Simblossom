@@ -91,6 +91,12 @@ public sealed record FishRules(
     public static readonly FishRules Empty = new(
         new Dictionary<FishTier, int>(), new Dictionary<string, string>(), [], [], MinigameRules.Empty);
 
+    /// <summary>The art of the Golden Blossom Carp and any other species with fixed colours: it ignores the tint.</summary>
+    public const string FixedColourArt = "fish/blossom_carp";
+
+    /// <summary>The asset key of a species: its shape family's body (from "shapes"), or the fixed-colour art.</summary>
+    public string ArtKey(FishDefinition species) => species.FixedColours ? FixedColourArt : Shapes[species.Shape];
+
     public FishDefinition? Find(string id) => Species.FirstOrDefault(s => s.Id == id);
 
     /// <summary>The rod of this level, or the lowest one when the level is unknown.</summary>

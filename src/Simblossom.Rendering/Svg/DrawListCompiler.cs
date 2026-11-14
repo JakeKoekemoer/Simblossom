@@ -9,10 +9,17 @@ public static class DrawListCompiler
     /// <summary>Control-point distance for a quarter circle drawn as one cubic.</summary>
     private const float Kappa = 0.5522848f;
 
-    public static DrawList Compile(SvgDocument document)
+    public static DrawList Compile(SvgDocument document) => Compile(document, null, -1);
+
+    /// <summary>
+    /// Compiles with the placeholder fills filled in (SB-12): the same document gives differently coloured lists. Only the "pattern_N" group
+    /// that matches <paramref name="pattern"/> is drawn (none when it is -1). With no tints the placeholders are a neutral grey.
+    /// </summary>
+    public static DrawList Compile(SvgDocument document, TintSet? tints, int pattern)
     {
         var ops = new List<DrawOp>();
-        Walk(document.Root, Matrix3x2.Identity, 1f, document, ops);
+        _tints = tints;
+        Walk(document.Root, Matrix3x2.Identity, 1f, document, ops, pattern);
 
         RectF bounds = default;
         for (int i = 0; i < ops.Count; i++) bounds = i == 0 ? ops[i].Bounds : bounds.Union(ops[i].Bounds);
@@ -20,8 +27,12 @@ public static class DrawListCompiler
         return new DrawList { Ops = ops, ViewBox = document.ViewBox, Bounds = bounds };
     }
 
-    private static void Walk(SvgNode node, Matrix3x2 parent, float parentOpacity, SvgDocument doc, List<DrawOp> ops)
+    [ThreadStatic]
+    private static TintSet? _tints;
+
+    private static void Walk(SvgNode node, Matrix3x2 parent, float parentOpacity, SvgDocument doc, List<DrawOp> ops, int pattern)
     {
+        if (node is SvgGroup { Variant: >= 0 } variant && variant.Variant != pattern) return;
         // Row vectors: a point goes through the element's own transform first, then its parents'.
         Matrix3x2 world = node.Transform * parent;
         float opacity = parentOpacity * node.Opacity;
@@ -30,7 +41,7 @@ public static class DrawListCompiler
         switch (node)
         {
             case SvgGroup group:
-                foreach (var child in group.Children) Walk(child, world, opacity, doc, ops);
+                foreach (var child in group.Children) Walk(child, world, opacity, doc, ops, pattern);
                 break;
             case SvgShape shape:
                 var op = CompileShape(shape, world, opacity, doc);
@@ -93,6 +104,9 @@ public static class DrawListCompiler
                 case SvgPaintKind.Color:
                     fillColor = ToColor(style.Fill.Color, fillAlpha);
                     break;
+                case SvgPaintKind.Tint:
+                    fillColor = ToColor(TintColor(style.Fill.Slot), fillAlpha);
+                    break;
                 case SvgPaintKind.Reference when doc.Gradients.TryGetValue(style.Fill.ReferenceId!, out var gradient):
                     gradientRect = geometryBounds;
                     fillGradient = BuildGradient(gradient, geometryBounds, world, scale, fillAlpha);
@@ -114,6 +128,9 @@ public static class DrawListCompiler
             {
                 case SvgPaintKind.Color:
                     strokeColor = ToColor(style.Stroke.Color, strokeAlpha);
+                    break;
+                case SvgPaintKind.Tint:
+                    strokeColor = ToColor(TintColor(style.Stroke.Slot), strokeAlpha);
                     break;
                 case SvgPaintKind.Reference when doc.Gradients.TryGetValue(style.Stroke.ReferenceId!, out var gradient):
                     strokeColor = ToColor(gradient.Stops[0].Color, strokeAlpha * gradient.Stops[0].Opacity);
@@ -154,6 +171,9 @@ public static class DrawListCompiler
             Bounds = bounds,
         };
     }
+
+    private static SvgColor TintColor(int slot) =>
+        _tints is { } t ? (slot == 2 ? t.Tint2 : t.Tint1) : new SvgColor(176, 176, 176);
 
     private static Paint BuildGradient(SvgGradient g, RectF box, Matrix3x2 world, float scale, float alpha)
     {

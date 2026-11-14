@@ -106,6 +106,24 @@ public sealed class AssetCatalog
         return list;
     }
 
+    private readonly Dictionary<string, SvgDocument> _documents = new(StringComparer.Ordinal);
+
+    /// <summary>The parsed document of a tintable SVG (cached), or null when it is missing or not an SVG. Compile it with tints and a pattern.</summary>
+    public SvgDocument? GetDocument(string key)
+    {
+        lock (_gate)
+        {
+            if (_documents.TryGetValue(key, out var cached)) return cached;
+        }
+        if (!_byKey.TryGetValue(key, out var entry) || entry.Kind != AssetKind.Svg) return null;
+        using var stream = _source.Open(entry.PackagePath);
+        if (stream is null) return null;
+        using var reader = new StreamReader(stream);
+        var doc = SvgParser.Parse(reader.ReadToEnd());
+        lock (_gate) _documents[key] = doc;
+        return doc;
+    }
+
     /// <summary>Opens a raster asset (the WebP backdrops), or null when it is missing.</summary>
     public Stream? OpenRaster(string key) =>
         _byKey.TryGetValue(key, out var entry) && entry.Kind == AssetKind.Raster ? _source.Open(entry.PackagePath) : null;

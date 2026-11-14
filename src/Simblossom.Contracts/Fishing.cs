@@ -81,7 +81,7 @@ public enum FishWhere
 /// <summary>A fish the player owns, for slots, the store counter and the stall: species, length, colour (HSL), pattern, and what it fetches.</summary>
 public sealed record FishRow(
     int Index, string SpeciesId, string Name, int LengthCm, int Hue, int Saturation, int Lightness, int PatternSeed, FishWhere Where,
-    int StorePrice, int MarketPrice, string Words, bool FixedColours, string Shape);
+    int StorePrice, int MarketPrice, string Words, bool FixedColours, string Shape, string ArtKey = "");
 
 public sealed record FishKept(string SpeciesId, int LengthCm) : IGameEvent;
 public sealed record FishReleased(string SpeciesId, bool SatchelWasFull) : IGameEvent;

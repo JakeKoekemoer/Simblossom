@@ -11,7 +11,7 @@ public interface IBitmapFactory
 }
 
 /// <summary>Cache key: the asset, the scale bucket (pixel scale in thousandths) and, for map tiles, the tile index.</summary>
-public readonly record struct BitmapKey(string AssetKey, int ScaleBucket, int Tile = -1);
+public readonly record struct BitmapKey(string AssetKey, int ScaleBucket, int Tile = -1, int TintBucket = -1, int Pattern = -1);
 
 /// <summary>The five zoom steps of the farm view and how they turn into cache buckets (SPEC §3.4).</summary>
 public static class ScaleBuckets
@@ -110,6 +110,23 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
         return GetOrRender(new BitmapKey(assetKey, ScaleBuckets.Bucket(pixelScale)), list,
             new RectF(vb.X, vb.Y, vb.Width, vb.Height),
             (int)MathF.Ceiling(vb.Width * pixelScale), (int)MathF.Ceiling(vb.Height * pixelScale));
+    }
+
+    /// <summary>
+    /// A tintable asset (SB-12): the key carries the colour bucket and the pattern, so a fish of any colour costs at most 384 x 3 bitmaps
+    /// at one scale and the least recently used go first within the budget. The list is only compiled on a miss.
+    /// </summary>
+    public IImage GetTinted(string assetKey, SvgViewBox viewBox, Func<DrawList> compile, int tintBucket, int pattern, float pixelScale)
+    {
+        var key = new BitmapKey(assetKey, ScaleBuckets.Bucket(pixelScale), -1, tintBucket, pattern);
+        if (_map.TryGetValue(key, out var node))
+        {
+            Touch(node);
+            Hits++;
+            return node.Value.Image;
+        }
+        return GetOrRender(key, compile(), new RectF(viewBox.X, viewBox.Y, viewBox.Width, viewBox.Height),
+            (int)MathF.Ceiling(viewBox.Width * pixelScale), (int)MathF.Ceiling(viewBox.Height * pixelScale));
     }
 
     public int RemoveWhere(Func<BitmapKey, bool> match)

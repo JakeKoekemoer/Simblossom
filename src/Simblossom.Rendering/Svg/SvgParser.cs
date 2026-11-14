@@ -89,6 +89,7 @@ public static class SvgParser
                     CheckAttributes(e, ctx, "transform", "opacity");
                     nodes.Add(new SvgGroup
                     {
+                        Variant = ReadVariant((string?)e.Attribute("id")),
                         Transform = ReadTransform(e, ctx.Report),
                         Opacity = ReadOpacity(e, "opacity", ctx.Report),
                         Children = ReadChildren(e, ReadStyle(e, inherited, ctx), ctx),
@@ -260,6 +261,10 @@ public static class SvgParser
         return dashes.ToArray();
     }
 
+    /// <summary>"pattern_2" is variant 2 (an overlay group that is only drawn when it is chosen); anything else is -1.</summary>
+    public static int ReadVariant(string? id) =>
+        id is not null && id.StartsWith("pattern_", StringComparison.Ordinal) && int.TryParse(id.AsSpan(8), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int n) ? n : -1;
+
     internal static SvgPaint ReadPaint(string value, SvgParseReport report)
     {
         if (value is "none" or "transparent") return SvgPaint.None;
@@ -270,6 +275,8 @@ public static class SvgParser
             report.Errors.Add($"bad paint reference '{value}'");
             return SvgPaint.None;
         }
+        if (value.Equals("#TINT1", StringComparison.OrdinalIgnoreCase)) return SvgPaint.TintSlot(1);
+        if (value.Equals("#TINT2", StringComparison.OrdinalIgnoreCase)) return SvgPaint.TintSlot(2);
         if (TryParseColor(value, out var color)) return SvgPaint.Solid(color);
         report.Errors.Add($"unknown colour '{value}'");
         return SvgPaint.None;

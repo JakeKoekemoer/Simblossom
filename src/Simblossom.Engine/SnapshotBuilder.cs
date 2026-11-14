@@ -166,7 +166,7 @@ public static class SnapshotBuilder
             int store = FishInventory.StorePrice(def, item.Fish.LengthCm, charmPerMille);
             int market = FishInventory.MarketPrice(def, item.Fish.LengthCm, state.StallPrice, content, charmPerMille);
             rows.Add(new FishRow(i, def.Id, def.Name, item.Fish.LengthCm, item.Fish.Colour.H, item.Fish.Colour.S, item.Fish.Colour.L, item.Fish.PatternSeed,
-                (FishWhere)(int)item.Place, store, market, FishInventory.Words(def, item.Fish.LengthCm, store), def.FixedColours, def.Shape));
+                (FishWhere)(int)item.Place, store, market, FishInventory.Words(def, item.Fish.LengthCm, store), def.FixedColours, def.Shape, content.Fish.ArtKey(def)));
         }
         return rows;
     }

@@ -1,4 +1,6 @@
 using Simblossom.Contracts;
+using Simblossom.Rendering.Cache;
+using Simblossom.Rendering.Svg;
 
 namespace Simblossom.App.Controls;
 
@@ -24,6 +26,33 @@ public sealed class FishArtView : GraphicsView, IDrawable
         : Color.FromHsla(fish.Hue / 360.0, fish.Saturation / 100.0, fish.Lightness / 100.0);
 
     public void Draw(ICanvas canvas, RectF dirty)
+    {
+        if (TryDrawArt(canvas, dirty)) return;
+        DrawFallback(canvas, dirty);
+    }
+
+    /// <summary>The tintable SVG body from the bitmap cache: one bitmap per colour bucket and pattern (SB-12).</summary>
+    private bool TryDrawArt(ICanvas canvas, RectF dirty)
+    {
+        if (_fish.ArtKey.Length == 0 || Ui.Catalog is null || Ui.Cache is null) return false;
+        var doc = Ui.Catalog.GetDocument(_fish.ArtKey);
+        if (doc is null) return false;
+
+        bool tintable = doc.TintSlots.Count > 0;
+        int bucket = tintable ? TintMath.Bucket(_fish.Hue, _fish.Saturation, _fish.Lightness) : 0;
+        int pattern = doc.Variants.Count > 0 ? doc.Variants[_fish.PatternSeed % doc.Variants.Count] : -1;
+        var vb = doc.ViewBox;
+        float fit = Math.Min(dirty.Width / vb.Width, dirty.Height / vb.Height);
+        if (fit <= 0) return true;
+        float pixelScale = fit * Ui.Density;
+        var image = Ui.Cache.GetTinted(_fish.ArtKey, vb,
+            () => DrawListCompiler.Compile(doc, tintable ? TintMath.TintsForBucket(bucket) : null, pattern), bucket, pattern, pixelScale);
+        float w = vb.Width * fit, h = vb.Height * fit;
+        canvas.DrawImage(image, (dirty.Width - w) / 2, (dirty.Height - h) / 2, w, h);
+        return true;
+    }
+
+    private void DrawFallback(ICanvas canvas, RectF dirty)
     {
         float w = dirty.Width, h = dirty.Height;
         float cx = w * 0.46f, cy = h / 2;

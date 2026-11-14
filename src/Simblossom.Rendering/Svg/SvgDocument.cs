@@ -15,6 +15,8 @@ public enum SvgPaintKind : byte
     Color,
     /// <summary>url(#id): a gradient or pattern in the document's defs.</summary>
     Reference,
+    /// <summary>A placeholder fill (#TINT1, #TINT2) that takes its colour when the document is compiled (SB-12).</summary>
+    Tint,
 }
 
 public readonly record struct SvgPaint(SvgPaintKind Kind, SvgColor Color, string? ReferenceId)
@@ -24,6 +26,11 @@ public readonly record struct SvgPaint(SvgPaintKind Kind, SvgColor Color, string
     public static SvgPaint Solid(SvgColor color) => new(SvgPaintKind.Color, color, null);
 
     public static SvgPaint Reference(string id) => new(SvgPaintKind.Reference, default, id);
+
+    /// <summary>A tint slot, 1 or 2. The slot number is kept in ReferenceId.</summary>
+    public static SvgPaint TintSlot(int slot) => new(SvgPaintKind.Tint, default, slot.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+    public int Slot => Kind == SvgPaintKind.Tint ? int.Parse(ReferenceId!, System.Globalization.CultureInfo.InvariantCulture) : 0;
 }
 
 public enum SvgLineJoin : byte { Miter, Round, Bevel }
@@ -59,6 +66,9 @@ public abstract class SvgNode
 
 public sealed class SvgGroup : SvgNode
 {
+    /// <summary>The N of a group with the id "pattern_N" (an optional overlay chosen when compiling), or -1.</summary>
+    public int Variant { get; init; } = -1;
+
     public required IReadOnlyList<SvgNode> Children { get; init; }
 }
 
@@ -123,6 +133,43 @@ public sealed class SvgDocument
     public required SvgGroup Root { get; init; }
     public required IReadOnlyDictionary<string, SvgGradient> Gradients { get; init; }
     public required IReadOnlyDictionary<string, SvgPattern> Patterns { get; init; }
+
+    /// <summary>The tint slots (1 and 2) the art uses: the placeholder fills #TINT1 and #TINT2 (SB-12).</summary>
+    public IReadOnlySet<int> TintSlots => _tintSlots ??= FindTintSlots(Root);
+
+    /// <summary>The numbers of the optional "pattern_N" groups, in order.</summary>
+    public IReadOnlyList<int> Variants => _variants ??= FindVariants(Root).Distinct().Order().ToList();
+
+    private IReadOnlySet<int>? _tintSlots;
+    private IReadOnlyList<int>? _variants;
+
+    private static HashSet<int> FindTintSlots(SvgNode node)
+    {
+        var slots = new HashSet<int>();
+        void Walk(SvgNode n)
+        {
+            switch (n)
+            {
+                case SvgShape s:
+                    if (s.Style.Fill.Kind == SvgPaintKind.Tint) slots.Add(s.Style.Fill.Slot);
+                    if (s.Style.Stroke.Kind == SvgPaintKind.Tint) slots.Add(s.Style.Stroke.Slot);
+                    break;
+                case SvgGroup g:
+                    foreach (var c in g.Children) Walk(c);
+                    break;
+            }
+        }
+        Walk(node);
+        return slots;
+    }
+
+    private static IEnumerable<int> FindVariants(SvgNode node)
+    {
+        if (node is not SvgGroup g) yield break;
+        if (g.Variant >= 0) yield return g.Variant;
+        foreach (var c in g.Children)
+            foreach (int v in FindVariants(c)) yield return v;
+    }
 
     public int CountShapes() => Count(Root);
 

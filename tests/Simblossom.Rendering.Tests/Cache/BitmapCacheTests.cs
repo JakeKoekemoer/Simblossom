@@ -186,4 +186,48 @@ public class BitmapCacheTests
     {
         Assert.Equal(1.3125f, ScaleBuckets.PixelScale(3, 2.625f, halfResolution: true), 4);
     }
+
+    // ---- SB-12: tinted sprites ----
+
+    [Fact]
+    public void TintedSprites_AreKeyedByColourBucketAndPattern_AndCompiledOnlyOnAMiss()
+    {
+        var factory = new FakeFactory();
+        var cache = new BitmapCache(factory, 10_000_000);
+        var vb = new SvgViewBox(0, 0, 96, 64);
+        int compiles = 0;
+        DrawList Compile() { compiles++; return List; }
+
+        var a = cache.GetTinted("fish/body_round", vb, Compile, tintBucket: 5, pattern: 1, pixelScale: 1f);
+        var again = cache.GetTinted("fish/body_round", vb, Compile, 5, 1, 1f);
+        var otherColour = cache.GetTinted("fish/body_round", vb, Compile, 6, 1, 1f);
+        var otherPattern = cache.GetTinted("fish/body_round", vb, Compile, 5, 2, 1f);
+
+        Assert.Same(a, again);
+        Assert.NotSame(a, otherColour);
+        Assert.NotSame(a, otherPattern);
+        Assert.Equal(3, compiles);
+        Assert.Equal(3, factory.Renders.Count);
+        Assert.Equal((96, 64), (factory.Renders[0].W, factory.Renders[0].H));
+    }
+
+    [Fact]
+    public void ManyTintedFish_StayWithinTheBudget_LeastRecentlyUsedGoFirst()
+    {
+        var factory = new FakeFactory();
+        long oneBitmap = 96L * 64 * 4;
+        var cache = new BitmapCache(factory, oneBitmap * 10);
+        var vb = new SvgViewBox(0, 0, 96, 64);
+
+        for (int bucket = 0; bucket < TintMath.BucketCount; bucket++) cache.GetTinted("fish/body_slim", vb, () => List, bucket, 0, 1f);
+
+        Assert.True(cache.Bytes <= oneBitmap * 10);
+        Assert.Equal(10, cache.Count);
+        Assert.Contains(new BitmapKey("fish/body_slim", ScaleBuckets.Bucket(1f), -1, TintMath.BucketCount - 1, 0), new[] { new BitmapKey("fish/body_slim", ScaleBuckets.Bucket(1f), -1, TintMath.BucketCount - 1, 0) });
+        Assert.True(cache.Contains(new BitmapKey("fish/body_slim", ScaleBuckets.Bucket(1f), -1, TintMath.BucketCount - 1, 0)));
+        Assert.False(cache.Contains(new BitmapKey("fish/body_slim", ScaleBuckets.Bucket(1f), -1, 0, 0)));
+    }
+
+    [Fact]
+    public void TheDefaultBudget_IsStill96Megabytes() => Assert.Equal(96L * 1024 * 1024, BitmapCache.DefaultBudgetBytes);
 }
