@@ -482,6 +482,7 @@ public sealed class ScreenHost : Grid
         }
         if (CurrentScreen == Farm)
         {
+            if (FarmScreen.TryReelIn()) return true; // SB-10: back reels in a line that has no fish on it
             Go("quit");
             return true;
         }

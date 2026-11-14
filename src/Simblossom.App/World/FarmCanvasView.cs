@@ -144,9 +144,10 @@ public sealed class FarmCanvasView : GraphicsView
         {
             if (_session.Tick(TimeSpan.FromSeconds(dt))) busy = true;
             bool walking = _session.IsWalking;
+            if (_session.FishingActive) _drawable.Time += dt;
             if (walking)
             {
-                _drawable.Time += dt;
+                if (!_session.FishingActive) _drawable.Time += dt;
                 if (!_wasWalking) _following = true; // a walk has just begun (a tap on a building, a plot or the ground)
             }
             _wasWalking = walking;

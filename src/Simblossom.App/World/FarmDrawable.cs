@@ -222,6 +222,7 @@ public sealed class FarmDrawable : IDrawable
         // 7. Selection outline, effects, debug overlay.
         if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
         if (ShowEmptyDecorSpots) DrawEmptyDecorSpots(canvas, state, cull);
+        if (session.FishingActive && Layout.Pond is { } pond) DrawFishing(canvas, session, pond);
         Effects?.Draw(canvas, camera);
         if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
 
@@ -320,6 +321,68 @@ public sealed class FarmDrawable : IDrawable
             _hairKeys[id] = key;
         }
         return key;
+    }
+
+    // ---- fishing (SB-10): the line, the bobber and the ripples; the Engine decides everything, this only draws ----
+
+    private void DrawFishing(ICanvas canvas, GameSession session, PondLayout pond)
+    {
+        var snap = session.Fishing.Snapshot;
+        var farmer = session.Farmer;
+        float dir = farmer.FacingLeft ? -1f : 1f;
+        var tip = new Vector2(farmer.X + 26f * dir, farmer.Y - 43f);
+        var rest = new Vector2(pond.Centre.X + pond.Rx * 0.2f * dir, pond.Centre.Y - pond.Ry * 0.25f);
+
+        var bobber = rest;
+        float dip = 0;
+        switch (snap.Phase)
+        {
+            case FishingPhase.Casting:
+                bobber = Vector2.Lerp(tip, rest, snap.CastProgress);
+                bobber.Y -= MathF.Sin(MathF.PI * snap.CastProgress) * 34f;
+                break;
+            case FishingPhase.Waiting:
+                dip = ReducedEffects ? 0 : MathF.Sin(Time * 2.4f) * 0.8f;
+                break;
+            case FishingPhase.Bite:
+                dip = ReducedEffects ? 2.5f : 2.5f + MathF.Sin(Time * 26f) * 1.6f;
+                break;
+            case FishingPhase.Reeling:
+                dip = ReducedEffects ? 1.5f : MathF.Sin(Time * 18f) * 2.2f;
+                break;
+        }
+        bobber.Y += dip;
+
+        var a = Camera.WorldToScreen(tip);
+        var b = Camera.WorldToScreen(bobber);
+        canvas.StrokeColor = Colors.White.WithAlpha(0.85f);
+        canvas.StrokeSize = MathF.Max(1f, 1.2f * Camera.Zoom);
+        canvas.DrawLine(a.X, a.Y, b.X, b.Y);
+
+        // Ripples round the bobber: slow when waiting, quick at a bite and while reeling. Reduced effects: one still ring.
+        if (snap.Phase != FishingPhase.Casting)
+        {
+            var water = Camera.WorldToScreen(rest);
+            float pace = snap.Phase == FishingPhase.Waiting ? 0.35f : 1.4f;
+            int rings = snap.Phase == FishingPhase.Waiting ? 1 : 2;
+            for (int i = 0; i < rings; i++)
+            {
+                float t = ReducedEffects ? 0.5f : (Time * pace + i * 0.5f) % 1f;
+                float rx = (5 + 16 * t) * Camera.Zoom, ry = rx * 0.45f;
+                canvas.StrokeColor = Colors.White.WithAlpha(0.75f * (1 - t));
+                canvas.StrokeSize = MathF.Max(1f, 1.3f * Camera.Zoom);
+                canvas.DrawEllipse(water.X - rx, water.Y - ry, rx * 2, ry * 2);
+            }
+        }
+
+        float r = 3.4f * Camera.Zoom;
+        canvas.FillColor = Color.FromArgb("#C4553F");
+        canvas.FillEllipse(b.X - r, b.Y - r, r * 2, r * 2);
+        canvas.FillColor = Color.FromArgb("#FBF5E8");
+        canvas.FillEllipse(b.X - r * 0.6f, b.Y - r, r * 1.2f, r * 0.9f);
+        canvas.StrokeColor = Color.FromArgb("#5A4334");
+        canvas.StrokeSize = MathF.Max(1f, 1f * Camera.Zoom);
+        canvas.DrawEllipse(b.X - r, b.Y - r, r * 2, r * 2);
     }
 
     // ---- outlines ----

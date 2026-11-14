@@ -25,6 +25,7 @@ public sealed partial class FarmScreen
             {
                 var result = Do(new CastLine());
                 if (result.Reason is not null) ShowToast(result.Reason);
+                else CloseCards();
             }));
         }
         buttons.Add(("farm.pond.almanac", "Pond almanac", ButtonKind.Option, () => Go("journal:pond")));

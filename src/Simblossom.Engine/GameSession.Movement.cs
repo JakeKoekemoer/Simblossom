@@ -120,6 +120,9 @@ public sealed partial class GameSession
     private CommandResult StartWalkTo(Vector2 destination, TargetId target, ICommand? then)
     {
         if (State.Player.Sitting) StandNow();
+        // A tap on the world while the line is out reels it in quietly; once a fish is on, the reel comes first.
+        if (_fishing is { Phase: Contracts.FishingPhase.Reeling }) return CommandResult.Refused("Finish reeling in first.");
+        _fishing?.Interrupt();
         _holdingRod = false;
 
         // Tapping during a walk re-targets from where the farmer is now.
@@ -177,7 +180,10 @@ public sealed partial class GameSession
     public bool Tick(TimeSpan dt)
     {
         float seconds = (float)Math.Clamp(dt.TotalSeconds, 0, 0.25); // a long stall never teleports the farmer
-        if (seconds <= 0) return IsWalking || State.Player.Sitting;
+        if (seconds <= 0) return IsWalking || State.Player.Sitting || FishingActive;
+
+        // SB-10: the line moves on with the same animation clock. Fishing never moves the date and costs nothing.
+        if (_fishing is { Active: true }) _fishing.Tick(seconds);
 
         if (State.Player.Sitting)
         {
@@ -197,7 +203,7 @@ public sealed partial class GameSession
             return State.Player.Sitting;
         }
 
-        if (_path is null) return false;
+        if (_path is null) return FishingActive;
 
         float budget = WalkSpeed * seconds;
         var position = Position;

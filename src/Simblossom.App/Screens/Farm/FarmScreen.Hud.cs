@@ -36,6 +36,7 @@ public sealed partial class FarmScreen
     public void ApplySettings(bool reducedEffects, bool strongOutlines, bool leftHanded, bool rebuild, bool iconLabels = false)
     {
         _effects.Reduced = reducedEffects;
+        if (_session is not null) _session.FishingReducedEffects = reducedEffects;
         Canvas.Scene.ReducedEffects = reducedEffects;
         Canvas.Scene.StrongOutlines = strongOutlines;
         bool iconsChanged = iconLabels != _iconLabels;
@@ -72,7 +73,12 @@ public sealed partial class FarmScreen
             _hudBuiltOnce = true;
             Canvas.Scene.Effects = _effects;
             Canvas.Scene.DecorDefs = _game.Content.Decor;
-            Canvas.AnimateEffects = _effects.Advance;
+            Canvas.AnimateEffects = dt =>
+            {
+                bool busy = _effects.Advance(dt);
+                UpdateFishing();
+                return busy;
+            };
             Canvas.CameraChanged += PositionTags;
             Canvas.CameraChanged += () =>
             {
@@ -176,11 +182,14 @@ public sealed partial class FarmScreen
             Content = new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { _actionIcon, _actionLabel } },
         };
         action.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(UseAction) });
+        _actionButton = action;
         Place(action, _leftHanded ? 29 : 806, 316);
 
         // Hint, toast, card, sheet, rest overlay: created hidden.
         _hint = Ui.Pill("farm.hint", Ui.Text("Drag to look around · + and − zoom · tap anything", 12, Fonts.NunitoBold, Palette.Page), dark: true, height: 30);
         Place(_hint, 306, 62);
+
+        BuildFishingHud();
 
         _toastLabel = Ui.Text("", 13, Fonts.NunitoBold, Palette.Page);
         _toastLabel.LineBreakMode = LineBreakMode.TailTruncation;

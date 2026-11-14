@@ -76,4 +76,27 @@ public class FishContentTests
         Assert.Equal([Season.Autumn, Season.Winter], pike.Seasons);
         Assert.Equal((45, 100), (pike.MinCm, pike.MaxCm));
     }
+
+    private static FishRules WithMinigame(Func<MinigameRules, MinigameRules> change) => Real.Fish with { Minigame = change(Real.Fish.Minigame) };
+
+    [Fact]
+    public void AWaitRangeThatRunsBackwards_IsRefused() => AssertError(WithMinigame(m => m with { WaitMinMs = 9000 }), "waitMinMs");
+
+    [Fact]
+    public void AZoneThatFillsTheBar_IsRefused() => AssertError(WithMinigame(m => m with { ZoneHeightPerMille = 950 }), "zoneHeightPerMille");
+
+    [Fact]
+    public void ATierWithNoMarkerRules_IsRefused() =>
+        AssertError(WithMinigame(m => m with { Markers = m.Markers.Where(p => p.Key != FishTier.Rare).ToDictionary(p => p.Key, p => p.Value) }), "markers has no entry for Rare");
+
+    [Fact]
+    public void TheMinigameNumbers_AreTheTicketsNumbers()
+    {
+        var m = Real.Fish.Minigame;
+        Assert.Equal((600, 2000, 7000, 1500), (m.CastMs, m.WaitMinMs, m.WaitMaxMs, m.WaitFloorMs));
+        Assert.Equal((1200, 2500), (m.BiteWindowClassicMs, m.BiteWindowRelaxedMs));
+        Assert.Equal((35, 20, 2000), (m.FillPercentPerSecond, m.DrainPercentPerSecondClassic, m.SlipMs));
+        Assert.Equal((150, 70), (m.ReducedZoneScalePercent, m.ReducedMarkerSpeedPercent));
+        Assert.True(m.Markers[FishTier.Legendary].SpeedPerMillePerSecond > m.Markers[FishTier.Common].SpeedPerMillePerSecond);
+    }
 }

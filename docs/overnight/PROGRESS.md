@@ -184,7 +184,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.2g | Charm: integration tests, sweep, docs (SB-23) | done | 1c7922c | 1400/1400 | journey test; 10 new controls rows (D3.26 to D3.35); P14-charm 19/19, P14-icons 8/8 |
 | 14.3a | Fishing: fish.json (SB-8) | done | ecc90ea | 1423 | 14 species, rods, FishCatalog weights; fishing RNG stream |
 | 14.3b | Fishing: pond target and rod (SB-9) | done | 92bf5bf | 1444 | pond target, spot reachable, rod RodLevel + tool effect, Pond card (emulator look in 14.3h) |
-| 14.3c | Fishing: mini-game (SB-10) | | | | |
+| 14.3c | Fishing: mini-game (SB-10) | done | HASH | 1493 | FishingSession state machine, roller, reel UI (emulator look in 14.3h) |
 | 14.3d | Fishing: fish items, selling, market category (SB-11) | | | | |
 | 14.3e | Fishing: tintable fish rendering (SB-12) | | | | |
 | 14.3f | Fishing: legendary, Catch card, almanac (SB-13) | | | | |

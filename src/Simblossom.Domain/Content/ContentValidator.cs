@@ -76,6 +76,20 @@ public static class ContentValidator
                 if (shift < 0 || tier == Fishing.FishTier.Common) errors.Add($"{where}: tierShifts {tier} must be zero or above and cannot name Common.");
         }
         if (f.Rods.Count == 0) errors.Add($"{file}: rods must not be empty.");
+
+        var m = f.Minigame;
+        if (m.CastMs <= 0 || m.BiteWindowClassicMs <= 0 || m.BiteWindowRelaxedMs <= 0 || m.SlipMs <= 0 || m.ZoneEaseMs <= 0) errors.Add($"{file}: minigame times (castMs, biteWindowClassicMs, biteWindowRelaxedMs, slipMs, zoneEaseMs) must be above zero.");
+        if (m.WaitMinMs <= 0 || m.WaitMaxMs < m.WaitMinMs) errors.Add($"{file}: minigame waitMinMs must be above zero and not above waitMaxMs.");
+        if (m.WaitFloorMs <= 0 || m.RainWaitReductionMs < 0) errors.Add($"{file}: minigame waitFloorMs must be above zero and rainWaitReductionMs zero or above.");
+        if (m.FillPercentPerSecond <= 0 || m.DrainPercentPerSecondClassic < 0 || m.DrainPercentPerSecondRelaxed < 0) errors.Add($"{file}: minigame fillPercentPerSecond must be above zero and the drains zero or above.");
+        if (m.StartProgressPercent is < 0 or > 99) errors.Add($"{file}: minigame startProgressPercent must be 0 to 99.");
+        if (m.ZoneHeightPerMille is <= 0 or > 900 || m.ZoneRisePerMillePerSecond <= 0 || m.ZoneFallPerMillePerSecond <= 0) errors.Add($"{file}: minigame zoneHeightPerMille must be 1 to 900 and the zone speeds above zero.");
+        if (m.ReducedZoneScalePercent < 100 || m.ReducedMarkerSpeedPercent is <= 0 or > 100) errors.Add($"{file}: minigame reducedZoneScalePercent must be 100 or more and reducedMarkerSpeedPercent 1 to 100.");
+        foreach (var tier in Enum.GetValues<Fishing.FishTier>())
+        {
+            if (!m.Markers.TryGetValue(tier, out var marker)) { errors.Add($"{file}: minigame markers has no entry for {tier}."); continue; }
+            if (marker.SpeedPerMillePerSecond <= 0 || marker.HoldMinMs < 0 || marker.HoldMaxMs < marker.HoldMinMs) errors.Add($"{file}: minigame markers {tier} needs a speed above zero and holdMinMs not above holdMaxMs.");
+        }
     }
 
     private static void ValidateDecorations(GameContent content, List<string> errors)

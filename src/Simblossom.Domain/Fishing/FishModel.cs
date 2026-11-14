@@ -49,17 +49,47 @@ public sealed record RodDef(
     IReadOnlyDictionary<FishTier, int> TierShifts,
     int LegendaryMultiplier);
 
+/// <summary>How a fish moves on the reel bar: its speed (thousandths of the bar per second) and how long it holds before choosing a new place.</summary>
+public sealed record MarkerRules(int SpeedPerMillePerSecond, int HoldMinMs, int HoldMaxMs);
+
+/// <summary>The numbers of the cast, wait, bite and reel (SB-10), all from content/fish.json "minigame". Times in milliseconds, bar positions in thousandths.</summary>
+public sealed record MinigameRules(
+    int CastMs,
+    int WaitMinMs,
+    int WaitMaxMs,
+    int RainWaitReductionMs,
+    int WaitFloorMs,
+    int BiteWindowClassicMs,
+    int BiteWindowRelaxedMs,
+    int FillPercentPerSecond,
+    int DrainPercentPerSecondClassic,
+    int DrainPercentPerSecondRelaxed,
+    int StartProgressPercent,
+    int SlipMs,
+    int ZoneHeightPerMille,
+    int ZoneRisePerMillePerSecond,
+    int ZoneFallPerMillePerSecond,
+    int ZoneEaseMs,
+    int ReducedZoneScalePercent,
+    int ReducedMarkerSpeedPercent,
+    IReadOnlyDictionary<FishTier, MarkerRules> Markers)
+{
+    public static readonly MinigameRules Empty = new(600, 2000, 7000, 1000, 1500, 1200, 2500, 35, 20, 0, 25, 2000, 260, 900, 700, 250, 150, 70,
+        new Dictionary<FishTier, MarkerRules>());
+}
+
 /// <summary>Everything content/fish.json holds. Weights are per mille (a tenth of a percent) so 0.2% stays a whole number.</summary>
 public sealed record FishRules(
     IReadOnlyDictionary<FishTier, int> TierWeights,
     IReadOnlyDictionary<string, string> Shapes,
     IReadOnlyList<FishDefinition> Species,
-    IReadOnlyList<RodDef> Rods)
+    IReadOnlyList<RodDef> Rods,
+    MinigameRules Minigame)
 {
     public static readonly string[] ShapeFamilies = ["slim", "round", "long", "big"];
 
     public static readonly FishRules Empty = new(
-        new Dictionary<FishTier, int>(), new Dictionary<string, string>(), [], []);
+        new Dictionary<FishTier, int>(), new Dictionary<string, string>(), [], [], MinigameRules.Empty);
 
     public FishDefinition? Find(string id) => Species.FirstOrDefault(s => s.Id == id);
 

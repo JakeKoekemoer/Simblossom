@@ -46,6 +46,21 @@
       "baseColour": { "h": 43, "s": 62, "l": 63 }, "jitter": { "hue": 0, "saturation": 0, "lightness": 0 },
       "note": "Thatch-gold, with blossom on its fins. Nobody believes in it until they have held it." }
   ],
+  "minigame": {
+    "_comment": "SB-10. Times in ms. Wait = random between waitMin and waitMax, minus the rod's bite-wait reduction, minus rainWaitReduction on rainy days, never below waitFloor. The reel bar runs 0 to 1000 from bottom to top; the catch zone rises while the button is held. Progress fills while the fish marker is inside the zone and drains outside (Relaxed never drains, so a fish always lands). Classic: progress at 0 for slipMs lets it go. Markers: how fast and how long each tier's fish holds still.",
+    "castMs": 600, "waitMinMs": 2000, "waitMaxMs": 7000, "rainWaitReductionMs": 1000, "waitFloorMs": 1500,
+    "biteWindowClassicMs": 1200, "biteWindowRelaxedMs": 2500,
+    "fillPercentPerSecond": 35, "drainPercentPerSecondClassic": 20, "drainPercentPerSecondRelaxed": 0, "startProgressPercent": 25, "slipMs": 2000,
+    "zoneHeightPerMille": 260, "zoneRisePerMillePerSecond": 900, "zoneFallPerMillePerSecond": 700, "zoneEaseMs": 250,
+    "reducedZoneScalePercent": 150, "reducedMarkerSpeedPercent": 70,
+    "markers": {
+      "Common": { "speedPerMillePerSecond": 220, "holdMinMs": 1200, "holdMaxMs": 2200 },
+      "Uncommon": { "speedPerMillePerSecond": 300, "holdMinMs": 1000, "holdMaxMs": 1800 },
+      "Rare": { "speedPerMillePerSecond": 400, "holdMinMs": 800, "holdMaxMs": 1400 },
+      "VeryRare": { "speedPerMillePerSecond": 520, "holdMinMs": 600, "holdMaxMs": 1100 },
+      "Legendary": { "speedPerMillePerSecond": 700, "holdMinMs": 400, "holdMaxMs": 800 }
+    }
+  },
   "rods": [
     { "level": 1, "name": "Battered rod", "biteWindowBonusMs": 0, "biteWaitReductionMs": 0, "tierShifts": {}, "legendaryMultiplier": 1 },
     { "level": 2, "name": "Mended rod", "biteWindowBonusMs": 300, "biteWaitReductionMs": 1000, "tierShifts": { "Rare": 30 }, "legendaryMultiplier": 1 },

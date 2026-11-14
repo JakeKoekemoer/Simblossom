@@ -44,6 +44,7 @@ public sealed partial class FarmScreen : Grid
     {
         if (_session is not null) _session.EventRaised -= OnGameEvent;
         _session = session;
+        if (session is not null) session.FishingReducedEffects = _effects.Reduced;
         Canvas.Attach(session);
         if (session is not null) session.EventRaised += OnGameEvent;
         RefreshHud();
@@ -68,6 +69,7 @@ public sealed partial class FarmScreen : Grid
 
     private void OnGameEvent(IGameEvent e)
     {
+        OnFishingEvent(e);
         switch (e)
         {
             case Arrived arrived:
