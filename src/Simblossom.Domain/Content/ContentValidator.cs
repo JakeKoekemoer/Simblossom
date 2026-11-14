@@ -24,9 +24,29 @@ public static class ContentValidator
         ValidateResidents(content, errors);
         ValidateBuildings(content, errors);
         ValidateRecipes(content, errors);
+        ValidateCharm(content, errors);
         errors.AddRange(Story.StoryValidator.Validate(content));
 
         return errors;
+    }
+
+    private static void ValidateCharm(GameContent content, List<string> errors)
+    {
+        var c = content.Charm;
+        const string file = "charm.json";
+        if (c.OvergrownPlot > 0) errors.Add($"{file}: overgrownPlot must be zero or below.");
+        if (c.Debris > 0) errors.Add($"{file}: debris must be zero or below.");
+        if (c.BuildingPerLevel < 0 || c.FencePerLevel < 0 || c.FlowerPerPlot < 0 || c.FlowerCap < 0 || c.OrchardBlossom < 0)
+            errors.Add($"{file}: bonuses (buildingPerLevel, fencePerLevel, flowerPerPlot, flowerCap, orchardBlossom) must be zero or above.");
+        foreach (var (lot, value) in c.LotBuildings)
+            if (value < 0) errors.Add($"{file}: lotBuildings '{lot}' must be zero or above.");
+        foreach (string id in c.Buildings)
+            if (!content.Buildings.ContainsKey(id)) errors.Add($"{file}: buildings names '{id}', which is not in buildings.json.");
+        if (c.FlowerCrop.Length > 0 && !content.Crops.ContainsKey(c.FlowerCrop)) errors.Add($"{file}: flowerCrop '{c.FlowerCrop}' is not in crops.json.");
+        if (c.MultiplierClamp <= 0 || c.MultiplierPerMillePerPoint <= 0) errors.Add($"{file}: multiplierClamp and multiplierPerMillePerPoint must be above zero.");
+        if (c.Labels.Count == 0) errors.Add($"{file}: labels must not be empty.");
+        for (int i = 1; i < c.Labels.Count; i++)
+            if (c.Labels[i].Min <= c.Labels[i - 1].Min) errors.Add($"{file}: label '{c.Labels[i].Label}' must start above '{c.Labels[i - 1].Label}'.");
     }
 
     private static void ValidateRecipes(GameContent content, List<string> errors)

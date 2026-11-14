@@ -33,6 +33,8 @@ public sealed partial class GameSession
     public void AttachWorld(FarmLayout layout)
     {
         World = new FarmWorld(layout, State);
+        _charm = null; // the debris on the meadow now counts
+        _charmLabelIndex = -1;
     }
 
     private List<WorldTarget>? _targets;

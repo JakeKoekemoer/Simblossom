@@ -45,6 +45,7 @@ public static class ContentLoader
         var slips = Read(source, "story/slips.json", ContentJson.Default.SlipsFile, problems);
         var tips = Read(source, "tips.json", ContentJson.Default.TipsFile, problems);
         var tutorial = Read(source, "tutorial.json", ContentJson.Default.TutorialFileDef, problems);
+        var charm = Read(source, "charm.json", ContentJson.Default.CharmRules, problems);
 
         Require(crops?.Crops, "crops.json", "crops", problems);
         Require(fences?.Fences, "fences.json", "fences", problems);
@@ -62,6 +63,9 @@ public static class ContentLoader
         Require(slips?.Slips, "story/slips.json", "slips", problems);
         Require(tips?.Tips, "tips.json", "tips", problems);
         Require(tutorial?.Steps, "tutorial.json", "steps", problems);
+        Require(charm?.Labels, "charm.json", "labels", problems);
+        Require(charm?.Buildings, "charm.json", "buildings", problems);
+        Require(charm?.LotBuildings, "charm.json", "lotBuildings", problems);
         if (farming is not null)
         {
             Require(farming.Water, "farming.json", "water", problems);
@@ -101,6 +105,7 @@ public static class ContentLoader
             Story = new Domain.Story.StoryContent(chapters!.Chapters!.OrderBy(c => c.Number).ToList(), ToMap(scenes!.Scenes!, x => x.Id, "story/scenes.json", "scene", problems), slips!.Slips!.OrderBy(x => x.Id).ToList()),
             Tips = tips!.Tips!,
             Tutorial = new Domain.Tips.TutorialDef(tutorial!.Steps, tutorial.CompletesTips ?? []),
+            Charm = charm!,
         };
 
         problems.AddRange(ContentValidator.Validate(content));
@@ -230,4 +235,5 @@ public sealed record TutorialFileDef(IReadOnlyList<Domain.Tips.TutorialStepDef>?
 [JsonSerializable(typeof(SlipsFile))]
 [JsonSerializable(typeof(TipsFile))]
 [JsonSerializable(typeof(TutorialFileDef))]
+[JsonSerializable(typeof(Domain.Charm.CharmRules))]
 internal sealed partial class ContentJson : JsonSerializerContext;

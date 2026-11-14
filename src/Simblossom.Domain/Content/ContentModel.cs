@@ -275,6 +275,8 @@ public sealed record GameContent
     public required IReadOnlyDictionary<string, BuildingDef> Buildings { get; init; }
     public required IReadOnlyDictionary<string, RecipeDef> Recipes { get; init; }
     public Domain.Story.StoryContent Story { get; init; } = Domain.Story.StoryContent.Empty;
+    /// <summary>The farm charm numbers (content/charm.json).</summary>
+    public Domain.Charm.CharmRules Charm { get; init; } = Domain.Charm.CharmRules.Empty;
     /// <summary>The tutorial cards and How to play topics (content/tips.json).</summary>
     public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
     /// <summary>The guided walkthrough for a new farm (content/tutorial.json).</summary>

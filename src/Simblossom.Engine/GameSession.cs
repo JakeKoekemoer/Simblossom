@@ -111,6 +111,34 @@ public sealed partial class GameSession
     {
         _version++;
         _snapshot = null;
+        _charm = null;
+        NoteCharmLabel();
+    }
+
+    private Domain.Charm.CharmResult? _charm;
+    private int _charmLabelIndex = -1;
+
+    /// <summary>The farm's charm (SB-17), worked out from the state each time it changes, never kept as a running total.</summary>
+    public Domain.Charm.CharmResult Charm
+    {
+        get
+        {
+            if (_charm is not null) return _charm;
+            _charm = Domain.Charm.CharmService.Compute(CharmReader.Read(State, Content, World?.Layout), Content.Charm);
+            if (_charmLabelIndex < 0) _charmLabelIndex = _charm.LabelIndex;
+            return _charm;
+        }
+    }
+
+    /// <summary>Raises <see cref="CharmChanged"/> when the label is not the one last seen. The first look only remembers it.</summary>
+    private void NoteCharmLabel()
+    {
+        int before = _charmLabelIndex;
+        var now = Charm;
+        _charmLabelIndex = now.LabelIndex;
+        if (before < 0 || before == now.LabelIndex) return;
+        string oldLabel = Content.Charm.Labels[Math.Clamp(before, 0, Content.Charm.Labels.Count - 1)].Label;
+        Raise(new CharmChanged(oldLabel, now.Label, now.LabelIndex > before));
     }
 
     internal void Raise(IGameEvent e)

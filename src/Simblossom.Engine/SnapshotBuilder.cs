@@ -67,7 +67,8 @@ public static class SnapshotBuilder
             SelectedSeedName: seed is not null && content.Crops.TryGetValue(seed, out var crop) ? crop.Name : null,
             SelectedSeedCount: seed is null ? 0 : state.Inventory.SeedCount(seed),
             Pace: (PaceSetting)state.Pace,
-            TaskText: session.CurrentTaskText());
+            TaskText: session.CurrentTaskText(),
+            Charm: CharmReader.ToSnapshot(session.Charm));
     }
 
     public static PlotSnapshot BuildPlot(Plot plot, FieldState field, GameState state, GameContent content)
