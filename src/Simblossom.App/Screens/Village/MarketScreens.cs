@@ -114,7 +114,14 @@ public sealed class MarketStallScreen : GameScreen
         _spaces.Children.Clear();
         for (int i = 0; i < stall.Spaces; i++)
         {
-            if (i < stall.Stacks.Count)
+            int fishIndex = i - stall.Stacks.Count;
+            if (i >= stall.Stacks.Count && fishIndex < stall.FishList.Count)
+            {
+                var fish = stall.FishList[fishIndex];
+                _spaces.Children.Add(SpaceRow($"stall.space{i}", null, null, $"{fish.Name} · {fish.LengthCm} cm · {fish.MarketPrice} each", "", true,
+                    () => Do(new StallTakeFish(fish.Index)), new FishArtView(fish, 24)));
+            }
+            else if (i < stall.Stacks.Count)
             {
                 var stack = stall.Stacks[i];
                 _spaces.Children.Add(SpaceRow($"stall.space{i}", ItemArt.Icon(stack.ItemId), ItemArt.QualityIcon(stack.Quality),
@@ -133,13 +140,14 @@ public sealed class MarketStallScreen : GameScreen
         Host.Report();
     }
 
-    private static Border SpaceRow(string id, string? icon, string? qualityIcon, string text, string quality, bool filled, Action onTap)
+    private static Border SpaceRow(string id, string? icon, string? qualityIcon, string text, string quality, bool filled, Action onTap, View? art = null)
     {
         var row = new Grid { ColumnSpacing = 8 };
         row.ColumnDefinitions.Add(new ColumnDefinition(32));
         row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        if (icon is not null) row.Add(new AssetIcon(icon, 30) { VerticalOptions = LayoutOptions.Center }, 0);
+        if (art is not null) { art.VerticalOptions = LayoutOptions.Center; row.Add(art, 0); }
+        else if (icon is not null) row.Add(new AssetIcon(icon, 30) { VerticalOptions = LayoutOptions.Center }, 0);
         else text = "+   " + text;
         var label = Ui.Text(text, 13, filled ? Fonts.NunitoExtraBold : Fonts.NunitoSemiBold, filled ? Palette.Text : Palette.MutedText);
         label.VerticalOptions = LayoutOptions.Center;
@@ -177,7 +185,8 @@ public sealed class MarketStallScreen : GameScreen
             .GroupBy(s => (s.ItemId, s.Quality))
             .Select(g => g.First() with { Quantity = g.Sum(x => x.Quantity) })
             .ToList();
-        if (stacks.Count == 0)
+        var fishToPick = inv.FishList.Where(f => f.Where != Simblossom.Contracts.FishWhere.Stall).ToList();
+        if (stacks.Count == 0 && fishToPick.Count == 0)
         {
             Host.Toast("You have nothing to sell yet. Harvest something first.");
             return;
@@ -190,6 +199,15 @@ public sealed class MarketStallScreen : GameScreen
             {
                 _picker.IsVisible = false;
                 Do(new StallPut(captured.ItemId, captured.Quality, captured.Quantity));
+            }));
+        }
+        foreach (var fish in fishToPick)
+        {
+            var captured = fish;
+            _pickerGrid.Children.Add(ItemArt.FishTile($"stall.pickfish.{fish.Index}", fish, false, () =>
+            {
+                _picker.IsVisible = false;
+                Do(new StallPutFish(captured.Index));
             }));
         }
         _picker.IsVisible = true;

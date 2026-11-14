@@ -3,6 +3,7 @@ using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Content;
 using Simblossom.Domain.Economy;
 using Simblossom.Domain.Farming;
+using Simblossom.Domain.Fishing;
 using Simblossom.Domain.Inventory;
 using Simblossom.Domain.State;
 
@@ -150,6 +151,23 @@ public static class SnapshotBuilder
             Stacks(state.Inventory.Storage), state.Inventory.Storage.Used, state.Inventory.Storage.Capacity,
             seeds,
             new ToolLevelsSnapshot(state.Tools.CanLevel, state.Tools.HoeLevel, state.Tools.BasketLevel, state.Tools.SatchelLevel, state.Tools.RodLevel),
-            state.Inventory.CountEverywhere("compost"));
+            state.Inventory.CountEverywhere("compost"),
+            FishRows(state, content, charmPerMille));
+    }
+
+    /// <summary>The player's fish in the order they were kept, each with what the store and the stall would pay.</summary>
+    public static List<FishRow> FishRows(GameState state, GameContent content, int charmPerMille)
+    {
+        var rows = new List<FishRow>();
+        for (int i = 0; i < state.Inventory.Fish.Count; i++)
+        {
+            var item = state.Inventory.Fish[i];
+            var def = content.Fish.Find(item.Fish.SpeciesId)!;
+            int store = FishInventory.StorePrice(def, item.Fish.LengthCm, charmPerMille);
+            int market = FishInventory.MarketPrice(def, item.Fish.LengthCm, state.StallPrice, content, charmPerMille);
+            rows.Add(new FishRow(i, def.Id, def.Name, item.Fish.LengthCm, item.Fish.Colour.H, item.Fish.Colour.S, item.Fish.Colour.L, item.Fish.PatternSeed,
+                (FishWhere)(int)item.Place, store, market, FishInventory.Words(def, item.Fish.LengthCm, store), def.FixedColours, def.Shape));
+        }
+        return rows;
     }
 }

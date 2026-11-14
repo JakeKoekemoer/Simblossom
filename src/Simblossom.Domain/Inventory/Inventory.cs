@@ -18,11 +18,14 @@ public sealed class Container
 
     public IReadOnlyList<ItemStack> Stacks => _stacks;
 
+    /// <summary>Spaces taken by fish, which are not stacks (SB-11). Kept by FishInventory.</summary>
+    public int Reserved { get; set; }
+
     public int Used
     {
         get
         {
-            int used = 0;
+            int used = Reserved;
             foreach (var s in _stacks) used += s.Quantity;
             return used;
         }
@@ -97,6 +100,9 @@ public sealed class PlayerInventory
 
     /// <summary>Seed packets by crop id.</summary>
     public Dictionary<string, int> Seeds { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Every fish the player owns, wherever it is (satchel, shed or stall). Each takes one space.</summary>
+    public List<Fishing.FishItem> Fish { get; } = [];
 
     public int SeedCount(string cropId) => Seeds.GetValueOrDefault(cropId);
 
@@ -194,7 +200,8 @@ public static class InventoryService
             moved += n;
             left += stack.Quantity - n;
         }
-        return (moved, left);
+        var fish = Fishing.FishInventory.StoreAll(inventory);
+        return (moved + fish.Moved, left + fish.Left);
     }
 
     /// <summary>

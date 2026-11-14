@@ -156,10 +156,11 @@ public sealed class StoreCounterScreen : GameScreen
     {
         var inv = session.Snapshot.Inventory;
         var stacks = inv.Satchel.Concat(inv.Storage).Where(s => s.SellValue > 0).ToList();
+        var fishes = inv.FishList.Where(f => f.Where == Simblossom.Contracts.FishWhere.Satchel).ToList();
         bool weekday = session.State.Date.IsStoreBuyingDay;
         _hint.Text = weekday ? "The store pays the wholesale price. The market pays more on weekends." : "The store buys produce on weekdays. Try the market stall today.";
         if (Simblossom.Contracts.CharmPricing.Hint(session.Snapshot.Hud.Charm) is { } charmHint) _hint.Text += "\n" + charmHint;
-        _total.Text = stacks.Count == 0 ? "Nothing to sell" : "Sell a whole stack";
+        _total.Text = stacks.Count == 0 && fishes.Count == 0 ? "Nothing to sell" : "Sell a whole stack, or a fish";
         _buy.Text = "Open the stall";
         _buy.Kind = ButtonKind.Option;
         _buy.OnTap = () => Host.Go("marketstall");
@@ -178,7 +179,21 @@ public sealed class StoreCounterScreen : GameScreen
             sell.Padding = new Thickness(6, 2);
             _shelf.Children.Add(new VerticalStackLayout { Spacing = 2, Margin = new Thickness(0, 0, 4, 6), WidthRequest = 100, Children = { tile, sell } });
         }
-        if (stacks.Count == 0) _shelf.Children.Add(Ui.Text("You aren't carrying anything the store buys. The shed's produce counts too once it's in the satchel or the shed.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));
+        foreach (var fish in fishes)
+        {
+            var captured = fish;
+            var tile = ItemArt.FishTile($"counter.fish.{fish.Index}", fish, false, () => { });
+            var sell = Ui.Button($"counter.sellfish.{fish.Index}", $"Sell · +{fish.StorePrice}", () =>
+            {
+                var result = session.Execute(new SellFish(captured.Index));
+                if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
+                Refresh();
+            }, weekday ? ButtonKind.Option : ButtonKind.NotYet, fontSize: 11.5);
+            sell.MinimumHeightRequest = 34;
+            sell.Padding = new Thickness(6, 2);
+            _shelf.Children.Add(new VerticalStackLayout { Spacing = 2, Margin = new Thickness(0, 0, 4, 6), WidthRequest = 100, Children = { tile, sell } });
+        }
+        if (stacks.Count == 0 && fishes.Count == 0) _shelf.Children.Add(Ui.Text("You aren't carrying anything the store buys. The shed's produce counts too once it's in the satchel or the shed.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));
     }
 
     private static Border ShelfTile(string id, string name, string price, string icon, int inBasket, Action onTap)

@@ -1,6 +1,7 @@
 using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Content;
 using Simblossom.Domain.Economy;
+using Simblossom.Domain.Fishing;
 using Simblossom.Domain.Rng;
 
 namespace Simblossom.Domain.Market;
@@ -21,7 +22,8 @@ public sealed record MarketInput(
     bool CafeOpen = false,
     int ExtraVisitors = 0,
     int VisitorPercent = 100,
-    int CharmPerMille = 1000);
+    int CharmPerMille = 1000,
+    IReadOnlyList<FishInstance>? Fish = null);
 
 /// <summary>One purchase, in the order it happened: the market scene plays these back.</summary>
 public readonly record struct MarketSale(int Visitor, string ItemId, Quality Quality, int Price);
@@ -46,8 +48,6 @@ public sealed record MarketOutcome(
 /// </summary>
 public static class MarketSimulator
 {
-    private static readonly MarketCategory[] Preferences = [MarketCategory.Fruit, MarketCategory.Vegetables, MarketCategory.Flowers, MarketCategory.Preserves];
-
     public static int StallSpaces(int stallLevel, GameContent content)
     {
         var spaces = content.Market.StallSpaces;
@@ -55,7 +55,17 @@ public static class MarketSimulator
     }
 
     /// <summary>Step 1: what the crowd wants today.</summary>
-    public static MarketCategory RollPreference(Pcg32 marketRng) => Preferences[marketRng.NextInt(Preferences.Length)];
+    public static MarketCategory RollPreference(Pcg32 marketRng, MarketRules rules)
+    {
+        // Weighted by market.json preferenceWeights (SB-11: Fish became the fifth category).
+        int roll = marketRng.NextInt(100);
+        foreach (var category in new[] { MarketCategory.Vegetables, MarketCategory.Fruit, MarketCategory.Flowers, MarketCategory.Preserves, MarketCategory.Fish })
+        {
+            roll -= rules.PreferenceWeights.GetValueOrDefault(category);
+            if (roll < 0) return category;
+        }
+        return MarketCategory.Vegetables;
+    }
 
     /// <summary>Step 2: how many visitors come. Percentages are applied together and rounded once, at the end.</summary>
     public static int Visitors(MarketInput input, GameContent content)
@@ -85,7 +95,8 @@ public static class MarketSimulator
 
         if (input.Weather.Kind == WeatherKind.Rain && input.StallLevel < m.RainProofStallLevel) Times(m.RainPercent);
         else if (input.Weather.Kind == WeatherKind.Sunny) Times(m.SunnyPercent);
-        if (input.Stacks.Where(s => s.Quantity > 0).Select(s => s.ItemId).Distinct().Count() >= m.VarietyItems) Times(m.VarietyPercent);
+        int kinds = input.Stacks.Where(s => s.Quantity > 0).Select(s => s.ItemId).Distinct().Count() + (input.Fish ?? []).Select(f => f.SpeciesId).Distinct().Count();
+        if (kinds >= m.VarietyItems) Times(m.VarietyPercent);
         Times(input.VisitorPercent);
 
         return Math.Max(0, PricingService.RoundDivide(count * percent, 100 * scale));
@@ -94,10 +105,13 @@ public static class MarketSimulator
     public static MarketOutcome Run(MarketInput input, GameContent content, Pcg32 marketRng)
     {
         var m = content.Market;
-        var preference = RollPreference(marketRng);
+        var preference = RollPreference(marketRng, m);
         int visitors = Visitors(input, content);
 
-        int[] left = input.Stacks.Select(s => Math.Max(0, s.Quantity)).ToArray();
+        // The stall holds stacks of goods, then one entry for each fish (a fish takes one space).
+        var fish = input.Fish ?? [];
+        int stackCount = input.Stacks.Count;
+        int[] left = input.Stacks.Select(s => Math.Max(0, s.Quantity)).Concat(fish.Select(_ => 1)).ToArray();
         int[] sold = new int[left.Length];
         int[] coins = new int[left.Length];
         var sales = new List<MarketSale>();
@@ -114,7 +128,8 @@ public static class MarketSimulator
                 int total = 0;
                 for (int i = 0; i < left.Length; i++)
                 {
-                    weights[i] = left[i] <= 0 ? 0 : 100 + (content.Item(input.Stacks[i].ItemId).Category == preference ? m.PreferredBonus : 0);
+                    var category = i < stackCount ? content.Item(input.Stacks[i].ItemId).Category : MarketCategory.Fish;
+                    weights[i] = left[i] <= 0 ? 0 : 100 + (category == preference ? m.PreferredBonus : 0);
                     total += weights[i];
                 }
                 if (total == 0) break; // sold out
@@ -132,9 +147,26 @@ public static class MarketSimulator
 
                 if (!marketRng.ChancePerMille(chancePerMille)) continue;
 
+                if (picked >= stackCount)
+                {
+                    // A fish: the larger fish of a species goes first (as Exceptional goes first for produce).
+                    string species = fish[picked - stackCount].SpeciesId;
+                    for (int i = stackCount; i < left.Length; i++)
+                        if (left[i] > 0 && fish[i - stackCount].SpeciesId == species && fish[i - stackCount].LengthCm > fish[picked - stackCount].LengthCm) picked = i;
+
+                    var one = fish[picked - stackCount];
+                    var def = content.Fish.Find(one.SpeciesId)!;
+                    int fishPrice = FishInventory.MarketPrice(def, one.LengthCm, input.Price, content, input.CharmPerMille);
+                    left[picked]--;
+                    sold[picked]++;
+                    coins[picked] += fishPrice;
+                    sales.Add(new MarketSale(visitor, FishId(one.SpeciesId), Quality.Standard, fishPrice));
+                    continue;
+                }
+
                 // The best quality of that item goes first: Exceptional before Fresh before Standard.
                 string itemId = input.Stacks[picked].ItemId;
-                for (int i = 0; i < left.Length; i++)
+                for (int i = 0; i < stackCount; i++)
                 {
                     if (left[i] > 0 && input.Stacks[i].ItemId == itemId && input.Stacks[i].Quality > input.Stacks[picked].Quality) picked = i;
                 }
@@ -149,8 +181,11 @@ public static class MarketSimulator
         }
 
         var lines = new List<MarketLine>(left.Length);
-        for (int i = 0; i < left.Length; i++)
+        for (int i = 0; i < stackCount; i++)
             lines.Add(new MarketLine(input.Stacks[i].ItemId, input.Stacks[i].Quality, Math.Max(0, input.Stacks[i].Quantity), sold[i], coins[i]));
+        // The fish lines follow the stacks, one per fish in the order they were put out.
+        for (int i = 0; i < fish.Count; i++)
+            lines.Add(new MarketLine(FishId(fish[i].SpeciesId), Quality.Standard, 1, sold[stackCount + i], coins[stackCount + i]));
 
         string? best = lines.Where(l => l.Sold > 0)
             .GroupBy(l => l.ItemId)
@@ -160,6 +195,11 @@ public static class MarketSimulator
 
         return new MarketOutcome(preference, visitors, lines, sales, coins.Sum(), best);
     }
+
+    /// <summary>The id a fish goes by in market lines and sales: "fish:perch".</summary>
+    public static string FishId(string speciesId) => "fish:" + speciesId;
+
+    public static bool IsFishId(string id) => id.StartsWith("fish:", StringComparison.Ordinal);
 
     /// <summary>"Crowd wants fruit today".</summary>
     public static string PreferenceWords(MarketCategory preference) => $"Crowd wants {preference.ToString().ToLowerInvariant()} today";

@@ -1,3 +1,4 @@
+using Simblossom.Domain.Fishing;
 using Simblossom.Contracts;
 using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Construction;
@@ -41,6 +42,12 @@ public sealed partial class GameSession
         ClearDebris c => DoClearDebris(c.SpotId),
         ClearClutter c => DoClearClutter(c.SpotId),
         CastLine => DoCastLine(),
+        KeepCatch => DoKeepCatch(),
+        ReleaseCatch => DoReleaseCatch(),
+        SellFish c => DoSellFish(c.Index),
+        MoveFish c => DoMoveFish(c.Index),
+        StallPutFish c => DoStallPutFish(c.Index),
+        StallTakeFish c => DoStallTakeFish(c.Index),
         TapBite => DoTapBite(),
         HoldReel c => DoHoldReel(c.Held),
         StopFishing => DoStopFishing(),
@@ -165,7 +172,7 @@ public sealed partial class GameSession
         if (!Content.Items.TryGetValue(itemId, out var item) || item.Market <= 0) return CommandResult.Refused("That can't be sold at the market.");
 
         int existing = State.StallStacks.FindIndex(s => s.ItemId == itemId && s.Quality == quality);
-        if (existing < 0 && State.StallStacks.Count >= StallSpaces) return CommandResult.Refused("The stall is full. Take something off first.");
+        if (existing < 0 && StallSpacesUsed >= StallSpaces) return CommandResult.Refused("The stall is full. Take something off first.");
         if (!TakeAnywhere(itemId, quality, quantity)) return CommandResult.Refused("You don't have that many.");
 
         if (existing >= 0) State.StallStacks[existing] = State.StallStacks[existing] with { Quantity = State.StallStacks[existing].Quantity + quantity };
@@ -214,7 +221,8 @@ public sealed partial class GameSession
     {
         if (!State.Date.IsMarketDay) return CommandResult.Refused("The market only opens on Saturday and Sunday.");
         if (MarketOpenedToday) return CommandResult.Refused("You've already opened the stall today.");
-        if (State.StallStacks.Count == 0) return CommandResult.Refused("Put something on the stall first.");
+        var stallFish = State.Inventory.Fish.Where(f => f.Place == FishPlace.Stall).ToList();
+        if (State.StallStacks.Count == 0 && stallFish.Count == 0) return CommandResult.Refused("Put something on the stall first.");
 
         bool big = BigMarketToday;
         var input = new MarketInput(
@@ -228,7 +236,8 @@ public sealed partial class GameSession
             FarmhouseLevel: State.Level(Buildings.Farmhouse),
             CafeOpen: State.Level(Buildings.Cafe) >= 2,
             VisitorPercent: big ? 150 : 100,
-            CharmPerMille: Charm.MultiplierPerMille);
+            CharmPerMille: Charm.MultiplierPerMille,
+            Fish: stallFish.Select(f => f.Fish).ToList());
 
         var outcome = MarketSimulator.Run(input, Content, State.Rng.Get(RngStreams.Market));
 
@@ -247,8 +256,20 @@ public sealed partial class GameSession
             wentBack += unsold;
             ReturnToStore(stacks[i] with { Quantity = unsold });
         }
+        // Fish: the sold ones are gone, the rest go back to the shed (or the satchel). Never lost.
+        for (int j = 0; j < stallFish.Count; j++)
+        {
+            if (outcome.Lines[stacks.Count + j].Sold > 0)
+            {
+                FishInventory.Remove(State.Inventory, stallFish[j]);
+                continue;
+            }
+            wentBack++;
+            stallFish[j].Place = State.Inventory.Storage.Free > 0 ? FishPlace.Storage : State.Inventory.Satchel.Free > 0 ? FishPlace.Satchel : FishPlace.Stall;
+            FishInventory.Recount(State.Inventory);
+        }
 
-        string Name(string id) => Content.Item(id).Name;
+        string Name(string id) => MarketSimulator.IsFishId(id) ? Content.Fish.Find(id["fish:".Length..])!.Name : Content.Item(id).Name;
         var report = new MarketReport(
             MarketSimulator.PreferenceWords(outcome.Preference),
             MarketSimulator.PriceNote(State.StallPrice),
@@ -264,6 +285,7 @@ public sealed partial class GameSession
         Stats.Bump(State, Stats.MarketRuns);
         Stats.Bump(State, Stats.MarketRunsChapter);
         int distinct = stacks.Where((x, i) => outcome.Lines[i].Offered > 0).Select(x => x.ItemId).Distinct().Count();
+        distinct += stallFish.Select(f => f.Fish.SpeciesId).Distinct().Count();
         Stats.Max(State, Stats.MarketDistinct, distinct);
         Stats.Max(State, Stats.MarketDistinctChapter, distinct);
         Stats.Max(State, Stats.StallDistinct, distinct);
@@ -307,14 +329,15 @@ public sealed partial class GameSession
         }).ToList();
         // Today's crowd preference is read from a copy of the market stream: looking never uses up a roll.
         var preview = new Pcg32(State.Rng.Get(RngStreams.Market).State);
-        var preference = MarketSimulator.RollPreference(preview);
+        var preference = MarketSimulator.RollPreference(preview, Content.Market);
         int level = State.Level(Buildings.Stall);
         string upgrade = level >= 5
             ? $"Market hall · Lv {level}. The best stall there is."
             : $"Stall · Lv {level}. Next level: {MarketSimulator.StallSpaces(level + 1, Content) - StallSpaces} more space(s) or a bigger crowd";
         return new StallSnapshot(stacks, StallSpaces, (StallPrice)State.StallPrice, State.Date.IsMarketDay, MarketOpenedToday,
             State.Date.Weekday.ToString(), State.Forecast.Today.ToWords(),
-            MarketSimulator.PreferenceWords(preference), MarketSimulator.PriceNote(State.StallPrice), upgrade);
+            MarketSimulator.PreferenceWords(preference), MarketSimulator.PriceNote(State.StallPrice), upgrade,
+            SnapshotBuilder.FishRows(State, Content, Charm.MultiplierPerMille).Where(r => r.Where == FishWhere.Stall).ToList());
     }
 
     /// <summary>The store's shelves today: seeds in season, then goods.</summary>

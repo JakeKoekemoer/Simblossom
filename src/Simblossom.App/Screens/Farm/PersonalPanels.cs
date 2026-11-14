@@ -36,6 +36,34 @@ public static class ItemArt
         _ => "ui/icons/standard",
     };
 
+    /// <summary>A fish tile (SB-11): the fish in its own colours, its name and length; its price in words sits underneath.</summary>
+    public static Border FishTile(string id, FishRow fish, bool selected, Action onTap, double width = 76)
+    {
+        var name = Ui.Text(fish.Name, 9.5, Fonts.NunitoBold, Palette.MutedText);
+        name.HorizontalTextAlignment = TextAlignment.Center;
+        name.LineBreakMode = LineBreakMode.TailTruncation;
+        var length = Ui.Text($"{fish.LengthCm} cm", 12, Fonts.NunitoExtraBold);
+        length.HorizontalTextAlignment = TextAlignment.Center;
+        var art = new FishArtView(fish, 34) { HorizontalOptions = LayoutOptions.Center };
+
+        var tile = new Border
+        {
+            AutomationId = id,
+            WidthRequest = width,
+            HeightRequest = 86,
+            Margin = new Thickness(0, 0, 6, 6),
+            Padding = new Thickness(3, 4),
+            BackgroundColor = selected ? Palette.Butter : Palette.Page,
+            Stroke = new SolidColorBrush(selected ? Palette.Ink : Palette.OptionBorder),
+            StrokeThickness = selected ? 2 : 1.5,
+            StrokeShape = new RoundRectangle { CornerRadius = 12 },
+            Content = new VerticalStackLayout { Spacing = 0, Children = { new Grid { HeightRequest = 40, Children = { art } }, length, name } },
+        };
+        SemanticProperties.SetDescription(tile, fish.Words);
+        tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(onTap) });
+        return tile;
+    }
+
     /// <summary>A stack tile: the picture, the count, and the quality as an icon with its word underneath.</summary>
     public static Border StackTile(string id, StackSnapshot stack, bool selected, Action onTap, double width = 76)
     {
@@ -288,6 +316,31 @@ public sealed class SatchelPanel : GameScreen
                     if (captured.SellValue > 0)
                         _actions.Children.Add(Small(Ui.Button("satchel.tomarket", "To market", () => { Host.ClosePanel(); Host.Go("marketstall"); }, ButtonKind.Main)));
                 }
+                foreach (var fish in inv.FishList.Where(f => f.Where == FishWhere.Satchel))
+                {
+                    string key = $"fish.{fish.Index}";
+                    var captured = fish;
+                    if (inv.Satchel.Count == 0) _selectedTitle.Text = "Tap an item";
+                    _grid.Children.Add(ItemArt.FishTile($"satchel.fish.{fish.Index}", fish, _selected == key, () =>
+                    {
+                        _selected = key;
+                        Refresh();
+                        Host.Report();
+                    }));
+                    if (_selected != key) continue;
+
+                    _selectedTitle.Text = captured.Words;
+                    _selectedDetail.Text = $"A fish takes one space · about {captured.MarketPrice} coins at the market";
+                    _actions.Children.Add(Small(Ui.Button("satchel.fishstore", "Store", () =>
+                    {
+                        var result = session.Execute(new MoveFish(captured.Index));
+                        if (result.Reason is not null) Host.Toast(result.Reason);
+                        _selected = null;
+                        Refresh();
+                        Host.Report();
+                    })));
+                    _actions.Children.Add(Small(Ui.Button("satchel.fishsell", "Sell at the store", () => { Host.ClosePanel(); Host.Go("counter:sell"); }, ButtonKind.Main)));
+                }
                 break;
             }
             case "Seeds":
@@ -455,6 +508,8 @@ public sealed class StoragePanel : GameScreen
 
         Fill(_satchel, inv.Satchel, fromSatchel: true);
         Fill(_shed, inv.Storage, fromSatchel: false);
+        AddFish(_satchel, inv.FishList.Where(f => f.Where == FishWhere.Satchel));
+        AddFish(_shed, inv.FishList.Where(f => f.Where == FishWhere.Storage));
     }
 
     private static void SetBar(Grid host, double fraction)
@@ -473,6 +528,21 @@ public sealed class StoragePanel : GameScreen
             layout.Children.Add(ItemArt.StackTile($"storage.{side}.{stack.ItemId}.{stack.Quality}".ToLowerInvariant(), stack, false, () =>
             {
                 var result = Game.Session!.Execute(new MoveStack(fromSatchel, captured.ItemId, captured.Quality));
+                if (result.Reason is not null) Host.Toast(result.Reason);
+                Refresh();
+                Host.Report();
+            }, width: 72));
+        }
+    }
+
+    private void AddFish(FlexLayout layout, IEnumerable<FishRow> fish)
+    {
+        foreach (var f in fish)
+        {
+            var captured = f;
+            layout.Children.Add(ItemArt.FishTile($"storage.fish.{f.Index}", f, false, () =>
+            {
+                var result = Game.Session!.Execute(new MoveFish(captured.Index));
                 if (result.Reason is not null) Host.Toast(result.Reason);
                 Refresh();
                 Host.Report();

@@ -166,6 +166,20 @@ public static class TransactionService
         return new SaleOutcome(ActionResult.Done, coins, quantity);
     }
 
+    /// <summary>Sells one fish from the satchel at the store counter (SB-11). Weekdays only, like produce.</summary>
+    public static SaleOutcome SellFish(Wallet wallet, PlayerInventory inventory, Fishing.FishItem fish, GameDate date, GameContent content, int charmPerMille = 1000)
+    {
+        if (!date.IsStoreBuyingDay) return new SaleOutcome(ActionResult.Refused(WeekendSelling), 0, 0);
+        if (fish.Place != Fishing.FishPlace.Satchel) return new SaleOutcome(ActionResult.Refused("Bring the fish out of the shed first."), 0, 0);
+        var species = content.Fish.Find(fish.Fish.SpeciesId);
+        if (species is null) return new SaleOutcome(ActionResult.Refused(NotForSale), 0, 0);
+
+        int coins = Fishing.FishInventory.StorePrice(species, fish.Fish.LengthCm, charmPerMille);
+        Fishing.FishInventory.Remove(inventory, fish);
+        wallet.Coins += coins;
+        return new SaleOutcome(ActionResult.Done, coins, 1);
+    }
+
     /// <summary>Pays a fixed cost (an upgrade, land, a build). Refused with the missing amount when short.</summary>
     public static ActionResult Pay(Wallet wallet, int cost)
     {

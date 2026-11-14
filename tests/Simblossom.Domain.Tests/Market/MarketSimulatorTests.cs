@@ -175,12 +175,12 @@ public class MarketSimulatorTests
     }
 
     [Fact]
-    public void AllFourPreferences_Happen()
+    public void AllFivePreferences_Happen() // SB-11: Fish joined the four crowds
     {
         var seen = new HashSet<MarketCategory>();
-        for (ulong seed = 0; seed < 100; seed++) seen.Add(MarketSimulator.RollPreference(Pcg32.Seeded(seed, 1)));
+        for (ulong seed = 0; seed < 200; seed++) seen.Add(MarketSimulator.RollPreference(Pcg32.Seeded(seed, 1), Content.Market));
 
-        Assert.Equal(4, seen.Count);
+        Assert.Equal(5, seen.Count);
         Assert.DoesNotContain(MarketCategory.None, seen);
     }
 

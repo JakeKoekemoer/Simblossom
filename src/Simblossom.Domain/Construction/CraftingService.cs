@@ -1,6 +1,7 @@
 using Simblossom.Domain.Content;
 using Simblossom.Domain.Economy;
 using Simblossom.Domain.Farming;
+using Simblossom.Domain.Fishing;
 using Simblossom.Domain.Inventory;
 using Simblossom.Domain.State;
 
@@ -86,7 +87,9 @@ public static class CraftingService
         if (recipe.Nights > 0 && JobsAt(state, content, recipe.Place) >= Capacity(state, recipe.Place))
             return "That's all the work there's room for at once. Try again tomorrow.";
 
-        var missing = Missing(state, recipe);
+        var missing = Missing(state, recipe, content);
+        if (missing.Any(m => m.Item == FishInventory.AnyFish) && FishInventory.TooFine(state.Inventory, content) > 0 && FishInventory.Smokable(state.Inventory, content).Count == 0)
+            return FishInventory.TooFineToSmoke;
         if (missing.Count > 0) return ConstructionService.MissingWords(missing, content);
 
         if (recipe.Item is not null && recipe.Nights == 0 && state.Inventory.Satchel.Free + state.Inventory.Storage.Free < recipe.Quantity)
@@ -94,13 +97,13 @@ public static class CraftingService
         return null;
     }
 
-    public static IReadOnlyList<Shortfall> Missing(GameState state, RecipeDef recipe)
+    public static IReadOnlyList<Shortfall> Missing(GameState state, RecipeDef recipe, GameContent content)
     {
         var list = new List<Shortfall>();
         if (state.Wallet.Coins < recipe.Coins) list.Add(new Shortfall(Shortfall.Coins, recipe.Coins - state.Wallet.Coins));
         foreach (var (item, need) in recipe.Needs.OrderBy(p => p.Key, StringComparer.Ordinal))
         {
-            int have = state.Inventory.CountEverywhere(item);
+            int have = item == FishInventory.AnyFish ? FishInventory.Smokable(state.Inventory, content).Count : state.Inventory.CountEverywhere(item);
             if (have < need) list.Add(new Shortfall(item, need - have));
         }
         return list;
@@ -113,7 +116,15 @@ public static class CraftingService
 
         state.Wallet.Coins -= recipe.Coins;
         var taken = new List<ItemStack>();
-        foreach (var (item, need) in recipe.Needs) taken.AddRange(InventoryService.Take(state.Inventory, item, need)!);
+        foreach (var (item, need) in recipe.Needs)
+        {
+            if (item == FishInventory.AnyFish)
+            {
+                foreach (var fish in FishInventory.Smokable(state.Inventory, content).Take(need)) FishInventory.Remove(state.Inventory, fish);
+                continue;
+            }
+            taken.AddRange(InventoryService.Take(state.Inventory, item, need)!);
+        }
 
         // Standard, unless every single ingredient was Exceptional.
         var quality = taken.Count > 0 && taken.All(s => s.Quality == Quality.Exceptional) ? Quality.Exceptional : Quality.Standard;

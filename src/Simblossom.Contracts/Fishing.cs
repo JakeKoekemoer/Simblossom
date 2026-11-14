@@ -52,3 +52,36 @@ public sealed record BiteMissed : IGameEvent;
 
 /// <summary>The line was reeled in quietly before a bite.</summary>
 public sealed record FishingStopped : IGameEvent;
+
+// SB-11: fish as items. An index is a position in the snapshot's fish list.
+
+/// <summary>Keeps the fish just landed in the satchel (refused with the reason, and the fish swims off, when the satchel is full).</summary>
+public sealed record KeepCatch : ICommand;
+
+/// <summary>Lets the fish just landed go.</summary>
+public sealed record ReleaseCatch : ICommand;
+
+/// <summary>Sells one fish from the satchel at the store counter (weekdays).</summary>
+public sealed record SellFish(int Index) : ICommand;
+
+/// <summary>Satchel to shed, or shed to satchel.</summary>
+public sealed record MoveFish(int Index) : ICommand;
+
+/// <summary>Puts a fish on the market stall (one space) and takes it off again.</summary>
+public sealed record StallPutFish(int Index) : ICommand;
+public sealed record StallTakeFish(int Index) : ICommand;
+
+public enum FishWhere
+{
+    Satchel,
+    Storage,
+    Stall,
+}
+
+/// <summary>A fish the player owns, for slots, the store counter and the stall: species, length, colour (HSL), pattern, and what it fetches.</summary>
+public sealed record FishRow(
+    int Index, string SpeciesId, string Name, int LengthCm, int Hue, int Saturation, int Lightness, int PatternSeed, FishWhere Where,
+    int StorePrice, int MarketPrice, string Words, bool FixedColours, string Shape);
+
+public sealed record FishKept(string SpeciesId, int LengthCm) : IGameEvent;
+public sealed record FishReleased(string SpeciesId, bool SatchelWasFull) : IGameEvent;

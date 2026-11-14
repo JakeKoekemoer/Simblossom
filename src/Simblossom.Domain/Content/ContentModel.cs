@@ -18,6 +18,7 @@ public enum MarketCategory
     Fruit,
     Flowers,
     Preserves,
+    Fish,
 }
 
 public enum ItemKind
@@ -192,7 +193,8 @@ public sealed record MarketRules(
     int BusLevel3BothDays,
     int BusLevel4Sunday,
     int BusLevel5BothDays,
-    IReadOnlyList<int> StallSpaces);
+    IReadOnlyList<int> StallSpaces,
+    IReadOnlyDictionary<MarketCategory, int> PreferenceWeights);
 
 /// <summary>Friendship numbers (content/residents.json "friendship", Appendix B20).</summary>
 public sealed record FriendshipRules(int PointsPerHeart, int MaxPoints, int Chat, int LikedGift, int OtherGift, int Delivery, int BirthdayGiftMultiplier);

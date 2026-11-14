@@ -18,6 +18,7 @@
 
     { "id": "jam_strawberry", "name": "Strawberry jam",  "kind": "Crafted",  "wholesale": 90,  "market": 110, "category": "Preserves" },
     { "id": "jam_blueberry",  "name": "Blueberry jam",   "kind": "Crafted",  "wholesale": 90,  "market": 110, "category": "Preserves" },
+    { "id": "smoked_fish",   "name": "Smoked fish",     "kind": "Crafted",  "wholesale": 60,  "market": 72,  "category": "Preserves" },
     { "id": "pickles",        "name": "Pickles",         "kind": "Crafted",  "wholesale": 55,  "market": 66,  "category": "Preserves" },
     { "id": "flower_bundle",  "name": "Flower bundle",   "kind": "Crafted",  "wholesale": 130, "market": 160, "category": "Flowers" },
     { "id": "flour",          "name": "Flour",           "kind": "Crafted",  "wholesale": 40,  "market": 48,  "category": "Preserves" },

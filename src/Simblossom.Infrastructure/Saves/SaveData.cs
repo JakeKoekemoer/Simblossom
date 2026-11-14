@@ -122,6 +122,18 @@ public sealed class ToolsData
     public string? SelectedSeed { get; set; }
 }
 
+/// <summary>One caught fish (SB-11): species, length in cm, colour as HSL, pattern seed, and where it is (Satchel, Storage or Stall).</summary>
+public sealed class FishData
+{
+    public string Species { get; set; } = "";
+    public int LengthCm { get; set; }
+    public int H { get; set; }
+    public int S { get; set; }
+    public int L { get; set; }
+    public int PatternSeed { get; set; }
+    public string Place { get; set; } = "Satchel";
+}
+
 public sealed class InventoryData
 {
     public List<StackData> Satchel { get; set; } = [];
@@ -130,6 +142,8 @@ public sealed class InventoryData
     public int StorageCapacity { get; set; }
     public Dictionary<string, int> Seeds { get; set; } = [];
     public ToolsData Tools { get; set; } = new();
+    /// <summary>Optional: saves from before fishing have none.</summary>
+    public List<FishData> Fish { get; set; } = [];
 }
 
 public sealed class EconomyData

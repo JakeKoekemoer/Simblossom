@@ -158,7 +158,7 @@ public static class ContentValidator
             if (r.Nights < 0 || r.Coins < 0) errors.Add($"{where}: nights and coins cannot be negative.");
             foreach (var (item, n) in r.Needs)
             {
-                if (!content.Items.ContainsKey(item)) errors.Add($"{where}: ingredient '{item}' is not an item.");
+                if (item != Fishing.FishInventory.AnyFish && !content.Items.ContainsKey(item)) errors.Add($"{where}: ingredient '{item}' is not an item.");
                 if (n <= 0) errors.Add($"{where}: ingredient '{item}' needs a quantity above 0.");
             }
             if ((r.Item is null) == (r.Effect is null)) errors.Add($"{where}: it needs exactly one of item or effect.");
@@ -329,6 +329,10 @@ public static class ContentValidator
         if (m.PurchaseChancePerMille is < 0 or > 1000) errors.Add($"{file}: market.purchaseChancePerMille must be 0 to 1000 (is {m.PurchaseChancePerMille}).");
         if (!(m.LowPriceFactor > m.FairPriceFactor && m.FairPriceFactor > m.HighPriceFactor)) errors.Add($"{file}: market price factors must fall: low > fair > high (cheaper sells better).");
         if (m.StallSpaces.Count != 5) errors.Add($"{file}: market.stallSpaces needs one entry for each of the 5 stall levels (found {m.StallSpaces.Count}).");
+        var weights = m.PreferenceWeights;
+        foreach (var category in new[] { MarketCategory.Vegetables, MarketCategory.Fruit, MarketCategory.Flowers, MarketCategory.Preserves, MarketCategory.Fish })
+            if (!weights.ContainsKey(category)) errors.Add($"{file}: market.preferenceWeights has no entry for {category}.");
+        if (weights.Values.Any(w => w < 0) || weights.Values.Sum() != 100) errors.Add($"{file}: market.preferenceWeights must be zero or more and add up to 100.");
         for (int i = 0; i < m.StallSpaces.Count; i++)
         {
             if (m.StallSpaces[i] < 1 || (i > 0 && m.StallSpaces[i] < m.StallSpaces[i - 1])) errors.Add($"{file}: market.stallSpaces must be positive and never shrink with a higher level.");

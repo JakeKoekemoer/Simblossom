@@ -1,3 +1,4 @@
+using Simblossom.Domain.Fishing;
 using Simblossom.Contracts;
 using Simblossom.Domain.Construction;
 using Simblossom.Domain.State;
@@ -42,7 +43,9 @@ public sealed partial class GameSession
         foreach (var r in CraftingService.For(Content, place))
         {
             var needs = r.Needs.OrderBy(p => p.Key, StringComparer.Ordinal)
-                .Select(p => new MaterialNeed(p.Key, Content.Item(p.Key).Name, p.Value, State.Inventory.CountEverywhere(p.Key))).ToList();
+                .Select(p => p.Key == FishInventory.AnyFish
+                    ? new MaterialNeed(p.Key, "Fish (Common to Rare)", p.Value, FishInventory.Smokable(State.Inventory, Content).Count)
+                    : new MaterialNeed(p.Key, Content.Item(p.Key).Name, p.Value, State.Inventory.CountEverywhere(p.Key))).ToList();
             string? blocker = CraftingService.Blocker(State, Content, r, Chapter);
             string time = r.Nights == 0 ? "Made now" : r.Nights == 1 ? "Ready next morning" : $"Ready in {r.Nights} days";
             rows.Add(new RecipeRow(r.Id, r.Name, r.Text, needs, r.Coins, r.Nights, time, blocker, blocker is null, r.Item));

@@ -77,7 +77,11 @@ public sealed record StallSnapshot(
     string WeatherWords,
     string PreferenceWords,
     string PriceNote,
-    string UpgradeNote);
+    string UpgradeNote,
+    IReadOnlyList<FishRow>? Fish = null)
+{
+    public IReadOnlyList<FishRow> FishList => Fish ?? [];
+}
 
 /// <summary>One thing on the store's shelves.</summary>
 public sealed record ShelfItem(string Id, string Name, bool IsSeed, int Price, string Note);

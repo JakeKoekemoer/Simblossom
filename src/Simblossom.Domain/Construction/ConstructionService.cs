@@ -43,7 +43,7 @@ public static class ConstructionService
     {
         var parts = missing.Select(m => m.Item == Shortfall.Coins
             ? $"{m.Missing} more coins"
-            : $"{m.Missing} more {content.Item(m.Item).Name.ToLowerInvariant()}").ToList();
+            : $"{m.Missing} more {(m.Item == Fishing.FishInventory.AnyFish ? "fish" : content.Item(m.Item).Name.ToLowerInvariant())}").ToList();
         return parts.Count switch
         {
             0 => "",

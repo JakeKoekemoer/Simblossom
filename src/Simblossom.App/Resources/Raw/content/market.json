@@ -32,6 +32,7 @@
     "busLevel3BothDays": 4,
     "busLevel4Sunday": 6,
     "busLevel5BothDays": 6,
-    "stallSpaces": [4, 6, 8, 8, 10]
+    "stallSpaces": [4, 6, 8, 8, 10],
+    "preferenceWeights": { "Vegetables": 30, "Fruit": 25, "Flowers": 15, "Preserves": 15, "Fish": 15 }
   }
 }

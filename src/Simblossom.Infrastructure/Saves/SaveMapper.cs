@@ -52,6 +52,11 @@ public static class SaveMapper
                 Storage = s.Inventory.Storage.Stacks.Select(ToStack).ToList(),
                 StorageCapacity = s.Inventory.Storage.Capacity,
                 Seeds = Sorted(s.Inventory.Seeds),
+                Fish = s.Inventory.Fish.Select(f => new FishData
+                {
+                    Species = f.Fish.SpeciesId, LengthCm = f.Fish.LengthCm, H = f.Fish.Colour.H, S = f.Fish.Colour.S, L = f.Fish.Colour.L,
+                    PatternSeed = f.Fish.PatternSeed, Place = f.Place.ToString(),
+                }).ToList(),
                 Tools = new ToolsData
                 {
                     Can = s.Tools.CanLevel, Hoe = s.Tools.HoeLevel, Basket = s.Tools.BasketLevel, Satchel = s.Tools.SatchelLevel, Rod = s.Tools.RodLevel,
@@ -160,6 +165,15 @@ public static class SaveMapper
             if (!content.Crops.ContainsKey(cropId)) throw new SaveFormatException($"The save has seeds for an unknown crop '{cropId}'.");
             if (count > 0) state.Inventory.Seeds[cropId] = count;
         }
+
+        foreach (var f in inventory.Fish)
+        {
+            var species = content.Fish.Find(f.Species);
+            if (species is null || !Enum.TryParse<Domain.Fishing.FishPlace>(f.Place, out var place)) continue;
+            var colour = new Domain.Fishing.FishColour(Math.Clamp(f.H, 0, 359), Math.Clamp(f.S, 0, 100), Math.Clamp(f.L, 0, 100));
+            state.Inventory.Fish.Add(new Domain.Fishing.FishItem(new Domain.Fishing.FishInstance(species.Id, Math.Clamp(f.LengthCm, species.MinCm, species.MaxCm), colour, Math.Clamp(f.PatternSeed, 0, 255), 0), place));
+        }
+        Domain.Fishing.FishInventory.Recount(state.Inventory);
 
         state.Tools.CanLevel = inventory.Tools.Can;
         state.Tools.HoeLevel = inventory.Tools.Hoe;
