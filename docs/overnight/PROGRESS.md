@@ -195,7 +195,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.4c | Bench: musical chimes (SB-26) | done | 05420be | 1684 | ChimeScale, echo, TapChime, bell-flower art (3 frames), note glyph; emulator look in 14.4f |
 | 14.4d | Bench: small visitors (SB-28) | done | 576028f | 1711 | VisitorRoller, almanac note, VisitorMotion, 8 SVGs, Journal Visitors tab, Debug visitor command; emulator look in 14.4f |
 | 14.4e | Bench: rested buff (SB-29) | done | 357e3fd | 1731 | RestedCharges, StaminaPresenter, save, grant at 10 s; emulator look in 14.4f |
-| 14.4f | Bench: audio, parity, sweep, docs (SB-30) | done | (this commit) | 1753 | cues, garden and village benches, rows D3.52-71 (13 tapped, 7 covered), P14-bench 45/45, P5 50/50, docs |
+| 14.4f | Bench: audio, parity, sweep, docs (SB-30) | done | fb00f89 | 1753 | cues, garden and village benches, rows D3.52-71 (13 tapped, 7 covered), P14-bench 45/45, P5 50/50, docs |
 
 ## Unfinished
 _None yet._
