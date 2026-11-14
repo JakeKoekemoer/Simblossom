@@ -77,6 +77,7 @@ public sealed partial class FarmScreen
             {
                 bool busy = _effects.Advance(dt);
                 UpdateFishing();
+                UpdateBenchThought();
                 return busy;
             };
             Canvas.CameraChanged += PositionTags;

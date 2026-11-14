@@ -1,5 +1,8 @@
 {
   "_comment": "SB-24 bench moments. Every number of the bench scene lives here (camera, fades, thoughts, chimes, visitors, the rested buff).",
   "camera": { "zoom": 0.8, "easeSeconds": 0.6 },
-  "hudFadeSeconds": 0.15
+  "hudFadeSeconds": 0.15,
+  "thoughtDelaySeconds": 2,
+  "thoughtShowSeconds": 6,
+  "thoughtsRemembered": 5
 }

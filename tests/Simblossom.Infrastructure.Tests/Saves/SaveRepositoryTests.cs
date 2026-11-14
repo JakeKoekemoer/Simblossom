@@ -193,7 +193,7 @@ public class SaveRoundTripTests
         Assert.Equal(1, root["schemaVersion"]!.GetValue<int>());
         foreach (string part in new[] { "seed", "rngStates", "calendar", "player", "farm", "inventory", "economy", "village", "story", "residents", "settings" })
             Assert.True(root.ContainsKey(part), part);
-        Assert.Equal(6, root["rngStates"]!.AsObject().Count); // weather, yield, market, events, orders and (SB-8) fishing
+        Assert.Equal(7, root["rngStates"]!.AsObject().Count); // weather, yield, market, events, orders (SB-8) fishing and (SB-27) bench
         Assert.Equal(System.Text.Json.JsonValueKind.Number, root["economy"]!["coins"]!.GetValueKind()); // currency is a whole number
         Assert.DoesNotContain(".", root["economy"]!["coins"]!.ToJsonString());
     }

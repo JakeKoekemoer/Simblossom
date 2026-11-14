@@ -50,6 +50,8 @@ public static class ContentLoader
         var fish = Read(source, "fish.json", ContentJson.Default.FishRules, problems);
         var decor = Read(source, "decorations.json", ContentJson.Default.DecorationsFile, problems);
         var bench = Read(source, "bench.json", ContentJson.Default.BenchRules, problems);
+        var thoughts = Read(source, "story/bench-thoughts.json", ContentJson.Default.ThoughtsFile, problems);
+        Require(thoughts?.Thoughts, "story/bench-thoughts.json", "thoughts", problems);
 
         Require(fish?.TierWeights, "fish.json", "tierWeights", problems);
         Require(fish?.Shapes, "fish.json", "shapes", problems);
@@ -121,6 +123,7 @@ public static class ContentLoader
             Charm = charm!,
             Fish = fish!,
             Bench = bench!,
+            Thoughts = thoughts!.Thoughts!,
             Decor = new Domain.Charm.DecorRules(ToMap(decor!.Decorations ?? [], d => d.Id, "decorations.json", "decoration", problems)),
             Clutter = new Domain.Charm.ClutterRules(clutter!.Kinds ?? new Dictionary<string, Domain.Charm.ClutterKindDef>()),
         };
@@ -258,6 +261,7 @@ public sealed record TutorialFileDef(IReadOnlyList<Domain.Tips.TutorialStepDef>?
 [JsonSerializable(typeof(Domain.Charm.CharmRules))]
 [JsonSerializable(typeof(Domain.Fishing.FishRules))]
 [JsonSerializable(typeof(Domain.Bench.BenchRules))]
+[JsonSerializable(typeof(Domain.Bench.ThoughtsFile))]
 [JsonSerializable(typeof(ClutterFile))]
 [JsonSerializable(typeof(Domain.Charm.DecorationsFile))]
 internal sealed partial class ContentJson : JsonSerializerContext;

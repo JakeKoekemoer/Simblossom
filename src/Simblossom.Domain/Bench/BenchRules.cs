@@ -11,5 +11,10 @@ public sealed record BenchRules
     /// <summary>The HUD fades out over this long when the farmer sits (instant with Reduced effects).</summary>
     public float HudFadeSeconds { get; init; } = 0.15f;
 
+    /// <summary>SB-27: a thought appears this long after sitting, stays this long, and never repeats any of the last few shown.</summary>
+    public float ThoughtDelaySeconds { get; init; } = 2f;
+    public float ThoughtShowSeconds { get; init; } = 6f;
+    public int ThoughtsRemembered { get; init; } = 5;
+
     public static BenchRules Empty { get; } = new();
 }

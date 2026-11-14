@@ -12,9 +12,9 @@ public sealed class WalkingFarm
 {
     public static readonly FarmLayout Layout = FarmLayoutLoader.Load(DirectoryContentSource.ForRepo());
 
-    public WalkingFarm(bool allFields = false)
+    public WalkingFarm(bool allFields = false, ulong seed = 2026)
     {
-        Farm = new Farm();
+        Farm = new Farm(seed);
         if (allFields)
         {
             // Every lot turned into its field, as if farm land had been built on each.

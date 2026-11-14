@@ -190,8 +190,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.3f | Fishing: legendary, Catch card, almanac (SB-13) | done | a437431 | 1605 | records, odds and pity, Catch card, Pond tab, village news and print (emulator look in 14.3h) |
 | 14.3g | Fishing: rod upgrades (SB-14) | done | 80c9c55 | 1615 | rod2 and rod3 workshop recipes (workshop.recipe.rod2 and rod3 rows in 14.3h) |
 | 14.3h | Fishing: audio, sweep, docs (SB-15) | done | f84bd7c | 1629 | audio, rows D3.36-51, P14-fishing 30/30, sweep 5/5, perf re-run noted, docs |
-| 14.4a | Bench: sitting view (SB-25) | | | | |
-| 14.4b | Bench: farmer thoughts (SB-27) | | | | |
+| 14.4a | Bench: sitting view (SB-25) | done | 40d9a8d | 1638 | HUD fade, camera ease to look-at, rest bar, Get up, vignette; a full bar no longer stands up; emulator look in 14.4f |
+| 14.4b | Bench: farmer thoughts (SB-27) | done | (next commit) | 1722 | 93 lines in bench-thoughts.json, ThoughtSelector, validator, thought card; emulator look in 14.4f |
 | 14.4c | Bench: musical chimes (SB-26) | | | | |
 | 14.4d | Bench: small visitors (SB-28) | | | | |
 | 14.4e | Bench: rested buff (SB-29) | | | | |

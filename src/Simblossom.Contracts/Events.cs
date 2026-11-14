@@ -19,6 +19,9 @@ public sealed record WalkStarted(TargetId Target) : IGameEvent;
 public sealed record Arrived(TargetId Target) : IGameEvent;
 public sealed record SatDown : IGameEvent;
 public sealed record StoodUp : IGameEvent;
+
+/// <summary>SB-27: the farmer's thought on the bench (the App shows it as an italic card).</summary>
+public sealed record ThoughtShown(string Id, string Text) : IGameEvent;
 public sealed record ErrorEvent(string Text) : IGameEvent;
 public sealed record FenceUpgraded(string FieldId, int Level) : IGameEvent;
 

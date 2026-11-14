@@ -175,7 +175,8 @@ public class RngStreamsTests
     {
         var streams = RngStreams.FromSeed(1);
 
-        Assert.Equal(["events", "fishing", "market", "orders", "weather", "yield"], streams.Export().Keys.Order(StringComparer.Ordinal));
+        // SB-27 added the "bench" stream (thoughts and visitors), so sitting never shifts the other rolls.
+        Assert.Equal(["bench", "events", "fishing", "market", "orders", "weather", "yield"], streams.Export().Keys.Order(StringComparer.Ordinal));
     }
 
     [Fact]

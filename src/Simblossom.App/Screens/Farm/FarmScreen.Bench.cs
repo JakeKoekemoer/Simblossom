@@ -8,6 +8,9 @@ public sealed partial class FarmScreen
 {
     private UiButton _benchGetUp = null!;
     private bool _benchHudOn;
+    private Border _thoughtCard = null!;
+    private Label _thoughtLabel = null!;
+    private string? _thoughtShown;
     private readonly List<View> _benchHidden = [];
 
     /// <summary>What stays on screen while the farmer sits.</summary>
@@ -25,6 +28,47 @@ public sealed partial class FarmScreen
         _benchGetUp = Ui.Button("farm.bench.getup", "Get up", () => Do(new StandUp()), ButtonKind.Option);
         _benchGetUp.IsVisible = false;
         Place(_benchGetUp, 392, 352, 132);
+
+        // SB-27: the farmer's thought, an italic card above the farmer (DES farmer-thought style, Fraunces Italic 500).
+        _thoughtLabel = Ui.Text("", 14, Fonts.FrauncesItalic);
+        _thoughtLabel.HorizontalTextAlignment = TextAlignment.Center;
+        _thoughtCard = Ui.Panel("farm.bench.thought", _thoughtLabel, radius: 18, padding: new Thickness(14, 8));
+        _thoughtCard.IsVisible = false;
+        _thoughtCard.InputTransparent = true;
+        Place(_thoughtCard, 300, 150, 320);
+    }
+
+    /// <summary>Every frame while sitting: shows the thought the engine has chosen, above the farmer, and hides it when its time is up.</summary>
+    private void UpdateBenchThought()
+    {
+        string? text = _session?.Bench?.ThoughtText;
+        if (text is null)
+        {
+            if (_thoughtCard.IsVisible) _thoughtCard.IsVisible = false;
+            _thoughtShown = null;
+            return;
+        }
+        if (text != _thoughtShown)
+        {
+            _thoughtShown = text;
+            _thoughtLabel.Text = text;
+            _thoughtCard.IsVisible = true;
+            if (!_effects.Reduced)
+            {
+                _thoughtCard.Opacity = 0;
+                _thoughtCard.Animate("thoughtfade", d => _thoughtCard.Opacity = d, 0, 1, 16, 300, Easing.Linear);
+            }
+            else _thoughtCard.Opacity = 1;
+        }
+
+        // Above the farmer: canvas dp to the HUD's design units.
+        if (_hud.Scale <= 0 || Width <= 0) return;
+        var screen = Canvas.Camera.WorldToScreen(new global::System.Numerics.Vector2(_session!.Farmer.X, _session.Farmer.Y - 90));
+        double x = (screen.X - Width / 2) / _hud.Scale + DesignWidth / 2 - 160;
+        double y = (screen.Y - Height / 2) / _hud.Scale + DesignHeight / 2 - 40;
+        x = Math.Clamp(x, 10, DesignWidth - 330);
+        y = Math.Clamp(y, 100, DesignHeight - 120);
+        AbsoluteLayout.SetLayoutBounds(_thoughtCard, new Rect(x, y, 320, AbsoluteLayout.AutoSize));
     }
 
     /// <summary>Called from RefreshHud: fades the HUD out or back in when the farmer sits down or stands up.</summary>

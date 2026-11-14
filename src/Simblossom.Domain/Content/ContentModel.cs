@@ -290,6 +290,8 @@ public sealed record GameContent
     public Domain.Fishing.FishRules Fish { get; init; } = Domain.Fishing.FishRules.Empty;
     /// <summary>The bench scene: camera, thoughts, chimes, visitors, the rested buff (content/bench.json).</summary>
     public Domain.Bench.BenchRules Bench { get; init; } = Domain.Bench.BenchRules.Empty;
+    /// <summary>What the farmer thinks while sitting (content/story/bench-thoughts.json).</summary>
+    public IReadOnlyList<Domain.Bench.ThoughtDef> Thoughts { get; init; } = [];
     /// <summary>The tutorial cards and How to play topics (content/tips.json).</summary>
     public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
     /// <summary>The guided walkthrough for a new farm (content/tutorial.json).</summary>
