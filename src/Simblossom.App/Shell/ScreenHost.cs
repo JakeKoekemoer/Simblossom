@@ -2,6 +2,7 @@ using Simblossom.App.Controls;
 using Simblossom.App.Debugging;
 using Simblossom.App.Screens.Farm;
 using Simblossom.App.Services;
+using Simblossom.Rendering;
 
 namespace Simblossom.App.Shell;
 
@@ -48,11 +49,39 @@ public abstract class GameScreen : Grid
         Children.Add(Surface);
         SizeChanged += (_, _) =>
         {
-            if (Width > 0 && Height > 0) Surface.Scale = Math.Min(Width / DesignWidth, Height / DesignHeight);
+            if (Width <= 0 || Height <= 0) return;
+
+            // A screen that has a portrait layout turns the design on its side when the phone is held upright (13 Nov).
+            bool portrait = SupportsPortrait && OrientationPolicy.IsPortrait((float)Width, (float)Height);
+            if (portrait != Portrait)
+            {
+                Portrait = portrait;
+                var (w, h) = OrientationPolicy.DesignSize(portrait);
+                Surface.WidthRequest = w;
+                Surface.HeightRequest = h;
+                ApplyLayout(portrait);
+            }
+            var (designW, designH) = OrientationPolicy.DesignSize(Portrait);
+            Surface.Scale = Math.Min(Width / designW, Height / designH);
         };
     }
 
     public string ScreenId { get; }
+
+    /// <summary>True while this screen is laid out upright (412 by 915). Only a screen that <see cref="SupportsPortrait"/> ever is.</summary>
+    protected bool Portrait { get; private set; }
+
+    /// <summary>The front-end screens (title, New farm, How to play and the panels on the title) have an upright layout; the game never does.</summary>
+    protected virtual bool SupportsPortrait => false;
+
+    /// <summary>Moves the screen's views to their upright or landscape places. The constructor lays out landscape; this is called on every turn.</summary>
+    protected virtual void ApplyLayout(bool portrait)
+    {
+    }
+
+    /// <summary>Gives an already placed view new bounds on the design surface (or on a layout inside it).</summary>
+    protected static void Move(View view, double x, double y, double width = -1, double height = -1) =>
+        AbsoluteLayout.SetLayoutBounds(view, new Rect(x, y, width < 0 ? AbsoluteLayout.AutoSize : width, height < 0 ? AbsoluteLayout.AutoSize : height));
 
     public bool IsPanel { get; }
 
@@ -160,6 +189,12 @@ public sealed class ScreenHost : Grid
         _toast.IsVisible = false;
         _toast.InputTransparent = true;
         Children.Add(_toast);
+        // Held upright the screen is narrower than a toast: keep the words inside it.
+        SizeChanged += (_, _) =>
+        {
+            _toastLabel.MaximumWidthRequest = Math.Clamp(Width - 90, 180, 520);
+            ReportView(); // the phone turned: the probe's view size (and so every tap the checks make) follows it
+        };
 
         farm.IsVisible = false;
         farm.NavigateHandles = Knows;
@@ -507,13 +542,58 @@ public sealed class ScreenHost : Grid
         _ = view.FadeToAsync(1, 150);
     }
 
+    private bool? _portraitAllowed;
+
+    /// <summary>Debug only (the emulator checks are written for landscape): keeps the app landscape even where it could turn upright.</summary>
+    public bool ForceLandscape
+    {
+        get => _forceLandscape;
+        set
+        {
+            _forceLandscape = value;
+            _portraitAllowed = null;
+            UpdateOrientation();
+        }
+    }
+
+    private bool _forceLandscape;
+
+    /// <summary>
+    /// The phone follows how it is held on the front-end screens and is landscape everywhere else (<see cref="OrientationPolicy"/>).
+    /// When a farm opens while the phone is upright, the screen turns to landscape and a toast says to turn the phone.
+    /// </summary>
+    private void UpdateOrientation()
+    {
+        bool allow = !_forceLandscape && OrientationPolicy.AllowsPortrait(CurrentScreen, _panels.Select(p => p.ScreenId), Game.Session is not null);
+        if (_portraitAllowed == allow) return;
+        bool wasAllowed = _portraitAllowed == true;
+        _portraitAllowed = allow;
+        UiProbe.Note($"orientation portraitAllowed={allow}");
+        DeviceOrientation.Allow(allow);
+
+        if (wasAllowed && !allow && OrientationPolicy.IsPortrait((float)Width, (float)Height))
+            Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(700), () => Toast("The game is played sideways: turn your phone to landscape."));
+    }
+
+    /// <summary>
+    /// Tells the UI probe the size of the view in device pixels (the units of the probe's controls), so the checks can tell upright from
+    /// landscape, tap inside the screen and see that every control is inside it.
+    /// </summary>
+    public void ReportView()
+    {
+        double density = DeviceDisplay.MainDisplayInfo.Density;
+        UiProbe.Note($"view w={Math.Round(Width * density)} h={Math.Round(Height * density)} portrait={OrientationPolicy.IsPortrait((float)Width, (float)Height)}");
+    }
+
     /// <summary>Tells the UI probe what is on screen, once the layout has settled.</summary>
     public void Report()
     {
+        UpdateOrientation();
         UpdateAudio();
         RefreshCoach();
         Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(350), () =>
         {
+            ReportView();
             string[] panels = _panels.Select(p => p.ScreenId).ToArray();
             if (CurrentScreen == Farm && panels.Length == 0)
             {

@@ -6,7 +6,8 @@ using Android.Views;
 namespace Simblossom.App;
 
 /// <summary>
-/// The one activity. Landscape only. The fixed <c>Name</c> lets adb start it:
+/// The one activity. It starts on the title screen, which follows how the phone is held; the app then asks for landscape the moment
+/// a farm opens and for free rotation again when it closes (<c>DeviceOrientation</c>). The fixed <c>Name</c> lets adb start it:
 /// <c>am start -n com.koekemoer.simblossom/.MainActivity</c>.
 /// </summary>
 [Activity(
@@ -14,7 +15,7 @@ namespace Simblossom.App;
     Theme = "@style/Maui.SplashTheme",
     MainLauncher = true,
     LaunchMode = LaunchMode.SingleTop,
-    ScreenOrientation = ScreenOrientation.SensorLandscape,
+    ScreenOrientation = ScreenOrientation.FullSensor,
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode |
                            ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density |
                            ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden)]
