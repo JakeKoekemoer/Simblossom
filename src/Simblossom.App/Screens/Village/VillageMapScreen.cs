@@ -88,6 +88,138 @@ public sealed class VillageMapScreen : GameScreen
         _card = Ui.Panel("map.card", _cardBody, padding: new Thickness(16, 12));
         _card.IsVisible = false;
         Place(_card, 600, 60, 290, 300);
+
+        BuildBench();
+    }
+
+    // ---- the market square bench (SB-30) ----
+
+    /// <summary>Where the bench stands on the map, in map units (beside the market square).</summary>
+    private const double BenchX = 540, BenchY = 322;
+
+    private Border _benchTag = null!, _benchBar = null!, _thoughtCard = null!;
+    private UiButton _benchGetUp = null!;
+    private Label _benchRestLabel = null!, _thoughtLabel = null!;
+    private Grid _benchBarHost = null!;
+    private Border _robin = null!;
+    private AssetIcon _robinIcon = null!;
+    private IDispatcherTimer? _benchTimer;
+    private DateTime _benchLast;
+
+    private void BuildBench()
+    {
+        _benchTag = Ui.Pill("village.bench", Row(6, new AssetIcon("props/bench", 22), Ui.Text("Bench", 12, Fonts.NunitoExtraBold)), onTap: SitOnBench, height: 30);
+        SemanticProperties.SetDescription(_benchTag, "Bench in the market square. Sit and rest.");
+        Place(_benchTag, BenchX - 38, BenchY - 15);
+
+        _benchRestLabel = Ui.Text("Resting", 11.5, Fonts.NunitoBold);
+        _benchBarHost = new Grid { VerticalOptions = LayoutOptions.Center };
+        _benchBar = Ui.Pill("village.bench.bar", Row(8, _benchRestLabel, _benchBarHost), height: 26);
+        _benchBar.IsVisible = false;
+        Place(_benchBar, 330, 16);
+
+        _benchGetUp = Ui.Button("village.bench.getup", "Get up", GetUp, ButtonKind.Option);
+        _benchGetUp.IsVisible = false;
+        Place(_benchGetUp, 392, 352, 132);
+
+        _thoughtLabel = Ui.Text("", 14, Fonts.FrauncesItalic);
+        _thoughtLabel.HorizontalTextAlignment = TextAlignment.Center;
+        _thoughtCard = Ui.Panel("village.bench.thought", _thoughtLabel, radius: 18, padding: new Thickness(14, 8));
+        _thoughtCard.IsVisible = false;
+        _thoughtCard.InputTransparent = true;
+        Place(_thoughtCard, 300, 250, 320);
+
+        // The robin, the only visitor the square bench gets: tap it and it is written in the Journal's Visitors page.
+        _robinIcon = new AssetIcon("props/visitor_robin_a", 40);
+        _robin = new Border { AutomationId = "village.bench.visitor", WidthRequest = 44, HeightRequest = 44, BackgroundColor = Colors.Transparent, StrokeThickness = 0, Content = _robinIcon, IsVisible = false };
+        _robin.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Game.Session?.Execute(new TapVisitor())) });
+        SemanticProperties.SetDescription(_robin, "A robin on the bench. Tap it.");
+        Place(_robin, BenchX, BenchY - 50, 44, 44);
+    }
+
+    private void SitOnBench()
+    {
+        var session = Game.Session;
+        if (session is null) return;
+        _card.IsVisible = false;
+        if (!session.Execute(new Sit(Simblossom.Engine.GameSession.VillageBench)).Ok) return;
+        _benchLast = DateTime.UtcNow;
+        _benchTimer ??= CreateBenchTimer();
+        _benchTimer.Start();
+        RefreshBench();
+    }
+
+    private IDispatcherTimer CreateBenchTimer()
+    {
+        var timer = Dispatcher.CreateTimer();
+        timer.Interval = TimeSpan.FromMilliseconds(50);
+        timer.Tick += (_, _) =>
+        {
+            var session = Game.Session;
+            var now = DateTime.UtcNow;
+            double dt = Math.Min((now - _benchLast).TotalSeconds, 0.25);
+            _benchLast = now;
+            if (session is null) return;
+            session.Tick(TimeSpan.FromSeconds(dt));
+            RefreshBench();
+        };
+        return timer;
+    }
+
+    private void GetUp()
+    {
+        Game.Session?.Execute(new StandUp());
+        RefreshBench();
+    }
+
+    /// <summary>Draws the bench scene from the engine's clock: the bar, the thought, the robin; hides the tags while sitting.</summary>
+    private void RefreshBench()
+    {
+        var session = Game.Session;
+        var view = session?.Bench;
+        bool sitting = view is { BenchId: Simblossom.Engine.GameSession.VillageBench };
+        _benchBar.IsVisible = _benchGetUp.IsVisible = sitting;
+        foreach (var tag in _tags.Values) tag.IsVisible = !sitting;
+        if (!sitting || session is null || view is null)
+        {
+            _thoughtCard.IsVisible = _robin.IsVisible = false;
+            _benchTimer?.Stop();
+            return;
+        }
+
+        var hud = session.Snapshot.Hud;
+        _benchRestLabel.Text = BenchPresenter.RestWords(view.Full);
+        _benchBarHost.Children.Clear();
+        _benchBarHost.Children.Add(Ui.Bar(hud.Stamina / (double)Math.Max(1, hud.StaminaMax), Palette.Sage, 70, 8));
+
+        if (view.ThoughtText is { } text)
+        {
+            if (_thoughtLabel.Text != text)
+            {
+                _thoughtLabel.Text = text;
+                _thoughtCard.Opacity = Host.Settings.ReducedEffects ? 1 : 0;
+                if (!Host.Settings.ReducedEffects) _thoughtCard.Animate("thoughtfade", d => _thoughtCard.Opacity = d, 0, 1, 16, 300, Easing.Linear);
+            }
+            _thoughtCard.IsVisible = true;
+        }
+        else
+        {
+            _thoughtCard.IsVisible = false;
+            _thoughtLabel.Text = "";
+        }
+
+        if (view.VisitorId is { } visitor && Game.Layout.BenchPlace is { } place)
+        {
+            var cottage = Game.Layout.Bench;
+            var pose = VisitorMotion.Pose(visitor, place, cottage, cottage, view.VisitorAge, view.VisitorReacting, Host.Settings.ReducedEffects);
+            // The same offsets from the seat as at the cottage bench, drawn at this bench.
+            double x = BenchX + (pose.X - cottage.X), y = BenchY - 20 + (pose.Y - cottage.Y);
+            AbsoluteLayout.SetLayoutBounds(_robin, new Rect(x - 22, y - 40, 44, 44));
+            _robinIcon.Key = "props/visitor_" + visitor + (pose.Frame == 0 ? "_a" : "_b");
+            _robin.Opacity = pose.Alpha;
+            _robin.IsVisible = true;
+        }
+        else _robin.IsVisible = false;
     }
 
     private static readonly Dictionary<string, double[]> Boxes = LoadBoxes();
@@ -124,12 +256,18 @@ public sealed class VillageMapScreen : GameScreen
         _walking = false;
 
         if (argument is { Length: > 0 }) _here = argument;
+        RefreshBench();
         MoveTokenTo(_here);
         RefreshTags();
     }
 
     public override bool OnBack()
     {
+        if (Game.Session?.Bench is { BenchId: Simblossom.Engine.GameSession.VillageBench })
+        {
+            GetUp();
+            return true;
+        }
         if (!_card.IsVisible) return false;
         _card.IsVisible = false;
         Host.Report();

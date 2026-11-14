@@ -24,17 +24,26 @@ public sealed partial class FarmScreen
     private int? ChimeAt(global::System.Numerics.Vector2 world)
     {
         if (_session is null) return null;
+        // The nearest one wins where neighbours' areas overlap (the flowers and the tubes stand close together).
+        int? best = null;
+        float bestDistance = float.MaxValue;
         if (_session.Bench is { BenchId: "cottage" } && _game.Layout.BenchPlace is { } place)
         {
             for (int i = 0; i < place.Flowers.Count; i++)
-                if (Math.Abs(place.Flowers[i].X - world.X) <= ChimeReach && Math.Abs(place.Flowers[i].Y - 12 - world.Y) <= ChimeReach + 6) return i;
+            {
+                float dx = Math.Abs(place.Flowers[i].X - world.X), dy = Math.Abs(place.Flowers[i].Y - 12 - world.Y);
+                if (dx <= ChimeReach && dy <= ChimeReach + 6 && dx < bestDistance) (best, bestDistance) = (i, dx);
+            }
         }
         if (_session.Bench is not null && _session.WindChimeSpot is { } spot)
         {
             for (int t = 0; t < TubeOffsets.Length; t++)
-                if (Math.Abs(spot.X + TubeOffsets[t].X - world.X) <= 8f && Math.Abs(spot.Y + TubeOffsets[t].Y - world.Y) <= 14f) return 5 + t;
+            {
+                float dx = Math.Abs(spot.X + TubeOffsets[t].X - world.X), dy = Math.Abs(spot.Y + TubeOffsets[t].Y - world.Y);
+                if (dx <= 8f && dy <= 14f && dx < bestDistance) (best, bestDistance) = (5 + t, dx);
+            }
         }
-        return null;
+        return best;
     }
 
     /// <summary>Is the small visitor under this world point? Its place is the one the drawing uses.</summary>
@@ -42,7 +51,7 @@ public sealed partial class FarmScreen
     {
         if (_session?.Bench is not { VisitorId: { } id } view || _game.Layout.BenchPlace is not { } place) return false;
         var pose = VisitorMotion.Pose(id, place, _game.Layout.Bench, new Pt(view.AnchorX, view.AnchorY), view.VisitorAge, view.VisitorReacting, _effects.Reduced);
-        return Math.Abs(pose.X - world.X) <= 22f && world.Y <= pose.Y + 8f && world.Y >= pose.Y - 36f;
+        return Math.Abs(pose.X - world.X) <= 30f && world.Y <= pose.Y + 14f && world.Y >= pose.Y - 44f;
     }
 
     private float _leaveAge = -1;
@@ -79,9 +88,37 @@ public sealed partial class FarmScreen
     /// <summary>True while a visitor is there or still leaving, so the frame timer keeps running.</summary>
     private bool VisitorBusy => _session?.Bench?.VisitorId is not null || Canvas.Scene.LeavingVisitor is not null;
 
+    /// <summary>Debug builds: tells the UI scripts where the bell-flowers, the chime tubes and the visitor are (device pixels), while sitting.</summary>
+    private void ReportBenchProbe(double density)
+    {
+        if (_session?.Bench is not { } view) return;
+        void At(string id, float x, float y, float halfW, float halfH, string label)
+        {
+            var a = Canvas.Camera.WorldToScreen(new global::System.Numerics.Vector2(x - halfW, y - halfH));
+            var b = Canvas.Camera.WorldToScreen(new global::System.Numerics.Vector2(x + halfW, y + halfH));
+            Simblossom.App.Debugging.UiProbe.Control(id, a.X * density, a.Y * density, (b.X - a.X) * density, (b.Y - a.Y) * density, true, label);
+        }
+        if (view.BenchId == "cottage" && _game.Layout.BenchPlace is { } place)
+            for (int i = 0; i < place.Flowers.Count; i++) At($"farm.bench.flower.{i}", place.Flowers[i].X, place.Flowers[i].Y - 12, ChimeReach, ChimeReach + 6, "Bell-flower");
+        if (_session.WindChimeSpot is { } spot)
+            for (int t = 0; t < TubeOffsets.Length; t++) At($"farm.bench.chime.{t}", spot.X + TubeOffsets[t].X, spot.Y + TubeOffsets[t].Y, 8, 14, "Chime tube");
+        if (view.VisitorId is { } id && _game.Layout.BenchPlace is { } visitPlace)
+        {
+            var pose = VisitorMotion.Pose(id, visitPlace, _game.Layout.Bench, new Pt(view.AnchorX, view.AnchorY), view.VisitorAge, view.VisitorReacting, _effects.Reduced);
+            At("farm.bench.visitor", pose.X, pose.Y - 15, 30, 29, id);
+        }
+    }
+
     /// <summary>A chime was struck: the flower leans toward the tap for a moment and a note floats up. Reduced effects: neither. SFX off still bends it.</summary>
     private void OnBenchEvent(IGameEvent e)
     {
+        // The UI scripts read these lines (Debug builds).
+        if (e is ChimeTapped heard) Simblossom.App.Debugging.UiProbe.Note($"chime {heard.Index}");
+        else if (e is ChimeEcho echoed) Simblossom.App.Debugging.UiProbe.Note($"chime-echo {string.Join(',', echoed.Notes)}");
+        else if (e is VisitorArrived arrived) Simblossom.App.Debugging.UiProbe.Note($"visitor {arrived.Id} arrived");
+        else if (e is VisitorReacted reacted) Simblossom.App.Debugging.UiProbe.Note($"visitor {reacted.Id} reacted first={reacted.First}");
+        else if (e is VisitorLeft left) Simblossom.App.Debugging.UiProbe.Note($"visitor {left.Id} left");
+        else if (e is RestedGranted rested) Simblossom.App.Debugging.UiProbe.Note($"rested {rested.Charges}");
         if (e is not ChimeTapped tapped || _session is null || _effects.Reduced) return;
         float x, y;
         if (tapped.Index < 5 && _game.Layout.BenchPlace is { } place && tapped.Index < place.Flowers.Count)
@@ -158,9 +195,9 @@ public sealed partial class FarmScreen
         if (_hud.Scale <= 0 || Width <= 0) return;
         var screen = Canvas.Camera.WorldToScreen(new global::System.Numerics.Vector2(_session!.Farmer.X, _session.Farmer.Y - 90));
         double x = (screen.X - Width / 2) / _hud.Scale + DesignWidth / 2 - 160;
-        double y = (screen.Y - Height / 2) / _hud.Scale + DesignHeight / 2 - 40;
+        double y = (screen.Y - Height / 2) / _hud.Scale + DesignHeight / 2 - 110;
         x = Math.Clamp(x, 10, DesignWidth - 330);
-        y = Math.Clamp(y, 100, DesignHeight - 120);
+        y = Math.Clamp(y, 60, DesignHeight - 120);
         AbsoluteLayout.SetLayoutBounds(_thoughtCard, new Rect(x, y, 320, AbsoluteLayout.AutoSize));
     }
 

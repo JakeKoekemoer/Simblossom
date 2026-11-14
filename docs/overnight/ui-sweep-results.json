@@ -1564,5 +1564,185 @@
         "status":  "pass",
         "detail":  "",
         "screenshot":  "docs/overnight/screens/sweep-17-newfarm.begin.png"
+    },
+    {
+        "row":  "D3.52",
+        "id":  "farm.bench.getup",
+        "screen":  "Farm",
+        "control":  "Get up",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.52-farm.bench.getup.png"
+    },
+    {
+        "row":  "D3.53",
+        "id":  "farm.bench.flower.0",
+        "screen":  "Farm",
+        "control":  "Bell-flower 1",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.53-farm.bench.flower.0.png"
+    },
+    {
+        "row":  "D3.54",
+        "id":  "farm.bench.flower.1",
+        "screen":  "Farm",
+        "control":  "Bell-flower 2",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.54-farm.bench.flower.1.png"
+    },
+    {
+        "row":  "D3.55",
+        "id":  "farm.bench.flower.2",
+        "screen":  "Farm",
+        "control":  "Bell-flower 3",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.55-farm.bench.flower.2.png"
+    },
+    {
+        "row":  "D3.56",
+        "id":  "farm.bench.flower.3",
+        "screen":  "Farm",
+        "control":  "Bell-flower 4",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.56-farm.bench.flower.3.png"
+    },
+    {
+        "row":  "D3.57",
+        "id":  "farm.bench.flower.4",
+        "screen":  "Farm",
+        "control":  "Bell-flower 5",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.57-farm.bench.flower.4.png"
+    },
+    {
+        "row":  "D3.58",
+        "id":  "farm.bench.chime.0",
+        "screen":  "Farm",
+        "control":  "Wind chime tube 1",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.58-farm.bench.chime.0.png"
+    },
+    {
+        "row":  "D3.59",
+        "id":  "farm.bench.chime.1",
+        "screen":  "Farm",
+        "control":  "Wind chime tube 2",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.59-farm.bench.chime.1.png"
+    },
+    {
+        "row":  "D3.60",
+        "id":  "farm.bench.chime.2",
+        "screen":  "Farm",
+        "control":  "Wind chime tube 3",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.60-farm.bench.chime.2.png"
+    },
+    {
+        "row":  "D3.61",
+        "id":  "farm.bench.visitor",
+        "screen":  "Farm",
+        "control":  "The small visitor",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.61-farm.bench.visitor.png"
+    },
+    {
+        "row":  "D3.62",
+        "id":  "farm.bench.thought",
+        "screen":  "Farm",
+        "control":  "The farmer thought",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.63",
+        "id":  "farm.bench.bar",
+        "screen":  "Farm",
+        "control":  "The rest bar",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.64",
+        "id":  "farm.decor.sit",
+        "screen":  "Decorations",
+        "control":  "Sit on the Garden bench",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.65",
+        "id":  "village.bench",
+        "screen":  "Village map",
+        "control":  "The market square bench",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.65-village.bench.png"
+    },
+    {
+        "row":  "D3.66",
+        "id":  "village.bench.getup",
+        "screen":  "Village map",
+        "control":  "Get up from the village bench",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.67",
+        "id":  "village.bench.bar",
+        "screen":  "Village map",
+        "control":  "The village rest bar",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.68",
+        "id":  "village.bench.thought",
+        "screen":  "Village map",
+        "control":  "The village thought",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.69",
+        "id":  "village.bench.visitor",
+        "screen":  "Village map",
+        "control":  "The robin on the village bench",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.70",
+        "id":  "journal.visitors.tab",
+        "screen":  "Journal",
+        "control":  "Visitors tab",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.70-journal.visitors.tab.png"
+    },
+    {
+        "row":  "D3.71",
+        "id":  "journal.visitors.slot.robin",
+        "screen":  "Journal",
+        "control":  "A visitor slot",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.71-journal.visitors.slot.robin.png"
     }
 ]

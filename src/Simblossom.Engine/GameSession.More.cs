@@ -23,7 +23,7 @@ public sealed partial class GameSession
         Sleep => DoSleep(),
         WalkTo c => DoWalkTo(c.Target),
         WalkToPoint c => DoWalkToPoint(c.X, c.Y),
-        Sit => DoSit(),
+        Sit c => DoSit(c.Spot),
         StandUp => DoStandUp(),
         TapChime c => DoTapChime(c.Index),
         TapVisitor => DoTapVisitor(),

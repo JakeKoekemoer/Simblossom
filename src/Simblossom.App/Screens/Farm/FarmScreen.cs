@@ -69,7 +69,7 @@ public sealed partial class FarmScreen : Grid
             Do(new TapVisitor());
             return;
         }
-        if (_session.Farmer.Sitting && target is { Id.Kind: TargetId.Bench })
+        if (_session.Farmer.Sitting && target is { } here && (here.Id.Kind == TargetId.Bench || (here.Id.Kind == TargetId.Decor && _session.Bench?.BenchId == "garden:" + here.Id.Key)))
         {
             Do(new StandUp());
             return;
@@ -180,6 +180,29 @@ public sealed partial class FarmScreen : Grid
                 _session.State.Wallet.Coins = coins;
                 _session.Touch();
                 break;
+            case "rested" when words.Length > 1 && int.TryParse(words[1], out int charges):
+                _session.State.Player.Stamina.RestedCharges = Math.Clamp(charges, 0, 9);
+                _session.Touch();
+                break;
+            case "stand":
+                if (_session.Farmer.Sitting) _session.Execute(new StandUp());
+                break;
+            case "sit":
+                // Debug: go to the cottage bench and sit at once (for screenshots and the sweep).
+                if (!_session.Farmer.Sitting)
+                {
+                    var bench = _session.World?.StandPoint(new TargetId(TargetId.Bench), _session.State);
+                    if (bench is not null) _session.PlaceFarmer(bench.Value.X, bench.Value.Y);
+                    _session.Execute(new Sit());
+                }
+                break;
+            case "decor" when words.Length > 2:
+                // Debug: put a decoration on a decor spot without owning it (the sweep and the check scripts).
+                if (words[2] == "none") _session.State.PlacedDecor.Remove(words[1]);
+                else _session.State.PlacedDecor[words[1]] = words[2];
+                _session.World?.Rebuild(_session.State);
+                _session.Touch();
+                break;
             case "visitor" when words.Length > 1:
                 // Debug: go to the cottage bench, sit and have this visitor come at once (for screenshots).
                 if (!_session.Farmer.Sitting)
@@ -275,6 +298,7 @@ public sealed partial class FarmScreen : Grid
         ReportControls(density);
         ProbeExtra?.Invoke();
         if (_session is null) return;
+        ReportBenchProbe(density);
         foreach (var target in _session.Targets)
         {
             var a = Canvas.Camera.WorldToScreen(new Vector2(target.Bounds.X, target.Bounds.Y));

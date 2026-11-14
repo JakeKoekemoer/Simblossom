@@ -90,6 +90,25 @@ public sealed class GameAudio : IDisposable
         }
     }
 
+    /// <summary>The birdsong gets 40 percent louder while someone sits on a bench (SB-30).</summary>
+    public const float SittingAmbienceBoost = 1.4f;
+
+    private bool _sitting;
+
+    /// <summary>The ambience gain last sent to the engine (0 with Music off), for tests and the Debug probe.</summary>
+    public float AmbienceTarget { get; private set; }
+
+    /// <summary>The factor now applied to the ambience: 1.4 while sitting, otherwise 1.</summary>
+    public float AmbienceBoost => _sitting ? SittingAmbienceBoost : 1f;
+
+    /// <summary>The farmer sat down or stood up: the birdsong swells or settles, over about a second. Music off keeps it silent.</summary>
+    public void SetSitting(bool sitting)
+    {
+        if (_disposed || _sitting == sitting) return;
+        _sitting = sitting;
+        ApplySettings();
+    }
+
     /// <summary>One of the small sounds, in the key of the music that is playing.</summary>
     public void Play(Sound sound)
     {
@@ -213,7 +232,8 @@ public sealed class GameAudio : IDisposable
         try
         {
             Engine.SetBusGain(Bus.Music, _settings.Music ? Dsp.VolumeToGain(_settings.MusicVolume / 100f) : 0f);
-            Engine.SetBusGain(Bus.Ambience, _settings.Music ? Dsp.VolumeToGain(_settings.MusicVolume / 100f) : 0f);
+            AmbienceTarget = _settings.Music ? Dsp.VolumeToGain(_settings.MusicVolume / 100f) * AmbienceBoost : 0f;
+            Engine.SetBusGain(Bus.Ambience, AmbienceTarget, 0.9f);
             Engine.SetBusGain(Bus.Sfx, _settings.SoundEffects ? Dsp.VolumeToGain(_settings.SoundVolume / 100f) : 0f);
             Engine.SetVoiceGain(_settings.Voices ? Dsp.VolumeToGain(_settings.VoiceVolume / 100f) : 0f);
             if (!_settings.Voices) StopSpeaking();

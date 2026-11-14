@@ -19,8 +19,8 @@ public sealed class FarmDrawable : IDrawable
     public const float TileScale = 0.778f;
     public const float FarmerScale = 0.5f;
     public const float BenchScale = 0.62f;
-    public const float FlowerScale = 0.45f;
-    public const float VisitorScale = 0.5f;
+    public const float FlowerScale = 0.8f;
+    public const float VisitorScale = 0.75f;
     public const float LeaveSeconds = 0.5f;
 
     /// <summary>SB-28: a visitor that has just left (the robin flies off), fading out for half a second. Set and aged by the farm screen.</summary>

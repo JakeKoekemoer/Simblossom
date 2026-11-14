@@ -397,3 +397,13 @@ Reached from: Menu
 | Journal, Pond tab | Journal tab | `journal.pond.tab`, `journal.pond.heading`, `journal.pond.summary` ("3 of 14 fish caught"), fourteen slots `journal.pond.slot.<id>` (tinted best catch with length and count, or a silhouette and a "when it bites" hint), `journal.pond.tutorial` ("How to fish", shows `journal.pond.tips`), `journal.pond.go`. |
 | Workshop, Tools tab | Recipe cards | `workshop.recipe.rod2` (Mended rod) and `workshop.recipe.rod3` (Fine rod). |
 | Satchel, Tools tab | Tool tile | `satchel.tool.rod` once the rod is found; fish tiles `satchel.fish.<n>` on the Produce tab, `counter.fish.<n>` and `counter.sellfish.<n>` at the store, `storage.fish.<n>`, `stall.pickfish.<n>`. |
+
+### D3 additions for bench moments (SB-25 to SB-30)
+| Screen | Built like | Contents and controls |
+|---|---|---|
+| Farm, sitting | Farm HUD | While sitting the HUD fades except `farm.hud.stamina`; the screen state line reads `sitting`. `farm.bench.bar` is the slim rest bar ("Resting", then "Rested"); `farm.bench.getup` is the Get up button at the bottom centre; `farm.bench.thought` is the italic card above the farmer (its label is the line). Any tap on the world stands the farmer up first. |
+| Farm, chimes | World objects | `farm.bench.flower.0` to `.4`: the five bell-flowers at the cottage bench; `farm.bench.chime.0` to `.2`: the three tubes of a placed Wind chime. A tap plays the note and does not stand the farmer up. |
+| Farm, visitor | World object | `farm.bench.visitor` (the label is the visitor's id: robin, butterfly, hedgehog or cat). A tap makes it react and writes it in the Journal. |
+| Decor card, Garden bench | Decor card | `farm.decor.sit`: Sit on the Garden bench. |
+| Village map | Map tags | `village.bench`: the market square bench. While sitting: `village.bench.bar`, `village.bench.getup`, `village.bench.thought`, `village.bench.visitor` (the robin). |
+| Journal, Visitors tab | Journal tab | `journal.visitors.tab`, `journal.visitors.heading`, `journal.visitors.summary` ("2 of 4 visitors met"), four slots `journal.visitors.slot.<id>` (the animal and the season it was first met in, or a dashed outline and "Sit quietly on a bench and see who comes."). |

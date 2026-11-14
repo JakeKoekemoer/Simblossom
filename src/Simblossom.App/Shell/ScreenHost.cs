@@ -259,6 +259,9 @@ public sealed class ScreenHost : Grid
         if (e is Simblossom.Contracts.CastStarted && Audio is not null) Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(600), () => Audio?.Play(Simblossom.Audio.Sound.BobberPlop));
         if (e is Simblossom.Contracts.CharmChanged { Improved: true }) Settings.Buzz(); // a small tick when the farm looks better, never when it looks worse
         if (Audio is null) return;
+        // SB-30: the birdsong swells by 40 percent while the farmer sits and settles when they stand.
+        if (e is Simblossom.Contracts.SatDown) Audio.SetSitting(true);
+        else if (e is Simblossom.Contracts.StoodUp) Audio.SetSitting(false);
         // SB-26: chimes in the key of the music; the echo at half volume (Sound effects off: silence, the flower still bends).
         if (e is Simblossom.Contracts.ChimeTapped chime)
         {
@@ -282,7 +285,11 @@ public sealed class ScreenHost : Grid
             Simblossom.Contracts.ToastEvent t when t.Text.Contains("Collected", StringComparison.Ordinal) && t.Text.Contains("egg", StringComparison.Ordinal) => Simblossom.Audio.Sound.HenCluck,
             Simblossom.Contracts.ToastEvent => Simblossom.Audio.Sound.Toast,
             Simblossom.Contracts.Arrived a when a.Target.Kind == Simblossom.Contracts.TargetId.Building => Simblossom.Audio.Sound.Door,
-            Simblossom.Contracts.SatDown or Simblossom.Contracts.StoodUp => Simblossom.Audio.Sound.SitStand,
+            Simblossom.Contracts.SatDown => Simblossom.Audio.Sound.SitDown,
+            Simblossom.Contracts.StoodUp => Simblossom.Audio.Sound.StandUp,
+            Simblossom.Contracts.VisitorArrived v => Simblossom.Audio.VisitorSounds.For(v.Id, Simblossom.Audio.VisitorSounds.Moment.Arrived),
+            Simblossom.Contracts.VisitorReacted v => Simblossom.Audio.VisitorSounds.For(v.Id, Simblossom.Audio.VisitorSounds.Moment.Reacted),
+            Simblossom.Contracts.VisitorLeft v => Simblossom.Audio.VisitorSounds.For(v.Id, Simblossom.Audio.VisitorSounds.Moment.Left),
             Simblossom.Contracts.Footstep => Simblossom.Audio.Sound.Footstep,
             Simblossom.Contracts.CastStarted => Simblossom.Audio.Sound.FishCast,
             Simblossom.Contracts.BiteStarted => Simblossom.Audio.Sound.FishBite,
@@ -440,6 +447,7 @@ public sealed class ScreenHost : Grid
 
     public void ShowFarm()
     {
+        LeaveVillageBench("farm");
         CloseAllPanels();
         _screenLayer.Children.Clear();
         _history.Clear();
@@ -450,8 +458,15 @@ public sealed class ScreenHost : Grid
         PlaceOpened(Farm, "");
     }
 
+    /// <summary>The village bench belongs to the map screen: leaving the map stands the farmer up.</summary>
+    private void LeaveVillageBench(string toScreen)
+    {
+        if (toScreen != "map" && Game.Session is { Bench.BenchId: Simblossom.Engine.GameSession.VillageBench } session) session.Execute(new Simblossom.Contracts.StandUp());
+    }
+
     private void ShowScreen(GameScreen screen, string argument)
     {
+        LeaveVillageBench(screen.ScreenId);
         Audio?.StopSpeaking(); // whoever was talking on the screen we are leaving falls silent
         CloseAllPanels();
         if (CurrentScreen.Length > 0 && CurrentScreen != screen.ScreenId) _history.Push(CurrentScreen);

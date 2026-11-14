@@ -152,18 +152,42 @@ public sealed partial class GameSession
         return StartWalkTo(new Vector2(x, y), new TargetId(TargetId.Ground), null);
     }
 
-    private CommandResult DoSit()
+    /// <summary>The market square bench on the village map: no walking, no camera, only the overlay (SB-30).</summary>
+    public const string VillageBench = "village";
+
+    private CommandResult DoSit(string spot)
     {
-        var bench = new TargetId(TargetId.Bench);
-        if (TryWalkFirst(bench, new Sit(), out var walking)) return walking;
+        if (spot == VillageBench)
+        {
+            if (State.Player.Sitting) return CommandResult.Refused("You're already sitting.");
+            BeginSit(NewBenchSession(VillageBench, "village", default));
+            return CommandResult.Done;
+        }
+
+        // A Garden bench is a decoration standing on a decor spot; the cottage bench is the one with no spot.
+        DecorSpot? garden = null;
+        if (spot.Length > 0)
+        {
+            garden = PresentDecorSpot(spot);
+            if (garden is null || State.PlacedDecor.GetValueOrDefault(spot) != "garden_bench") return CommandResult.Refused("There is no bench there.");
+        }
+
+        var bench = new TargetId(TargetId.Bench, spot);
+        if (TryWalkFirst(bench, new Sit(spot), out var walking)) return walking;
         if (State.Player.Sitting) return CommandResult.Refused("You're already sitting.");
 
+        var anchor = garden is null ? World?.Layout.Bench ?? default : new Pt(garden.X, garden.Y);
+        BeginSit(NewBenchSession(garden is null ? "cottage" : "garden:" + spot, "farm", anchor));
+        _facingLeft = World?.Layout.BenchPlace?.FacingLeft ?? false;
+        return CommandResult.Done;
+    }
+
+    private void BeginSit(BenchSession scene)
+    {
         State.Player.Sitting = true;
         State.Player.Stamina.RefillRemainderMs = 0;
-        _bench = NewBenchSession("cottage", "farm", World?.Layout.Bench ?? default);
-        if (World?.Layout.BenchPlace is { } place) _facingLeft = place.FacingLeft;
+        _bench = scene;
         Raise(new SatDown());
-        return CommandResult.Done;
     }
 
     private CommandResult DoStandUp()

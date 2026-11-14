@@ -2947,6 +2947,307 @@
                                         "stay":  "workshop"
                                     },
                          "order":  0
+                     },
+                     {
+                         "row":  "D3.52",
+                         "screen":  "Farm",
+                         "control":  "Get up",
+                         "id":  "farm.bench.getup",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit"
+                                   ],
+                         "expect":  {
+                                        "closed":  "sitting"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.53",
+                         "screen":  "Farm",
+                         "control":  "Bell-flower 1",
+                         "id":  "farm.bench.flower.0",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 0"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.54",
+                         "screen":  "Farm",
+                         "control":  "Bell-flower 2",
+                         "id":  "farm.bench.flower.1",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.55",
+                         "screen":  "Farm",
+                         "control":  "Bell-flower 3",
+                         "id":  "farm.bench.flower.2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 2"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.56",
+                         "screen":  "Farm",
+                         "control":  "Bell-flower 4",
+                         "id":  "farm.bench.flower.3",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 3"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.57",
+                         "screen":  "Farm",
+                         "control":  "Bell-flower 5",
+                         "id":  "farm.bench.flower.4",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 4"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.58",
+                         "screen":  "Farm",
+                         "control":  "Wind chime tube 1",
+                         "id":  "farm.bench.chime.0",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit",
+                                       "decor door1 wind_chime",
+                                       "zoom 3"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 5"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.59",
+                         "screen":  "Farm",
+                         "control":  "Wind chime tube 2",
+                         "id":  "farm.bench.chime.1",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit",
+                                       "decor door1 wind_chime",
+                                       "zoom 3"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 6"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.60",
+                         "screen":  "Farm",
+                         "control":  "Wind chime tube 3",
+                         "id":  "farm.bench.chime.2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit",
+                                       "decor door1 wind_chime",
+                                       "zoom 3"
+                                   ],
+                         "expect":  {
+                                        "log":  "chime 7"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.61",
+                         "screen":  "Farm",
+                         "control":  "The small visitor",
+                         "id":  "farm.bench.visitor",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "sit",
+                                       "visitor robin"
+                                   ],
+                         "expect":  {
+                                        "log":  "reacted first="
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.62",
+                         "screen":  "Farm",
+                         "control":  "The farmer thought",
+                         "id":  "farm.bench.thought",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.63",
+                         "screen":  "Farm",
+                         "control":  "The rest bar",
+                         "id":  "farm.bench.bar",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.64",
+                         "screen":  "Decorations",
+                         "control":  "Sit on the Garden bench",
+                         "id":  "farm.decor.sit",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.65",
+                         "screen":  "Village map",
+                         "control":  "The market square bench",
+                         "id":  "village.bench",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "stand",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "control":  "village.bench.getup"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.66",
+                         "screen":  "Village map",
+                         "control":  "Get up from the village bench",
+                         "id":  "village.bench.getup",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.67",
+                         "screen":  "Village map",
+                         "control":  "The village rest bar",
+                         "id":  "village.bench.bar",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.68",
+                         "screen":  "Village map",
+                         "control":  "The village thought",
+                         "id":  "village.bench.thought",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.69",
+                         "screen":  "Village map",
+                         "control":  "The robin on the village bench",
+                         "id":  "village.bench.visitor",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen map"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.70",
+                         "screen":  "Journal",
+                         "control":  "Visitors tab",
+                         "id":  "journal.visitors.tab",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal"
+                                   ],
+                         "expect":  {
+                                        "control":  "journal.visitors.heading"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.71",
+                         "screen":  "Journal",
+                         "control":  "A visitor slot",
+                         "id":  "journal.visitors.slot.robin",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal:visitors"
+                                   ],
+                         "expect":  {
+                                        "stay":  "journal"
+                                    },
+                         "order":  0
                      }
                  ]
 }

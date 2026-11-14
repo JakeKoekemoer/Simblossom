@@ -55,6 +55,12 @@ public sealed partial class FarmScreen
         bool wall = _game.Layout.DecorSpots.FirstOrDefault(s => s.Id == spotId)?.Wall == true;
 
         var buttons = new List<(string Id, string Text, ButtonKind Kind, Action OnTap)>();
+        // SB-30: a Garden bench is somewhere to sit, with the same view, thoughts, visitors and rest as the cottage bench.
+        if (id == "garden_bench") buttons.Add(("farm.decor.sit", "Sit", ButtonKind.Main, () =>
+        {
+            CloseCards();
+            Do(new Sit(spotId));
+        }));
         if (!wall)
         {
             buttons.Add(("farm.decor.move", "Move", ButtonKind.Option, () =>

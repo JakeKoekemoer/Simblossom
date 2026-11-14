@@ -10,7 +10,7 @@ public readonly record struct VisitorPose(float X, float Y, bool FacingLeft, flo
 /// </summary>
 public static class VisitorMotion
 {
-    private const float ButterflySpeed = 38f, HedgehogSpeed = 14f, CatWalkSeconds = 3f, CatComesFrom = 90f, RobinDropSeconds = 0.6f, RobinDrop = 50f, FadeSeconds = 0.4f;
+    private const float ButterflySpeed = 22f, HedgehogSpeed = 14f, CatWalkSeconds = 3f, CatComesFrom = 90f, RobinDropSeconds = 0.6f, RobinDrop = 50f, FadeSeconds = 0.4f;
 
     public static VisitorPose Pose(string id, BenchLayout layout, Pt cottageBench, Pt bench, float age, bool reacting, bool reduced)
     {

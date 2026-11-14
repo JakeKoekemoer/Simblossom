@@ -182,7 +182,12 @@ public sealed class FarmWorld
             case TargetId.Sign:
                 return Layout.Fields.TryGetValue(target.Key, out var field) ? new Vector2(field.Sign.X - 8, field.Sign.Y + 12) : null;
             case TargetId.Bench:
-                return new Vector2(Layout.Bench.X, Layout.Bench.Y + 10);
+            {
+                // The cottage bench (no key), or a Garden bench standing on a decor spot (the key is the spot).
+                if (target.Key.Length == 0) return new Vector2(Layout.Bench.X, Layout.Bench.Y + 10);
+                var spot = Layout.DecorSpots.FirstOrDefault(s => s.Id == target.Key);
+                return spot is null || !DecorField.Exists(spot, state) ? null : new Vector2(spot.X, spot.Y + 14);
+            }
             case TargetId.Debris:
             {
                 var spot = Layout.Debris.FirstOrDefault(d => d.Id == target.Key);

@@ -152,7 +152,9 @@ elseif ($Merge -and (Test-Path $out)) {
     # A partial re-run replaces just its own rows in the saved results (same order as controls.json).
     $old = @((Get-Content -Raw -Encoding utf8 $out | ConvertFrom-Json) | ForEach-Object { $_ })
     $merged = foreach ($o in $old) { $new = $results | Where-Object { $_.row -eq $o.row } | Select-Object -First 1; if ($new) { $new } else { $o } }
-    [System.IO.File]::WriteAllText($out, (@($merged) | ConvertTo-Json -Depth 5), (New-Object System.Text.UTF8Encoding($false)))
+    # Rows the saved results do not have yet (new controls) go on the end.
+    $fresh = @($results | Where-Object { $r = $_.row; -not ($old | Where-Object { $_.row -eq $r }) })
+    [System.IO.File]::WriteAllText($out, (@($merged) + $fresh | ConvertTo-Json -Depth 5), (New-Object System.Text.UTF8Encoding($false)))
 }
 $pass = @($results | Where-Object { $_.status -eq 'pass' }).Count
 $cov = @($results | Where-Object { $_.status -eq 'covered' }).Count

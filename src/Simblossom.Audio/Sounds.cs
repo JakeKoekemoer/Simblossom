@@ -28,6 +28,12 @@ public enum Sound
     CatchCommon,
     CatchRare,
     CatchLegendary,
+    // The bench (SB-30)
+    SitDown,
+    StandUp,
+    RobinChirp,
+    CatPurr,
+    HedgehogRustle,
 }
 
 /// <summary>The cues for every <see cref="Sound"/>. Nothing here is ever harsh: errors are a soft low tone.</summary>
@@ -79,6 +85,21 @@ public static class Sfx
             Name = "catch-legendary", DuckDb = 7.96f, DuckMs = 3000f,
             Notes = [Note(Patches.RoundBell, 72f, 0, 260, 0.46f), Note(Patches.RoundBell, 76f, 130, 260, 0.46f), Note(Patches.RoundBell, 79f, 260, 260, 0.48f),
                      Note(Patches.GlassChime, 84f, 390, 300, 0.5f), Note(Patches.GlassChime, 88f, 540, 340, 0.5f), Note(Patches.RoundBell, 91f, 700, 520, 0.54f)],
+        },
+        // SB-30: the bench. A soft cushion of filtered noise to sit and to stand; the robin's two high plucks; the cat's purr as a low filtered-noise
+        // tremolo; the hedgehog's rustle as a few short, uneven bursts. The butterfly makes no sound.
+        [Sound.SitDown] = new() { Name = "sit-down", Notes = [Noise(Patches.AirNoise, 0, 200, 900f, 380f, 0.26f, gain: 0.55f), Note(Patches.Thump, 45f, 0, 150, 0.16f, transposes: false)] },
+        [Sound.StandUp] = new() { Name = "stand-up", Notes = [Noise(Patches.AirNoise, 0, 170, 380f, 1000f, 0.4f, gain: 0.8f)] },
+        [Sound.RobinChirp] = new() { Name = "robin-chirp", Notes = [Note(Patches.BrightPluck, 93f, 0, 70, 0.36f), Note(Patches.BrightPluck, 98f, 95, 120, 0.38f)] },
+        [Sound.CatPurr] = new()
+        {
+            Name = "cat-purr",
+            Notes = Enumerable.Range(0, 10).Select(i => Noise(Patches.AirNoise, i * 75f, 62f, 420f, 260f, 0.6f, gain: 1f)).ToArray(),
+        },
+        [Sound.HedgehogRustle] = new()
+        {
+            Name = "hedgehog-rustle",
+            Notes = new[] { 0f, 110f, 190f, 330f, 420f }.Select((at, i) => Noise(Patches.AirNoise, at, 70f + (i % 2) * 25f, 2600f - i * 120f, 1500f, 0.4f, gain: 0.7f)).ToArray(),
         },
         [Sound.SitStand] = new() { Name = "sit-stand", Notes = [Note(Patches.Thump, 45f, 0, 160, 0.3f, transposes: false), Noise(Patches.AirNoise, 0, 120, 500f, 250f, 0.2f, gain: 0.5f)] },
     };

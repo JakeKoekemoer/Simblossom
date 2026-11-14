@@ -1,0 +1,227 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "before: the HUD shows its buttons",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sit: Get up appears",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sit: the screen state says sitting",
+        "status":  "pass",
+        "detail":  "farm.rest,sitting"
+    },
+    {
+        "check":  "sit: the rest bar says Resting while it fills",
+        "status":  "pass",
+        "detail":  "Resting"
+    },
+    {
+        "check":  "sit: the stamina pill stays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sit: the Map and Satchel buttons are gone",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sit: the tool dock is gone",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "thought: a card appears with a line to read",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rest: the bar says Rested when full",
+        "status":  "pass",
+        "detail":  "Rested"
+    },
+    {
+        "check":  "rest: the stamina pill reads full",
+        "status":  "pass",
+        "detail":  "Stamina 100 / 100"
+    },
+    {
+        "check":  "rest: the farmer keeps sitting",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "chimes: the five bell-flowers are there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "chimes: the first flower plays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "chimes: the third flower plays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "chimes: the last flower plays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "chimes: a tap on a flower does not stand the farmer up",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "chimes: the echo replays the three notes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wind chime: its three tubes are playable",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wind chime: a tube plays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "get up: the farmer stands and the HUD is back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "visitor robin: it comes to the bench",
+        "status":  "pass",
+        "detail":  "robin"
+    },
+    {
+        "check":  "visitor robin: tapping it makes it react and writes it in the almanac",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "visitor butterfly: it comes to the bench",
+        "status":  "pass",
+        "detail":  "butterfly"
+    },
+    {
+        "check":  "visitor butterfly: tapping it makes it react and writes it in the almanac",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "visitor hedgehog: it comes to the bench",
+        "status":  "pass",
+        "detail":  "hedgehog"
+    },
+    {
+        "check":  "visitor hedgehog: tapping it makes it react and writes it in the almanac",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "visitor cat: it comes to the bench",
+        "status":  "pass",
+        "detail":  "cat"
+    },
+    {
+        "check":  "visitor cat: tapping it makes it react and writes it in the almanac",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rested: the thought card says so",
+        "status":  "pass",
+        "detail":  "You feel properly rested."
+    },
+    {
+        "check":  "rested: the stamina pill says Rested x3 after ten seconds full",
+        "status":  "pass",
+        "detail":  "Stamina 100 / 100 · Rested ×3"
+    },
+    {
+        "check":  "rested: standing up keeps it",
+        "status":  "pass",
+        "detail":  "Stamina 100 / 100 · Rested ×3"
+    },
+    {
+        "check":  "garden bench: its card offers Sit",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "garden bench: the farmer sits",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "garden bench: there are no bell-flowers here",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "village: the bench is on the map",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "village: a thought about the square",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "village: Get up and the rest bar show",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "village: the robin comes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "village: Get up clears the overlay",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "almanac: the Visitors tab shows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "almanac: it counts the visitors met",
+        "status":  "pass",
+        "detail":  "4 of 4 visitors met"
+    },
+    {
+        "check":  "almanac: a slot for each visitor",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "reduced: sitting still shows Get up",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "reduced: the flower still plays",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

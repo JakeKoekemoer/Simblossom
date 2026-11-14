@@ -432,7 +432,7 @@ public class SfxTests
             Assert.NotEmpty(cue.Notes);
             Assert.True(cue.TotalMs is > 20 and < 1500, $"{sound} lasts {cue.TotalMs} ms");
         }
-        Assert.Equal(24, Enum.GetValues<Sound>().Length); // 16 + the eight pond cues (SB-15)
+        Assert.Equal(29, Enum.GetValues<Sound>().Length); // 16 + the eight pond cues (SB-15) + the five bench cues (SB-30)
     }
 
     [Fact]

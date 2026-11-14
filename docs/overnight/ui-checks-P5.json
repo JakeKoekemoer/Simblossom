@@ -122,7 +122,7 @@
     {
         "check":  "dragging moves the view",
         "status":  "pass",
-        "detail":  "plot x 1030 -\u003e 641"
+        "detail":  "plot x 1030 -\u003e 649"
     },
     {
         "check":  "plot card opens after the walk",
@@ -197,12 +197,17 @@
     {
         "check":  "the bench opens the rest overlay",
         "status":  "pass",
-        "detail":  "farm.rest"
+        "detail":  "farm.rest,sitting"
     },
     {
-        "check":  "resting refills stamina and the farmer stands up",
+        "check":  "resting refills stamina and the farmer keeps sitting until Get up (SB-25)",
         "status":  "pass",
         "detail":  "Stamina 100 / 100"
+    },
+    {
+        "check":  "Get up stands the farmer up",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "the field sign opens the upgrades sheet",

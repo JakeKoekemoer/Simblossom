@@ -77,7 +77,8 @@ public sealed record CompostPlot(string PlotId) : ICommand;
 // Movement
 public sealed record WalkTo(TargetId Target) : ICommand;
 public sealed record WalkToPoint(float X, float Y) : ICommand;
-public sealed record Sit : ICommand;
+/// <summary>Sit on a bench. The cottage bench by default; the id of a decor spot holding a Garden bench (SB-30); or "village" for the market square bench.</summary>
+public sealed record Sit(string Spot = "") : ICommand;
 public sealed record StandUp : ICommand;
 
 /// <summary>SB-26: play a chime while sitting. 0 to 4 are the bell-flowers at the bench's feet, 5 to 7 the tubes of a placed Wind chime.</summary>

@@ -196,11 +196,14 @@ public sealed class FarmCanvasView : GraphicsView
         var rules = _session!.Content.Bench.Camera;
         _preSitZoom = Camera.ZoomIndex;
         if (Camera.SetZoomIndex(Camera.NearestStep(rules.Zoom))) CameraChanged?.Invoke();
-        var look = _session.World?.Layout.BenchPlace?.LookAt;
+        var layout = _session.World?.Layout;
+        var look = layout?.BenchPlace?.LookAt;
         _following = false;
-        if (look is null) return;
+        // The market square bench is on the village map, which has no farm camera.
+        if (look is null || layout is null || _session.Bench is not { } bench || bench.BenchId == GameSession.VillageBench) return;
         _sitFrom = Camera.Centre;
-        _sitTo = new Vector2(look.Value.X, look.Value.Y);
+        // Every bench looks the way the cottage bench does: the look-at point is an offset from the seat in use.
+        _sitTo = new Vector2(look.Value.X + bench.AnchorX - layout.Bench.X, look.Value.Y + bench.AnchorY - layout.Bench.Y);
         _sitEase = 0;
         if (_drawable.ReducedEffects || rules.EaseSeconds <= 0) AdvanceSitEase(float.MaxValue);
     }
