@@ -60,6 +60,7 @@ public static class CraftingService
         "can" => tools.CanLevel,
         "hoe" => tools.HoeLevel,
         "basket" => tools.BasketLevel,
+        "rod" => tools.RodLevel,
         _ => tools.SatchelLevel,
     };
 
@@ -78,6 +79,7 @@ public static class CraftingService
         if (ToolEffect(recipe) is { } tool)
         {
             int have = ToolLevel(state.Tools, tool.Tool);
+            if (tool.Tool == "rod" && have < 1) return "Find the battered rod first.";
             if (have >= tool.Level) return "You already have this.";
             if (have < tool.Level - 1) return $"Make the Lv {tool.Level - 1} first.";
             if (state.Jobs.Any(j => j.Recipe == recipe.Id)) return "It's already being made.";
@@ -156,6 +158,7 @@ public static class CraftingService
                 case "can": state.Tools.CanLevel = tool.Level; break;
                 case "hoe": state.Tools.HoeLevel = tool.Level; break;
                 case "basket": state.Tools.BasketLevel = tool.Level; break;
+                case "rod": state.Tools.RodLevel = tool.Level; break;
                 default:
                     state.Tools.SatchelLevel = tool.Level;
                     state.Inventory.Satchel.Capacity = InventoryService.SatchelCapacity(tool.Level, content);
