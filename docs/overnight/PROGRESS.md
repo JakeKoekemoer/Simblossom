@@ -189,7 +189,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.3e | Fishing: tintable fish rendering (SB-12) | done | 9c2f59c | 1574 | tint slots, patterns, bucketed cache; gallery P14-fishing-00 looked at (perf rerun in 14.3h) |
 | 14.3f | Fishing: legendary, Catch card, almanac (SB-13) | done | a437431 | 1605 | records, odds and pity, Catch card, Pond tab, village news and print (emulator look in 14.3h) |
 | 14.3g | Fishing: rod upgrades (SB-14) | done | 80c9c55 | 1615 | rod2 and rod3 workshop recipes (workshop.recipe.rod2 and rod3 rows in 14.3h) |
-| 14.3h | Fishing: audio, sweep, docs (SB-15) | | | | |
+| 14.3h | Fishing: audio, sweep, docs (SB-15) | done | HASH | 1629 | audio, rows D3.36-51, P14-fishing 30/30, sweep 5/5, perf re-run noted, docs |
 | 14.4a | Bench: sitting view (SB-25) | | | | |
 | 14.4b | Bench: farmer thoughts (SB-27) | | | | |
 | 14.4c | Bench: musical chimes (SB-26) | | | | |

@@ -15,6 +15,7 @@ public sealed partial class FarmScreen
     private Label _fishProgress = null!, _fishHintLabel = null!;
     private Border? _actionButton;
     private bool _fishUiShown;
+    private long _lastReelTick;
 
     private void BuildFishingHud()
     {
@@ -95,6 +96,13 @@ public sealed partial class FarmScreen
         {
             _fishHintLabel.Text = hint;
             ReportProbeSoon();
+        }
+
+        // A ratchet tick about every tenth of a second while the button is held on a fish.
+        if (reeling && snap.Holding && Environment.TickCount64 - _lastReelTick > 110)
+        {
+            _lastReelTick = Environment.TickCount64;
+            Ui.Audio?.Play(Simblossom.Audio.Sound.ReelTick);
         }
 
         _fishButton.Label = biting ? "Tap!" : "Hold";

@@ -2591,7 +2591,7 @@
                      {
                          "row":  "D3.27",
                          "screen":  "Charm sheet",
-                         "control":  "Where's the clutter?",
+                         "control":  "Where\u0027s the clutter?",
                          "id":  "charm.sheet.where",
                          "setup":  [
                                        "closepanels",
@@ -2714,6 +2714,237 @@
                                    ],
                          "expect":  {
                                         "coveredBy":  "scripts/ui/checks/P14-charm.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.36",
+                         "screen":  "Pond card",
+                         "control":  "The pond card",
+                         "id":  "farm.pond.card",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.37",
+                         "screen":  "Pond card",
+                         "control":  "Water state in words",
+                         "id":  "farm.pond.state",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.38",
+                         "screen":  "Pond card",
+                         "control":  "Cast a line",
+                         "id":  "farm.pond.cast",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.39",
+                         "screen":  "Pond card",
+                         "control":  "Pond almanac",
+                         "id":  "farm.pond.almanac",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.40",
+                         "screen":  "Pond card",
+                         "control":  "Close",
+                         "id":  "farm.pond.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.41",
+                         "screen":  "Fishing",
+                         "control":  "Reel bar",
+                         "id":  "farm.fishing.reel",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.42",
+                         "screen":  "Fishing",
+                         "control":  "Hold the green button",
+                         "id":  "farm.fishing.hold",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.43",
+                         "screen":  "Fishing",
+                         "control":  "Progress",
+                         "id":  "farm.fishing.progress",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.44",
+                         "screen":  "Catch card",
+                         "control":  "The catch card",
+                         "id":  "farm.catch.card",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.45",
+                         "screen":  "Catch card",
+                         "control":  "Keep",
+                         "id":  "farm.catch.keep",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.46",
+                         "screen":  "Catch card",
+                         "control":  "Release",
+                         "id":  "farm.catch.release",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-fishing.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.47",
+                         "screen":  "Journal",
+                         "control":  "Pond tab",
+                         "id":  "journal.pond.tab",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal"
+                                   ],
+                         "expect":  {
+                                        "control":  "journal.pond.heading"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.48",
+                         "screen":  "Journal",
+                         "control":  "A fish slot",
+                         "id":  "journal.pond.slot.minnow",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal:pond"
+                                   ],
+                         "expect":  {
+                                        "stay":  "journal"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.49",
+                         "screen":  "Journal",
+                         "control":  "How to fish",
+                         "id":  "journal.pond.tutorial",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen journal:pond"
+                                   ],
+                         "expect":  {
+                                        "control":  "journal.pond.tips"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.50",
+                         "screen":  "Workshop",
+                         "control":  "Mended rod recipe",
+                         "id":  "workshop.recipe.rod2",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen workshop",
+                                       "tap:workshop.tab.tools"
+                                   ],
+                         "expect":  {
+                                        "stay":  "workshop"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.51",
+                         "screen":  "Workshop",
+                         "control":  "Fine rod recipe",
+                         "id":  "workshop.recipe.rod3",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen workshop",
+                                       "tap:workshop.tab.tools"
+                                   ],
+                         "expect":  {
+                                        "stay":  "workshop"
                                     },
                          "order":  0
                      }

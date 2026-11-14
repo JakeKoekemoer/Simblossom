@@ -37,3 +37,14 @@ Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower t
 - **Frame times**: the median frame is 16 to 17 ms (60 fps). The slow tail (90th percentile 48 ms) and the janky-frame share (40 to 55 percent) come from the emulator: its software compositor, the Debug runtime, and the `adb` broadcasts the script sends while walking (`Number Slow UI thread` is about 20 percent of frames, GPU time is 7 ms median). A real phone and a Release build are the morning check (Appendix F4).
 - **Memory**: the bitmap cache budget went from 96 MB to 64 MB. With 96 MB the same run measured 258 MB, 289 MB, 309 MB, 318 MB and 330 MB, over the 300 MB budget from zoom step 3; with 64 MB it measures 258 MB to 303 MB in a Debug build, at the budget at the closest zoom. A Release build carries less runtime overhead.
 - **Allocations**: not profiled separately. The draw time (4 to 7 ms with no growth in the worst frames beyond cache fills) is the evidence that nothing heavy happens per frame; a proper allocation trace is a job for a real phone.
+
+## Pond fishing re-run (14.3h, 14 Nov 2026; Debug build on the emulator, after SB-12)
+| Step | Zoom | Frames | p50 | p90 | p95 | PSS |
+|---|---|---|---|---|---|---|
+| 1 | 0.5 | 268 | 17 ms | 69 ms | 150 ms | 283 MB |
+| 2 | 0.65 | 408 | 16 ms | 48 ms | 65 ms | 299 MB |
+| 3 | 0.8 | 366 | 17 ms | 48 ms | 85 ms | 325 MB |
+| 4 | 1.0 | 425 | 16 ms | 32 ms | 48 ms | 335 MB |
+| 5 | 1.25 | 420 | 17 ms | 38 ms | 48 ms | 363 MB |
+
+The median frame is still 16 to 17 ms. The bitmap cache budget in the app is still 64 MB; the tinted fish are only drawn on cards, slots and the almanac, never on the farm, and a colour bucket costs one bitmap (at most 384 x 3 per asset and scale). Memory is 25 to 60 MB above the Phase 12 run at the higher zoom steps (two more runs gave 284 to 378 MB, so the emulator's run-to-run spread is about 40 MB); the growth since Phase 12 comes from the farm's new props (clutter, decorations) and cannot be pinned on the fish art with this script. Recorded in docs/BLOCKERS.md with a fallback.

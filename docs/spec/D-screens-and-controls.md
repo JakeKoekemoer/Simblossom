@@ -387,3 +387,13 @@ Reached from: Menu
 | Decor sheet and card | Field sheet and card | `farm.decor.sheet`, `farm.decor.place.<id>`, `farm.decor.close`; the card has `farm.decor.move` and `farm.decor.putaway`. Empty decor spots show a faint dashed circle only while something can be placed or moved. |
 | Sell lists and market results | Store counter, market stall | One hint line: "Prices -9% · your farm looks Untidy. Tidy up to earn more." (none when Plain); market results add "Shoppers liked the look of your farm." when charm is above zero. |
 | Morning summary row | Morning summary | "Your farm now looks Tidy · prices +4%" with a See why button that opens the Charm sheet. |
+
+### D3 additions for pond fishing (SB-9 to SB-15)
+| Screen | Built like | Contents and controls |
+|---|---|---|
+| Pond card | Farm card | Opens when the farmer reaches the south bank (tap anywhere on the pond). `farm.pond.title` "The pond", `farm.pond.state` the water in words ("Still water", "Rain patters on the pond", "Something is moving under the surface") and the rod ("Mended rod"), buttons `farm.pond.cast` (green; greyed with "You need a rod" until it is found), `farm.pond.almanac` (opens the Journal Pond tab), `farm.pond.close`. Probe id `farm.pond.card`. |
+| Fishing | Farm HUD | While a line is out: a hint pill `farm.fishing.hint` (no clocks), the big round button `farm.fishing.hold` ("Tap!" at a bite, "Hold" while reeling; it takes the green action button's place) and the reel bar `farm.fishing.reel` on the right with the strip's `farm.fishing.progress` percentage. Tap the ground or press back while waiting to reel in. |
+| Catch card | Field sheet | `farm.catch.card`: the fish at 2x (`farm.catch.name`, `.tier`, `.length`, `.price`, `.special` for the Legendary), buttons `farm.catch.keep` (green), `farm.catch.release`, `farm.catch.close` (keeps the fish). Rare: sparkle ring; Very rare: gold frame; Legendary: both and a golden shimmer. |
+| Journal, Pond tab | Journal tab | `journal.pond.tab`, `journal.pond.heading`, `journal.pond.summary` ("3 of 14 fish caught"), fourteen slots `journal.pond.slot.<id>` (tinted best catch with length and count, or a silhouette and a "when it bites" hint), `journal.pond.tutorial` ("How to fish", shows `journal.pond.tips`), `journal.pond.go`. |
+| Workshop, Tools tab | Recipe cards | `workshop.recipe.rod2` (Mended rod) and `workshop.recipe.rod3` (Fine rod). |
+| Satchel, Tools tab | Tool tile | `satchel.tool.rod` once the rod is found; fish tiles `satchel.fish.<n>` on the Produce tab, `counter.fish.<n>` and `counter.sellfish.<n>` at the store, `storage.fish.<n>`, `stall.pickfish.<n>`. |

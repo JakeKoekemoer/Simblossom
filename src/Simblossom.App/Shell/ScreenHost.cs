@@ -244,8 +244,19 @@ public sealed class ScreenHost : Grid
         Audio.SetDialogue(_panels.Any(p => p.ScreenId == "scene") || CurrentScreen is "store" or "resident");
     }
 
+    /// <summary>The catch chime by tier: three notes, a fourth from Rare, the six-note fanfare for the Legendary (which dips the music itself).</summary>
+    private Simblossom.Audio.Sound CatchSound(Simblossom.Contracts.FishCaught caught) =>
+        Game.Content.Fish.Find(caught.SpeciesId)?.Tier switch
+        {
+            Simblossom.Domain.Fishing.FishTier.Legendary => Simblossom.Audio.Sound.CatchLegendary,
+            >= Simblossom.Domain.Fishing.FishTier.Rare => Simblossom.Audio.Sound.CatchRare,
+            _ => Simblossom.Audio.Sound.CatchCommon,
+        };
+
     private void PlaySoundFor(Simblossom.Contracts.IGameEvent e)
     {
+        // The bobber settles when the cast lands.
+        if (e is Simblossom.Contracts.CastStarted && Audio is not null) Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(600), () => Audio?.Play(Simblossom.Audio.Sound.BobberPlop));
         if (e is Simblossom.Contracts.CharmChanged { Improved: true }) Settings.Buzz(); // a small tick when the farm looks better, never when it looks worse
         if (Audio is null) return;
         var sound = e switch
@@ -262,6 +273,10 @@ public sealed class ScreenHost : Grid
             Simblossom.Contracts.Arrived a when a.Target.Kind == Simblossom.Contracts.TargetId.Building => Simblossom.Audio.Sound.Door,
             Simblossom.Contracts.SatDown or Simblossom.Contracts.StoodUp => Simblossom.Audio.Sound.SitStand,
             Simblossom.Contracts.Footstep => Simblossom.Audio.Sound.Footstep,
+            Simblossom.Contracts.CastStarted => Simblossom.Audio.Sound.FishCast,
+            Simblossom.Contracts.BiteStarted => Simblossom.Audio.Sound.FishBite,
+            Simblossom.Contracts.FishSlipped => Simblossom.Audio.Sound.FishSlip,
+            Simblossom.Contracts.FishCaught c => CatchSound(c),
             Simblossom.Contracts.LotBuilt or Simblossom.Contracts.BuildingFinished => Simblossom.Audio.Sound.PlopIn,
             _ => (Simblossom.Audio.Sound?)null,
         };

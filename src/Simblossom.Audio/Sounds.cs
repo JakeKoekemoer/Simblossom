@@ -19,6 +19,15 @@ public enum Sound
     HenCluck,
     PageTurn,
     SitStand,
+    // Pond fishing (SB-15)
+    FishCast,
+    BobberPlop,
+    FishBite,
+    ReelTick,
+    FishSlip,
+    CatchCommon,
+    CatchRare,
+    CatchLegendary,
 }
 
 /// <summary>The cues for every <see cref="Sound"/>. Nothing here is ever harsh: errors are a soft low tone.</summary>
@@ -56,6 +65,21 @@ public static class Sfx
         [Sound.Door] = new() { Name = "door", Notes = [Note(Patches.WoodNote, 45f, 0, 160, 0.46f, gain: 0.9f), Noise(Patches.AirNoise, 30, 140, 700f, 300f, 0.3f, gain: 0.6f)] },
         [Sound.HenCluck] = new() { Name = "hen-cluck", Notes = [Noise(Patches.AirNoise, 0, 60, 1800f, 1100f, 0.5f, gain: 0.8f), Noise(Patches.AirNoise, 90, 60, 1700f, 1000f, 0.45f, gain: 0.8f), Noise(Patches.AirNoise, 190, 90, 2000f, 1200f, 0.4f, gain: 0.7f)] },
         [Sound.PageTurn] = new() { Name = "page-turn", Notes = [Noise(Patches.AirNoise, 0, 200, 3200f, 1200f, 0.34f, gain: 0.7f)] },
+        // SB-15: the pond. A whoosh, a plop, two high plucks for the bite, a ratchet tick, the soft low error tone for a slip, and a rising arpeggio
+        // for the catch: three notes, a fourth for a Rare, and a six-note bell fanfare for the Legendary that dips the music to 40 percent for 3 s.
+        [Sound.FishCast] = new() { Name = "fish-cast", Notes = [Noise(Patches.AirNoise, 0, 380, 700f, 2800f, 0.42f, gain: 0.8f), Note(Patches.PureTone, 79f, 250, 120, 0.08f, gain: 0.4f)] },
+        [Sound.BobberPlop] = new() { Name = "bobber-plop", Notes = [Note(Patches.Bloop, 62f, 0, 190, 0.38f, glideSemis: 5f, glideMs: 110f), Note(Patches.Tick, 88f, 60, 40, 0.16f)] },
+        [Sound.FishBite] = new() { Name = "fish-bite", Notes = [Note(Patches.BrightPluck, 91f, 0, 70, 0.42f), Note(Patches.BrightPluck, 96f, 95, 110, 0.44f)] },
+        [Sound.ReelTick] = new() { Name = "reel-tick", Notes = [Note(Patches.Tick, 74f, 0, 35, 0.3f, gain: 0.7f, transposes: false)] },
+        [Sound.FishSlip] = new() { Name = "fish-slip", Notes = [Note(Patches.WoodNote, 50f, 0, 90, 0.4f, gain: 0.8f), Note(Patches.WoodNote, 48f, 100, 110, 0.32f, gain: 0.8f)] },
+        [Sound.CatchCommon] = new() { Name = "catch-common", Notes = [Note(Patches.RoundBell, 72f, 0, 200, 0.42f), Note(Patches.RoundBell, 76f, 120, 200, 0.42f), Note(Patches.RoundBell, 79f, 240, 320, 0.46f)] },
+        [Sound.CatchRare] = new() { Name = "catch-rare", Notes = [Note(Patches.RoundBell, 72f, 0, 200, 0.42f), Note(Patches.RoundBell, 76f, 120, 200, 0.42f), Note(Patches.RoundBell, 79f, 240, 220, 0.46f), Note(Patches.GlassChime, 84f, 360, 420, 0.46f)] },
+        [Sound.CatchLegendary] = new()
+        {
+            Name = "catch-legendary", DuckDb = 7.96f, DuckMs = 3000f,
+            Notes = [Note(Patches.RoundBell, 72f, 0, 260, 0.46f), Note(Patches.RoundBell, 76f, 130, 260, 0.46f), Note(Patches.RoundBell, 79f, 260, 260, 0.48f),
+                     Note(Patches.GlassChime, 84f, 390, 300, 0.5f), Note(Patches.GlassChime, 88f, 540, 340, 0.5f), Note(Patches.RoundBell, 91f, 700, 520, 0.54f)],
+        },
         [Sound.SitStand] = new() { Name = "sit-stand", Notes = [Note(Patches.Thump, 45f, 0, 160, 0.3f, transposes: false), Noise(Patches.AirNoise, 0, 120, 500f, 250f, 0.2f, gain: 0.5f)] },
     };
 
