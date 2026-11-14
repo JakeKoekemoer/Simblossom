@@ -20,6 +20,10 @@ public sealed partial class GameSession
     private ICommand? _onArrival;
     private bool _facingLeft;
     private bool _holdingRod;
+    private BenchSession? _bench;
+
+    /// <summary>The bench scene while the farmer sits (SB-25), or null. Read every frame by the App; not part of the cached snapshot.</summary>
+    public BenchView? Bench => _bench?.View;
 
     /// <summary>The farm as a place to walk. Null in rule tests that need no walking: commands then act at once.</summary>
     public FarmWorld? World { get; private set; }
@@ -156,6 +160,8 @@ public sealed partial class GameSession
 
         State.Player.Sitting = true;
         State.Player.Stamina.RefillRemainderMs = 0;
+        _bench = new BenchSession("cottage");
+        if (World?.Layout.BenchPlace is { } place) _facingLeft = place.FacingLeft;
         Raise(new SatDown());
         return CommandResult.Done;
     }
@@ -170,6 +176,7 @@ public sealed partial class GameSession
     private void StandNow()
     {
         State.Player.Sitting = false;
+        _bench = null;
         Raise(new StoodUp());
     }
 
@@ -194,12 +201,8 @@ public sealed partial class GameSession
                 Touch();
                 RaiseStamina();
             }
-            if (full)
-            {
-                // Stands up by itself when full.
-                StandNow();
-                Touch();
-            }
+            // SB-25: a full bar no longer stands the farmer up; they stay until a tap or Get up.
+            _bench?.Tick(seconds, full);
             return State.Player.Sitting;
         }
 

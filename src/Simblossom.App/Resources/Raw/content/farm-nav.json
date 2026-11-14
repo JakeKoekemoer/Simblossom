@@ -204,7 +204,15 @@
  "bench": {
   "x": 700,
   "y": 250,
-  "_note": "by the cottage, on open grass; move if it overlaps the cottage sprite"
+  "_note": "by the cottage, on open grass; move if it overlaps the cottage sprite",
+  "lookAt": { "x": 800, "y": 400 },
+  "facing": "right",
+  "flowers": [ { "x": 656, "y": 276 }, { "x": 678, "y": 284 }, { "x": 700, "y": 288 }, { "x": 722, "y": 284 }, { "x": 744, "y": 276 } ],
+  "robin": { "x": 712, "y": 244 },
+  "butterfly": [ { "x": 600, "y": 300 }, { "x": 700, "y": 270 }, { "x": 800, "y": 320 } ],
+  "hedgehogFrom": { "x": 560, "y": 290 },
+  "hedgehogTo": { "x": 840, "y": 290 },
+  "cat": { "x": 726, "y": 262 }
  },
  "debrisSpots": "8 spots chosen in Phase 8.4 on open meadow, not on paths, fields, lots or blockers"
 }

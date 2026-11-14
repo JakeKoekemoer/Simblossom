@@ -209,20 +209,7 @@ public sealed partial class FarmScreen
         _sheet.IsVisible = false;
         Place(_sheet, 230, 52, 456, 296);
 
-        _restLabel = Ui.Text("Resting…", 15, Fonts.FrauncesBold);
-        _restBarHost = new Grid();
-        _rest = Ui.Panel("farm.rest", new VerticalStackLayout
-        {
-            Spacing = 8,
-            Children =
-            {
-                _restLabel,
-                _restBarHost,
-                Ui.Button("farm.rest.getup", "Get up", () => Do(new StandUp()), ButtonKind.Option),
-            },
-        });
-        _rest.IsVisible = false;
-        Place(_rest, 348, 232, 220, 122);
+        BuildBenchHud();
     }
 
     // ---- small layout helpers ----
@@ -301,14 +288,7 @@ public sealed partial class FarmScreen
             _seedLabel.Text = "No seeds";
         }
 
-        bool sitting = _session.Farmer.Sitting;
-        _rest.IsVisible = sitting;
-        if (sitting)
-        {
-            _restLabel.Text = $"Resting… {hud.Stamina} / {hud.StaminaMax}";
-            _restBarHost.Children.Clear();
-            _restBarHost.Children.Add(Ui.Bar(hud.Stamina / (double)hud.StaminaMax, Palette.Sage, 186, 10));
-        }
+        UpdateBenchHud(_session.Farmer.Sitting, _session.Bench?.Full ?? false, hud.Stamina, hud.StaminaMax);
 
         if (_cardKind == "plot" && Canvas.Scene.SelectedPlotId is { } plotId) ShowPlotCard(plotId, keepArmed: true);
         RefreshDecorHints();
@@ -896,6 +876,7 @@ public sealed partial class FarmScreen
         if (_card is { IsVisible: true }) open.Add(_cardKind == "pond" ? "farm.pond.card" : "farm.card." + _cardKind);
         if (_sheet is { IsVisible: true }) open.Add(_cardKind == "catch" ? "farm.catch.card" : "farm.sheet");
         if (_rest is { IsVisible: true }) open.Add("farm.rest");
+        if (_session?.Farmer.Sitting == true) open.Add("sitting");
         if (_overviewPanel is { IsVisible: true }) open.Add("farm.overview");
         return open.ToArray();
     }

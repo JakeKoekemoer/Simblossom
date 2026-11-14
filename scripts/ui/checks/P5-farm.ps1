@@ -112,7 +112,10 @@ Check 'the bench opens the rest overlay' ($map.Panels -contains 'farm.rest') ($m
 Shot 'P5-10-resting'
 Start-Sleep -Seconds 7
 $map = Get-Map
-Check 'resting refills stamina and the farmer stands up' ($map.Controls['farm.hud.stamina'].Label -eq 'Stamina 100 / 100' -and -not ($map.Panels -contains 'farm.rest')) $map.Controls['farm.hud.stamina'].Label
+Check 'resting refills stamina and the farmer keeps sitting until Get up (SB-25)' ($map.Controls['farm.hud.stamina'].Label -eq 'Stamina 100 / 100' -and ($map.Panels -contains 'farm.rest')) $map.Controls['farm.hud.stamina'].Label
+[void](Tap-Id 'farm.bench.getup' 800)
+$map = Get-Map
+Check 'Get up stands the farmer up' (-not ($map.Panels -contains 'farm.rest')) ($map.Panels -join ',')
 
 # Field sign: the upgrades sheet; an upgrade builds the next fence.
 Send-Debug 'coins 1000' 400

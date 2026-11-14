@@ -28,6 +28,7 @@ public static class ContentValidator
         ValidateFish(content, errors);
         ValidateClutter(content, errors);
         ValidateDecorations(content, errors);
+        errors.AddRange(Bench.BenchValidator.Validate(content));
         errors.AddRange(Story.StoryValidator.Validate(content));
 
         return errors;

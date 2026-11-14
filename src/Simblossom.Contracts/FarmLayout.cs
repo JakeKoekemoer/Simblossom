@@ -57,6 +57,13 @@ public sealed record PondLayout(Pt Centre, float Rx, float Ry, Pt FishingSpot, P
 /// <summary>A rock, stump or mushroom patch on the meadow (content/farm-debris.json).</summary>
 public sealed record DebrisSpot(string Id, string Kind, float X, float Y);
 
+/// <summary>
+/// What the cottage bench looks at and the small things round it (SB-25 to SB-28): the point the camera frames while sitting, which way the
+/// farmer faces, the five bell-flowers at the bench's feet, and the places the visitors come to (the robin's perch, the butterfly's three
+/// points, the hedgehog's start and end, the cat's place beside the farmer).
+/// </summary>
+public sealed record BenchLayout(Pt LookAt, bool FacingLeft, IReadOnlyList<Pt> Flowers, Pt Robin, IReadOnlyList<Pt> Butterfly, Pt HedgehogFrom, Pt HedgehogTo, Pt Cat);
+
 public sealed record Blocker(string Label, bool IsEllipse, float X, float Y, float W, float H)
 {
     public static Blocker Ellipse(string label, float cx, float cy, float rx, float ry) => new(label, true, cx, cy, rx, ry);
@@ -80,7 +87,8 @@ public sealed record FarmLayout(
     IReadOnlyList<DebrisSpot>? DebrisSpots = null,
     IReadOnlyList<ClutterSpot>? ClutterSpotList = null,
     IReadOnlyList<DecorSpot>? DecorSpotList = null,
-    PondLayout? Pond = null)
+    PondLayout? Pond = null,
+    BenchLayout? BenchPlace = null)
 {
     public const string HomeField = "field";
 

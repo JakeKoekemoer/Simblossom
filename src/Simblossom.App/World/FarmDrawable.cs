@@ -232,10 +232,25 @@ public sealed class FarmDrawable : IDrawable
             canvas.FillColor = Color.FromRgba(246, 227, 174, (int)(Math.Clamp(ShimmerAlpha, 0f, 1f) * 255));
             canvas.FillRectangle(dirtyRect);
         }
+        if (farmer.Sitting && !ReducedEffects) DrawVignette(canvas, dirtyRect);
         if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
 
         NeedsAnotherFrame = _tiles.Unfinished;
         LastDrawTicks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
+    }
+
+    /// <summary>SB-25: a very soft darkening of the edges while sitting (none with Reduced effects). Never a golden-hour tint (A.1 #11).</summary>
+    private static void DrawVignette(ICanvas canvas, RectF area)
+    {
+        var paint = new RadialGradientPaint(
+        [
+            new PaintGradientStop(0f, Color.FromRgba(40, 36, 28, 0)),
+            new PaintGradientStop(0.62f, Color.FromRgba(40, 36, 28, 0)),
+            new PaintGradientStop(1f, Color.FromRgba(40, 36, 28, 46)),
+        ])
+        { Center = new Point(0.5, 0.5), Radius = 0.85 };
+        canvas.SetFillPaint(paint, area);
+        canvas.FillRectangle(area);
     }
 
     private static string CropKey(string cropId, int stage) => stage switch

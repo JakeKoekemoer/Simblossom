@@ -54,6 +54,13 @@ public sealed partial class FarmScreen : Grid
     private void OnWorldTapped(Vector2 world, WorldTarget? target)
     {
         if (_session is null) return;
+        // SB-25: any tap on the world stands the farmer up first; the tap is then handled as usual (walk there).
+        // A tap on the bench itself only stands up. Chime flowers and visitors take their own taps (later tasks).
+        if (_session.Farmer.Sitting && target is { Id.Kind: TargetId.Bench })
+        {
+            Do(new StandUp());
+            return;
+        }
         if (target is null)
         {
             CloseCards();

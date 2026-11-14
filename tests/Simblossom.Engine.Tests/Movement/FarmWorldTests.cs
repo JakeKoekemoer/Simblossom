@@ -415,7 +415,7 @@ public class WalkingTests
     }
 
     [Fact]
-    public void Sit_WalksToTheBench_Sits_RefillsStamina_AndStandsUpWhenFull()
+    public void Sit_WalksToTheBench_Sits_RefillsStamina_AndKeepsSittingWhenFull()
     {
         var w = new WalkingFarm();
         w.Farm.State.Player.Stamina.Current = 40;
@@ -427,15 +427,16 @@ public class WalkingTests
         var dateBefore = w.Farm.State.Date;
 
         float t = 0;
-        while (w.Session.Farmer.Sitting && t < 20)
+        // SB-25 changed this: a full bar no longer stands the farmer up, so the loop runs until the bar is full.
+        while (w.Farm.State.Player.Stamina.Current < 100 && t < 20)
         {
             w.Session.Tick(TimeSpan.FromSeconds(1 / 60.0));
             t += 1 / 60f;
         }
 
         Assert.Equal(100, w.Farm.State.Player.Stamina.Current);
-        Assert.False(w.Session.Farmer.Sitting);
-        Assert.Contains(w.Farm.Events, e => e is StoodUp);
+        Assert.True(w.Session.Farmer.Sitting);
+        Assert.DoesNotContain(w.Farm.Events, e => e is StoodUp);
         Assert.InRange(t, 3.5f, 4.6f);             // 60 points at 15 a second
         Assert.Equal(dateBefore, w.Farm.State.Date); // resting never moves the date
     }

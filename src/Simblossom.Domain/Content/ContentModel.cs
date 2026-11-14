@@ -288,6 +288,8 @@ public sealed record GameContent
     public Domain.Charm.DecorRules Decor { get; init; } = Domain.Charm.DecorRules.Empty;
     /// <summary>The pond: fish, tier weights and rods (content/fish.json).</summary>
     public Domain.Fishing.FishRules Fish { get; init; } = Domain.Fishing.FishRules.Empty;
+    /// <summary>The bench scene: camera, thoughts, chimes, visitors, the rested buff (content/bench.json).</summary>
+    public Domain.Bench.BenchRules Bench { get; init; } = Domain.Bench.BenchRules.Empty;
     /// <summary>The tutorial cards and How to play topics (content/tips.json).</summary>
     public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
     /// <summary>The guided walkthrough for a new farm (content/tutorial.json).</summary>

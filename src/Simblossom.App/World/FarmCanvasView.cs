@@ -32,6 +32,12 @@ public sealed class FarmCanvasView : GraphicsView
     private Vector2? _glideTarget;
     private bool _following, _wasWalking;
 
+    // SB-25: the sitting view. The zoom step before sitting is put back on standing; the centre eases to the bench's look-at point.
+    private bool _wasSitting;
+    private int _preSitZoom;
+    private Vector2 _sitFrom, _sitTo;
+    private float _sitEase = -1;
+
     public FarmCanvasView(AssetCatalog catalog, BitmapCache cache, FarmLayout layout)
     {
         float density = (float)DeviceDisplay.MainDisplayInfo.Density;
@@ -143,6 +149,11 @@ public sealed class FarmCanvasView : GraphicsView
         if (_session is not null)
         {
             if (_session.Tick(TimeSpan.FromSeconds(dt))) busy = true;
+            bool sitting = _session.Farmer.Sitting;
+            if (sitting && !_wasSitting) BeginSitView();
+            else if (!sitting && _wasSitting) EndSitView();
+            _wasSitting = sitting;
+            if (_sitEase >= 0 && AdvanceSitEase(dt)) busy = true;
             bool walking = _session.IsWalking;
             if (_session.FishingActive) _drawable.Time += dt;
             if (walking)
@@ -178,6 +189,42 @@ public sealed class FarmCanvasView : GraphicsView
         if (!busy && !_touchDown) _timer.Stop();
     }
 
+    // ---- the sitting view ----
+
+    private void BeginSitView()
+    {
+        var rules = _session!.Content.Bench.Camera;
+        _preSitZoom = Camera.ZoomIndex;
+        if (Camera.SetZoomIndex(Camera.NearestStep(rules.Zoom))) CameraChanged?.Invoke();
+        var look = _session.World?.Layout.BenchPlace?.LookAt;
+        _following = false;
+        if (look is null) return;
+        _sitFrom = Camera.Centre;
+        _sitTo = new Vector2(look.Value.X, look.Value.Y);
+        _sitEase = 0;
+        if (_drawable.ReducedEffects || rules.EaseSeconds <= 0) AdvanceSitEase(float.MaxValue);
+    }
+
+    /// <summary>Eases the centre to the look-at point over the content's seconds (instant with Reduced effects). Returns true while moving.</summary>
+    private bool AdvanceSitEase(float dt)
+    {
+        float duration = _session!.Content.Bench.Camera.EaseSeconds;
+        _sitEase = _drawable.ReducedEffects || duration <= 0 ? 1 : Math.Min(1f, _sitEase + dt / duration);
+        float t = _sitEase * _sitEase * (3 - 2 * _sitEase); // smoothstep
+        Camera.JumpTo(Vector2.Lerp(_sitFrom, _sitTo, t));
+        CameraChanged?.Invoke();
+        if (_sitEase < 1) return true;
+        _sitEase = -1;
+        return false;
+    }
+
+    private void EndSitView()
+    {
+        _sitEase = -1;
+        if (Camera.SetZoomIndex(_preSitZoom)) CameraChanged?.Invoke();
+        _following = true; // the camera comes back to the farmer
+    }
+
     // ---- touch ----
 
     private void OnStart(object? sender, TouchEventArgs e)
@@ -195,6 +242,7 @@ public sealed class FarmCanvasView : GraphicsView
     private void OnDrag(object? sender, TouchEventArgs e)
     {
         if (e.Touches.Length == 0) return;
+        if (_session?.Farmer.Sitting == true) return; // drags are ignored while sitting
 
         if (e.Touches.Length >= 2)
         {

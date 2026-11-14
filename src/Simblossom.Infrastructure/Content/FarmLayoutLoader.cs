@@ -19,7 +19,7 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement) };
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement), BenchPlace = ReadBench(navDoc.RootElement) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
@@ -33,6 +33,18 @@ public static class FarmLayoutLoader
         if (!nav.GetProperty("blockers").TryGetProperty("pond", out var pond) || !nav.TryGetProperty("pondFishingSpot", out var spot) || !nav.TryGetProperty("pondLookAt", out var look)) return null;
         return new PondLayout(new Pt(Opt(pond, "cx"), Opt(pond, "cy")), Opt(pond, "rx"), Opt(pond, "ry"),
             new Pt(Opt(spot, "x"), Opt(spot, "y")), new Pt(Opt(look, "x"), Opt(look, "y")));
+    }
+
+    /// <summary>The bench's look-at point, facing, bell-flowers and visitor places (the "bench" entry of farm-nav.json). Optional.</summary>
+    private static BenchLayout? ReadBench(JsonElement nav)
+    {
+        var bench = nav.GetProperty("bench");
+        if (!bench.TryGetProperty("lookAt", out var look)) return null;
+        Pt P(JsonElement e, string name) => new(Opt(e.GetProperty(name), "x"), Opt(e.GetProperty(name), "y"));
+        List<Pt> Points(string name) => bench.GetProperty(name).EnumerateArray().Select(e => new Pt(Opt(e, "x"), Opt(e, "y"))).ToList();
+        string facing = bench.TryGetProperty("facing", out var f) ? f.GetString() ?? "right" : "right";
+        return new BenchLayout(new Pt(Opt(look, "x"), Opt(look, "y")), facing == "left", Points("flowers"), P(bench, "robin"), Points("butterfly"),
+            P(bench, "hedgehogFrom"), P(bench, "hedgehogTo"), P(bench, "cat"));
     }
 
     /// <summary>The debris spots (content/farm-debris.json). The file is optional: without it the meadow is clear.</summary>
