@@ -1744,5 +1744,95 @@
         "status":  "pass",
         "detail":  "",
         "screenshot":  "docs/overnight/screens/sweep-D3.71-journal.visitors.slot.robin.png"
+    },
+    {
+        "row":  "D3.74",
+        "id":  "crashreports.close",
+        "screen":  "Crash reports",
+        "control":  "Close",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.74-crashreports.close.png"
+    },
+    {
+        "row":  "D3.72",
+        "id":  "upgrades.building.bench",
+        "screen":  "Buildings and upgrades",
+        "control":  "The Bench building button",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.72-upgrades.building.bench.png"
+    },
+    {
+        "row":  "D3.73",
+        "id":  "farm.bench.hint",
+        "screen":  "Farm",
+        "control":  "The bench upgrade hint",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.75",
+        "id":  "settings.crashreports",
+        "screen":  "Menu",
+        "control":  "Crash reports row",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.76",
+        "id":  "crashreports.item.0",
+        "screen":  "Crash reports",
+        "control":  "A report in the list",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.77",
+        "id":  "crashreports.shareall",
+        "screen":  "Crash reports",
+        "control":  "Share all",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.78",
+        "id":  "crashreports.deleteall",
+        "screen":  "Crash reports",
+        "control":  "Delete all",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.79",
+        "id":  "crashreports.share",
+        "screen":  "Crash reports",
+        "control":  "Share (one report)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.80",
+        "id":  "crashreports.delete",
+        "screen":  "Crash reports",
+        "control":  "Delete (one report)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.81",
+        "id":  "crashreports.back",
+        "screen":  "Crash reports",
+        "control":  "All reports (back to the list)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
     }
 ]

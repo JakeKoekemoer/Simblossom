@@ -1,0 +1,122 @@
+[
+    {
+        "check":  "start: no reports yet",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: the Crash reports row opens the screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "empty: the good-news line shows",
+        "status":  "pass",
+        "detail":  "No crash reports. That is good news."
+    },
+    {
+        "check":  "empty: the privacy line shows",
+        "status":  "pass",
+        "detail":  "Nothing is sent anywhere. Share a report only if you want to."
+    },
+    {
+        "check":  "crash: the game really stopped",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "crash: a report file was written",
+        "status":  "pass",
+        "detail":  "crash-20261115-120231.txt"
+    },
+    {
+        "check":  "crash: the title names the exception type",
+        "status":  "pass",
+        "detail":  "Crash · InvalidOperationException"
+    },
+    {
+        "check":  "crash: the report has the device, the breadcrumbs and no farm name",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "list: the report is listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "list: it says Crash",
+        "status":  "pass",
+        "detail":  "Crash · InvalidOperationException"
+    },
+    {
+        "check":  "read: the report text shows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "share: the file was handed to the share sheet",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "share: the game is still open after the sheet closes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "delete: it asks first",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "delete: Keep it keeps the report",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "delete: the report file is gone",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "delete: the list says no crash reports",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overflow: the game really stopped",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overflow: a report from the exit record was written",
+        "status":  "pass",
+        "detail":  "crash-20261115-120326.txt"
+    },
+    {
+        "check":  "overflow: the report names the overflow and shows one lap of the repeated frames",
+        "status":  "pass",
+        "detail":  "Crash · StackOverflowException"
+    },
+    {
+        "check":  "overflow: it is listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "killed: a report from Android exit record was written",
+        "status":  "pass",
+        "detail":  "Closed by Android · signalled"
+    },
+    {
+        "check":  "share all: one combined file was handed to the share sheet",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "delete all: nothing is left",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

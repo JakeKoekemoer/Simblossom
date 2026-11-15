@@ -3278,5 +3278,124 @@
                                         "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
                                     },
                          "order":  0
+                     },
+                     {
+                         "row":  "D3.74",
+                         "screen":  "Crash reports",
+                         "control":  "Close",
+                         "id":  "crashreports.close",
+                         "setup":  [
+                                       "closepanels",
+                                       "report 2",
+                                       "screen crashreports"
+                                   ],
+                         "expect":  {
+                                        "closed":  "crashreports"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.75",
+                         "screen":  "Menu",
+                         "control":  "Crash reports row",
+                         "id":  "settings.crashreports",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen settings"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.76",
+                         "screen":  "Crash reports",
+                         "control":  "A report in the list",
+                         "id":  "crashreports.item.0",
+                         "setup":  [
+                                       "closepanels",
+                                       "report 2",
+                                       "screen crashreports"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.77",
+                         "screen":  "Crash reports",
+                         "control":  "Share all",
+                         "id":  "crashreports.shareall",
+                         "setup":  [
+                                       "closepanels",
+                                       "report 2",
+                                       "screen crashreports"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.78",
+                         "screen":  "Crash reports",
+                         "control":  "Delete all",
+                         "id":  "crashreports.deleteall",
+                         "setup":  [
+                                       "closepanels",
+                                       "report 2",
+                                       "screen crashreports"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.79",
+                         "screen":  "Crash reports",
+                         "control":  "Share (one report)",
+                         "id":  "crashreports.share",
+                         "setup":  [
+                                       "closepanels",
+                                       "report 1",
+                                       "screen crashreports"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.80",
+                         "screen":  "Crash reports",
+                         "control":  "Delete (one report)",
+                         "id":  "crashreports.delete",
+                         "setup":  [
+                                       "closepanels",
+                                       "report 1",
+                                       "screen crashreports"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.81",
+                         "screen":  "Crash reports",
+                         "control":  "All reports (back to the list)",
+                         "id":  "crashreports.back",
+                         "setup":  [
+                                       "closepanels",
+                                       "report 1",
+                                       "screen crashreports"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
                      }]
 }
