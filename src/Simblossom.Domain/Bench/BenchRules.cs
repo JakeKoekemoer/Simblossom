@@ -3,6 +3,9 @@ namespace Simblossom.Domain.Bench;
 /// <summary>The camera while sitting: the zoom step it eases to and how long that takes (SB-25).</summary>
 public sealed record BenchCameraRules(float Zoom, float EaseSeconds);
 
+/// <summary>SB-34: one level of the cottage bench: points of rest a second, and whether the bell-flowers, the visitors and the rested buff come with it.</summary>
+public sealed record BenchLevelRules(int RestPerSecond, bool Chimes, bool Visitors, bool Rested);
+
 /// <summary>Everything numeric about the bench moments (content/bench.json): SB-25 to SB-30.</summary>
 public sealed record BenchRules
 {
@@ -22,6 +25,15 @@ public sealed record BenchRules
     public string RestedText { get; init; } = "You feel properly rested.";
 
     public ChimeRules Chimes { get; init; } = new();
+
+    /// <summary>SB-34: what each level of the cottage bench gives (index 0 is internal level 1, the Tree stump seat).</summary>
+    public IReadOnlyList<BenchLevelRules> Levels { get; init; } = [new(15, true, true, true), new(15, true, true, true), new(15, true, true, true)];
+
+    /// <summary>The rules of a bench level (internal 1 to 3); anything outside that range uses the nearest.</summary>
+    public BenchLevelRules ForLevel(int level) => Levels[Math.Clamp(level, 1, Levels.Count) - 1];
+
+    /// <summary>The top level: today's bench. Garden benches and the village bench always use it.</summary>
+    public BenchLevelRules Top => Levels[^1];
 
     public VisitorRules Visitors { get; init; } = new();
 

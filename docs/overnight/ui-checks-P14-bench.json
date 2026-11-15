@@ -223,5 +223,30 @@
         "check":  "reduced: the flower still plays",
         "status":  "pass",
         "detail":  ""
+    },
+    {
+        "check":  "level 0: sitting on the stump shows Get up",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "level 0: no bell-flowers at the feet",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "level 0: the rest card points to the upgrades",
+        "status":  "pass",
+        "detail":  "Upgrade the bench in Buildings \u0026 upgrades"
+    },
+    {
+        "check":  "level 0: the Buildings screen lists the Bench",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "level 1: the plank bench has its bell-flowers",
+        "status":  "pass",
+        "detail":  ""
     }
 ]

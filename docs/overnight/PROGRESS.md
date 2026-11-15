@@ -202,7 +202,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 14.5a | Follow-up: the store counter says where fish and produce go at the weekend (SB-32) | done | a4970a5 | 1774 | StoreCounterPresenter; P14-followups 6/6 |
 | 14.5b | Follow-up: fishing hint, and the tap button shown but disabled while fishing (SB-33) | done | 7a737a9 | 1774 | FishingHud presenter; button IsEnabled; P14-fishing 32/33 (a walk timer, since lengthened) |
-| 14.5c | Follow-up: bench levels, a level 0 bench that can be upgraded (SB-34) | | | | |
+| 14.5c | Follow-up: bench levels, a level 0 bench that can be upgraded (SB-34) | done | (pending) | 1795 | bench is a building with 3 levels; P14-bench 50/50 |
 | 14.5d | Follow-up: local crash capture and the investigation (SB-35) | | | | |
 | 14.5e | Follow-up: Crash reports screen in the Menu (SB-36) | | | | |
 | 14.5f | Follow-up: crash reports docs and checks (SB-37) | | | | |

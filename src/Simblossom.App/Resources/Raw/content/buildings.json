@@ -57,6 +57,14 @@
       ]
     },
     {
+      "id": "bench", "name": "Bench", "kind": "farm",
+      "levels": [
+        { "level": 1, "name": "Tree stump seat", "effect": "A rough seat. Rest 8 a second, and time to think." },
+        { "level": 2, "name": "Plank bench", "effect": "Rest 12 a second. Bell-flowers at your feet, and small visitors.", "coins": 120, "materials": { "timber": 6 } },
+        { "level": 3, "name": "Garden bench", "effect": "Rest 15 a second. Sit a while and you feel properly rested.", "coins": 300, "materials": { "timber": 8, "iron": 2 } }
+      ]
+    },
+    {
       "id": "store", "name": "General store", "kind": "village",
       "levels": [
         { "level": 1, "name": "General store", "effect": "Seeds and basics." },

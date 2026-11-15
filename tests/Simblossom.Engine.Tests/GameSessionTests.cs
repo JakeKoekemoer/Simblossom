@@ -16,6 +16,9 @@ public sealed class Farm
     public Farm(ulong seed = 2026, Pace pace = Pace.Relaxed)
     {
         State = NewGame.Create(Content, new NewGameOptions(seed, Pace: pace));
+        // SB-34: a new farm starts with the Tree stump seat; the bench tests written for the full bench (and the rest of the
+        // suite) use the top level unless they set their own. BenchLevelTests covers the lower levels.
+        State.BuildingLevels[Buildings.Bench] = 3;
         Session = new GameSession(State, Content);
         Session.EventRaised += Events.Add;
     }
@@ -66,7 +69,8 @@ public class NewGameTests
         Assert.Equal(40, s.Inventory.Satchel.Capacity);
         Assert.Equal(60, s.Inventory.Storage.Capacity);
         Assert.Equal(Pace.Relaxed, s.Pace);
-        Assert.All(Buildings.All, b => Assert.Equal(1, s.Level(b)));
+        // SB-34: the Farm helper sets the bench to its top level; a real new farm starts at 1 (BenchLevelTests).
+        Assert.All(Buildings.All.Where(b => b != Buildings.Bench), b => Assert.Equal(1, s.Level(b)));
     }
 
     [Fact]

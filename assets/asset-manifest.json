@@ -2841,6 +2841,14 @@
    "present": true,
    "sha256": "978bb984c5b2df79acab5521c44015904721863b6744490a6a171e74344dd9c8",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
+  },
+  {
+   "key": "props/bench_plank",
+   "file": "assets/props/bench_plank.svg",
+   "blob": "371f776909df6b9b9bb51a0c0ffae643",
+   "present": true,
+   "sha256": "0c48d0b095758752425696e29fa2f874bf498b8e305a5b1f7e2d613c686a1374",
+   "source": "SB-34 plank bench: the bench art without its backrest"
   }
  ]
 }

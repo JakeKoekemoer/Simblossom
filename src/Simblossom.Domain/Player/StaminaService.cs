@@ -118,10 +118,10 @@ public static class StaminaService
     }
 
     /// <summary>
-    /// Sitting on the bench: 15 points a second. The elapsed time comes from the App's animation clock; the game
+    /// Sitting on the bench: the bench level's points a second (SB-34). The elapsed time comes from the App's animation clock; the game
     /// date never moves. Returns true once the bar is full (the farmer stands up).
     /// </summary>
-    public static bool BenchRefill(Stamina stamina, int elapsedMilliseconds, GameContent content)
+    public static bool BenchRefill(Stamina stamina, int elapsedMilliseconds, int perSecond)
     {
         if (stamina.IsFull)
         {
@@ -129,7 +129,7 @@ public static class StaminaService
             return true;
         }
 
-        int total = stamina.RefillRemainderMs + Math.Max(0, elapsedMilliseconds) * content.Stamina.BenchRefillPerSecond;
+        int total = stamina.RefillRemainderMs + Math.Max(0, elapsedMilliseconds) * perSecond;
         stamina.Current = Math.Min(stamina.Max, stamina.Current + total / 1000);
         stamina.RefillRemainderMs = total % 1000;
 

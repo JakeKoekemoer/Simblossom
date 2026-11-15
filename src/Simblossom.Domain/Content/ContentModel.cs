@@ -148,7 +148,6 @@ public sealed record StaminaRules(
     int Harvest,
     int DigUp,
     int Collect,
-    int BenchRefillPerSecond,
     string WornOutMessage);
 
 /// <summary>Price multipliers in percent (content/market.json, Appendix B7, B9, B10).</summary>

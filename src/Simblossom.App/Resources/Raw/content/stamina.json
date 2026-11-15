@@ -12,6 +12,5 @@
   "harvest": 1,
   "digUp": 1,
   "collect": 1,
-  "benchRefillPerSecond": 15,
   "wornOutMessage": "You're worn out. Sit on the bench for a moment, or go to bed."
 }

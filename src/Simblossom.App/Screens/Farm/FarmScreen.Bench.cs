@@ -27,7 +27,7 @@ public sealed partial class FarmScreen
         // The nearest one wins where neighbours' areas overlap (the flowers and the tubes stand close together).
         int? best = null;
         float bestDistance = float.MaxValue;
-        if (_session.Bench is { BenchId: "cottage" } && _game.Layout.BenchPlace is { } place)
+        if (_session.Bench is { BenchId: "cottage", HasChimes: true } && _game.Layout.BenchPlace is { } place)
         {
             for (int i = 0; i < place.Flowers.Count; i++)
             {
@@ -98,7 +98,7 @@ public sealed partial class FarmScreen
             var b = Canvas.Camera.WorldToScreen(new global::System.Numerics.Vector2(x + halfW, y + halfH));
             Simblossom.App.Debugging.UiProbe.Control(id, a.X * density, a.Y * density, (b.X - a.X) * density, (b.Y - a.Y) * density, true, label);
         }
-        if (view.BenchId == "cottage" && _game.Layout.BenchPlace is { } place)
+        if (view is { BenchId: "cottage", HasChimes: true } && _game.Layout.BenchPlace is { } place)
             for (int i = 0; i < place.Flowers.Count; i++) At($"farm.bench.flower.{i}", place.Flowers[i].X, place.Flowers[i].Y - 12, ChimeReach, ChimeReach + 6, "Bell-flower");
         if (_session.WindChimeSpot is { } spot)
             for (int t = 0; t < TubeOffsets.Length; t++) At($"farm.bench.chime.{t}", spot.X + TubeOffsets[t].X, spot.Y + TubeOffsets[t].Y, 8, 14, "Chime tube");
@@ -144,7 +144,7 @@ public sealed partial class FarmScreen
     private readonly List<View> _benchHidden = [];
 
     /// <summary>What stays on screen while the farmer sits.</summary>
-    private static readonly HashSet<string> BenchKeeps = ["farm.hud.stamina", "farm.bench.bar", "farm.bench.getup", "farm.toast", "farm.bench.thought"];
+    private static readonly HashSet<string> BenchKeeps = ["farm.hud.stamina", "farm.bench.bar", "farm.bench.getup", "farm.toast", "farm.bench.thought", "farm.bench.hint"];
 
     private void BuildBenchHud()
     {
@@ -154,6 +154,13 @@ public sealed partial class FarmScreen
         _rest = Ui.Pill("farm.bench.bar", row, height: 26);
         _rest.IsVisible = false;
         Place(_rest, 578, 90, 144);
+        _benchHint = Ui.Text("", 10.5, Fonts.NunitoSemiBold, Palette.MutedText);
+        _benchHint.AutomationId = "farm.bench.hint";
+        _benchHint.HorizontalTextAlignment = TextAlignment.Center;
+        _benchHint.BackgroundColor = Palette.Page;
+        _benchHint.Padding = new Thickness(6, 3);
+        _benchHint.IsVisible = false;
+        Place(_benchHint, 568, 122, 164);
 
         _benchGetUp = Ui.Button("farm.bench.getup", "Get up", () => Do(new StandUp()), ButtonKind.Option);
         _benchGetUp.IsVisible = false;
@@ -210,6 +217,10 @@ public sealed partial class FarmScreen
             ApplyBenchFade(sitting);
         }
         _rest.IsVisible = sitting;
+        _benchHint.Text = sitting && _session?.Bench is { BenchId: "cottage" }
+            ? BenchPresenter.UpgradeHint(_session.State.Level(Simblossom.Domain.State.Buildings.Bench), _game.Content.Building(Simblossom.Domain.State.Buildings.Bench).MaxLevel)
+            : "";
+        _benchHint.IsVisible = _benchHint.Text.Length > 0;
         _benchGetUp.IsVisible = sitting;
         if (!sitting) return;
         _restLabel.Text = BenchPresenter.RestWords(full);

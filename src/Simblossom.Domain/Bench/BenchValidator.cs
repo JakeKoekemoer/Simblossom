@@ -14,6 +14,14 @@ public static class BenchValidator
         if (b.Camera.EaseSeconds < 0 || b.Camera.EaseSeconds > 5) errors.Add($"{file}: camera.easeSeconds must be 0 to 5.");
         if (b.HudFadeSeconds < 0 || b.HudFadeSeconds > 5) errors.Add($"{file}: hudFadeSeconds must be 0 to 5.");
         if (b.RestedAfterSeconds <= 0 || b.RestedCharges < 1 || string.IsNullOrWhiteSpace(b.RestedText)) errors.Add($"{file}: the rested numbers (restedAfterSeconds, restedCharges, restedText) are not sensible.");
+        if (b.Levels.Count != 3) errors.Add($"{file}: levels needs exactly three entries (the bench has three levels).");
+        else
+        {
+            if (b.Levels.Any(l => l.RestPerSecond <= 0)) errors.Add($"{file}: every level's restPerSecond must be above 0.");
+            for (int i = 1; i < b.Levels.Count; i++)
+                if (b.Levels[i].RestPerSecond <= b.Levels[i - 1].RestPerSecond) errors.Add($"{file}: each level must rest faster than the one before.");
+            if (!b.Levels[^1].Chimes || !b.Levels[^1].Visitors || !b.Levels[^1].Rested) errors.Add($"{file}: the top level must have every feature (it is the bench players have today).");
+        }
         var c = b.Chimes;
         if (c.Flowers != 5 || c.Tubes != 3) errors.Add($"{file}: chimes needs five flowers and three tubes.");
         if (c.EchoDelaySeconds <= 0 || c.EchoMinNotes < 1 || c.EchoBuffer < c.EchoMinNotes) errors.Add($"{file}: chimes echo numbers are not sensible.");

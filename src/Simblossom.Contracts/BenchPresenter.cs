@@ -12,4 +12,7 @@ public static class BenchPresenter
 {
     /// <summary>"Resting" while the bar fills, "Rested" once it is full.</summary>
     public static string RestWords(bool full) => full ? "Rested" : "Resting";
+
+    /// <summary>SB-34: a line under the rest bar while sitting on a cottage bench that can still be upgraded; empty at the top level.</summary>
+    public static string UpgradeHint(int level, int maxLevel) => level >= maxLevel ? "" : "Upgrade the bench in Buildings & upgrades";
 }

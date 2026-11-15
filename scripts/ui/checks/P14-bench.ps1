@@ -18,6 +18,8 @@ Restart-App
 Send-Debug 'deleteslots' 1500
 Send-Debug 'newfarm 2026 1' 5000
 Send-Debug 'date 2' 400
+Send-Debug 'level bench 3' 400
+Send-Debug 'screen farm' 600
 Check 'start: the farm is open' ((Get-Map).Screen -eq 'farm')
 
 # 1. Sitting: the HUD fades but for the stamina pill, the slim rest bar and Get up.
@@ -146,5 +148,29 @@ Check 'reduced: the flower still plays' (Has-Note 'chime 1')
 Shot 'P14-bench-11-reduced'
 [void](Tap-Id 'farm.bench.getup' 700)
 Send-Debug 'setting reducedeffects off' 300
+
+# 12. SB-34: a new farm starts with the Tree stump seat: slow rest, no bell-flowers, a hint; the Buildings screen lists the bench.
+Send-Debug 'deleteslots' 1500
+Send-Debug 'newfarm 2026 1' 5000
+Send-Debug 'date 2' 400
+Send-Debug 'stamina 40' 300
+Send-Debug 'sit' 1200
+Check 'level 0: sitting on the stump shows Get up' (Wait-Until { Has 'farm.bench.getup' } 10)
+Start-Sleep -Milliseconds 800
+$map = Get-Map
+Check 'level 0: no bell-flowers at the feet' (-not (Has 'farm.bench.flower.0'))
+Check 'level 0: the rest card points to the upgrades' ((Label-Of 'farm.bench.hint') -like 'Upgrade the bench*') (Label-Of 'farm.bench.hint')
+Shot 'P14-bench-12-stump'
+[void](Tap-Id 'farm.bench.getup' 700)
+Send-Debug 'screen upgrades' 1200
+Check 'level 0: the Buildings screen lists the Bench' (Has 'upgrades.building.bench')
+[void](Tap-Id 'upgrades.building.bench' 700)
+Shot 'P14-bench-13-upgrades'
+Send-Debug 'screen farm' 600
+Send-Debug 'level bench 2' 400
+Send-Debug 'sit' 1200
+Check 'level 1: the plank bench has its bell-flowers' (Wait-Until { Has 'farm.bench.flower.0' } 6)
+Shot 'P14-bench-14-plank'
+[void](Tap-Id 'farm.bench.getup' 700)
 
 Finish-Checks 'P14-bench'

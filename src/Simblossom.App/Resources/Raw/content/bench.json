@@ -19,6 +19,11 @@
       { "id": "cat", "name": "Cat", "seasons": ["Spring", "Summer", "Autumn", "Winter"], "minFarmhouse": 3, "benches": ["cottage", "garden"], "text": "A cat that is not yours, but is quite sure you are hers. It sits beside you and purrs." }
     ]
   },
+  "levels": [
+    { "restPerSecond": 8, "chimes": false, "visitors": false, "rested": false },
+    { "restPerSecond": 12, "chimes": true, "visitors": true, "rested": false },
+    { "restPerSecond": 15, "chimes": true, "visitors": true, "rested": true }
+  ],
   "chimes": {
     "flowers": 5,
     "tubes": 3,

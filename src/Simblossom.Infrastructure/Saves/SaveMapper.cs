@@ -227,6 +227,8 @@ public static class SaveMapper
         }
 
         foreach (string building in Buildings.All) state.BuildingLevels[building] = 1;
+        // SB-34: a save made before bench levels existed has no bench entry; its owner keeps the bench they had (the top level).
+        if (data.Village is null || !data.Village.BuildingLevels.ContainsKey(Buildings.Bench)) state.BuildingLevels[Buildings.Bench] = content.Building(Buildings.Bench).MaxLevel;
         if (data.Village is not null)
         {
             foreach (var (key, level) in data.Village.BuildingLevels) state.BuildingLevels[key] = Math.Max(1, level);

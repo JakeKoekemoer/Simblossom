@@ -3249,5 +3249,34 @@
                                     },
                          "order":  0
                      }
-                 ]
+                 ,
+                     {
+                         "row":  "D3.72",
+                         "screen":  "Buildings and upgrades",
+                         "control":  "The Bench building button",
+                         "id":  "upgrades.building.bench",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen upgrades"
+                                   ],
+                         "expect":  {
+                                        "stay":  "upgrades"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.73",
+                         "screen":  "Farm",
+                         "control":  "The bench upgrade hint",
+                         "id":  "farm.bench.hint",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P14-bench.ps1"
+                                    },
+                         "order":  0
+                     }]
 }

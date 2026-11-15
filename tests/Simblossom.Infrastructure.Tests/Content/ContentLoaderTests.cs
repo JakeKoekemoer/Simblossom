@@ -132,7 +132,7 @@ public class ContentLoaderTests
         Assert.Equal((700, 900, 50), (Real.Farming.Quality.FreshThreshold, Real.Farming.Quality.ExceptionalThreshold, Real.Farming.Quality.SensitivityShift));
         Assert.Equal((60, 8, 3, 10, 5, 85), (Real.Farming.Soil.NewPlot, Real.Farming.Soil.HarvestLoss, Real.Farming.Soil.RegrowLoss, Real.Farming.Soil.Minimum, Real.Farming.Soil.RotationBonus, Real.Farming.Soil.CompostFloor));
         Assert.Equal(4, Real.Farming.Nibbling.ChancePercent);
-        Assert.Equal((100, 10, 15), (Real.Stamina.BaseMax, Real.Stamina.MaxPerFarmhouseLevel, Real.Stamina.BenchRefillPerSecond));
+        Assert.Equal((100, 10), (Real.Stamina.BaseMax, Real.Stamina.MaxPerFarmhouseLevel)); // SB-34: the bench rate lives in bench.json levels
         Assert.Equal((100, 125, 160), (Real.Pricing.StandardPercent, Real.Pricing.FreshPercent, Real.Pricing.ExceptionalPercent));
         Assert.Equal((85, 100, 120), (Real.Pricing.LowPricePercent, Real.Pricing.FairPricePercent, Real.Pricing.HighPricePercent));
         Assert.Equal(new SeasonWeather(60, 25, 15, 35), Real.Weather.Seasons[Season.Summer]);

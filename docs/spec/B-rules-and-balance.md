@@ -200,7 +200,7 @@ Categories: Vegetables = lettuce, potato, turnip, carrot, tomato, pumpkin, corn.
 | Costs (Relaxed) | Half, rounded up |
 | Free | Walking, talking, buying, selling, menus, market, deliveries, crafting |
 | At 0 | Tool actions are refused with a word message: "You're worn out. Sit on the bench for a moment, or go to bed." Everything free still works. |
-| Bench | Farm bench next to the cottage (fixed spot in farm layout). Tap → farmer walks there and sits. Rest overlay shows "Resting…" and a filling bar; refills 15 stamina per real second while sitting (empty to 100 in under 7 s). Tap anywhere or "Get up" to stand; stands automatically when full. The game date never moves while resting. |
+| Bench | Farm bench next to the cottage (fixed spot in farm layout). Tap → farmer walks there and sits. Rest overlay shows "Resting…" and a filling bar; refills 8, 12 or 15 stamina per real second by bench level (SB-34: Tree stump seat, Plank bench, Garden bench; empty to 100 in under 7 s at the top level; rates in `bench.json` levels, costs in `buildings.json`; a farm saved before bench levels keeps the top level). Tap anywhere or "Get up" to stand; stands automatically when full. The game date never moves while resting. |
 | Sleep | Refills to max |
 | UI | HUD pill "Stamina 64 / 100" with a small leaf bar; colour is never the only cue |
 

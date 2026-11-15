@@ -19,6 +19,12 @@ public sealed class FarmDrawable : IDrawable
     public const float TileScale = 0.778f;
     public const float FarmerScale = 0.5f;
     public const float BenchScale = 0.62f;
+
+    /// <summary>SB-34: the stump seat is drawn a little larger than a bench so it reads at the same size.</summary>
+    public const float StumpScale = 0.8f;
+
+    /// <summary>SB-34: the cottage bench's art by level: Tree stump seat, Plank bench, Garden bench.</summary>
+    public static string BenchArt(int level) => level switch { <= 1 => "props/stump", 2 => "props/bench_plank", _ => "props/bench" };
     public const float FlowerScale = 0.8f;
     public const float VisitorScale = 0.75f;
     public const float LeaveSeconds = 0.5f;
@@ -189,7 +195,7 @@ public sealed class FarmDrawable : IDrawable
             if (!Intersects(cull, building.HitBox)) continue;
             Add(SpriteKind.Building, _sprites.BuildingKey(building.Id, state.Level(building.Id)), building.Origin.X, building.Origin.Y, building.Scale, building.Origin.Y + 20);
         }
-        if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, "props/bench", Layout.Bench.X, Layout.Bench.Y, BenchScale, Layout.Bench.Y);
+        if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, BenchArt(state.Level(Buildings.Bench)), Layout.Bench.X, Layout.Bench.Y, state.Level(Buildings.Bench) == 1 ? StumpScale : BenchScale, Layout.Bench.Y);
         foreach (var spot in Layout.Debris)
         {
             if (state.ClearedDebris.Contains(spot.Id) || !cull.Contains(spot.X, spot.Y)) continue;
@@ -215,7 +221,7 @@ public sealed class FarmDrawable : IDrawable
         }
 
         // SB-26: the bell-flowers at the cottage bench's feet, drawn only while sitting there.
-        if (session.Bench is { BenchId: "cottage" } && Layout.BenchPlace is { } place)
+        if (session.Bench is { BenchId: "cottage", HasChimes: true } && Layout.BenchPlace is { } place)
         {
             for (int i = 0; i < place.Flowers.Count && i < FlowerBend.Length; i++)
                 Add(SpriteKind.Prop, FlowerBend[i] switch { < 0 => "props/bell_flower_left", > 0 => "props/bell_flower_right", _ => "props/bell_flower_still" },

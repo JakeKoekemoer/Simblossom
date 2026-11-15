@@ -58,3 +58,37 @@ public class SaveRestedTests
         Assert.Equal(0, saves.Repository.Parse(root.ToJsonString()).Player.Stamina.RestedCharges);
     }
 }
+
+/// <summary>SB-34: a new farm's bench level is saved; a save made before bench levels existed (no entry) keeps the full bench.</summary>
+public class SaveBenchLevelTests
+{
+    [Fact]
+    public void TheBenchLevel_SurvivesTheRoundTrip()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.State.BuildingLevels[Simblossom.Domain.State.Buildings.Bench] = 2;
+        saves.Repository.Save(1, session.State);
+        Assert.Equal(2, saves.Repository.Load(1).State!.Level(Simblossom.Domain.State.Buildings.Bench));
+    }
+
+    [Fact]
+    public void ANewFarmSavedAtLevelOne_LoadsAtLevelOne()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.State.BuildingLevels[Simblossom.Domain.State.Buildings.Bench] = 1;
+        saves.Repository.Save(1, session.State);
+        Assert.Equal(1, saves.Repository.Load(1).State!.Level(Simblossom.Domain.State.Buildings.Bench));
+    }
+
+    [Fact]
+    public void ASaveWithNoBenchEntry_LoadsAtTheTopLevel_SoNobodyLosesTheirBench()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.State.BuildingLevels.Remove(Simblossom.Domain.State.Buildings.Bench);
+        saves.Repository.Save(1, session.State);
+        Assert.Equal(3, saves.Repository.Load(1).State!.Level(Simblossom.Domain.State.Buildings.Bench));
+    }
+}

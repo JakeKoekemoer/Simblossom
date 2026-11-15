@@ -91,11 +91,11 @@ public class StaminaServiceTests
     }
 
     [Fact]
-    public void Bench_RefillsFifteenPerSecond()
+    public void Bench_RefillsFifteenPerSecond_AtTheTopLevelRate()
     {
         var stamina = new Stamina(0, 100);
 
-        bool full = StaminaService.BenchRefill(stamina, 1000, Content);
+        bool full = StaminaService.BenchRefill(stamina, 1000, 15);
 
         Assert.False(full);
         Assert.Equal(15, stamina.Current);
@@ -107,7 +107,7 @@ public class StaminaServiceTests
         var stamina = new Stamina(0, 100);
         int ms = 0;
 
-        while (!StaminaService.BenchRefill(stamina, 16, Content)) ms += 16; // 60 fps ticks
+        while (!StaminaService.BenchRefill(stamina, 16, 15)) ms += 16; // 60 fps ticks
 
         Assert.Equal(100, stamina.Current);
         Assert.InRange(ms, 6000, 7000);
@@ -119,8 +119,8 @@ public class StaminaServiceTests
         var byTicks = new Stamina(0, 1000);
         var atOnce = new Stamina(0, 1000);
 
-        for (int i = 0; i < 300; i++) StaminaService.BenchRefill(byTicks, 7, Content);
-        StaminaService.BenchRefill(atOnce, 2100, Content);
+        for (int i = 0; i < 300; i++) StaminaService.BenchRefill(byTicks, 7, 15);
+        StaminaService.BenchRefill(atOnce, 2100, 15);
 
         Assert.Equal(atOnce.Current, byTicks.Current);
         Assert.Equal(31, atOnce.Current); // 2.1 s × 15 = 31.5
@@ -131,9 +131,9 @@ public class StaminaServiceTests
     {
         var stamina = new Stamina(95, 100);
 
-        Assert.True(StaminaService.BenchRefill(stamina, 5000, Content));
+        Assert.True(StaminaService.BenchRefill(stamina, 5000, 15));
         Assert.Equal(100, stamina.Current);
-        Assert.True(StaminaService.BenchRefill(stamina, 16, Content)); // already full: stand up at once
+        Assert.True(StaminaService.BenchRefill(stamina, 16, 15)); // already full: stand up at once
     }
 
     [Fact]

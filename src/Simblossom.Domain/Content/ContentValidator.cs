@@ -195,7 +195,7 @@ public static class ContentValidator
                 }
             }
         }
-        foreach (string id in new[] { "cottage", "shed", "greenhouse", "stall", "coop", "store", "cafe", "workshop", "mill", "depot", "bus" })
+        foreach (string id in new[] { "cottage", "shed", "greenhouse", "stall", "coop", "store", "cafe", "workshop", "mill", "depot", "bus", "bench" })
             if (!content.Buildings.ContainsKey(id)) errors.Add($"buildings.json: building '{id}' is missing.");
     }
 
@@ -306,7 +306,6 @@ public static class ContentValidator
         int[] costs = [s.Water, s.WaterCanLevel2, s.WaterRowCanLevel3, s.ClearWeeds, s.ClearDebris, s.Plant, s.Harvest, s.DigUp, s.Collect];
         if (costs.Any(c => c < 0)) errors.Add($"{file}: costs cannot be negative.");
         if (costs.Any(c => c > s.BaseMax)) errors.Add($"{file}: a cost is larger than baseMax ({s.BaseMax}), so the action could never be done.");
-        if (s.BenchRefillPerSecond <= 0) errors.Add($"{file}: benchRefillPerSecond must be above 0.");
         if (string.IsNullOrWhiteSpace(s.WornOutMessage)) errors.Add($"{file}: wornOutMessage is empty.");
     }
 

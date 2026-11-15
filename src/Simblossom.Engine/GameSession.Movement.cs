@@ -220,7 +220,7 @@ public sealed partial class GameSession
         if (State.Player.Sitting)
         {
             int before = State.Player.Stamina.Current;
-            bool full = StaminaService.BenchRefill(State.Player.Stamina, (int)MathF.Round(seconds * 1000f), Content);
+            bool full = StaminaService.BenchRefill(State.Player.Stamina, (int)MathF.Round(seconds * 1000f), _bench?.RestPerSecond ?? Content.Bench.Top.RestPerSecond);
             if (State.Player.Stamina.Current != before)
             {
                 Touch();

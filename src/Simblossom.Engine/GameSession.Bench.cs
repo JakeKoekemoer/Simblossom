@@ -13,8 +13,19 @@ public sealed partial class GameSession
     /// <summary>The last thoughts shown, newest last, comma separated, kept in the save's notes.</summary>
     public const string RecentThoughtsNote = "bench.recent";
 
-    private BenchSession NewBenchSession(string benchId, string set, Pt anchor) =>
-        new(benchId, Content.Bench, () => PickThought(set), () => RollVisitor(benchId), GrantRested, Raise) { HasChimes = benchId == "cottage", AnchorX = anchor.X, AnchorY = anchor.Y };
+    private BenchSession NewBenchSession(string benchId, string set, Pt anchor)
+    {
+        var level = BenchLevelFor(benchId);
+        return new(benchId, Content.Bench, () => PickThought(set), () => level.Visitors ? RollVisitor(benchId) : null, () => level.Rested && GrantRested(), Raise)
+        { HasChimes = benchId == "cottage" && level.Chimes, RestPerSecond = level.RestPerSecond, AnchorX = anchor.X, AnchorY = anchor.Y };
+    }
+
+    /// <summary>SB-34: the cottage bench follows the farm's bench level; a Garden bench and the village bench always give the top level.</summary>
+    private BenchLevelRules BenchLevelFor(string benchId) =>
+        benchId == "cottage" ? Content.Bench.ForLevel(State.Level(Buildings.Bench)) : Content.Bench.Top;
+
+    /// <summary>Points of rest a second while sitting on this bench (see <see cref="BenchLevelFor"/>).</summary>
+    public int RestPerSecondFor(string benchId) => BenchLevelFor(benchId).RestPerSecond;
 
     /// <summary>"cottage", "garden" (any "garden:&lt;spot&gt;") or "village".</summary>
     private static string BenchKind(string benchId) => benchId.StartsWith("garden", StringComparison.Ordinal) ? "garden" : benchId;

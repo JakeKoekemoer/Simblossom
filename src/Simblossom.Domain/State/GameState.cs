@@ -78,8 +78,10 @@ public static class Buildings
     public const string Mill = "mill";
     public const string Depot = "depot";
     public const string Bus = "bus";
+    /// <summary>SB-34: internal levels 1 to 3, shown as level 0 (Tree stump seat), 1 and 2.</summary>
+    public const string Bench = "bench";
 
-    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus];
+    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench];
 }
 
 /// <summary>Everything about one farm that the save file keeps. Mutated only by the Engine through commands and the night.</summary>

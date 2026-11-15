@@ -22,7 +22,7 @@ public sealed class UpgradesScreen : GameScreen
     {
         Place(Ui.RoundButton("upgrades.back", null, () => Host.Back(), size: 44, glyph: "‹"), 16, 12);
         Place(Ui.Heading("Buildings & upgrades", 21), 72, 16);
-        Place(Ui.Text("5 levels each · farmhouse 10", 11.5, Fonts.NunitoSemiBold, Palette.MutedText), 72, 44);
+        Place(Ui.Text("5 levels each · farmhouse 10 · bench 3", 11.5, Fonts.NunitoSemiBold, Palette.MutedText), 72, 44);
 
         _coins = Ui.Text("", 14, Fonts.NunitoExtraBold);
         _coins.AutomationId = "upgrades.coins";

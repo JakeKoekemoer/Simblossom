@@ -22,7 +22,7 @@ public sealed partial class FarmScreen
     private AssetIcon _weatherIcon = null!, _tomorrowIcon = null!, _actionIcon = null!, _seedIcon = null!;
     private Grid _staminaBarHost = null!;
     private Border _seedChip = null!, _hint = null!, _toast = null!, _card = null!, _sheet = null!, _rest = null!, _overviewPanel = null!;
-    private Label _toastLabel = null!, _restLabel = null!, _charmLabel = null!;
+    private Label _toastLabel = null!, _restLabel = null!, _benchHint = null!, _charmLabel = null!;
     private Grid _restBarHost = null!;
     private readonly Dictionary<Tool, Border> _toolButtons = [];
     private int _toastToken;

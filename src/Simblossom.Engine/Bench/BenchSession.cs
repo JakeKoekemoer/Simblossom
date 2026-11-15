@@ -5,7 +5,7 @@ namespace Simblossom.Engine;
 
 /// <summary>What the App reads each frame while the farmer sits: the scene's own clock, whether the rest bar is full and the thought showing now.</summary>
 public sealed record BenchView(string BenchId, float SecondsSat, bool Full, string? ThoughtId = null, string? ThoughtText = null,
-    string? VisitorId = null, float VisitorAge = 0, bool VisitorReacting = false, float AnchorX = 0, float AnchorY = 0);
+    string? VisitorId = null, float VisitorAge = 0, bool VisitorReacting = false, float AnchorX = 0, float AnchorY = 0, bool HasChimes = false);
 
 /// <summary>
 /// SB-25 to SB-29: one sit on one bench. Everything that happens while sitting (timers, thoughts, visitors, chimes, the buff) is
@@ -44,6 +44,9 @@ public sealed class BenchSession
 
     /// <summary>Only the cottage bench has the bell-flowers at its feet (SB-30).</summary>
     public bool HasChimes { get; init; }
+
+    /// <summary>SB-34: points of rest a second on this bench.</summary>
+    public int RestPerSecond { get; init; } = 15;
 
     /// <summary>Where this bench's seat is (the visitors' places are offsets from it).</summary>
     public float AnchorX { get; init; }
@@ -150,5 +153,5 @@ public sealed class BenchSession
     }
 
     public BenchView View => new(BenchId, SecondsSat, Full, _thought?.Id, _thought?.Text,
-        _visitor, _visitor is null ? 0 : SecondsSat - _visitorArrivedAt, _visitor is not null && SecondsSat < _reactUntil, AnchorX, AnchorY);
+        _visitor, _visitor is null ? 0 : SecondsSat - _visitorArrivedAt, _visitor is not null && SecondsSat < _reactUntil, AnchorX, AnchorY, HasChimes);
 }
