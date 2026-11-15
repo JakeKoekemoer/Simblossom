@@ -374,6 +374,7 @@ Reached from: Menu
 | Switches | Music, sound effects, large text, reduced effects, haptics, left-handed layout, strong outlines | stays here |
 | Language · Change | Steps through the available languages | stays here |
 | Pace · Switch | Relaxed ↔ Classic watering rules | stays here |
+| Crash reports row (SB-36) | Menu row `settings.crashreports` opens the Crash reports panel (`crashreports.panel`): `crashreports.item.<n>` a report (title and date), `crashreports.text` its text, `crashreports.share`, `crashreports.delete` (then `crashreports.delete.confirm` / `.keep`), `crashreports.back`, `crashreports.shareall`, `crashreports.deleteall` (then `.confirm` / `.keep`), `crashreports.empty` ("No crash reports. That is good news."), `crashreports.privacy` ("Nothing is sent anywhere. Share a report only if you want to."), `crashreports.close`. | opens the panel |
 | Back up / Choose | Saves a backup file / opens the phone’s file picker to restore one | stays here |
 | Credits · View | Plays the credits | stays here |
 

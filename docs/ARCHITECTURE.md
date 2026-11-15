@@ -29,3 +29,13 @@ Sleeping runs `NightRunner`: weather, crop growth, animals, construction, jobs, 
 
 ## Scripts
 `scripts/build.ps1`, `test.ps1`, `install.ps1`, `Check-Permissions.ps1`, `Check-Dependencies.ps1`; `scripts/ui/` has the emulator helpers, the per-phase checks (`checks/P5..P12`), `Invoke-UiSweep.ps1` (over `tests/ui/controls.json`) and `Measure-Performance.ps1`.
+
+## Crash reports (SB-31)
+The game stays offline: no INTERNET permission, no network code. A crash is written down on the phone and the player decides what happens to it.
+- **Plain code, tested** (`Simblossom.Infrastructure/Crash`): `CrashReportStore` (a folder of `crash-<date>-<time>.txt`, written atomically, the newest 20 kept, list/read/delete/combine), `CrashReportFormatter` (the report text, a compacted stack trace that shows one lap of a repeating loop and how many laps there were), `Breadcrumbs` (a ring of the last 40 things the game did), `ExitReasons` (which Android exit records count) and `CrashListPresenter` (the words of the screen). A report holds no farm name and no save data: breadcrumbs carry command and screen names only.
+- **Android hooks** (`App/Diagnostics.cs`, installed first in `MainApplication`): the managed `AppDomain`, task and `AndroidEnvironment` exception events, a `Java.Lang.Thread` default uncaught-exception handler, and a try/catch around `CreateMauiApp`. Each writes a report, then lets the crash go on. A stack overflow reaches `AppDomain.UnhandledException` on Android with its repeated frames, so it is reported like any other crash.
+- **Exit records**: `MainActivity.OnCreate` reads `ActivityManager.GetHistoricalProcessExitReasons` (Android 11 and later) and writes one report for each earlier run that ended in a kill, low memory, a hang or a crash the game did not write up itself (`exit-seen.txt` remembers which were read).
+- **Memory**: `OnTrimMemory` and `OnLowMemory` trim the bitmap cache (`BitmapCache.TrimTo`); the frame timer logs one bad frame and carries on, and lets the third in a row through.
+- **Screen**: Menu row "Crash reports" opens `CrashReportsPanel` (`crashreports`): the list, a report's text, Share (a `.txt` through the system share sheet), Share all (one combined `.txt`), Delete and Delete all with a confirm. Nothing is sent by the game.
+- **Debug only**: `crash` (an exception on the UI thread), `crash overflow` (a stack overflow), `crash java` and `report <n>` (sample reports). Check: `scripts/ui/checks/P14-crashes.ps1`.
+- **Sending reports to the API** needs a way to post without a reCAPTCHA token, the INTERNET permission and a change to the offline rule; it is not built (SB-38).
