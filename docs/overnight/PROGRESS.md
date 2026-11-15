@@ -205,7 +205,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.5c | Follow-up: bench levels, a level 0 bench that can be upgraded (SB-34) | done | 2cfd37b | 1795 | bench is a building with 3 levels; P14-bench 50/50 |
 | 14.5d | Follow-up: local crash capture and the investigation (SB-35) | done | 0f385d2 | 1826 | Found the StackOverflow (arrival loop, DECISIONS 136); reports written on the phone; P14-crashes 24/24 |
 | 14.5e | Follow-up: Crash reports screen in the Menu (SB-36) | done | 084c08c | 1826 | Menu row and panel; sweep rows D3.72 to D3.81 |
-| 14.5f | Follow-up: crash reports docs and checks (SB-37) | done | (pending) | 1826 | ARCHITECTURE, Appendix D, DECISIONS; Release Check-Permissions and Check-Dependencies pass |
+| 14.5f | Follow-up: crash reports docs and checks (SB-37) | done | f6156e5 | 1826 | ARCHITECTURE, Appendix D, DECISIONS; Release Check-Permissions and Check-Dependencies pass |
 
 ## Unfinished
 _None yet._
