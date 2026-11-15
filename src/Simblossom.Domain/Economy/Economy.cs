@@ -104,7 +104,7 @@ public readonly record struct SaleOutcome(ActionResult Result, int Coins, int Qu
 /// <summary>Buying and selling at the store counter. Money is whole numbers; a refusal always says why.</summary>
 public static class TransactionService
 {
-    public const string WeekendSelling = "The store buys produce on weekdays";
+    public const string WeekendSelling = "The store buys produce and fish on weekdays. At the weekend, sell them at the market stall.";
     public const string EmptyBasket = "Your basket is empty.";
     public const string NotForSale = "The store doesn't buy that.";
 

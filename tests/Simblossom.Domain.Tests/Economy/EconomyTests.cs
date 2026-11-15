@@ -257,7 +257,7 @@ public class TransactionServiceTests
         var sale = TransactionService.SellStack(wallet, inv, "strawberry", Quality.Fresh, Saturday, 1, Content);
 
         Assert.False(sale.Result.Ok);
-        Assert.Equal("The store buys produce on weekdays", sale.Result.Reason);
+        Assert.Equal("The store buys produce and fish on weekdays. At the weekend, sell them at the market stall.", sale.Result.Reason);
         Assert.Equal(0, wallet.Coins);
         Assert.Equal(4, inv.Satchel.Count("strawberry"));
     }

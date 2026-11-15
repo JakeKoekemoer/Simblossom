@@ -450,7 +450,7 @@ public class GameSessionStoreTests
         var monday = farm.Do(new SellStack("lettuce", QualityLevel.Fresh));
 
         Assert.False(sunday.Ok);
-        Assert.Equal("The store buys produce on weekdays", sunday.Reason);
+        Assert.Equal("The store buys produce and fish on weekdays. At the weekend, sell them at the market stall.", sunday.Reason);
         Assert.True(monday.Ok);
         Assert.Equal("Sold 3 · +40 coins", monday.Note);
         Assert.Equal(new Sold("lettuce", 3, 40), farm.Last<Sold>());

@@ -197,5 +197,15 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.4e | Bench: rested buff (SB-29) | done | 357e3fd | 1731 | RestedCharges, StaminaPresenter, save, grant at 10 s; emulator look in 14.4f |
 | 14.4f | Bench: audio, parity, sweep, docs (SB-30) | done | fb00f89 | 1753 | cues, garden and village benches, rows D3.52-71 (13 tapped, 7 covered), P14-bench 45/45, P5 50/50, docs |
 
+## Phase 14 follow-ups (owner tickets SB-31 to SB-38, logged 15 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 14.5a | Follow-up: the store counter says where fish and produce go at the weekend (SB-32) | | | | |
+| 14.5b | Follow-up: fishing hint, and the tap button shown but disabled while fishing (SB-33) | | | | |
+| 14.5c | Follow-up: bench levels, a level 0 bench that can be upgraded (SB-34) | | | | |
+| 14.5d | Follow-up: local crash capture and the investigation (SB-35) | | | | |
+| 14.5e | Follow-up: Crash reports screen in the Menu (SB-36) | | | | |
+| 14.5f | Follow-up: crash reports docs and checks (SB-37) | | | | |
+
 ## Unfinished
 _None yet._

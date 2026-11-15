@@ -158,11 +158,11 @@ public sealed class StoreCounterScreen : GameScreen
         var stacks = inv.Satchel.Concat(inv.Storage).Where(s => s.SellValue > 0).ToList();
         var fishes = inv.FishList.Where(f => f.Where == Simblossom.Contracts.FishWhere.Satchel).ToList();
         bool weekday = session.State.Date.IsStoreBuyingDay;
-        _hint.Text = weekday ? "The store pays the wholesale price. The market pays more on weekends." : "The store buys produce on weekdays. Try the market stall today.";
+        _hint.Text = StoreCounterPresenter.SellHint(weekday);
         if (Simblossom.Contracts.CharmPricing.Hint(session.Snapshot.Hud.Charm) is { } charmHint) _hint.Text += "\n" + charmHint;
         _total.Text = stacks.Count == 0 && fishes.Count == 0 ? "Nothing to sell" : "Sell a whole stack, or a fish";
         _buy.Text = "Open the stall";
-        _buy.Kind = ButtonKind.Option;
+        _buy.Kind = StoreCounterPresenter.StallIsMainAction(weekday) ? ButtonKind.Main : ButtonKind.Option; // at the weekend the stall is the way forward
         _buy.OnTap = () => Host.Go("marketstall");
 
         foreach (var stack in stacks)
