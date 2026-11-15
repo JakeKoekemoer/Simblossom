@@ -200,8 +200,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 14 follow-ups (owner tickets SB-31 to SB-38, logged 15 Nov)
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 14.5a | Follow-up: the store counter says where fish and produce go at the weekend (SB-32) | | | | |
-| 14.5b | Follow-up: fishing hint, and the tap button shown but disabled while fishing (SB-33) | | | | |
+| 14.5a | Follow-up: the store counter says where fish and produce go at the weekend (SB-32) | done | a4970a5 | 1774 | StoreCounterPresenter; P14-followups 6/6 |
+| 14.5b | Follow-up: fishing hint, and the tap button shown but disabled while fishing (SB-33) | done | 7a737a9 | 1774 | FishingHud presenter; button IsEnabled; P14-fishing 32/33 (a walk timer, since lengthened) |
 | 14.5c | Follow-up: bench levels, a level 0 bench that can be upgraded (SB-34) | | | | |
 | 14.5d | Follow-up: local crash capture and the investigation (SB-35) | | | | |
 | 14.5e | Follow-up: Crash reports screen in the Menu (SB-36) | | | | |
