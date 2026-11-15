@@ -16,8 +16,16 @@ public class MainApplication : MauiApplication
     protected override MauiApp CreateMauiApp()
     {
         Diagnostics.Crumb("CreateMauiApp: start");
-        var app = MauiProgram.CreateMauiApp();
-        Diagnostics.Crumb("CreateMauiApp: built");
-        return app;
+        try
+        {
+            var app = MauiProgram.CreateMauiApp();
+            Diagnostics.Crumb("CreateMauiApp: built");
+            return app;
+        }
+        catch (Exception e)
+        {
+            Diagnostics.Report("CreateMauiApp", e); // a start-up failure leaves a report too
+            throw;
+        }
     }
 }

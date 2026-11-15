@@ -238,6 +238,8 @@ public sealed partial class FarmScreen
 
     private CommandResult Do(ICommand command)
     {
+        Diagnostics.Crumb($"command {command.GetType().Name}"); // the name only: a report holds no save data
+        Diagnostics.Crumb($"command {command.GetType().Name}"); // the name only: a report holds no save data
         var result = _session?.Execute(command) ?? CommandResult.Refused("No farm is open.");
         RefreshHud();
         Canvas.Wake();

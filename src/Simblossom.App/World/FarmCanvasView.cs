@@ -134,7 +134,24 @@ public sealed class FarmCanvasView : GraphicsView
     }
 
     /// <summary>One frame of animation: move the walk, follow with the camera, redraw. Stops itself when idle.</summary>
+    private int _frameFailures;
+
+    /// <summary>SB-35: one bad frame is logged and counted instead of ending the game; three in a row are not a hiccup, so the exception goes on (and is reported).</summary>
     private void Frame()
+    {
+        try
+        {
+            FrameCore();
+            _frameFailures = 0;
+        }
+        catch (Exception e) when (++_frameFailures < 3)
+        {
+            Diagnostics.Error($"Frame failed ({_frameFailures})", e);
+            Diagnostics.Crumb($"frame failure {_frameFailures}: {e.GetType().Name}");
+        }
+    }
+
+    private void FrameCore()
     {
         float dt = (float)Math.Min(_clock.Elapsed.TotalSeconds, 0.1);
         _clock.Restart();

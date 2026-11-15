@@ -2,6 +2,7 @@ using Simblossom.App.Controls;
 using Simblossom.App.Services;
 using Simblossom.App.Shell;
 using Simblossom.Contracts;
+using Simblossom.Infrastructure.Crash;
 
 namespace Simblossom.App.Screens.System;
 
@@ -228,6 +229,7 @@ public sealed class SettingsScreen : GameScreen
         }
         _rows.Children.Add(ActionRow("backup", "Back up my farm", "Saves a copy to your phone's files", "Back up", () => Host.Go("backup")));
         _rows.Children.Add(ActionRow("restore", "Restore a backup", "Pick a backup file to load", "Choose", () => Host.Go("restore")));
+        _rows.Children.Add(ActionRow("crashreports", "Crash reports", Diagnostics.Store.Count == 0 ? "None, which is good news" : CrashListPresenter.Count(Diagnostics.Store.Count) + " on this phone", "View", () => Host.Go("crashreports")));
         _rows.Children.Add(ActionRow("credits", "Credits", "Who made the game", "View", () => Host.Go("credits")));
 
         _rows.Children.Add(Group("HELP"));

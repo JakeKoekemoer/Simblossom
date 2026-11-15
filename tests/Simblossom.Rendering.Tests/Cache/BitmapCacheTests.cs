@@ -231,3 +231,55 @@ public class BitmapCacheTests
     [Fact]
     public void TheDefaultBudget_IsStill96Megabytes() => Assert.Equal(96L * 1024 * 1024, BitmapCache.DefaultBudgetBytes);
 }
+
+/// <summary>SB-35: when Android asks apps to give memory back, the cache drops its least recently used bitmaps.</summary>
+public class BitmapCacheTrimTests
+{
+    private sealed class Image(int w, int h) : IImage
+    {
+        public float Width => w;
+        public float Height => h;
+        public void Dispose() { }
+        public IImage Downsize(float maxWidthOrHeight, bool disposeOriginal = false) => this;
+        public IImage Downsize(float maxWidth, float maxHeight, bool disposeOriginal = false) => this;
+        public IImage Resize(float width, float height, ResizeMode resizeMode = ResizeMode.Fit, bool disposeOriginal = false) => this;
+        public void Save(Stream stream, ImageFormat format = ImageFormat.Png, float quality = 1) { }
+        public Task SaveAsync(Stream stream, ImageFormat format = ImageFormat.Png, float quality = 1) => Task.CompletedTask;
+        public void Draw(ICanvas canvas, RectF dirtyRect) { }
+        public IImage ToPlatformImage() => this;
+    }
+
+    private sealed class Factory : IBitmapFactory
+    {
+        public IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight) => new Image(pixelWidth, pixelHeight);
+    }
+
+    private static readonly DrawList List = DrawListCompiler.Compile(
+        SvgParser.Parse("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\"><circle r=\"3\" fill=\"#000\"/></svg>"));
+
+    [Fact]
+    public void TrimTo_DropsTheLeastRecentlyUsedFirst_UntilItFits()
+    {
+        var cache = new BitmapCache(new Factory(), 1_000_000);
+        for (int i = 0; i < 5; i++) cache.GetOrRender(new BitmapKey("a" + i, 1000), List, new RectF(0, 0, 10, 10), 100, 100); // 40 000 bytes each
+        cache.TryGet(new BitmapKey("a0", 1000)); // a0 is now the most recently used
+
+        cache.TrimTo(90_000);
+
+        Assert.Equal(2, cache.Count);
+        Assert.True(cache.Contains(new BitmapKey("a0", 1000)));
+        Assert.True(cache.Contains(new BitmapKey("a4", 1000)));
+        Assert.True(cache.Bytes <= 90_000);
+    }
+
+    [Fact]
+    public void TrimTo_Zero_EmptiesTheCache_AndItRefillsOnDemand()
+    {
+        var cache = new BitmapCache(new Factory(), 1_000_000);
+        cache.GetOrRender(new BitmapKey("a", 1000), List, new RectF(0, 0, 10, 10), 10, 10);
+        cache.TrimTo(0);
+        Assert.Equal((0, 0L), (cache.Count, cache.Bytes));
+        cache.GetOrRender(new BitmapKey("a", 1000), List, new RectF(0, 0, 10, 10), 10, 10);
+        Assert.Equal(1, cache.Count);
+    }
+}

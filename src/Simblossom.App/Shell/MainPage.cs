@@ -104,6 +104,7 @@ public sealed class MainPage : ContentPage
         _host.Register("tip", () => new TipPanel(_host));
         _host.Register("guide", () => new GuideScreen(_host));
         _host.Register("backup", () => new BackupPanel(_host));
+        _host.Register("crashreports", () => new CrashReportsPanel(_host));
         _host.Register("restore", () => new RestorePanel(_host));
     }
 
@@ -123,6 +124,10 @@ public sealed class MainPage : ContentPage
     /// Debug set-up commands (Debug builds only): screen &lt;id&gt;[:arg], newfarm [seed], back, gallery &lt;row&gt;,
     /// asset &lt;key&gt;, mapperf, setting &lt;name&gt; on|off; everything else goes to the farm.
     /// </summary>
+#if DEBUG
+    private static int Recurse(int depth) => depth > 0 ? Recurse(depth + 1) + 1 : 0;
+#endif
+
     private void OnDebugCommand(string[] words)
     {
         switch (words[0])
@@ -162,6 +167,21 @@ public sealed class MainPage : ContentPage
             case "gallery" when words.Length > 1 && int.TryParse(words[1], out int row):
                 ShowGallery().ShowRow(row);
                 break;
+#if DEBUG
+            case "crash":
+                // SB-35 (Debug only): "crash" throws on the UI thread outside this handler's catch, so the app really dies and leaves a
+                // report; "crash overflow" recurses until the stack overflows (leaves only Android's exit record); "crash java" throws a Java exception.
+                if (words.Length > 1 && words[1] == "overflow") new Android.OS.Handler(Android.OS.Looper.MainLooper!).Post(() => Recurse(1));
+                else if (words.Length > 1 && words[1] == "java") new Android.OS.Handler(Android.OS.Looper.MainLooper!).Post(() => throw new Java.Lang.IllegalStateException("Debug crash (java)"));
+                else new Android.OS.Handler(Android.OS.Looper.MainLooper!).Post(() => throw new InvalidOperationException("Debug crash on the UI thread"));
+                break;
+            case "report" when words.Length > 1:
+                // SB-36 (Debug only): "report 3" writes three sample reports without crashing, for the Crash reports screen.
+                if (int.TryParse(words[1], out int sample))
+                    for (int i = 0; i < Math.Clamp(sample, 0, 25); i++)
+                        Diagnostics.Store.Write(DateTime.Now.AddMinutes(-i), "Crash · SampleException", "Sample report " + (i + 1) + "\nWritten by the Debug report command.\n");
+                break;
+#endif
             case "drawperf":
             {
                 var perf = _host.FarmScreen.Canvas.Scene.Times.Summary();

@@ -30,6 +30,43 @@ public class MainActivity : MauiAppCompatActivity
         Window?.AddFlags(WindowManagerFlags.KeepScreenOn);
         HideSystemBars();
         Diagnostics.Crumb("MainActivity.OnCreate: done");
+        Diagnostics.RecordPreviousExits(this); // how did the last run end? (Android 11 and later)
+    }
+
+    /// <summary>SB-35: Android asks apps to give memory back before it closes them. The bitmap cache is the big one and refills on demand.</summary>
+    public override void OnTrimMemory(Android.Content.TrimMemory level)
+    {
+        base.OnTrimMemory(level);
+        try
+        {
+            var cache = Microsoft.Maui.IPlatformApplication.Current?.Services.GetService<Simblossom.Rendering.Cache.BitmapCache>();
+            if (cache is null) return;
+            // Running low or worse: empty it. Merely in the background: keep a quarter of the budget.
+            long keep = level >= Android.Content.TrimMemory.RunningLow ? 0 : level >= Android.Content.TrimMemory.UiHidden ? cache.BudgetBytes / 4 : cache.Bytes;
+            if (keep < cache.Bytes)
+            {
+                Diagnostics.Crumb($"OnTrimMemory {level}: bitmap cache {cache.Bytes / (1024 * 1024)} MB -> {keep / (1024 * 1024)} MB");
+                cache.TrimTo(keep);
+            }
+        }
+        catch (Exception e)
+        {
+            Diagnostics.Error("MainActivity.OnTrimMemory", e);
+        }
+    }
+
+    public override void OnLowMemory()
+    {
+        base.OnLowMemory();
+        try
+        {
+            Microsoft.Maui.IPlatformApplication.Current?.Services.GetService<Simblossom.Rendering.Cache.BitmapCache>()?.TrimTo(0);
+            Diagnostics.Crumb("OnLowMemory: bitmap cache emptied");
+        }
+        catch (Exception e)
+        {
+            Diagnostics.Error("MainActivity.OnLowMemory", e);
+        }
     }
 
     public override void OnWindowFocusChanged(bool hasFocus)

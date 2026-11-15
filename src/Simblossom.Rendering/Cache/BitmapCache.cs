@@ -146,6 +146,16 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
         return removed;
     }
 
+    /// <summary>SB-35: gives memory back (Android's trim callbacks): drops the least recently used bitmaps until at most <paramref name="bytes"/> remain. They are drawn again when next needed.</summary>
+    public void TrimTo(long bytes)
+    {
+        while (Bytes > Math.Max(0, bytes) && _order.Count > 0)
+        {
+            Remove(_order.Last!);
+            Evictions++;
+        }
+    }
+
     public void Clear()
     {
         foreach (var entry in _order) entry.Image.Dispose();

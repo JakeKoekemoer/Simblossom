@@ -107,7 +107,10 @@ public sealed partial class GameSession
     private bool TryWalkFirst(TargetId target, ICommand then, out CommandResult result)
     {
         result = default;
-        if (World is null || IsNear(target)) return false;
+        // SB-35: a command that is running because the farmer just arrived never walks again. Standing as close as the farm allows is
+        // enough; walking again from a spot that is already as close as it gets arrived at once, ran the command again, and so on until
+        // the stack overflowed (the reported StackOverflowException when clearing debris).
+        if (World is null || _arriving || IsNear(target)) return false;
         result = StartWalk(target, then);
         return true;
     }
@@ -138,7 +141,14 @@ public sealed partial class GameSession
         _walkTarget = target;
         _onArrival = then;
         Raise(new WalkStarted(target));
-        if (path.Count < 2 || Pathfinder.Length(path) < 0.5f) Arrive();
+        if (path.Count < 2 || Pathfinder.Length(path) < 0.5f)
+        {
+            // Nowhere to walk: the farmer is already at the end of the path (or stands in a spot that has since been blocked, so the
+            // path starts at the nearest free cell). Stand on that end point rather than arriving somewhere else.
+            State.Player.X = path[^1].X;
+            State.Player.Y = path[^1].Y;
+            Arrive();
+        }
         return CommandResult.Done;
     }
 
@@ -276,6 +286,9 @@ public sealed partial class GameSession
         else if (dx > 0.01f) _facingLeft = false;
     }
 
+    /// <summary>True while the command remembered for an arrival is running (see <see cref="TryWalkFirst"/>).</summary>
+    private bool _arriving;
+
     private void Arrive()
     {
         var target = _walkTarget;
@@ -291,7 +304,11 @@ public sealed partial class GameSession
         }
         Raise(new Arrived(target));
         RunStory();
-        if (then is not null) Execute(then);
+        if (then is null) return;
+        bool outer = _arriving;
+        _arriving = true;
+        try { Execute(then); }
+        finally { _arriving = outer; }
     }
 
     /// <summary>Puts the farmer somewhere at once (new farm, loading, debug teleport).</summary>

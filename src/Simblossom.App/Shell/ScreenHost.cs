@@ -408,6 +408,8 @@ public sealed class ScreenHost : Grid
     /// <summary>Opens a screen or a panel by id; "id:argument" passes an argument. Unknown ids say so in a toast.</summary>
     public void Go(string target)
     {
+        Diagnostics.Crumb("go " + (target.Contains(':') ? target[..target.IndexOf(':')] : target));
+        Diagnostics.Crumb($"go {(target.IndexOf(':') is > 0 and var c ? target[..c] : target)}");
         string id = target, argument = "";
         int colon = target.IndexOf(':');
         if (colon > 0)
