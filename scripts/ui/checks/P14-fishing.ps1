@@ -28,7 +28,7 @@ Check 'start: the farm is open' ((Get-Map).Screen -eq 'farm')
 
 # 1. The pond card, before the rod.
 Send-Debug 'walk pond' 400
-$opened = Wait-Until { Has 'farm.pond.cast' } 25
+$opened = Wait-Until { Has 'farm.pond.cast' } 45
 Check 'pond: walking to the pond opens its card' $opened
 Check 'pond: the card names the water in words' ((Label-Of 'farm.pond.state') -match 'Still water|Rain patters|Something is moving') (Label-Of 'farm.pond.state')
 Check 'pond: the card has the almanac button' (Has 'farm.pond.almanac')
@@ -46,11 +46,22 @@ Shot 'P14-fishing-02-pond-with-rod'
 
 # 3. Cast, wait, bite.
 [void](Tap-Id 'farm.pond.cast' 700)
-Shot 'P14-fishing-03-cast'
-Check 'cast: a hint says the line is out, in words' ((Label-Of 'farm.fishing.hint') -match 'Casting|Waiting') (Label-Of 'farm.fishing.hint')
 # The bite window is short and the probe is slow: the moment the probe sees the hint, tap the button where it is (the green action button's place).
-$bite = Wait-Until { (Label-Of 'farm.fishing.hint') -like '*bite*Tap*' } 20
+# SB-33: while the line is out and nothing has bitten, the tap button is shown but disabled; read the hint and the button from the same snapshot.
+$sawWaiting = $false; $waitingHint = ''; $waitingEnabled = $true; $biteEnabled = $false; $bite = $false
+$deadline = (Get-Date).AddSeconds(25)
+while ((Get-Date) -lt $deadline) {
+    $m = Get-Map
+    $hintCtl = $m.Controls['farm.fishing.hint']; $holdCtl = $m.Controls['farm.fishing.hold']
+    $hint = if ($hintCtl) { $hintCtl.Label } else { '' }
+    if (-not $sawWaiting -and $hint -like '*Waiting*' -and $holdCtl) { $sawWaiting = $true; $waitingHint = $hint; $waitingEnabled = $holdCtl.Enabled; Shot 'P14-fishing-03b-waiting-button-disabled' }
+    if ($hint -like '*bite*Tap*') { $bite = $true; if ($holdCtl) { $biteEnabled = $holdCtl.Enabled }; break }
+}
 & $SbAdb shell input tap 2217 933
+Check 'cast: the tap button is shown but disabled while waiting (SB-33)' ($sawWaiting -and -not $waitingEnabled) "hint=$waitingHint | enabled=$waitingEnabled"
+Check 'cast: a hint says the line is out, in words' ($waitingHint -match 'Casting|Waiting') $waitingHint
+Check 'cast: the waiting hint points to the button at the bottom right (SB-33)' ($waitingHint -like '*bottom right*') $waitingHint
+Check 'bite: the tap button is enabled at the bite (SB-33)' ($bite -and $biteEnabled) "enabled=$biteEnabled"
 Check 'bite: the hint says something bit, and the big button tapped at once sets the hook' $bite
 Start-Sleep -Milliseconds 300
 

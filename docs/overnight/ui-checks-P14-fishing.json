@@ -6,7 +6,7 @@
     },
     {
         "check":  "pond: walking to the pond opens its card",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
@@ -30,9 +30,24 @@
         "detail":  "Something is moving under the surface · Battered rod"
     },
     {
+        "check":  "cast: the tap button is shown but disabled while waiting (SB-33)",
+        "status":  "pass",
+        "detail":  "hint=Waiting for a bite · the button at the bottom right lights up when one bites | enabled=False"
+    },
+    {
         "check":  "cast: a hint says the line is out, in words",
         "status":  "pass",
-        "detail":  "Waiting for a bite · tap the ground to reel in"
+        "detail":  "Waiting for a bite · the button at the bottom right lights up when one bites"
+    },
+    {
+        "check":  "cast: the waiting hint points to the button at the bottom right (SB-33)",
+        "status":  "pass",
+        "detail":  "Waiting for a bite · the button at the bottom right lights up when one bites"
+    },
+    {
+        "check":  "bite: the tap button is enabled at the bite (SB-33)",
+        "status":  "pass",
+        "detail":  "enabled=True"
     },
     {
         "check":  "bite: the hint says something bit, and the big button tapped at once sets the hook",
@@ -47,7 +62,7 @@
     {
         "check":  "reel: the progress is in words and numbers",
         "status":  "pass",
-        "detail":  ""
+        "detail":  "96%"
     },
     {
         "check":  "reel: holding the button lands the fish and opens the Catch card",

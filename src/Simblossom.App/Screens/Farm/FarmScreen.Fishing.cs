@@ -74,24 +74,20 @@ public sealed partial class FarmScreen
 
         var snap = _session!.Fishing.Snapshot;
         bool reeling = snap.Phase == FishingPhase.Reeling;
-        bool biting = snap.Phase == FishingPhase.Bite;
         if (!_fishUiShown)
         {
             _fishUiShown = true;
             if (_actionButton is not null) _actionButton.IsVisible = false;
             ReportProbeSoon();
         }
-        // The big button only has a job once something bites; the bar only while a fish is on.
-        _fishButtonHost.IsVisible = biting || reeling;
+        // SB-33: the big button is there for the whole session so the player knows where it will be, greyed (and saying "Wait")
+        // until something bites; the bar only while a fish is on.
+        _fishButtonHost.IsVisible = FishingHud.ButtonShown(snap.Phase);
+        _fishButton.Enabled = FishingHud.ButtonEnabled(snap.Phase);
+        SemanticProperties.SetDescription(_fishButton, FishingHud.ButtonDescription(snap.Phase));
         _reelPanel.IsVisible = reeling;
         _fishHint.IsVisible = true;
-        string hint = snap.Phase switch
-        {
-            FishingPhase.Casting => "Casting the line",
-            FishingPhase.Waiting => "Waiting for a bite · tap the ground to reel in",
-            FishingPhase.Bite => "A bite! Tap the button",
-            _ => "Hold the button to lift the green zone",
-        };
+        string hint = FishingHud.Hint(snap.Phase);
         if (_fishHintLabel.Text != hint)
         {
             _fishHintLabel.Text = hint;
@@ -105,7 +101,7 @@ public sealed partial class FarmScreen
             Ui.Audio?.Play(Simblossom.Audio.Sound.ReelTick);
         }
 
-        _fishButton.Label = biting ? "Tap!" : "Hold";
+        _fishButton.Label = FishingHud.ButtonLabel(snap.Phase);
         _fishButton.Active = snap.Holding;
         if (reeling)
         {
@@ -218,12 +214,14 @@ public sealed class HoldButtonView : GraphicsView, IDrawable
 {
     private string _label = "Tap!";
     private bool _active;
+    private bool _enabled = true;
 
     public HoldButtonView()
     {
         Drawable = this;
         StartInteraction += (_, _) =>
         {
+            if (!_enabled) return; // SB-33: shown but not usable until there is a bite or a fish on
             Active = true;
             Pressed?.Invoke();
         };
@@ -241,6 +239,20 @@ public sealed class HoldButtonView : GraphicsView, IDrawable
         {
             if (_label == value) return;
             _label = value;
+            Invalidate();
+        }
+    }
+
+    /// <summary>False while there is nothing to do: the button is drawn muted and ignores presses.</summary>
+    public bool Enabled
+    {
+        get => _enabled;
+        set
+        {
+            if (_enabled == value) return;
+            _enabled = value;
+            IsEnabled = value; // the real view flag: the system and the UI probe see a disabled button
+            if (!value) Active = false;
             Invalidate();
         }
     }
@@ -266,12 +278,12 @@ public sealed class HoldButtonView : GraphicsView, IDrawable
     {
         float s = Math.Min(dirty.Width, dirty.Height) - 6;
         float x = (dirty.Width - s) / 2, y = (dirty.Height - s) / 2;
-        canvas.FillColor = _active ? Palette.DarkInk : Palette.SageDeep;
+        canvas.FillColor = !_enabled ? Palette.PageShade : _active ? Palette.DarkInk : Palette.SageDeep;
         canvas.FillEllipse(x, y, s, s);
-        canvas.StrokeColor = Palette.DarkInk;
+        canvas.StrokeColor = !_enabled ? Palette.OptionBorder : Palette.DarkInk;
         canvas.StrokeSize = 2;
         canvas.DrawEllipse(x, y, s, s);
-        canvas.FontColor = Palette.Page;
+        canvas.FontColor = !_enabled ? Palette.MutedText : Palette.Page;
         canvas.FontSize = 15;
         canvas.Font = new Microsoft.Maui.Graphics.Font(Fonts.NunitoExtraBold);
         canvas.DrawString(_label, x, y, s, s, HorizontalAlignment.Center, VerticalAlignment.Center);
