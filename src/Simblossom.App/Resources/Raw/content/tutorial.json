@@ -21,7 +21,7 @@
       "wait": "next",
       "position": "centre",
       "title": "Welcome to your farm",
-      "text": "Let’s learn how the whole farm works: growing, resting, selling, fishing and the market. You can skip whenever you like. Nothing you do here is kept."
+      "text": "Let’s learn the whole farm: growing, resting, selling, fishing and the market. Skip whenever you like. Nothing here is kept."
     },
     {
       "id": "pan",
@@ -61,7 +61,7 @@
       "position": "top",
       "focus": "hud:farm.card.close",
       "title": "The cottage card",
-      "text": "Tap a building and a card opens at the bottom. The cottage card is where you go to bed, and where you find Upgrades. Close it with the × for now."
+      "text": "Tap a building and a card opens. This one is where you go to bed and find Upgrades. Close it with the ×."
     },
     {
       "id": "field",
@@ -143,7 +143,7 @@
       "focus": "hud:plotdetails.bar.growth",
       "button": "Got it",
       "title": "The growth bar",
-      "text": "Each night that a crop has had its water, the Growth bar fills by one step. A thirsty crop just waits, and nothing is lost. Close this card with the × when you are ready."
+      "text": "Each night a crop is watered, the Growth bar fills a step. A thirsty crop just waits; nothing is lost. Close with the ×."
     },
     {
       "id": "basket",
@@ -179,7 +179,7 @@
           "amount": 6
         }
       ],
-      "text": "Whatever you pick goes into your satchel. A neighbour has left you 8 lettuce and 6 turnips to sell later. Tap the satchel to look inside, then close it with the ×."
+      "text": "Picked crops go in your satchel. A neighbour left 8 lettuce and 6 turnips to sell later. Open it, then close with the ×."
     },
     {
       "id": "charm",
@@ -233,7 +233,7 @@
           "amount": 10
         }
       ],
-      "text": "Every job uses stamina, and yours is nearly empty. Nothing here is timed: it only means it is time to rest. The bench is the place for that."
+      "text": "Every job uses stamina, and yours is nearly empty. Nothing is timed: it just means rest. The bench is the place."
     },
     {
       "id": "bench-tap",
@@ -250,7 +250,7 @@
       "position": "top",
       "focus": "hud:farm.bench.bar,hud:farm.bench.getup",
       "title": "Rest a while",
-      "text": "Watch the bar fill while you sit. You can press Get up whenever you like. A better bench rests you faster, and sitting on after the bar is full can leave you feeling properly rested."
+      "text": "Watch the bar fill while you sit. Press Get up whenever you like. A better bench rests you faster."
     },
     {
       "id": "bench-up",
@@ -293,7 +293,7 @@
       "position": "bottom",
       "focus": "hud:counter.tab.sell,hud:counter.sellall.*",
       "title": "Sell your crops",
-      "text": "Open the Sell tab and press Sell all beside your lettuce. The store buys on weekdays; at weekends the market is the place to sell."
+      "text": "Open the Sell tab and press Sell all beside your lettuce. The store buys on weekdays; the market is for weekends."
     },
     {
       "id": "buy",
@@ -311,7 +311,7 @@
       "position": "bottom",
       "button": "Got it",
       "title": "Coins in, seeds out",
-      "text": "Selling earns coins, and seeds cost coins. Use the back buttons to leave the counter, the store and the map until you are on the farm again."
+      "text": "Selling earns coins; seeds cost coins. Use the back buttons to leave the counter, store and map."
     },
     {
       "id": "upgrade-open",
@@ -331,7 +331,7 @@
           "amount": 130
         }
       ],
-      "text": "Coins and timber turn into better buildings. Here is some timber and a few coins to start. Tap your cottage, then press Upgrades on its card."
+      "text": "Coins and timber make better buildings. Here is some of each. Tap your cottage, then press Upgrades on its card."
     },
     {
       "id": "upgrade-book",
@@ -381,7 +381,7 @@
       "position": "bottom",
       "focus": "hud:farm.fishing.hold",
       "title": "Land the fish",
-      "text": "Wait for a bite, then press the round button quickly. After that, hold it to lift the bar and keep the fish in the zone. Fishing costs no stamina."
+      "text": "Wait for a bite, then press the round button fast. Then hold it to keep the fish in the zone. Fishing costs no stamina."
     },
     {
       "id": "keep",
@@ -413,7 +413,7 @@
       "position": "bottom",
       "button": "Got it",
       "title": "Saturday morning",
-      "text": "The store only buys produce on weekdays, but the market is open at weekends. That is where your fish and your spare crops will sell. Press Start the day when you are ready."
+      "text": "The store buys only on weekdays. The market is open now: it is where your fish and spare crops sell. Press Start the day."
     },
     {
       "id": "market-map",
@@ -491,7 +491,7 @@
       "position": "centre",
       "button": "Go to my farm",
       "title": "That is the whole loop",
-      "text": "You have grown, rested, sold, fished and traded, and your bench is now a plank bench. That is all there is to it. Now for your real farm, where your story begins. Happy farming!"
+      "text": "You have grown, rested, sold, fished and traded, and the bench is a plank bench now. On to your real farm, where your story begins!"
     }
   ]
 }

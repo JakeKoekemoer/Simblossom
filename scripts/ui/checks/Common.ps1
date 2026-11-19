@@ -19,6 +19,13 @@ function Restart-App([int]$TimeoutSeconds = 60, [switch]$Free) {
 
 function Send-Debug([string]$Command, [int]$WaitMs = 500) { & "$UiDir\Send-Debug.ps1" $Command -WaitMs $WaitMs }
 
+# New farm through the real screens (title, the look, naming), then Begin: the practice farm opens.
+function Begin-Practice {
+    [void](Tap-Id 'title.slot1.new' 1200)
+    [void](Tap-Id 'newfarm.next' 900)
+    [void](Tap-Id 'newfarm.begin' 3000)
+}
+
 function Shot([string]$Name) { & "$UiDir\Screenshot.ps1" -Name $Name | Out-Null }
 
 # The current UI map, after asking the app to report again (positions change when the camera moves).

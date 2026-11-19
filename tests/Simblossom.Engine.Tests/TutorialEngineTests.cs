@@ -478,6 +478,19 @@ public class TutorialEngineTests
     }
 
     [Fact]
+    public void TheGreenButtonsJobs_AreRemembered_WhenDoneBeforeTheirLessons()
+    {
+        var farm = PracticeWithAWorld();
+        GoToStep(farm, "cottage");
+
+        WalkTo(farm, TargetId.ForPlot("A3"));
+        Assert.True(farm.Do(new UseTool("A3")).Ok);                 // the hoe: clear
+
+        Assert.Equal(5, farm.State.Flags[TutorialService.SeenPrefix + "plot.cleared"]);
+        Assert.Equal(5, farm.State.Flags[TutorialService.SeenPrefix + "arrived.plot"]);
+    }
+
+    [Fact]
     public void APinchThatZoomsBothWays_DoesNotSkipTheZoomLessons()
     {
         var farm = Practice();

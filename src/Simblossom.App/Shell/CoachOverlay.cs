@@ -149,6 +149,9 @@ public sealed class CoachOverlay : Grid
     private readonly Border _waiting;
 
     /// <summary>How far a card at the bottom sits above the edge: clear of the tool dock on the farm, close to the edge on the village screens (their controls need the room).</summary>
+    /// <summary>The card is never wider than about a third of the screen (at least 220), so on a narrow phone it still leaves the controls of the store, the counter and the market usable.</summary>
+    private double CardWidth(double wanted) => Width > 0 ? Math.Min(wanted, Math.Max(220, Width * 0.38)) : wanted;
+
     private double BottomMargin => _host.CurrentScreen == ScreenHost.Farm ? 74 : 14;
 
     /// <summary>
@@ -218,7 +221,7 @@ public sealed class CoachOverlay : Grid
         // A screen whose controls are on the left asks for "right" or "bottomright" instead.
         _card.VerticalOptions = step.Position switch { "centre" => LayoutOptions.Center, "bottom" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
         _card.HorizontalOptions = step.Position switch { "centre" => LayoutOptions.Center, "right" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
-        _card.WidthRequest = step.Position == "centre" ? 340 : 300;
+        _card.WidthRequest = CardWidth(step.Position == "centre" ? 340 : 300);
         _card.Margin = step.Position switch
         {
             "bottom" => new Thickness(24, 0, 0, BottomMargin),
