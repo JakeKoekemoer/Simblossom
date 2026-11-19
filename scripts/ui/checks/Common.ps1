@@ -19,10 +19,22 @@ function Restart-App([int]$TimeoutSeconds = 60, [switch]$Free) {
 
 function Send-Debug([string]$Command, [int]$WaitMs = 500) { & "$UiDir\Send-Debug.ps1" $Command -WaitMs $WaitMs }
 
+# The look is finished: go to the last category (Item) and press its forward button, which is Finish (there is no separate Finish button).
+function Finish-Look([int]$WaitMs = 900) {
+    [void](Tap-Id 'newfarm.tab.item' 500)
+    [void](Tap-Id 'newfarm.category.next' $WaitMs)
+}
+
+# The same in the Wardrobe: on the last category the forward button is Done.
+function Done-Wardrobe([int]$WaitMs = 1000) {
+    [void](Tap-Id 'wardrobe.tab.item' 500)
+    [void](Tap-Id 'wardrobe.category.next' $WaitMs)
+}
+
 # New farm through the real screens (title, the look, naming), then Begin: the practice farm opens.
 function Begin-Practice {
     [void](Tap-Id 'title.slot1.new' 1200)
-    [void](Tap-Id 'newfarm.next' 900)
+    Finish-Look 900
     [void](Tap-Id 'newfarm.begin' 3000)
 }
 

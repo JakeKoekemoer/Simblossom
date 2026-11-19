@@ -24,7 +24,7 @@ Send-Debug 'deleteslots' 1500
 
 # ---- New farm → Intro storybook ----
 [void](Tap-Id 'title.slot1.new' 1200)
-[void](Tap-Id 'newfarm.next' 900)
+Finish-Look 900
 [void](Tap-Id 'newfarm.begin' 2500)
 Skip-Tutorial 2500   # the practice farm comes first; skipping it goes on to the storybook
 Check 'intro: Begin opens the storybook' (Screen-Is 'intro')

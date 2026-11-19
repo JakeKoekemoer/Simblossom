@@ -83,7 +83,7 @@ Shot 'P18-04-newfarm-skin'
 Check 'new farm: the Skin tab shows five skin tiles in two rows of three' (((Has 'newfarm.tile.skin.4')) -and ((Get-Map).Controls['newfarm.tile.skin.3'].Y -gt (Get-Map).Controls['newfarm.tile.skin.0'].Y + 20) -and ([math]::Abs((Get-Map).Controls['newfarm.tile.skin.0'].Y - (Get-Map).Controls['newfarm.tile.skin.2'].Y) -lt 10))
 foreach ($tab in 'hair', 'top', 'bottoms', 'shoes', 'hat', 'item') {
     [void](Tap-Id "newfarm.tab.$tab" 600)
-    Inside-View "new farm step 1 ($tab tab)"
+    Inside-View "new farm step 1 ($tab tab)" -ExceptLike 'newfarm.tile.*'   # the tiles scroll sideways, so the later ones are out of view on purpose
 }
 [void](Tap-Id 'newfarm.tab.hair' 600)
 Check 'new farm: the Hair tab has its colour swatches' (Has 'newfarm.haircolour.4')
@@ -97,7 +97,7 @@ Check 'new farm: choosing Man changes the card' ((Label-Of 'newfarm.preview.deta
 Check 'new farm: a tile can be chosen' (Has 'newfarm.tile.skin.3')
 
 # ---- step 2: typing ----
-[void](Tap-Id 'newfarm.next' 1000)
+Finish-Look 1000
 Check 'new farm: Finish goes to naming the farm' ((Label-Of 'newfarm.title') -eq 'Name your farm') (Label-Of 'newfarm.title')
 Inside-View 'new farm step 2'
 Shot 'P18-06-newfarm-step2'

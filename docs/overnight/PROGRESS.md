@@ -228,5 +228,16 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 16.6 | Emulator: P14 rewritten to play the whole walkthrough with real taps | done | see git log | 1939 | P14 113/113; cards moved (bottom on the counter, right on the growth card, top on Head home) after looking at the screenshots; P13 and P6 rerun |
 | 16.7 | Docs | done | see git log | 1939 | Appendix D row, DECISIONS 144 to 150, this table |
 
+## Phase 17 - Tutorial fixes and a richer character creator (owner play-test, 19 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 17.1 | The walkthrough remembers what was done early (no soft lock); Skip step | done | a6a1cb7 | 1960 | tutorial.seen flags, steps passed with their goods, view signals never jump (TutorialSeenTests 16, engine tests) |
+| 17.2 | Zoom: + at the limit counts; a pinch reports once | done | 306fa31 | 1967 | PinchZoomTracker (7 tests) |
+| 17.3 | A smaller card with minimise, Skip step, Skip tutorial asking twice; Get up lit | done | 1b4ebf3 | 1968 | pill follows the steps, veil off while minimised |
+| 17.4 | Emulator check for the card (P17) and shorter texts | done | aadad10 | 1969 | P17 36/36 including playing the plot job ahead of its lessons; the card never covers the store, counter, upgrades or market controls |
+| 17.5 and 17.6 | Finish is the last Next button; every piece can be recoloured | done | a1dbdd0 | 1987 | ColourSwap and FarmerColours (Rendering, 15 tests), look colours through engine and saves |
+| 17.7 | Sixteen new pieces of clothing and held items; tiles scroll sideways | done | see git log | 1987 | scripts/art/gen-farmer-pieces.js; P15 40/40; upright (P18 36/36) checked by eye: the swatch row fits and the tiles take two rows |
+| 17.8 | Checks and docs | done | see git log | 1987 | P14 113/113, P15 40/40, P17 36/36, P18 36/36, P6 66/66, P9 42/42 on the emulator; D, E, DECISIONS 151 to 155; controls.json rows D3.82 to D3.85 |
+
 ## Unfinished
 _None yet._

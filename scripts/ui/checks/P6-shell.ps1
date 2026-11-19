@@ -6,6 +6,7 @@
 function Screen-Is([string]$Id) { (Get-Map).Screen -eq $Id }
 function Panel-Open([string]$Id) { (Get-Map).Panels -contains $Id }
 function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
+function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
 
 Restart-App
 Send-Debug 'deleteslots' 1500
@@ -42,14 +43,14 @@ Check 'new farm: the Hair tab shows styles and colour swatches' ($map.Controls.C
 [void](Tap-Id 'newfarm.tile.hat.straw' 600)
 [void](Tap-Id 'newfarm.surprise' 700)
 Shot 'P6-04-newfarm-look'
-[void](Tap-Id 'newfarm.next' 900)
+Finish-Look 900
 Check 'new farm: Next goes to step 2' ((Get-Map).Controls.ContainsKey('newfarm.begin'))
 [void](Tap-Id 'newfarm.suggest' 600)
 [void](Tap-Id 'newfarm.pace.classic' 600)
 Shot 'P6-05-newfarm-step2'
 [void](Tap-Id 'newfarm.changelook' 800)
-Check 'new farm: < goes back to step 1 with choices kept' ((Get-Map).Controls.ContainsKey('newfarm.next'))
-[void](Tap-Id 'newfarm.next' 800)
+Check 'new farm: < goes back to step 1 with choices kept' ((Get-Map).Controls.ContainsKey('newfarm.category.next'))
+Finish-Look 800
 [void](Tap-Id 'newfarm.begin' 3000)
 Check 'new farm: Begin opens the practice farm first' (((Get-Map).Controls.ContainsKey('tutorial.card')) -and ((Label-Of 'farm.hud.task') -like 'Practice*')) (Label-Of 'farm.hud.task')
 Skip-Tutorial 3000
@@ -109,7 +110,7 @@ Shot 'P6-11-wardrobe'
 [void](Tap-Id 'wardrobe.undo' 800)
 Check 'wardrobe: Undo changes puts the look back' (@(Get-Toasts | Where-Object { $_ -like 'Back to how you looked*' }).Count -gt 0)
 [void](Tap-Id 'wardrobe.surprise' 600)
-[void](Tap-Id 'wardrobe.done' 1000)
+Done-Wardrobe 1000
 Check 'wardrobe: Done returns to the farm' (Screen-Is 'farm')
 
 # ---- Calendar ----

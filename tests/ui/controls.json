@@ -176,11 +176,12 @@
                      {
                          "row":  "12",
                          "screen":  "New farm",
-                         "control":  "Finish: Name your farm",
-                         "id":  "newfarm.next",
+                         "control":  "Finish (the last category's forward button): Name your farm",
+                         "id":  "newfarm.category.next",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm"
+                                       "screen newfarm",
+                                       "tap:newfarm.tab.item"
                                    ],
                          "expect":  {
                                         "control":  "newfarm.begin"
@@ -195,7 +196,8 @@
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
-                                       "tap:newfarm.next"
+                                       "tap:newfarm.tab.item",
+                                       "tap:newfarm.category.next"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -210,7 +212,8 @@
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
-                                       "tap:newfarm.next"
+                                       "tap:newfarm.tab.item",
+                                       "tap:newfarm.category.next"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -225,7 +228,8 @@
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
-                                       "tap:newfarm.next"
+                                       "tap:newfarm.tab.item",
+                                       "tap:newfarm.category.next"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -240,10 +244,11 @@
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
-                                       "tap:newfarm.next"
+                                       "tap:newfarm.tab.item",
+                                       "tap:newfarm.category.next"
                                    ],
                          "expect":  {
-                                        "control":  "newfarm.next"
+                                        "control":  "newfarm.category.next"
                                     },
                          "order":  0
                      },
@@ -255,7 +260,8 @@
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
-                                       "tap:newfarm.next"
+                                       "tap:newfarm.tab.item",
+                                       "tap:newfarm.category.next"
                                    ],
                          "expect":  {
                                         "screen":  "farm"
@@ -3395,6 +3401,65 @@
                                    ],
                          "expect":  {
                                         "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.82",
+                         "screen":  "Walkthrough",
+                         "control":  "Minimise (the card becomes a pill, and the grey veil goes)",
+                         "id":  "tutorial.collapse",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P17-tutorial.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.83",
+                         "screen":  "Walkthrough",
+                         "control":  "Skip step (action steps)",
+                         "id":  "tutorial.skipstep",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P17-tutorial.ps1"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.84",
+                         "screen":  "New farm",
+                         "control":  "Colour swatches (Top, Bottoms, Shoes, Hat and Item tabs)",
+                         "id":  "newfarm.colour.5",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen newfarm",
+                                       "tap:newfarm.tab.top"
+                                   ],
+                         "expect":  {
+                                        "stay":  "newfarm"
+                                    },
+                         "order":  0
+                     },
+                     {
+                         "row":  "D3.85",
+                         "screen":  "Wardrobe",
+                         "control":  "Colour swatches (Top, Bottoms, Shoes, Hat and Item tabs)",
+                         "id":  "wardrobe.colour.5",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm",
+                                       "screen wardrobe",
+                                       "tap:wardrobe.tab.top"
+                                   ],
+                         "expect":  {
+                                        "stay":  "wardrobe"
                                     },
                          "order":  0
                      }]

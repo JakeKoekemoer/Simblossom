@@ -1,6 +1,7 @@
 # Phase 15 UI checks: the character creator of the 12 Nov design, on New farm (both steps) and in the Wardrobe: the top bar
 # (title, Surprise me, step marks), the farmer card, the icon tabs, the zoomed option tiles, the previous / next category
-# buttons (greyed at the ends, with a hint), the Woman / Man / Non-binary icons, and every visit starting fresh.
+# buttons (greyed at the ends, with a hint; the last forward button is Finish), the sideways-scrolling tiles, the colour swatches of every
+# piece of clothing, the Woman / Man / Non-binary icons, and every visit starting fresh.
 #   .\scripts\ui\checks\P15-creator.ps1
 . "$PSScriptRoot\Common.ps1"
 
@@ -36,13 +37,11 @@ Shot 'P15-02-newfarm-hair'
 [void](Tap-Id 'newfarm.tab.top' 700)
 Check 'step 1: the Top tab names its pieces in full' ((Label-Of 'newfarm.tile.top.oat') -like 'Oatmeal knit*') (Label-Of 'newfarm.tile.top.oat')
 [void](Tap-Id 'newfarm.tab.bottoms' 700)
-Check 'step 1: the Bottoms tab has five' ((Has 'newfarm.tile.bottoms.skirt') -and -not (Has 'newfarm.tile.bottoms.none'))
+Check 'step 1: the Bottoms tab has eight, the last ones off the right edge' ((Has 'newfarm.tile.bottoms.skirt') -and (Has 'newfarm.tile.bottoms.wide') -and -not (Has 'newfarm.tile.bottoms.none'))
 [void](Tap-Id 'newfarm.tab.item' 700)
-Check 'step 1: the Item tab has Empty hands and a crate' ((Has 'newfarm.tile.item.none') -and (Has 'newfarm.tile.item.crate'))
-Check 'step 1: on the last category Next is greyed and says Next' ((Label-Of 'newfarm.category.next.name') -eq 'Next') (Label-Of 'newfarm.category.next.name')
+Check 'step 1: the Item tab has Empty hands, a crate, the rod and the seed bag' ((Has 'newfarm.tile.item.none') -and (Has 'newfarm.tile.item.crate') -and (Has 'newfarm.tile.item.rod') -and (Has 'newfarm.tile.item.seeds'))
+Check 'step 1: on the last category the forward button says Finish, and there is no separate Finish button' (((Label-Of 'newfarm.category.next.name') -eq 'Finish') -and -not (Has 'newfarm.next')) (Label-Of 'newfarm.category.next.name')
 Shot 'P15-03-newfarm-item'
-[void](Tap-Id 'newfarm.category.next' 900)
-Check 'step 1: Next on the last category says to finish' (@((Get-Toasts) -match 'everything').Count -gt 0)
 
 [void](Tap-Id 'newfarm.farmer.nb' 800)
 Check 'step 1: Non-binary changes the card to they/them' ((Label-Of 'newfarm.preview.detail') -eq "Non-binary $dot they/them") (Label-Of 'newfarm.preview.detail')
@@ -50,8 +49,38 @@ Check 'step 1: Non-binary changes the card to they/them' ((Label-Of 'newfarm.pre
 Check 'step 1: Surprise me keeps the farmer choice' ((Label-Of 'newfarm.preview.detail') -eq "Non-binary $dot they/them") (Label-Of 'newfarm.preview.detail')
 [void](Tap-Id 'newfarm.farmer.woman' 800)
 
+# ---- Colours, and tiles that scroll sideways ----
+[void](Tap-Id 'newfarm.tab.top' 700)
+Check 'colours: the Top tab names the colour it wears (Original) at the left of the swatches' ((Label-Of 'newfarm.colour.name') -eq 'Original') (Label-Of 'newfarm.colour.name')
+Check 'colours: there is the cross disc for the original and ten swatches, and no eleventh' ((Has 'newfarm.colour.original') -and (Has 'newfarm.colour.0') -and (Has 'newfarm.colour.9') -and -not (Has 'newfarm.colour.10'))
+[void](Tap-Id 'newfarm.colour.5' 700)
+Check 'colours: choosing a swatch names it in words' ((Label-Of 'newfarm.colour.name') -eq 'Blue') (Label-Of 'newfarm.colour.name')
+Shot 'P15-06-colours-top'
+[void](Tap-Id 'newfarm.colour.original' 700)
+Check 'colours: the cross disc goes back to the original' ((Label-Of 'newfarm.colour.name') -eq 'Original') (Label-Of 'newfarm.colour.name')
+$oat = (Get-Map).Controls['newfarm.tile.top.oat']
+$tileY = [int]($oat.Y + $oat.H / 2)
+& $SbAdb shell input swipe 2100 $tileY 500 $tileY 400
+Start-Sleep -Milliseconds 800
+$m = Get-Map
+$bib = $m.Controls['newfarm.tile.top.bib']
+Check 'tiles: the row scrolls sideways, so the last tile (Dungaree top) comes on to the screen' ($bib -and ($bib.X + $bib.W) -le $m.ViewW -and $bib.X -ge 0) "x=$($bib.X) w=$($bib.W) view=$($m.ViewW)"
+[void](Tap-Id 'newfarm.tile.top.bib' 800)
+Shot 'P15-07-tiles-scrolled'
+[void](Tap-Id 'newfarm.tab.hat' 800)
+Check 'colours: with the straw hat chosen the Hat tab has swatches' (Has 'newfarm.colour.0')
+# The row may have been left scrolled by an earlier tab (or a Surprise me hat further along): bring the first tiles back before tapping No hat.
+$hatRow = (Get-Map).Controls['newfarm.tile.hat.straw']
+$hatY = [int]($hatRow.Y + $hatRow.H / 2)
+& $SbAdb shell input swipe 900 $hatY 2200 $hatY 400
+Start-Sleep -Milliseconds 800
+[void](Tap-Id 'newfarm.tile.hat.none' 1300)
+Check 'colours: with no hat there is nothing to colour, so no swatch row' (-not (Has 'newfarm.colour.0'))
+[void](Tap-Id 'newfarm.tile.hat.straw' 700)
+[void](Tap-Id 'newfarm.tab.item' 800)
+
 # ---- New farm, step 2 ----
-[void](Tap-Id 'newfarm.next' 1200)
+[void](Tap-Id 'newfarm.category.next' 1200)
 Check 'step 2: the title and step marks change' (((Label-Of 'newfarm.title') -eq 'Name your farm') -and ((Label-Of 'newfarm.step') -eq 'Step 2 of 2')) (Label-Of 'newfarm.title')
 Check 'step 2: Surprise me is gone, the back arrow goes to the look' ((-not (Has 'newfarm.surprise')) -and (Has 'newfarm.changelook'))
 Check 'step 2: the card says of Hollyhock Farm' ((Label-Of 'newfarm.preview.farm') -eq 'of Hollyhock Farm') (Label-Of 'newfarm.preview.farm')
@@ -79,15 +108,18 @@ Check 'wardrobe: the card says how you look' ((Label-Of 'wardrobe.preview.detail
 [void](Tap-Id 'wardrobe.category.next' 700)
 [void](Tap-Id 'wardrobe.category.next' 700)
 [void](Tap-Id 'wardrobe.tab.item' 700)
-[void](Tap-Id 'wardrobe.category.next' 900)
-Check 'wardrobe: at the end the hint says to tap Done' (@((Get-Toasts) -match 'Tap Done').Count -gt 0)
+Check 'wardrobe: on the last category the forward button says Done, and there is no separate Done button' (((Label-Of 'wardrobe.category.next.name') -eq 'Done') -and -not (Has 'wardrobe.done')) (Label-Of 'wardrobe.category.next.name')
+[void](Tap-Id 'wardrobe.tab.top' 700)
+[void](Tap-Id 'wardrobe.colour.2' 800)
+Check 'wardrobe: the colour swatches are there too, and the choice is named' ((Label-Of 'wardrobe.colour.name') -eq 'Sage') (Label-Of 'wardrobe.colour.name')
+[void](Tap-Id 'wardrobe.tab.item' 700)
 Shot 'P15-05-wardrobe'
 [void](Tap-Id 'wardrobe.farmer.nb' 900)
 Check 'wardrobe: Non-binary changes the card straight away' ((Label-Of 'wardrobe.preview.detail') -eq "Non-binary $dot they/them") (Label-Of 'wardrobe.preview.detail')
 [void](Tap-Id 'wardrobe.undo' 900)
 Check 'wardrobe: Undo puts it back and says so' (@((Get-Toasts) -match 'Back to how you looked').Count -gt 0)
 Check 'wardrobe: after Undo the card says Woman again' ((Label-Of 'wardrobe.preview.detail') -like 'Woman*') (Label-Of 'wardrobe.preview.detail')
-[void](Tap-Id 'wardrobe.done' 1500)
+[void](Tap-Id 'wardrobe.category.next' 1500)
 Check 'wardrobe: Done returns to the farm' (Screen-Is 'farm')
 
 Finish-Checks 'P15'
