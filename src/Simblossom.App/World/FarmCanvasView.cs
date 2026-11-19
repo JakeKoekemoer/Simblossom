@@ -26,6 +26,7 @@ public sealed class FarmCanvasView : GraphicsView
     private PointF _downPoint, _lastPoint;
     private bool _dragging, _pinching, _touchDown;
     private float _pinchStartDistance, _pinchStartZoom;
+    private readonly PinchZoomTracker _pinchTracker = new();
     private int _lastTilesBucket = -1;
     private float _panDistance;
     private bool _panReported;
@@ -51,7 +52,11 @@ public sealed class FarmCanvasView : GraphicsView
         StartInteraction += OnStart;
         DragInteraction += OnDrag;
         EndInteraction += OnEnd;
-        CancelInteraction += (_, _) => _touchDown = _dragging = _pinching = false;
+        CancelInteraction += (_, _) =>
+        {
+            if (_pinching) ReportPinch();
+            _touchDown = _dragging = _pinching = false;
+        };
         SizeChanged += (_, _) =>
         {
             Camera.SetView((float)Width, (float)Height);
@@ -112,9 +117,19 @@ public sealed class FarmCanvasView : GraphicsView
         Wake();
     }
 
-    public void ZoomIn() => ApplyZoom(Camera.ZoomIndex + 1, null);
+    /// <summary>
+    /// The + button. Pressing it when the farm is already as close as it goes still counts as zooming in for the walkthrough: the player did
+    /// what the step asked, and nothing else can happen.
+    /// </summary>
+    public void ZoomIn()
+    {
+        if (!ApplyZoom(Camera.ZoomIndex + 1, null)) Zoomed?.Invoke(1);
+    }
 
-    public void ZoomOut() => ApplyZoom(Camera.ZoomIndex - 1, null);
+    public void ZoomOut()
+    {
+        if (!ApplyZoom(Camera.ZoomIndex - 1, null)) Zoomed?.Invoke(-1);
+    }
 
     public void JumpTo(Vector2 world)
     {
@@ -123,14 +138,22 @@ public sealed class FarmCanvasView : GraphicsView
         Wake();
     }
 
-    private void ApplyZoom(int index, Vector2? anchor)
+    /// <summary>Moves the zoom. A button press reports the direction at once; a pinch (<paramref name="report"/> false) reports once, when it ends. Returns whether the zoom changed.</summary>
+    private bool ApplyZoom(int index, Vector2? anchor, bool report = true)
     {
         int before = Camera.ZoomIndex;
-        if (!Camera.SetZoomIndex(index, anchor)) return;
-        Zoomed?.Invoke(Camera.ZoomIndex > before ? 1 : -1);
+        if (!Camera.SetZoomIndex(index, anchor)) return false;
+        if (report) Zoomed?.Invoke(Camera.ZoomIndex > before ? 1 : -1);
         CameraChanged?.Invoke();
         UiProbe.Note($"farm zoom step={Camera.ZoomIndex + 1} zoom={Camera.Zoom.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
         Wake();
+        return true;
+    }
+
+    /// <summary>The pinch is over: tell the walkthrough where it ended up (in, out, or nothing when it came back to where it began).</summary>
+    private void ReportPinch()
+    {
+        if (_pinchTracker.End(Camera.ZoomIndex) is var net and not 0) Zoomed?.Invoke(net);
     }
 
     /// <summary>One frame of animation: move the walk, follow with the camera, redraw. Stops itself when idle.</summary>
@@ -273,7 +296,7 @@ public sealed class FarmCanvasView : GraphicsView
                 // The pinch snaps to the nearest of the five steps as it goes.
                 int step = Camera.NearestStep(_pinchStartZoom * distance / _pinchStartDistance);
                 var mid = new Vector2((e.Touches[0].X + e.Touches[1].X) / 2, (e.Touches[0].Y + e.Touches[1].Y) / 2);
-                ApplyZoom(step, mid);
+                ApplyZoom(step, mid, report: false);
             }
             return;
         }
@@ -300,6 +323,7 @@ public sealed class FarmCanvasView : GraphicsView
     private void OnEnd(object? sender, TouchEventArgs e)
     {
         bool wasTap = _touchDown && !_dragging && !_pinching;
+        if (_pinching) ReportPinch();
         _touchDown = false;
         _dragging = false;
         _pinching = false;
@@ -316,5 +340,6 @@ public sealed class FarmCanvasView : GraphicsView
         _dragging = false;
         _pinchStartDistance = touches[0].Distance(touches[1]);
         _pinchStartZoom = Camera.Zoom;
+        _pinchTracker.Begin(Camera.ZoomIndex);
     }
 }
