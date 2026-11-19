@@ -20,7 +20,8 @@ public sealed record NewGameOptions(
     float SpawnX = 1180,
     float SpawnY = 640,
     IReadOnlyList<string>? HomePlotIds = null,
-    int StartChapter = 1);
+    int StartChapter = 1,
+    GameDate? StartDate = null);
 
 /// <summary>Builds the starting state of Appendix B1.</summary>
 public static class NewGame
@@ -35,12 +36,13 @@ public static class NewGame
     public static GameState Create(GameContent content, NewGameOptions options)
     {
         var rng = RngStreams.FromSeed(options.Seed);
+        var start = options.StartDate ?? GameDate.Start;
         var state = new GameState
         {
             Seed = options.Seed,
             Rng = rng,
-            Date = GameDate.Start,
-            Forecast = Forecast.Create(GameDate.Start, content.Weather, rng.Get(RngStreams.Weather)),
+            Date = start,
+            Forecast = Forecast.Create(start, content.Weather, rng.Get(RngStreams.Weather)),
             Pace = options.Pace,
             Player = new PlayerState
             {

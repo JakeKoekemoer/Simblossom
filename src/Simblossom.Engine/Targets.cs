@@ -51,7 +51,7 @@ public static class TargetBuilder
     {
         var targets = new List<WorldTarget>();
 
-        // The practice farm has no lots for sale and no debris to clear: just the field, the cottage and what the lessons need.
+        // The practice farm has no lots for sale, no debris and no clutter to clear: the field, the buildings, the pond, the bench and the decor spots are what the lessons need.
         bool practice = PracticeFarm.IsPractice(state.Flags);
 
         // Lots that have no field on them yet: empty home lots, and parcels (for sale or bought).
@@ -67,7 +67,7 @@ public static class TargetBuilder
         }
 
         // The pond (SB-9): a tap anywhere on the water walks to the fishing spot on the bank.
-        if (!practice && layout.Pond is { } pond) targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Pond), PondOutline(pond), "The pond"));
+        if (layout.Pond is { } pond) targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Pond), PondOutline(pond), "The pond"));
 
         // Plots of every field that exists, back to front.
         foreach (var field in state.Fields.Values)
@@ -101,7 +101,7 @@ public static class TargetBuilder
         if (extras is not null) targets.AddRange(extras);
 
         // Decor spots: empty ones (the farmer can tap them to place something) and those with a decoration standing on them.
-        foreach (var spot in DecorField.Present(layout, state).Where(_ => !practice))
+        foreach (var spot in DecorField.Present(layout, state))
             targets.Add(WorldTarget.Rect(new TargetId(TargetId.Decor, spot.Id), Around(spot.X, spot.Y - 8, PropSize + 6, PropSize + 6), state.PlacedDecor.ContainsKey(spot.Id) ? "Decoration" : "Decor spot"));
 
         // Field signs sit on top of everything.

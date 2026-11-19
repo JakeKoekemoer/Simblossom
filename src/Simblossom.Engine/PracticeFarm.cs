@@ -8,13 +8,18 @@ namespace Simblossom.Engine;
 
 /// <summary>
 /// The practice farm: a small, tidy farm the guided walkthrough teaches on, apart from the real game. It is built from the player's
-/// name and look, is never saved, and has none of the story (no scenes, order slips, lots for sale or debris), so nothing in it can
-/// matter later. Its field has what each lesson needs: ripe lettuce to pick, turnips already growing, cleared soil, and weeds to clear.
+/// name and look, is never saved, and has none of the story (no scenes, order slips, lots for sale, debris or clutter), so nothing in
+/// it can matter later. Its field has what each lesson needs: ripe lettuce to pick, turnips already growing, cleared soil, and weeds to
+/// clear. It has the pond, the decor spots, the bench (at its first level, so there is an upgrade to learn) and the village too, and it
+/// starts on a Friday: the store buys today, and after the first night it is Saturday and the market is open.
 /// </summary>
 public static class PracticeFarm
 {
     /// <summary>The flag that marks a state as the practice farm.</summary>
     public const string Flag = "practice";
+
+    /// <summary>A Friday in spring: weekday store prices today, a market day after one night.</summary>
+    public static readonly GameDate StartDate = new(1, Season.Spring, 6);
 
     /// <summary>How the plots of the home field are dressed, in plot order: ripe lettuce, growing turnips, cleared soil, then weeds.</summary>
     public const int RipeLettuce = 3, GrowingTurnips = 2, ClearedSoil = 3;
@@ -34,7 +39,8 @@ public static class PracticeFarm
             SpawnX: spawnX,
             SpawnY: spawnY,
             HomePlotIds: homePlotIds,
-            StartChapter: 1));
+            StartChapter: 1,
+            StartDate: StartDate));
         state.Flags[Flag] = 1;
 
         var plots = state.Fields[NewGame.HomeFieldId].Plots;
@@ -59,6 +65,7 @@ public static class PracticeFarm
         }
 
         TutorialService.Start(state.Flags);
+        TutorialGrants.Apply(state, content, content.Tutorial.Steps, 0, 1); // the first step is entered now
         return state;
     }
 

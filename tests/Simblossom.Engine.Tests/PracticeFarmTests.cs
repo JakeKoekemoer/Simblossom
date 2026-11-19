@@ -1,4 +1,5 @@
 using Simblossom.Contracts;
+using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Content;
 using Simblossom.Domain.Farming;
 using Simblossom.Domain.State;
@@ -73,6 +74,56 @@ public class PracticeFarmTests
         Assert.DoesNotContain(practiceTargets, t => t.Id.Kind == TargetId.Debris);
         Assert.Contains(practiceTargets, t => t.Id.Kind == TargetId.Plot);
         Assert.Contains(practiceTargets, t => t.Id.Kind == TargetId.Building && t.Id.Key == "cottage");
+    }
+
+    [Fact]
+    public void ThePondAndTheDecorSpots_AreThereToLearnOn_ButNoClutterEither()
+    {
+        var practice = Practice();
+        var targets = TargetBuilder.Build(Layout(), practice.State);
+
+        Assert.Contains(targets, t => t.Id.Kind == TargetId.Pond);
+        Assert.Contains(targets, t => t.Id.Kind == TargetId.Decor);
+        Assert.Contains(targets, t => t.Id.Kind == TargetId.Bench);
+        Assert.DoesNotContain(targets, t => t.Id.Kind == TargetId.Clutter);
+    }
+
+    [Fact]
+    public void ItStartsOnAFriday_SoTheStoreBuysToday_AndTheMarketOpensAfterOneNight()
+    {
+        var farm = Practice();
+
+        Assert.Equal(Weekday.Friday, farm.State.Date.Weekday);
+        Assert.True(farm.State.Date.IsStoreBuyingDay);
+        Assert.False(farm.State.Date.IsMarketDay);
+        Assert.Equal(farm.State.Date, farm.State.Forecast.FirstDate);
+
+        farm.Do(new Sleep());
+
+        Assert.Equal(Weekday.Saturday, farm.State.Date.Weekday);
+        Assert.True(farm.State.Date.IsMarketDay);
+    }
+
+    [Fact]
+    public void TheBenchStartsAtTheStumpSeat_SoThereIsAnUpgradeToLearn()
+    {
+        var farm = Practice();
+
+        Assert.Equal(1, farm.State.Level(Buildings.Bench));
+    }
+
+    [Fact]
+    public void TheFirstStepsGrants_AreGivenAtTheStart()
+    {
+        var content = Farm.Content with
+        {
+            Tutorial = new TutorialDef([new TutorialStepDef("a", "A", "Text.", "next", Grants: [new Simblossom.Domain.Story.EffectDef("coins", Amount: 40)])], []),
+        };
+        var player = NewGame.Create(content, new NewGameOptions(1, "Rowan")).Player;
+
+        var state = PracticeFarm.Create(content, player);
+
+        Assert.Equal(NewGame.StartingCoins + 40, state.Wallet.Coins);
     }
 
     [Fact]
