@@ -32,7 +32,7 @@
     {
         "check":  "welcome: it says which step it is",
         "status":  "pass",
-        "detail":  "STEP 1 OF 22"
+        "detail":  "STEP 1 OF 52"
     },
     {
         "check":  "welcome: it can be skipped, and has a Next button",
@@ -215,7 +215,27 @@
         "detail":  "Water it"
     },
     {
-        "check":  "basket: watering moves on to the harvest, with the ring on the basket tool",
+        "check":  "details: watering moves on to the plot card, with the ring on Details",
+        "status":  "pass",
+        "detail":  "How is it growing?"
+    },
+    {
+        "check":  "growth: Details opens the plot card and the growth step shows over it",
+        "status":  "pass",
+        "detail":  "The growth bar"
+    },
+    {
+        "check":  "growth: the ring is round the Growth bar",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "growth: the message does not hide the Growth bar words",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "basket: the harvest step has the ring on the basket tool",
         "status":  "pass",
         "detail":  "Time to harvest"
     },
@@ -245,47 +265,247 @@
         "detail":  ""
     },
     {
-        "check":  "satchel: the lettuce is inside",
+        "check":  "charm: closing the satchel moves on, with the ring on the charm pill",
+        "status":  "pass",
+        "detail":  "Make it pretty"
+    },
+    {
+        "check":  "decor: the step asks for an empty decor spot, with the ring round one",
+        "status":  "pass",
+        "detail":  "Pick a spot"
+    },
+    {
+        "check":  "decor: the message is not covering the decor spot",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "stamina: closing the satchel moves on to stamina, with the ring on the bar",
+        "check":  "decor: walking there opens the sheet, and the ring is on Place",
         "status":  "pass",
-        "detail":  "Stamina"
+        "detail":  "Place it"
     },
     {
-        "check":  "village: it explains the map button (the village is for the real farm)",
+        "check":  "decor: placing the bird bath moves on to the charm",
         "status":  "pass",
-        "detail":  "The village"
+        "detail":  "Charm went up"
     },
     {
-        "check":  "village: tapping the map in practice says it is for the real farm",
+        "check":  "worn-out: the stamina is nearly empty",
         "status":  "pass",
-        "detail":  ""
+        "detail":  "Stamina 10 / 100"
     },
     {
-        "check":  "moon: the moon has the ring round it",
+        "check":  "bench: the step asks for the bench, with the ring round it",
         "status":  "pass",
-        "detail":  "Going to bed"
+        "detail":  "The bench"
     },
     {
-        "check":  "moon: the veil is on while the moon is pointed at",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "moon: the end-of-day panel opens",
+        "check":  "bench: the message is not covering the bench",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "sleep: Sleep goes to the morning summary",
+        "check":  "bench: walking to it and sitting moves on to resting, with the ring on the bar",
+        "status":  "pass",
+        "detail":  "Rest a while"
+    },
+    {
+        "check":  "bench: the bar fills and the step moves on to Get up",
+        "status":  "pass",
+        "detail":  "Back on your feet"
+    },
+    {
+        "check":  "bench: the ring is on Get up",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "done: back on the practice farm, the last step hands over to the real farm",
+        "check":  "village: it asks for the map, with the ring on it",
+        "status":  "pass",
+        "detail":  "To the village"
+    },
+    {
+        "check":  "village: the map opens (the practice farm has the village now)",
+        "status":  "pass",
+        "detail":  "map"
+    },
+    {
+        "check":  "store: the step shows on the map, with the ring on the General store",
+        "status":  "pass",
+        "detail":  "The general store"
+    },
+    {
+        "check":  "store: the ring is round the store",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: its card has Go to the store, with the second ring on it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: the conversation shows the next step with the ring on Buy seeds and supplies",
+        "status":  "pass",
+        "detail":  "Seeds and supplies"
+    },
+    {
+        "check":  "counter: the lease button is not offered on the practice farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sell: the counter shows the sell step, with the ring on the Sell tab",
+        "status":  "pass",
+        "detail":  "Sell your crops"
+    },
+    {
+        "check":  "sell: the ring is round a Sell all button, and the message does not cover the Buy tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sell: selling a stack moves on to buying",
+        "status":  "pass",
+        "detail":  "Buy seeds"
+    },
+    {
+        "check":  "sell: the store paid for it on a weekday",
+        "status":  "pass",
+        "detail":  "150 -\u003e 242"
+    },
+    {
+        "check":  "buy: the message does not hide the Buy button or the carrot seeds",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "buy: buying moves on to the coins-and-seeds step",
+        "status":  "pass",
+        "detail":  "Coins in, seeds out"
+    },
+    {
+        "check":  "home: the back buttons lead to the farm",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "upgrade: the step points at the cottage, and says timber and coins were given",
+        "status":  "pass",
+        "detail":  "Upgrades"
+    },
+    {
+        "check":  "upgrade: the cottage card has Upgrades, with the second ring on it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrade: the upgrades screen shows the bench step",
+        "status":  "pass",
+        "detail":  "Upgrade the bench"
+    },
+    {
+        "check":  "upgrade: the ring is round the Bench row and the green button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrade: booking moves on to the Booked step",
+        "status":  "pass",
+        "detail":  "Booked"
+    },
+    {
+        "check":  "upgrade: back to the farm",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "pond: the step points at the pond",
+        "status":  "pass",
+        "detail":  "Time to fish"
+    },
+    {
+        "check":  "pond: walking to the bank opens the pond card with Cast a line ringed",
+        "status":  "pass",
+        "detail":  "Cast a line"
+    },
+    {
+        "check":  "reel: casting moves on to landing the fish",
+        "status":  "pass",
+        "detail":  "Land the fish"
+    },
+    {
+        "check":  "keep: a catch moves on to Keep, with the ring on it",
+        "status":  "pass",
+        "detail":  "A catch!"
+    },
+    {
+        "check":  "night: the moon has the ring round it",
+        "status":  "pass",
+        "detail":  "End the day"
+    },
+    {
+        "check":  "night: the end-of-day panel opens, and the Sleep step shows over it",
+        "status":  "pass",
+        "detail":  "Sleep"
+    },
+    {
+        "check":  "morning: sleeping goes to the morning summary with the Saturday step over it",
+        "status":  "pass",
+        "detail":  "Saturday morning"
+    },
+    {
+        "check":  "morning: it is Saturday",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "market: on the farm again, the step asks for the map",
+        "status":  "pass",
+        "detail":  "To the market"
+    },
+    {
+        "check":  "market: the map shows the market step",
+        "status":  "pass",
+        "detail":  "The market"
+    },
+    {
+        "check":  "stall: the stall shows the stocking step, ringed on a space",
+        "status":  "pass",
+        "detail":  "Stock the stall"
+    },
+    {
+        "check":  "stall: the picker opens with the fish ringed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: the fish is on the stall, and the step moves on to opening it",
+        "status":  "pass",
+        "detail":  "Open the stall"
+    },
+    {
+        "check":  "results: the market run ends on the results, with the step over them",
+        "status":  "pass",
+        "detail":  "How did it go?"
+    },
+    {
+        "check":  "results: the next step points at Head home and does not cover it",
+        "status":  "pass",
+        "detail":  "Head home"
+    },
+    {
+        "check":  "night 2: back on the farm, the moon is ringed again",
+        "status":  "pass",
+        "detail":  "One more night"
+    },
+    {
+        "check":  "night 2: the morning shows the finished bench",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "done: the last step hands over to the real farm",
         "status":  "pass",
         "detail":  "Go to my farm"
     },

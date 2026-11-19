@@ -20,6 +20,11 @@
         "detail":  "The tool dock"
     },
     {
+        "check":  "tips: then Farm charm (added in Phase 14)",
+        "status":  "pass",
+        "detail":  "Farm charm"
+    },
+    {
         "check":  "tips: then Stamina, not time",
         "status":  "pass",
         "detail":  "Stamina, not time"

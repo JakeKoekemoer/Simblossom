@@ -2517,7 +2517,7 @@
                      {
                          "row":  "D3.22",
                          "screen":  "Walkthrough",
-                         "control":  "Drag to look around, + and minus zoom, tap the cottage, clear, plant, water, the moon",
+                         "control":  "The 52-step walkthrough: drag, zoom, the cottage, field work, the growth card, harvest, decoration, the bench, the store, upgrades, fishing, the night and the market",
                          "id":  "tutorial.card",
                          "setup":  [
                                        "closepanels",

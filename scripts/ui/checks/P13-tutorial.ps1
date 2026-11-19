@@ -25,6 +25,9 @@ Check 'tips: the next time the farm opens, the next card comes (The tool dock)' 
 Shot 'P13-02-tip-tool-dock'
 [void](Tap-Id 'tip.gotit' 800)
 Send-Debug 'screen farm' 1200
+Check 'tips: then Farm charm (added in Phase 14)' ((Panel-Open 'tip') -and (Label-Of 'tip.title') -eq 'Farm charm') (Label-Of 'tip.title')
+[void](Tap-Id 'tip.gotit' 800)
+Send-Debug 'screen farm' 1200
 Check 'tips: then Stamina, not time' ((Panel-Open 'tip') -and (Label-Of 'tip.title') -eq 'Stamina, not time') (Label-Of 'tip.title')
 [void](Tap-Id 'tip.gotit' 800)
 Send-Debug 'screen farm' 1200

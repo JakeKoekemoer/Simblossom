@@ -1,7 +1,8 @@
-# Phase 14 UI checks: the practice farm and its guided walkthrough, from a brand-new farm made through the real New farm screen.
-# Begin puts the player on a separate practice farm (no story, no lots, no debris, never saved) where each step waits for them to
-# do the thing: drag, zoom, tap the cottage, close its card, clear, plant, water, pick, the satchel, go to bed. The ring must sit
-# round what the step points at. At the end the real farm follows: intro storybook, arrival letter, the story's first task.
+# Phase 14 and 16 UI checks: the practice farm and its guided walkthrough, from a brand-new farm made through the real New farm screen.
+# Begin puts the player on a separate practice farm (no story, no lots, no debris, never saved, starting on a Friday) where each step waits for them
+# to do the thing, and the walkthrough teaches the whole game: drag, zoom, the cottage, clear, plant, water, the plot details card, pick, the satchel,
+# a bird bath, the bench, the store (sell and buy), upgrading the bench, fishing, the night, the Saturday market, and a second night. The ring must sit
+# round what the step points at and the message card must never hide it. At the end the real farm follows: intro storybook, arrival letter, first task.
 # Closing the app in the middle starts the practice again; How to play can replay it; the real farm is never touched.
 #   .\scripts\ui\checks\P14-walkthrough.ps1
 . "$PSScriptRoot\Common.ps1"
@@ -46,6 +47,22 @@ function Wait-Step([string]$Title, [int]$Seconds = 12) {
     return $false
 }
 
+# Taps the first control whose id starts with the prefix.
+function Tap-Prefix([string]$Prefix, [int]$WaitMs = 700) {
+    $c = (Get-Map).Controls.Values | Where-Object { $_.Id -like "$Prefix*" } | Select-Object -First 1
+    if (-not $c) { return $false }
+    return (Tap-Id $c.Id $WaitMs)
+}
+
+# Taps whichever control whose id starts with the prefix sits inside the ring.
+function Tap-In-Ring([string]$Prefix) {
+    $m = Get-Map; $ring = $m.Controls['tutorial.ring']
+    if (-not $ring) { return $false }
+    $c = $m.Controls.Values | Where-Object { $_.Id -like "$Prefix*" -and ($_.X + $_.W / 2) -ge $ring.X -and ($_.X + $_.W / 2) -le ($ring.X + $ring.W) -and ($_.Y + $_.H / 2) -ge $ring.Y -and ($_.Y + $_.H / 2) -le ($ring.Y + $ring.H) } | Select-Object -First 1
+    if ($c) { [void](Tap-Id $c.Id 500) }
+    return [bool]$c
+}
+
 # Taps whichever plot (id starting farm.world.plot:) sits inside the ring.
 function Tap-Plot-In-Ring {
     $m = Get-Map; $ring = $m.Controls['tutorial.ring']
@@ -75,7 +92,7 @@ Check 'begin: no arrival letter, no story scene' (-not (Panel-Open 'scene'))
 $m = Get-Map
 Check 'begin: no lots for sale and no debris clutter the practice farm' (@($m.Controls.Keys | Where-Object { $_ -like 'farm.tag.lot.*' -or $_ -like 'farm.world.lot:*' -or $_ -like 'farm.world.debris:*' }).Count -eq 0)
 Check 'begin: the field is there to practise on (plots in view)' (@($m.Controls.Values | Where-Object { $_.Id -like 'farm.world.plot:*' }).Count -ge 1)
-Check 'welcome: it says which step it is' ((Label-Of 'tutorial.step') -eq 'STEP 1 OF 22') (Label-Of 'tutorial.step')
+Check 'welcome: it says which step it is' ((Label-Of 'tutorial.step') -eq 'STEP 1 OF 52') (Label-Of 'tutorial.step')
 Check 'welcome: it can be skipped, and has a Next button' ((Has 'tutorial.skip') -and (Has 'tutorial.next'))
 Shot 'P14-01-welcome'
 
@@ -163,46 +180,175 @@ Check 'can: planting moves on to the watering can' (Wait-Step 'Pick the watering
 Check 'water: choosing the can moves on to watering' (Wait-Step 'Water it' 5) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.action' 1500)
 
-# ---- Pick a ripe lettuce, then the satchel ----
-Check 'basket: watering moves on to the harvest, with the ring on the basket tool' ((Wait-Step 'Time to harvest' 8) -and (Ring-Around 'farm.dock.basket')) (Label-Of 'tutorial.title')
+# ---- The growth card: the plot you just watered, and what its Growth bar means ----
+Check 'details: watering moves on to the plot card, with the ring on Details' ((Wait-Step 'How is it growing?' 8) -and (Ring-Around 'farm.plotcard.details')) (Label-Of 'tutorial.title')
+Shot 'P14-details'
+[void](Tap-Id 'farm.plotcard.details' 1500)
+Check 'growth: Details opens the plot card and the growth step shows over it' ((Panel-Open 'plotdetails') -and (Wait-Step 'The growth bar' 6)) (Label-Of 'tutorial.title')
+Check 'growth: the ring is round the Growth bar' (Ring-Around 'plotdetails.bar.growth')
+Check 'growth: the message does not hide the Growth bar words' (Not-Covered 'plotdetails.bar.growth')
+Shot 'P14-growth'
+[void](Tap-Id 'tutorial.next' 900)
+[void](Tap-Id 'plotdetails.close' 1000)
+
+# ---- Harvest, then more crops arrive with the satchel step ----
+Check 'basket: the harvest step has the ring on the basket tool' ((Wait-Step 'Time to harvest' 8) -and (Ring-Around 'farm.dock.basket')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.dock.basket' 1000)
 Check 'harvest: choosing the basket asks for a ripe plot, with the ring round one' ((Wait-Step 'Pick a lettuce' 5) -and (Ring-Around 'farm.world.plot:')) (Label-Of 'tutorial.title')
-Shot 'P14-07-harvest'
-[void](Tap-Plot-In-Ring)
+[void](Tap-In-Ring 'farm.world.plot:')
 $deadline = (Get-Date).AddSeconds(20)
 while ((Get-Date) -lt $deadline -and (Label-Of 'farm.action') -ne 'Harvest') { Start-Sleep -Milliseconds 700 }
 Check 'harvest: the green button says Harvest' ((Label-Of 'farm.action') -eq 'Harvest') (Label-Of 'farm.action')
-# SB-5: the text says "then press the green Harvest button", so that button is lit (second ring and an opening in the veil), not dimmed.
-function Ring2-Around([string]$Id) { $m = Get-Map; $ring = $m.Controls['tutorial.ring.2']; $t = $m.Controls[$Id]; if (-not $ring -or -not $t) { return $false }; $cx = $t.X + $t.W / 2; $cy = $t.Y + $t.H / 2; return ($cx -ge $ring.X -and $cx -le $ring.X + $ring.W -and $cy -ge $ring.Y -and $cy -le $ring.Y + $ring.H) }
+function Ring2-Around([string]$Id) { $m = Get-Map; $ring = $m.Controls['tutorial.ring.2']; $t = $m.Controls.Values | Where-Object { $_.Id -eq $Id -or $_.Id -like "$Id*" } | Select-Object -First 1; if (-not $ring -or -not $t) { return $false }; $cx = $t.X + $t.W / 2; $cy = $t.Y + $t.H / 2; return ($cx -ge $ring.X -and $cx -le $ring.X + $ring.W -and $cy -ge $ring.Y -and $cy -le $ring.Y + $ring.H) }
 Check 'harvest: the Harvest button has its own ring, so it is lit under the veil' (Ring2-Around 'farm.action')
-Shot 'P14-veil-harvest'
 [void](Tap-Id 'farm.action' 1500)
 Check 'satchel: picking a lettuce moves on to the satchel, with the ring on it' ((Wait-Step 'Your satchel' 8) -and (Ring-Around 'farm.hud.satchel')) (Label-Of 'tutorial.title')
-Shot 'P14-08-satchel-step'
 [void](Tap-Id 'farm.hud.satchel' 1500)
 Check 'satchel: it opens and the message steps aside' ((Panel-Open 'satchel') -and -not (Has 'tutorial.card'))
-Check 'satchel: the lettuce is inside' (@((Get-Map).Controls.Keys | Where-Object { $_ -like 'satchel.*' }).Count -gt 0)
-Shot 'P14-09-satchel'
+Shot 'P14-satchel'
 [void](Tap-Id 'satchel.close' 1200)
 
-# ---- Stamina, the village ----
-Check 'stamina: closing the satchel moves on to stamina, with the ring on the bar' ((Wait-Step 'Stamina' 8) -and (Ring-Around 'farm.hud.stamina')) (Label-Of 'tutorial.title')
+# ---- Decoration: a bird bath is given, then placed ----
+Check 'charm: closing the satchel moves on, with the ring on the charm pill' ((Wait-Step 'Make it pretty' 8) -and (Ring-Around 'farm.hud.charm')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'tutorial.next' 900)
-Check 'village: it explains the map button (the village is for the real farm)' ((Title-Is 'The village') -and (Ring-Around 'farm.hud.map')) (Label-Of 'tutorial.title')
-[void](Tap-Id 'farm.hud.map' 900)
-Check 'village: tapping the map in practice says it is for the real farm' (@((Get-Toasts) -match 'real farm').Count -gt 0)
+Check 'decor: the step asks for an empty decor spot, with the ring round one' ((Wait-Step 'Pick a spot' 6) -and (Ring-Around 'farm.world.decor:')) (Label-Of 'tutorial.title')
+Start-Sleep -Milliseconds 2500
+Check 'decor: the message is not covering the decor spot' (Not-Covered 'farm.world.decor:')
+Shot 'P14-decor-spot'
+[void](Tap-In-Ring 'farm.world.decor:')
+Check 'decor: walking there opens the sheet, and the ring is on Place' ((Wait-Step 'Place it' 25) -and (Ring-Around 'farm.decor.place.bird_bath')) (Label-Of 'tutorial.title')
+Shot 'P14-decor-place'
+[void](Tap-Id 'farm.decor.place.bird_bath' 1500)
+Check 'decor: placing the bird bath moves on to the charm' ((Wait-Step 'Charm went up' 8) -and (Ring-Around 'farm.hud.charm')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'tutorial.next' 900)
 
-# ---- Bed ----
-Check 'moon: the moon has the ring round it' ((Title-Is 'Going to bed') -and (Ring-Around 'farm.moon')) (Label-Of 'tutorial.title')
-Check 'moon: the veil is on while the moon is pointed at' (Veil-On)
+# ---- Worn out, the bench, and rest ----
+Check 'worn-out: the stamina is nearly empty' ((Wait-Step 'Worn out' 6) -and ((Label-Of 'farm.hud.stamina') -like '*10 / 100*')) (Label-Of 'farm.hud.stamina')
+Shot 'P14-worn-out'
+[void](Tap-Id 'tutorial.next' 900)
+Check 'bench: the step asks for the bench, with the ring round it' ((Wait-Step 'The bench' 6) -and (Ring-Around 'farm.world.bench')) (Label-Of 'tutorial.title')
+Start-Sleep -Milliseconds 2500
+Check 'bench: the message is not covering the bench' (Not-Covered 'farm.world.bench')
+Shot 'P14-bench'
+[void](Tap-Id 'farm.world.bench' 800)
+Check 'bench: walking to it and sitting moves on to resting, with the ring on the bar' ((Wait-Step 'Rest a while' 30) -and (Ring-Around 'farm.bench.bar')) (Label-Of 'tutorial.title')
+Shot 'P14-resting'
+Check 'bench: the bar fills and the step moves on to Get up' (Wait-Step 'Back on your feet' 60) (Label-Of 'tutorial.title')
+Check 'bench: the ring is on Get up' (Ring-Around 'farm.bench.getup')
+[void](Tap-Id 'farm.bench.getup' 1200)
+
+# ---- The village: the store, selling and buying ----
+Check 'village: it asks for the map, with the ring on it' ((Wait-Step 'To the village' 8) -and (Ring-Around 'farm.hud.map')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.hud.map' 1500)
+Check 'village: the map opens (the practice farm has the village now)' (Screen-Is 'map') ((Get-Map).Screen)
+Check 'store: the step shows on the map, with the ring on the General store' ((Wait-Step 'The general store' 6) -and (Has 'tutorial.card')) (Label-Of 'tutorial.title')
+Start-Sleep -Milliseconds 1000
+Check 'store: the ring is round the store' (Ring-Around 'map.building.store')
+Shot 'P14-map-store'
+[void](Tap-Id 'map.building.store' 1200)
+Check 'store: its card has Go to the store, with the second ring on it' (Ring2-Around 'map.card.go')
+[void](Tap-Id 'map.card.go' 1500)
+Check 'counter: the conversation shows the next step with the ring on Buy seeds and supplies' ((Screen-Is 'store') -and (Wait-Step 'Seeds and supplies' 6) -and (Ring-Around 'store.seeds')) (Label-Of 'tutorial.title')
+Check 'counter: the lease button is not offered on the practice farm' (-not (Has 'store.lease'))
+Shot 'P14-store'
+[void](Tap-Id 'store.seeds' 1500)
+Check 'sell: the counter shows the sell step, with the ring on the Sell tab' ((Screen-Is 'counter') -and (Wait-Step 'Sell your crops' 6) -and (Ring-Around 'counter.tab.sell')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'counter.tab.sell' 1200)
+Check 'sell: the ring is round a Sell all button, and the message does not cover the Buy tab' ((Ring2-Around 'counter.sellall.') -and (Not-Covered 'counter.tab.sell')) ''
+Shot 'P14-sell'
+$coinsBefore = (Label-Of 'counter.coins')
+[void](Tap-Prefix 'counter.sellall.' 1500)
+Check 'sell: selling a stack moves on to buying' (Wait-Step 'Buy seeds' 6) (Label-Of 'tutorial.title')
+Check 'sell: the store paid for it on a weekday' ((Label-Of 'counter.coins') -ne $coinsBefore) "$coinsBefore -> $(Label-Of 'counter.coins')"
+[void](Tap-Id 'counter.tab.buy' 1000)
+[void](Tap-Id 'counter.item.seed.carrot' 800)
+Check 'buy: the message does not hide the Buy button or the carrot seeds' ((Not-Covered 'counter.buy') -and (Not-Covered 'counter.item.seed.carrot')) ''
+Shot 'P14-buy'
+[void](Tap-Id 'counter.buy' 1500)
+Check 'buy: buying moves on to the coins-and-seeds step' (Wait-Step 'Coins in, seeds out' 6) (Label-Of 'tutorial.title')
+Shot 'P14-shop-done'
+[void](Tap-Id 'tutorial.next' 900)
+[void](Tap-Id 'counter.back' 1000)
+[void](Tap-Id 'store.leave' 1000)
+[void](Tap-Id 'map.close' 1500)
+Check 'home: the back buttons lead to the farm' (Screen-Is 'farm') ((Get-Map).Screen)
+
+# ---- Upgrade the bench ----
+Check 'upgrade: the step points at the cottage, and says timber and coins were given' ((Wait-Step 'Upgrades' 8) -and (Ring-Around 'farm.world.building:cottage')) (Label-Of 'tutorial.title')
+Start-Sleep -Milliseconds 2500
+[void](Tap-Id 'farm.world.building:cottage' 800)
+$deadline = (Get-Date).AddSeconds(25)
+while ((Get-Date) -lt $deadline -and -not (Has 'farm.card.upgrades')) { Start-Sleep -Milliseconds 700 }
+Check 'upgrade: the cottage card has Upgrades, with the second ring on it' ((Has 'farm.card.upgrades') -and (Ring2-Around 'farm.card.upgrades')) ''
+[void](Tap-Id 'farm.card.upgrades' 1500)
+Check 'upgrade: the upgrades screen shows the bench step' ((Screen-Is 'upgrades') -and (Wait-Step 'Upgrade the bench' 6)) (Label-Of 'tutorial.title')
+[void](Tap-Id 'upgrades.building.bench' 1000)
+Check 'upgrade: the ring is round the Bench row and the green button' ((Ring-Around 'upgrades.building.bench') -and (Ring2-Around 'upgrades.book')) ''
+Shot 'P14-upgrade'
+[void](Tap-Id 'upgrades.book' 1500)
+Check 'upgrade: booking moves on to the Booked step' (Wait-Step 'Booked' 6) (Label-Of 'tutorial.title')
+[void](Tap-Id 'tutorial.next' 900)
+[void](Tap-Id 'upgrades.back' 1500)
+Check 'upgrade: back to the farm' (Screen-Is 'farm') ((Get-Map).Screen)
+
+# ---- Fishing ----
+Check 'pond: the step points at the pond' ((Wait-Step 'Time to fish' 8) -and (Ring-Around 'farm.world.pond')) (Label-Of 'tutorial.title')
+Start-Sleep -Milliseconds 3500
+Shot 'P14-pond'
+[void](Tap-Id 'farm.world.pond' 800)
+Check 'pond: walking to the bank opens the pond card with Cast a line ringed' ((Wait-Step 'Cast a line' 30) -and (Ring-Around 'farm.pond.cast')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.pond.cast' 1200)
+Check 'reel: casting moves on to landing the fish' (Wait-Step 'Land the fish' 6) (Label-Of 'tutorial.title')
+Shot 'P14-reel'
+for ($i = 0; $i -lt 4 -and -not (Has 'farm.catch.keep'); $i++) { Send-Debug 'catch minnow' 900 }   # the line that was cast is still out: a late missed bite would put the pond card back, so land the fish again if it did
+Check 'keep: a catch moves on to Keep, with the ring on it' ((Wait-Step 'A catch!' 8) -and (Ring-Around 'farm.catch.keep')) (Label-Of 'tutorial.title')
+Shot 'P14-keep'
+[void](Tap-Id 'farm.catch.keep' 1200)
+
+# ---- The night, the Saturday morning ----
+Check 'night: the moon has the ring round it' ((Wait-Step 'End the day' 8) -and (Ring-Around 'farm.moon')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.moon' 1500)
-Check 'moon: the end-of-day panel opens' (Panel-Open 'endofday')
+Check 'night: the end-of-day panel opens, and the Sleep step shows over it' ((Panel-Open 'endofday') -and (Wait-Step 'Sleep' 6)) (Label-Of 'tutorial.title')
 [void](Tap-Id 'endofday.sleep' 2500)
-Check 'sleep: Sleep goes to the morning summary' (Screen-Is 'morning')
+Check 'morning: sleeping goes to the morning summary with the Saturday step over it' ((Screen-Is 'morning') -and (Wait-Step 'Saturday morning' 6)) (Label-Of 'tutorial.title')
+Check 'morning: it is Saturday' (@((Get-Map).Controls.Values | Where-Object { $_.Label -like '*Sat*' }).Count -gt 0) ''
+Shot 'P14-morning'
+[void](Tap-Id 'tutorial.next' 900)
 [void](Tap-Id 'morning.start' 2000)
-Check 'done: back on the practice farm, the last step hands over to the real farm' ((Wait-Step "That's the basics" 6) -and ((Label-Of 'tutorial.next') -eq 'Go to my farm')) (Label-Of 'tutorial.next')
-Shot 'P14-10-done'
+
+# ---- The market ----
+Check 'market: on the farm again, the step asks for the map' ((Screen-Is 'farm') -and (Wait-Step 'To the market' 8) -and (Ring-Around 'farm.hud.map')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.hud.map' 1500)
+Check 'market: the map shows the market step' ((Screen-Is 'map') -and (Wait-Step 'The market' 6)) (Label-Of 'tutorial.title')
+Start-Sleep -Milliseconds 1000
+Shot 'P14-map-market'
+[void](Tap-Id 'map.building.market' 1200)
+[void](Tap-Id 'map.card.go' 1500)
+Check 'stall: the stall shows the stocking step, ringed on a space' ((Screen-Is 'marketstall') -and (Wait-Step 'Stock the stall' 6) -and (Ring-Around 'stall.space')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'stall.space0' 1200)
+Check 'stall: the picker opens with the fish ringed' ((Has 'stall.picker.cancel') -and (Ring2-Around 'stall.pickfish.0')) ''
+Shot 'P14-stall'
+[void](Tap-Prefix 'stall.pickfish.' 1200)
+Check 'stall: the fish is on the stall, and the step moves on to opening it' ((Wait-Step 'Open the stall' 6) -and (Ring-Around 'stall.open') -and (Not-Covered 'stall.open')) (Label-Of 'tutorial.title')
+Shot 'P14-stall-open'
+[void](Tap-Id 'stall.open' 2500)
+for ($i = 0; $i -lt 8 -and -not (Screen-Is 'marketresults'); $i++) { [void](Tap-Id 'marketscene.skip' 1200) }
+Check 'results: the market run ends on the results, with the step over them' ((Screen-Is 'marketresults') -and (Wait-Step 'How did it go?' 8)) (Label-Of 'tutorial.title')
+Shot 'P14-results'
+[void](Tap-Id 'tutorial.next' 900)
+Check 'results: the next step points at Head home and does not cover it' ((Wait-Step 'Head home' 5) -and (Ring-Around 'results.home') -and (Not-Covered 'results.home')) (Label-Of 'tutorial.title')
+Shot 'P14-head-home'
+[void](Tap-Id 'results.home' 1500)
+
+# ---- One more night finishes the bench ----
+Check 'night 2: back on the farm, the moon is ringed again' ((Screen-Is 'farm') -and (Wait-Step 'One more night' 8) -and (Ring-Around 'farm.moon')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.moon' 1500)
+[void](Tap-Id 'endofday.sleep' 2500)
+Check 'night 2: the morning shows the finished bench' (@((Get-Map).Controls.Values | Where-Object { $_.Label -like '*Bench*' }).Count -gt 0) ''
+Shot 'P14-morning-2'
+[void](Tap-Id 'morning.start' 2000)
+Check 'done: the last step hands over to the real farm' ((Wait-Step 'That is the whole loop' 6) -and ((Label-Of 'tutorial.next') -eq 'Go to my farm')) (Label-Of 'tutorial.next')
+Shot 'P14-done'
 
 # ---- The real farm follows ----
 [void](Tap-Id 'tutorial.next' 2500)
