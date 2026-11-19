@@ -207,5 +207,13 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 14.5e | Follow-up: Crash reports screen in the Menu (SB-36) | done | 084c08c | 1826 | Menu row and panel; sweep rows D3.72 to D3.81 |
 | 14.5f | Follow-up: crash reports docs and checks (SB-37) | done | f6156e5 | 1826 | ARCHITECTURE, Appendix D, DECISIONS; Release Check-Permissions and Check-Dependencies pass |
 
+## Phase 15 fixes (owner's play-test, 19 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 15.1 | Settings grouped into five tabs (Sound, Display, Controls, Game, Help) | done | 19c9977 | 1858 | SettingsPresenter (7 tests); the tab is kept while the screen is open; every settings.* id kept; `screen settings:<tab>` |
+| 15.2 | One Settings menu for the title screen and the game | done | 8fdb5b4 | 1858 | the short quick list is gone; Pace is disabled with "Open a farm to use this" without a farm; P6, P12, P13, P14, P16, P18 scripts and sweep rows updated |
+| 15.3 | The cottage bench could not be tapped | done | 544a214 | 1858 | the cottage's hit box covered it; debris, clutter, bench and order box now come after the buildings (BenchReachableTests, 18 tests) |
+| 15.4 | Z-order and overlaps on the farm screen | done | 6062c90 | 1858 | first-visit hint no longer over the charm and stamina pills; charm pill 36 high; toast lowered; world tags 32 high and kept apart and out of the HUD (TagLayout, 7 tests); P14-overlap check |
+
 ## Unfinished
 _None yet._
