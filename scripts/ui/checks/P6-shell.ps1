@@ -18,10 +18,12 @@ Shot 'P6-01-title-empty'
 [void](Tap-Id 'title.settings' 900)
 Check 'title: Settings opens the quick settings panel' (Panel-Open 'quicksettings')
 Shot 'P6-02-quick-settings'
-[void](Tap-Id 'quicksettings.reducedeffects' 700)
-Check 'title: a switch turns on and says On' ((Label-Of 'quicksettings.reducedeffects') -eq 'On') (Label-Of 'quicksettings.reducedeffects')
-[void](Tap-Id 'quicksettings.reducedeffects' 700)
-Check 'title: the switch turns off again' ((Label-Of 'quicksettings.reducedeffects') -eq 'Off')
+Check 'title: the panel has the same tabs as the in-game Settings (P15.2)' ((Has 'settings.tab.sound') -and (Has 'settings.tab.display') -and (Has 'settings.tab.controls') -and (Has 'settings.tab.game') -and (Has 'settings.tab.help'))
+[void](Tap-Id 'settings.tab.display' 700)
+[void](Tap-Id 'settings.reducedeffects' 700)
+Check 'title: a switch turns on and says On' ((Label-Of 'settings.reducedeffects') -eq 'On') (Label-Of 'settings.reducedeffects')
+[void](Tap-Id 'settings.reducedeffects' 700)
+Check 'title: the switch turns off again' ((Label-Of 'settings.reducedeffects') -eq 'Off')
 [void](Tap-Id 'quicksettings.done' 700)
 Check 'title: Done closes the panel' (-not (Panel-Open 'quicksettings'))
 
@@ -68,36 +70,24 @@ Check 'menu: Resume closes it' (-not (Panel-Open 'menu'))
 [void](Tap-Id 'menu.settings' 1000)
 Check 'menu: Settings opens the settings screen' (Screen-Is 'settings')
 Shot 'P6-08-settings'
-foreach ($name in 'music','sound') {
-    $before = Label-Of "settings.$name"
-    [void](Tap-Id "settings.$name" 900)
-    $after = Label-Of "settings.$name"
-    Check "settings: the $name switch changes straight away" ($before -ne $after -and $after -in 'On','Off') "$before -> $after"
-    [void](Tap-Id "settings.$name" 900)
+# P15.1: the switches live on tabs (Sound, Display, Controls, Game).
+function Flip-Switches([string]$Tab, [string[]]$Names, [switch]$LeaveLast) {
+    [void](Tap-Id "settings.tab.$Tab" 700)
+    foreach ($name in $Names) {
+        $before = Label-Of "settings.$name"
+        [void](Tap-Id "settings.$name" 900)
+        $after = Label-Of "settings.$name"
+        Check "settings: the $name switch changes straight away" ($before -ne $after -and $after -in 'On','Off') "$before -> $after"
+        if (-not ($LeaveLast -and $name -eq 'lefthanded')) { [void](Tap-Id "settings.$name" 900) }
+    }
 }
-& $SbAdb shell input swipe 1200 800 1200 500 300
-Start-Sleep -Milliseconds 800
-foreach ($name in 'voices','largetext','reducedeffects') {
-    $before = Label-Of "settings.$name"
-    [void](Tap-Id "settings.$name" 900)
-    $after = Label-Of "settings.$name"
-    Check "settings: the $name switch changes straight away" ($before -ne $after -and $after -in 'On','Off') "$before -> $after"
-    [void](Tap-Id "settings.$name" 900)
-}
-& $SbAdb shell input swipe 1200 800 1200 300 300
-Start-Sleep -Milliseconds 800
-Shot 'P6-09-settings-lower'
-foreach ($name in 'haptics','lefthanded','strongoutlines') {
-    $before = Label-Of "settings.$name"
-    [void](Tap-Id "settings.$name" 900)
-    $after = Label-Of "settings.$name"
-    Check "settings: the $name switch changes straight away" ($before -ne $after -and $after -in 'On','Off') "$before -> $after"
-    if ($name -ne 'lefthanded') { [void](Tap-Id "settings.$name" 900) }
-}
-& $SbAdb shell input swipe 1200 800 1200 300 300
-Start-Sleep -Milliseconds 800
-$paceBefore = 'ok'; [void](Tap-Id 'settings.pace' 900)
-Check 'settings: Pace switches to Classic' ((Get-Map).Controls['settings.pace'] -ne $null -and $paceBefore -ne 'x')
+Flip-Switches 'sound' @('music','sound','voices')
+Flip-Switches 'display' @('largetext','reducedeffects','strongoutlines')
+Shot 'P6-09-settings-display'
+Flip-Switches 'controls' @('haptics','lefthanded') -LeaveLast
+[void](Tap-Id 'settings.tab.game' 700)
+[void](Tap-Id 'settings.pace' 900)
+Check 'settings: Pace switches to Classic' ((Get-Map).Controls['settings.pace'] -ne $null)
 [void](Tap-Id 'settings.back' 1000)
 Check 'settings: < goes back to the menu it was opened from' ((Screen-Is 'farm') -and (Panel-Open 'menu'))
 Shot 'P6-10-menu-after-settings'

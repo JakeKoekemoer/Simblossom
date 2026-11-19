@@ -55,7 +55,10 @@ Check 'title: Settings and How to play sit side by side under them' (((Get-Map).
 Check 'quick settings: the panel opens' (Panel-Open 'quicksettings')
 Inside-View 'quick settings'
 Shot 'P18-02-quick-settings'
-Check 'quick settings: it has Music, Sound effects, Large text and Reduced effects' ((Has 'quicksettings.music') -and (Has 'quicksettings.sound') -and (Has 'quicksettings.largetext') -and (Has 'quicksettings.reducedeffects'))
+Check 'quick settings: the Sound tab has Music and Sound effects' ((Has 'settings.music') -and (Has 'settings.sound'))
+[void](Tap-Id 'settings.tab.display' 600)
+Check 'quick settings: the Display tab has Large text and Reduced effects' ((Has 'settings.largetext') -and (Has 'settings.reducedeffects'))
+Inside-View 'quick settings display tab'
 [void](Tap-Id 'quicksettings.done' 700)
 Check 'quick settings: Done closes it' (-not (Panel-Open 'quicksettings'))
 

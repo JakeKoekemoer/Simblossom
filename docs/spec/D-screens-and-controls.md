@@ -62,7 +62,8 @@ Reached from: Menu, New farm
 |---|---|---|
 | Continue card | Loads your save and opens the farm | Farm |
 | New farm | Starts a new save: name, look and pace | New farm |
-| Settings | Opens a quick settings panel on this screen (music, sound, text size, effects) | stays here |
+| Settings | Opens the one Settings menu in a panel on this screen: the same five tabs and rows as the in-game Settings (P15.2). Farm-only rows (Pace) say "Open a farm to use this" and are disabled. Held upright the panel is taller | stays here |
+| Settings panel: tabs (`settings.tab.sound`, `.display`, `.controls`, `.game`, `.help`) | Show that tab's rows | stays here |
 | Settings panel: switches | Turn each setting on or off | stays here |
 | Settings panel: Done, ×, or tap outside | Closes the panel | stays here |
 
@@ -364,7 +365,7 @@ Reached from: Farm, Settings
 | Save & quit | Saves and returns to the title screen | Title |
 
 ### Settings — _System, 6 controls_
-All settings in three groups. Every switch takes effect straight away.
+All settings in five tabs (P15.1): **Sound** (music, sound effects, character voices and their volumes), **Display** (large text, reduced effects, icons instead of words, strong outlines), **Controls** (haptics, left-handed), **Game** (pace, back up, restore, crash reports, credits, the version) and **Help** (tips, how to play). The tabs are named in words; the active one is the green main button and is spoken as "selected". The screen remembers the tab while it is open and opens on Sound (or on the tab named: `settings:game`). Every row keeps its automation id (`settings.music` and so on); the tabs are `settings.tab.<name>`. The title screen opens the very same menu in a panel (`quicksettings`, with `quicksettings.close` and `quicksettings.done`), so both entry points show the same tabs and rows (P15.2) and use the `settings.*` ids. Pace needs an open farm and shows "Open a farm to use this", disabled, on the title screen. Every switch takes effect straight away.
 
 Reached from: Menu
 

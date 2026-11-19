@@ -19,12 +19,12 @@
     },
     {
         "row":  "4",
-        "id":  "quicksettings.music",
+        "id":  "settings.music",
         "screen":  "Title",
         "control":  "Settings panel: switches",
         "status":  "pass",
         "detail":  "",
-        "screenshot":  "docs/overnight/screens/sweep-4-quicksettings.music.png"
+        "screenshot":  "docs/overnight/screens/sweep-4-settings.music.png"
     },
     {
         "row":  "5",

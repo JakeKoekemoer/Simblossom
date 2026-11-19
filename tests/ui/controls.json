@@ -47,7 +47,7 @@
                          "row":  "4",
                          "screen":  "Title",
                          "control":  "Settings panel: switches",
-                         "id":  "quicksettings.music",
+                         "id":  "settings.music",
                          "setup":  [
                                        "closepanels",
                                        "screen title",
@@ -2103,7 +2103,7 @@
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
-                                       "screen settings"
+                                       "screen settings:display"
                                    ],
                          "expect":  {
                                         "stay":  "settings"
@@ -2132,7 +2132,7 @@
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
-                                       "screen settings"
+                                       "screen settings:game"
                                    ],
                          "expect":  {
                                         "stay":  "settings"
@@ -2147,7 +2147,7 @@
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
-                                       "screen settings",
+                                       "screen settings:game",
                                        "swipe:up"
                                    ],
                          "expect":  {
@@ -2163,7 +2163,7 @@
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
-                                       "screen settings",
+                                       "screen settings:game",
                                        "swipe:up"
                                    ],
                          "expect":  {
@@ -2405,7 +2405,7 @@
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
-                                       "screen settings",
+                                       "screen settings:help",
                                        "swipe:up"
                                    ],
                          "expect":  {
@@ -2421,7 +2421,7 @@
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
-                                       "screen settings",
+                                       "screen settings:help",
                                        "swipe:up"
                                    ],
                          "expect":  {
@@ -2567,7 +2567,7 @@
                          "setup":  [
                                        "closepanels",
                                        "screen farm",
-                                       "screen settings"
+                                       "screen settings:display"
                                    ],
                          "expect":  {
                                         "stay":  "settings"
@@ -3301,7 +3301,7 @@
                          "id":  "settings.crashreports",
                          "setup":  [
                                        "closepanels",
-                                       "screen settings"
+                                       "screen settings:game"
                                    ],
                          "expect":  {
                                         "coveredBy":  "scripts/ui/checks/P14-crashes.ps1"
