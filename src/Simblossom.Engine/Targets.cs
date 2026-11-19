@@ -81,6 +81,11 @@ public static class TargetBuilder
             }
         }
 
+        foreach (var building in layout.Buildings.Values.OrderBy(b => b.HitBox.Bottom))
+            targets.Add(WorldTarget.Rect(new TargetId(TargetId.Building, building.Id), building.HitBox, building.Name));
+
+        // P15.3: small props (debris, clutter, the bench, the order box) come after the buildings so a building's big hit box never
+        // buries them: the bench stands in front of the cottage and a tap on it must reach the bench, not the cottage.
         foreach (var spot in layout.Debris.OrderBy(d => d.Y).Where(_ => !practice))
         {
             if (state.ClearedDebris.Contains(spot.Id)) continue;
@@ -92,9 +97,6 @@ public static class TargetBuilder
 
         targets.Add(WorldTarget.Rect(new TargetId(TargetId.Bench), Around(layout.Bench.X, layout.Bench.Y - 6, PropSize + 8, PropSize), "Bench"));
         targets.Add(WorldTarget.Rect(new TargetId(TargetId.OrderBox), Around(layout.OrderBox.X, layout.OrderBox.Y - 12, PropSize, PropSize + 8), "Order box"));
-
-        foreach (var building in layout.Buildings.Values.OrderBy(b => b.HitBox.Bottom))
-            targets.Add(WorldTarget.Rect(new TargetId(TargetId.Building, building.Id), building.HitBox, building.Name));
 
         if (extras is not null) targets.AddRange(extras);
 
