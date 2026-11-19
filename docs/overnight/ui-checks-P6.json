@@ -110,17 +110,17 @@
         "detail":  "Off -\u003e On"
     },
     {
+        "check":  "settings: the strongoutlines switch changes straight away",
+        "status":  "pass",
+        "detail":  "Off -\u003e On"
+    },
+    {
         "check":  "settings: the haptics switch changes straight away",
         "status":  "pass",
         "detail":  "On -\u003e Off"
     },
     {
         "check":  "settings: the lefthanded switch changes straight away",
-        "status":  "pass",
-        "detail":  "Off -\u003e On"
-    },
-    {
-        "check":  "settings: the strongoutlines switch changes straight away",
         "status":  "pass",
         "detail":  "Off -\u003e On"
     },
@@ -322,6 +322,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Bramble-End-2026-11-14.json"
+        "detail":  "Bramble-End-2026-11-19-2.json Bramble-End-2026-11-19.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug-5.json Hedgerow-Farm-debug-6.json Hedgerow-Farm-debug-7.json Hedgerow-Farm-debug-8.json Hedgerow-Farm-debug.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug.json"
     }
 ]

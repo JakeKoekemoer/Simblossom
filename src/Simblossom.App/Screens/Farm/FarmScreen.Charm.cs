@@ -64,14 +64,14 @@ public sealed partial class FarmScreen
             if (_showClutterDots) MarkClutterFor10Seconds();
             ShowCharmSheet();
         }, ButtonKind.Option, fontSize: 11.5);
-        where.MinimumHeightRequest = 30;
+        where.MinimumHeightRequest = 36;
         where.Padding = new Thickness(10, 2);
         var decorations = Ui.Button("charm.sheet.decorations", "Decorations", () =>
         {
             CloseCards();
             Navigate?.Invoke("satchel");
         }, ButtonKind.Option, fontSize: 11.5);
-        decorations.MinimumHeightRequest = 30;
+        decorations.MinimumHeightRequest = 36;
         decorations.Padding = new Thickness(10, 2);
         buttons.Children.Add(where);
         buttons.Children.Add(decorations);

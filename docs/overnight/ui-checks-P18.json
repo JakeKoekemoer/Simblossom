@@ -30,7 +30,17 @@
         "detail":  ""
     },
     {
-        "check":  "quick settings: it has Music, Sound effects, Large text and Reduced effects",
+        "check":  "quick settings: the Sound tab has Music and Sound effects",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings: the Display tab has Large text and Reduced effects",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings display tab: every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },

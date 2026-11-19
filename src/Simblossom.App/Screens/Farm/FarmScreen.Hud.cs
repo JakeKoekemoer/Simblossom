@@ -132,7 +132,7 @@ public sealed partial class FarmScreen
 
         // SB-21: the charm pill sits beside the stamina pill and opens the Charm sheet.
         _charmLabel = Ui.Text("", 11.5, Fonts.NunitoBold, Palette.Page);
-        Place(Ui.Pill("farm.hud.charm", Row(6, new AssetIcon("ui/icons/seeds", 16) { VerticalOptions = LayoutOptions.Center }, _charmLabel), dark: true, onTap: ShowCharmSheet, height: 28), 420, 58);
+        Place(Ui.Pill("farm.hud.charm", Row(6, new AssetIcon("ui/icons/seeds", 16) { VerticalOptions = LayoutOptions.Center }, _charmLabel), dark: true, onTap: ShowCharmSheet, height: 36), 420, 54);
 
         Place(Ui.RoundButton("farm.hud.map", "ui/icons/map", () => Navigate?.Invoke("map")), 735, 12);
         Place(Ui.RoundButton("farm.hud.satchel", "ui/icons/satchel", () => Navigate?.Invoke("satchel")), 787, 12);
@@ -190,7 +190,7 @@ public sealed partial class FarmScreen
 
         // Hint, toast, card, sheet, rest overlay: created hidden.
         _hint = Ui.Pill("farm.hint", Ui.Text("Drag to look around · + and − zoom · tap anything", 12, Fonts.NunitoBold, Palette.Page), dark: true, height: 30);
-        Place(_hint, 306, 62);
+        Place(_hint, 28, 100); // P15.4: it used to sit at (306, 62), over the charm and stamina pills
 
         BuildFishingHud();
 
@@ -200,7 +200,7 @@ public sealed partial class FarmScreen
         _toast = Ui.Pill("farm.toast", Row(8, Ui.Text("✓", 14, Fonts.NunitoExtraBold, Palette.Sage), _toastLabel), dark: true, height: 34);
         _toast.IsVisible = false;
         _toast.HorizontalOptions = LayoutOptions.Center;
-        AbsoluteLayout.SetLayoutBounds(_toast, new Rect(0.5, 104, AbsoluteLayout.AutoSize, 34));
+        AbsoluteLayout.SetLayoutBounds(_toast, new Rect(0.5, 148, AbsoluteLayout.AutoSize, 34));
         AbsoluteLayout.SetLayoutFlags(_toast, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.XProportional);
         _hud.Children.Add(_toast);
 
@@ -819,7 +819,7 @@ public sealed partial class FarmScreen
             var target = tag.Target;
             var label = Ui.Text(tag.Tag.Visible, 11.5, Fonts.NunitoExtraBold);
             label.IsVisible = tag.Tag.ShowsText;
-            var pill = Ui.Pill(id, Row(5, new AssetIcon(tag.Icon, 15) { VerticalOptions = LayoutOptions.Center }, label), height: 26, onTap: () =>
+            var pill = Ui.Pill(id, Row(5, new AssetIcon(tag.Icon, 15) { VerticalOptions = LayoutOptions.Center }, label), height: TagHeight, onTap: () =>
             {
                 if (_session is null) return;
                 _hint.IsVisible = false;
@@ -829,23 +829,51 @@ public sealed partial class FarmScreen
             pill.Padding = new Thickness(8, 0);
             SemanticProperties.SetDescription(pill, tag.Tag.Words);
             pill.BindingContext = tag.At;
-            AbsoluteLayout.SetLayoutBounds(pill, new Rect(0, 0, AbsoluteLayout.AutoSize, 26));
+            AbsoluteLayout.SetLayoutBounds(pill, new Rect(0, 0, AbsoluteLayout.AutoSize, TagHeight));
             _tagViews[id] = pill;
             _tags.Children.Add(pill);
         }
         PositionTags();
     }
 
+    private const double TagHeight = 32;
+
+    /// <summary>The HUD's busy areas in the design's 915 x 412 units (the hand-dependent ones follow the Left-handed setting).</summary>
+    private IEnumerable<Rect> HudObstacles()
+    {
+        yield return new Rect(20, 8, 365, 90);
+        yield return new Rect(410, 8, 480, 90);
+        yield return new Rect(830, 98, 60, 150);
+        yield return _leftHanded ? new Rect(655, 292, 240, 108) : new Rect(20, 292, 235, 108);
+        yield return _leftHanded ? new Rect(20, 308, 190, 95) : new Rect(745, 308, 150, 95);
+    }
+
     private void PositionTags()
     {
-        foreach (var pill in _tagViews.Values)
+        var pills = _tagViews.Values.Where(p => p.BindingContext is Pt).ToList();
+        var wanted = new List<TagRect>();
+        foreach (var pill in pills)
         {
-            if (pill.BindingContext is not Pt at) continue;
+            var at = (Pt)pill.BindingContext!;
             var screen = Canvas.Camera.WorldToScreen(new Vector2(at.X, at.Y));
             double w = pill.Width > 0 ? pill.Width : 90;
-            pill.TranslationX = screen.X - w / 2;
-            pill.TranslationY = screen.Y - 13;
-            pill.IsVisible = screen.X > -60 && screen.Y > -30 && screen.X < Width + 60 && screen.Y < Height + 30;
+            wanted.Add(new TagRect(screen.X - w / 2, screen.Y - TagHeight / 2, w, TagHeight));
+        }
+
+        double scale = _hud.Scale > 0 ? _hud.Scale : 1;
+        double ox = Width / 2 - DesignWidth * scale / 2, oy = Height / 2 - DesignHeight * scale / 2;
+        var obstacles = HudObstacles().Select(r => new TagRect(ox + r.X * scale, oy + r.Y * scale, r.Width * scale, r.Height * scale)).ToList();
+        var view = new TagRect(0, 0, Math.Max(Width, 1), Math.Max(Height, 1));
+        var placed = TagLayout.Resolve(wanted, obstacles, view);
+
+        for (int i = 0; i < pills.Count; i++)
+        {
+            var at = (Pt)pills[i].BindingContext!;
+            var screen = Canvas.Camera.WorldToScreen(new Vector2(at.X, at.Y));
+            pills[i].TranslationX = placed[i].X;
+            pills[i].TranslationY = placed[i].Y;
+            // Off the screen altogether: hidden (judged by the tag's true place, not its nudged one).
+            pills[i].IsVisible = screen.X > -60 && screen.Y > -30 && screen.X < Width + 60 && screen.Y < Height + 30;
         }
     }
 
