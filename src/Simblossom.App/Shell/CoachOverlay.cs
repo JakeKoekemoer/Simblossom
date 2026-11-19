@@ -117,6 +117,9 @@ public sealed class CoachOverlay : Grid
 
     private readonly Border _waiting;
 
+    /// <summary>How far a card at the bottom sits above the edge: clear of the tool dock on the farm, close to the edge on the village screens (their controls need the room).</summary>
+    private double BottomMargin => _host.CurrentScreen == ScreenHost.Farm ? 74 : 14;
+
     /// <summary>The card, or three dots in its place while the farmer is on the way to what the step asked for (see <see cref="TutorialStepInfo.PromptMinimised"/>).</summary>
     private void UpdatePrompt()
     {
@@ -155,8 +158,8 @@ public sealed class CoachOverlay : Grid
         _card.WidthRequest = step.Position == "centre" ? 400 : 370;
         _card.Margin = step.Position switch
         {
-            "bottom" => new Thickness(24, 0, 0, 74),
-            "bottomright" => new Thickness(0, 0, 24, 74),
+            "bottom" => new Thickness(24, 0, 0, BottomMargin),
+            "bottomright" => new Thickness(0, 0, 24, BottomMargin),
             "right" => new Thickness(0, 96, 24, 0),
             "top" => new Thickness(24, 96, 0, 0),
             _ => new Thickness(0),

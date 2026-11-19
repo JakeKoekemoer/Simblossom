@@ -139,7 +139,7 @@
       "id": "growth",
       "wait": "next",
       "screen": "plotdetails",
-      "position": "top",
+      "position": "right",
       "focus": "hud:plotdetails.bar.growth",
       "button": "Got it",
       "title": "The growth bar",
@@ -290,7 +290,7 @@
       "id": "sell",
       "wait": "sold",
       "screen": "counter",
-      "position": "right",
+      "position": "bottom",
       "focus": "hud:counter.tab.sell,hud:counter.sellall.*",
       "title": "Sell your crops",
       "text": "Open the Sell tab and press Sell all beside your lettuce. The store buys on weekdays; at weekends the market is the place to sell."
@@ -299,7 +299,7 @@
       "id": "buy",
       "wait": "bought",
       "screen": "counter",
-      "position": "right",
+      "position": "bottom",
       "focus": "hud:counter.tab.buy,hud:counter.item.seed.carrot",
       "title": "Buy seeds",
       "text": "Go back to the Buy tab, tap the carrot seeds to add them, then press the big Buy button."
@@ -308,7 +308,7 @@
       "id": "shop-done",
       "wait": "next",
       "screen": "counter,store,map",
-      "position": "right",
+      "position": "bottom",
       "button": "Got it",
       "title": "Coins in, seeds out",
       "text": "Selling earns coins, and seeds cost coins. Use the back buttons to leave the counter, the store and the map until you are on the farm again."
@@ -411,9 +411,9 @@
       "wait": "next",
       "screen": "morning,farm",
       "position": "bottom",
-      "button": "To the market",
+      "button": "Got it",
       "title": "Saturday morning",
-      "text": "The store only buys produce on weekdays, but the market is open at weekends. That is where your fish and your spare crops will sell."
+      "text": "The store only buys produce on weekdays, but the market is open at weekends. That is where your fish and your spare crops will sell. Press Start the day when you are ready."
     },
     {
       "id": "market-map",
@@ -464,7 +464,7 @@
       "id": "results-home",
       "wait": "screen.farm",
       "screen": "marketresults",
-      "position": "right",
+      "position": "top",
       "focus": "hud:results.home",
       "title": "Head home",
       "text": "Press Head home to go back to the farm."
