@@ -217,5 +217,16 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 15.5 | Z-order of every drawable: lot buildings and fence fronts join the y-sorted list | done | see git log | 1867 | DrawOrder (9 tests); hives over the greenhouse; wall print after the cottage; P15-zorder 45/45 (30 lot photos, buildings at 3 levels, decor, fences, bench) |
 | 15.6 | The baked-in props that buildings cut off (skep, shed barrel, coop board, cottage crates) become sorted sprites | done | see git log | 1869 | Extract-MapProps.js; BakedMapPropTests (2); P15-zorder 78/78 with a photo of every pair; stale decoration photos replaced |
 
+## Phase 16 - The walkthrough teaches the whole game (owner request, 19 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 16.1 | Domain: a step can belong to screens and grant goods; 21 new signals | done | 86f1695 | 1901 | TutorialGrants (once per step, steps passed too), screens list, validator checks grants |
+| 16.2 | Engine: sitting, decor, the store, upgrades, fishing and the market count as lessons; grants and toast | done | f150726 | 1915 | TutorialFrom maps 14 more events; BuildingBooked and StallStocked events; TutorialSignalTests |
+| 16.3 | The practice farm starts on a Friday and has the pond, decor spots and a first-level bench | done | 166d017 | 1919 | NewGameOptions.StartDate; first step grants at the start |
+| 16.4 | The coach shows on every screen a step names; the village is open on the practice farm | done | 17ea377 | 1928 | GameScreen.FocusRect (scroll and scale aware, trailing *), positions right and bottomright, world camera, ShowsOn (tested) |
+| 16.5 | The new 52-step tutorial.json and its tests | done | dae99a2 | 1939 | content tests (order, grants, screens, skip-ahead guard); an engine test plays every step through real commands on a practice farm with a world |
+| 16.6 | Emulator: P14 rewritten to play the whole walkthrough with real taps | done | see git log | 1939 | P14 113/113; cards moved (bottom on the counter, right on the growth card, top on Head home) after looking at the screenshots; P13 and P6 rerun |
+| 16.7 | Docs | done | see git log | 1939 | Appendix D row, DECISIONS 144 to 150, this table |
+
 ## Unfinished
 _None yet._
