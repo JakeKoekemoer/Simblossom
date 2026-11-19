@@ -248,9 +248,9 @@
       "id": "bench-rest",
       "wait": "rested",
       "position": "top",
-      "focus": "hud:farm.bench.bar",
+      "focus": "hud:farm.bench.bar,hud:farm.bench.getup",
       "title": "Rest a while",
-      "text": "Watch the bar fill while you sit. A better bench rests you faster, and sitting on after the bar is full can leave you feeling properly rested."
+      "text": "Watch the bar fill while you sit. You can press Get up whenever you like. A better bench rests you faster, and sitting on after the bar is full can leave you feeling properly rested."
     },
     {
       "id": "bench-up",

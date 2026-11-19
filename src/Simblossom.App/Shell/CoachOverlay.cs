@@ -6,8 +6,9 @@ namespace Simblossom.App.Shell;
 
 /// <summary>
 /// The guided walkthrough on screen: one message card (in the middle for the big first lessons, at the top otherwise), a
-/// pulsing ring around whatever the player is asked to use, and Next / Skip buttons. It never blocks the game: touches go
-/// straight through to the farm except on its own buttons. It decides nothing; the game says which step this is.
+/// pulsing ring around whatever the player is asked to use, and Next / Skip step / Skip tutorial buttons. The card can be minimised to a
+/// small pill (and the grey veil goes with it); it stays minimised from step to step until the player opens it again. It never blocks the
+/// game: touches go straight through to the farm except on its own buttons. It decides nothing; the game says which step this is.
 /// </summary>
 public sealed class CoachOverlay : Grid
 {
@@ -17,13 +18,22 @@ public sealed class CoachOverlay : Grid
     private readonly AbsoluteLayout _ringLayer = new() { InputTransparent = true, SafeAreaEdges = SafeAreaEdges.None };
     private readonly Border _ringOuter, _ringInner, _ring2Outer, _ring2Inner;
     private readonly Border _card;
-    private readonly Label _stepLabel, _title, _text, _hint;
+    private readonly Label _stepLabel, _title, _text, _expandLabel;
     private readonly HorizontalStackLayout _gesture;
     private readonly Border _dot;
-    private readonly UiButton _next, _skip;
+    private readonly UiButton _next, _skip, _skipStep;
+    private readonly Border _expand;
     private readonly IDispatcherTimer _timer;
     private TutorialStepInfo? _step;
     private bool _pulsing, _dotMoving;
+
+    /// <summary>The player minimised the card. It stays minimised from step to step (the pill follows the steps) until they open it again.</summary>
+    private bool _collapsed;
+    private string? _lastStepId;
+
+    /// <summary>Skip tutorial ends everything, so the first tap only arms it (the button says so) and a second tap within a few seconds does it.</summary>
+    private bool _skipArmed;
+    private int _skipToken;
 
     public CoachOverlay(ScreenHost host)
     {
@@ -54,15 +64,14 @@ public sealed class CoachOverlay : Grid
         _ringLayer.Children.Add(_ring2Inner);
         Children.Add(_ringLayer);
 
-        _stepLabel = Ui.Text("", 11, Fonts.NunitoExtraBold, Palette.SageDeep);
+        _stepLabel = Ui.Text("", 10.5, Fonts.NunitoExtraBold, Palette.SageDeep);
         _stepLabel.AutomationId = "tutorial.step";
-        _title = Ui.Heading("", 21);
+        _stepLabel.VerticalOptions = LayoutOptions.Center;
+        _title = Ui.Heading("", 17);
         _title.AutomationId = "tutorial.title";
-        _text = Ui.Text("", 15, Fonts.NunitoSemiBold);
+        _text = Ui.Text("", 13.5, Fonts.NunitoSemiBold);
         _text.AutomationId = "tutorial.text";
-        _hint = Ui.Text("Your turn: try it now.", 12.5, Fonts.NunitoExtraBold, Palette.SageDeep);
-        _hint.AutomationId = "tutorial.hint";
-        foreach (var label in new[] { _stepLabel, _title, _text, _hint }) label.InputTransparent = true;
+        foreach (var label in new[] { _stepLabel, _title, _text }) label.InputTransparent = true;
 
         // A finger that slides left and right: the picture for "drag to look around".
         _dot = new Border
@@ -79,23 +88,45 @@ public sealed class CoachOverlay : Grid
             },
         };
 
-        _next = Ui.Button("tutorial.next", "Next ›", OnNext, ButtonKind.Main, fontSize: 14);
-        _next.MinimumHeightRequest = 40;
+        _next = Ui.Button("tutorial.next", "Next ›", OnNext, ButtonKind.Main, fontSize: 13);
+        _next.MinimumHeightRequest = 36;
+        _skipStep = Ui.Button("tutorial.skipstep", "Skip step", OnSkipStep, ButtonKind.Option, fontSize: 12);
+        _skipStep.MinimumHeightRequest = 34;
         _skip = Ui.Button("tutorial.skip", "Skip tutorial", OnSkip, ButtonKind.Option, fontSize: 12);
         _skip.MinimumHeightRequest = 34;
-        var buttons = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 4, 0, 0) };
+        var buttons = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 2, 0, 0) };
         buttons.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         buttons.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         buttons.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         buttons.Add(_skip, 0);
+        buttons.Add(_skipStep, 2);   // an information step has Next instead
         buttons.Add(_next, 2);
 
-        var content = new VerticalStackLayout { Spacing = 5, Children = { _stepLabel, _title, _text, _gesture, _hint, buttons } };
-        _card = Ui.Panel("tutorial.card", content, radius: 22, padding: new Thickness(20, 14));
-        _card.WidthRequest = 400;
+        // The step label and the minimise button share the top row.
+        var collapse = Ui.RoundButton("tutorial.collapse", null, () => SetCollapsed(true), size: 28, glyph: "\u2013");
+        SemanticProperties.SetDescription(collapse, "Minimise the tutorial");
+        var header = new Grid { ColumnSpacing = 6 };
+        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        header.Add(_stepLabel, 0);
+        header.Add(collapse, 1);
+
+        var content = new VerticalStackLayout { Spacing = 3, Children = { header, _title, _text, _gesture, buttons } };
+        _card = Ui.Panel("tutorial.card", content, radius: 18, padding: new Thickness(14, 8));
+        _card.WidthRequest = 300;
         _card.HorizontalOptions = LayoutOptions.Center;
-        // Nothing on the card takes a touch except its two buttons, so a drag that starts on the card still moves the farm.
+        // Nothing on the card takes a touch except its buttons, so a drag that starts on the card still moves the farm.
         Children.Add(_card);
+
+        // The minimised card: a pill with the step, in the same place. Tapping it opens the card again.
+        _expandLabel = Ui.Text("", 12, Fonts.NunitoExtraBold, Palette.SageDeep);
+        _expandLabel.InputTransparent = true;
+        _expandLabel.LineBreakMode = LineBreakMode.TailTruncation;
+        _expandLabel.MaximumWidthRequest = 260;
+        _expand = Ui.Pill("tutorial.expand", _expandLabel, height: 34);
+        _expand.IsVisible = false;
+        _expand.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SetCollapsed(false)) });
+        Children.Add(_expand);
 
         // SB-3: while the farmer walks to what was just tapped, the card shrinks to three dots in the same place.
         var dots = Ui.Text("• • •", 20, Fonts.NunitoExtraBold, Palette.SageDeep);
@@ -120,12 +151,37 @@ public sealed class CoachOverlay : Grid
     /// <summary>How far a card at the bottom sits above the edge: clear of the tool dock on the farm, close to the edge on the village screens (their controls need the room).</summary>
     private double BottomMargin => _host.CurrentScreen == ScreenHost.Farm ? 74 : 14;
 
-    /// <summary>The card, or three dots in its place while the farmer is on the way to what the step asked for (see <see cref="TutorialStepInfo.PromptMinimised"/>).</summary>
+    /// <summary>
+    /// The card; or the pill when the player minimised it; or three dots in its place while the farmer is on the way to what the step
+    /// asked for (see <see cref="TutorialStepInfo.PromptMinimised"/>).
+    /// </summary>
     private void UpdatePrompt()
     {
         bool minimised = IsVisible && _step?.PromptMinimised(_host.Game.Session?.IsWalking == true) == true;
-        _card.IsVisible = !minimised;
-        _waiting.IsVisible = minimised;
+        _card.IsVisible = !_collapsed && !minimised;
+        _waiting.IsVisible = !_collapsed && minimised;
+        _expand.IsVisible = IsVisible && _collapsed;
+    }
+
+    private void SetCollapsed(bool collapsed)
+    {
+        _collapsed = collapsed;
+        UpdatePrompt();
+        PlaceRing();   // the veil goes with the card
+        _host.Report();
+    }
+
+    /// <summary>The pill says which step this is, and nudges once when it changes so a player who has it minimised sees the walkthrough move on.</summary>
+    private void UpdatePill(TutorialStepInfo step, bool changed)
+    {
+        _expandLabel.Text = $"\u25b8 {step.Number}/{step.Total} \u00b7 {step.Title}";
+        SemanticProperties.SetDescription(_expand, $"Open the tutorial. Step {step.Number} of {step.Total}: {step.Title}.");
+        if (!changed || !_collapsed || _host.Settings.ReducedEffects) return;
+        this.AbortAnimation("coach-nudge");
+        var nudge = new Animation();
+        nudge.Add(0, 0.5, new Animation(v => _expand.Scale = v, 1.0, 1.14, Easing.SinOut));
+        nudge.Add(0.5, 1, new Animation(v => _expand.Scale = v, 1.14, 1.0, Easing.SinIn));
+        nudge.Commit(this, "coach-nudge", 16, 520);
     }
 
     /// <summary>Shows this step, or hides the overlay when there is none (or it should not show right now).</summary>
@@ -136,17 +192,24 @@ public sealed class CoachOverlay : Grid
         {
             IsVisible = false;
             _waiting.IsVisible = false;
+            _expand.IsVisible = false;
+            _collapsed = false;   // a replay starts with the card open
+            _lastStepId = null;
             _timer.Stop();
             StopAnimations();
             return;
         }
 
+        bool changed = step.Id != _lastStepId;
+        _lastStepId = step.Id;
+        if (changed) DisarmSkip();
+
         _stepLabel.Text = $"STEP {step.Number} OF {step.Total}";
         _title.Text = step.Title;
         _text.Text = step.Text;
         _gesture.IsVisible = step.Id == "pan";
-        _hint.IsVisible = !step.IsInfo;
         _next.IsVisible = step.IsInfo;
+        _skipStep.IsVisible = !step.IsInfo;
         _next.Text = step.Button ?? (step.Number == step.Total ? "Finish" : "Next ›");
         _skip.IsVisible = step.Number < step.Total;
         SemanticProperties.SetDescription(_card, $"Step {step.Number} of {step.Total}. {step.Title}. {step.Text}");
@@ -155,7 +218,7 @@ public sealed class CoachOverlay : Grid
         // A screen whose controls are on the left asks for "right" or "bottomright" instead.
         _card.VerticalOptions = step.Position switch { "centre" => LayoutOptions.Center, "bottom" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
         _card.HorizontalOptions = step.Position switch { "centre" => LayoutOptions.Center, "right" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
-        _card.WidthRequest = step.Position == "centre" ? 400 : 370;
+        _card.WidthRequest = step.Position == "centre" ? 340 : 300;
         _card.Margin = step.Position switch
         {
             "bottom" => new Thickness(24, 0, 0, BottomMargin),
@@ -165,10 +228,15 @@ public sealed class CoachOverlay : Grid
             _ => new Thickness(0),
         };
 
-        // The three dots sit where the card does.
+        // The three dots sit where the card does. The pill sits there too, except for a centred card: a pill in the middle would cover the farm.
         _waiting.VerticalOptions = _card.VerticalOptions;
         _waiting.HorizontalOptions = _card.HorizontalOptions;
         _waiting.Margin = _card.Margin;
+        bool centred = step.Position == "centre";
+        _expand.VerticalOptions = centred ? LayoutOptions.Start : _card.VerticalOptions;
+        _expand.HorizontalOptions = centred ? LayoutOptions.Start : _card.HorizontalOptions;
+        _expand.Margin = centred ? new Thickness(24, 96, 0, 0) : _card.Margin;
+        UpdatePill(step, changed);
 
         IsVisible = true;
         _host.FarmScreen.HideHint();
@@ -181,10 +249,31 @@ public sealed class CoachOverlay : Grid
 
     private void OnNext() => _host.Game.Session?.Execute(new TutorialNext());
 
+    private void OnSkipStep() => _host.Game.Session?.Execute(new TutorialSkipStep());
+
     private void OnSkip()
     {
+        if (!_skipArmed)
+        {
+            _skipArmed = true;
+            _skip.Text = "Tap again to skip all";
+            int token = ++_skipToken;
+            Dispatcher.DispatchDelayed(TimeSpan.FromSeconds(4), () =>
+            {
+                if (token == _skipToken) DisarmSkip();
+            });
+            return;
+        }
+        DisarmSkip();
         _host.Game.Session?.Execute(new TutorialSkip());
         _host.Toast("Skipped. You can replay it any time from How to play.");
+    }
+
+    private void DisarmSkip()
+    {
+        _skipArmed = false;
+        _skipToken++;
+        _skip.Text = "Skip tutorial";
     }
 
     /// <summary>Puts the ring round the thing the step points at; hides it when that is not on screen.</summary>
@@ -209,7 +298,17 @@ public sealed class CoachOverlay : Grid
             return;
         }
 
-        ShowSpotlight(rects.Select(r => new RectF((float)r.X, (float)r.Y, (float)r.Width, (float)r.Height)).ToList());
+        if (_collapsed)
+        {
+            // A minimised tutorial keeps the ring but not the grey veil: the player has chosen to look at the game as it is.
+            _spotlight.IsVisible = false;
+            _spotlightShape.Layers = [];
+            _spotlightShape.Targets = [];
+        }
+        else
+        {
+            ShowSpotlight(rects.Select(r => new RectF((float)r.X, (float)r.Y, (float)r.Width, (float)r.Height)).ToList());
+        }
         var pairs = new[] { (_ringOuter, _ringInner), (_ring2Outer, _ring2Inner) };
         for (int i = 0; i < pairs.Length; i++)
         {

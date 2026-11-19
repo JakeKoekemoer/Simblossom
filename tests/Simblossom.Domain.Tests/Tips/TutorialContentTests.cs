@@ -177,6 +177,12 @@ public class TutorialContentTests
     }
 
     [Fact]
+    public void TheRestLesson_LightsGetUpToo_SoItIsNotHiddenByTheVeil()
+    {
+        Assert.Equal(["hud:farm.bench.bar", "hud:farm.bench.getup"], Step("bench-rest").Foci);
+    }
+
+    [Fact]
     public void TheRodIsGiven_WhenFishingIsIntroduced()
     {
         Assert.Contains(Step("pond").Grants!, g => g is { Type: "tool", Name: "rod" });
