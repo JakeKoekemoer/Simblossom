@@ -1,5 +1,6 @@
 using Simblossom.Contracts;
 using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Farming;
 using Simblossom.Domain.Inventory;
 using Simblossom.Domain.State;
 using Simblossom.Domain.Tips;
@@ -245,12 +246,11 @@ public class TutorialEngineTests
     public void TheWrongSignal_ChangesNothing()
     {
         var farm = Practice();
-        string before = NightRunner.Digest(farm.State);
-
         farm.Session.Signal("planted");
         farm.Session.Signal("not-a-signal");
 
-        Assert.Equal(before, NightRunner.Digest(farm.State));
+        Assert.Equal("welcome", Current(farm));            // the welcome step waits for Next
+        Assert.DoesNotContain(farm.State.Flags.Keys, k => k.Contains("not-a-signal"));
     }
 
     // ---- the whole walkthrough, played through the commands the screens send, on a practice farm with its world ----
@@ -416,5 +416,78 @@ public class TutorialEngineTests
 
         Assert.Null(farm.Session.TutorialStep);
         Assert.True(TutorialService.IsDone(state.Flags));
+    }
+
+    // ---- Phase 17: nothing the player does early can leave the walkthrough stuck ----
+
+    [Fact]
+    public void SkipStep_MovesOneStepOn_AndGivesTheGrantsOfTheStepEntered()
+    {
+        var farm = Practice();
+        GoToStep(farm, "can");   // the next step after "can" is "water"; use the satchel step, which grants goods
+        GoToStep(farm, "harvest");
+        int lettuce = farm.State.Inventory.CountEverywhere("lettuce");
+
+        Assert.True(farm.Do(new TutorialSkipStep()).Ok);
+
+        Assert.Equal("satchel", Current(farm));
+        Assert.True(farm.State.Inventory.CountEverywhere("lettuce") >= lettuce + 8);
+    }
+
+    [Fact]
+    public void SkipStep_OnTheLastStep_EndsTheWalkthrough_LikeFinishing()
+    {
+        var farm = Practice();
+        GoToStep(farm, "done");
+
+        Assert.True(farm.Do(new TutorialSkipStep()).Ok);
+
+        Assert.Null(farm.Session.TutorialStep);
+        Assert.True(TutorialService.IsDone(farm.State.Flags));
+    }
+
+    [Fact]
+    public void ClearingEveryWeedAndWateringEveryPlot_BeforeTheLessons_DoesNotStopTheWalkthrough()
+    {
+        var farm = Practice();
+        farm.Do(new TutorialNext());                       // welcome -> pan
+
+        // The player ignores the card and does the whole field at once (walking to a plot is an arrival).
+        farm.Session.Signal("arrived.plot");
+        foreach (var plot in farm.State.Fields[NewGame.HomeFieldId].Plots)
+        {
+            if (plot.State == PlotState.Overgrown) farm.Do(new ClearPlot(plot.Id));
+            if (plot.State == PlotState.Empty) farm.Do(new PlantSeed(plot.Id, "lettuce"));
+            if (plot.State == PlotState.Planted) farm.Do(new WaterPlot(plot.Id));
+        }
+        foreach (var plot in farm.State.Fields[NewGame.HomeFieldId].Plots.Where(p => p.IsReady(Farm.Content))) farm.Do(new HarvestPlot(plot.Id));
+        farm.Do(new SelectTool(Tool.Seeds));
+        farm.Do(new SelectTool(Tool.WateringCan));
+        farm.Do(new SelectTool(Tool.Basket));
+
+        // Now the lessons come to it in order: every field lesson has been done, so none of them waits.
+        farm.Session.Signal("pan");
+        farm.Session.Signal("zoom.in");
+        farm.Session.Signal("zoom.out");
+        farm.Session.Signal("arrived.building.cottage");
+        farm.Session.Signal("card.closed");
+        farm.Do(new TutorialNext());                       // field
+        farm.Do(new TutorialNext());                       // tools
+
+        Assert.Equal("details", Current(farm));            // clear, plant, water, tool picks and arrivals were all done already
+    }
+
+    [Fact]
+    public void APinchThatZoomsBothWays_DoesNotSkipTheZoomLessons()
+    {
+        var farm = Practice();
+        GoToStep(farm, "pan");
+
+        farm.Session.Signal("zoom.in");
+        farm.Session.Signal("zoom.out");
+
+        Assert.Equal("pan", Current(farm));                // still on the pan lesson
+        farm.Session.Signal("pan");
+        Assert.Equal("cottage", Current(farm));            // both zoom lessons were done, so they are passed
     }
 }

@@ -46,6 +46,15 @@ public static class TutorialService
 
     public const string Next = "next";
 
+    /// <summary>Prefix of the flags that remember what the player has already done: <c>tutorial.seen.&lt;signal&gt;</c> holds the number of the step they were on.</summary>
+    public const string SeenPrefix = "tutorial.seen.";
+
+    /// <summary>
+    /// What looking around and zooming report. They never get the player ahead of a lesson (a pinch must not skip the zoom lessons); they are remembered instead,
+    /// so a lesson already done is passed when it comes.
+    /// </summary>
+    public static readonly IReadOnlyList<string> ViewSignals = ["pan", "zoom.in", "zoom.out"];
+
     /// <summary>Everything a step may wait for. "next" is the Next button; the rest come from the screen or from the game's own events.</summary>
     public static readonly IReadOnlyList<string> Signals =
     [
@@ -75,6 +84,7 @@ public static class TutorialService
     public static void Start(IDictionary<string, int> flags)
     {
         flags.Remove(DoneFlag);
+        foreach (string key in flags.Keys.Where(k => k.StartsWith(SeenPrefix, StringComparison.Ordinal)).ToList()) flags.Remove(key);
         flags[StepFlag] = 1;
     }
 
@@ -88,7 +98,9 @@ public static class TutorialService
     /// <summary>
     /// The player did something. When the current step waits for it, the walkthrough moves on and this returns true. When a
     /// later step waits for it and every step in between only waits for a signal too, the player has simply got ahead:
-    /// the walkthrough skips to just after that step. A step that waits for Next is never skipped over.
+    /// the walkthrough skips to just after that step (looking around and zooming never do that). A step that waits for Next is never skipped over.
+    /// What was done is remembered, so a step whose lesson the player has already done (every weed cleared, every plot watered) is passed
+    /// when the walkthrough gets to it, rather than waiting for something that can no longer happen.
     /// </summary>
     public static bool Signal(IReadOnlyList<TutorialStepDef> steps, IDictionary<string, int> flags, string signal)
     {
@@ -96,9 +108,11 @@ public static class TutorialService
         if (n < 1 || n > steps.Count) return false;
         int index = n - 1;
 
+        if (IsRemembered(signal)) flags[SeenPrefix + signal] = n;
+
         int hit = -1;
         if (steps[index].Wait == signal) hit = index;
-        else if (signal != Next)
+        else if (signal != Next && !ViewSignals.Contains(signal))
         {
             for (int k = index + 1; k < steps.Count; k++)
             {
@@ -110,18 +124,60 @@ public static class TutorialService
                 }
             }
         }
-        if (hit < 0) return false;
+        if (hit >= 0) MoveTo(steps, flags, hit + 2);
+        return PassWhatIsDone(steps, flags) || hit >= 0;
+    }
 
-        if (hit + 2 > steps.Count)
+    /// <summary>The Skip step button: moves on one step (ending the walkthrough on the last), then passes whatever was already done.</summary>
+    public static bool SkipStep(IReadOnlyList<TutorialStepDef> steps, IDictionary<string, int> flags)
+    {
+        flags.TryGetValue(StepFlag, out int n);
+        if (n < 1 || n > steps.Count) return false;
+        MoveTo(steps, flags, n + 1);
+        PassWhatIsDone(steps, flags);
+        return true;
+    }
+
+    /// <summary>Panels, screens and Next can always be done again, so they are never remembered; everything else is.</summary>
+    private static bool IsRemembered(string signal) =>
+        signal != Next && Signals.Contains(signal) && !signal.StartsWith("panel.", StringComparison.Ordinal) && !signal.StartsWith("screen.", StringComparison.Ordinal);
+
+    private static void MoveTo(IReadOnlyList<TutorialStepDef> steps, IDictionary<string, int> flags, int number)
+    {
+        if (number > steps.Count)
         {
             flags.Remove(StepFlag);
             flags[DoneFlag] = 1;
         }
         else
         {
-            flags[StepFlag] = hit + 2;
+            flags[StepFlag] = number;
         }
-        return true;
+    }
+
+    /// <summary>
+    /// Passes every step, one after another, whose lesson was already done: its signal was seen after the last earlier step that waits
+    /// for the same thing (so sleeping at the first Sleep step does not pass the second one).
+    /// </summary>
+    private static bool PassWhatIsDone(IReadOnlyList<TutorialStepDef> steps, IDictionary<string, int> flags)
+    {
+        bool moved = false;
+        while (true)
+        {
+            flags.TryGetValue(StepFlag, out int n);
+            if (n < 1 || n > steps.Count) return moved;
+            string wait = steps[n - 1].Wait;
+            if (!IsRemembered(wait)) return moved;
+
+            int lastEarlier = 0;
+            for (int k = 0; k < n - 1; k++)
+                if (steps[k].Wait == wait) lastEarlier = k + 1;
+            flags.TryGetValue(SeenPrefix + wait, out int seen);
+            if (seen <= lastEarlier) return moved;
+
+            MoveTo(steps, flags, n + 1);
+            moved = true;
+        }
     }
 }
 

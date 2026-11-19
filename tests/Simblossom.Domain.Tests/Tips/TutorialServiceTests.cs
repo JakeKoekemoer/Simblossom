@@ -51,7 +51,7 @@ public class TutorialServiceTests
     {
         var flags = Flags(1);
 
-        Assert.False(TutorialService.Signal(Steps, flags, "pan"));
+        Assert.False(TutorialService.Signal(Steps, flags, "plot.cleared"));
         Assert.True(TutorialService.Signal(Steps, flags, "next"));
         Assert.Equal("pan", TutorialService.Current(Steps, flags)?.Id);
     }
@@ -59,11 +59,11 @@ public class TutorialServiceTests
     [Fact]
     public void ADoneSignalThatComesEarly_JumpsAheadOverStepsThatOnlyWaitForSignals()
     {
-        var flags = Flags(2); // pan; the player zooms out first without ever zooming in
+        var flags = Flags(2); // pan; the player reaches the cottage first, without looking around or zooming
 
-        Assert.True(TutorialService.Signal(Steps, flags, "zoom.out"));
+        Assert.True(TutorialService.Signal(Steps, flags, "arrived.building.cottage"));
 
-        Assert.Equal("cottage", TutorialService.Current(Steps, flags)?.Id);
+        Assert.Equal("explain", TutorialService.Current(Steps, flags)?.Id);
     }
 
     [Fact]

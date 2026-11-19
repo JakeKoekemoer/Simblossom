@@ -28,6 +28,7 @@ public sealed partial class GameSession
         SeeTip c => DoSeeTip(c.Id),
         TutorialNext => DoTutorialNext(),
         TutorialSkip => DoTutorialSkip(),
+        TutorialSkipStep => DoTutorialSkipStep(),
         TutorialStart => DoTutorialStart(),
         TutorialSignal c => DoTutorialSignal(c.Kind),
         ChatWith c => DoChat(c.ResidentId),

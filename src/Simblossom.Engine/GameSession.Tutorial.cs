@@ -48,6 +48,13 @@ public sealed partial class GameSession
         return CommandResult.Done;
     }
 
+    private CommandResult DoTutorialSkipStep()
+    {
+        int from = TutorialService.Number(State.Flags);
+        if (TutorialService.SkipStep(Content.Tutorial.Steps, State.Flags)) AfterTutorialMove(from);
+        return CommandResult.Done;
+    }
+
     private CommandResult DoTutorialSkip()
     {
         TutorialService.Skip(State.Flags);

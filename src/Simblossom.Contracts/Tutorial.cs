@@ -6,6 +6,9 @@ public sealed record TutorialNext : ICommand;
 /// <summary>The player skipped the walkthrough. It will not start again by itself.</summary>
 public sealed record TutorialSkip : ICommand;
 
+/// <summary>The player pressed Skip step: move on one step (the last one ends the walkthrough). What the step entered gives is still given.</summary>
+public sealed record TutorialSkipStep : ICommand;
+
 /// <summary>Start the walkthrough again from its first step (How to play, "Replay the walkthrough").</summary>
 public sealed record TutorialStart : ICommand;
 
