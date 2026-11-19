@@ -162,7 +162,7 @@ public sealed class ConversationScreen : GameScreen
                 _choices.Children.Add(Ui.Button("store.sell", $"Sell {stack.Quantity} {stack.Name.ToLowerInvariant()} · +{stack.SellValue}", () => Sell(stack),
                     weekday ? ButtonKind.Option : ButtonKind.NotYet, fontSize: 13.5));
             }
-            if (Simblossom.Domain.Story.StoryService.Chapter(session.State) == 1 && !Simblossom.Domain.Story.StoryService.IsDone(session.State, "c1g"))
+            if (!session.IsPractice && Simblossom.Domain.Story.StoryService.Chapter(session.State) == 1 && !Simblossom.Domain.Story.StoryService.IsDone(session.State, "c1g"))
             {
                 bool enough = session.State.Wallet.Coins >= 400;
                 _choices.Children.Add(Ui.Button("store.lease", "Pay the lease (400)", PayLease, enough ? ButtonKind.Suggested : ButtonKind.NotYet, fontSize: 13.5));

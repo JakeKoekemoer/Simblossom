@@ -85,6 +85,54 @@ public abstract class GameScreen : Grid
 
     public bool IsPanel { get; }
 
+    /// <summary>
+    /// Where a control of this screen is on screen, in the frame of the screen itself (what the walkthrough rings), or null when it is
+    /// hidden or scrolled out of sight. An id ending in * matches the first visible control whose id starts with the rest ("counter.sellall.*").
+    /// </summary>
+    public Rect? FocusRect(string id)
+    {
+        if (Width <= 0 || Height <= 0 || Surface.Width <= 0) return null;
+        bool prefix = id.EndsWith("*", StringComparison.Ordinal);
+        string key = prefix ? id[..^1] : id;
+        foreach (var view in Matches(Surface, key, prefix))
+        {
+            if (Measure(view) is not { } m) continue;
+            var visible = m.Rect.Intersect(m.Clip);
+            if (visible.Width < 2 || visible.Height < 2) continue;
+
+            // The surface is scaled about its middle, which is the middle of this screen.
+            double s = Surface.Scale;
+            return new Rect(Width / 2 + (visible.X - Surface.Width / 2) * s, Height / 2 + (visible.Y - Surface.Height / 2) * s, visible.Width * s, visible.Height * s);
+        }
+        return null;
+    }
+
+    private static IEnumerable<VisualElement> Matches(Element root, string key, bool prefix)
+    {
+        if (root is VisualElement visual && visual.AutomationId is { Length: > 0 } id && (prefix ? id.StartsWith(key, StringComparison.Ordinal) : id == key))
+            yield return visual;
+        if (root is IVisualTreeElement tree)
+        {
+            foreach (var child in tree.GetVisualChildren())
+                if (child is Element element)
+                    foreach (var found in Matches(element, key, prefix))
+                        yield return found;
+        }
+    }
+
+    /// <summary>A view place on the surface, with the area its scroll views let through (null when it, or something around it, is hidden).</summary>
+    private (Rect Rect, Rect Clip)? Measure(VisualElement view)
+    {
+        if (ReferenceEquals(view, Surface)) return (new Rect(0, 0, Surface.Width, Surface.Height), new Rect(0, 0, Surface.Width, Surface.Height));
+        if (!view.IsVisible || view.Width <= 0 || view.Height <= 0 || view.Parent is not VisualElement parent) return null;
+        if (Measure(parent) is not { } p) return null;
+
+        var scroll = parent as ScrollView;
+        var rect = new Rect(p.Rect.X + view.X - (scroll?.ScrollX ?? 0), p.Rect.Y + view.Y - (scroll?.ScrollY ?? 0), view.Width, view.Height);
+        var clip = scroll is null ? p.Clip : p.Clip.Intersect(p.Rect);
+        return (rect, clip);
+    }
+
     protected ScreenHost Host { get; }
 
     protected GameServices Game => Host.Game;
@@ -321,7 +369,7 @@ public sealed class ScreenHost : Grid
         }
         if (step is not null && _coachPreviousWasAction) Toast(Cheers[step.Number % Cheers.Length]);
         _coachPreviousWasAction = step is { IsInfo: false };
-        if (step?.Camera is { } camera) FarmScreen.FlyTo(camera, clearOfMessage: step.Position != "centre");
+        if (step?.Camera is { } camera) FarmScreen.FlyTo(camera, step.Position);
         RefreshCoach();
     }
 
@@ -343,11 +391,22 @@ public sealed class ScreenHost : Grid
     /// Shows the walkthrough step on the farm, when Tips are on (the practice farm always shows it: it is what the practice is for). It steps aside for story scenes, tip cards and any other
     /// panel (except the end-of-day panel, where it explains the Sleep button), and for every screen but the farm.
     /// </summary>
+    /// <summary>A step shows only on the screens it names (a story scene, a tip card or any other screen makes it wait): see TutorialStepInfo.ShowsOn.</summary>
     public void RefreshCoach()
     {
         var step = Game.Session?.TutorialStep;
-        bool show = step is not null && (Settings.Tips || Game.IsPractice) && CurrentScreen == Farm && _panels.All(p => p.ScreenId == "endofday");
+        bool farmClear = CurrentScreen == Farm && _panels.All(p => p.ScreenId == "endofday");
+        string here = _panels.Count > 0 ? _panels[^1].ScreenId : CurrentScreen;
+        bool show = step is not null && (Settings.Tips || Game.IsPractice) && step.ShowsOn(here, farmClear);
         _coach.Update(show ? step : null);
+    }
+
+    /// <summary>Where a focus of the step is on screen (see GameScreen.FocusRect, and the farm screen own): the control of whatever is on top.</summary>
+    public Rect? FocusRect(string focus)
+    {
+        GameScreen? top = _panels.Count > 0 ? _panels[^1] : CurrentScreen == Farm ? null : _instances.GetValueOrDefault(CurrentScreen);
+        if (top is null) return FarmScreen.FocusRect(focus);
+        return focus.StartsWith("hud:", StringComparison.Ordinal) ? top.FocusRect(focus[4..]) : null;
     }
 
     /// <summary>
@@ -382,7 +441,7 @@ public sealed class ScreenHost : Grid
     private void PlaceOpened(string id, string argument)
     {
         if (id is "scene" or "tip") return;
-        Game.Session?.Signal($"panel.{id}"); // the walkthrough may be waiting for a panel to open (the satchel, the end of the day)
+        Game.Session?.Signal(id == Farm ? "screen.farm" : $"panel.{id}"); // the walkthrough may be waiting for a place to open (the satchel, the store, the farm again)
         string place = id == "resident" && argument.Length > 0 ? $"resident.{argument}" : id;
         Game.Session?.PlaceOpened(place);
         ShowPendingScene();
@@ -440,11 +499,10 @@ public sealed class ScreenHost : Grid
         PlaceOpened(id, argument);
     }
 
-    /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so.</summary>
+    /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so. The village map, the store, its counter, the upgrades and the market are there to learn on.</summary>
     private static readonly HashSet<string> PracticeBlocked = new(StringComparer.Ordinal)
     {
-        "map", "store", "resident", "counter", "marketstall", "marketscene", "marketresults", "upgrades", "workshop", "kitchen", "build", "stand",
-        "greenhouse", "cafe", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
+        "resident", "workshop", "kitchen", "build", "stand", "greenhouse", "cafe", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
     };
 
     public void ShowFarm()

@@ -20,17 +20,20 @@ public sealed partial class FarmScreen
     }
 
     /// <summary>
-    /// Flies the camera to "building:&lt;id&gt;" or "field:home". With <paramref name="clearOfMessage"/> the place ends up on the
-    /// right of the screen, where the message card (which sits on the left) does not cover it.
+    /// Flies the camera to "building:&lt;id&gt;", "field:home" or "world:&lt;target&gt;" (a target a focus can name: "world:decor-empty", "world:pond").
+    /// The place ends up on the side of the screen the message card (at <paramref name="position"/>) does not cover:
+    /// the right for a card on the left, the left for a card on the right, the middle for a centred one.
     /// </summary>
-    public void FlyTo(string camera, bool clearOfMessage = true)
+    public void FlyTo(string camera, string position = "top")
     {
         if (_session is null) return;
         Vector2? point = camera.StartsWith("building:", StringComparison.Ordinal)
             ? TargetCentre(camera)
-            : camera == "field:home" ? FieldCentre() : null;
+            : camera == "field:home" ? FieldCentre()
+            : camera.StartsWith("world:", StringComparison.Ordinal) ? WorldCentre(camera[6..]) : null;
         if (point is not { } p) return;
-        if (clearOfMessage) p.X -= 0.22f * Canvas.Camera.ViewWidth / Canvas.Camera.Zoom;
+        float shift = position switch { "top" or "bottom" => -0.22f, "right" or "bottomright" => 0.22f, _ => 0f };
+        p.X += shift * Canvas.Camera.ViewWidth / Canvas.Camera.Zoom;
         Canvas.GlideTo(p);
     }
 
@@ -60,11 +63,33 @@ public sealed partial class FarmScreen
         return new Rect(originX + x * s, originY + y * s, view.Width * s, view.Height * s);
     }
 
-    private Rect? WorldRect(string key)
+    /// <summary>
+    /// A walkthrough target: the weedy or ripe plot nearest the middle of the field ("plot-overgrown", "plot-ripe"), the empty decor spot
+    /// nearest the farmer ("decor-empty"), or any target by id ("bench", "pond", "building:cottage").
+    /// </summary>
+    private WorldTarget? WorldTargetFor(string key)
     {
         if (key == "plot-overgrown") key = NearestPlot(PlotStatus.Overgrown) is { } weedy ? $"plot:{weedy}" : key;
         else if (key == "plot-ripe") key = NearestPlot(PlotStatus.Ready) is { } ripe ? $"plot:{ripe}" : key;
-        var target = _session!.Targets.FirstOrDefault(t => t.Id.ToString() == key);
+        else if (key == "decor-empty") return NearestEmptyDecorSpot();
+        return _session!.Targets.FirstOrDefault(t => t.Id.ToString() == key);
+    }
+
+    /// <summary>The decor spot with nothing on it that is nearest the farmer (so it is close, and the camera has little to travel).</summary>
+    private WorldTarget? NearestEmptyDecorSpot()
+    {
+        var farmer = new Vector2(_session!.Farmer.X, _session.Farmer.Y);
+        return _session.Targets
+            .Where(t => t.Id.Kind == TargetId.Decor && t.Label == "Decor spot")
+            .OrderBy(t => Vector2.DistanceSquared(new Vector2(t.Bounds.X + t.Bounds.W / 2, t.Bounds.Y + t.Bounds.H / 2), farmer))
+            .FirstOrDefault();
+    }
+
+    private Vector2? WorldCentre(string key) => WorldTargetFor(key) is { } t ? new Vector2(t.Bounds.X + t.Bounds.W / 2, t.Bounds.Y + t.Bounds.H / 2) : null;
+
+    private Rect? WorldRect(string key)
+    {
+        var target = WorldTargetFor(key);
         if (target is null) return null;
         var a = Canvas.Camera.WorldToScreen(new Vector2(target.Bounds.X, target.Bounds.Y));
         var b = Canvas.Camera.WorldToScreen(new Vector2(target.Bounds.Right, target.Bounds.Bottom));

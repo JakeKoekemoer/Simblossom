@@ -142,6 +142,17 @@ public class TutorialGrantsTests
         Assert.Contains(Check(new TutorialStepDef("a", "A", "Text.", "next", Grants: [new EffectDef("coins", Amount: 0)])), p => p.Contains("amount"));
     }
 
+    [Fact]
+    public void AStepMayBelongToSeveralScreens_AndMayUseTheWorldCameraAndTheRightHandPositions()
+    {
+        var step = new TutorialStepDef("a", "A", "Text.", "screen.farm", Screen: "counter, store ,map", Camera: "world:decor-empty", Position: "right");
+
+        Assert.Equal(["counter", "store", "map"], step.Screens);
+        Assert.Empty(Check(step));
+        Assert.Empty(Check(step with { Position = "bottomright", Camera = "world:pond" }));
+        Assert.Contains(Check(step with { Screen = "counter,nowhere" }), p => p.Contains("nowhere"));
+    }
+
     [Theory]
     [InlineData("panel.plotdetails")]
     [InlineData("arrived.decor")]

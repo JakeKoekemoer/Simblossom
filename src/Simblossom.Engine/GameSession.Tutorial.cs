@@ -71,18 +71,20 @@ public sealed partial class GameSession
             // What the walkthrough taught need not be taught again by a tip card.
             foreach (string tip in Content.Tutorial.CompletesTips) State.Flags[TipService.FlagFor(tip)] = 1;
         }
+        string? given = null;
         if (give)
         {
             int to = TutorialActive ? TutorialService.Number(State.Flags) : Content.Tutorial.Steps.Count;
-            if (TutorialGrants.Apply(State, Content, Content.Tutorial.Steps, from, to) is { } note)
+            given = TutorialGrants.Apply(State, Content, Content.Tutorial.Steps, from, to);
+            if (given is not null)
             {
                 Raise(new CoinsChanged(State.Wallet.Coins));
                 Raise(new StaminaChanged(State.Player.Stamina.Current, State.Player.Stamina.Max));
-                Raise(new ToastEvent(note));
             }
         }
         Touch();
         Raise(new TutorialChanged(TutorialStep));
+        if (given is not null) Raise(new ToastEvent(given)); // after the step change, so the screen's cheer does not cover it
     }
 
     /// <summary>The game's own events count as doing what the walkthrough asks (clearing, planting, watering, the night…).</summary>

@@ -12,16 +12,19 @@ namespace Simblossom.Domain.Tips;
 /// What to point at: "hud:&lt;control id&gt;" or "world:&lt;target id&gt;" (a world target, "world:plot-overgrown" for the first weedy plot).
 /// A step that sends the player to two things names both, separated by a comma ("world:plot-ripe,hud:farm.action"): at most two.
 /// </param>
-/// <param name="Camera">Where the camera flies to when the step starts: "building:&lt;id&gt;" or "field:home".</param>
-/// <param name="Position">Where the message sits: "centre" (the big message in the middle), "top" or "bottom".</param>
+/// <param name="Camera">Where the camera flies to when the step starts: "building:&lt;id&gt;", "field:home" or "world:&lt;target&gt;" (the same targets a focus can name).</param>
+/// <param name="Position">Where the message sits: "centre" (the big message in the middle), "top" or "bottom" (on the left), or "right" or "bottomright" (so a screen whose controls are on the left stays clear).</param>
 /// <param name="Button">The words on the Next button of an information step ("Next ›" when empty).</param>
-/// <param name="Screen">The screen or panel the message belongs to ("farm", "plotdetails", "map", "counter"…). On any other screen the card gives way to a small three-dot pill.</param>
+/// <param name="Screen">The screen or panel the message belongs to ("farm", "plotdetails", "map", "counter"…), or several, separated by commas. The message shows only on those; on any other screen it waits.</param>
 /// <param name="Grants">What the player is given when the step is entered: coins, item, seeds, tool (the rod) or stamina (the bar is set to Amount).</param>
 public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null,
     string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null)
 {
     /// <summary>Everything the step points at, in the order named (the first is the main one).</summary>
     public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+
+    /// <summary>Every screen the message shows on.</summary>
+    public IReadOnlyList<string> Screens => Screen.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 }
 
 /// <summary>The walkthrough, and the tip cards it has already taught (they are marked read when it ends).</summary>
@@ -164,7 +167,7 @@ public static class TutorialValidator
 {
     public const int MaxTextLength = 280;
 
-    private static readonly string[] Positions = ["centre", "top", "bottom"];
+    private static readonly string[] Positions = ["centre", "top", "bottom", "right", "bottomright"];
 
     public static IReadOnlyList<string> Validate(TutorialDef def, IReadOnlyList<TipDef> tips, GameContent? content = null)
     {
@@ -181,14 +184,16 @@ public static class TutorialValidator
             if (string.IsNullOrWhiteSpace(step.Text)) problems.Add($"{name} has no text.");
             if (step.Text is { Length: > MaxTextLength }) problems.Add($"{name} is too long ({step.Text.Length} characters; at most {MaxTextLength}).");
             if (!TutorialService.Signals.Contains(step.Wait)) problems.Add($"{name} waits for '{step.Wait}', which is not something the game reports.");
-            if (!Positions.Contains(step.Position)) problems.Add($"{name} has position '{step.Position}'; use centre, top or bottom.");
+            if (!Positions.Contains(step.Position)) problems.Add($"{name} has position '{step.Position}'; use centre, top, bottom, right or bottomright.");
             foreach (string focus in step.Foci)
                 if (!(focus.StartsWith("hud:", StringComparison.Ordinal) || focus.StartsWith("world:", StringComparison.Ordinal)))
                     problems.Add($"{name} has focus '{focus}'; it must start with hud: or world:.");
             if (step.Foci.Count > 2) problems.Add($"{name} points at {step.Foci.Count} things; at most two.");
-            if (step.Camera is { } camera && !(camera.StartsWith("building:", StringComparison.Ordinal) || camera.StartsWith("field:", StringComparison.Ordinal)))
-                problems.Add($"{name} has camera '{camera}'; it must start with building: or field:.");
-            if (!TutorialService.Screens.Contains(step.Screen)) problems.Add($"{name} belongs to screen '{step.Screen}', which the walkthrough does not know.");
+            if (step.Camera is { } camera && !(camera.StartsWith("building:", StringComparison.Ordinal) || camera.StartsWith("field:", StringComparison.Ordinal) || camera.StartsWith("world:", StringComparison.Ordinal)))
+                problems.Add($"{name} has camera '{camera}'; it must start with building:, field: or world:.");
+            if (step.Screens.Count == 0) problems.Add($"{name} belongs to no screen.");
+            foreach (string screen in step.Screens)
+                if (!TutorialService.Screens.Contains(screen)) problems.Add($"{name} belongs to screen '{screen}', which the walkthrough does not know.");
             foreach (var grant in step.Grants ?? [])
             {
                 if (!TutorialGrants.Types.Contains(grant.Type)) problems.Add($"{name} grants '{grant.Type}'; use coins, item, seeds, tool or stamina.");

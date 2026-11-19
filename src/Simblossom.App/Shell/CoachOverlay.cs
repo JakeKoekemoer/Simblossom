@@ -149,10 +149,18 @@ public sealed class CoachOverlay : Grid
         SemanticProperties.SetDescription(_card, $"Step {step.Number} of {step.Total}. {step.Title}. {step.Text}");
 
         // The big first lessons sit in the middle. Everything else sits at the left, so the thing it points at can be shown on the right.
-        _card.VerticalOptions = step.Position switch { "centre" => LayoutOptions.Center, "bottom" => LayoutOptions.End, _ => LayoutOptions.Start };
-        _card.HorizontalOptions = step.Position == "centre" ? LayoutOptions.Center : LayoutOptions.Start;
+        // A screen whose controls are on the left asks for "right" or "bottomright" instead.
+        _card.VerticalOptions = step.Position switch { "centre" => LayoutOptions.Center, "bottom" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
+        _card.HorizontalOptions = step.Position switch { "centre" => LayoutOptions.Center, "right" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
         _card.WidthRequest = step.Position == "centre" ? 400 : 370;
-        _card.Margin = step.Position switch { "bottom" => new Thickness(24, 0, 0, 74), "top" => new Thickness(24, 96, 0, 0), _ => new Thickness(0) };
+        _card.Margin = step.Position switch
+        {
+            "bottom" => new Thickness(24, 0, 0, 74),
+            "bottomright" => new Thickness(0, 0, 24, 74),
+            "right" => new Thickness(0, 96, 24, 0),
+            "top" => new Thickness(24, 96, 0, 0),
+            _ => new Thickness(0),
+        };
 
         // The three dots sit where the card does.
         _waiting.VerticalOptions = _card.VerticalOptions;
@@ -189,7 +197,7 @@ public sealed class CoachOverlay : Grid
         var rects = new List<Rect>();
         foreach (string focus in step.Foci.Take(2))
         {
-            if (_host.FarmScreen.FocusRect(focus) is { } r && r.Width >= 2 && r.Height >= 2 && r.Right >= 0 && r.Bottom >= 0 && r.X <= Width && r.Y <= Height)
+            if (_host.FocusRect(focus) is { } r && r.Width >= 2 && r.Height >= 2 && r.Right >= 0 && r.Bottom >= 0 && r.X <= Width && r.Y <= Height)
                 rects.Add(r);
         }
         if (rects.Count == 0)

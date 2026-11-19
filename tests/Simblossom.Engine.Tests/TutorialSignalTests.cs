@@ -253,6 +253,22 @@ public class TutorialSignalTests
         Assert.Equal(coins, r.State.Wallet.Coins);
     }
 
+    [Theory]
+    [InlineData("farm", "farm", true, true)]
+    [InlineData("farm", "farm", false, false)]
+    [InlineData("farm", "plotdetails", false, false)]
+    [InlineData("plotdetails", "plotdetails", false, true)]
+    [InlineData("plotdetails", "farm", true, false)]
+    [InlineData("counter,store,map", "store", false, true)]
+    [InlineData("counter,store,map", "marketstall", false, false)]
+    [InlineData("counter,store,map", "scene", false, false)]
+    public void AStepShowsOnlyOnTheScreensItNames(string screens, string here, bool farmClear, bool expected)
+    {
+        var step = new TutorialStepInfo(1, 2, "a", "A", "Text.", "next", null, null, "top", null, screens);
+
+        Assert.Equal(expected, step.ShowsOn(here, farmClear));
+    }
+
     [Fact]
     public void TheStepInfo_SaysWhichScreenItBelongsTo()
     {

@@ -186,7 +186,7 @@ public sealed class PlotDetailsPanel : GameScreen
 
     private static View BarRow(string label, double fraction, string words, Color fill)
     {
-        var grid = new Grid { ColumnSpacing = 10, HeightRequest = 22 };
+        var grid = new Grid { ColumnSpacing = 10, HeightRequest = 22, AutomationId = "plotdetails.bar." + label.ToLowerInvariant() };
         grid.ColumnDefinitions.Add(new ColumnDefinition(64));
         grid.ColumnDefinitions.Add(new ColumnDefinition(170));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));

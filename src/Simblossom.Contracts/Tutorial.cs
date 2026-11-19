@@ -31,6 +31,15 @@ public sealed record TutorialStepInfo(int Number, int Total, string Id, string T
     /// </summary>
     public bool PromptMinimised(bool farmerWalking) => WaitsForArrival && farmerWalking;
 
+    /// <summary>Every screen or panel the message shows on.</summary>
+    public IReadOnlyList<string> Screens => Screen.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+
+    /// <summary>
+    /// Does the message show where the player is? <paramref name="here"/> is the panel on top, or the screen when there is none;
+    /// <paramref name="farmClear"/> is true when the farm is showing with no panel over it (the end-of-day panel does not count: it is where Sleep is explained).
+    /// </summary>
+    public bool ShowsOn(string here, bool farmClear) => Screens.Any(s => s == "farm" ? farmClear : s == here);
+
     /// <summary>Everything the step points at, in order (the first is the main one); one or two, or none.</summary>
     public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 }
