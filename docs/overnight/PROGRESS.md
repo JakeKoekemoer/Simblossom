@@ -215,6 +215,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 15.3 | The cottage bench could not be tapped | done | 544a214 | 1858 | the cottage's hit box covered it; debris, clutter, bench and order box now come after the buildings (BenchReachableTests, 18 tests) |
 | 15.4 | Z-order and overlaps on the farm screen | done | 6062c90 | 1858 | first-visit hint no longer over the charm and stamina pills; charm pill 36 high; toast lowered; world tags 32 high and kept apart and out of the HUD (TagLayout, 7 tests); P14-overlap check |
 | 15.5 | Z-order of every drawable: lot buildings and fence fronts join the y-sorted list | done | see git log | 1867 | DrawOrder (9 tests); hives over the greenhouse; wall print after the cottage; P15-zorder 45/45 (30 lot photos, buildings at 3 levels, decor, fences, bench) |
+| 15.6 | The baked-in props that buildings cut off (skep, shed barrel, coop board, cottage crates) become sorted sprites | done | see git log | 1869 | Extract-MapProps.js; BakedMapPropTests (2); P15-zorder 78/78 with a photo of every pair; stale decoration photos replaced |
 
 ## Unfinished
 _None yet._

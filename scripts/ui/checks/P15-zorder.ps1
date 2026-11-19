@@ -45,6 +45,18 @@ foreach ($lot in $lots.Keys) {
         $i = Index-Of $o '*farm/build/*'
         $ok = ($i -ge 0) -and ([Math]::Abs($o[$i].Y - $c[1]) -lt 0.6) -and (Sorted-Ok $o)
         Check "lot $lot $item : drawn in the sorted list at the lot's ground y" $ok $(if ($i -ge 0) { "$($o[$i].Key)@$($o[$i].Y)" } else { 'not in the draw list' })
+        # Every building whose box the art overlaps: the one nearer the viewer must come later in the list (and the art must overlap it at all).
+        $def = $layout.build.$item
+        $art = @(($c[0] - $def.ax), ($c[1] - $def.ay), $def.w, $def.h)
+        foreach ($bn in 'cottage', 'shed', 'greenhouse', 'coop') {
+            $bx = $layout.buildings.$bn.box
+            $overlap = ($art[0] -lt $bx[0] + $bx[2]) -and ($art[0] + $art[2] -gt $bx[0]) -and ($art[1] -lt $bx[1] + $bx[3]) -and ($art[1] + $art[3] -gt $bx[1])
+            if (-not $overlap) { continue }
+            $bi = Index-Of $o "buildings/$bn*"
+            if ($bi -lt 0 -or $i -lt 0) { continue }
+            $artInFront = $o[$i].Y -gt $o[$bi].Y
+            Check "lot $lot $item next to the $bn : the nearer one is drawn later" (($i -gt $bi) -eq $artInFront) "art $i@$($o[$i].Y) building $bi@$($o[$bi].Y)"
+        }
     }
     Send-Debug "buildlot $lot none" 300
 }
@@ -83,9 +95,12 @@ foreach ($b in 'cottage', 'shed', 'greenhouse', 'coop') {
 Send-Debug 'look 720 330' 800
 foreach ($d in $decor) {
     $id = $d.id
-    $spot = if ($d.wall) { 'wall' } else { 'door1' }
+    $spots = if ($d.wall) { @('wall') } else { @('door1', 'path2') }
+    foreach ($spot in $spots) {
     Send-Debug "decor $spot $id" 500
-    Shot "P15-z-decor-$id"
+    Shot "P15-z-decor-$id-$spot"
+    $o = Get-Order
+    Check "decor $id at $spot : the draw list is in ground-y order" (Sorted-Ok $o) "$($o.Count) sprites"
     if ($d.wall) {
         $o = Get-Order
         $cot = Index-Of $o 'buildings/cottage*'; $print = Index-Of $o '*framed_print*'
@@ -94,6 +109,21 @@ foreach ($d in $decor) {
         Check 'wall print: right after the cottage, before the bench' (($cot -ge 0) -and ($print -gt $cot) -and (($bench -lt 0) -or ($print -lt $bench))) "cottage $cot print $print bench $bench"
     }
     Send-Debug "decor $spot none" 300
+    }
+}
+
+# 5b. The props that used to be baked into the map: each is a sprite now, drawn after the building it stands beside.
+$mapProps = @(
+    @{ key = 'map_skep'; building = 'greenhouse'; look = '520 220' },
+    @{ key = 'map_shedbarrel'; building = 'shed'; look = '1050 400' },
+    @{ key = 'map_coopboard'; building = 'coop'; look = '1110 520' },
+    @{ key = 'map_cottagecrates'; building = 'cottage'; look = '630 300' })
+foreach ($mp in $mapProps) {
+    Send-Debug "look $($mp.look)" 900
+    Shot "P15-z-mapprop-$($mp.key)"
+    $o = Get-Order
+    $pi = Index-Of $o "*$($mp.key)*"; $bi = Index-Of $o "buildings/$($mp.building)*"
+    Check "$($mp.key) : drawn after the $($mp.building) it stands beside" (($pi -ge 0) -and ($bi -ge 0) -and ($pi -gt $bi)) "prop $pi building $bi"
 }
 
 # 6. The bench and its flowers, sitting.

@@ -30,6 +30,9 @@ public static class DrawOrder
     /// <summary>The front half of a field's fence sorts at the front corner: over every crop and farmer inside, under whatever stands south of it.</summary>
     public static float FenceFront(FieldLayout field) => FarmWorld.FenceCorners(field).Bottom.Y;
 
+    /// <summary>A prop lifted out of the base map: the y of the ground under it.</summary>
+    public static float FromMap(MapProp prop) => prop.GroundY;
+
     /// <summary>A print on the cottage wall: straight after the cottage, before the bench, the farmer and anything else in front of it.</summary>
     public static float WallDecor(FarmLayout layout) =>
         layout.Buildings.TryGetValue("cottage", out var cottage) ? Building(cottage) + WallDecorEpsilon : float.MinValue;

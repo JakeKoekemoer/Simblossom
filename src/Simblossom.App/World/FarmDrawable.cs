@@ -213,6 +213,10 @@ public sealed class FarmDrawable : IDrawable
             if (!field.Indoor && Layout.Fields.TryGetValue(field.Id, out var fl) && fl.Fences.TryGetValue(field.FenceLevel, out var fence) && Intersects(cull, fence.Front.Rect))
                 AddArt(fence.Front, DrawOrder.FenceFront(fl));
         }
+        foreach (var prop in Layout.MapProps)
+        {
+            if (Intersects(cull, prop.Rect)) AddArt(new PlacedArt(prop.Asset, prop.Rect), DrawOrder.FromMap(prop));
+        }
         if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, BenchArt(state.Level(Buildings.Bench)), Layout.Bench.X, Layout.Bench.Y, state.Level(Buildings.Bench) == 1 ? StumpScale : BenchScale, Layout.Bench.Y);
         foreach (var spot in Layout.Debris)
         {

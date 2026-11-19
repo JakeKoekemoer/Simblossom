@@ -16,6 +16,9 @@ public sealed record PlotSpot(string Id, float X, float Y);
 /// <summary>A picture placed on the farm: the asset key and the world rectangle it fills.</summary>
 public sealed record PlacedArt(string Asset, Box Rect);
 
+/// <summary>A small prop that used to be baked into the base map and is now a sorted sprite: its art, where it sits and the y of the ground under it.</summary>
+public sealed record MapProp(string Asset, Box Rect, float GroundY);
+
 public sealed record FenceLevelArt(PlacedArt Back, PlacedArt Front);
 
 /// <summary>A field: the home field ("field") or the field a lot becomes when farm land is built on it.</summary>
@@ -88,8 +91,11 @@ public sealed record FarmLayout(
     IReadOnlyList<ClutterSpot>? ClutterSpotList = null,
     IReadOnlyList<DecorSpot>? DecorSpotList = null,
     PondLayout? Pond = null,
-    BenchLayout? BenchPlace = null)
+    BenchLayout? BenchPlace = null,
+    IReadOnlyList<MapProp>? MapPropList = null)
 {
+    public IReadOnlyList<MapProp> MapProps => MapPropList ?? [];
+
     public const string HomeField = "field";
 
     public IReadOnlyList<DebrisSpot> Debris => DebrisSpots ?? [];

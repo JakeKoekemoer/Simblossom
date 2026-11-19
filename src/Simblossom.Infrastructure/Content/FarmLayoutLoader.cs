@@ -19,12 +19,22 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement), BenchPlace = ReadBench(navDoc.RootElement) };
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement), BenchPlace = ReadBench(navDoc.RootElement), MapPropList = ReadMapProps(navDoc.RootElement) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
             throw new ContentException([$"{LayoutFile} / {NavFile}: {e.Message}"]);
         }
+    }
+
+    /// <summary>The props lifted out of the base map (farm-nav.json "mapProps"), each with the y of the ground it stands on.</summary>
+    private static List<MapProp> ReadMapProps(JsonElement nav)
+    {
+        var list = new List<MapProp>();
+        if (!nav.TryGetProperty("mapProps", out var props)) return list;
+        foreach (var p in props.EnumerateArray())
+            list.Add(new MapProp(p.GetProperty("asset").GetString()!, new Box(Opt(p, "x"), Opt(p, "y"), Opt(p, "w"), Opt(p, "h")), Opt(p, "groundY")));
+        return list;
     }
 
     /// <summary>The pond (the "pond" blocker of farm-nav.json) with its fishing spot and look-at point. Optional: without them there is no pond to fish.</summary>

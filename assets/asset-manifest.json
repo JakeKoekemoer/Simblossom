@@ -2525,6 +2525,38 @@
    "sha256": "7818ada00d3312a31af4c37940e0a245750cd761db1ea2ccc0a5646f0eff3103"
   },
   {
+   "key": "props/map_skep",
+   "file": "assets/props/map_skep.svg",
+   "blob": null,
+   "present": true,
+   "derived_from": "scenes/farm_world_map_nobuildings",
+   "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
+  },
+  {
+   "key": "props/map_shedbarrel",
+   "file": "assets/props/map_shedbarrel.svg",
+   "blob": null,
+   "present": true,
+   "derived_from": "scenes/farm_world_map_nobuildings",
+   "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
+  },
+  {
+   "key": "props/map_coopboard",
+   "file": "assets/props/map_coopboard.svg",
+   "blob": null,
+   "present": true,
+   "derived_from": "scenes/farm_world_map_nobuildings",
+   "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
+  },
+  {
+   "key": "props/map_cottagecrates",
+   "file": "assets/props/map_cottagecrates.svg",
+   "blob": null,
+   "present": true,
+   "derived_from": "scenes/farm_world_map_nobuildings",
+   "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
+  },
+  {
    "key": "scenes/farm_world_map_nobuildings",
    "file": "assets/scenes/farm_world_map_nobuildings.svg",
    "blob": null,

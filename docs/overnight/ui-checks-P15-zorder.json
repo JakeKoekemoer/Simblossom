@@ -20,6 +20,11 @@
         "detail":  "farm/build/storage_shed@300.8"
     },
     {
+        "check":  "lot west shed next to the greenhouse : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 13@300.8 building 4@180"
+    },
+    {
         "check":  "lot west stand : drawn in the sorted list at the lot\u0027s ground y",
         "status":  "pass",
         "detail":  "farm/build/farm_stand@300.8"
@@ -30,9 +35,19 @@
         "detail":  "farm/build/orchard@300.8"
     },
     {
+        "check":  "lot west orchard next to the greenhouse : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 13@300.8 building 4@180"
+    },
+    {
         "check":  "lot west hives : drawn in the sorted list at the lot\u0027s ground y",
         "status":  "pass",
         "detail":  "farm/build/beehives@300.8"
+    },
+    {
+        "check":  "lot west hives next to the greenhouse : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 13@300.8 building 4@180"
     },
     {
         "check":  "lot north polytunnel : drawn in the sorted list at the lot\u0027s ground y",
@@ -40,9 +55,19 @@
         "detail":  "farm/build/polytunnel@252.8"
     },
     {
+        "check":  "lot north polytunnel next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 11@252.8 building 19@380"
+    },
+    {
         "check":  "lot north hutch : drawn in the sorted list at the lot\u0027s ground y",
         "status":  "pass",
         "detail":  "farm/build/chicken_hutch@252.8"
+    },
+    {
+        "check":  "lot north hutch next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 11@252.8 building 19@380"
     },
     {
         "check":  "lot north shed : drawn in the sorted list at the lot\u0027s ground y",
@@ -50,14 +75,29 @@
         "detail":  "farm/build/storage_shed@252.8"
     },
     {
+        "check":  "lot north shed next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 11@252.8 building 19@380"
+    },
+    {
         "check":  "lot north stand : drawn in the sorted list at the lot\u0027s ground y",
         "status":  "pass",
         "detail":  "farm/build/farm_stand@252.8"
     },
     {
+        "check":  "lot north stand next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 11@252.8 building 19@380"
+    },
+    {
         "check":  "lot north orchard : drawn in the sorted list at the lot\u0027s ground y",
         "status":  "pass",
         "detail":  "farm/build/orchard@252.8"
+    },
+    {
+        "check":  "lot north orchard next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 11@252.8 building 19@380"
     },
     {
         "check":  "lot north hives : drawn in the sorted list at the lot\u0027s ground y",
@@ -157,7 +197,7 @@
     {
         "check":  "hives: drawn after (over) the greenhouse behind them",
         "status":  "pass",
-        "detail":  "greenhouse 4 hives 12"
+        "detail":  "greenhouse 4 hives 13"
     },
     {
         "check":  "buildings: every building and level was photographed",
@@ -167,61 +207,186 @@
     {
         "check":  "farmer at the cottage : the draw list is in ground-y order",
         "status":  "pass",
-        "detail":  "34 sprites"
+        "detail":  "38 sprites"
     },
     {
         "check":  "farmer at the shed : the draw list is in ground-y order",
         "status":  "pass",
-        "detail":  "27 sprites"
+        "detail":  "31 sprites"
     },
     {
         "check":  "farmer at the greenhouse : the draw list is in ground-y order",
         "status":  "pass",
-        "detail":  "28 sprites"
+        "detail":  "32 sprites"
     },
     {
         "check":  "farmer at the coop : the draw list is in ground-y order",
         "status":  "pass",
-        "detail":  "26 sprites"
+        "detail":  "30 sprites"
+    },
+    {
+        "check":  "decor planter_box at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor planter_box at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor garden_bench at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor garden_bench at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor rail_fence at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor rail_fence at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor flower_bed at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor flower_bed at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bird_bath at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bird_bath at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor lantern_post at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor lantern_post at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bunting at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bunting at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor stepping_stones at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor stepping_stones at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor wind_chime at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor wind_chime at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor scarecrow at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor scarecrow at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor framed_print at wall : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
     },
     {
         "check":  "wall print: right after the cottage, before the bench",
         "status":  "pass",
-        "detail":  "cottage 7 print 8 bench 9"
+        "detail":  "cottage 7 print 8 bench 10"
+    },
+    {
+        "check":  "map_skep : drawn after the greenhouse it stands beside",
+        "status":  "pass",
+        "detail":  "prop 8 building 4"
+    },
+    {
+        "check":  "map_shedbarrel : drawn after the shed it stands beside",
+        "status":  "pass",
+        "detail":  "prop 19 building 16"
+    },
+    {
+        "check":  "map_coopboard : drawn after the coop it stands beside",
+        "status":  "pass",
+        "detail":  "prop 26 building 17"
+    },
+    {
+        "check":  "map_cottagecrates : drawn after the cottage it stands beside",
+        "status":  "pass",
+        "detail":  "prop 14 building 7"
     },
     {
         "check":  "bench: the draw list is in ground-y order while sitting",
         "status":  "pass",
-        "detail":  "36 sprites"
+        "detail":  "40 sprites"
     },
     {
         "check":  "fence level 1 : its front half is in the sorted list",
         "status":  "pass",
-        "detail":  "index 24"
+        "detail":  "index 27"
     },
     {
         "check":  "fence level 2 : its front half is in the sorted list",
         "status":  "pass",
-        "detail":  "index 24"
+        "detail":  "index 27"
     },
     {
         "check":  "fence level 3 : its front half is in the sorted list",
         "status":  "pass",
-        "detail":  "index 24"
+        "detail":  "index 27"
     },
     {
         "check":  "fence level 4 : its front half is in the sorted list",
         "status":  "pass",
-        "detail":  "index 24"
+        "detail":  "index 27"
     },
     {
         "check":  "fence level 5 : its front half is in the sorted list",
         "status":  "pass",
-        "detail":  "index 24"
+        "detail":  "index 27"
     },
     {
         "check":  "clutter: the draw list is in ground-y order",
         "status":  "pass",
-        "detail":  "25 sprites"
+        "detail":  "29 sprites"
     }
 ]
