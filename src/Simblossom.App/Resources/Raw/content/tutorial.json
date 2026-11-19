@@ -1,50 +1,497 @@
 {
-  "_comment": "The guided walkthrough, played on the practice farm before the real game starts (and again from How to play). Each step shows a message and waits for the player to do one thing (wait: a signal, or 'next' for the Next button). focus = what to point at (hud:<control id> or world:<target>), camera = where the camera flies to when the step starts, position = centre, top or bottom. British English, short, no clocks or countdowns. completesTips are tip cards this already taught, so they are not shown again.",
-  "completesTips": ["farm-basics", "farm-tools", "farm-stamina", "plot-card", "satchel", "end-of-day", "morning"],
+  "_comment": "The guided walkthrough, played on the practice farm before the real game starts (and again from How to play). It walks the whole game: moving, the field, the growth card, harvest, decoration, resting on the bench, the store, upgrades, fishing, the night and the market. Each step shows a message and waits for the player to do one thing (wait: a signal, or next for the Next button). screen = where the message shows (one or several, comma separated; default farm). focus = what to point at (hud:<control id>, a trailing * matches the first control starting with the rest, or world:<target>). camera = where the camera flies to when the step starts. position = centre, top, bottom, right or bottomright. grants = what the player is given when the step is entered (coins, item, seeds, tool, stamina: the bar is set to the amount); the practice farm is never saved, so none of it reaches the real farm. British English, short, no clocks or countdowns. completesTips are tip cards this already taught, so they are not shown again.",
+  "completesTips": [
+    "farm-basics",
+    "farm-tools",
+    "farm-stamina",
+    "farm-charm",
+    "plot-card",
+    "satchel",
+    "end-of-day",
+    "morning",
+    "map",
+    "store",
+    "counter",
+    "upgrades",
+    "market-stall"
+  ],
   "steps": [
-    { "id": "welcome", "wait": "next", "position": "centre", "title": "Welcome to your farm",
-      "text": "Let's learn the basics together. It only takes a minute, and you can skip it whenever you like." },
-    { "id": "pan", "wait": "pan", "position": "centre", "title": "Look around",
-      "text": "Put a finger on the farm and drag. The farm slides along with your finger. Try it now." },
-    { "id": "zoom-in", "wait": "zoom.in", "position": "centre", "focus": "hud:farm.hud.zoomin", "title": "Zoom in",
-      "text": "Tap the + button to get closer. You can also pinch with two fingers." },
-    { "id": "zoom-out", "wait": "zoom.out", "position": "centre", "focus": "hud:farm.hud.zoomout", "title": "Zoom out",
-      "text": "Now tap the − button to see more of the farm again." },
-    { "id": "cottage", "wait": "arrived.building.cottage", "position": "top", "camera": "building:cottage", "focus": "world:building:cottage", "title": "Your cottage",
-      "text": "This is your cottage. Tap it, and your farmer will walk over." },
-    { "id": "card", "wait": "card.closed", "position": "top", "focus": "hud:farm.card.close", "title": "The cottage card",
-      "text": "Tap a building and a card opens at the bottom. This is where you will go to bed. Close it with the × for now." },
-    { "id": "field", "wait": "next", "position": "top", "camera": "field:home", "title": "Your first field",
-      "text": "This field is overgrown with weeds. Let's clear a plot, plant something and water it." },
-    { "id": "tools", "wait": "next", "position": "top", "focus": "hud:farm.dock", "title": "Your tools",
-      "text": "From the left: the watering can, the hoe, seeds and the basket. The hoe is chosen now, and the hoe clears weeds." },
-    { "id": "tap-plot", "wait": "arrived.plot", "position": "top", "focus": "world:plot-overgrown", "title": "Choose a plot",
-      "text": "Tap a weedy plot. Your farmer walks to it and a card opens." },
-    { "id": "clear", "wait": "plot.cleared", "position": "top", "focus": "hud:farm.action", "title": "Clear the weeds",
-      "text": "Press the big green Clear button to hoe the plot." },
-    { "id": "seeds", "wait": "tool.seeds", "position": "top", "focus": "hud:farm.dock.seeds", "title": "Pick your seeds",
-      "text": "Now tap the seeds tool in your dock." },
-    { "id": "plant", "wait": "planted", "position": "top", "focus": "hud:farm.action", "title": "Plant",
-      "text": "The green button now says Plant. Press it to sow lettuce in the cleared plot. If nothing happens, tap the plot first." },
-    { "id": "can", "wait": "tool.can", "position": "top", "focus": "hud:farm.dock.can", "title": "Pick the watering can",
-      "text": "Seeds need water to grow. Tap the watering can." },
-    { "id": "water", "wait": "watered", "position": "top", "focus": "hud:farm.action", "title": "Water it",
-      "text": "Press the green Water button." },
-    { "id": "basket", "wait": "tool.basket", "position": "top", "focus": "hud:farm.dock.basket", "title": "Time to harvest",
-      "text": "Some of the lettuce here is ready to pick. Tap the basket tool." },
-    { "id": "harvest", "wait": "harvested", "position": "top", "focus": "world:plot-ripe,hud:farm.action", "title": "Pick a lettuce",
-      "text": "Tap a lettuce that is ready. Your farmer walks over; then press the green Harvest button." },
-    { "id": "satchel", "wait": "panel.satchel", "position": "top", "focus": "hud:farm.hud.satchel", "title": "Your satchel",
-      "text": "Whatever you pick goes into your satchel. Tap it to look inside, then close it with the ×." },
-    { "id": "stamina", "wait": "next", "position": "top", "focus": "hud:farm.hud.stamina", "title": "Stamina",
-      "text": "Every job uses a little stamina. When it runs low, sit on a bench to rest. Nothing here is timed, so take your time." },
-    { "id": "village", "wait": "next", "position": "top", "focus": "hud:farm.hud.map", "title": "The village",
-      "text": "On your real farm this button takes you to the village: the store, a market stall and your neighbours. Sell what you grow for coins, then spend them on seeds and upgrades." },
-    { "id": "moon", "wait": "panel.endofday", "position": "top", "focus": "hud:farm.moon", "title": "Going to bed",
-      "text": "When you have finished, tap the moon to end the day. Crops grow while you sleep. You can keep working as long as you like first." },
-    { "id": "sleep", "wait": "slept", "position": "top", "title": "Sleep",
-      "text": "Press the Sleep button. The night passes and the day moves on." },
-    { "id": "done", "wait": "next", "position": "centre", "button": "Go to my farm", "title": "That's the basics",
-      "text": "You have planted, watered and picked a crop, and put a day to bed. That is all it takes. Now for your real farm, where your story begins. Happy farming!" }
+    {
+      "id": "welcome",
+      "wait": "next",
+      "position": "centre",
+      "title": "Welcome to your farm",
+      "text": "Let’s learn how the whole farm works: growing, resting, selling, fishing and the market. You can skip whenever you like. Nothing you do here is kept."
+    },
+    {
+      "id": "pan",
+      "wait": "pan",
+      "position": "centre",
+      "title": "Look around",
+      "text": "Put a finger on the farm and drag. The farm slides along with your finger. Try it now."
+    },
+    {
+      "id": "zoom-in",
+      "wait": "zoom.in",
+      "position": "centre",
+      "focus": "hud:farm.hud.zoomin",
+      "title": "Zoom in",
+      "text": "Tap the + button to get closer. You can also pinch with two fingers."
+    },
+    {
+      "id": "zoom-out",
+      "wait": "zoom.out",
+      "position": "centre",
+      "focus": "hud:farm.hud.zoomout",
+      "title": "Zoom out",
+      "text": "Now tap the − button to see more of the farm again."
+    },
+    {
+      "id": "cottage",
+      "wait": "arrived.building.cottage",
+      "position": "top",
+      "camera": "building:cottage",
+      "focus": "world:building:cottage",
+      "title": "Your cottage",
+      "text": "This is your cottage. Tap it, and your farmer will walk over."
+    },
+    {
+      "id": "card",
+      "wait": "card.closed",
+      "position": "top",
+      "focus": "hud:farm.card.close",
+      "title": "The cottage card",
+      "text": "Tap a building and a card opens at the bottom. The cottage card is where you go to bed, and where you find Upgrades. Close it with the × for now."
+    },
+    {
+      "id": "field",
+      "wait": "next",
+      "position": "top",
+      "camera": "field:home",
+      "title": "Your first field",
+      "text": "This field is overgrown with weeds. Let’s clear a plot, plant something and water it."
+    },
+    {
+      "id": "tools",
+      "wait": "next",
+      "position": "top",
+      "focus": "hud:farm.dock",
+      "title": "Your tools",
+      "text": "From the left: the watering can, the hoe, seeds and the basket. The hoe is chosen now, and the hoe clears weeds."
+    },
+    {
+      "id": "tap-plot",
+      "wait": "arrived.plot",
+      "position": "top",
+      "focus": "world:plot-overgrown",
+      "title": "Choose a plot",
+      "text": "Tap a weedy plot. Your farmer walks to it and a card opens."
+    },
+    {
+      "id": "clear",
+      "wait": "plot.cleared",
+      "position": "top",
+      "focus": "hud:farm.action",
+      "title": "Clear the weeds",
+      "text": "Press the big green Clear button to hoe the plot."
+    },
+    {
+      "id": "seeds",
+      "wait": "tool.seeds",
+      "position": "top",
+      "focus": "hud:farm.dock.seeds",
+      "title": "Pick your seeds",
+      "text": "Now tap the seeds tool in your dock."
+    },
+    {
+      "id": "plant",
+      "wait": "planted",
+      "position": "top",
+      "focus": "hud:farm.action",
+      "title": "Plant",
+      "text": "The green button now says Plant. Press it to sow lettuce in the cleared plot. If nothing happens, tap the plot first."
+    },
+    {
+      "id": "can",
+      "wait": "tool.can",
+      "position": "top",
+      "focus": "hud:farm.dock.can",
+      "title": "Pick the watering can",
+      "text": "Seeds need water to grow. Tap the watering can."
+    },
+    {
+      "id": "water",
+      "wait": "watered",
+      "position": "top",
+      "focus": "hud:farm.action",
+      "title": "Water it",
+      "text": "Press the green Water button."
+    },
+    {
+      "id": "details",
+      "wait": "panel.plotdetails",
+      "position": "top",
+      "focus": "hud:farm.plotcard.details",
+      "title": "How is it growing?",
+      "text": "Tap Details on the plot card to look at your seed. If the card has closed, tap the plot you just watered first."
+    },
+    {
+      "id": "growth",
+      "wait": "next",
+      "screen": "plotdetails",
+      "position": "top",
+      "focus": "hud:plotdetails.bar.growth",
+      "button": "Got it",
+      "title": "The growth bar",
+      "text": "Each night that a crop has had its water, the Growth bar fills by one step. A thirsty crop just waits, and nothing is lost. Close this card with the × when you are ready."
+    },
+    {
+      "id": "basket",
+      "wait": "tool.basket",
+      "position": "top",
+      "focus": "hud:farm.dock.basket",
+      "title": "Time to harvest",
+      "text": "Some of the lettuce here is ready to pick. Tap the basket tool."
+    },
+    {
+      "id": "harvest",
+      "wait": "harvested",
+      "position": "top",
+      "focus": "world:plot-ripe,hud:farm.action",
+      "title": "Pick a lettuce",
+      "text": "Tap a lettuce that is ready. Your farmer walks over; then press the green Harvest button."
+    },
+    {
+      "id": "satchel",
+      "wait": "panel.satchel",
+      "position": "top",
+      "focus": "hud:farm.hud.satchel",
+      "title": "Your satchel",
+      "grants": [
+        {
+          "type": "item",
+          "item": "lettuce",
+          "amount": 8
+        },
+        {
+          "type": "item",
+          "item": "turnip",
+          "amount": 6
+        }
+      ],
+      "text": "Whatever you pick goes into your satchel. A neighbour has left you 8 lettuce and 6 turnips to sell later. Tap the satchel to look inside, then close it with the ×."
+    },
+    {
+      "id": "charm",
+      "wait": "next",
+      "position": "top",
+      "focus": "hud:farm.hud.charm",
+      "title": "Make it pretty",
+      "grants": [
+        {
+          "type": "item",
+          "item": "bird_bath",
+          "amount": 1
+        }
+      ],
+      "text": "A tidy, pretty farm earns more. Decorations add charm, and charm nudges what shoppers pay. Here is a bird bath to start with."
+    },
+    {
+      "id": "decor-spot",
+      "wait": "arrived.decor",
+      "position": "top",
+      "camera": "world:decor-empty",
+      "focus": "world:decor-empty",
+      "title": "Pick a spot",
+      "text": "Tap an empty decor spot on the grass. Your farmer walks over and a sheet opens."
+    },
+    {
+      "id": "decor-place",
+      "wait": "decor.placed",
+      "position": "top",
+      "focus": "hud:farm.decor.place.bird_bath",
+      "title": "Place it",
+      "text": "Press Place to set the bird bath down."
+    },
+    {
+      "id": "charm-up",
+      "wait": "next",
+      "position": "top",
+      "focus": "hud:farm.hud.charm",
+      "title": "Charm went up",
+      "text": "See your charm grow? Tap any decoration later to move it or put it away. There is more to buy and make as the farm grows."
+    },
+    {
+      "id": "worn-out",
+      "wait": "next",
+      "position": "top",
+      "focus": "hud:farm.hud.stamina",
+      "title": "Worn out",
+      "grants": [
+        {
+          "type": "stamina",
+          "amount": 10
+        }
+      ],
+      "text": "Every job uses stamina, and yours is nearly empty. Nothing here is timed: it only means it is time to rest. The bench is the place for that."
+    },
+    {
+      "id": "bench-tap",
+      "wait": "sat",
+      "position": "top",
+      "camera": "world:bench",
+      "focus": "world:bench",
+      "title": "The bench",
+      "text": "Tap the bench by the cottage. Your farmer walks over and sits down."
+    },
+    {
+      "id": "bench-rest",
+      "wait": "rested",
+      "position": "top",
+      "focus": "hud:farm.bench.bar",
+      "title": "Rest a while",
+      "text": "Watch the bar fill while you sit. A better bench rests you faster, and sitting on after the bar is full can leave you feeling properly rested."
+    },
+    {
+      "id": "bench-up",
+      "wait": "stood",
+      "position": "top",
+      "focus": "hud:farm.bench.getup",
+      "title": "Back on your feet",
+      "text": "Feeling better? Press Get up when you are ready. Sleeping at night fills your stamina too."
+    },
+    {
+      "id": "map",
+      "wait": "panel.map",
+      "position": "top",
+      "focus": "hud:farm.hud.map",
+      "title": "To the village",
+      "text": "Now let’s turn your harvest into coins. Tap the map button to go to the village."
+    },
+    {
+      "id": "store",
+      "wait": "panel.store",
+      "screen": "map",
+      "position": "top",
+      "focus": "hud:map.building.store,hud:map.card.go",
+      "title": "The general store",
+      "text": "Tap the General store, then press Go to the store."
+    },
+    {
+      "id": "counter",
+      "wait": "panel.counter",
+      "screen": "store",
+      "position": "top",
+      "focus": "hud:store.seeds",
+      "title": "Seeds and supplies",
+      "text": "The shopkeeper buys produce and sells seeds. Press Buy seeds & supplies to step up to the counter."
+    },
+    {
+      "id": "sell",
+      "wait": "sold",
+      "screen": "counter",
+      "position": "right",
+      "focus": "hud:counter.tab.sell,hud:counter.sellall.*",
+      "title": "Sell your crops",
+      "text": "Open the Sell tab and press Sell all beside your lettuce. The store buys on weekdays; at weekends the market is the place to sell."
+    },
+    {
+      "id": "buy",
+      "wait": "bought",
+      "screen": "counter",
+      "position": "right",
+      "focus": "hud:counter.tab.buy,hud:counter.item.seed.carrot",
+      "title": "Buy seeds",
+      "text": "Go back to the Buy tab, tap the carrot seeds to add them, then press the big Buy button."
+    },
+    {
+      "id": "shop-done",
+      "wait": "next",
+      "screen": "counter,store,map",
+      "position": "right",
+      "button": "Got it",
+      "title": "Coins in, seeds out",
+      "text": "Selling earns coins, and seeds cost coins. Use the back buttons to leave the counter, the store and the map until you are on the farm again."
+    },
+    {
+      "id": "upgrade-open",
+      "wait": "panel.upgrades",
+      "position": "top",
+      "camera": "building:cottage",
+      "focus": "world:building:cottage,hud:farm.card.upgrades",
+      "title": "Upgrades",
+      "grants": [
+        {
+          "type": "item",
+          "item": "timber",
+          "amount": 6
+        },
+        {
+          "type": "coins",
+          "amount": 130
+        }
+      ],
+      "text": "Coins and timber turn into better buildings. Here is some timber and a few coins to start. Tap your cottage, then press Upgrades on its card."
+    },
+    {
+      "id": "upgrade-book",
+      "wait": "upgrade.booked",
+      "screen": "upgrades",
+      "position": "top",
+      "focus": "hud:upgrades.building.bench,hud:upgrades.book",
+      "title": "Upgrade the bench",
+      "text": "Pick Bench in the list, then press the green button to book the upgrade. It is built while you sleep."
+    },
+    {
+      "id": "upgrade-done",
+      "wait": "next",
+      "screen": "upgrades",
+      "position": "top",
+      "button": "Got it",
+      "title": "Booked",
+      "text": "The work starts tonight. Use the back button to return to the farm."
+    },
+    {
+      "id": "pond",
+      "wait": "arrived.pond",
+      "position": "top",
+      "camera": "world:pond",
+      "focus": "world:pond",
+      "title": "Time to fish",
+      "grants": [
+        {
+          "type": "tool",
+          "name": "rod",
+          "value": 1
+        }
+      ],
+      "text": "Here is an old rod. Tap the pond and your farmer walks to the bank."
+    },
+    {
+      "id": "cast",
+      "wait": "cast",
+      "position": "top",
+      "focus": "hud:farm.pond.cast",
+      "title": "Cast a line",
+      "text": "Press Cast a line."
+    },
+    {
+      "id": "reel",
+      "wait": "caught",
+      "position": "bottom",
+      "focus": "hud:farm.fishing.hold",
+      "title": "Land the fish",
+      "text": "Wait for a bite, then press the round button quickly. After that, hold it to lift the bar and keep the fish in the zone. Fishing costs no stamina."
+    },
+    {
+      "id": "keep",
+      "wait": "fish.kept",
+      "position": "top",
+      "focus": "hud:farm.catch.keep",
+      "title": "A catch!",
+      "text": "Press Keep to put the fish in your satchel. Release lets it swim away. Fish sell best at the market."
+    },
+    {
+      "id": "night",
+      "wait": "panel.endofday",
+      "position": "top",
+      "focus": "hud:farm.moon",
+      "title": "End the day",
+      "text": "A busy day. Tap the moon to end it. Crops grow and the bench gets built while you sleep. Tomorrow is Saturday: market day."
+    },
+    {
+      "id": "sleep",
+      "wait": "slept",
+      "position": "top",
+      "title": "Sleep",
+      "text": "Press the Sleep button. The night passes and the day moves on."
+    },
+    {
+      "id": "morning",
+      "wait": "next",
+      "screen": "morning,farm",
+      "position": "bottom",
+      "button": "To the market",
+      "title": "Saturday morning",
+      "text": "The store only buys produce on weekdays, but the market is open at weekends. That is where your fish and your spare crops will sell."
+    },
+    {
+      "id": "market-map",
+      "wait": "panel.map",
+      "position": "top",
+      "focus": "hud:farm.hud.map",
+      "title": "To the market",
+      "text": "Tap the map button to go back to the village."
+    },
+    {
+      "id": "market-go",
+      "wait": "panel.marketstall",
+      "screen": "map",
+      "position": "top",
+      "focus": "hud:map.building.market,hud:map.card.go",
+      "title": "The market",
+      "text": "Tap the Market, then press the green button to go to your stall."
+    },
+    {
+      "id": "stall-fish",
+      "wait": "stall.fish",
+      "screen": "marketstall",
+      "position": "right",
+      "focus": "hud:stall.space*,hud:stall.pickfish.*",
+      "title": "Stock the stall",
+      "text": "Tap an empty space, then tap your fish to put it on the stall. Vegetables go on the same way."
+    },
+    {
+      "id": "stall-open",
+      "wait": "market.opened",
+      "screen": "marketstall",
+      "position": "bottom",
+      "focus": "hud:stall.open",
+      "title": "Open the stall",
+      "text": "Press Open the stall. Neighbours come by and buy; the price setting on the right changes what they pay."
+    },
+    {
+      "id": "results",
+      "wait": "next",
+      "screen": "marketresults",
+      "position": "right",
+      "focus": "hud:results.total",
+      "button": "Got it",
+      "title": "How did it go?",
+      "text": "Here is what sold. Anything unsold goes back to the shed, so nothing is lost. You can set up the stall every weekend."
+    },
+    {
+      "id": "results-home",
+      "wait": "screen.farm",
+      "screen": "marketresults",
+      "position": "right",
+      "focus": "hud:results.home",
+      "title": "Head home",
+      "text": "Press Head home to go back to the farm."
+    },
+    {
+      "id": "night2",
+      "wait": "panel.endofday",
+      "position": "top",
+      "focus": "hud:farm.moon",
+      "title": "One more night",
+      "text": "Tap the moon once more. When you wake, your bench upgrade will be finished."
+    },
+    {
+      "id": "sleep2",
+      "wait": "slept",
+      "position": "top",
+      "title": "Sleep again",
+      "text": "Press the Sleep button."
+    },
+    {
+      "id": "done",
+      "wait": "next",
+      "screen": "morning,farm",
+      "position": "centre",
+      "button": "Go to my farm",
+      "title": "That is the whole loop",
+      "text": "You have grown, rested, sold, fished and traded, and your bench is now a plank bench. That is all there is to it. Now for your real farm, where your story begins. Happy farming!"
+    }
   ]
 }
