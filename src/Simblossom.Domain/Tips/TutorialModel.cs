@@ -1,3 +1,7 @@
+using Simblossom.Domain.Content;
+using Simblossom.Domain.State;
+using Simblossom.Domain.Story;
+
 namespace Simblossom.Domain.Tips;
 
 /// <summary>
@@ -11,7 +15,10 @@ namespace Simblossom.Domain.Tips;
 /// <param name="Camera">Where the camera flies to when the step starts: "building:&lt;id&gt;" or "field:home".</param>
 /// <param name="Position">Where the message sits: "centre" (the big message in the middle), "top" or "bottom".</param>
 /// <param name="Button">The words on the Next button of an information step ("Next ›" when empty).</param>
-public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null)
+/// <param name="Screen">The screen or panel the message belongs to ("farm", "plotdetails", "map", "counter"…). On any other screen the card gives way to a small three-dot pill.</param>
+/// <param name="Grants">What the player is given when the step is entered: coins, item, seeds, tool (the rod) or stamina (the bar is set to Amount).</param>
+public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null,
+    string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null)
 {
     /// <summary>Everything the step points at, in the order named (the first is the main one).</summary>
     public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
@@ -41,6 +48,14 @@ public static class TutorialService
     [
         Next, "pan", "zoom.in", "zoom.out", "arrived.building.cottage", "card.closed", "arrived.plot", "plot.cleared",
         "tool.hoe", "tool.seeds", "tool.can", "tool.basket", "planted", "watered", "harvested", "panel.satchel", "panel.endofday", "slept",
+        "panel.plotdetails", "arrived.decor", "decor.placed", "sat", "rested", "stood", "panel.map", "panel.store", "panel.counter", "sold", "bought",
+        "screen.farm", "panel.upgrades", "upgrade.booked", "arrived.pond", "cast", "caught", "fish.kept", "panel.marketstall", "stall.fish", "market.opened",
+    ];
+
+    /// <summary>The screens and panels a step may belong to (the ids the screen host uses).</summary>
+    public static readonly IReadOnlyList<string> Screens =
+    [
+        "farm", "plotdetails", "satchel", "endofday", "morning", "map", "store", "counter", "upgrades", "marketstall", "marketscene", "marketresults",
     ];
 
     public static int Number(IReadOnlyDictionary<string, int> flags) => flags.GetValueOrDefault(StepFlag);
@@ -107,6 +122,43 @@ public static class TutorialService
     }
 }
 
+/// <summary>
+/// What the walkthrough gives the player (pure rules). A step's grants arrive as the step is entered, once: getting ahead gives the
+/// grants of every step passed too. The practice farm is never saved, so nothing given here reaches the real farm.
+/// </summary>
+public static class TutorialGrants
+{
+    /// <summary>The kinds of grant a step may carry.</summary>
+    public static readonly IReadOnlyList<string> Types = ["coins", "item", "seeds", "tool", "stamina"];
+
+    public static string GrantedFlag(string stepId) => $"tutorial.granted.{stepId}";
+
+    /// <summary>
+    /// Gives the grants of the steps numbered above <paramref name="fromStep"/> up to and including <paramref name="toStep"/> (1-based).
+    /// Returns words for a toast ("+6 timber · +20 coins"), or null when nothing was given.
+    /// </summary>
+    public static string? Apply(GameState state, GameContent content, IReadOnlyList<TutorialStepDef> steps, int fromStep, int toStep)
+    {
+        var notes = new List<string>();
+        for (int n = Math.Max(1, fromStep + 1); n <= toStep && n <= steps.Count; n++)
+        {
+            var step = steps[n - 1];
+            if (step.Grants is not { Count: > 0 } grants) continue;
+            if (state.Flags.GetValueOrDefault(GrantedFlag(step.Id)) != 0) continue;
+            state.Flags[GrantedFlag(step.Id)] = 1;
+
+            var story = new List<EffectDef>();
+            foreach (var grant in grants)
+            {
+                if (grant.Type == "stamina") state.Player.Stamina.Current = Math.Clamp(grant.Amount, 0, state.Player.Stamina.Max);
+                else story.Add(grant);
+            }
+            if (StoryService.Apply(state, content, story) is { } note) notes.Add(note);
+        }
+        return notes.Count == 0 ? null : string.Join(" · ", notes);
+    }
+}
+
 /// <summary>Checks the walkthrough file. Each problem is one readable line naming the step.</summary>
 public static class TutorialValidator
 {
@@ -114,7 +166,7 @@ public static class TutorialValidator
 
     private static readonly string[] Positions = ["centre", "top", "bottom"];
 
-    public static IReadOnlyList<string> Validate(TutorialDef def, IReadOnlyList<TipDef> tips)
+    public static IReadOnlyList<string> Validate(TutorialDef def, IReadOnlyList<TipDef> tips, GameContent? content = null)
     {
         var problems = new List<string>();
         if (def.Steps.Count == 0) problems.Add("tutorial.json: there are no steps.");
@@ -136,6 +188,15 @@ public static class TutorialValidator
             if (step.Foci.Count > 2) problems.Add($"{name} points at {step.Foci.Count} things; at most two.");
             if (step.Camera is { } camera && !(camera.StartsWith("building:", StringComparison.Ordinal) || camera.StartsWith("field:", StringComparison.Ordinal)))
                 problems.Add($"{name} has camera '{camera}'; it must start with building: or field:.");
+            if (!TutorialService.Screens.Contains(step.Screen)) problems.Add($"{name} belongs to screen '{step.Screen}', which the walkthrough does not know.");
+            foreach (var grant in step.Grants ?? [])
+            {
+                if (!TutorialGrants.Types.Contains(grant.Type)) problems.Add($"{name} grants '{grant.Type}'; use coins, item, seeds, tool or stamina.");
+                else if (grant.Type is "coins" or "item" or "seeds" && grant.Amount < 1) problems.Add($"{name} grants {grant.Type} with an amount of {grant.Amount}; the amount must be at least 1.");
+                if (content is null) continue;
+                if (grant.Type == "item" && !content.Items.ContainsKey(grant.Item ?? "")) problems.Add($"{name} grants item '{grant.Item}', which does not exist.");
+                if (grant.Type == "seeds" && !content.Crops.ContainsKey(grant.Item ?? "")) problems.Add($"{name} grants seeds of '{grant.Item}', which is not a crop.");
+            }
             foreach (string word in TipValidator.TimedWords)
                 if ((step.Text ?? "").Contains(word, StringComparison.OrdinalIgnoreCase) || (step.Title ?? "").Contains(word, StringComparison.OrdinalIgnoreCase))
                     problems.Add($"{name} uses timed language ('{word}'); the game has no clocks or countdowns.");

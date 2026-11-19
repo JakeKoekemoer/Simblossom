@@ -130,7 +130,7 @@ public static class ContentLoader
 
         problems.AddRange(ContentValidator.Validate(content));
         problems.AddRange(Domain.Tips.TipValidator.Validate(content.Tips));
-        problems.AddRange(Domain.Tips.TutorialValidator.Validate(content.Tutorial, content.Tips));
+        problems.AddRange(Domain.Tips.TutorialValidator.Validate(content.Tutorial, content.Tips, content));
         if (problems.Count > 0) throw new ContentException(problems);
         return content;
     }
