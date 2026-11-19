@@ -1,4 +1,5 @@
 using Simblossom.Domain.State;
+using Simblossom.Rendering.Assets;
 using Simblossom.Rendering.Cache;
 
 namespace Simblossom.App.Controls;
@@ -37,15 +38,15 @@ public static class DollLayers
     {
         if (withShadow) yield return "farmer/shadow";
         if (look.HairStyle is "long" or "pony") yield return $"farmer/hairb_{look.HairStyle}_{Math.Clamp(look.HairColor, 0, 4)}";
-        yield return $"farmer/legs_{look.Legs}";
-        yield return $"farmer/shoes_{look.Shoes}";
-        yield return $"farmer/top_{look.Top}";
+        yield return FarmerColours.Key($"farmer/legs_{look.Legs}", look.LegsColor);
+        yield return FarmerColours.Key($"farmer/shoes_{look.Shoes}", look.ShoesColor);
+        yield return FarmerColours.Key($"farmer/top_{look.Top}", look.TopColor);
         yield return $"farmer/skin_{Math.Clamp(look.Skin, 0, 4)}";
         yield return $"farmer/face_{look.Face}";
         yield return $"farmer/hairf_{look.HairStyle}_{Math.Clamp(look.HairColor, 0, 4)}";
-        if (look.Hat is not null) yield return $"farmer/hat_{look.Hat}";
+        if (look.Hat is not null) yield return FarmerColours.Key($"farmer/hat_{look.Hat}", look.HatColor);
         string? item = itemOverride ?? look.Item;
-        if (item is not null) yield return $"farmer/item_{item}";
+        if (item is not null) yield return itemOverride is null ? FarmerColours.Key($"farmer/item_{item}", look.ItemColor) : $"farmer/item_{item}";
     }
 }
 

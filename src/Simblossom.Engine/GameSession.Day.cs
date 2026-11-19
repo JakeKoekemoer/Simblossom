@@ -25,7 +25,9 @@ public sealed partial class GameSession
     {
         if (look.Face is not ("woman" or "man" or "nb")) return CommandResult.Refused("That isn't one of the farmers.");
 
-        State.Player.Look = new FarmerLook(Math.Clamp(look.Skin, 0, 4), look.Face, look.HairStyle, Math.Clamp(look.HairColor, 0, 4), look.Top, look.Legs, look.Shoes, look.Hat, look.Item);
+        static int Swatch(int colour) => Math.Clamp(colour, -1, FarmerLook.ColourCount - 1);
+        State.Player.Look = new FarmerLook(Math.Clamp(look.Skin, 0, 4), look.Face, look.HairStyle, Math.Clamp(look.HairColor, 0, 4), look.Top, look.Legs, look.Shoes, look.Hat, look.Item,
+            Swatch(look.TopColor), Swatch(look.LegsColor), Swatch(look.ShoesColor), Swatch(look.HatColor), Swatch(look.ItemColor));
         State.Player.Pronouns = pronouns ?? look.Face switch { "woman" => "she", "man" => "he", _ => "they" };
         return CommandResult.Done;
     }

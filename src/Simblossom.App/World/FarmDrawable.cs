@@ -382,13 +382,13 @@ public sealed class FarmDrawable : IDrawable
         Layer(canvas, "farmer/shadow", x, y, mirror);
         y -= bob;
         if (look.HairStyle is "long" or "pony") Layer(canvas, HairKey("hairb", look.HairStyle, look.HairColor), x, y, mirror);
-        Layer(canvas, string.Concat("farmer/legs_", look.Legs), x, y, mirror);
-        Layer(canvas, string.Concat("farmer/shoes_", look.Shoes), x, y, mirror);
-        Layer(canvas, string.Concat("farmer/top_", look.Top), x, y, mirror);
+        Layer(canvas, PieceKey("farmer/legs_", look.Legs, look.LegsColor), x, y, mirror);
+        Layer(canvas, PieceKey("farmer/shoes_", look.Shoes, look.ShoesColor), x, y, mirror);
+        Layer(canvas, PieceKey("farmer/top_", look.Top, look.TopColor), x, y, mirror);
         Layer(canvas, SkinKey(look.Skin), x, y, mirror);
         Layer(canvas, string.Concat("farmer/face_", look.Face), x, y, mirror);
         Layer(canvas, HairKey("hairf", look.HairStyle, look.HairColor), x, y, mirror);
-        if (look.Hat is not null) Layer(canvas, string.Concat("farmer/hat_", look.Hat), x, y, mirror);
+        if (look.Hat is not null) Layer(canvas, PieceKey("farmer/hat_", look.Hat, look.HatColor), x, y, mirror);
 
         string? item = state.Tools.Selected switch
         {
@@ -408,6 +408,20 @@ public sealed class FarmDrawable : IDrawable
     private readonly Dictionary<(string, string, int), string> _hairKeys = new();
 
     private static string SkinKey(int skin) => SkinKeys[Math.Clamp(skin, 0, 4)];
+
+    private readonly Dictionary<(string, string, int), string> _pieceKeys = new();
+
+    /// <summary>The asset key of a piece of clothing in its swatch (the plain key for the colour it was drawn in), kept so no string is built every frame.</summary>
+    private string PieceKey(string prefix, string id, int swatch)
+    {
+        var piece = (prefix, id, swatch);
+        if (!_pieceKeys.TryGetValue(piece, out var key))
+        {
+            key = Simblossom.Rendering.Assets.FarmerColours.Key(string.Concat(prefix, id), swatch);
+            _pieceKeys[piece] = key;
+        }
+        return key;
+    }
 
     private string HairKey(string part, string style, int colour)
     {

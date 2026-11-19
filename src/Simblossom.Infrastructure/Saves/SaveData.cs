@@ -53,6 +53,12 @@ public sealed class LookData
     public string Shoes { get; set; } = "boots";
     public string? Hat { get; set; }
     public string? Item { get; set; }
+    /// <summary>Colour swatches of the clothes and the held item; -1 is the colour the art was drawn in (what an older save, which has none of these, gets).</summary>
+    public int TopColor { get; set; } = -1;
+    public int LegsColor { get; set; } = -1;
+    public int ShoesColor { get; set; } = -1;
+    public int HatColor { get; set; } = -1;
+    public int ItemColor { get; set; } = -1;
 }
 
 public sealed class PlayerData

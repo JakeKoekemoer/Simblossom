@@ -1,5 +1,6 @@
 using Microsoft.Maui.Controls.Shapes;
 using Simblossom.Domain.State;
+using Simblossom.Rendering.Assets;
 
 namespace Simblossom.App.Controls;
 
@@ -8,7 +9,8 @@ namespace Simblossom.App.Controls;
 /// (design/updates/2026-11-12): icon tabs (Skin · Hair · Top · Bottoms · Shoes · Hat · Item), hair colour swatches on the Hair tab,
 /// six option tiles that each show just that piece on the farmer, and a bottom bar with the previous and next category either side
 /// of Woman / Man / Non-binary. Every outfit and hairstyle is open to everyone. It only edits a look value; the screen decides
-/// what to do with it. Surprise me lives in the screen's top bar and calls <see cref="Surprise"/>.
+/// what to do with it. On the last category the forward button becomes the Finish button (<see cref="FinishLabel"/>) and raises
+/// <see cref="Finished"/>. Surprise me lives in the screen's top bar and calls <see cref="Surprise"/>.
 /// </summary>
 public sealed class LookEditor : Grid
 {
@@ -32,14 +34,12 @@ public sealed class LookEditor : Grid
     private ulong _roll = 0x9E3779B97F4A7C15UL;
 
     /// <param name="idPrefix">"newfarm" or "wardrobe": the start of every automation id.</param>
-    /// <param name="notify">Shows a short toast (the hint at the first and last category).</param>
-    /// <param name="lastCategoryHint">What the toast says when Next is tapped on the last category.</param>
-    public LookEditor(string idPrefix, FarmerLook look, Action<string> notify, string lastCategoryHint = "That’s everything. Tap Finish when you’re happy")
+    /// <param name="notify">Shows a short toast (the hint on the first category).</param>
+    public LookEditor(string idPrefix, FarmerLook look, Action<string> notify)
     {
         _idPrefix = idPrefix;
         _look = look;
         _notify = notify;
-        LastCategoryHint = lastCategoryHint;
         RowSpacing = 10;
         for (int i = 0; i < 4; i++) RowDefinitions.Add(new RowDefinition(GridLength.Auto));
         RowDefinitions.Insert(3, new RowDefinition(GridLength.Star));
@@ -62,7 +62,14 @@ public sealed class LookEditor : Grid
         Refresh();
     }
 
-    public string LastCategoryHint { get; set; }
+    /// <summary>What the forward button says on the last category ("Finish" on New farm, "Done" in the Wardrobe).</summary>
+    public string FinishLabel { get; set; } = "Finish";
+
+    /// <summary>What the forward button announces on the last category, for screen readers (where it leads).</summary>
+    public string FinishDescription { get; set; } = "Finish";
+
+    /// <summary>The player pressed the Finish button on the last category.</summary>
+    public event Action? Finished;
 
     private bool _portrait;
 
@@ -134,6 +141,11 @@ public sealed class LookEditor : Grid
             Shoes = DollLayers.Shoes[Next(DollLayers.Shoes.Length)].Id,
             Hat = DollLayers.Hats[Next(DollLayers.Hats.Length)].Id,
             Item = DollLayers.Items[Next(DollLayers.Items.Length)].Id,
+            TopColor = Next(FarmerLook.ColourCount + 1) - 1,
+            LegsColor = Next(FarmerLook.ColourCount + 1) - 1,
+            ShoesColor = Next(FarmerLook.ColourCount + 1) - 1,
+            HatColor = Next(FarmerLook.ColourCount + 1) - 1,
+            ItemColor = Next(FarmerLook.ColourCount + 1) - 1,
         });
     }
 
@@ -197,8 +209,14 @@ public sealed class LookEditor : Grid
     private void RefreshSwatches()
     {
         _swatches.Children.Clear();
-        _swatches.IsVisible = Tabs[_tab].Name == "Hair";
+        string tab = Tabs[_tab].Name;
+        _swatches.IsVisible = tab == "Hair" || PieceHasColours(tab);
         if (!_swatches.IsVisible) return;
+        if (tab != "Hair")
+        {
+            AddPieceSwatches(tab);
+            return;
+        }
 
         var caption = Ui.Text("Hair colour", 13, Fonts.NunitoExtraBold);
         caption.WidthRequest = _portrait ? 66 : 72;
@@ -243,6 +261,89 @@ public sealed class LookEditor : Grid
         _swatches.Children.Add(chosen);
     }
 
+    // ---- the colour of a piece of clothing or a held item ----
+
+    /// <summary>Tops, bottoms and shoes always have a colour to choose; a hat or a held item only when one is chosen (no hat has no colour).</summary>
+    private bool PieceHasColours(string tab) => tab switch
+    {
+        "Top" or "Bottoms" or "Shoes" => true,
+        "Hat" => _look.Hat is not null,
+        "Item" => _look.Item is not null,
+        _ => false,
+    };
+
+    private int PieceColour(string tab) => tab switch
+    {
+        "Top" => _look.TopColor,
+        "Bottoms" => _look.LegsColor,
+        "Shoes" => _look.ShoesColor,
+        "Hat" => _look.HatColor,
+        _ => _look.ItemColor,
+    };
+
+    private FarmerLook WithPieceColour(string tab, int swatch) => tab switch
+    {
+        "Top" => _look with { TopColor = swatch },
+        "Bottoms" => _look with { LegsColor = swatch },
+        "Shoes" => _look with { ShoesColor = swatch },
+        "Hat" => _look with { HatColor = swatch },
+        _ => _look with { ItemColor = swatch },
+    };
+
+    /// <summary>
+    /// The swatch row of a clothing tab: the colour it is wearing named at the left (never colour alone), a disc with a cross for the
+    /// colour the art was drawn in, then the ten swatches. Choosing one recolours every tile on the tab as well as the farmer.
+    /// </summary>
+    private void AddPieceSwatches(string tab)
+    {
+        int current = PieceColour(tab);
+        var caption = Ui.Text(current < 0 ? "Original" : FarmerColours.Palette[current].Name, 12, Fonts.NunitoExtraBold);
+        caption.WidthRequest = _portrait ? 56 : 72;
+        caption.VerticalOptions = LayoutOptions.Center;
+        caption.LineBreakMode = LineBreakMode.NoWrap;
+        caption.AutomationId = $"{_idPrefix}.colour.name";
+        _swatches.Children.Add(caption);
+
+        double size = _portrait ? 24 : 32, halo = size + (_portrait ? 4 : 6);
+        for (int i = -1; i < FarmerColours.Count; i++)
+        {
+            int swatch = i;
+            bool on = swatch == current;
+            string name = i < 0 ? "Original colour" : FarmerColours.Palette[i].Name;
+            View inside = i < 0 ? Ui.Text("\u00d7", _portrait ? 13 : 16, Fonts.NunitoExtraBold, Palette.MutedText) : new BoxView { Color = Colors.Transparent };
+            if (inside is Label cross)
+            {
+                cross.HorizontalOptions = LayoutOptions.Center;
+                cross.VerticalOptions = LayoutOptions.Center;
+                cross.InputTransparent = true;
+            }
+            var disc = new Border
+            {
+                AutomationId = $"{_idPrefix}.colour.{(i < 0 ? "original" : i.ToString())}",
+                WidthRequest = size,
+                HeightRequest = size,
+                BackgroundColor = i < 0 ? Color.FromArgb("#FFFBF2") : Color.FromRgb(FarmerColours.Palette[i].Colour.R, FarmerColours.Palette[i].Colour.G, FarmerColours.Palette[i].Colour.B),
+                Stroke = new SolidColorBrush(on ? Palette.DarkInk : Palette.OptionBorder),
+                StrokeThickness = on ? 3 : 1.5,
+                StrokeShape = new Ellipse(),
+                Content = inside,
+            };
+            SemanticProperties.SetDescription(disc, name + (on ? ", selected" : ""));
+            disc.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => { Ui.Audio?.Play(Simblossom.Audio.Sound.Tap); Set(WithPieceColour(tab, swatch)); }) });
+            _swatches.Children.Add(new Border
+            {
+                WidthRequest = halo,
+                HeightRequest = halo,
+                BackgroundColor = Colors.Transparent,
+                Stroke = new SolidColorBrush(on ? Color.FromArgb("#D9B25E") : Colors.Transparent),
+                StrokeThickness = 2,
+                StrokeShape = new Ellipse(),
+                Content = disc,
+                Padding = new Thickness(2),
+            });
+        }
+    }
+
     // ---- the option tiles ----
 
     private void RefreshTiles()
@@ -264,23 +365,23 @@ public sealed class LookEditor : Grid
                     Tile($"hair.{id}", name, DollLayers.HairBack(id, _look.HairColor).Concat(head).Append(DollLayers.HairFront(id, _look.HairColor)), 54, 52, 1.2f, _look with { HairStyle = id }, _look.HairStyle == id);
                 break;
             case "Top":
-                foreach (var (id, name) in DollLayers.Tops) Tile($"top.{id}", name, [$"farmer/top_{id}"], 54, 82, 1.45f, _look with { Top = id }, _look.Top == id);
+                foreach (var (id, name) in DollLayers.Tops) Tile($"top.{id}", name, [FarmerColours.Key($"farmer/top_{id}", _look.TopColor)], 54, 82, 1.45f, _look with { Top = id }, _look.Top == id);
                 break;
             case "Bottoms":
-                foreach (var (id, name) in DollLayers.Bottoms) Tile($"bottoms.{id}", name, [$"farmer/legs_{id}"], 54, 102, 2.0f, _look with { Legs = id }, _look.Legs == id);
+                foreach (var (id, name) in DollLayers.Bottoms) Tile($"bottoms.{id}", name, [FarmerColours.Key($"farmer/legs_{id}", _look.LegsColor)], 54, 102, 2.0f, _look with { Legs = id }, _look.Legs == id);
                 break;
             case "Shoes":
-                foreach (var (id, name) in DollLayers.Shoes) Tile($"shoes.{id}", name, [$"farmer/shoes_{id}"], 54, 108, 2.6f, _look with { Shoes = id }, _look.Shoes == id);
+                foreach (var (id, name) in DollLayers.Shoes) Tile($"shoes.{id}", name, [FarmerColours.Key($"farmer/shoes_{id}", _look.ShoesColor)], 54, 108, 2.6f, _look with { Shoes = id }, _look.Shoes == id);
                 break;
             case "Hat":
                 foreach (var (id, name) in DollLayers.Hats)
-                    Tile($"hat.{id ?? "none"}", name, id is null ? head.Append(DollLayers.HairFront(_look.HairStyle, _look.HairColor)) : head.Append($"farmer/hat_{id}"), 54, 46, 1.15f, _look with { Hat = id }, _look.Hat == id);
+                    Tile($"hat.{id ?? "none"}", name, id is null ? head.Append(DollLayers.HairFront(_look.HairStyle, _look.HairColor)) : head.Append(FarmerColours.Key($"farmer/hat_{id}", _look.HatColor)), 54, 46, 1.15f, _look with { Hat = id }, _look.Hat == id);
                 break;
             default:
                 foreach (var (id, name) in DollLayers.Items)
                 {
                     float fx = id == "hoe" ? 78 : id == "crate" ? 72 : 76, fy = id == "hoe" ? 70 : 90, zoom = id == "hoe" ? 0.8f : id == "crate" ? 1.15f : 1.35f;
-                    Tile($"item.{id ?? "none"}", name, id is null ? [] : [$"farmer/item_{id}"], fx, fy, zoom, _look with { Item = id }, _look.Item == id);
+                    Tile($"item.{id ?? "none"}", name, id is null ? [] : [FarmerColours.Key($"farmer/item_{id}", _look.ItemColor)], fx, fy, zoom, _look with { Item = id }, _look.Item == id);
                 }
                 break;
         }
@@ -344,13 +445,14 @@ public sealed class LookEditor : Grid
                 if (_tab > 0) GoToTab(_tab - 1);
                 else _notify("This is the first category");
             }, buttonWidth);
-        var next = CategoryButton($"{_idPrefix}.category.next", previous: false, last ? "Next" : Tabs[_tab + 1].Name, Tabs[Math.Min(_tab + 1, Tabs.Length - 1)].Icon, last,
-            last ? "Next category (you are on the last one)" : $"Next category: {Tabs[_tab + 1].Name}",
+        // On the last category the forward button is the Finish button: one button, not a greyed Next beside a separate Finish.
+        var next = CategoryButton($"{_idPrefix}.category.next", previous: false, last ? FinishLabel : Tabs[_tab + 1].Name, Tabs[Math.Min(_tab + 1, Tabs.Length - 1)].Icon, atEnd: false,
+            last ? FinishDescription : $"Next category: {Tabs[_tab + 1].Name}",
             () =>
             {
                 if (_tab < Tabs.Length - 1) GoToTab(_tab + 1);
-                else _notify(LastCategoryHint);
-            }, buttonWidth);
+                else Finished?.Invoke();
+            }, buttonWidth, finish: last);
 
         if (_portrait)
         {
@@ -381,16 +483,17 @@ public sealed class LookEditor : Grid
     }
 
     /// <summary>"‹ Hair" or "Shoes ›": a button that says where it goes, greyed (but still tappable, with a hint) at the ends.</summary>
-    private static Border CategoryButton(string id, bool previous, string name, string icon, bool atEnd, string description, Action onTap, double width = 128)
+    private static Border CategoryButton(string id, bool previous, string name, string icon, bool atEnd, string description, Action onTap, double width = 128, bool finish = false)
     {
-        var colour = atEnd ? Color.FromArgb("#9C8B78") : Palette.Text;
+        var colour = finish ? Palette.Page : atEnd ? Color.FromArgb("#9C8B78") : Palette.Text;
         var arrow = Ui.Text(previous ? "‹" : "›", 18, Fonts.NunitoExtraBold, colour);
         arrow.InputTransparent = true;
         var label = Ui.Text(name, 14, Fonts.NunitoExtraBold, colour);
         label.InputTransparent = true;
         label.AutomationId = id + ".name"; // the checks read where the button goes
         label.LineBreakMode = LineBreakMode.NoWrap;
-        var picture = new AssetIcon(icon, 22) { Opacity = atEnd ? 0 : 1, InputTransparent = true };
+        var picture = new AssetIcon(icon, 22) { Opacity = atEnd || finish ? 0 : 1, InputTransparent = true };
+        if (finish) picture.IsVisible = false;
 
         var row = new HorizontalStackLayout { Spacing = 6, HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center };
         foreach (var part in previous ? new View[] { arrow, picture, label } : new View[] { label, picture, arrow })
@@ -404,8 +507,8 @@ public sealed class LookEditor : Grid
             AutomationId = id,
             WidthRequest = width,
             MinimumHeightRequest = 44,
-            BackgroundColor = atEnd ? Color.FromArgb("#EFE7D6") : Palette.Page,
-            Stroke = new SolidColorBrush(Palette.OptionBorder),
+            BackgroundColor = finish ? Palette.SageDeep : atEnd ? Color.FromArgb("#EFE7D6") : Palette.Page,
+            Stroke = new SolidColorBrush(finish ? Palette.DarkInk : Palette.OptionBorder),
             StrokeThickness = 1.5,
             StrokeShape = new RoundRectangle { CornerRadius = 16 },
             Padding = new Thickness(10, 0),

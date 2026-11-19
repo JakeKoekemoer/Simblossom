@@ -83,6 +83,10 @@ public sealed class AssetCatalog
             if (_drawLists.TryGetValue(key, out var cached)) return cached;
         }
 
+        // A recoloured piece of clothing ("farmer/top_oat@6"): the same art drawn with the swatch swapped in.
+        if (key.IndexOf('@') is > 0 and var at && int.TryParse(key.AsSpan(at + 1), out int swatch))
+            return GetRecoloured(key, key[..at], swatch);
+
         DrawList list;
         string? failure = null;
         try
@@ -107,6 +111,19 @@ public sealed class AssetCatalog
     }
 
     private readonly Dictionary<string, SvgDocument> _documents = new(StringComparer.Ordinal);
+
+    private DrawList GetRecoloured(string key, string baseKey, int swatch)
+    {
+        var list = FarmerColours.SwapFor(baseKey, swatch) is { } swap && GetDocument(baseKey) is { } doc
+            ? DrawListCompiler.Compile(doc, null, -1, swap)
+            : GetDrawList(baseKey); // nothing to swap: the plain art
+        lock (_gate)
+        {
+            if (_drawLists.TryGetValue(key, out var raced)) return raced;
+            _drawLists[key] = list;
+        }
+        return list;
+    }
 
     /// <summary>The parsed document of a tintable SVG (cached), or null when it is missing or not an SVG. Compile it with tints and a pattern.</summary>
     public SvgDocument? GetDocument(string key)

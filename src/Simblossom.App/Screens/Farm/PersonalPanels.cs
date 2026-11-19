@@ -591,12 +591,15 @@ public sealed class WardrobeScreen : GameScreen
         _card = new FarmerCard("wardrobe.preview", _original, "This is how you look on the farm and in the village.");
         Place(_card.Panel, 24, 66, 230, 330);
 
-        _editor = new LookEditor("wardrobe", _original, text => Host.Toast(text, atTop: true), "That’s everything. Tap Done when you’re happy");
+        _editor = new LookEditor("wardrobe", _original, text => Host.Toast(text, atTop: true));
         _editor.Changed += Apply;
+        // The last category's forward button is Done: one button, back to the farm.
+        _editor.FinishLabel = "Done";
+        _editor.FinishDescription = "Done: back to the farm";
+        _editor.Finished += () => Host.ShowFarm();
         Place(_editor, 270, 66, 621, 276);
 
         Place(Ui.Button("wardrobe.undo", "Undo changes", Undo, ButtonKind.Option), 270, 352, 150);
-        Place(Ui.Button("wardrobe.done", "Done", () => Host.ShowFarm(), ButtonKind.Main), 691, 352, 200);
     }
 
     public override void OnShown(string? argument)
@@ -618,7 +621,7 @@ public sealed class WardrobeScreen : GameScreen
 
     private void Apply(FarmerLook look)
     {
-        Game.Session?.Execute(new ChangeLook(new LookChoice(look.Skin, look.Face, look.HairStyle, look.HairColor, look.Top, look.Legs, look.Shoes, look.Hat, look.Item)));
+        Game.Session?.Execute(new ChangeLook(new LookChoice(look.Skin, look.Face, look.HairStyle, look.HairColor, look.Top, look.Legs, look.Shoes, look.Hat, look.Item, look.TopColor, look.LegsColor, look.ShoesColor, look.HatColor, look.ItemColor)));
         RefreshPreview();
     }
 
@@ -626,7 +629,7 @@ public sealed class WardrobeScreen : GameScreen
     private void Undo()
     {
         var look = _original;
-        Game.Session?.Execute(new ChangeLook(new LookChoice(look.Skin, look.Face, look.HairStyle, look.HairColor, look.Top, look.Legs, look.Shoes, look.Hat, look.Item), _originalPronouns));
+        Game.Session?.Execute(new ChangeLook(new LookChoice(look.Skin, look.Face, look.HairStyle, look.HairColor, look.Top, look.Legs, look.Shoes, look.Hat, look.Item, look.TopColor, look.LegsColor, look.ShoesColor, look.HatColor, look.ItemColor), _originalPronouns));
         _editor.Look = look;
         RefreshPreview();
         Host.Toast("Back to how you looked", atTop: true);

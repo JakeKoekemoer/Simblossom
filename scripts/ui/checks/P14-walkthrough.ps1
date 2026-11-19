@@ -382,7 +382,7 @@ Check 'replay: How to play offers the practice again' (Has 'guide.replay')
 Shot 'P14-12-guide-replay'
 [void](Tap-Id 'guide.replay' 3000)
 Check 'replay: it starts the practice farm from the welcome' ((Screen-Is 'farm') -and (Title-Is 'Welcome to your farm') -and ((Label-Of 'farm.hud.task') -like 'Practice farm*')) (Label-Of 'tutorial.title')
-[void](Tap-Id 'tutorial.skip' 2500)
+Skip-Tutorial 2500
 Check 'replay: skipping it goes back to the real farm, not the intro' ((Screen-Is 'farm') -and -not (Has 'tutorial.card') -and ((Label-Of 'farm.hud.task') -like '*Open up the cottage*')) (Label-Of 'farm.hud.task')
 
 Send-Debug 'setting tips off' 400

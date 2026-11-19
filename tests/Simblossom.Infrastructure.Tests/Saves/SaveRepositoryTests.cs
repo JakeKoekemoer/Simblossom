@@ -88,6 +88,20 @@ public class SaveRoundTripTests
     }
 
     [Fact]
+    public void TheColoursOfTheClothes_SurviveASave_AndAnOldSaveWithoutThemHasTheOriginals()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.Execute(new ChangeLook(new LookChoice(3, "woman", "curly", 0, "oat", "olive", "boots", "straw", "can", TopColor: 4, LegsColor: 2, ShoesColor: 9, HatColor: 8, ItemColor: 0)));
+        saves.Repository.Save(3, session.State);
+
+        var look = saves.Repository.Load(3).State!.Player.Look;
+
+        Assert.Equal((4, 2, 9, 8, 0), (look.TopColor, look.LegsColor, look.ShoesColor, look.HatColor, look.ItemColor));
+        Assert.Equal((-1, -1, -1, -1, -1), (new LookData().TopColor, new LookData().LegsColor, new LookData().ShoesColor, new LookData().HatColor, new LookData().ItemColor));
+    }
+
+    [Fact]
     public void TheLoadedState_KeepsNamesLookFlagsAndNotes()
     {
         using var saves = new TempSaves();

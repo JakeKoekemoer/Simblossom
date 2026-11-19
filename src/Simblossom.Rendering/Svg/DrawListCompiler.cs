@@ -15,10 +15,11 @@ public static class DrawListCompiler
     /// Compiles with the placeholder fills filled in (SB-12): the same document gives differently coloured lists. Only the "pattern_N" group
     /// that matches <paramref name="pattern"/> is drawn (none when it is -1). With no tints the placeholders are a neutral grey.
     /// </summary>
-    public static DrawList Compile(SvgDocument document, TintSet? tints, int pattern)
+    public static DrawList Compile(SvgDocument document, TintSet? tints, int pattern, IReadOnlyDictionary<SvgColor, SvgColor>? swap = null)
     {
         var ops = new List<DrawOp>();
         _tints = tints;
+        _swap = swap;
         Walk(document.Root, Matrix3x2.Identity, 1f, document, ops, pattern);
 
         RectF bounds = default;
@@ -29,6 +30,12 @@ public static class DrawListCompiler
 
     [ThreadStatic]
     private static TintSet? _tints;
+
+    /// <summary>Colours to put in place of others while drawing (the character creator recolours clothing this way); null draws the art as it is.</summary>
+    [ThreadStatic]
+    private static IReadOnlyDictionary<SvgColor, SvgColor>? _swap;
+
+    private static SvgColor Swapped(SvgColor c) => _swap is { } map && map.TryGetValue(c, out var replacement) ? replacement : c;
 
     private static void Walk(SvgNode node, Matrix3x2 parent, float parentOpacity, SvgDocument doc, List<DrawOp> ops, int pattern)
     {
@@ -102,7 +109,7 @@ public static class DrawListCompiler
             switch (style.Fill.Kind)
             {
                 case SvgPaintKind.Color:
-                    fillColor = ToColor(style.Fill.Color, fillAlpha);
+                    fillColor = ToColor(Swapped(style.Fill.Color), fillAlpha);
                     break;
                 case SvgPaintKind.Tint:
                     fillColor = ToColor(TintColor(style.Fill.Slot), fillAlpha);
@@ -127,7 +134,7 @@ public static class DrawListCompiler
             switch (style.Stroke.Kind)
             {
                 case SvgPaintKind.Color:
-                    strokeColor = ToColor(style.Stroke.Color, strokeAlpha);
+                    strokeColor = ToColor(Swapped(style.Stroke.Color), strokeAlpha);
                     break;
                 case SvgPaintKind.Tint:
                     strokeColor = ToColor(TintColor(style.Stroke.Slot), strokeAlpha);

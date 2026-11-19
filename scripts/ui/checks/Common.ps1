@@ -26,6 +26,12 @@ function Begin-Practice {
     [void](Tap-Id 'newfarm.begin' 3000)
 }
 
+# Skip tutorial asks twice: the first tap arms the button, the second one skips the walkthrough.
+function Skip-Tutorial([int]$WaitMs = 2500) {
+    [void](Tap-Id 'tutorial.skip' 500)
+    [void](Tap-Id 'tutorial.skip' $WaitMs)
+}
+
 function Shot([string]$Name) { & "$UiDir\Screenshot.ps1" -Name $Name | Out-Null }
 
 # The current UI map, after asking the app to report again (positions change when the camera moves).

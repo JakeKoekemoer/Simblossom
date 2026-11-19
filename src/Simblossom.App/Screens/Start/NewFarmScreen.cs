@@ -72,9 +72,12 @@ public sealed class NewFarmScreen : GameScreen
             _look = look;
             RefreshCard();
         };
+        // The last category's forward button is the Finish button: it goes straight on to naming the farm.
+        _editor.FinishLabel = "Finish";
+        _editor.FinishDescription = "Finish: name your farm";
+        _editor.Finished += () => ShowStep(2);
         Add(_s1, _editor, 270, 66, 621, 276);
         _hint1 = Add(_s1, Ui.Text("Change clothes any time from the Wardrobe in the menu.", 12, Fonts.NunitoBold, Palette.MutedText), 270, 354, 350);
-        _finish = Add(_s1, Ui.Button("newfarm.next", "Finish: Name your farm ›", () => ShowStep(2), ButtonKind.Main), 641, 352, 250);
 
         // ---- step 2: the farm ----
         _nameEntry = Field("newfarm.name", "Rowan", 14);
@@ -111,13 +114,13 @@ public sealed class NewFarmScreen : GameScreen
     }
 
     // The views that move when the phone is held upright.
-    private readonly View _stepMarks = null!, _hint1 = null!, _finish = null!, _lblName = null!, _boxName = null!, _lblFarm = null!, _boxFarm = null!,
+    private readonly View _stepMarks = null!, _hint1 = null!, _lblName = null!, _boxName = null!, _lblFarm = null!, _boxFarm = null!,
         _suggestButton = null!, _lblPace = null!, _paceLater = null!, _saves = null!, _changeLook = null!, _begin = null!;
 
     protected override bool SupportsPortrait => true;
 
     /// <summary>
-    /// Held upright (412 by 915) the creator is one column: the farmer card, then the editor, then Finish. On the naming step the two
+    /// Held upright (412 by 915) the creator is one column: the farmer card, then the editor (its last button is Finish). On the naming step the two
     /// text fields come first, at the top, so the keyboard never covers what is being typed, with the card under them as it fills in.
     /// </summary>
     protected override void ApplyLayout(bool portrait)
@@ -129,7 +132,7 @@ public sealed class NewFarmScreen : GameScreen
             Move(_back1, 24, 12); Move(_back2, 24, 12); Move(_title, 80, 18); Move(_surprise, 606, 12, 130); Move(_stepMarks, 748, 26);
             Move(_s1, 0, 0, DesignWidth, DesignHeight); Move(_s2, 0, 0, DesignWidth, DesignHeight);
             Move(_card.Panel, 24, 66, 230, 330);
-            Move(_editor, 270, 66, 621, 276); Move(_hint1, 270, 354, 350); Move(_finish, 641, 352, 250);
+            Move(_editor, 270, 66, 621, 276); Move(_hint1, 270, 354, 350);
             Move(_lblName, 270, 66); Move(_boxName, 270, 87, 304, 44); Move(_lblFarm, 586, 66); Move(_boxFarm, 586, 87, 205, 44); Move(_suggestButton, 797, 87, 94);
             Move(_lblPace, 270, 145); Move(_pacePill, 270, 165, 621); Move(_paceNote, 270, 222, 621); Move(_paceLater, 270, 262, 621);
             Move(_saves, 270, 354, 330); Move(_changeLook, 611, 352, 130); Move(_begin, 751, 352, 140);
@@ -139,8 +142,8 @@ public sealed class NewFarmScreen : GameScreen
         Move(_back1, 16, 12); Move(_back2, 16, 12); Move(_title, 72, 18); Move(_stepMarks, 18, 70); Move(_surprise, 266, 60, 130);
         Move(_s1, 0, 0, 412, 915); Move(_s2, 0, 0, 412, 915);
 
-        // Step 1: the card, the editor, a reminder and Finish.
-        Move(_editor, 16, 418, 380, 400); Move(_hint1, 16, 830, 380); Move(_finish, 16, 852, 380);
+        // Step 1: the card, the editor and a reminder.
+        Move(_editor, 16, 418, 380, 400); Move(_hint1, 16, 830, 380);
 
         // Step 2: name and farm first, the card as it fills in, then the pace and the buttons.
         Move(_lblName, 16, 112); Move(_boxName, 16, 134, 380, 44);

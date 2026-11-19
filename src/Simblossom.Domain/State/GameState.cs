@@ -26,7 +26,16 @@ public sealed record FarmerLook(
     string Legs = "olive",
     string Shoes = "boots",
     string? Hat = null,
-    string? Item = null);
+    string? Item = null,
+    int TopColor = -1,
+    int LegsColor = -1,
+    int ShoesColor = -1,
+    int HatColor = -1,
+    int ItemColor = -1)
+{
+    /// <summary>How many colour swatches a piece of clothing or a held item can be recoloured with (0 to 9). A colour of -1 is the colour the art was drawn in.</summary>
+    public const int ColourCount = 10;
+}
 
 public sealed class PlayerState
 {

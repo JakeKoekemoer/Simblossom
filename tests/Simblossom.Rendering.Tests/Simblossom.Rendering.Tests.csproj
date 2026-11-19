@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Simblossom.Rendering\Simblossom.Rendering.csproj" />
     <ProjectReference Include="..\..\src\Simblossom.Contracts\Simblossom.Contracts.csproj" />
+    <ProjectReference Include="..\..\src\Simblossom.Domain\Simblossom.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -65,6 +65,25 @@ public class ChangeLookTests
     }
 
     [Fact]
+    public void ANewLook_HasTheOriginalColourOnEveryPiece()
+    {
+        var look = new FarmerLook();
+
+        Assert.Equal((-1, -1, -1, -1, -1), (look.TopColor, look.LegsColor, look.ShoesColor, look.HatColor, look.ItemColor));
+    }
+
+    [Fact]
+    public void ThePieceColours_AreSet_AndClampedToTheSwatches()
+    {
+        var farm = new Farm();
+
+        Assert.True(farm.Do(new ChangeLook(new LookChoice(1, "woman", "short", 0, "oat", "olive", "boots", "flat", "can", TopColor: 3, LegsColor: 99, ShoesColor: -7, HatColor: 0, ItemColor: 5))).Ok);
+
+        var look = farm.State.Player.Look;
+        Assert.Equal((3, FarmerLook.ColourCount - 1, -1, 0, 5), (look.TopColor, look.LegsColor, look.ShoesColor, look.HatColor, look.ItemColor));
+    }
+
+    [Fact]
     public void OutOfRangeChoices_AreClamped_AndAnUnknownFarmerIsRefused()
     {
         var farm = new Farm();

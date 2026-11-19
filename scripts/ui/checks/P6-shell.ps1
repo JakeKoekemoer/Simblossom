@@ -52,7 +52,7 @@ Check 'new farm: < goes back to step 1 with choices kept' ((Get-Map).Controls.Co
 [void](Tap-Id 'newfarm.next' 800)
 [void](Tap-Id 'newfarm.begin' 3000)
 Check 'new farm: Begin opens the practice farm first' (((Get-Map).Controls.ContainsKey('tutorial.card')) -and ((Label-Of 'farm.hud.task') -like 'Practice*')) (Label-Of 'farm.hud.task')
-[void](Tap-Id 'tutorial.skip' 3000)
+Skip-Tutorial 3000
 Check 'new farm: finishing the practice opens the storybook' (Screen-Is 'intro')
 [void](Tap-Id 'intro.skip' 2500)
 [void](Tap-Id 'scene.next' 1200)

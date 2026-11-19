@@ -102,7 +102,8 @@ public sealed record UpgradeFence(string FieldId) : ICommand;
 
 // Farmer
 /// <summary>The wardrobe's choices. Face is "woman", "man" or "nb"; pronouns follow it unless given.</summary>
-public sealed record LookChoice(int Skin, string Face, string HairStyle, int HairColor, string Top, string Legs, string Shoes, string? Hat, string? Item = null);
+public sealed record LookChoice(int Skin, string Face, string HairStyle, int HairColor, string Top, string Legs, string Shoes, string? Hat, string? Item = null,
+    int TopColor = -1, int LegsColor = -1, int ShoesColor = -1, int HatColor = -1, int ItemColor = -1);
 public sealed record ChangeLook(LookChoice Look, string? Pronouns = null) : ICommand;
 
 // Day

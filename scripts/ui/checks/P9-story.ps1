@@ -26,7 +26,7 @@ Send-Debug 'deleteslots' 1500
 [void](Tap-Id 'title.slot1.new' 1200)
 [void](Tap-Id 'newfarm.next' 900)
 [void](Tap-Id 'newfarm.begin' 2500)
-[void](Tap-Id 'tutorial.skip' 2500)   # the practice farm comes first; skipping it goes on to the storybook
+Skip-Tutorial 2500   # the practice farm comes first; skipping it goes on to the storybook
 Check 'intro: Begin opens the storybook' (Screen-Is 'intro')
 Check 'intro: page one has its heading' ((Label-Of 'intro.heading') -eq 'Every weekday, the same') (Label-Of 'intro.heading')
 Shot 'P9-01-intro-1'
