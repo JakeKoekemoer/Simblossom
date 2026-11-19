@@ -8,7 +8,7 @@ public sealed partial class GameSession
 {
     private TutorialStepInfo? Info(TutorialStepDef? step) => step is null
         ? null
-        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position, step.Button);
+        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position, step.Button, step.Screen);
 
     /// <summary>The step to show now, or null when the walkthrough is not running (finished, skipped, or a farm that never had it).</summary>
     public TutorialStepInfo? TutorialStep => Info(TutorialService.Current(Content.Tutorial.Steps, State.Flags));
@@ -21,17 +21,19 @@ public sealed partial class GameSession
     /// <summary>The screen reports that the player did something. Returns true when that moved the walkthrough on.</summary>
     public bool Signal(string kind)
     {
+        int from = TutorialService.Number(State.Flags);
         if (!TutorialService.Signal(Content.Tutorial.Steps, State.Flags, kind)) return false;
-        AfterTutorialMove();
+        AfterTutorialMove(from);
         return true;
     }
 
     /// <summary>Puts the walkthrough on a given step (1-based; 0 ends it). For set-up in the Debug build and for tests.</summary>
     public void TutorialJumpTo(int number)
     {
+        int from = TutorialService.Number(State.Flags);
         if (number <= 0) State.Flags.Remove(TutorialService.StepFlag);
         else State.Flags[TutorialService.StepFlag] = Math.Min(number, Content.Tutorial.Steps.Count);
-        AfterTutorialMove();
+        AfterTutorialMove(from, give: number > 0 && number > from);
     }
 
     private CommandResult DoTutorialSignal(string kind)
@@ -49,7 +51,7 @@ public sealed partial class GameSession
     private CommandResult DoTutorialSkip()
     {
         TutorialService.Skip(State.Flags);
-        AfterTutorialMove();
+        AfterTutorialMove(0, give: false);
         return CommandResult.Done;
     }
 
@@ -57,16 +59,27 @@ public sealed partial class GameSession
     {
         if (Content.Tutorial.Steps.Count == 0) return CommandResult.Refused("There is no walkthrough to play.");
         TutorialService.Start(State.Flags);
-        AfterTutorialMove();
+        AfterTutorialMove(0);
         return CommandResult.Done;
     }
 
-    private void AfterTutorialMove()
+    /// <summary>The walkthrough moved from step <paramref name="from"/> (0 = not running): hand over what the steps entered or passed give, and tidy up when it ended.</summary>
+    private void AfterTutorialMove(int from, bool give = true)
     {
         if (!TutorialActive)
         {
             // What the walkthrough taught need not be taught again by a tip card.
             foreach (string tip in Content.Tutorial.CompletesTips) State.Flags[TipService.FlagFor(tip)] = 1;
+        }
+        if (give)
+        {
+            int to = TutorialActive ? TutorialService.Number(State.Flags) : Content.Tutorial.Steps.Count;
+            if (TutorialGrants.Apply(State, Content, Content.Tutorial.Steps, from, to) is { } note)
+            {
+                Raise(new CoinsChanged(State.Wallet.Coins));
+                Raise(new StaminaChanged(State.Player.Stamina.Current, State.Player.Stamina.Max));
+                Raise(new ToastEvent(note));
+            }
         }
         Touch();
         Raise(new TutorialChanged(TutorialStep));
@@ -80,11 +93,25 @@ public sealed partial class GameSession
         {
             Arrived a when a.Target.Kind == TargetId.Building && a.Target.Key == "cottage" => "arrived.building.cottage",
             Arrived a when a.Target.Kind == TargetId.Plot => "arrived.plot",
+            Arrived a when a.Target.Kind == TargetId.Decor => "arrived.decor",
+            Arrived a when a.Target.Kind == TargetId.Pond => "arrived.pond",
             PlotCleared => "plot.cleared",
             Planted => "planted",
             Watered => "watered",
             Harvested => "harvested",
             DayEnded => "slept",
+            SatDown => "sat",
+            StoodUp => "stood",
+            StaminaChanged c when State.Player.Sitting && c.Current >= c.Max => "rested",
+            DecorationPlaced => "decor.placed",
+            Sold => "sold",
+            Bought => "bought",
+            BuildingBooked => "upgrade.booked",
+            CastStarted => "cast",
+            FishCaught => "caught",
+            FishKept => "fish.kept",
+            StallStocked { IsFish: true } => "stall.fish",
+            MarketOpened => "market.opened",
             ToolSelected { Tool: Tool.Hoe } => "tool.hoe",
             ToolSelected { Tool: Tool.Seeds } => "tool.seeds",
             ToolSelected { Tool: Tool.WateringCan } => "tool.can",

@@ -178,6 +178,7 @@ public sealed partial class GameSession
         if (existing >= 0) State.StallStacks[existing] = State.StallStacks[existing] with { Quantity = State.StallStacks[existing].Quantity + quantity };
         else State.StallStacks.Add(new StallStack(itemId, quality, quantity));
         RequestAutosave("stall");
+        Raise(new StallStocked(IsFish: false));
         return CommandResult.Done;
     }
 

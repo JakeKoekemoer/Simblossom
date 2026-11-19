@@ -100,6 +100,12 @@ public sealed record UpgradeBuilding(string BuildingId) : ICommand;
 
 public sealed record BuildingFinished(string BuildingId, string Name, int Level) : IGameEvent;
 
+/// <summary>An upgrade was paid for and the work has begun; it finishes in the night (<see cref="Level"/> is the level it will reach).</summary>
+public sealed record BuildingBooked(string BuildingId, int Level) : IGameEvent;
+
+/// <summary>Something was put out on the market stall: a fish (<see cref="IsFish"/>) or a stack of produce.</summary>
+public sealed record StallStocked(bool IsFish) : IGameEvent;
+
 public sealed record MaterialNeed(string ItemId, string Name, int Need, int Have);
 
 /// <summary>One row of the Buildings &amp; upgrades screen.</summary>

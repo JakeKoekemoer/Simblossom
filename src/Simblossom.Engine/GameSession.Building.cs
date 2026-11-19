@@ -9,10 +9,12 @@ public sealed partial class GameSession
 {
     private CommandResult DoUpgrade(string buildingId)
     {
+        int before = State.Level(buildingId);
         var result = ConstructionService.Book(State, Content, buildingId, Chapter);
         if (!result.Ok) return From(result);
 
         Raise(new CoinsChanged(State.Wallet.Coins));
+        Raise(new BuildingBooked(buildingId, before + 1));
         RequestAutosave("upgrade");
         return From(result);
     }

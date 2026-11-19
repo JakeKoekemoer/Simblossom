@@ -15,9 +15,10 @@ public sealed record TutorialSignal(string Kind) : ICommand;
 /// <summary>
 /// The walkthrough step to show now. <see cref="Wait"/> is what it waits for ("next" for an information step with a Next
 /// button), <see cref="Focus"/> what to point at, <see cref="Camera"/> where the camera flies to, <see cref="Position"/> where the
-/// message sits (centre, top or bottom).
+/// message sits (centre, top or bottom), and <see cref="Screen"/> the screen or panel it belongs to (the message gives way to a
+/// small pill on any other).
 /// </summary>
-public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null)
+public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null, string Screen = "farm")
 {
     public bool IsInfo => Wait == "next";
 

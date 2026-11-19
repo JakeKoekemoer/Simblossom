@@ -194,6 +194,7 @@ public sealed partial class GameSession
         fish.Place = FishPlace.Stall;
         FishInventory.Recount(State.Inventory);
         RequestAutosave("stall");
+        Raise(new StallStocked(IsFish: true));
         return CommandResult.Done;
     }
 
