@@ -2881,6 +2881,134 @@
    "present": true,
    "sha256": "0c48d0b095758752425696e29fa2f874bf498b8e305a5b1f7e2d613c686a1374",
    "source": "SB-34 plank bench: the bench art without its backrest"
+  },
+  {
+   "key": "farmer/top_vest",
+   "file": "assets/farmer/top_vest.svg",
+   "blob": "f8e8ed683efaf921ccdc3a75609b1d39",
+   "present": true,
+   "sha256": "26edb50d8c50017c69adb6ff7f5b48607df386523eff4b424d7796f2cd3837df",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/top_polo",
+   "file": "assets/farmer/top_polo.svg",
+   "blob": "8f74c5d64f277e7de99dea1d6086b893",
+   "present": true,
+   "sha256": "614b52cc7e4dd3d52ec076177bb20e0f6c39370cc225e97a49aac1e9dbb48ae2",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/top_dots",
+   "file": "assets/farmer/top_dots.svg",
+   "blob": "d09635044368b4d76e00d278d7eaa620",
+   "present": true,
+   "sha256": "1e181a5a1e7f5771ed7f86e1cbf816ee3cc7bb26acce479f4cb762cbb853f8b6",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/top_bib",
+   "file": "assets/farmer/top_bib.svg",
+   "blob": "a89cceaf8b872f39201afc1f22e99929",
+   "present": true,
+   "sha256": "d434e33b0dac38c2644f3ea1ca4d529cd930ef0d8d76c837c368b4da397c3c95",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/legs_cargo",
+   "file": "assets/farmer/legs_cargo.svg",
+   "blob": "3aaa210b98750e2e10e6f73bdf6e6226",
+   "present": true,
+   "sha256": "15301b147a2508a04b9ca6a9e06fe065bc7f692421014aefad817baa363936e9",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/legs_rolled",
+   "file": "assets/farmer/legs_rolled.svg",
+   "blob": "9ab6df31b31e37e0b6b38df3c64cad8a",
+   "present": true,
+   "sha256": "26f8734cf88961e41016e146b3f3c64f706a8bcbcfeae0027ac1ce7b5b0c6ff9",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/legs_wide",
+   "file": "assets/farmer/legs_wide.svg",
+   "blob": "736caceb3e8374140a7fa232b6e97e37",
+   "present": true,
+   "sha256": "398b9e9844ec70853def8da218c7b253b72e5c3c1dae97323ec416ca6ece128f",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/shoes_sandals",
+   "file": "assets/farmer/shoes_sandals.svg",
+   "blob": "30401657a88c0cd26fdeb560c95ea225",
+   "present": true,
+   "sha256": "f097f4f677a330580ca072e8a782eb3b83ab7dc384e06453f0ba3765f467cf60",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/shoes_trainers",
+   "file": "assets/farmer/shoes_trainers.svg",
+   "blob": "92a4edc3f6ec832d4657615a94606705",
+   "present": true,
+   "sha256": "9bc08b253d5bffb35bf79c0abc031aac32ed9ed2d377095f2e8496b1d77176fb",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/hat_beret",
+   "file": "assets/farmer/hat_beret.svg",
+   "blob": "4b843d6f1660ea860104f1a69c2ad74e",
+   "present": true,
+   "sha256": "4eaf0e182eddfc5aca4e6b703961efabd00953d49d5ab68a87f13ead86cd6027",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/hat_bucket",
+   "file": "assets/farmer/hat_bucket.svg",
+   "blob": "b3c9b038cb4daa7a7e02d7f27f139de0",
+   "present": true,
+   "sha256": "29e9d477861d3b3644944819d56e1d390d1adb53d1c50eac3b1a575f857fd485",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/hat_flowers",
+   "file": "assets/farmer/hat_flowers.svg",
+   "blob": "8c2e77779e570278ec3e72c6aa299d70",
+   "present": true,
+   "sha256": "e5248f2a0e3a2ee9252a2e77bcf9826da7926502482344a25cab9bdea3c2ced0",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/item_flowers",
+   "file": "assets/farmer/item_flowers.svg",
+   "blob": "fc12d2153c716098764f9e79a230d741",
+   "present": true,
+   "sha256": "01ef7dc15ce2ac914ec495a844344d66830b25df3fb4f7070b0c485d5d1ee636",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/item_lantern",
+   "file": "assets/farmer/item_lantern.svg",
+   "blob": "71c00c006ab7f9fb9e5af5c59d309884",
+   "present": true,
+   "sha256": "8e86e4d2dcd2061f71b92edc02a8507b0a4ae0b355d226ef3ed2450276fea8f0",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/item_trowel",
+   "file": "assets/farmer/item_trowel.svg",
+   "blob": "577f57177ca6e8d45b7a6f6ff62874e3",
+   "present": true,
+   "sha256": "c1b2d97a38471a546475d6684a4a7299c8a10f0a3556750db8f7be9b12679a52",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/item_seeds",
+   "file": "assets/farmer/item_seeds.svg",
+   "blob": "4ede40195531e1d7849a5fe120e3c3e7",
+   "present": true,
+   "sha256": "32ed83958eb34b8b7a9685f3b815089bf9ebca969d9459273a2a58e94c44657c",
+   "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
   }
  ]
 }

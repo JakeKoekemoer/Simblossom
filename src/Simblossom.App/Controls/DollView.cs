@@ -11,11 +11,25 @@ public static class DollLayers
     public static readonly string[] SkinNames = ["Fair", "Peach", "Tan", "Brown", "Deep"];
     public static readonly (string Id, string Name)[] HairStyles = [("short", "Short"), ("long", "Long"), ("pony", "Ponytail"), ("bun", "Bun"), ("curly", "Curly"), ("crop", "Cropped")];
     public static readonly (string Name, string Hex)[] HairColours = [("Chestnut", "#A0623C"), ("Black", "#3B2C22"), ("Blonde", "#E2B85C"), ("Ginger", "#C8653A"), ("Grey", "#B9B2A8")];
-    public static readonly (string Id, string Name)[] Tops = [("oat", "Oatmeal knit"), ("berry", "Berry jumper"), ("sage", "Sage cardigan"), ("stripe", "Striped top"), ("plaid", "Plaid shirt"), ("honey", "Honey hoodie")];
-    public static readonly (string Id, string Name)[] Bottoms = [("olive", "Olive trousers"), ("denim", "Denim jeans"), ("cord", "Brown cords"), ("charcoal", "Charcoal"), ("skirt", "Floral skirt")];
-    public static readonly (string Id, string Name)[] Shoes = [("boots", "Leather boots"), ("wellies", "Wellies"), ("canvas", "Canvas shoes"), ("clogs", "Wooden clogs")];
-    public static readonly (string? Id, string Name)[] Hats = [(null, "No hat"), ("knit", "Knit beanie"), ("straw", "Straw hat"), ("cap", "Cap"), ("flat", "Flat cap")];
-    public static readonly (string? Id, string Name)[] Items = [(null, "Empty hands"), ("can", "Watering can"), ("hoe", "Hoe"), ("basket", "Basket"), ("pot", "Flower pot"), ("crate", "Crate")];
+    public static readonly (string Id, string Name)[] Tops =
+    [
+        ("oat", "Oatmeal knit"), ("berry", "Berry jumper"), ("sage", "Sage cardigan"), ("stripe", "Striped top"), ("plaid", "Plaid shirt"), ("honey", "Honey hoodie"),
+        ("vest", "Quilted vest"), ("polo", "Polo shirt"), ("dots", "Spotty jumper"), ("bib", "Dungaree top"),
+    ];
+    public static readonly (string Id, string Name)[] Bottoms =
+    [
+        ("olive", "Olive trousers"), ("denim", "Denim jeans"), ("cord", "Brown cords"), ("charcoal", "Charcoal"), ("skirt", "Floral skirt"),
+        ("cargo", "Cargo trousers"), ("rolled", "Rolled jeans"), ("wide", "Wide trousers"),
+    ];
+    public static readonly (string Id, string Name)[] Shoes =
+    [("boots", "Leather boots"), ("wellies", "Wellies"), ("canvas", "Canvas shoes"), ("clogs", "Wooden clogs"), ("sandals", "Sandals"), ("trainers", "Trainers")];
+    public static readonly (string? Id, string Name)[] Hats =
+    [(null, "No hat"), ("knit", "Knit beanie"), ("straw", "Straw hat"), ("cap", "Cap"), ("flat", "Flat cap"), ("beret", "Beret"), ("bucket", "Bucket hat"), ("flowers", "Flower crown")];
+    public static readonly (string? Id, string Name)[] Items =
+    [
+        (null, "Empty hands"), ("can", "Watering can"), ("hoe", "Hoe"), ("basket", "Basket"), ("pot", "Flower pot"), ("crate", "Crate"),
+        ("rod", "Fishing rod"), ("flowers", "Flower bunch"), ("lantern", "Lantern"), ("trowel", "Trowel"), ("seeds", "Seed bag"),
+    ];
 
     /// <summary>The farmer's head: skin and face (the base of the Hair and Hat thumbnails).</summary>
     public static IEnumerable<string> Head(FarmerLook look)

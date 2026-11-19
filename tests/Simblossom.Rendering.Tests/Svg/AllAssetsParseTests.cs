@@ -8,8 +8,8 @@ public class AllAssetsParseTests
     [Fact]
     public void TheAssetFolder_HasTheExpectedNumberOfSvgs()
     {
-        // 342 design SVGs + the derived base map (Appendix E1) + 10 creator icons + 6 clutter props (SB-18) + 6 decoration props (SB-19) + 4 props lifted out of the base map (P15.6).
-        Assert.Equal(388, RepoPaths.AllSvgFiles().Count());
+        // 342 design SVGs + the derived base map (Appendix E1) + 10 creator icons + 6 clutter props (SB-18) + 6 decoration props (SB-19) + 4 props lifted out of the base map (P15.6) + 16 authored farmer pieces (Phase 17).
+        Assert.Equal(404, RepoPaths.AllSvgFiles().Count());
     }
 
     [Fact]

@@ -29,22 +29,34 @@ public static class FarmerColours
         ["farmer/top_stripe"] = Rule("#4c5e86"),
         ["farmer/top_plaid"] = Rule("#854937", "#9d5641", "#b9654c"),
         ["farmer/top_honey"] = Rule("#d9a743", "#bf933b", "#a37d32"),
+        ["farmer/top_vest"] = Rule("#6f93a3", "#58798a"),
+        ["farmer/top_polo"] = Rule("#d98b6b", "#b96f52"),
+        ["farmer/top_dots"] = Rule("#c98f5a", "#a8743f"),
+        ["farmer/top_bib"] = Rule("#5f7ea8", "#46628a"),
         // Bottoms
         ["farmer/legs_olive"] = Rule("#6f7f5c"),
         ["farmer/legs_denim"] = Rule("#5f6f8a", "#97a1b3"),
         ["farmer/legs_cord"] = Rule("#684b36", "#8a6448"),
         ["farmer/legs_charcoal"] = Rule("#4f4c4a"),
         ["farmer/legs_skirt"] = Rule("#e8a9a0"),
+        ["farmer/legs_cargo"] = Rule("#8c8a5a", "#6f6d44"),
+        ["farmer/legs_rolled"] = Rule("#6c86a8", "#a9bad2"),
+        ["farmer/legs_wide"] = Rule("#b8896b", "#9a6f52"),
         // Shoes
-        ["farmer/shoes_boots"] = Rule("#755744"),
+        ["farmer/shoes_boots"] = Rule("#5a4334", "#755744"),
         ["farmer/shoes_wellies"] = Rule("#4f6b56", "#374b3c"),
         ["farmer/shoes_canvas"] = Rule("#f3ead6"),
         ["farmer/shoes_clogs"] = Rule("#d9b25e", "#b2924d"),
+        ["farmer/shoes_sandals"] = Rule("#b9654c", "#98533e"),
+        ["farmer/shoes_trainers"] = Rule("#dfe6ee", "#aab4c2"),
         // Hats
         ["farmer/hat_knit"] = Rule("#b9654c", "#98533e"),
         ["farmer/hat_straw"] = Rule("#e3c98a"),
         ["farmer/hat_cap"] = Rule("#5f7b66", "#4e6554"),
         ["farmer/hat_flat"] = Rule("#7e5f44", "#654c36"),
+        ["farmer/hat_beret"] = Rule("#9a3f4f", "#7a2f3e"),
+        ["farmer/hat_bucket"] = Rule("#8fa8b8", "#6f8898"),
+        ["farmer/hat_flowers"] = Rule("#6f9a62"),
         // Held items
         ["farmer/item_can"] = Rule("#6e9a94"),
         ["farmer/item_hoe"] = Rule("#a7adb0"),
@@ -52,6 +64,10 @@ public static class FarmerColours
         ["farmer/item_pot"] = Rule("#b8735a"),
         ["farmer/item_crate"] = Rule("#a9805c", "#73573f"),
         ["farmer/item_rod"] = Rule("#a9814f"),
+        ["farmer/item_flowers"] = Rule("#e3c98a", "#c4a864"),
+        ["farmer/item_lantern"] = Rule("#5f6772", "#474e58"),
+        ["farmer/item_trowel"] = Rule("#a7adb0", "#8a9094"),
+        ["farmer/item_seeds"] = Rule("#e0c9a0", "#c4aa7a"),
     };
 
     private static readonly Dictionary<(string, int), IReadOnlyDictionary<SvgColor, SvgColor>> Swaps = [];

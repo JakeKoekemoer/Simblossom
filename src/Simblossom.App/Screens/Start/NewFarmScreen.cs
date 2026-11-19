@@ -143,7 +143,7 @@ public sealed class NewFarmScreen : GameScreen
         Move(_s1, 0, 0, 412, 915); Move(_s2, 0, 0, 412, 915);
 
         // Step 1: the card, the editor and a reminder.
-        Move(_editor, 16, 418, 380, 400); Move(_hint1, 16, 830, 380);
+        Move(_editor, 16, 412, 380, 466); Move(_hint1, 16, 884, 380);
 
         // Step 2: name and farm first, the card as it fills in, then the pace and the buttons.
         Move(_lblName, 16, 112); Move(_boxName, 16, 134, 380, 44);

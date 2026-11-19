@@ -7,7 +7,7 @@ namespace Simblossom.App.Controls;
 /// <summary>
 /// The farmer editor shared by New farm (step 1) and the Wardrobe, as in the character creator design of 12 Nov
 /// (design/updates/2026-11-12): icon tabs (Skin · Hair · Top · Bottoms · Shoes · Hat · Item), hair colour swatches on the Hair tab,
-/// six option tiles that each show just that piece on the farmer, and a bottom bar with the previous and next category either side
+/// option tiles in a row that scrolls sideways (two rows when upright), each showing just that piece on the farmer, and a bottom bar with the previous and next category either side
 /// of Woman / Man / Non-binary. Every outfit and hairstyle is open to everyone. It only edits a look value; the screen decides
 /// what to do with it. On the last category the forward button becomes the Finish button (<see cref="FinishLabel"/>) and raises
 /// <see cref="Finished"/>. Surprise me lives in the screen's top bar and calls <see cref="Surprise"/>.
@@ -27,6 +27,10 @@ public sealed class LookEditor : Grid
     private readonly Grid _tabRow = new() { ColumnSpacing = 4 };
     private readonly HorizontalStackLayout _swatches = new() { Spacing = 8, HeightRequest = 38 };
     private readonly Grid _tiles = new() { ColumnSpacing = 8, RowSpacing = 8 };
+    private readonly ScrollView _tilesScroll;
+    private int _tileRows = 1, _selectedColumn;
+    private bool _scrollToSelected = true;
+    private const double TileWidth = 100, PortraitTileWidth = 108;
     private readonly Grid _bar = new() { ColumnSpacing = 12, HorizontalOptions = LayoutOptions.Center };
     private readonly Segmented _farmers;
     private int _tab;
@@ -45,7 +49,6 @@ public sealed class LookEditor : Grid
         RowDefinitions.Insert(3, new RowDefinition(GridLength.Star));
 
         for (int i = 0; i < Tabs.Length; i++) _tabRow.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-        SetTileColumns(6);
 
         _farmers = new Segmented($"{idPrefix}.farmers",
             Farmers.Select(f => new Segmented.Choice($"{idPrefix}.farmer.{f.Face}", null, $"ui/icons/creator_gender_{f.Face}", f.Name)).ToList(),
@@ -57,7 +60,9 @@ public sealed class LookEditor : Grid
 
         this.Add(_tabRow, 0, 0);
         this.Add(_swatches, 0, 1);
-        this.Add(_tiles, 0, 2);
+        // More options than fit across: the tiles scroll sideways, and the chosen one is brought into view when a tab opens.
+        _tilesScroll = new ScrollView { Orientation = ScrollOrientation.Horizontal, HorizontalScrollBarVisibility = ScrollBarVisibility.Never, Content = _tiles };
+        this.Add(_tilesScroll, 0, 2);
         this.Add(_bar, 0, 4);
         Refresh();
     }
@@ -81,18 +86,20 @@ public sealed class LookEditor : Grid
     {
         if (_portrait == portrait) return;
         _portrait = portrait;
-        SetTileColumns(portrait ? 3 : 6);
         _swatches.Spacing = portrait ? 4 : 8;
         _bar.HorizontalOptions = portrait ? LayoutOptions.Fill : LayoutOptions.Center;
         Refresh();
     }
 
-    private void SetTileColumns(int columns)
+    /// <summary>Lays <paramref name="count"/> tiles out: one row across the editor, or two rows when held upright, filled column by column so scrolling sideways shows the next ones.</summary>
+    private void SetTileLayout(int count)
     {
+        _tileRows = _portrait ? 2 : 1;
+        int columns = Math.Max(1, (count + _tileRows - 1) / _tileRows);
         _tiles.ColumnDefinitions.Clear();
         _tiles.RowDefinitions.Clear();
-        for (int i = 0; i < columns; i++) _tiles.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-        for (int i = 0; i < 6 / columns; i++) _tiles.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        for (int i = 0; i < columns; i++) _tiles.ColumnDefinitions.Add(new ColumnDefinition(_portrait ? PortraitTileWidth : TileWidth));
+        for (int i = 0; i < _tileRows; i++) _tiles.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
     }
 
     public event Action<FarmerLook>? Changed;
@@ -103,6 +110,7 @@ public sealed class LookEditor : Grid
         set
         {
             _look = value;
+            _scrollToSelected = true;
             Refresh();
         }
     }
@@ -155,6 +163,7 @@ public sealed class LookEditor : Grid
     private void GoToTab(int index)
     {
         _tab = index;
+        _scrollToSelected = true;
         Refresh();
     }
 
@@ -217,6 +226,7 @@ public sealed class LookEditor : Grid
             AddPieceSwatches(tab);
             return;
         }
+        _swatches.Spacing = _portrait ? 4 : 8;
 
         var caption = Ui.Text("Hair colour", 13, Fonts.NunitoExtraBold);
         caption.WidthRequest = _portrait ? 66 : 72;
@@ -297,14 +307,15 @@ public sealed class LookEditor : Grid
     private void AddPieceSwatches(string tab)
     {
         int current = PieceColour(tab);
-        var caption = Ui.Text(current < 0 ? "Original" : FarmerColours.Palette[current].Name, 12, Fonts.NunitoExtraBold);
-        caption.WidthRequest = _portrait ? 56 : 72;
+        _swatches.Spacing = _portrait ? 1 : 8; // eleven discs and a name have to fit the 380 of an upright phone
+        var caption = Ui.Text(current < 0 ? "Original" : FarmerColours.Palette[current].Name, _portrait ? 11 : 12, Fonts.NunitoExtraBold);
+        caption.WidthRequest = _portrait ? 50 : 72;
         caption.VerticalOptions = LayoutOptions.Center;
         caption.LineBreakMode = LineBreakMode.NoWrap;
         caption.AutomationId = $"{_idPrefix}.colour.name";
         _swatches.Children.Add(caption);
 
-        double size = _portrait ? 24 : 32, halo = size + (_portrait ? 4 : 6);
+        double size = _portrait ? 24 : 32, halo = size + 4;
         for (int i = -1; i < FarmerColours.Count; i++)
         {
             int swatch = i;
@@ -349,6 +360,17 @@ public sealed class LookEditor : Grid
     private void RefreshTiles()
     {
         _tiles.Children.Clear();
+        SetTileLayout(Tabs[_tab].Name switch
+        {
+            "Skin" => DollLayers.SkinNames.Length,
+            "Hair" => DollLayers.HairStyles.Length,
+            "Top" => DollLayers.Tops.Length,
+            "Bottoms" => DollLayers.Bottoms.Length,
+            "Shoes" => DollLayers.Shoes.Length,
+            "Hat" => DollLayers.Hats.Length,
+            _ => DollLayers.Items.Length,
+        });
+        _selectedColumn = 0;
         var head = DollLayers.Head(_look).ToArray();
         int column = 0;
         void Tile(string id, string name, IEnumerable<string> pieces, float fx, float fy, float zoom, FarmerLook change, bool selected) =>
@@ -380,11 +402,15 @@ public sealed class LookEditor : Grid
             default:
                 foreach (var (id, name) in DollLayers.Items)
                 {
-                    float fx = id == "hoe" ? 78 : id == "crate" ? 72 : 76, fy = id == "hoe" ? 70 : 90, zoom = id == "hoe" ? 0.8f : id == "crate" ? 1.15f : 1.35f;
+                    // The tall things (hoe, rod, trowel) are shown further back so the whole of them is in the window.
+                    bool tall = id is "hoe" or "rod";
+                    float fx = id == "hoe" ? 78 : id == "rod" ? 90 : id == "crate" ? 72 : 76, fy = id == "hoe" ? 70 : id == "rod" ? 58 : id == "trowel" ? 78 : 90;
+                    float zoom = tall ? 0.8f : id == "crate" ? 1.15f : id == "trowel" ? 1.1f : 1.35f;
                     Tile($"item.{id ?? "none"}", name, id is null ? [] : [FarmerColours.Key($"farmer/item_{id}", _look.ItemColor)], fx, fy, zoom, _look with { Item = id }, _look.Item == id);
                 }
                 break;
         }
+        ScrollToSelected();
     }
 
     /// <summary>An option tile: a zoomed picture of just that piece on the farmer, with its name underneath.</summary>
@@ -424,8 +450,21 @@ public sealed class LookEditor : Grid
 
         // The chosen tile has a pale gold ring round it as well as the dark edge.
         var ring = new Border { BackgroundColor = selected ? Color.FromArgb("#F6E3AE") : Colors.Transparent, StrokeThickness = 0, StrokeShape = new RoundRectangle { CornerRadius = 19 }, Padding = new Thickness(3), Content = tile };
-        int columns = _tiles.ColumnDefinitions.Count;
-        _tiles.Add(ring, column % columns, column / columns);
+        if (selected) _selectedColumn = column / _tileRows;
+        _tiles.Add(ring, column / _tileRows, column % _tileRows);
+    }
+
+    /// <summary>When a tab opens, brings the chosen tile into view (it may be one of the later ones now that the row scrolls).</summary>
+    private void ScrollToSelected()
+    {
+        if (!_scrollToSelected) return;
+        _scrollToSelected = false;
+        // Only as far as needed: a chosen tile that is already in view leaves the row where it is (at the first tile).
+        double width = _portrait ? PortraitTileWidth : TileWidth;
+        double viewport = _tilesScroll.Width;
+        double right = _selectedColumn * (width + _tiles.ColumnSpacing) + width;
+        double x = viewport > 0 && right > viewport ? right - viewport + 12 : 0;
+        Dispatcher.Dispatch(async () => await _tilesScroll.ScrollToAsync(x, 0, false));
     }
 
     // ---- the bottom bar ----
