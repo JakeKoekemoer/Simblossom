@@ -57,17 +57,20 @@ $after = Width-Of 'farm.hud.date'
 Check 'large text: the date pill grows when Large text is on' ($after -gt $before) "$before -> $after"
 Shot 'P12-05-large-text'
 Send-Debug 'screen settings' 1500
-Check 'large text: the settings screen still shows every row' ((Has 'settings.music') -and (Has 'settings.largetext'))
+Check 'large text: the Sound tab still shows its rows' ((Has 'settings.music') -and (Has 'settings.tab.help'))
+[void](Tap-Id 'settings.tab.display' 600)
+Check 'large text: the Display tab still shows Large text' (Has 'settings.largetext')
 Shot 'P12-06-settings-large'
 Send-Debug 'setting largetext off' 2500
 Send-Debug 'screen farm' 1200
 Check 'large text: turning it off restores the size' ((Width-Of 'farm.hud.date') -le ($before + 2)) "$(Width-Of 'farm.hud.date') vs $before"
 foreach ($name in 'strongoutlines', 'reducedeffects', 'haptics', 'lefthanded') {
+    $tab = if ($name -in 'haptics', 'lefthanded') { 'controls' } else { 'display' }
     Send-Debug "setting $name on" 1500
-    Send-Debug 'screen settings' 1500
+    Send-Debug "screen settings:$tab" 1500
     $on = Label-Of "settings.$name"
     Send-Debug "setting $name off" 1200
-    Send-Debug 'screen settings' 1500
+    Send-Debug "screen settings:$tab" 1500
     $off = Label-Of "settings.$name"
     Check "switches: $name goes on and off, saying so in words" ($on -eq 'On' -and $off -eq 'Off') "$on / $off"
 }

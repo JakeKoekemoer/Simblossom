@@ -2,6 +2,7 @@ using Simblossom.App.Controls;
 using Simblossom.App.Services;
 using Simblossom.App.Shell;
 using Simblossom.Contracts;
+using Simblossom.Engine;
 using Simblossom.Infrastructure.Crash;
 
 namespace Simblossom.App.Screens.System;
@@ -126,18 +127,23 @@ public sealed class QuitPanel : GameScreen
 }
 
 /// <summary>
-/// All settings in three groups; every switch takes effect straight away (Appendix D "Settings", D2).
-/// The same rows, cut down, make the title screen's quick settings panel.
+/// P15.1/P15.2: the one Settings menu, in tabs (<see cref="SettingsPresenter"/>). The Menu opens it as a full screen ("settings"); the
+/// title screen opens the very same rows in a panel ("quicksettings", which can stand upright). Every switch takes effect straight away
+/// (Appendix D "Settings", D2). Rows that need an open farm say so when none is.
 /// </summary>
 public sealed class SettingsScreen : GameScreen
 {
     private readonly bool _quick;
     private readonly VerticalStackLayout _rows = new() { Spacing = 6 };
+    private readonly HorizontalStackLayout _tabs = new() { Spacing = 4, HorizontalOptions = LayoutOptions.Center };
+    private string _tab = SettingsPresenter.DefaultTab;
 
     public SettingsScreen(ScreenHost host, bool quick) : base(quick ? "quicksettings" : "settings", host, isPanel: quick)
     {
         _quick = quick;
         var scroll = new ScrollView { Content = _rows, VerticalScrollBarVisibility = ScrollBarVisibility.Never };
+        _scroll = scroll;
+        var body = new VerticalStackLayout { Spacing = 6, Children = { _tabs, scroll } };
 
         if (quick)
         {
@@ -146,38 +152,43 @@ public sealed class SettingsScreen : GameScreen
             header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
             header.Add(Ui.Heading("Settings", 20), 0);
             header.Add(CloseButton("quicksettings.close"), 1);
-            scroll.HeightRequest = 200;
-            _scroll = scroll;
+            scroll.HeightRequest = 220;
             _quickBox = Place(Ui.Panel("quicksettings.panel", new VerticalStackLayout
             {
                 Spacing = 8,
-                Children = { header, scroll, Ui.Button("quicksettings.done", "Done", () => Host.ClosePanel(), ButtonKind.Main) },
-            }, padding: new Thickness(20, 14)), 238, 40, 440, 332);
+                Children = { header, body, Ui.Button("quicksettings.done", "Done", () => Host.ClosePanel(), ButtonKind.Main) },
+            }, padding: new Thickness(16, 12)), 150, 6, 615, 400);
         }
         else
         {
+            scroll.HeightRequest = 262;
             Place(CloseButton("settings.back", back: true), 24, 14);
             Place(Ui.Heading("Settings", 22), 76, 12);
             Place(Ui.Text("Changes apply straight away", 12, Fonts.NunitoSemiBold, Palette.MutedText), 78, 42);
-            Place(Ui.Panel("settings.panel", scroll, padding: new Thickness(18, 10)), 108, 70, 700, 326);
+            Place(Ui.Panel("settings.panel", body, padding: new Thickness(14, 8)), 88, 70, 740, 336);
         }
     }
 
     private Border? _quickBox;
     private ScrollView? _scroll;
 
-    /// <summary>Only the title's short list turns upright; the full Settings is part of the game, and the game is landscape.</summary>
+    /// <summary>Only the title's panel turns upright; the full Settings is part of the game, and the game is landscape.</summary>
     protected override bool SupportsPortrait => _quick;
 
     protected override void ApplyLayout(bool portrait)
     {
         if (_quickBox is null || _scroll is null) return;
-        _scroll.HeightRequest = portrait ? 232 : 200;
-        if (portrait) Move(_quickBox, 16, 240, 380, 364);
-        else Move(_quickBox, 238, 40, 440, 332);
+        _scroll.HeightRequest = portrait ? 400 : 220;
+        if (portrait) Move(_quickBox, 12, 150, 388, 600);
+        else Move(_quickBox, 150, 6, 615, 400);
     }
 
-    public override void OnShown(string? argument) => Refresh();
+    /// <summary>Opens on the first tab; "settings:game" (and so on) opens on that tab.</summary>
+    public override void OnShown(string? argument)
+    {
+        _tab = SettingsPresenter.Normalise(argument);
+        Refresh();
+    }
 
     /// <summary>Settings is opened from the Menu, so Back (‹ or the phone's button) puts the Menu back (Appendix D4).</summary>
     public override bool OnBack()
@@ -188,84 +199,103 @@ public sealed class SettingsScreen : GameScreen
         return true;
     }
 
-    private string Id(string name) => $"{(_quick ? "quicksettings" : "settings")}.{name}";
+    // Both entry points use settings.* ids, so every old id and every check script works from either.
+    private static string Id(string name) => $"settings.{name}";
 
     private void Refresh()
     {
         var s = Host.Settings;
-        _rows.Children.Clear();
-
-        if (!_quick) _rows.Children.Add(Group("SOUND & DISPLAY"));
-        _rows.Children.Add(Switch("music", "Music", "Quiet acoustic tunes", s.Music, v => s.Music = v));
-        if (!_quick) _rows.Children.Add(Volume("musicvolume", "Music volume", s.MusicVolume, v => s.MusicVolume = v));
-        _rows.Children.Add(Switch("sound", "Sound effects", "Birds, tools, footsteps", s.SoundEffects, v => s.SoundEffects = v));
-        if (!_quick) _rows.Children.Add(Volume("soundvolume", "Sound effects volume", s.SoundVolume, v => s.SoundVolume = v));
-        if (!_quick) // the title screen's short list stays as it was; voices only matter in dialogue
-        {
-            _rows.Children.Add(Switch("voices", "Character voices", "Neighbours murmur as they talk", s.Voices, v => s.Voices = v));
-            _rows.Children.Add(Volume("voicevolume", "Voices volume", s.VoiceVolume, v => s.VoiceVolume = v));
-        }
-        _rows.Children.Add(Switch("largetext", "Large text", "Bigger dialogue and labels", s.LargeText, v => s.LargeText = v));
-        _rows.Children.Add(Switch("reducedeffects", "Reduced effects", "Less motion and sparkle", s.ReducedEffects, v => s.ReducedEffects = v));
-        if (_quick) return;
-        _rows.Children.Add(Switch("iconlabels", "Icons instead of words", "Farm tags show only icons", s.IconLabels, v => s.IconLabels = v));
-
-        _rows.Children.Add(Group("CONTROLS"));
-        _rows.Children.Add(Switch("haptics", "Haptics", "Small buzz on harvest", s.Haptics, v => s.Haptics = v));
-        _rows.Children.Add(Switch("lefthanded", "Left-handed", "Swap the tool dock and action button", s.LeftHanded, v => s.LeftHanded = v));
-        _rows.Children.Add(Switch("strongoutlines", "Strong outlines", "Easier to spot tappable things", s.StrongOutlines, v => s.StrongOutlines = v));
-
-        _rows.Children.Add(Group("GAME & SAVE"));
         var session = Game.Session;
-        if (session is not null)
+        bool farmOpen = session is not null;
+        _tab = SettingsPresenter.Normalise(_tab);
+
+        _tabs.Children.Clear();
+        foreach (var tab in SettingsPresenter.Tabs)
         {
-            bool relaxed = session.Snapshot.Hud.Pace == PaceSetting.Relaxed;
-            _rows.Children.Add(ActionRow("pace", "Pace", relaxed ? "Relaxed · crops never wilt" : "Classic · dry crops lose freshness", "Switch", () =>
+            var captured = tab;
+            bool active = tab.Id == _tab;
+            var button = Ui.Button(Id($"tab.{tab.Id}"), tab.Title, () =>
             {
-                session.Execute(new SetPace(relaxed ? PaceSetting.Classic : PaceSetting.Relaxed));
+                _tab = captured.Id;
                 Refresh();
-                Host.Report();
-            }));
+                if (_scroll is not null) _ = _scroll.ScrollToAsync(0, 0, false);
+            }, active ? ButtonKind.Main : ButtonKind.Option, fontSize: 12);
+            button.MinimumHeightRequest = 40;
+            button.Padding = new Thickness(8, 0);
+            SemanticProperties.SetDescription(button, SettingsPresenter.TabDescription(tab, active));
+            _tabs.Children.Add(button);
         }
-        _rows.Children.Add(ActionRow("backup", "Back up my farm", "Saves a copy to your phone's files", "Back up", () => Host.Go("backup")));
-        _rows.Children.Add(ActionRow("restore", "Restore a backup", "Pick a backup file to load", "Choose", () => Host.Go("restore")));
-        _rows.Children.Add(ActionRow("crashreports", "Crash reports", Diagnostics.Store.Count == 0 ? "None, which is good news" : CrashListPresenter.Count(Diagnostics.Store.Count) + " on this phone", "View", () => Host.Go("crashreports")));
-        _rows.Children.Add(ActionRow("credits", "Credits", "Who made the game", "View", () => Host.Go("credits")));
 
-        _rows.Children.Add(Group("HELP"));
-        _rows.Children.Add(Switch("tips", "Tips", "A short card the first time you open something", s.Tips, v => s.Tips = v));
-        _rows.Children.Add(ActionRow("guide", "How to play", "Every tip in one place", "Read", () => Host.Go("guide")));
+        _rows.Children.Clear();
+        foreach (var row in SettingsPresenter.Rows(_tab))
+        {
+            View view = row.Id switch
+            {
+                "music" => Switch(row, s.Music, v => s.Music = v),
+                "musicvolume" => Volume(row, s.MusicVolume, v => s.MusicVolume = v),
+                "sound" => Switch(row, s.SoundEffects, v => s.SoundEffects = v),
+                "soundvolume" => Volume(row, s.SoundVolume, v => s.SoundVolume = v),
+                "voices" => Switch(row, s.Voices, v => s.Voices = v),
+                "voicevolume" => Volume(row, s.VoiceVolume, v => s.VoiceVolume = v),
+                "largetext" => Switch(row, s.LargeText, v => s.LargeText = v),
+                "reducedeffects" => Switch(row, s.ReducedEffects, v => s.ReducedEffects = v),
+                "iconlabels" => Switch(row, s.IconLabels, v => s.IconLabels = v),
+                "strongoutlines" => Switch(row, s.StrongOutlines, v => s.StrongOutlines = v),
+                "haptics" => Switch(row, s.Haptics, v => s.Haptics = v),
+                "lefthanded" => Switch(row, s.LeftHanded, v => s.LeftHanded = v),
+                "tips" => Switch(row, s.Tips, v => s.Tips = v),
+                "pace" => PaceRow(row, session),
+                "backup" => ActionRow(row, "Back up", () => Host.Go("backup")),
+                "restore" => ActionRow(row, "Choose", () => Host.Go("restore")),
+                "crashreports" => ActionRow(row, "View", () => Host.Go("crashreports"),
+                    Diagnostics.Store.Count == 0 ? "None, which is good news" : CrashListPresenter.Count(Diagnostics.Store.Count) + " on this phone"),
+                "credits" => ActionRow(row, "View", () => Host.Go("credits")),
+                _ => ActionRow(row, "Read", () => Host.Go("guide")),
+            };
+            _rows.Children.Add(view);
+        }
 
-        var version = Ui.Text($"Simblossom {AppInfo.Current.VersionString}", 11, Fonts.NunitoSemiBold, Palette.MutedText);
-        version.AutomationId = "settings.version";
-        version.HorizontalTextAlignment = TextAlignment.Center;
-        _rows.Children.Add(version);
+        if (_tab == SettingsPresenter.GameTab)
+        {
+            var version = Ui.Text($"Simblossom {AppInfo.Current.VersionString}", 11, Fonts.NunitoSemiBold, Palette.MutedText);
+            version.AutomationId = "settings.version";
+            version.HorizontalTextAlignment = TextAlignment.Center;
+            _rows.Children.Add(version);
+        }
     }
 
-    private static Label Group(string title)
+    private Grid PaceRow(SettingsRowDef row, GameSession? session)
     {
-        var label = Ui.Text(title, 11, Fonts.NunitoExtraBold, Palette.MutedText);
-        label.Margin = new Thickness(0, 6, 0, 0);
-        return label;
+        bool relaxed = session?.Snapshot.Hud.Pace == PaceSetting.Relaxed;
+        var grid = ActionRow(row, "Switch", () =>
+        {
+            if (session is null) return;
+            session.Execute(new SetPace(relaxed ? PaceSetting.Classic : PaceSetting.Relaxed));
+            Refresh();
+            Host.Report();
+        }, SettingsPresenter.PaceDetail(relaxed));
+        return grid;
     }
 
-    private Grid RowGrid(string title, string detail, View control)
+    private Grid RowGrid(SettingsRowDef row, string detail, View control, bool enabled = true)
     {
         var grid = new Grid { ColumnSpacing = 10, MinimumHeightRequest = 44 };
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        var name = Ui.Text(title, 13.5, Fonts.NunitoExtraBold);
-        var sub = Ui.Text(detail, 11, Fonts.NunitoSemiBold, Palette.MutedText);
+        var name = Ui.Text(row.Title, 13.5, Fonts.NunitoExtraBold);
+        var sub = Ui.Text(SettingsPresenter.Detail(row, Game.Session is not null, detail), 11, Fonts.NunitoSemiBold, Palette.MutedText);
         grid.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { name, sub } }, 0);
         control.VerticalOptions = LayoutOptions.Center;
+        control.IsEnabled = enabled;
+        if (!enabled) control.Opacity = 0.5;
         grid.Add(control, 1);
         return grid;
     }
 
     /// <summary>A switch that says On or Off in words, as well as changing colour.</summary>
-    private Grid Switch(string id, string title, string detail, bool value, Action<bool> set)
+    private Grid Switch(SettingsRowDef row, bool value, Action<bool> set)
     {
-        var button = Ui.Button(Id(id), value ? "On" : "Off", () =>
+        var button = Ui.Button(Id(row.Id), value ? "On" : "Off", () =>
         {
             set(!value);
             Refresh();
@@ -273,26 +303,27 @@ public sealed class SettingsScreen : GameScreen
         }, value ? ButtonKind.Main : ButtonKind.Option, fontSize: 13);
         button.WidthRequest = 76;
         button.MinimumHeightRequest = 38;
-        SemanticProperties.SetDescription(button, $"{title}: {(value ? "on" : "off")}");
-        return RowGrid(title, detail, button);
+        SemanticProperties.SetDescription(button, $"{row.Title}: {(value ? "on" : "off")}");
+        return RowGrid(row, row.Detail, button);
     }
 
-    private Grid ActionRow(string id, string title, string detail, string action, Action onTap)
+    private Grid ActionRow(SettingsRowDef row, string action, Action onTap, string? detail = null)
     {
-        var button = Ui.Button(Id(id), action, onTap, fontSize: 13);
+        var button = Ui.Button(Id(row.Id), action, onTap, fontSize: 13);
         button.WidthRequest = 110;
         button.MinimumHeightRequest = 38;
-        return RowGrid(title, detail, button);
+        bool enabled = !row.NeedsFarm || Game.Session is not null;
+        return RowGrid(row, detail ?? row.Detail, button, enabled);
     }
 
-    private Grid Volume(string id, string title, int value, Action<int> set)
+    private Grid Volume(SettingsRowDef row, int value, Action<int> set)
     {
         var label = Ui.Text($"{value}", 12, Fonts.NunitoBold, Palette.MutedText);
         label.WidthRequest = 30;
         label.VerticalOptions = LayoutOptions.Center;
         var slider = new Slider(0, 100, value)
         {
-            AutomationId = Id(id),
+            AutomationId = Id(row.Id),
             WidthRequest = 200,
             MinimumTrackColor = Palette.SageDeep,
             MaximumTrackColor = Palette.PageShade,
@@ -304,7 +335,7 @@ public sealed class SettingsScreen : GameScreen
             label.Text = $"{v}";
             set(v);
         };
-        return RowGrid(title, "", Row(6, slider, label));
+        return RowGrid(row, "", Row(6, slider, label));
     }
 }
 

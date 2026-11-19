@@ -33,7 +33,7 @@ Send-Debug 'newfarm 2026 1' 5000
 Check 'start: no reports yet' ((Report-Files).Count -eq 0)
 
 # 1. The empty state, reached from the Menu row.
-Send-Debug 'screen settings' 1200
+Send-Debug 'screen settings:game' 1200
 for ($i = 0; $i -lt 10; $i++) {
     $m = Get-Map
     $c = $m.Controls['settings.crashreports']

@@ -34,11 +34,11 @@ Shot 'P14-icons-02-icons'
 $first = ($icons.Keys | Sort-Object | Select-Object -First 1)
 Check 'icons: a tag can still be tapped' (Tap-Id $first 1500)
 
-Send-Debug 'screen settings' 1500
+Send-Debug 'screen settings:display' 1500
 Check 'settings: the switch is there and says On' ((Label-Of 'settings.iconlabels') -eq 'On') (Label-Of 'settings.iconlabels')
 Shot 'P14-icons-03-settings'
 Send-Debug 'setting iconlabels off' 1500
-Send-Debug 'screen settings' 1500
+Send-Debug 'screen settings:display' 1500
 Check 'settings: switching it off says Off' ((Label-Of 'settings.iconlabels') -eq 'Off') (Label-Of 'settings.iconlabels')
 Send-Debug 'screen farm' 1500
 $back = Tag-Widths

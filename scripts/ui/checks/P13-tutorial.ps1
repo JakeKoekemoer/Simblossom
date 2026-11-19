@@ -81,6 +81,7 @@ Send-Debug 'closepanels' 400
 Send-Debug 'screen settings' 1500
 Check 'settings: it has its own tip card (tips are on again)' ((Panel-Open 'tip') -and (Label-Of 'tip.title') -eq 'Settings') (Label-Of 'tip.title')
 [void](Tap-Id 'tip.gotit' 800)
+[void](Tap-Id 'settings.tab.help' 600)
 & $SbAdb shell input swipe 1200 950 1200 200 300
 Start-Sleep -Milliseconds 500
 & $SbAdb shell input swipe 1200 950 1200 200 300
