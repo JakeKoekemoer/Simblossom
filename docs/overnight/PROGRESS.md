@@ -214,6 +214,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 15.2 | One Settings menu for the title screen and the game | done | 8fdb5b4 | 1858 | the short quick list is gone; Pace is disabled with "Open a farm to use this" without a farm; P6, P12, P13, P14, P16, P18 scripts and sweep rows updated |
 | 15.3 | The cottage bench could not be tapped | done | 544a214 | 1858 | the cottage's hit box covered it; debris, clutter, bench and order box now come after the buildings (BenchReachableTests, 18 tests) |
 | 15.4 | Z-order and overlaps on the farm screen | done | 6062c90 | 1858 | first-visit hint no longer over the charm and stamina pills; charm pill 36 high; toast lowered; world tags 32 high and kept apart and out of the HUD (TagLayout, 7 tests); P14-overlap check |
+| 15.5 | Z-order of every drawable: lot buildings and fence fronts join the y-sorted list | done | see git log | 1867 | DrawOrder (9 tests); hives over the greenhouse; wall print after the cottage; P15-zorder 45/45 (30 lot photos, buildings at 3 levels, decor, fences, bench) |
 
 ## Unfinished
 _None yet._

@@ -57,13 +57,14 @@ public sealed class FarmDrawable : IDrawable
         return path;
     }
 
-    private enum SpriteKind : byte { Crop, Building, Prop, Farmer, Built }
+    private enum SpriteKind : byte { Crop, Building, Prop, Farmer, Built, Art }
 
     private struct Sprite
     {
         public float SortY, X, Y, Scale, Alpha;
         public bool Mirror;
         public string Key;
+        public PlacedArt? Art;
         public SpriteKind Kind;
     }
 
@@ -108,6 +109,11 @@ public sealed class FarmDrawable : IDrawable
 
     /// <summary>Debug builds: draw the blocked cells and the current path over the farm.</summary>
     public bool ShowNavOverlay { get; set; }
+
+    /// <summary>Debug builds: when set, the next frame writes its sorted draw list ("key@sortY;...") to <see cref="LastOrder"/> and clears this.</summary>
+    public bool RecordOrder { get; set; }
+
+    public string LastOrder { get; private set; } = "";
 
     /// <summary>Puffs, sparkles and the plop of new crops.</summary>
     public FarmEffects? Effects { get; set; }
@@ -164,7 +170,7 @@ public sealed class FarmDrawable : IDrawable
         {
             if (!Intersects(cull, lot.Box)) continue;
             if (state.Fields.ContainsKey(lot.Key)) _sprites.DrawArt(canvas, camera, lot.Farmland);
-            else if (state.Notes.TryGetValue($"lot.{lot.Key}", out string? built) && BuiltArt(lot, built) is { } art) _sprites.DrawArt(canvas, camera, art);
+            else if (state.Notes.ContainsKey($"lot.{lot.Key}") && BuiltArt(lot, state.Notes[$"lot.{lot.Key}"]) is not null) { /* P15.5: drawn with the sorted sprites below, so a building behind it cannot cut it off */ }
             else if (state.Flags.GetValueOrDefault($"lot.built.{lot.Key}") == 0) DrawLotOutline(canvas, lot, forSale: lot.IsParcel && state.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0);
         }
 
@@ -193,7 +199,19 @@ public sealed class FarmDrawable : IDrawable
         foreach (var building in Layout.Buildings.Values)
         {
             if (!Intersects(cull, building.HitBox)) continue;
-            Add(SpriteKind.Building, _sprites.BuildingKey(building.Id, state.Level(building.Id)), building.Origin.X, building.Origin.Y, building.Scale, building.Origin.Y + 20);
+            Add(SpriteKind.Building, _sprites.BuildingKey(building.Id, state.Level(building.Id)), building.Origin.X, building.Origin.Y, building.Scale, DrawOrder.Building(building));
+        }
+        foreach (var lot in Layout.Lots)
+        {
+            if (state.Fields.ContainsKey(lot.Key) || !Intersects(cull, lot.Box)) continue;
+            if (state.Notes.TryGetValue($"lot.{lot.Key}", out string? builtKey) && BuiltArt(lot, builtKey) is { } builtArt)
+                AddArt(builtArt, DrawOrder.LotObject(lot));
+        }
+        // The front half of a fence is part of the sorted scene too: over the crops and the farmer inside, under whatever stands in front of it.
+        foreach (var field in state.Fields.Values)
+        {
+            if (!field.Indoor && Layout.Fields.TryGetValue(field.Id, out var fl) && fl.Fences.TryGetValue(field.FenceLevel, out var fence) && Intersects(cull, fence.Front.Rect))
+                AddArt(fence.Front, DrawOrder.FenceFront(fl));
         }
         if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, BenchArt(state.Level(Buildings.Bench)), Layout.Bench.X, Layout.Bench.Y, state.Level(Buildings.Bench) == 1 ? StumpScale : BenchScale, Layout.Bench.Y);
         foreach (var spot in Layout.Debris)
@@ -206,7 +224,7 @@ public sealed class FarmDrawable : IDrawable
             foreach (var spot in Layout.DecorSpots)
             {
                 if (!state.PlacedDecor.TryGetValue(spot.Id, out string? decorId) || !DecorDefs.Decorations.TryGetValue(decorId, out var def) || !cull.Contains(spot.X, spot.Y)) continue;
-                Add(SpriteKind.Prop, def.Asset, spot.X, spot.Y, def.Scale, spot.Wall ? spot.Y + 400 : spot.Y);
+                Add(SpriteKind.Prop, def.Asset, spot.X, spot.Y, def.Scale, spot.Wall ? DrawOrder.WallDecor(Layout) : DrawOrder.Prop(spot.Y));
             }
         }
         foreach (var spot in Simblossom.Engine.ClutterField.Present(Layout, state))
@@ -247,21 +265,22 @@ public sealed class FarmDrawable : IDrawable
         }
 
         var farmer = session.Farmer;
-        Add(SpriteKind.Farmer, "", farmer.X, farmer.Y, FarmerScale, farmer.Y + 0.5f);
+        Add(SpriteKind.Farmer, "", farmer.X, farmer.Y, FarmerScale, DrawOrder.Farmer(farmer.Y));
 
         SortBatch();
+        if (RecordOrder)
+        {
+            RecordOrder = false;
+            var order = new System.Text.StringBuilder();
+            for (int i = 0; i < _count; i++) if (_batch[i].Kind != SpriteKind.Crop) order.Append(_batch[i].Kind == SpriteKind.Farmer ? "farmer" : _batch[i].Key).Append('@').Append(_batch[i].SortY.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(';');
+            LastOrder = order.ToString();
+        }
         for (int i = 0; i < _count; i++)
         {
             ref var s = ref _batch[i];
             if (s.Kind == SpriteKind.Farmer) DrawFarmer(canvas, state, farmer);
+            else if (s.Kind == SpriteKind.Art) _sprites.DrawArt(canvas, camera, s.Art!);
             else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale, s.Mirror, s.Alpha);
-        }
-
-        // 6. Fence front halves, over the crops.
-        foreach (var field in state.Fields.Values)
-        {
-            if (!field.Indoor && Layout.Fields.TryGetValue(field.Id, out var fl) && fl.Fences.TryGetValue(field.FenceLevel, out var fence) && Intersects(cull, fence.Front.Rect))
-                _sprites.DrawArt(canvas, camera, fence.Front);
         }
 
         // 7. Selection outline, effects, debug overlay.
@@ -304,6 +323,12 @@ public sealed class FarmDrawable : IDrawable
         _ => string.Concat("crops/", cropId, "_stage4"),
     };
 
+    private void AddArt(PlacedArt art, float sortY)
+    {
+        Add(SpriteKind.Art, art.Asset, art.Rect.X, art.Rect.Y, 1f, sortY);
+        _batch[_count - 1].Art = art;
+    }
+
     private void Add(SpriteKind kind, string key, float x, float y, float scale, float sortY)
     {
         if (_count >= MaxSprites) return;
@@ -312,6 +337,7 @@ public sealed class FarmDrawable : IDrawable
         s.Alpha = 1f;
         s.Mirror = false;
         s.Key = key;
+        s.Art = null;
         s.X = x;
         s.Y = y;
         s.Scale = scale;

@@ -258,6 +258,13 @@ public sealed partial class FarmScreen : Grid
                 _session.State.Inventory.Storage.AddUpTo(words[1], Enum.Parse<Simblossom.Domain.Content.Quality>(words[2], true), onStall);
                 _session.Touch();
                 break;
+            case "buildlot" when words.Length > 2: // P15.5: stand a build-menu item on a lot without paying (owned, built, nav rebuilt); "none" takes it away
+                _session.State.Flags[$"lot.owned.{words[1]}"] = 1;
+                if (words[2] == "none") { _session.State.Notes.Remove($"lot.{words[1]}"); _session.State.Flags[$"lot.built.{words[1]}"] = 0; }
+                else { _session.State.Notes[$"lot.{words[1]}"] = words[2]; _session.State.Flags[$"lot.built.{words[1]}"] = 1; }
+                _session.World?.Rebuild(_session.State);
+                _session.Touch();
+                break;
             case "level" when words.Length > 2 && int.TryParse(words[2], out int level):
                 _session.State.BuildingLevels[words[1]] = level;
                 _session.Touch();
@@ -281,6 +288,11 @@ public sealed partial class FarmScreen : Grid
                 if (words[1] == "start") _session.Execute(new TutorialStart());
                 else if (words[1] is "skip" or "off") _session.Execute(new TutorialSkip());
                 else if (int.TryParse(words[1], out int step)) _session.TutorialJumpTo(step);
+                break;
+            case "draworder": // P15.5: the sorted draw list of the next frame, as a probe note (for P15-zorder.ps1)
+                Canvas.Scene.RecordOrder = true;
+                Canvas.Wake();
+                Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(500), () => UiProbe.Note("draworder " + Canvas.Scene.LastOrder));
                 break;
             case "probe":
                 ReportProbe();
