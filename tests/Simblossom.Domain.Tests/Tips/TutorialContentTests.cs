@@ -277,14 +277,44 @@ public class TutorialContentTests
     }
 
     [Fact]
-    public void ItEndsByHandingOverToTheRealFarm()
+    public void ItEndsWithGrandpaSayingGoodbye_AndSendingTheChildBackToSchool()
     {
+        // P19 (OWN G29 to G33): the last step used to say "Go to my farm"; now the child says goodbye, and the storybook (school, then twenty-five years later) follows.
         var last = Tutorial.Steps[^1];
 
         Assert.Equal("done", last.Id);
         Assert.Equal("next", last.Wait);
-        Assert.Equal("Go to my farm", last.Button);
-        Assert.Contains("real farm", last.Text);
+        Assert.Equal("Say goodbye", last.Button);
+        Assert.Equal(TutorialSpeakers.Grandpa, last.Speaker);
+        Assert.Contains("school", last.Text);
+        Assert.Contains("{name}", last.Text);
+    }
+
+    [Fact]
+    public void ItIsAConversation_ItOpensWithNarration_AndGrandpaDoesMostOfTheTalking()
+    {
+        var steps = Tutorial.Steps;
+
+        Assert.Equal(TutorialSpeakers.Narration, steps[0].Speaker);
+        Assert.Contains("Grandpa", steps[0].Text);
+        Assert.Contains("skip", steps[0].Text);                          // practice, nothing kept, skip whenever (Appendix C1b)
+        Assert.Contains("nothing here is kept", steps[0].Text);
+        Assert.All(steps.Skip(1), s => Assert.NotEqual(TutorialSpeakers.Narration, s.Speaker));
+        Assert.True(steps.Count(s => s.Speaker == TutorialSpeakers.Grandpa) >= steps.Count * 9 / 10);
+        Assert.Contains(steps, s => s.Text.Contains("{name}"));
+        Assert.True(steps.Count(s => s.Text.Contains("{name}")) <= steps.Count / 6, "He says the child's name now and then, not in every line");
+    }
+
+    [Fact]
+    public void TheChildAnswersSometimes_AboutOneStepInFour_AndOnlyUnderGrandpa()
+    {
+        var steps = Tutorial.Steps;
+        var replies = steps.Where(s => s.Reply is not null).ToList();
+
+        Assert.InRange(replies.Count, steps.Count / 8, steps.Count / 3);
+        Assert.All(replies, s => Assert.Equal(TutorialSpeakers.Grandpa, s.Speaker));
+        Assert.All(replies, s => Assert.True(s.Reply!.Length <= TutorialValidator.MaxReplyLength, s.Id));
+        Assert.DoesNotContain(steps.Take(1), s => s.Reply is not null);
     }
 
     [Fact]

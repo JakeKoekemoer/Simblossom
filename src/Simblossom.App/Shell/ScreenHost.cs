@@ -356,7 +356,7 @@ public sealed class ScreenHost : Grid
         RefreshCoach();              // and so does the walkthrough
     });
 
-    private static readonly string[] Cheers = ["Nice!", "Well done!", "That's it!", "Lovely.", "Perfect."];
+    private static readonly string[] Cheers = ["Nice!", "Well done!", "That's the way!", "Lovely.", "Just right."];
     private bool _coachPreviousWasAction;
 
     /// <summary>The walkthrough moved on: cheer if the player just did something, fly the camera if the new step asks, and redraw it.</summary>

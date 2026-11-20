@@ -119,7 +119,7 @@ public class TutorialEngineTests
         var farm = Practice();
         GoToStep(farm, "done");
 
-        Assert.Equal("Go to my farm", farm.Session.TutorialStep!.Button);
+        Assert.Equal("Say goodbye", farm.Session.TutorialStep!.Button);   // P19: Grandpa says goodbye; the storybook (school, twenty-five years later) follows
     }
 
     [Fact]
