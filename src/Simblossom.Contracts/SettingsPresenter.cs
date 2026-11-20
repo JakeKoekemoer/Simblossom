@@ -62,7 +62,7 @@ public static class SettingsPresenter
         ],
         ControlsTab =>
         [
-            new("haptics", "Haptics", "Small buzz on harvest", SettingsRowKind.Switch),
+            new("haptics", "Vibration", "A short buzz when the farm looks better", SettingsRowKind.Switch),
             new("lefthanded", "Left-handed", "Swap the tool dock and action button", SettingsRowKind.Switch),
         ],
         GameTab =>
