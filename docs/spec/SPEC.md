@@ -452,6 +452,15 @@ Exit gate (= the /goal): every phase done or recorded with a fallback; build and
 | Q4 | Market results instant | **Watch customers:** a ~30 s animated scene, skippable, then results |
 | — | Confirmed as drafted | Min Android 7.0 (API 24) · no day/night tint during play · building levels shown on the farm · delivery driver is the former coworker · "Chapter 1 · Bare Ground" inserted · role names for residents · stamina numbers · starting state (150 coins, 12 lettuce + 6 turnip seeds) · one 400-coin lease instalment · water lasts ~2 nights · winter: turnip and carrot only · rabbit nibbling kept · free hens, no feed · upgrade cost scale · land from Chapter 2 · store sells timber/stone/paint from the start · Auto permission mode · copy PopBlocks audio code · Debug-only dev menu and adb hooks · commit everything incl. design exports · hide the Language row |
 
+### Third round (20 Nov 2026) — the tutorial becomes a story
+| # | Question | Decision |
+|---|---|---|
+| G29 | Story frame for the practice farm | The practice farm is a childhood memory: a child version of the player spends the spring holidays on Grandpa's farm and Grandpa shows them the ropes. It is **memory only**: the adult story (the laid-off clerk and the lease, C2/C3) is unchanged and the leased land is not Grandpa's farm. This overrides V2 §4.2 only in so far as the player has a grandfather; the land is still earned. |
+| G30 | Name | The child calls him **Grandpa**. |
+| G31 | Look | The child is the player's own creation drawn smaller. Grandpa is a paper doll that walks beside the child, and has a portrait on the message card. |
+| G32 | Scope | All 58 steps stay, in the same order with the same checks, reworded as a conversation. |
+| G33 | Ending | When the walkthrough ends the child goes back to school, a "Twenty-five years later" page follows, and then the existing intro storybook ("The Last Commute") and the real farm. |
+
 ## 6.3 Defaults chosen in the first draft (all reviewed with the owner on 11 Nov — see the second-round table above)
 | # | Default | Reason |
 |---|---|---|

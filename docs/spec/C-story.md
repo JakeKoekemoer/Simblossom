@@ -33,19 +33,31 @@ Everyday lines (Chapters 1–2; write further chapters in the same voice, 3 per 
 - **Delivery driver:** "Seven years I drove their vans. Then one Tuesday, no more depot." / "The bus brings Saturday people. Saturday people buy strawberries." / "If you ever need a hand with a cart, I know where the potholes are."
 - **Market regular:** "Best berries in the square. Same again next week?" (DES) / "I come for the bread and stay for the gossip. There's no bread yet. Fix that." / "Exceptional ones first, always. I can tell from here."
 
+## C1b. Spring holidays at Grandpa's (OWN G29–G33, the practice farm)
+
+The practice farm (D3) is a memory. A child version of the player spends the spring holidays on Grandpa's farm; Grandpa shows them around, one lesson at a time. The player's own look is drawn smaller; Grandpa is a paper doll that walks beside the child. The 58 lessons are the same, told as a conversation.
+- **Speakers.** `grandpa` (the default), `child` (a short reply under Grandpa's line, at most 90 characters) and `narration` (centred italics, no portrait). The first step is narration; the last is Grandpa saying goodbye (button "Say goodbye").
+- **Grandpa's voice.** Warm, dry, patient, short sentences. He calls the child `{name}` now and then, not in every line. He never hurries the child: "no deadline" applies. He never explains more than the step needs.
+- **The child's voice.** Curious and a little cheeky ("It's taller than me!"). Replies are optional and sparse, about one step in four.
+- **Rules.** Role names only ("Grandpa" is a role, like Shopkeeper). No other named people. British English. No clocks or deadlines, and no pronouns for the child except through the `{name}` token (the child's own words are first person). Each message is at most 280 characters including the reply. "Practice" is said once, in the first step: nothing here is kept, and the player can skip.
+- **Tokens.** `{name}` is the player's name. The story tokens of C0 work too.
+- **Memory only.** Nothing in the adult story depends on the holidays. Two light echoes: a line added to page 6 of C2 and a thought in the arrival letter scene ("Grandpa would have liked this place.").
+
 ## C2. Intro storybook — "The Last Commute" (OWN C11, non-interactive)
 
-Shown once, when the practice farm ends (finished or skipped), before the real farm loads. (Pressing **Begin** on New farm opens the practice farm first: see D3.) Five storybook pages; each page: a simple illustration drawn in code (Hedgerow Tales palette, ink outlines, no characters' faces), a Fraunces heading, 1–3 sentences in Nunito. Tap or "Next ›" turns the page; "Skip" (top right) goes straight to the farm. Can be replayed from the Journal (Story tab → "Read the beginning again"). Second-person narration avoids pronouns.
+Shown once, when the practice farm ends (finished or skipped), before the real farm loads. (Pressing **Begin** on New farm opens the practice farm first: see D3.) Seven storybook pages: two about the holidays ending (OWN G33), then the five of "The Last Commute"; each page: a simple illustration drawn in code (Hedgerow Tales palette, ink outlines, no characters' faces), a Fraunces heading, 1–3 sentences in Nunito. Tap or "Next ›" turns the page; "Skip" (top right) goes straight to the farm. Can be replayed from the Journal (Story tab → "Read the beginning again"). Second-person narration avoids pronouns.
 
 | Page | Illustration (code-drawn) | Heading | Text |
 |---|---|---|---|
-| 1 | Grey-blue city blocks in rows, a bus, many small identical windows, rain lines | Every weekday, the same | You took the 7:40 bus to a warehouse office, checked stock lists against deliveries, and took the 18:10 bus home. Then you did it again. |
-| 2 | A desk with a monitor showing columns, crates of produce by a skip | The numbers never matched | Perfectly good food went in the skip because it arrived a day late, or looked a bit odd. Small growers couldn't get on the trucks at all. You wrote it all down. Nobody read it. |
-| 3 | An envelope on a desk, a box of desk things | A notice on a Tuesday | The department was "restructured". You got a modest final payment and a box for your mug. |
-| 4 | A small rented room at night, a lamp, a saved page: a field and a cottage outline | A listing you'd saved | A land-restoration lease in the countryside: neglected land, a small shack, a low rent — and a long lease if you bring the land back to life. You read it again. Then you signed. |
-| 5 | A country road, the bus pulling away, hedgerows, the golden-hour scene (`scenes/golden_hour` cropped) | The end of the line | The bus left you at a sign post with a key and a letter. Somewhere past the hedges was a patch of ground with your name on the lease. |
+| 1 | A farm lane in spring, a sign post, a bus at the end, a small figure and a taller one with a stick waving | The end of the holidays | Grandpa walked you down the lane to the bus. "Keep growing things," he said, and waved until the bus turned the corner. |
+| 2 | A plain night sky over a city skyline, a single lit window; no characters | Twenty-five years later | School ended. Years went by the way they do. |
+| 3 | Grey-blue city blocks in rows, a bus, many small identical windows, rain lines | Every weekday, the same | You took the 7:40 bus to a warehouse office, checked stock lists against deliveries, and took the 18:10 bus home. Then you did it again. |
+| 4 | A desk with a monitor showing columns, crates of produce by a skip | The numbers never matched | Perfectly good food went in the skip because it arrived a day late, or looked a bit odd. Small growers couldn't get on the trucks at all. You wrote it all down. Nobody read it. |
+| 5 | An envelope on a desk, a box of desk things | A notice on a Tuesday | The department was "restructured". You got a modest final payment and a box for your mug. |
+| 6 | A small rented room at night, a lamp, a saved page: a field and a cottage outline | A listing you'd saved | A land-restoration lease in the countryside: neglected land, a small shack, a low rent — and a long lease if you bring the land back to life. The photo reminded you of Grandpa's farm. You read it again. Then you signed. |
+| 7 | A country road, the bus pulling away, hedgerows, the golden-hour scene (`scenes/golden_hour` cropped) | The end of the line | The bus left you at a sign post with a key and a letter. Somewhere past the hedges was a patch of ground with your name on the lease. |
 
-(The page 5 illustration may reuse `scenes/golden_hour`. The bus stop Lv1 "Sign post" art can sit in the foreground.)
+(The page 7 illustration may reuse `scenes/golden_hour`. The bus stop Lv1 "Sign post" art can sit in the foreground.)
 
 ## C3. Prologue · Arrival
 *Journal blurb (DES):* "You stepped off the bus with a key and a letter."

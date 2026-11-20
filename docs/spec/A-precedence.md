@@ -52,6 +52,7 @@ This appendix settles every place where the three sources disagree. When you (Cl
 | 32 | Weather icons | Forecast visible | Sunny, Cloudy, Rain icons only | Three weather types. "Hot" is a flag on sunny Summer days shown in words ("Sunny · hot"). Winter rain is still called rain. |
 | 33 | Debris / materials | — | Iron, timber, wicker, stone, paint "from clearing land or the store"; rocks/stumps "clear later" | Materials system in Appendix B §B11. |
 | 34 | Dig up | — | Two-tap confirm (button turns gold) | **DES.** Digging up returns nothing except 1 crop scrap (for compost). |
+| 35 | Tutorial story frame | A practice farm of numbered lessons | — | **OWN G29–G33:** the practice farm is the player as a child on Grandpa's farm in the spring holidays, taught by Grandpa in conversation; it ends with the child going back to school, "Twenty-five years later", then the intro storybook. Memory only: the adult story and the lease are unchanged. Overrides V2 §4.2 only for "no family connection": the land is still earned. Appendix C §C1b. |
 
 ## A.2 V2 sections that no longer apply
 V2 §3.1 (voxel meaning), §12 (voxel renderer, projection code, voxel model data), §13 Windows bullets, §21 (art atlas), §22 (storyboard), §25 (open decisions — all resolved), and the Windows platform in §10/§11. Everything else in V2 still applies unless the table above overrides it.

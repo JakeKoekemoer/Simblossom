@@ -244,5 +244,10 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 18.1 | The shop and upgrade steps split into one press each, with back-button steps; one ring at a time; minimise flag; a pill that takes the player back; fishing and market explained; farm overscroll 300 | done | see git log | 2010 | 58 steps; engine playthrough and content tests updated; P14 126/126, P17 52/52, P15 40/40 (zorder 78/78), P18 36/36, P6 66/66, P9 42/42 on the emulator; screenshots looked at |
 
+## Phase 19 - Spring holidays at Grandpa's (the tutorial as a conversation, owner request 20 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 19.1 | Spec and decisions: OWN G29 to G33, A.1 #35, Appendix C C1b and the seven-page intro, D3 coach row, E assets, DECISIONS 162 to 167 | done | see git log | - | docs only |
+
 ## Unfinished
 _None yet._
