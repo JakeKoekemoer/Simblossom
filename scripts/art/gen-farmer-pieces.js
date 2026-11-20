@@ -1,5 +1,7 @@
 // Authored art for the character creator (Phase 17): sixteen more pieces of clothing and held items, in the flat style and the
 // 110 x 122 frame (viewBox -54 -110 110 122, origin at the feet) of the approved farmer layers.
+// Phase 19 adds Grandpa for the practice farm: short grey hair, a moustache, a walking stick, and his portrait (portraits/grandpa.svg,
+// the same layers at scale 3 like the other portraits).
 //   node scripts/art/gen-farmer-pieces.js     (writes assets/farmer/<piece>.svg and adds them to assets/asset-manifest.json)
 // Re-running it rewrites the same files and leaves the manifest as it is.
 const fs = require('fs');
@@ -7,6 +9,8 @@ const crypto = require('crypto');
 
 const INK = '#5A4334';
 const SOURCE = 'Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)';
+const SOURCE19 = 'Phase 19 authored piece for Grandpa (scripts/art/gen-farmer-pieces.js)';
+const PHASE19 = new Set(['hairf_short_grey', 'moustache', 'item_stick']);
 const head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54.0 -110.0 110.0 122.0" width="330" height="366" preserveAspectRatio="xMidYMid slice"><defs></defs>';
 
 const path = (d, fill, w, stroke = INK) => `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"></path>`;
@@ -161,6 +165,25 @@ pieces.item_seeds = head
   + line('M29.0 -15.0 q-3 -3 0 -6 M29.0 -15.0 q3 -3 0 -6', '#5E8050', 1.0)
   + '</svg>';
 
+// ---- Grandpa (Phase 19): the rest of him is the existing man's face, plaid top, cord trousers, wellies and flat cap ----
+pieces.hairf_short_grey = head
+  + path('M-22.0 -56.0 q2 -26 22 -24 q20 -2 22 24 q-6 -10 -14 -10 q-8 6 -18 2 q-6 2 -12 8 Z', '#C9CBCF', 1.6)
+  + line('M-14.0 -70.0 q6 -5 12 -3', '#E6E7EA', 1.4)
+  + '</svg>';
+
+// Drawn right after the face: a soft handlebar between the nose and the mouth.
+pieces.moustache = head
+  + path('M-10.0 -49.0 q5 -4 10 -1.0 q5 -3 10 1.0 q-5 4.5 -10 0.5 q-5 4 -10 -0.5 Z', '#D6D7DB', 1.2)
+  + line('M-10.0 -49.0 q-2.5 1.5 -1.5 3.5 M10.0 -49.0 q2.5 1.5 1.5 3.5', '#D6D7DB', 1.4)
+  + '</svg>';
+
+// A walking stick in the right hand, with a crook.
+pieces.item_stick = head
+  + cord('M22.0 -2.0 L22.0 -38.0', '#8A5A3A', 3.0)
+  + cord('M22.0 -38.0 q0 -7 6.5 -6.0', '#8A5A3A', 3.0)
+  + path('M19.0 -2.0 L25.0 -2.0 L25.0 0.0 L19.0 0.0 Z', '#5A4334', 0.8)
+  + '</svg>';
+
 // ---- write the files and register them ----
 const dir = 'assets/farmer';
 const manifestPath = 'assets/asset-manifest.json';
@@ -183,7 +206,30 @@ for (const [name, svg] of Object.entries(pieces)) {
     blob: crypto.createHash('md5').update(bytes).digest('hex'),
     present: true,
     sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
-    source: SOURCE,
+    source: PHASE19.has(name) ? SOURCE19 : SOURCE,
+  };
+  const index = manifest.assets.findIndex((a) => a.key === entry.key);
+  if (index >= 0) manifest.assets[index] = entry;
+  else {
+    manifest.assets.push(entry);
+    added++;
+  }
+}
+// ---- Grandpa's portrait: his layers one on another, at scale 3 in the frame the other portraits use ----
+const inner = (name) => fs.readFileSync(`${dir}/${name}.svg`, 'utf8').replace(/^<svg[^>]*>(<defs><\/defs>)?/, '').replace(/<\/svg>$/, '');
+const portraitLayers = ['legs_cord', 'shoes_wellies', 'top_plaid', 'skin_1', 'face_man', 'moustache', 'hairf_short_grey', 'hat_flat', 'item_stick'];
+const portrait = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-131.0 -341.0 298.0 382.0" width="447" height="573" preserveAspectRatio="xMidYMid slice"><defs></defs>'
+  + '<g transform="translate(0.0 0.0) scale(3.000)">' + portraitLayers.map(inner).join('') + '</g></svg>';
+fs.writeFileSync('assets/portraits/grandpa.svg', portrait);
+{
+  const bytes = Buffer.from(portrait, 'utf8');
+  const entry = {
+    key: 'portraits/grandpa',
+    file: 'assets/portraits/grandpa.svg',
+    blob: crypto.createHash('md5').update(bytes).digest('hex'),
+    present: true,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+    source: 'Phase 19 authored portrait (scripts/art/gen-farmer-pieces.js)',
   };
   const index = manifest.assets.findIndex((a) => a.key === entry.key);
   if (index >= 0) manifest.assets[index] = entry;

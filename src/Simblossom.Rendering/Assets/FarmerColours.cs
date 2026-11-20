@@ -68,6 +68,7 @@ public static class FarmerColours
         ["farmer/item_lantern"] = Rule("#5f6772", "#474e58"),
         ["farmer/item_trowel"] = Rule("#a7adb0", "#8a9094"),
         ["farmer/item_seeds"] = Rule("#e0c9a0", "#c4aa7a"),
+        ["farmer/item_stick"] = Rule("#8a5a3a"),   // Grandpa's walking stick (Phase 19); not a creator choice
     };
 
     private static readonly Dictionary<(string, int), IReadOnlyDictionary<SvgColor, SvgColor>> Swaps = [];

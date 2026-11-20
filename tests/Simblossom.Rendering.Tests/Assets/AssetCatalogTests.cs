@@ -41,8 +41,9 @@ public class AssetCatalogTests
         // 345 design assets + the derived base map (Appendix E1) + 10 creator icons added when the character creator was redesigned (12 Nov) + 6 clutter props (SB-18) + 6 decoration props (SB-19) + 4 props lifted out of the base map (P15.6).
         // SB-9 added farmer/item_rod and ui/icons/rod (two SVGs); SB-12 added the five fish bodies under fish/.
         // Phase 17 added sixteen authored farmer pieces (four tops, three bottoms, two shoes, three hats, four held items; scripts/art/gen-farmer-pieces.js).
-        Assert.Equal(407, Real.Entries.Count);
-        Assert.Equal(404, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
+        // Phase 19 added Grandpa for the practice farm: short grey hair, a moustache, a walking stick and portraits/grandpa (scripts/art/gen-farmer-pieces.js).
+        Assert.Equal(411, Real.Entries.Count);
+        Assert.Equal(408, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
         Assert.Equal(3, Real.Entries.Count(e => e.Kind == AssetKind.Raster));
     }
 

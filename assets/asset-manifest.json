@@ -3009,6 +3009,38 @@
    "present": true,
    "sha256": "32ed83958eb34b8b7a9685f3b815089bf9ebca969d9459273a2a58e94c44657c",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/hairf_short_grey",
+   "file": "assets/farmer/hairf_short_grey.svg",
+   "blob": "85af857226366e79bc3d04a6c8dac77c",
+   "present": true,
+   "sha256": "c7c5af24e6b5e3c36f5f0c8a7f7f40919159aa80018e15b36b4138bb25d0f201",
+   "source": "Phase 19 authored piece for Grandpa (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/moustache",
+   "file": "assets/farmer/moustache.svg",
+   "blob": "4845c28d7f861f7035effc916a887fe3",
+   "present": true,
+   "sha256": "67290ce451df85a5524441a0265b792aca0be4949251347dfc7dfd765a033d85",
+   "source": "Phase 19 authored piece for Grandpa (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "farmer/item_stick",
+   "file": "assets/farmer/item_stick.svg",
+   "blob": "fd6ae20bd1d2c01ac60aa295295ea78a",
+   "present": true,
+   "sha256": "6f4ee91f65a54c5c509dd540eab96a71f01153e4471eeaab735e03b70cfc8bc4",
+   "source": "Phase 19 authored piece for Grandpa (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "portraits/grandpa",
+   "file": "assets/portraits/grandpa.svg",
+   "blob": "0bf448ec4caf05f6c9dbe9b5d4ed005b",
+   "present": true,
+   "sha256": "8e1cbb32058eccdb404f13a847f3d71a439f1a8ffb810238b51716d755917d0f",
+   "source": "Phase 19 authored portrait (scripts/art/gen-farmer-pieces.js)"
   }
  ]
 }
