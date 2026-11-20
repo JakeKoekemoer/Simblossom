@@ -17,15 +17,27 @@ namespace Simblossom.Domain.Tips;
 /// <param name="Button">The words on the Next button of an information step ("Next ›" when empty).</param>
 /// <param name="Screen">The screen or panel the message belongs to ("farm", "plotdetails", "map", "counter"…), or several, separated by commas. The message shows only on those; on any other screen it waits.</param>
 /// <param name="Grants">What the player is given when the step is entered: coins, item, seeds, tool (the rod) or stamina (the bar is set to Amount).</param>
+/// <param name="Speaker">Who says the message (OWN G29 to G33): "grandpa" (the default), "child" or "narration" (see <see cref="TutorialSpeakers"/>).</param>
+/// <param name="Reply">The child's short answer, shown under Grandpa's message (at most 90 characters); only on a step Grandpa speaks.</param>
 /// <param name="Minimise">The card starts minimised when the step begins (on the first step of a shop or village screen, so the message never sits over the controls); the player can open it, and it opens by itself again back on the farm.</param>
 public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null,
-    string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null, bool Minimise = false)
+    string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null, bool Minimise = false, string Speaker = TutorialSpeakers.Grandpa, string? Reply = null)
 {
     /// <summary>Everything the step points at, in the order named (the first is the main one).</summary>
     public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 
     /// <summary>Every screen the message shows on.</summary>
     public IReadOnlyList<string> Screens => Screen.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+}
+
+/// <summary>Who can speak a walkthrough step: Grandpa (the default), the child (the player as a child), or the narration of the story.</summary>
+public static class TutorialSpeakers
+{
+    public const string Grandpa = "grandpa";
+    public const string Child = "child";
+    public const string Narration = "narration";
+
+    public static readonly IReadOnlyList<string> All = [Grandpa, Child, Narration];
 }
 
 /// <summary>The walkthrough, and the tip cards it has already taught (they are marked read when it ends).</summary>
@@ -226,6 +238,9 @@ public static class TutorialValidator
 {
     public const int MaxTextLength = 280;
 
+    /// <summary>The child's reply under Grandpa's message is short; the message and the reply together stay within <see cref="MaxTextLength"/>.</summary>
+    public const int MaxReplyLength = 90;
+
     private static readonly string[] Positions = ["centre", "top", "bottom", "right", "bottomright"];
 
     public static IReadOnlyList<string> Validate(TutorialDef def, IReadOnlyList<TipDef> tips, GameContent? content = null)
@@ -242,6 +257,17 @@ public static class TutorialValidator
             if (string.IsNullOrWhiteSpace(step.Title)) problems.Add($"{name} has no title.");
             if (string.IsNullOrWhiteSpace(step.Text)) problems.Add($"{name} has no text.");
             if (step.Text is { Length: > MaxTextLength }) problems.Add($"{name} is too long ({step.Text.Length} characters; at most {MaxTextLength}).");
+            if (!TutorialSpeakers.All.Contains(step.Speaker)) problems.Add($"{name} has speaker '{step.Speaker}'; use grandpa, child or narration.");
+            if (step.Reply is { } reply)
+            {
+                if (string.IsNullOrWhiteSpace(reply)) problems.Add($"{name} has an empty reply.");
+                else
+                {
+                    if (step.Speaker != TutorialSpeakers.Grandpa) problems.Add($"{name} has a reply, but only a step Grandpa speaks can have one.");
+                    if (reply.Length > MaxReplyLength) problems.Add($"{name} has a reply that is too long ({reply.Length} characters; at most {MaxReplyLength}).");
+                    if ((step.Text ?? "").Length + reply.Length > MaxTextLength) problems.Add($"{name} is too long together with its reply ({(step.Text ?? "").Length + reply.Length} characters; at most {MaxTextLength}).");
+                }
+            }
             if (!TutorialService.Signals.Contains(step.Wait)) problems.Add($"{name} waits for '{step.Wait}', which is not something the game reports.");
             if (!Positions.Contains(step.Position)) problems.Add($"{name} has position '{step.Position}'; use centre, top, bottom, right or bottomright.");
             foreach (string focus in step.Foci)
@@ -262,7 +288,7 @@ public static class TutorialValidator
                 if (grant.Type == "seeds" && !content.Crops.ContainsKey(grant.Item ?? "")) problems.Add($"{name} grants seeds of '{grant.Item}', which is not a crop.");
             }
             foreach (string word in TipValidator.TimedWords)
-                if ((step.Text ?? "").Contains(word, StringComparison.OrdinalIgnoreCase) || (step.Title ?? "").Contains(word, StringComparison.OrdinalIgnoreCase))
+                if ((step.Text ?? "").Contains(word, StringComparison.OrdinalIgnoreCase) || (step.Title ?? "").Contains(word, StringComparison.OrdinalIgnoreCase) || (step.Reply ?? "").Contains(word, StringComparison.OrdinalIgnoreCase))
                     problems.Add($"{name} uses timed language ('{word}'); the game has no clocks or countdowns.");
         }
 

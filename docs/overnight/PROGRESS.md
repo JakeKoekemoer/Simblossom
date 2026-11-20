@@ -248,6 +248,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 19.1 | Spec and decisions: OWN G29 to G33, A.1 #35, Appendix C C1b and the seven-page intro, D3 coach row, E assets, DECISIONS 162 to 167 | done | see git log | - | docs only |
+| 19.2 | Domain: a step has a speaker (grandpa, child, narration) and an optional child reply; {name} token; the step info carries them | done | see git log | 2021 | TutorialSpeakers, validator rules (reply at most 90, message plus reply at most 280, Grandpa steps only), 11 new tests |
 
 ## Unfinished
 _None yet._
