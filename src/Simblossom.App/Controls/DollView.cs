@@ -102,8 +102,19 @@ public sealed class DollView : GraphicsView, IDrawable
         {
             _look = value;
             _keys = DollLayers.For(value).ToArray();
-            Invalidate();
+            Redraw();
         }
+    }
+
+    /// <summary>
+    /// P20: ask for a repaint now and once more when the current pass is over. Tapping the Woman / Man / Non-binary pill changes the pill, the
+    /// tiles and the bar in the same pass (the pill is moved in the bar), and on Android the first request was lost: the card kept the old face
+    /// (the brows did not change) until something else repainted it.
+    /// </summary>
+    private void Redraw()
+    {
+        Invalidate();
+        Dispatcher?.Dispatch(Invalidate);
     }
 
     public void Draw(ICanvas canvas, RectF rect)

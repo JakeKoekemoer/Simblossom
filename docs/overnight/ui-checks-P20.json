@@ -1,0 +1,22 @@
+[
+    {
+        "check":  "creator: the farmer step opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "gender: Man changes the face on the big figure (the brows)",
+        "status":  "pass",
+        "detail":  "woman=813711766 man=31976103"
+    },
+    {
+        "check":  "gender: Non-binary changes it again",
+        "status":  "pass",
+        "detail":  "nb=431374601"
+    },
+    {
+        "check":  "gender: going back to Woman gives the same face as the first time",
+        "status":  "pass",
+        "detail":  "813711766 vs 813711766"
+    }
+]

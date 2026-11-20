@@ -256,5 +256,10 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 19.7 | The bridge: two storybook pages (the end of the holidays, Twenty-five years later), a Grandpa line on the lease-listing page, one thought of Grandpa in the arrival scene | done | see git log | 2034 | IntroScreen has 7 pages with two new code-drawn pictures (Lane, Skyline); P9 intro checks updated; pictures checked on the emulator in 19.8 |
 | 19.8 | Emulator check (P19) and docs | done | see git log | 2034 | P19 22/22, P14 126/126, P9 45/45, P17 52/52, P6 66/66, P15-zorder 78/78 on the emulator; screenshots looked at (card with portrait, reply, child small with Grandpa beside, bench, both new storybook pages); portrait crop fixed after the first run; P14, P9, P6 follow the new words and the two-line arrival scene; GAME_DESIGN and NAMING_REGISTER updated |
 
+## Phase 20 - Play-test fixes after Grandpa's holidays (owner, 20 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 20.7 | The big figure on the creator card follows the Woman / Man / Non-binary toggle (it kept the old face: the repaint request was lost; DollView now repaints again after the pass) | done | see git log | 2034 | P20 4/4: a screenshot fingerprint of the figure's face differs for each choice and returns on going back; reproduced and checked on the emulator |
+
 ## Unfinished
 _None yet._
