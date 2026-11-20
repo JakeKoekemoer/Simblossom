@@ -8,7 +8,7 @@ public sealed partial class GameSession
 {
     private TutorialStepInfo? Info(TutorialStepDef? step) => step is null
         ? null
-        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position, step.Button, step.Screen, step.Minimise, step.Speaker, step.Reply is null ? null : Say(step.Reply), State.Player.Name);
+        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position, step.Button, step.Screen, step.Minimise, step.Speaker, step.Reply is null ? null : Say(step.Reply), State.Player.Name, step.LightAll);
 
     /// <summary>The step to show now, or null when the walkthrough is not running (finished, skipped, or a farm that never had it).</summary>
     public TutorialStepInfo? TutorialStep => Info(TutorialService.Current(Content.Tutorial.Steps, State.Flags));

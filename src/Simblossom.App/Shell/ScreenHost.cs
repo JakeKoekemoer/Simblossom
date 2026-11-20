@@ -498,10 +498,26 @@ public sealed class ScreenHost : Grid
             Toast("That is part of your real farm. Finish the practice first.");
             return;
         }
+        // P20: the practice ends with Grandpa saying goodbye. The Good morning screen behind that message only gets in the way, and Start the day
+        // would just go to the farm, so on the last step the day simply begins.
+        if (id == "morning" && Game.IsPractice && Game.Session?.TutorialStep is { } goodbye && goodbye.Number == goodbye.Total)
+        {
+            ShowFarm();
+            return;
+        }
         if (!_factories.ContainsKey(id))
         {
             Toast("That part of the game opens in a later step.");
             return;
+        }
+
+        // P20 (owner play-test): leaving the farm for the village map puts the farmer at the road edge, and the map's token starts from the farm.
+        // Going from the store or the market back to the map is not leaving the farm: the token stays where the player is.
+        if (id == "map" && CurrentScreen == Farm && Game.Session is { } leaving)
+        {
+            leaving.Execute(new Simblossom.Contracts.LeaveFarm());
+            _farmerLeft = true;
+            if (argument.Length == 0) argument = "farm";
         }
 
         var screen = Instance(id);
@@ -509,6 +525,9 @@ public sealed class ScreenHost : Grid
         else ShowScreen(screen, argument);
         PlaceOpened(id, argument);
     }
+
+    /// <summary>The farmer was sent to the road edge when the map opened (see <see cref="Go"/>), so the camera follows them when the farm comes back.</summary>
+    private bool _farmerLeft;
 
     /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so. The village map, the store, its counter, the upgrades and the market are there to learn on.</summary>
     private static readonly HashSet<string> PracticeBlocked = new(StringComparer.Ordinal)
@@ -524,6 +543,8 @@ public sealed class ScreenHost : Grid
         _history.Clear();
         FarmScreen.IsVisible = true;
         CurrentScreen = Farm;
+        if (_farmerLeft && Game.Session is { } session) FarmScreen.Canvas.JumpTo(new System.Numerics.Vector2(session.Farmer.X, session.Farmer.Y));
+        _farmerLeft = false;
         FarmScreen.Canvas.Wake();
         Report();
         PlaceOpened(Farm, "");

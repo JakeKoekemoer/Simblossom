@@ -52,3 +52,21 @@ public class TutorialSpeakerEngineTests
         }
     }
 }
+
+/// <summary>P20: the step info says when a step lights everything it points at.</summary>
+public class TutorialLightAllEngineTests
+{
+    [Fact]
+    public void TheFishingStep_ReportsLightAll_AndTheFirstStepDoesNot()
+    {
+        int n = Farm.Content.Tutorial.Steps.ToList().FindIndex(s => s.Id == "reel") + 1;
+        Assert.True(n > 0);
+
+        var state = PracticeFarm.Create(Farm.Content, NewGame.Create(Farm.Content, new NewGameOptions(1, "Rowan")).Player);
+        state.Flags[TutorialService.StepFlag] = n;
+        Assert.True(new GameSession(state, Farm.Content).TutorialStep!.LightAll);
+
+        state.Flags[TutorialService.StepFlag] = 1;
+        Assert.False(new GameSession(state, Farm.Content).TutorialStep!.LightAll);
+    }
+}

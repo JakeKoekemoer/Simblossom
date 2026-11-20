@@ -242,7 +242,7 @@
     {
         "check":  "fishing: landing the fish explains holding the button to keep the fish in the green zone",
         "status":  "pass",
-        "detail":  "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. If it slips off, cast again."
+        "detail":  "Hold the round button to lift the green zone, the box on the bar. Keep the fish inside the box until the bar on the right fills. Let go and the box sinks. If it slips off, cast again."
     },
     {
         "check":  "market: the card does not cover the stall spaces",

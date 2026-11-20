@@ -58,5 +58,65 @@
         "check":  "gender: going back to Woman gives the same face as the first time",
         "status":  "pass",
         "detail":  "813711766 vs 813711766"
+    },
+    {
+        "check":  "leave: before the map the farmer is at the cottage, not at the road edge",
+        "status":  "pass",
+        "detail":  "x=773.6 y=327.5"
+    },
+    {
+        "check":  "leave: the map opens with the token on the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "leave: back on the farm the farmer is at the road edge, where the bus left them",
+        "status":  "pass",
+        "detail":  "x=1180 y=640"
+    },
+    {
+        "check":  "leave: the token walked to the market",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "leave: opened again from the farm, the token is back on the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: at the pond the card has Cast a line",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: a bite came and the button was tapped",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: the reel bar is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: the step is Land the fish",
+        "status":  "pass",
+        "detail":  "Land the fish"
+    },
+    {
+        "check":  "fishing: the bar with the green zone is ringed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: and the Hold button is ringed too",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: the card is clear of both rings",
+        "status":  "pass",
+        "detail":  ""
     }
 ]

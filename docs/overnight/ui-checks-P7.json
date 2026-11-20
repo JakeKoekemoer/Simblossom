@@ -87,7 +87,7 @@
     {
         "check":  "store: Sell offers the best stack on a weekday",
         "status":  "pass",
-        "detail":  "Sell 5 lettuce · +55"
+        "detail":  "Sell 5 lettuce · +44"
     },
     {
         "check":  "store: selling removes the choice",
@@ -117,7 +117,7 @@
     {
         "check":  "counter: Buy pays and empties the basket",
         "status":  "pass",
-        "detail":  "1295 -\u003e 1285"
+        "detail":  "1284 -\u003e 1274"
     },
     {
         "check":  "counter: buying an empty basket says why",
@@ -132,7 +132,7 @@
     {
         "check":  "counter: Sell all adds coins",
         "status":  "pass",
-        "detail":  "1285 -\u003e 1318"
+        "detail":  "1274 -\u003e 1300"
     },
     {
         "check":  "counter: back returns to the shopkeeper",
@@ -192,17 +192,17 @@
     {
         "check":  "stall: tapping a stack puts it out",
         "status":  "pass",
-        "detail":  "Strawberry ×10 · 32 each"
+        "detail":  "Strawberry ×10 · 26 each"
     },
     {
         "check":  "stall: a filled space takes its produce off",
         "status":  "pass",
-        "detail":  "Lettuce ×9 · 14 each"
+        "detail":  "Lettuce ×9 · 11 each"
     },
     {
         "check":  "stall: High prices change the note",
         "status":  "pass",
-        "detail":  "High prices: more per item, but some will go back to the shed."
+        "detail":  "High prices: more per item, but some will go back to the shed. Prices −20% · your farm looks Neglected. Tidy up to earn more."
     },
     {
         "check":  "stall: Open the stall plays the market scene",
@@ -222,7 +222,7 @@
     {
         "check":  "results: the takings are shown",
         "status":  "pass",
-        "detail":  "Takings +387"
+        "detail":  "Takings +305"
     },
     {
         "check":  "results: it says where unsold produce went",

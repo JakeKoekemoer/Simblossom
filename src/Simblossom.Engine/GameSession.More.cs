@@ -25,6 +25,7 @@ public sealed partial class GameSession
         WalkToPoint c => DoWalkToPoint(c.X, c.Y),
         Sit c => DoSit(c.Spot),
         StandUp => DoStandUp(),
+        LeaveFarm => DoLeaveFarm(),
         TapChime c => DoTapChime(c.Index),
         TapVisitor => DoTapVisitor(),
         UpgradeFence c => DoUpgradeFence(c.FieldId),

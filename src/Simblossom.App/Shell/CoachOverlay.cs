@@ -429,15 +429,17 @@ public sealed class CoachOverlay : Grid
         }
 
         // One highlight at a time: the last of the things the step points at that is on screen right now. The green button is only there once a plot
-        // is chosen, the Go button once a building is tapped, so the ring moves from the one to the next as the player goes.
+        // is chosen, the Go button once a building is tapped, so the ring moves from the one to the next as the player goes. The one exception
+        // (P20) is a step with lightAll, the fishing step: the bar with the green zone and the Hold button are used together, so both are lit.
         var rects = new List<Rect>();
         string litFocus = "";
         foreach (string focus in step.Foci)
         {
             if (_host.FocusRect(focus) is { } r && r.Width >= 2 && r.Height >= 2 && r.Right >= 0 && r.Bottom >= 0 && r.X <= Width && r.Y <= Height)
             {
-                rects = [r];
-                litFocus = focus;
+                if (step.LightAll) rects.Add(r);
+                else rects = [r];
+                litFocus = step.LightAll ? litFocus + "+" + focus : focus;
             }
         }
         if (rects.Count == 0)

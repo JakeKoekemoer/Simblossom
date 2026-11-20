@@ -294,6 +294,9 @@ public sealed partial class FarmScreen : Grid
                 Canvas.Wake();
                 Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(500), () => UiProbe.Note("draworder " + Canvas.Scene.LastOrder));
                 break;
+            case "where": // P20: where the farmer stands, as a probe note (for P20-playtest.ps1)
+                UiProbe.Note(FormattableString.Invariant($"farmer x={_session.Farmer.X:0.0} y={_session.Farmer.Y:0.0} sitting={_session.State.Player.Sitting}"));
+                break;
             case "probe":
                 ReportProbe();
                 break;

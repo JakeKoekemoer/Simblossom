@@ -552,7 +552,7 @@
     {
         "check":  "reel: a bite moves on to landing the fish, which explains holding the button to keep the fish in the zone",
         "status":  "pass",
-        "detail":  "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. If it slips off, cast again."
+        "detail":  "Hold the round button to lift the green zone, the box on the bar. Keep the fish inside the box until the bar on the right fills. Let go and the box sinks. If it slips off, cast again."
     },
     {
         "check":  "keep: a catch moves on to Keep, with the ring on it",
@@ -670,9 +670,9 @@
         "detail":  "One more night"
     },
     {
-        "check":  "night 2: the morning shows the finished bench",
+        "check":  "night 2: the last step skips the Good morning screen, so Grandpas goodbye shows alone on the farm (P20)",
         "status":  "pass",
-        "detail":  ""
+        "detail":  "Back to school"
     },
     {
         "check":  "done: the last step is Grandpa saying goodbye",

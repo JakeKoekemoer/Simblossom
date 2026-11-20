@@ -1,5 +1,5 @@
 {
-  "_comment": "The guided walkthrough, played on the practice farm before the real game starts (and again from How to play). It walks the whole game: moving, the field, the growth card, harvest, decoration, resting on the bench, the store, upgrades, fishing, the night and the market. Each step shows a message and waits for the player to do one thing (wait: a signal, or next for the Next button). screen = where the message shows (one or several, comma separated; default farm). focus = what to point at (hud:<control id>, a trailing * matches the first control starting with the rest, or world:<target>). camera = where the camera flies to when the step starts. position = centre, top, bottom, right or bottomright. grants = what the player is given when the step is entered (coins, item, seeds, tool, stamina: the bar is set to the amount); the practice farm is never saved, so none of it reaches the real farm. British English, short, no clocks or countdowns. completesTips are tip cards this already taught, so they are not shown again. speaker = who says it: grandpa (the default), child or narration (Appendix C1b); reply = the child’s short answer under Grandpa’s message (at most 90 characters, Grandpa’s steps only); {name} in a text is the player’s name.",
+  "_comment": "The guided walkthrough, played on the practice farm before the real game starts (and again from How to play). It walks the whole game: moving, the field, the growth card, harvest, decoration, resting on the bench, the store, upgrades, fishing, the night and the market. Each step shows a message and waits for the player to do one thing (wait: a signal, or next for the Next button; lightAll lights every focus together, only for the fishing step). screen = where the message shows (one or several, comma separated; default farm). focus = what to point at (hud:<control id>, a trailing * matches the first control starting with the rest, or world:<target>). camera = where the camera flies to when the step starts. position = centre, top, bottom, right or bottomright. grants = what the player is given when the step is entered (coins, item, seeds, tool, stamina: the bar is set to the amount); the practice farm is never saved, so none of it reaches the real farm. British English, short, no clocks or countdowns. completesTips are tip cards this already taught, so they are not shown again. speaker = who says it: grandpa (the default), child or narration (Appendix C1b); reply = the child’s short answer under Grandpa’s message (at most 90 characters, Grandpa’s steps only); {name} in a text is the player’s name.",
   "completesTips": [
     "farm-basics",
     "farm-tools",
@@ -435,8 +435,9 @@
       "wait": "caught",
       "position": "bottom",
       "focus": "hud:farm.fishing.reel,hud:farm.fishing.hold",
+      "lightAll": true,
       "title": "Land the fish",
-      "text": "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. If it slips off, cast again."
+      "text": "Hold the round button to lift the green zone, the box on the bar. Keep the fish inside the box until the bar on the right fills. Let go and the box sinks. If it slips off, cast again."
     },
     {
       "id": "keep",

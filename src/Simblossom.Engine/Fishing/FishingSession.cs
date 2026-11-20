@@ -90,6 +90,16 @@ public sealed class FishingSession(FishRules rules, Action<IGameEvent> raise)
         return true;
     }
 
+    /// <summary>Puts the line away in any phase, even with a fish on (the player has left the farm): the fish gets off, nothing is lost or kept.</summary>
+    public bool Abandon()
+    {
+        if (Phase == FishingPhase.Idle) return false;
+        Phase = FishingPhase.Idle;
+        Rolled = null;
+        raise(new FishingStopped());
+        return true;
+    }
+
     /// <summary>Moves the line on by this many seconds. One phase change per call, so the windows are exactly as long as the content says.</summary>
     public void Tick(float seconds)
     {

@@ -160,6 +160,26 @@ public class FishingSessionTests
     }
 
     [Fact]
+    public void Abandoning_PutsTheLineAwayInAnyPhase_EvenWhileReeling_AndSaysSo()
+    {
+        var reeling = Reeling(5);
+        reeling.Events.Clear();
+        Assert.Equal(FishingPhase.Reeling, reeling.Session.Phase);
+
+        Assert.True(reeling.Session.Abandon());
+
+        Assert.Equal(FishingPhase.Idle, reeling.Session.Phase);
+        Assert.Contains(reeling.Events, e => e is FishingStopped);
+
+        var casting = new Rig();
+        casting.Session.Cast(Rig.Context(1));
+        Assert.True(casting.Session.Abandon());
+        Assert.Equal(FishingPhase.Idle, casting.Session.Phase);
+
+        Assert.False(new Rig().Session.Abandon());   // nothing to put away
+    }
+
+    [Fact]
     public void Interrupting_IsIgnoredWhileReeling()
     {
         var rig = new Rig();

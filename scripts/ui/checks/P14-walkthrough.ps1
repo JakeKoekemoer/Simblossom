@@ -14,10 +14,11 @@ function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Labe
 function Title-Is([string]$Text) { $pill = Label-Of 'tutorial.expand'; ((Label-Of 'tutorial.title') -eq $Text) -or ($pill -like "* $([char]0xB7) $Text") -or ($pill -like "*: $Text") }   # the card, or the pill when the message is minimised
 function Veil-On { Has 'tutorial.spotlight' }   # the light grey veil over everything except what the step points at
 
-# True when the middle of a control (or of any control whose id starts with the prefix) sits inside the gold ring.
-function Ring-Around([string]$IdOrPrefix) {
+# True when the middle of a control (or of any control whose id starts with the prefix) sits inside the gold ring (the first by default, or the second
+# ring, which only the fishing step lights, P20).
+function Ring-Around([string]$IdOrPrefix, [string]$RingId = 'tutorial.ring') {
     $m = Get-Map
-    $ring = $m.Controls['tutorial.ring']
+    $ring = $m.Controls[$RingId]
     if (-not $ring) { return $false }
     $targets = @($m.Controls.Values | Where-Object { $_.Id -eq $IdOrPrefix -or $_.Id -like "$IdOrPrefix*" })
     foreach ($t in $targets) {
@@ -324,7 +325,7 @@ Shot 'P14-pond'
 [void](Tap-Id 'farm.world.pond' 800)
 Check 'pond: walking to the bank opens the pond card with Cast a line ringed' ((Wait-Step 'Cast a line' 30) -and (Ring-Around 'farm.pond.cast')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.pond.cast' 100)   # a bite comes two to seven seconds after the cast, and a missed one ends the line: look at once
-Check 'bite: casting moves on to waiting for a bite, with the ring on the round button' (((Title-Is 'Wait for a bite') -or (Title-Is 'Land the fish')) -and (Ring-Around 'farm.fishing.hold')) (Label-Of 'tutorial.title')
+Check 'bite: casting moves on to waiting for a bite, with the ring on the round button' (((Title-Is 'Wait for a bite') -or (Title-Is 'Land the fish')) -and ((Ring-Around 'farm.fishing.hold') -or (Ring-Around 'farm.fishing.hold' 'tutorial.ring.2'))) (Label-Of 'tutorial.title')
 Shot 'P14-bite-wait'
 Check 'reel: a bite moves on to landing the fish, which explains holding the button to keep the fish in the zone' ((Wait-Step 'Land the fish' 40) -and ((Label-Of 'tutorial.text') -like '*Hold the round button*green zone*')) (Label-Of 'tutorial.text')
 Shot 'P14-reel'
@@ -383,9 +384,8 @@ Shot 'P14-head-home'
 Check 'night 2: back on the farm, the moon is ringed again' ((Screen-Is 'farm') -and (Wait-Step 'One more night' 8) -and (Ring-Around 'farm.moon')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.moon' 1500)
 [void](Tap-Id 'endofday.sleep' 2500)
-Check 'night 2: the morning shows the finished bench' (@((Get-Map).Controls.Values | Where-Object { $_.Label -like '*Bench*' }).Count -gt 0) ''
+Check 'night 2: the last step skips the Good morning screen, so Grandpas goodbye shows alone on the farm (P20)' ((Wait-Step 'Back to school' 8) -and (Screen-Is 'farm') -and -not (Has 'morning.start')) (Label-Of 'tutorial.title')
 Shot 'P14-morning-2'
-[void](Tap-Id 'morning.start' 2000)
 Check 'done: the last step is Grandpa saying goodbye' ((Wait-Step 'Back to school' 6) -and ((Label-Of 'tutorial.next') -eq 'Say goodbye') -and ((Label-Of 'tutorial.speaker') -eq 'GRANDPA')) (Label-Of 'tutorial.next')
 Shot 'P14-done'
 

@@ -207,6 +207,24 @@ public sealed partial class GameSession
         return CommandResult.Done;
     }
 
+    /// <summary>
+    /// P20 (owner play-test): leaving the farm for the village map puts the farmer at the road edge, the spawn point where the bus left them. Whatever they
+    /// were doing is put away first: a walk (it would carry on to its target), the bench, the fishing line. It is not an arrival, so nothing the farmer
+    /// reaches is counted. With no farm world to walk in (a rule test) there is nowhere to go and nothing happens.
+    /// </summary>
+    private CommandResult DoLeaveFarm()
+    {
+        if (World is null) return CommandResult.Done;
+        _fishing?.Abandon();
+        _holdingRod = false;
+        _path = null;
+        _onArrival = null;
+        if (State.Player.Sitting) StandNow();
+        var spawn = World.Layout.Spawn;
+        PlaceFarmer(spawn.X, spawn.Y);   // also puts Grandpa beside the child again on the practice farm
+        return CommandResult.Done;
+    }
+
     private void StandNow()
     {
         State.Player.Sitting = false;

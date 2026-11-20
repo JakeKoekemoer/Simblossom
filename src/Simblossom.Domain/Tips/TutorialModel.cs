@@ -19,9 +19,10 @@ namespace Simblossom.Domain.Tips;
 /// <param name="Grants">What the player is given when the step is entered: coins, item, seeds, tool (the rod) or stamina (the bar is set to Amount).</param>
 /// <param name="Speaker">Who says the message (OWN G29 to G33): "grandpa" (the default), "child" or "narration" (see <see cref="TutorialSpeakers"/>).</param>
 /// <param name="Reply">The child's short answer, shown under Grandpa's message (at most 90 characters); only on a step Grandpa speaks.</param>
+/// <param name="LightAll">P20: light every thing the step points at, not just the last one that is on screen (exactly two foci). Only the fishing step uses it: the bar with the green zone and the Hold button are used together.</param>
 /// <param name="Minimise">The card starts minimised when the step begins (on the first step of a shop or village screen, so the message never sits over the controls); the player can open it, and it opens by itself again back on the farm.</param>
 public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null,
-    string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null, bool Minimise = false, string Speaker = TutorialSpeakers.Grandpa, string? Reply = null)
+    string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null, bool Minimise = false, string Speaker = TutorialSpeakers.Grandpa, string? Reply = null, bool LightAll = false)
 {
     /// <summary>Everything the step points at, in the order named (the first is the main one).</summary>
     public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
@@ -274,6 +275,7 @@ public static class TutorialValidator
                 if (!(focus.StartsWith("hud:", StringComparison.Ordinal) || focus.StartsWith("world:", StringComparison.Ordinal)))
                     problems.Add($"{name} has focus '{focus}'; it must start with hud: or world:.");
             if (step.Foci.Count > 3) problems.Add($"{name} points at {step.Foci.Count} things; at most three.");
+            if (step.LightAll && step.Foci.Count != 2) problems.Add($"{name} has lightAll, which needs exactly two things to point at (it has {step.Foci.Count}).");
             if (step.Camera is { } camera && !(camera.StartsWith("building:", StringComparison.Ordinal) || camera.StartsWith("field:", StringComparison.Ordinal) || camera.StartsWith("world:", StringComparison.Ordinal)))
                 problems.Add($"{name} has camera '{camera}'; it must start with building:, field: or world:.");
             if (step.Screens.Count == 0) problems.Add($"{name} belongs to no screen.");

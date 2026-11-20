@@ -20,9 +20,10 @@ public sealed record TutorialSignal(string Kind) : ICommand;
 /// button), <see cref="Focus"/> what to point at, <see cref="Camera"/> where the camera flies to, <see cref="Position"/> where the
 /// message sits (centre, top or bottom), and <see cref="Screen"/> the screen or panel it belongs to (the message gives way to a
 /// small pill on any other). <see cref="Speaker"/> is who says it ("grandpa", "child" or "narration"), <see cref="Reply"/> the child's
-/// answer under Grandpa's message (or null) and <see cref="ChildName"/> the player's name, for the child's portrait label.
+/// answer under Grandpa's message (or null), <see cref="ChildName"/> the player's name, for the child's portrait label, and <see cref="LightAll"/> that
+/// every thing the step points at is lit at once (the fishing step), not only the last one that is on screen.
 /// </summary>
-public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null, string Screen = "farm", bool Minimise = false, string Speaker = "grandpa", string? Reply = null, string ChildName = "")
+public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null, string Screen = "farm", bool Minimise = false, string Speaker = "grandpa", string? Reply = null, string ChildName = "", bool LightAll = false)
 {
     public bool IsInfo => Wait == "next";
 

@@ -81,6 +81,9 @@ public sealed record WalkToPoint(float X, float Y) : ICommand;
 public sealed record Sit(string Spot = "") : ICommand;
 public sealed record StandUp : ICommand;
 
+/// <summary>P20: the player leaves the farm for the village map. The farmer is put at the road edge (where the bus left them); a walk, the bench and the fishing line are put away. Raises no arrival.</summary>
+public sealed record LeaveFarm : ICommand;
+
 /// <summary>SB-26: play a chime while sitting. 0 to 4 are the bell-flowers at the bench's feet, 5 to 7 the tubes of a placed Wind chime.</summary>
 public sealed record TapChime(int Index) : ICommand;
 

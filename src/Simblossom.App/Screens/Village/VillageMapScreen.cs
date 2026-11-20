@@ -253,6 +253,9 @@ public sealed class VillageMapScreen : GameScreen
         var date = session.State.Date;
         _title.Text = $"Village · {date.Weekday.ToString()[..3]}, Day {date.Day}";
         _card.IsVisible = false;
+        // P20: a token walk that was still going when the map was closed must not finish later and move the token (or open a card) on this visit.
+        _walkToken++;
+        this.AbortAnimation("mapwalk");
         _walking = false;
 
         if (argument is { Length: > 0 }) _here = argument;
