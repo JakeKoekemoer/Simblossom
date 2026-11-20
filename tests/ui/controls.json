@@ -3462,5 +3462,19 @@
                                         "stay":  "wardrobe"
                                     },
                          "order":  0
+                     },
+                     {
+                         "row":  "D3.86",
+                         "screen":  "Walkthrough",
+                         "control":  "Back to the tutorial pill (shown away from the step's screen)",
+                         "id":  "tutorial.expand",
+                         "setup":  [
+                                       "closepanels",
+                                       "screen farm"
+                                   ],
+                         "expect":  {
+                                        "coveredBy":  "scripts/ui/checks/P17-tutorial.ps1"
+                                    },
+                         "order":  0
                      }]
 }

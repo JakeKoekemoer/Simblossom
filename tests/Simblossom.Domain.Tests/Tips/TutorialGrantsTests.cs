@@ -153,6 +153,27 @@ public class TutorialGrantsTests
         Assert.Contains(Check(step with { Screen = "counter,nowhere" }), p => p.Contains("nowhere"));
     }
 
+    [Fact]
+    public void AStepMayAskToStartMinimised()
+    {
+        var step = new TutorialStepDef("a", "A", "Text.", "next", Minimise: true);
+
+        Assert.True(step.Minimise);
+        Assert.False(new TutorialStepDef("b", "B", "Text.", "next").Minimise);
+        Assert.Empty(Check(step));
+    }
+
+    [Theory]
+    [InlineData("counter.tab.buy")]
+    [InlineData("counter.added")]
+    [InlineData("upgrades.picked.bench")]
+    [InlineData("bite")]
+    [InlineData("panel.marketresults")]
+    public void TheShopUpgradeFishingAndMarketSignals_AreKnown(string signal)
+    {
+        Assert.Contains(signal, TutorialService.Signals);
+    }
+
     [Theory]
     [InlineData("panel.plotdetails")]
     [InlineData("arrived.decor")]

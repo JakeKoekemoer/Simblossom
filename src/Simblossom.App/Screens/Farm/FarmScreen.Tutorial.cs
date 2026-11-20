@@ -40,8 +40,22 @@ public sealed partial class FarmScreen
     /// <summary>The "Drag to look around" hint is no use while the walkthrough says it better.</summary>
     public void HideHint() => _hint.IsVisible = false;
 
+    private bool ActionIsForTheStepsPlot()
+    {
+        string? chosen = Canvas.Scene.SelectedPlotId;
+        if (chosen is null) return false;
+        foreach (string focus in _session?.TutorialStep?.Foci ?? [])
+        {
+            if (!focus.StartsWith("world:plot-", StringComparison.Ordinal)) continue;
+            return WorldTargetFor(focus[6..]) is not { } plot || plot.Id.ToString() == $"plot:{chosen}";
+        }
+        return true;
+    }
+
     private Rect? HudRect(string id)
     {
+        // The green button is for the chosen plot. When the step names a plot (the ripe one), it points at that plot first and at the button only once that plot is chosen: one highlight at a time.
+        if (id == "farm.action" && !ActionIsForTheStepsPlot()) return null;
         var view = FindById(_hud, id);
         if (view is null || view.Width <= 0 || view.Height <= 0) return null;
 

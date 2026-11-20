@@ -23,11 +23,11 @@ public class TutorialContentTests
         ("basket", "tool.basket"), ("harvest", "harvested"), ("satchel", "panel.satchel"),
         ("charm", "next"), ("decor-spot", "arrived.decor"), ("decor-place", "decor.placed"), ("charm-up", "next"),
         ("worn-out", "next"), ("bench-tap", "sat"), ("bench-rest", "rested"), ("bench-up", "stood"),
-        ("map", "panel.map"), ("store", "panel.store"), ("counter", "panel.counter"), ("sell", "sold"), ("buy", "bought"), ("shop-done", "next"),
-        ("upgrade-open", "panel.upgrades"), ("upgrade-book", "upgrade.booked"), ("upgrade-done", "next"),
-        ("pond", "arrived.pond"), ("cast", "cast"), ("reel", "caught"), ("keep", "fish.kept"),
+        ("map", "panel.map"), ("store", "panel.store"), ("counter", "panel.counter"), ("sell", "sold"), ("buy-tab", "counter.tab.buy"), ("buy-add", "counter.added"), ("buy", "bought"), ("shop-back", "screen.farm"),
+        ("upgrade-cottage", "arrived.building.cottage"), ("upgrade-open", "panel.upgrades"), ("upgrade-pick", "upgrades.picked.bench"), ("upgrade-book", "upgrade.booked"), ("upgrade-back", "screen.farm"),
+        ("pond", "arrived.pond"), ("cast", "cast"), ("bite-wait", "bite"), ("reel", "caught"), ("keep", "fish.kept"),
         ("night", "panel.endofday"), ("sleep", "slept"), ("morning", "next"),
-        ("market-map", "panel.map"), ("market-go", "panel.marketstall"), ("stall-fish", "stall.fish"), ("stall-open", "market.opened"), ("results", "next"), ("results-home", "screen.farm"),
+        ("market-map", "panel.map"), ("market-go", "panel.marketstall"), ("stall-fish", "stall.fish"), ("stall-open", "market.opened"), ("market-run", "panel.marketresults"), ("results", "next"), ("results-home", "screen.farm"),
         ("night2", "panel.endofday"), ("sleep2", "slept"), ("done", "next"),
     ];
 
@@ -106,7 +106,7 @@ public class TutorialContentTests
     [Fact]
     public void AFarmStepThatNamesTheGreenButton_LightsIt()
     {
-        foreach (var step in Tutorial.Steps.Where(s => s.Screens.SequenceEqual(["farm"]) && s.Text.Contains("green", StringComparison.OrdinalIgnoreCase) && s.Text.Contains("button", StringComparison.OrdinalIgnoreCase)))
+        foreach (var step in Tutorial.Steps.Where(s => s.Screens.SequenceEqual(["farm"]) && System.Text.RegularExpressions.Regex.IsMatch(s.Text, @"green( \w+)? button", System.Text.RegularExpressions.RegexOptions.IgnoreCase)))
             Assert.Contains("hud:farm.action", step.Foci);
     }
 
@@ -119,8 +119,13 @@ public class TutorialContentTests
             ("store", "map", "hud:map.building.store"),
             ("counter", "store", "hud:store.seeds"),
             ("sell", "counter", "hud:counter.tab.sell"),
-            ("buy", "counter", "hud:counter.tab.buy"),
-            ("upgrade-book", "upgrades", "hud:upgrades.building.bench"),
+            ("buy-tab", "counter", "hud:counter.tab.buy"),
+            ("buy-add", "counter", "hud:counter.item.seed.carrot"),
+            ("buy", "counter", "hud:counter.buy"),
+            ("upgrade-pick", "upgrades", "hud:upgrades.building.bench"),
+            ("upgrade-book", "upgrades", "hud:upgrades.book"),
+            ("upgrade-back", "upgrades", "hud:upgrades.back"),
+            ("market-run", "marketscene", "hud:marketscene.skip"),
             ("market-go", "map", "hud:map.building.market"),
             ("stall-fish", "marketstall", "hud:stall.space*"),
             ("stall-open", "marketstall", "hud:stall.open"),
@@ -132,7 +137,7 @@ public class TutorialContentTests
             Assert.Equal([screen], Step(id).Screens);
             Assert.Equal(focus, Step(id).Foci[0]);
         }
-        Assert.Equal(["counter", "store", "map"], Step("shop-done").Screens);
+        Assert.Equal(["counter", "store", "map"], Step("shop-back").Screens);
         Assert.Equal(["morning", "farm"], Step("done").Screens);
         Assert.Equal(["morning", "farm"], Step("morning").Screens);
     }
@@ -170,7 +175,7 @@ public class TutorialContentTests
     public void TheUpgradeLesson_GivesEnoughToPayForTheBench()
     {
         var bench = TestContent.Real.Building("bench").Next(1)!;
-        var grants = Step("upgrade-open").Grants!;
+        var grants = Step("upgrade-cottage").Grants!;
 
         Assert.True(grants.Where(g => g.Type == "item" && g.Item == "timber").Sum(g => g.Amount) >= bench.Needs["timber"]);
         Assert.True(grants.Where(g => g.Type == "coins").Sum(g => g.Amount) >= bench.Coins);
@@ -194,7 +199,7 @@ public class TutorialContentTests
     {
         // The goods arrive when their step is entered, so the step that uses them comes after it.
         Assert.True(IndexOf("satchel") < IndexOf("sell"));
-        Assert.True(IndexOf("upgrade-open") < IndexOf("upgrade-book"));
+        Assert.True(IndexOf("upgrade-cottage") < IndexOf("upgrade-book"));
         Assert.True(IndexOf("pond") < IndexOf("keep"));
     }
 
@@ -209,8 +214,9 @@ public class TutorialContentTests
     public void ASignalThatComesTwice_IsAlwaysSeparatedByAStepWaitingForNext()
     {
         // Otherwise a player who does the later thing early would skip a whole lesson (TutorialService.Signal never jumps over a Next step).
+        // Looking around, zooming and coming back to the farm never jump ahead at all, so they may come as often as they like.
         var steps = Tutorial.Steps.ToList();
-        foreach (var group in steps.Select((s, i) => (s.Wait, i)).Where(p => p.Wait != "next").GroupBy(p => p.Wait).Where(g => g.Count() > 1))
+        foreach (var group in steps.Select((s, i) => (s.Wait, i)).Where(p => p.Wait != "next" && !TutorialService.NeverJump.Contains(p.Wait)).GroupBy(p => p.Wait).Where(g => g.Count() > 1))
         {
             var indices = group.Select(p => p.i).ToList();
             for (int a = 0; a + 1 < indices.Count; a++)
@@ -219,11 +225,55 @@ public class TutorialContentTests
     }
 
     [Fact]
-    public void TheWayBackToTheFarm_IsAlwaysBehindANextStep()
+    public void EveryStepThatWaitsForTheWayHome_LightsABackButton_SoThePlayerKnowsWhereToTap()
     {
-        // "screen.farm" fires whenever the farm is shown, so no earlier lesson may be skippable by walking home.
-        int home = IndexOf("results-home");
-        Assert.Equal("next", Tutorial.Steps[home - 1].Wait);
+        foreach (var step in Tutorial.Steps.Where(s => s.Wait == "screen.farm"))
+            Assert.NotEmpty(step.Foci);
+        Assert.Equal(["hud:counter.back", "hud:store.leave", "hud:map.close"], Step("shop-back").Foci);
+        Assert.Equal(["hud:upgrades.back"], Step("upgrade-back").Foci);
+        Assert.Equal(["hud:results.home"], Step("results-home").Foci);
+    }
+
+    [Fact]
+    public void TheShopAndUpgradeSteps_EachLightOneThing_InTheOrderTheyAreDone()
+    {
+        // One highlight at a time: pick the tab, add the seeds, press Buy; pick the bench, press the green button.
+        Assert.Equal(["buy-tab", "buy-add", "buy"], new[] { "buy-tab", "buy-add", "buy" }.OrderBy(IndexOf));
+        Assert.All(new[] { "buy-tab", "buy-add", "buy", "upgrade-pick", "upgrade-book", "upgrade-back" }, id => Assert.Single(Step(id).Foci));
+        Assert.True(IndexOf("buy-add") == IndexOf("buy-tab") + 1 && IndexOf("buy") == IndexOf("buy-add") + 1);
+        Assert.True(IndexOf("upgrade-book") == IndexOf("upgrade-pick") + 1);
+    }
+
+    [Fact]
+    public void TheFirstStepOnTheStoreAndTheUpgradesScreens_StartsMinimised()
+    {
+        Assert.True(Step("counter").Minimise);
+        Assert.True(Step("upgrade-pick").Minimise);
+        Assert.False(Step("cottage").Minimise);
+    }
+
+    [Fact]
+    public void FishingIsExplained_TheWaitTheBiteAndHoldingTheZoneOverTheFish()
+    {
+        Assert.True(IndexOf("cast") + 1 == IndexOf("bite-wait") && IndexOf("bite-wait") + 1 == IndexOf("reel"));
+        Assert.Contains("bite", Step("bite-wait").Text);
+        var reel = Step("reel").Text;
+        Assert.Contains("Hold", reel);
+        Assert.Contains("green zone", reel);
+        Assert.Contains("fish", reel);
+        Assert.Contains("bar", reel);
+    }
+
+    [Fact]
+    public void TheMarketRunIsExplained_VisitorsComeOneByOne_AndSkipJumpsToTheResults()
+    {
+        var run = Step("market-run");
+
+        Assert.True(IndexOf("stall-open") + 1 == IndexOf("market-run") && IndexOf("market-run") + 1 == IndexOf("results"));
+        Assert.Contains("Neighbours", run.Text);
+        Assert.Contains("Skip", run.Text);
+        Assert.Equal(["marketscene"], run.Screens);
+        Assert.Contains("one at a time", Step("stall-open").Text);
     }
 
     [Fact]

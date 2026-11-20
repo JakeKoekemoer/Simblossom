@@ -31,6 +31,14 @@ public sealed class CoachOverlay : Grid
     private bool _collapsed;
     private string? _lastStepId;
 
+    /// <summary>A step on a shop or village screen starts minimised by itself (see TutorialStepDef.Minimise); back on the farm the card opens again.</summary>
+    private bool _autoMinimised;
+
+    /// <summary>The step is not for the screen the player is on (they walked away from it): only the pill shows, at the bottom, and tapping it takes them back.</summary>
+    private bool _away;
+
+    private bool Minimised => _collapsed || _autoMinimised;
+
     /// <summary>Skip tutorial ends everything, so the first tap only arms it (the button says so) and a second tap within a few seconds does it.</summary>
     private bool _skipArmed;
     private int _skipToken;
@@ -125,7 +133,7 @@ public sealed class CoachOverlay : Grid
         _expandLabel.MaximumWidthRequest = 260;
         _expand = Ui.Pill("tutorial.expand", _expandLabel, height: 34);
         _expand.IsVisible = false;
-        _expand.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => SetCollapsed(false)) });
+        _expand.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(OnPillTapped) });
         Children.Add(_expand);
 
         // SB-3: while the farmer walks to what was just tapped, the card shrinks to three dots in the same place.
@@ -148,10 +156,10 @@ public sealed class CoachOverlay : Grid
 
     private readonly Border _waiting;
 
-    /// <summary>How far a card at the bottom sits above the edge: clear of the tool dock on the farm, close to the edge on the village screens (their controls need the room).</summary>
     /// <summary>The card is never wider than about a third of the screen (at least 220), so on a narrow phone it still leaves the controls of the store, the counter and the market usable.</summary>
     private double CardWidth(double wanted) => Width > 0 ? Math.Min(wanted, Math.Max(220, Width * 0.38)) : wanted;
 
+    /// <summary>How far a card at the bottom sits above the edge: clear of the tool dock on the farm, close to the edge on the village screens (their controls need the room).</summary>
     private double BottomMargin => _host.CurrentScreen == ScreenHost.Farm ? 74 : 14;
 
     /// <summary>
@@ -160,15 +168,17 @@ public sealed class CoachOverlay : Grid
     /// </summary>
     private void UpdatePrompt()
     {
-        bool minimised = IsVisible && _step?.PromptMinimised(_host.Game.Session?.IsWalking == true) == true;
-        _card.IsVisible = !_collapsed && !minimised;
-        _waiting.IsVisible = !_collapsed && minimised;
-        _expand.IsVisible = IsVisible && _collapsed;
+        bool walking = IsVisible && _step?.PromptMinimised(_host.Game.Session?.IsWalking == true) == true;
+        bool pill = Minimised || _away;
+        _card.IsVisible = !pill && !walking;
+        _waiting.IsVisible = !pill && walking;
+        _expand.IsVisible = IsVisible && pill;
     }
 
     private void SetCollapsed(bool collapsed)
     {
         _collapsed = collapsed;
+        if (!collapsed) _autoMinimised = false;
         UpdatePrompt();
         PlaceRing();   // the veil goes with the card
         _host.Report();
@@ -177,9 +187,11 @@ public sealed class CoachOverlay : Grid
     /// <summary>The pill says which step this is, and nudges once when it changes so a player who has it minimised sees the walkthrough move on.</summary>
     private void UpdatePill(TutorialStepInfo step, bool changed)
     {
-        _expandLabel.Text = $"\u25b8 {step.Number}/{step.Total} \u00b7 {step.Title}";
-        SemanticProperties.SetDescription(_expand, $"Open the tutorial. Step {step.Number} of {step.Total}: {step.Title}.");
-        if (!changed || !_collapsed || _host.Settings.ReducedEffects) return;
+        _expandLabel.Text = _away ? $"\u25b8 Back to the tutorial: {step.Title}" : $"\u25b8 {step.Number}/{step.Total} \u00b7 {step.Title}";
+        SemanticProperties.SetDescription(_expand, _away
+            ? $"Go back to the tutorial. Step {step.Number} of {step.Total}: {step.Title}."
+            : $"Open the tutorial. Step {step.Number} of {step.Total}: {step.Title}.");
+        if (!changed || !Minimised || _host.Settings.ReducedEffects) return;
         this.AbortAnimation("coach-nudge");
         var nudge = new Animation();
         nudge.Add(0, 0.5, new Animation(v => _expand.Scale = v, 1.0, 1.14, Easing.SinOut));
@@ -187,16 +199,21 @@ public sealed class CoachOverlay : Grid
         nudge.Commit(this, "coach-nudge", 16, 520);
     }
 
-    /// <summary>Shows this step, or hides the overlay when there is none (or it should not show right now).</summary>
-    public void Update(TutorialStepInfo? step)
+    /// <summary>
+    /// Shows this step, or hides the overlay when there is none. <paramref name="here"/> is false when the player is on a screen the step is
+    /// not about: then only the pill shows, at the bottom, and tapping it takes them back to the step.
+    /// </summary>
+    public void Update(TutorialStepInfo? step, bool here = true)
     {
         _step = step;
+        _away = step is not null && !here;
         if (step is null)
         {
             IsVisible = false;
             _waiting.IsVisible = false;
             _expand.IsVisible = false;
             _collapsed = false;   // a replay starts with the card open
+            _autoMinimised = false;
             _lastStepId = null;
             _timer.Stop();
             StopAnimations();
@@ -206,6 +223,8 @@ public sealed class CoachOverlay : Grid
         bool changed = step.Id != _lastStepId;
         _lastStepId = step.Id;
         if (changed) DisarmSkip();
+        if (changed && step.Minimise) _autoMinimised = true;                          // the first step on a shop screen: out of the way of the shop
+        if (changed && step.Screens.Contains("farm")) _autoMinimised = false;         // back on the farm the card opens again
 
         _stepLabel.Text = $"STEP {step.Number} OF {step.Total}";
         _title.Text = step.Title;
@@ -239,6 +258,13 @@ public sealed class CoachOverlay : Grid
         _expand.VerticalOptions = centred ? LayoutOptions.Start : _card.VerticalOptions;
         _expand.HorizontalOptions = centred ? LayoutOptions.Start : _card.HorizontalOptions;
         _expand.Margin = centred ? new Thickness(24, 96, 0, 0) : _card.Margin;
+        if (_away)
+        {
+            // Away from the step's screen the pill is a fixed item at the bottom middle, where no screen keeps a control.
+            _expand.VerticalOptions = LayoutOptions.End;
+            _expand.HorizontalOptions = LayoutOptions.Center;
+            _expand.Margin = new Thickness(0, 0, 0, 8);
+        }
         UpdatePill(step, changed);
 
         IsVisible = true;
@@ -248,6 +274,19 @@ public sealed class CoachOverlay : Grid
         if (!_timer.IsRunning) _timer.Start();
         if (step.Id == "pan") StartDot();
         else StopDot();
+    }
+
+    /// <summary>The pill: opens the card, or (when the player has left the step behind) takes them back to the screen it is about.</summary>
+    private void OnPillTapped()
+    {
+        if (_away && _step is { } step)
+        {
+            _collapsed = false;
+            _autoMinimised = false;
+            _host.ReturnToTutorial(step.ReturnTarget);
+            return;
+        }
+        SetCollapsed(false);
     }
 
     private void OnNext() => _host.Game.Session?.Execute(new TutorialNext());
@@ -282,18 +321,19 @@ public sealed class CoachOverlay : Grid
     /// <summary>Puts the ring round the thing the step points at; hides it when that is not on screen.</summary>
     private void PlaceRing()
     {
-        if (_step is not { } step || step.Foci.Count == 0 || !IsVisible)
+        if (_step is not { } step || step.Foci.Count == 0 || !IsVisible || _away)
         {
             HideRing();
             return;
         }
 
-        // Everything the step points at that is on screen right now (the green button is only there once a plot is chosen).
+        // One highlight at a time: the last of the things the step points at that is on screen right now. The green button is only there once a plot
+        // is chosen, the Go button once a building is tapped, so the ring moves from the one to the next as the player goes.
         var rects = new List<Rect>();
-        foreach (string focus in step.Foci.Take(2))
+        foreach (string focus in step.Foci)
         {
             if (_host.FocusRect(focus) is { } r && r.Width >= 2 && r.Height >= 2 && r.Right >= 0 && r.Bottom >= 0 && r.X <= Width && r.Y <= Height)
-                rects.Add(r);
+                rects = [r];
         }
         if (rects.Count == 0)
         {
@@ -301,7 +341,7 @@ public sealed class CoachOverlay : Grid
             return;
         }
 
-        if (_collapsed)
+        if (Minimised)
         {
             // A minimised tutorial keeps the ring but not the grey veil: the player has chosen to look at the game as it is.
             _spotlight.IsVisible = false;

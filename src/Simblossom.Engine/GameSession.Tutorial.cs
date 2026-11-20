@@ -8,7 +8,7 @@ public sealed partial class GameSession
 {
     private TutorialStepInfo? Info(TutorialStepDef? step) => step is null
         ? null
-        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position, step.Button, step.Screen);
+        : new TutorialStepInfo(TutorialService.Number(State.Flags), Content.Tutorial.Steps.Count, step.Id, Say(step.Title), Say(step.Text), step.Wait, step.Focus, step.Camera, step.Position, step.Button, step.Screen, step.Minimise);
 
     /// <summary>The step to show now, or null when the walkthrough is not running (finished, skipped, or a farm that never had it).</summary>
     public TutorialStepInfo? TutorialStep => Info(TutorialService.Current(Content.Tutorial.Steps, State.Flags));
@@ -117,6 +117,7 @@ public sealed partial class GameSession
             Bought => "bought",
             BuildingBooked => "upgrade.booked",
             CastStarted => "cast",
+            BiteStarted => "bite",
             FishCaught => "caught",
             FishKept => "fish.kept",
             StallStocked { IsFish: true } => "stall.fish",

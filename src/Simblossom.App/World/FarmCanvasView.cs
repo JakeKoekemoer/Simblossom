@@ -17,6 +17,12 @@ public sealed class FarmCanvasView : GraphicsView
 {
     private const float TapSlop = 10f;
 
+    /// <summary>
+    /// How far past each edge of the farm the view may be dragged, in world units: enough that the message card of the walkthrough (about a third of the
+    /// screen) can sit beside the pond or the cottage with the thing it points at still in the clear, even at the edge of the map.
+    /// </summary>
+    private const float FarmOverscroll = 300f;
+
     private readonly FarmDrawable _drawable;
     private readonly MapTileRenderer _tiles;
     private readonly IDispatcherTimer _timer;
@@ -44,7 +50,7 @@ public sealed class FarmCanvasView : GraphicsView
         float density = (float)DeviceDisplay.MainDisplayInfo.Density;
         Sprites = new SpriteStore(catalog, cache, density);
         _tiles = new MapTileRenderer(catalog, cache, "scenes/farm_world_map_nobuildings");
-        Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps);
+        Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll);
         _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout);
         Drawable = _drawable;
         BackgroundColor = Color.FromArgb("#A5BF7A");
@@ -94,7 +100,7 @@ public sealed class FarmCanvasView : GraphicsView
     {
         _session = session;
         _drawable.Session = session;
-        if (session is not null) Camera.JumpTo(new Vector2(session.Farmer.X, session.Farmer.Y));
+        if (session is not null) Camera.JumpTo(new Vector2(session.Farmer.X, session.Farmer.Y), tight: true);
         CameraChanged?.Invoke();
         Wake();
     }

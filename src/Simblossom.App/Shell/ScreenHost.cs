@@ -397,8 +397,19 @@ public sealed class ScreenHost : Grid
         var step = Game.Session?.TutorialStep;
         bool farmClear = CurrentScreen == Farm && _panels.All(p => p.ScreenId == "endofday");
         string here = _panels.Count > 0 ? _panels[^1].ScreenId : CurrentScreen;
-        bool show = step is not null && (Settings.Tips || Game.IsPractice) && step.ShowsOn(here, farmClear);
-        _coach.Update(show ? step : null);
+        bool enabled = step is not null && (Settings.Tips || Game.IsPractice);
+        bool onItsScreen = enabled && step!.ShowsOn(here, farmClear);
+        // Away from the step's screen the walkthrough does not vanish: a small pill stays at the bottom, and tapping it goes back to the step.
+        bool awayPill = enabled && !onItsScreen && Game.IsPractice
+            && CurrentScreen is not (Title or "newfarm" or "intro" or "deletefarm" or "") && _panels.Count == 0; // a panel over the screen (menu, scene, tip) has the player's attention
+        _coach.Update(onItsScreen || awayPill ? step : null, onItsScreen);
+    }
+
+    /// <summary>The pill was tapped away from the step: go to the screen the step is about.</summary>
+    public void ReturnToTutorial(string target)
+    {
+        if (target == Farm && CurrentScreen == Farm && _panels.Count == 0) Toast("Tap the plot, then Details, to carry on.");
+        else Go(target);
     }
 
     /// <summary>Where a focus of the step is on screen (see GameScreen.FocusRect, and the farm screen own): the control of whatever is on top.</summary>

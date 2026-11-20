@@ -48,6 +48,7 @@ public sealed class UpgradesScreen : GameScreen
         _preview = 0;
         Refresh();
         Host.Report();
+        Game.Session?.Signal($"upgrades.picked.{id}"); // the walkthrough may be waiting for the bench to be picked
     }
 
     private void Refresh()

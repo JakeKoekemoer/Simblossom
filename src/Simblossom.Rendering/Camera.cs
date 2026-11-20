@@ -79,10 +79,11 @@ public sealed class Camera
         Clamp();
     }
 
-    public void JumpTo(Vector2 world)
+    /// <summary>Puts the view on a world point. <paramref name="tight"/> keeps the usual 80 units of room past the edge (the first view of a farm, so it opens on the farm and not on its padding).</summary>
+    public void JumpTo(Vector2 world, bool tight = false)
     {
         Centre = world;
-        Clamp();
+        Clamp(tight ? MathF.Min(Overscroll, 80f) : Overscroll);
     }
 
     /// <summary>Changes the zoom step, keeping the given screen point (default: the middle) over the same world point.</summary>
@@ -160,14 +161,16 @@ public sealed class Camera
     }
 
     /// <summary>Keeps the view within the world plus the overscroll; a view wider than that is centred.</summary>
-    private void Clamp()
+    private void Clamp() => Clamp(Overscroll);
+
+    private void Clamp(float overscroll)
     {
-        Centre = new Vector2(ClampAxis(Centre.X, WorldWidth, ViewWidth / Zoom), ClampAxis(Centre.Y, WorldHeight, ViewHeight / Zoom));
+        Centre = new Vector2(ClampAxis(Centre.X, WorldWidth, ViewWidth / Zoom, overscroll), ClampAxis(Centre.Y, WorldHeight, ViewHeight / Zoom, overscroll));
     }
 
-    private float ClampAxis(float centre, float world, float view)
+    private static float ClampAxis(float centre, float world, float view, float overscroll)
     {
-        float min = -Overscroll + view / 2, max = world + Overscroll - view / 2;
+        float min = -overscroll + view / 2, max = world + overscroll - view / 2;
         return min > max ? world / 2 : Math.Clamp(centre, min, max);
     }
 }

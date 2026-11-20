@@ -32,7 +32,7 @@
     {
         "check":  "welcome: it says which step it is",
         "status":  "pass",
-        "detail":  "STEP 1 OF 52"
+        "detail":  "STEP 1 OF 58"
     },
     {
         "check":  "welcome: it can be skipped, and has a Next button",
@@ -250,7 +250,7 @@
         "detail":  "Harvest"
     },
     {
-        "check":  "harvest: the Harvest button has its own ring, so it is lit under the veil",
+        "check":  "harvest: once a plot is chosen the one ring moves from the plot to the green Harvest button",
         "status":  "pass",
         "detail":  ""
     },
@@ -305,7 +305,7 @@
         "detail":  ""
     },
     {
-        "check":  "bench: walking to it and sitting moves on to resting, with the ring on the bar",
+        "check":  "bench: walking to it and sitting moves on to resting, with the one ring on Get up",
         "status":  "pass",
         "detail":  "Rest a while"
     },
@@ -340,14 +340,19 @@
         "detail":  ""
     },
     {
-        "check":  "store: its card has Go to the store, with the second ring on it",
+        "check":  "store: once its card is open the one ring moves to Go to the store",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "counter: the conversation shows the next step with the ring on Buy seeds and supplies",
+        "check":  "counter: on the store screen the message minimises itself, out of the way of the shop",
         "status":  "pass",
-        "detail":  "Seeds and supplies"
+        "detail":  "▸ 30/58 · Seeds and supplies"
+    },
+    {
+        "check":  "counter: the pill names the step, and the ring is on Buy seeds and supplies",
+        "status":  "pass",
+        "detail":  "▸ 30/58 · Seeds and supplies"
     },
     {
         "check":  "counter: the lease button is not offered on the practice farm",
@@ -355,19 +360,34 @@
         "detail":  ""
     },
     {
-        "check":  "sell: the counter shows the sell step, with the ring on the Sell tab",
+        "check":  "sell: the counter step is minimised too, and the ring is on the Sell tab",
         "status":  "pass",
-        "detail":  "Sell your crops"
+        "detail":  "▸ 31/58 · Sell your crops"
     },
     {
-        "check":  "sell: the ring is round a Sell all button, and the message does not cover the Buy tab",
+        "check":  "away: leaving the counter, a pill stays at the bottom and says it goes back to the step",
+        "status":  "pass",
+        "detail":  "▸ Back to the tutorial: Sell your crops"
+    },
+    {
+        "check":  "away: no ring and no grey veil while the player is somewhere else",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "sell: selling a stack moves on to buying",
+        "check":  "away: tapping the pill goes back to the counter, where the step shows again",
         "status":  "pass",
-        "detail":  "Buy seeds"
+        "detail":  "counter"
+    },
+    {
+        "check":  "sell: with the Sell tab open the one ring moves to a Sell all button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sell: selling a stack moves on to going back to Buy",
+        "status":  "pass",
+        "detail":  "Back to Buy"
     },
     {
         "check":  "sell: the store paid for it on a weekday",
@@ -375,14 +395,34 @@
         "detail":  "150 -\u003e 242"
     },
     {
-        "check":  "buy: the message does not hide the Buy button or the carrot seeds",
+        "check":  "buy: the ring is on the Buy tab",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "buy: buying moves on to the coins-and-seeds step",
+        "check":  "buy: next the carrot seeds are lit, and only they",
         "status":  "pass",
-        "detail":  "Coins in, seeds out"
+        "detail":  ""
+    },
+    {
+        "check":  "buy: once the seeds are in the basket the one ring moves to the Buy button, which the message does not cover",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "shop-back: buying moves on to the way home, with the ring on the counter back button and no Got it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "shop-back: on the store screen the ring is on its leave button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "shop-back: on the map the ring is on its close button",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "home: the back buttons lead to the farm",
@@ -390,29 +430,29 @@
         "detail":  "farm"
     },
     {
-        "check":  "upgrade: the step points at the cottage, and says timber and coins were given",
+        "check":  "upgrade: back on the farm the card is open again, pointing at the cottage",
         "status":  "pass",
         "detail":  "Upgrades"
     },
     {
-        "check":  "upgrade: the cottage card has Upgrades, with the second ring on it",
+        "check":  "upgrade: with the cottage card open the one ring moves to Upgrades",
+        "status":  "pass",
+        "detail":  "Open Upgrades"
+    },
+    {
+        "check":  "upgrade: the upgrades screen starts with the message minimised, and the ring on the Bench row",
+        "status":  "pass",
+        "detail":  "▸ 38/58 · Pick the bench"
+    },
+    {
+        "check":  "upgrade: picking the bench moves the one ring to the green button",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "upgrade: the upgrades screen shows the bench step",
-        "status":  "pass",
-        "detail":  "Upgrade the bench"
-    },
-    {
-        "check":  "upgrade: the ring is round the Bench row and the green button",
+        "check":  "upgrade: booking moves on to the way back, with the ring on the back button and no Got it",
         "status":  "pass",
         "detail":  ""
-    },
-    {
-        "check":  "upgrade: booking moves on to the Booked step",
-        "status":  "pass",
-        "detail":  "Booked"
     },
     {
         "check":  "upgrade: back to the farm",
@@ -425,14 +465,24 @@
         "detail":  "Time to fish"
     },
     {
+        "check":  "pond: the message is not covering the pond (the camera has room past the edge of the farm)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "pond: walking to the bank opens the pond card with Cast a line ringed",
         "status":  "pass",
         "detail":  "Cast a line"
     },
     {
-        "check":  "reel: casting moves on to landing the fish",
+        "check":  "bite: casting moves on to waiting for a bite, with the ring on the round button",
         "status":  "pass",
         "detail":  "Land the fish"
+    },
+    {
+        "check":  "reel: a bite moves on to landing the fish, which explains holding the button to keep the fish in the zone",
+        "status":  "pass",
+        "detail":  "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. If it slips off, cast again."
     },
     {
         "check":  "keep: a catch moves on to Keep, with the ring on it",
@@ -470,22 +520,37 @@
         "detail":  "The market"
     },
     {
+        "check":  "market: the one ring is on the market square",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "market: once its card is open the one ring moves to the go button, not both at once",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "stall: the stall shows the stocking step, ringed on a space",
         "status":  "pass",
         "detail":  "Stock the stall"
     },
     {
-        "check":  "stall: the picker opens with the fish ringed",
+        "check":  "stall: once the picker opens the one ring moves to the fish, and the space behind it is no longer ringed",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "stall: the fish is on the stall, and the step moves on to opening it",
+        "check":  "stall: the fish is on the stall, and the step moves on to opening it, which says neighbours arrive one at a time",
         "status":  "pass",
-        "detail":  "Open the stall"
+        "detail":  "Press Open the stall. Then neighbours arrive one at a time; the price setting on the right changes what they pay."
     },
     {
-        "check":  "results: the market run ends on the results, with the step over them",
+        "check":  "market run: the visitors are explained, with the ring on Skip",
+        "status":  "pass",
+        "detail":  "Neighbours come to your stall one by one and buy what they like. Watch them, or press Skip to jump to the results."
+    },
+    {
+        "check":  "results: Skip jumps to the results, with the step over them",
         "status":  "pass",
         "detail":  "How did it go?"
     },

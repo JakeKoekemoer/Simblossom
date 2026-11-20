@@ -284,7 +284,8 @@
       "position": "top",
       "focus": "hud:store.seeds",
       "title": "Seeds and supplies",
-      "text": "The shopkeeper buys produce and sells seeds. Press Buy seeds & supplies to step up to the counter."
+      "text": "The shopkeeper buys produce and sells seeds. Press Buy seeds & supplies to step up to the counter.",
+      "minimise": true
     },
     {
       "id": "sell",
@@ -296,29 +297,47 @@
       "text": "Open the Sell tab and press Sell all beside your lettuce. The store buys on weekdays; the market is for weekends."
     },
     {
+      "id": "buy-tab",
+      "wait": "counter.tab.buy",
+      "screen": "counter",
+      "position": "bottom",
+      "focus": "hud:counter.tab.buy",
+      "title": "Back to Buy",
+      "text": "Now tap the Buy tab."
+    },
+    {
+      "id": "buy-add",
+      "wait": "counter.added",
+      "screen": "counter",
+      "position": "bottom",
+      "focus": "hud:counter.item.seed.carrot",
+      "title": "Add carrot seeds",
+      "text": "Tap the carrot seeds to put them in your basket."
+    },
+    {
       "id": "buy",
       "wait": "bought",
       "screen": "counter",
       "position": "bottom",
-      "focus": "hud:counter.tab.buy,hud:counter.item.seed.carrot",
-      "title": "Buy seeds",
-      "text": "Go back to the Buy tab, tap the carrot seeds to add them, then press the big Buy button."
+      "focus": "hud:counter.buy",
+      "title": "Buy",
+      "text": "Press the big Buy button to pay for them."
     },
     {
-      "id": "shop-done",
-      "wait": "next",
+      "id": "shop-back",
+      "wait": "screen.farm",
       "screen": "counter,store,map",
       "position": "bottom",
-      "button": "Got it",
-      "title": "Coins in, seeds out",
-      "text": "Selling earns coins; seeds cost coins. Use the back buttons to leave the counter, store and map."
+      "focus": "hud:counter.back,hud:store.leave,hud:map.close",
+      "title": "Back to the farm",
+      "text": "Selling earns coins; seeds cost coins. Tap the highlighted back button on each screen (the counter, the store, then the map) to get home."
     },
     {
-      "id": "upgrade-open",
-      "wait": "panel.upgrades",
+      "id": "upgrade-cottage",
+      "wait": "arrived.building.cottage",
       "position": "top",
       "camera": "building:cottage",
-      "focus": "world:building:cottage,hud:farm.card.upgrades",
+      "focus": "world:building:cottage",
       "title": "Upgrades",
       "grants": [
         {
@@ -331,25 +350,43 @@
           "amount": 130
         }
       ],
-      "text": "Coins and timber make better buildings. Here is some of each. Tap your cottage, then press Upgrades on its card."
+      "text": "Coins and timber make better buildings. Here is some of each. Tap your cottage."
+    },
+    {
+      "id": "upgrade-open",
+      "wait": "panel.upgrades",
+      "position": "top",
+      "focus": "hud:farm.card.upgrades",
+      "title": "Open Upgrades",
+      "text": "Press Upgrades on the cottage card."
+    },
+    {
+      "id": "upgrade-pick",
+      "wait": "upgrades.picked.bench",
+      "screen": "upgrades",
+      "position": "top",
+      "minimise": true,
+      "focus": "hud:upgrades.building.bench",
+      "title": "Pick the bench",
+      "text": "Tap Bench in the list on the left."
     },
     {
       "id": "upgrade-book",
       "wait": "upgrade.booked",
       "screen": "upgrades",
       "position": "top",
-      "focus": "hud:upgrades.building.bench,hud:upgrades.book",
-      "title": "Upgrade the bench",
-      "text": "Pick Bench in the list, then press the green button to book the upgrade. It is built while you sleep."
+      "focus": "hud:upgrades.book",
+      "title": "Book the upgrade",
+      "text": "Press the green button to book it. It is built while you sleep."
     },
     {
-      "id": "upgrade-done",
-      "wait": "next",
+      "id": "upgrade-back",
+      "wait": "screen.farm",
       "screen": "upgrades",
       "position": "top",
-      "button": "Got it",
+      "focus": "hud:upgrades.back",
       "title": "Booked",
-      "text": "The work starts tonight. Use the back button to return to the farm."
+      "text": "The work starts tonight. Tap the back button to return to the farm."
     },
     {
       "id": "pond",
@@ -376,12 +413,20 @@
       "text": "Press Cast a line."
     },
     {
+      "id": "bite-wait",
+      "wait": "bite",
+      "position": "bottom",
+      "focus": "hud:farm.fishing.hold",
+      "title": "Wait for a bite",
+      "text": "Now wait. The hint at the top tells you when a fish bites: then press the round button quickly."
+    },
+    {
       "id": "reel",
       "wait": "caught",
       "position": "bottom",
-      "focus": "hud:farm.fishing.hold",
+      "focus": "hud:farm.fishing.reel,hud:farm.fishing.hold",
       "title": "Land the fish",
-      "text": "Wait for a bite, then press the round button fast. Then hold it to keep the fish in the zone. Fishing costs no stamina."
+      "text": "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. If it slips off, cast again."
     },
     {
       "id": "keep",
@@ -448,7 +493,16 @@
       "position": "bottom",
       "focus": "hud:stall.open",
       "title": "Open the stall",
-      "text": "Press Open the stall. Neighbours come by and buy; the price setting on the right changes what they pay."
+      "text": "Press Open the stall. Then neighbours arrive one at a time; the price setting on the right changes what they pay."
+    },
+    {
+      "id": "market-run",
+      "wait": "panel.marketresults",
+      "screen": "marketscene",
+      "position": "right",
+      "focus": "hud:marketscene.skip",
+      "title": "The market runs",
+      "text": "Neighbours come to your stall one by one and buy what they like. Watch them, or press Skip to jump to the results."
     },
     {
       "id": "results",

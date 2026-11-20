@@ -117,7 +117,8 @@ public class TutorialServiceTests
         Assert.Contains(Check(Step("a", "next", "middle")), p => p.Contains("position"));
         Assert.Contains(Check(Step("a", "next", focus: "button:x")), p => p.Contains("focus"));
         Assert.Contains(Check(Step("a", "next", focus: "world:plot-ripe,button:x")), p => p.Contains("focus") && p.Contains("button:x")); // each one is checked
-        Assert.Contains(Check(Step("a", "next", focus: "hud:a,hud:b,hud:c")), p => p.Contains("at most two"));
+        Assert.Empty(Check(Step("a", "next", focus: "hud:a,hud:b,hud:c")));                       // the way back through three screens names one control on each
+        Assert.Contains(Check(Step("a", "next", focus: "hud:a,hud:b,hud:c,hud:d")), p => p.Contains("at most three"));
         Assert.Empty(Check(Step("a", "next", focus: "world:plot-ripe,hud:farm.action")));
         Assert.Equal(["world:plot-ripe", "hud:farm.action"], Step("a", "next", focus: "world:plot-ripe, hud:farm.action").Foci);
         Assert.Empty(Step("a", "next").Foci);

@@ -114,6 +114,21 @@ public class TutorialSeenTests
     }
 
     [Fact]
+    public void ComingBackToTheFarm_NeverSkipsALessonAhead_ButStillMovesOnWhenItIsWaitedFor()
+    {
+        var steps = new[] { Step("a", "planted"), Step("b", "screen.farm"), Step("c", "next") };
+        var flags = Running();
+
+        Assert.False(TutorialService.Signal(steps, flags, "screen.farm")); // the player left early: the lesson is still there to do
+        Assert.Equal(1, TutorialService.Number(flags));
+
+        TutorialService.Signal(steps, flags, "planted");
+        Assert.Equal(2, TutorialService.Number(flags));
+        Assert.True(TutorialService.Signal(steps, flags, "screen.farm"));
+        Assert.Equal(3, TutorialService.Number(flags));
+    }
+
+    [Fact]
     public void OtherSignals_StillGetAhead_OverStepsThatOnlyWaitForSignals()
     {
         var steps = new[] { Step("a", "planted"), Step("b", "watered"), Step("c", "harvested"), Step("d", "next") };

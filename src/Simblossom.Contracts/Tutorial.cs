@@ -21,7 +21,7 @@ public sealed record TutorialSignal(string Kind) : ICommand;
 /// message sits (centre, top or bottom), and <see cref="Screen"/> the screen or panel it belongs to (the message gives way to a
 /// small pill on any other).
 /// </summary>
-public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null, string Screen = "farm")
+public sealed record TutorialStepInfo(int Number, int Total, string Id, string Title, string Text, string Wait, string? Focus, string? Camera, string Position, string? Button = null, string Screen = "farm", bool Minimise = false)
 {
     public bool IsInfo => Wait == "next";
 
@@ -33,6 +33,12 @@ public sealed record TutorialStepInfo(int Number, int Total, string Id, string T
     /// until they arrive. The message then shrinks to three dots, and the next step's message replaces them when it is ready.
     /// </summary>
     public bool PromptMinimised(bool farmerWalking) => WaitsForArrival && farmerWalking;
+
+    /// <summary>
+    /// Where the pill that stays on every screen takes the player when they have left the step behind: the first screen the step names, except the
+    /// places that cannot be walked to on their own (the plot card, the satchel, the end of the day, the morning, the market run and its results), which lead back to the farm.
+    /// </summary>
+    public string ReturnTarget => Screens.Count == 0 || Screens[0] is "plotdetails" or "satchel" or "endofday" or "morning" or "marketscene" or "marketresults" ? "farm" : Screens[0];
 
     /// <summary>Every screen or panel the message shows on.</summary>
     public IReadOnlyList<string> Screens => Screen.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);

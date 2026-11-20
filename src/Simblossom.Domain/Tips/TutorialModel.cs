@@ -10,15 +10,16 @@ namespace Simblossom.Domain.Tips;
 /// </summary>
 /// <param name="Focus">
 /// What to point at: "hud:&lt;control id&gt;" or "world:&lt;target id&gt;" (a world target, "world:plot-overgrown" for the first weedy plot).
-/// A step that sends the player to two things names both, separated by a comma ("world:plot-ripe,hud:farm.action"): at most two.
+/// A step that sends the player to several things names them in order, separated by commas ("world:plot-ripe,hud:farm.action"): at most three. Only one is lit at a time, the last of them that is on screen, so the highlight moves on as the player goes (the ripe plot, then the green button).
 /// </param>
 /// <param name="Camera">Where the camera flies to when the step starts: "building:&lt;id&gt;", "field:home" or "world:&lt;target&gt;" (the same targets a focus can name).</param>
 /// <param name="Position">Where the message sits: "centre" (the big message in the middle), "top" or "bottom" (on the left), or "right" or "bottomright" (so a screen whose controls are on the left stays clear).</param>
 /// <param name="Button">The words on the Next button of an information step ("Next ›" when empty).</param>
 /// <param name="Screen">The screen or panel the message belongs to ("farm", "plotdetails", "map", "counter"…), or several, separated by commas. The message shows only on those; on any other screen it waits.</param>
 /// <param name="Grants">What the player is given when the step is entered: coins, item, seeds, tool (the rod) or stamina (the bar is set to Amount).</param>
+/// <param name="Minimise">The card starts minimised when the step begins (on the first step of a shop or village screen, so the message never sits over the controls); the player can open it, and it opens by itself again back on the farm.</param>
 public sealed record TutorialStepDef(string Id, string Title, string Text, string Wait, string? Focus = null, string? Camera = null, string Position = "top", string? Button = null,
-    string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null)
+    string Screen = "farm", IReadOnlyList<EffectDef>? Grants = null, bool Minimise = false)
 {
     /// <summary>Everything the step points at, in the order named (the first is the main one).</summary>
     public IReadOnlyList<string> Foci => string.IsNullOrWhiteSpace(Focus) ? [] : Focus.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
@@ -50,10 +51,11 @@ public static class TutorialService
     public const string SeenPrefix = "tutorial.seen.";
 
     /// <summary>
-    /// What looking around and zooming report. They never get the player ahead of a lesson (a pinch must not skip the zoom lessons); they are remembered instead,
-    /// so a lesson already done is passed when it comes.
+    /// What looking around, zooming and coming back to the farm report. They never get the player ahead of a lesson (a pinch must not skip the zoom lessons,
+    /// and walking home early must not skip the shop); they only count when a step is waiting for them (looking around and zooming are also remembered, so a lesson
+    /// already done is passed when it comes).
     /// </summary>
-    public static readonly IReadOnlyList<string> ViewSignals = ["pan", "zoom.in", "zoom.out"];
+    public static readonly IReadOnlyList<string> NeverJump = ["pan", "zoom.in", "zoom.out", "screen.farm"];
 
     /// <summary>Everything a step may wait for. "next" is the Next button; the rest come from the screen or from the game's own events.</summary>
     public static readonly IReadOnlyList<string> Signals =
@@ -62,6 +64,7 @@ public static class TutorialService
         "tool.hoe", "tool.seeds", "tool.can", "tool.basket", "planted", "watered", "harvested", "panel.satchel", "panel.endofday", "slept",
         "panel.plotdetails", "arrived.decor", "decor.placed", "sat", "rested", "stood", "panel.map", "panel.store", "panel.counter", "sold", "bought",
         "screen.farm", "panel.upgrades", "upgrade.booked", "arrived.pond", "cast", "caught", "fish.kept", "panel.marketstall", "stall.fish", "market.opened",
+        "counter.tab.buy", "counter.added", "upgrades.picked.bench", "bite", "panel.marketresults",
     ];
 
     /// <summary>The screens and panels a step may belong to (the ids the screen host uses).</summary>
@@ -112,7 +115,7 @@ public static class TutorialService
 
         int hit = -1;
         if (steps[index].Wait == signal) hit = index;
-        else if (signal != Next && !ViewSignals.Contains(signal))
+        else if (signal != Next && !NeverJump.Contains(signal))
         {
             for (int k = index + 1; k < steps.Count; k++)
             {
@@ -244,7 +247,7 @@ public static class TutorialValidator
             foreach (string focus in step.Foci)
                 if (!(focus.StartsWith("hud:", StringComparison.Ordinal) || focus.StartsWith("world:", StringComparison.Ordinal)))
                     problems.Add($"{name} has focus '{focus}'; it must start with hud: or world:.");
-            if (step.Foci.Count > 2) problems.Add($"{name} points at {step.Foci.Count} things; at most two.");
+            if (step.Foci.Count > 3) problems.Add($"{name} points at {step.Foci.Count} things; at most three.");
             if (step.Camera is { } camera && !(camera.StartsWith("building:", StringComparison.Ordinal) || camera.StartsWith("field:", StringComparison.Ordinal) || camera.StartsWith("world:", StringComparison.Ordinal)))
                 problems.Add($"{name} has camera '{camera}'; it must start with building:, field: or world:.");
             if (step.Screens.Count == 0) problems.Add($"{name} belongs to no screen.");

@@ -190,6 +190,48 @@ public class TutorialSignalTests
         Assert.Equal("end", r.Current);
     }
 
+    [Fact]
+    public void ABiteOnTheLine_IsASignal()
+    {
+        var r = new Rig("cast", "bite");
+        r.AtThePond();
+        r.Do(new CastLine());
+        Assert.Equal("bite", r.Current);
+
+        for (int i = 0; i < 1200 && r.Current == "bite"; i++) r.Session.Tick(TimeSpan.FromSeconds(0.05));
+
+        Assert.Equal("end", r.Current);
+        Assert.Contains(r.Events, e => e is BiteStarted);
+    }
+
+    // ---- where the pill takes the player ----
+
+    [Theory]
+    [InlineData("farm", "farm")]
+    [InlineData("counter", "counter")]
+    [InlineData("store", "store")]
+    [InlineData("upgrades", "upgrades")]
+    [InlineData("marketstall", "marketstall")]
+    [InlineData("plotdetails", "farm")]
+    [InlineData("morning,farm", "farm")]
+    [InlineData("marketscene", "farm")]
+    [InlineData("marketresults", "farm")]
+    [InlineData("counter,store,map", "counter")]
+    public void ThePill_TakesThePlayerToTheFirstScreenTheStepNames_ExceptWhereYouCannotGoDirectly(string screens, string expected)
+    {
+        var step = new TutorialStepInfo(1, 2, "a", "A", "Text.", "next", null, null, "top", null, screens);
+
+        Assert.Equal(expected, step.ReturnTarget);
+    }
+
+    [Fact]
+    public void AStepThatStartsMinimised_SaysSo()
+    {
+        var r = new Rig(new TutorialStepDef("a", "A", "Text.", "next", Minimise: true));
+
+        Assert.True(r.Session.TutorialStep!.Minimise);
+    }
+
     // ---- grants ----
 
     private static TutorialStepDef Step(string id, string wait, params EffectDef[] grants) =>

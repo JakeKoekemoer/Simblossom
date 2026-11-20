@@ -87,7 +87,7 @@ public class TutorialEngineTests
     {
         var steps = Farm.Content.Tutorial.Steps;
 
-        Assert.Equal(["cottage", "tap-plot", "decor-spot", "pond"], steps.Where(s => s.Wait.StartsWith("arrived.")).Select(s => s.Id));
+        Assert.Equal(["cottage", "tap-plot", "decor-spot", "upgrade-cottage", "pond"], steps.Where(s => s.Wait.StartsWith("arrived.")).Select(s => s.Id));
         foreach (var def in steps)
         {
             var farm = Practice();
@@ -359,19 +359,27 @@ public class TutorialEngineTests
         int coins = state.Wallet.Coins;
         Assert.True(farm.Do(new SellStack("lettuce", QualityLevel.Standard)).Ok);
         Assert.True(state.Wallet.Coins > coins, "the store buys on a Friday");
+        Expect(farm, "buy-tab");
+        farm.Session.Signal("counter.tab.buy");
+        Expect(farm, "buy-add");
+        farm.Session.Signal("counter.added");
         Expect(farm, "buy");
         Assert.True(farm.Do(new BuyItems([new BasketEntry("carrot", true, 1)])).Ok);
-        Expect(farm, "shop-done");
-        farm.Do(new TutorialNext());
+        Expect(farm, "shop-back");
+        farm.Session.Signal("screen.farm");
 
         // 9. Upgrade the bench
-        Expect(farm, "upgrade-open");
+        Expect(farm, "upgrade-cottage");
         Assert.True(state.Inventory.CountEverywhere("timber") >= 6);
+        WalkTo(farm, new TargetId(TargetId.Building, "cottage"));
+        Expect(farm, "upgrade-open");
         farm.Session.Signal("panel.upgrades");
+        Expect(farm, "upgrade-pick");
+        farm.Session.Signal("upgrades.picked.bench");
         Expect(farm, "upgrade-book");
         Assert.True(farm.Do(new UpgradeBuilding(Buildings.Bench)).Ok);
-        Expect(farm, "upgrade-done");
-        farm.Do(new TutorialNext());
+        Expect(farm, "upgrade-back");
+        farm.Session.Signal("screen.farm");
 
         // 10. Fish
         Expect(farm, "pond");
@@ -379,6 +387,8 @@ public class TutorialEngineTests
         WalkTo(farm, new TargetId(TargetId.Pond));
         Expect(farm, "cast");
         Assert.True(farm.Do(new CastLine()).Ok);
+        Expect(farm, "bite-wait");
+        farm.Session.Signal("bite");
         Expect(farm, "reel");
         Assert.True(farm.Session.DebugCatch("minnow"));
         Expect(farm, "keep");
@@ -401,6 +411,8 @@ public class TutorialEngineTests
         Assert.True(farm.Do(new StallPutFish(0)).Ok);
         Expect(farm, "stall-open");
         Assert.True(farm.Do(new OpenStall()).Ok);
+        Expect(farm, "market-run");
+        farm.Session.Signal("panel.marketresults");
         Expect(farm, "results");
         farm.Do(new TutorialNext());
         Expect(farm, "results-home");

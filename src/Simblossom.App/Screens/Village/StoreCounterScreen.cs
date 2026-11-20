@@ -68,6 +68,7 @@ public sealed class StoreCounterScreen : GameScreen
         _basket.Clear();
         Refresh();
         Host.Report();
+        if (!selling) Game.Session?.Signal("counter.tab.buy"); // the walkthrough may be waiting for the Buy tab
     }
 
     private IReadOnlyList<BasketEntry> Entries(GameSession session) =>
@@ -101,6 +102,7 @@ public sealed class StoreCounterScreen : GameScreen
             {
                 _basket[key] = _basket.GetValueOrDefault(key) + 1;
                 Refresh();
+                session.Signal("counter.added"); // the walkthrough may be waiting for something in the basket
             }));
         }
 

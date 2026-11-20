@@ -239,5 +239,10 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 17.7 | Sixteen new pieces of clothing and held items; tiles scroll sideways | done | see git log | 1987 | scripts/art/gen-farmer-pieces.js; P15 40/40; upright (P18 36/36) checked by eye: the swatch row fits and the tiles take two rows |
 | 17.8 | Checks and docs | done | see git log | 1987 | P14 113/113, P15 40/40, P17 36/36, P18 36/36, P6 66/66, P9 42/42 on the emulator; D, E, DECISIONS 151 to 155; controls.json rows D3.82 to D3.85 |
 
+## Phase 18 - Tutorial flow fixes (owner play-test, 20 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 18.1 | The shop and upgrade steps split into one press each, with back-button steps; one ring at a time; minimise flag; a pill that takes the player back; fishing and market explained; farm overscroll 300 | done | see git log | 2010 | 58 steps; engine playthrough and content tests updated; P14 126/126, P17 52/52, P15 40/40 (zorder 78/78), P18 36/36, P6 66/66, P9 42/42 on the emulator; screenshots looked at |
+
 ## Unfinished
 _None yet._

@@ -52,7 +52,7 @@
     {
         "check":  "minimise: it stays minimised on the next step, and the pill names that step",
         "status":  "pass",
-        "detail":  "▸ 4/52 · Zoom out"
+        "detail":  "▸ 4/58 · Zoom out"
     },
     {
         "check":  "minimise: still no veil, and the ring is on the minus button",
@@ -135,7 +135,7 @@
         "detail":  "Rest a while"
     },
     {
-        "check":  "bench: Get up is there, with its own ring, and not hidden under the veil",
+        "check":  "bench: Get up is there and is the one thing lit, not hidden under the veil",
         "status":  "pass",
         "detail":  ""
     },
@@ -145,7 +145,17 @@
         "detail":  "The general store"
     },
     {
-        "check":  "store: in the conversation the card does not cover Buy seeds and supplies",
+        "check":  "store: on the store screen the message is already minimised (a pill, no card, no veil)",
+        "status":  "pass",
+        "detail":  "▸ 30/58 · Seeds and supplies"
+    },
+    {
+        "check":  "store: the pill names the step and the ring is on Buy seeds and supplies",
+        "status":  "pass",
+        "detail":  "▸ 30/58 · Seeds and supplies"
+    },
+    {
+        "check":  "store: opened, the card does not cover Buy seeds and supplies",
         "status":  "pass",
         "detail":  "Seeds and supplies"
     },
@@ -155,14 +165,84 @@
         "detail":  "Sell your crops"
     },
     {
-        "check":  "counter: nor the carrot seeds or the Buy button",
+        "check":  "counter: only the Sell tab is lit at first (the Sell all buttons come once the tab is open)",
         "status":  "pass",
-        "detail":  "Buy seeds"
+        "detail":  ""
     },
     {
-        "check":  "upgrades: the card does not cover the Bench row or the green button",
+        "check":  "counter: with the Sell tab open the one ring is on a Sell all button, not on both",
         "status":  "pass",
-        "detail":  "Upgrade the bench"
+        "detail":  ""
+    },
+    {
+        "check":  "counter: the carrot seeds are the one lit thing, and the card does not cover them",
+        "status":  "pass",
+        "detail":  "Add carrot seeds"
+    },
+    {
+        "check":  "counter: once the seeds are in the basket the ring moves to the Buy button, which the card does not cover",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "away: on another screen only a pill is left, at the bottom, saying it goes back",
+        "status":  "pass",
+        "detail":  "▸ Back to the tutorial: Buy"
+    },
+    {
+        "check":  "away: tapping the pill goes back to the counter, where the step is lit again",
+        "status":  "pass",
+        "detail":  "counter"
+    },
+    {
+        "check":  "away: on the farm the pill is there too, and tapping it opens the counter",
+        "status":  "pass",
+        "detail":  "▸ Back to the tutorial: Buy"
+    },
+    {
+        "check":  "away: it lands on the counter",
+        "status":  "pass",
+        "detail":  "counter"
+    },
+    {
+        "check":  "back: on the counter the ring is on its back button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "back: on the store screen it is on Leave",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "back: on the map it is on the close button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: the card does not cover the Bench row or the green button, and only the green button is lit",
+        "status":  "pass",
+        "detail":  "Book the upgrade"
+    },
+    {
+        "check":  "upgrades: after booking, the ring is on the back button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond: the pond is not under the message (the camera has room past the edge of the farm)",
+        "status":  "pass",
+        "detail":  "Time to fish"
+    },
+    {
+        "check":  "fishing: waiting for a bite lights the round button and says what is coming",
+        "status":  "pass",
+        "detail":  "Now wait. The hint at the top tells you when a fish bites: then press the round button quickly."
+    },
+    {
+        "check":  "fishing: landing the fish explains holding the button to keep the fish in the green zone",
+        "status":  "pass",
+        "detail":  "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. Fishing costs no stamina."
     },
     {
         "check":  "market: the card does not cover the stall spaces",
