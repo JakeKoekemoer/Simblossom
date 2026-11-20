@@ -221,6 +221,13 @@ public sealed partial class GameSession
     /// </summary>
     public bool Tick(TimeSpan dt)
     {
+        bool farmer = TickFarmer(dt);
+        bool companion = TickCompanion((float)Math.Clamp(dt.TotalSeconds, 0, 0.25));   // P19: Grandpa on the practice farm
+        return farmer || companion;
+    }
+
+    private bool TickFarmer(TimeSpan dt)
+    {
         float seconds = (float)Math.Clamp(dt.TotalSeconds, 0, 0.25); // a long stall never teleports the farmer
         if (seconds <= 0) return IsWalking || State.Player.Sitting || FishingActive;
 
@@ -316,6 +323,7 @@ public sealed partial class GameSession
     {
         _path = null;
         _onArrival = null;
+        _companion = null;   // P19: Grandpa is beside the farmer again
         State.Player.X = x;
         State.Player.Y = y;
         Touch();
