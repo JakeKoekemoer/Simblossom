@@ -75,32 +75,11 @@ Check 'guide: tapping a topic shows it' (((Label-Of 'guide.title').Length -gt 2)
 [void](Tap-Id 'guide.back' 1000)
 Check 'guide: Back returns to the title' (Screen-Is 'title')
 
-# ---- New farm, step 1 ----
+# ---- New farm, step 1: the names (P20), typing with the keyboard up ----
 [void](Tap-Id 'title.slot1.new' 1500)
-Check 'new farm: it opens' (Screen-Is 'newfarm')
-Inside-View 'new farm step 1 (Skin)'
-Shot 'P18-04-newfarm-skin'
-Check 'new farm: the Skin tab shows five skin tiles in two rows of three' (((Has 'newfarm.tile.skin.4')) -and ((Get-Map).Controls['newfarm.tile.skin.3'].Y -gt (Get-Map).Controls['newfarm.tile.skin.0'].Y + 20) -and ([math]::Abs((Get-Map).Controls['newfarm.tile.skin.0'].Y - (Get-Map).Controls['newfarm.tile.skin.2'].Y) -lt 10))
-foreach ($tab in 'hair', 'top', 'bottoms', 'shoes', 'hat', 'item') {
-    [void](Tap-Id "newfarm.tab.$tab" 600)
-    Inside-View "new farm step 1 ($tab tab)" -ExceptLike 'newfarm.tile.*'   # the tiles scroll sideways, so the later ones are out of view on purpose
-}
-[void](Tap-Id 'newfarm.tab.hair' 600)
-Check 'new farm: the Hair tab has its colour swatches' (Has 'newfarm.haircolour.4')
-Shot 'P18-05-newfarm-hair'
-Check 'new farm: the three farmer buttons and previous / next fit under the tiles' ((Has 'newfarm.farmer.woman') -and (Has 'newfarm.farmer.nb') -and (Has 'newfarm.category.prev') -and (Has 'newfarm.category.next'))
-[void](Tap-Id 'newfarm.farmer.man' 700)
-Check 'new farm: choosing Man changes the card' ((Label-Of 'newfarm.preview.detail') -like 'Man*') (Label-Of 'newfarm.preview.detail')
-[void](Tap-Id 'newfarm.farmer.woman' 600)
-[void](Tap-Id 'newfarm.tab.skin' 600)
-[void](Tap-Id 'newfarm.tile.skin.3' 600)
-Check 'new farm: a tile can be chosen' (Has 'newfarm.tile.skin.3')
-
-# ---- step 2: typing ----
-Finish-Look 1000
-Check 'new farm: Finish goes to naming the farm' ((Label-Of 'newfarm.title') -eq 'Name your farm') (Label-Of 'newfarm.title')
-Inside-View 'new farm step 2'
-Shot 'P18-06-newfarm-step2'
+Check 'new farm: it opens on naming the farm' ((Screen-Is 'newfarm') -and ((Label-Of 'newfarm.title') -eq 'Name your farm')) (Label-Of 'newfarm.title')
+Inside-View 'new farm step 1 (names)'
+Shot 'P18-06-newfarm-names'
 $v = View-State
 $nameBox = (Get-Map).Controls['newfarm.name']; $farmBox = (Get-Map).Controls['newfarm.farmname']
 Check 'typing: the name fields are in the top half, where the keyboard will not cover them' (($nameBox.Y + $nameBox.H -lt [double]$v['h'] * 0.5) -and ($farmBox.Y + $farmBox.H -lt [double]$v['h'] * 0.5)) "name bottom=$($nameBox.Y + $nameBox.H) farm bottom=$($farmBox.Y + $farmBox.H) view h=$($v['h'])"
@@ -115,10 +94,36 @@ Check 'typing: the name typed with the keyboard up is on the farmer card' ((Labe
 & $SbAdb shell input keyevent KEYCODE_BACK | Out-Null   # closes the keyboard
 Start-Sleep -Milliseconds 700
 Check 'typing: the screen is still New farm after the keyboard closes' (Screen-Is 'newfarm')
+Check 'typing: the farm name followed the name (Willow''s Farm) until it is typed over' ((Label-Of 'newfarm.preview.farm') -eq 'of Willow''s Farm') (Label-Of 'newfarm.preview.farm')
 
-# ---- Begin: the game is landscape ----
-Check 'begin: Begin is on screen' (Has 'newfarm.begin')
-[void](Tap-Id 'newfarm.begin' 3500)
+
+# ---- step 2: the farmer ----
+[void](Tap-Id 'newfarm.next' 1200)
+Check 'new farm: Design your farmer opens the farmer step' ((Label-Of 'newfarm.title') -eq 'Your farmer') (Label-Of 'newfarm.title')
+Inside-View 'new farm step 2 (the farmer) (Skin)'
+Shot 'P18-04-newfarm-skin'
+Check 'new farm: the Skin tab shows five skin tiles in two rows of three' (((Has 'newfarm.tile.skin.4')) -and ((Get-Map).Controls['newfarm.tile.skin.3'].Y -gt (Get-Map).Controls['newfarm.tile.skin.0'].Y + 20) -and ([math]::Abs((Get-Map).Controls['newfarm.tile.skin.0'].Y - (Get-Map).Controls['newfarm.tile.skin.2'].Y) -lt 10))
+foreach ($tab in 'hair', 'top', 'bottoms', 'shoes', 'hat', 'item') {
+    [void](Tap-Id "newfarm.tab.$tab" 600)
+    Inside-View "new farm step 2 (the farmer) ($tab tab)" -ExceptLike 'newfarm.tile.*'   # the tiles scroll sideways, so the later ones are out of view on purpose
+}
+[void](Tap-Id 'newfarm.tab.hair' 600)
+Check 'new farm: the Hair tab has its colour swatches' (Has 'newfarm.haircolour.4')
+Shot 'P18-05-newfarm-hair'
+Check 'new farm: the three farmer buttons and previous / next fit under the tiles' ((Has 'newfarm.farmer.woman') -and (Has 'newfarm.farmer.nb') -and (Has 'newfarm.category.prev') -and (Has 'newfarm.category.next'))
+[void](Tap-Id 'newfarm.farmer.man' 700)
+Check 'new farm: choosing Man changes the card' ((Label-Of 'newfarm.preview.detail') -like 'Man*') (Label-Of 'newfarm.preview.detail')
+[void](Tap-Id 'newfarm.farmer.woman' 600)
+[void](Tap-Id 'newfarm.tab.skin' 600)
+[void](Tap-Id 'newfarm.tile.skin.3' 600)
+Check 'new farm: a tile can be chosen' (Has 'newfarm.tile.skin.3')
+
+
+# ---- Begin: the game is landscape (the last forward button is Begin) ----
+Check 'begin: the last category''s forward button says Begin' ((Has 'newfarm.category.next') -and (-not (Has 'newfarm.begin'))) ''
+[void](Tap-Id 'newfarm.tab.item' 600)
+Check 'begin: and it reads Begin' ((Label-Of 'newfarm.category.next.name') -eq 'Begin') (Label-Of 'newfarm.category.next.name')
+[void](Tap-Id 'newfarm.category.next' 3500)
 $toasts = Get-Toasts   # before View-State, which clears the log
 $v = View-State
 Check 'begin: the practice farm is on a landscape screen' ((Screen-Is 'farm') -and ($v['portrait'] -eq 'False') -and ([double]$v['w'] -gt [double]$v['h'])) "w=$($v['w']) h=$($v['h']) portrait=$($v['portrait'])"

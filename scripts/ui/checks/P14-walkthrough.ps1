@@ -83,8 +83,8 @@ Send-Debug 'deleteslots' 1500
 
 # ---- New farm > Begin: the practice farm, not the story ----
 [void](Tap-Id 'title.slot1.new' 1200)
-Finish-Look 900
-[void](Tap-Id 'newfarm.begin' 3000)
+Next-To-Look 900
+Finish-Look 3000
 Check 'begin: Begin opens the practice farm, not the intro storybook' ((Screen-Is 'farm') -and (Has 'tutorial.card')) ((Get-Map).Screen)
 Check 'begin: it shows the walkthrough even though Tips are off' ((Label-Of 'tutorial.title') -like 'Welcome to Grandpa*s farm') (Label-Of 'tutorial.title')
 Check 'begin: the task chip says this is practice' ((Label-Of 'farm.hud.task') -like 'Practice farm*') (Label-Of 'farm.hud.task')

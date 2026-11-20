@@ -1,81 +1,116 @@
 [
     {
-        "check":  "step 1: the top bar has the title, Surprise me and the step marks",
+        "check":  "names: the title and step marks say step 1 of 2",
+        "status":  "pass",
+        "detail":  "Name your farm"
+    },
+    {
+        "check":  "names: Surprise me waits for the farmer step, the back arrow leaves for the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "names: the card says of Rowan\u0027s Farm (the farm name is built from the name)",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Farm"
+    },
+    {
+        "check":  "names: Classic is the pace to begin with, and is explained",
+        "status":  "pass",
+        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
+    },
+    {
+        "check":  "names: Relaxed is explained",
+        "status":  "pass",
+        "detail":  "Crops never wilt. Miss a day of watering and they simply wait for you."
+    },
+    {
+        "check":  "names: Classic again",
+        "status":  "pass",
+        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
+    },
+    {
+        "check":  "names: Suggest gives another farm name from the player name, and the card follows",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Patch"
+    },
+    {
+        "check":  "step 2: the top bar has the title, Surprise me and the step marks",
         "status":  "pass",
         "detail":  "Your farmer"
     },
     {
-        "check":  "step 1: the farmer card names the farmer and says Woman, she/her",
+        "check":  "step 2: the farmer card names the farmer and says Woman, she/her",
         "status":  "pass",
         "detail":  "Woman · she/her"
     },
     {
-        "check":  "step 1: all seven icon tabs are there",
+        "check":  "step 2: all seven icon tabs are there",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "step 1: the Skin tab shows five skin tiles",
+        "check":  "step 2: the Skin tab shows five skin tiles",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "step 1: Previous is greyed on the first category and says Back",
+        "check":  "step 2: Previous is greyed on the first category and says Back",
         "status":  "pass",
         "detail":  "Back"
     },
     {
-        "check":  "step 1: Next says where it goes (Hair)",
+        "check":  "step 2: Next says where it goes (Hair)",
         "status":  "pass",
         "detail":  "Hair"
     },
     {
-        "check":  "step 1: the three Woman / Man / Non-binary icons are there",
+        "check":  "step 2: the three Woman / Man / Non-binary icons are there",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "step 1: Previous on the first category gives a hint",
+        "check":  "step 2: Previous on the first category gives a hint",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "step 1: Next moves to the Hair tab, with six style tiles and the colour swatches",
+        "check":  "step 2: Next moves to the Hair tab, with six style tiles and the colour swatches",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "step 1: now Previous says Skin and Next says Top",
+        "check":  "step 2: now Previous says Skin and Next says Top",
         "status":  "pass",
         "detail":  "Skin / Top"
     },
     {
-        "check":  "step 1: the Top tab names its pieces in full",
+        "check":  "step 2: the Top tab names its pieces in full",
         "status":  "pass",
         "detail":  "Oatmeal knit"
     },
     {
-        "check":  "step 1: the Bottoms tab has eight, the last ones off the right edge",
+        "check":  "step 2: the Bottoms tab has eight, the last ones off the right edge",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "step 1: the Item tab has Empty hands, a crate, the rod and the seed bag",
+        "check":  "step 2: the Item tab has Empty hands, a crate, the rod and the seed bag",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "step 1: on the last category the forward button says Finish, and there is no separate Finish button",
+        "check":  "step 2: on the last category the forward button says Begin, and there is no separate Begin button",
         "status":  "pass",
-        "detail":  "Finish"
+        "detail":  "Begin"
     },
     {
-        "check":  "step 1: Non-binary changes the card to they/them",
+        "check":  "step 2: Non-binary changes the card to they/them",
         "status":  "pass",
         "detail":  "Non-binary · they/them"
     },
     {
-        "check":  "step 1: Surprise me keeps the farmer choice",
+        "check":  "step 2: Surprise me keeps the farmer choice",
         "status":  "pass",
         "detail":  "Non-binary · they/them"
     },
@@ -115,42 +150,27 @@
         "detail":  ""
     },
     {
-        "check":  "step 2: the title and step marks change",
+        "check":  "back: the back arrow returns to the names with the choices kept",
         "status":  "pass",
-        "detail":  "Name your farm"
+        "detail":  "of Rowan\u0027s Patch"
     },
     {
-        "check":  "step 2: Surprise me is gone, the back arrow goes to the look",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "step 2: the card says of Hollyhock Farm",
-        "status":  "pass",
-        "detail":  "of Hollyhock Farm"
-    },
-    {
-        "check":  "step 2: Relaxed is explained",
-        "status":  "pass",
-        "detail":  "Crops never wilt. Miss a day of watering and they simply wait for you."
-    },
-    {
-        "check":  "step 2: Classic is explained",
-        "status":  "pass",
-        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
-    },
-    {
-        "check":  "step 2: Suggest gives another farm name, and the card follows",
-        "status":  "pass",
-        "detail":  "of Bramble End"
-    },
-    {
-        "check":  "step 2: the back arrow returns to step 1 with the choices kept",
+        "check":  "back: Surprise me is gone again",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "fresh: opening New farm again starts from Rowan, Woman, on the Skin tab",
+        "check":  "back: Design your farmer opens the farmer step again, on the same tab",
+        "status":  "pass",
+        "detail":  "Your farmer"
+    },
+    {
+        "check":  "fresh: opening New farm again starts on the names: Rowan, Rowan\u0027s Farm, Classic",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Farm"
+    },
+    {
+        "check":  "fresh: and the farmer is Woman again, on the Skin tab",
         "status":  "pass",
         "detail":  "Woman · she/her"
     },

@@ -75,12 +75,42 @@
         "detail":  ""
     },
     {
-        "check":  "new farm: it opens",
+        "check":  "new farm: it opens on naming the farm",
+        "status":  "pass",
+        "detail":  "Name your farm"
+    },
+    {
+        "check":  "new farm step 1 (names): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "new farm step 1 (Skin): every control is inside the view (1080 x 2400)",
+        "check":  "typing: the name fields are in the top half, where the keyboard will not cover them",
+        "status":  "pass",
+        "detail":  "name bottom=466 farm bottom=671 view h=2400"
+    },
+    {
+        "check":  "typing: the name typed with the keyboard up is on the farmer card",
+        "status":  "pass",
+        "detail":  "Willow"
+    },
+    {
+        "check":  "typing: the screen is still New farm after the keyboard closes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "typing: the farm name followed the name (Willow\u0027s Farm) until it is typed over",
+        "status":  "pass",
+        "detail":  "of Willow\u0027s Farm"
+    },
+    {
+        "check":  "new farm: Design your farmer opens the farmer step",
+        "status":  "pass",
+        "detail":  "Your farmer"
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (Skin): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
@@ -90,32 +120,32 @@
         "detail":  ""
     },
     {
-        "check":  "new farm step 1 (hair tab): every control is inside the view (1080 x 2400)",
+        "check":  "new farm step 2 (the farmer) (hair tab): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "new farm step 1 (top tab): every control is inside the view (1080 x 2400)",
+        "check":  "new farm step 2 (the farmer) (top tab): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "new farm step 1 (bottoms tab): every control is inside the view (1080 x 2400)",
+        "check":  "new farm step 2 (the farmer) (bottoms tab): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "new farm step 1 (shoes tab): every control is inside the view (1080 x 2400)",
+        "check":  "new farm step 2 (the farmer) (shoes tab): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "new farm step 1 (hat tab): every control is inside the view (1080 x 2400)",
+        "check":  "new farm step 2 (the farmer) (hat tab): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "new farm step 1 (item tab): every control is inside the view (1080 x 2400)",
+        "check":  "new farm step 2 (the farmer) (item tab): every control is inside the view (1080 x 2400)",
         "status":  "pass",
         "detail":  ""
     },
@@ -140,34 +170,14 @@
         "detail":  ""
     },
     {
-        "check":  "new farm: Finish goes to naming the farm",
-        "status":  "pass",
-        "detail":  "Name your farm"
-    },
-    {
-        "check":  "new farm step 2: every control is inside the view (1080 x 2400)",
+        "check":  "begin: the last category\u0027s forward button says Begin",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "typing: the name fields are in the top half, where the keyboard will not cover them",
+        "check":  "begin: and it reads Begin",
         "status":  "pass",
-        "detail":  "name bottom=466 farm bottom=671 view h=2400"
-    },
-    {
-        "check":  "typing: the name typed with the keyboard up is on the farmer card",
-        "status":  "pass",
-        "detail":  "Willow"
-    },
-    {
-        "check":  "typing: the screen is still New farm after the keyboard closes",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "begin: Begin is on screen",
-        "status":  "pass",
-        "detail":  ""
+        "detail":  "Begin"
     },
     {
         "check":  "begin: the practice farm is on a landscape screen",

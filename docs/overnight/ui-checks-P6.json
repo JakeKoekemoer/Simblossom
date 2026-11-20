@@ -35,7 +35,17 @@
         "detail":  ""
     },
     {
-        "check":  "new farm: New farm opens step 1",
+        "check":  "new farm: New farm opens step 1, the names (P20)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: Suggest builds the next farm name from the player name (P20)",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Patch"
+    },
+    {
+        "check":  "new farm: Design your farmer opens the look step",
         "status":  "pass",
         "detail":  ""
     },
@@ -50,12 +60,7 @@
         "detail":  ""
     },
     {
-        "check":  "new farm: Next goes to step 2",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "new farm: \u003c goes back to step 1 with choices kept",
+        "check":  "new farm: \u003c goes back to the names with choices kept",
         "status":  "pass",
         "detail":  ""
     },
@@ -327,6 +332,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Bramble-End-2026-11-20-2.json Bramble-End-2026-11-20.json Bramble-End-debug.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug.json Hollyhock-Farm-2026-11-20.json Hollyhock-Farm-debug-10.json Hollyhock-Farm-debug-11.json Hollyhock-Farm-debug-12.json Hollyhock-Farm-debug-13.json Hollyhock-Farm-debug-14.json Hollyhock-Farm-debug-15.json Hollyhock-Farm-debug-16.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug-3.json Hollyhock-Farm-debug-4.json Hollyhock-Farm-debug-5.json Hollyhock-Farm-debug-6.json Hollyhock-Farm-debug-7.json Hollyhock-Farm-debug-8.json Hollyhock-Farm-debug-9.json Hollyhock-Farm-debug.json"
+        "detail":  "Bramble-End-2026-11-20-2.json Bramble-End-2026-11-20.json Bramble-End-debug.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug.json Hollyhock-Farm-2026-11-20-2.json Hollyhock-Farm-2026-11-20.json Hollyhock-Farm-debug-10.json Hollyhock-Farm-debug-11.json Hollyhock-Farm-debug-12.json Hollyhock-Farm-debug-13.json Hollyhock-Farm-debug-14.json Hollyhock-Farm-debug-15.json Hollyhock-Farm-debug-16.json Hollyhock-Farm-debug-17.json Hollyhock-Farm-debug-2.json Hollyhock-Farm-debug-3.json Hollyhock-Farm-debug-4.json Hollyhock-Farm-debug-5.json Hollyhock-Farm-debug-6.json Hollyhock-Farm-debug-7.json Hollyhock-Farm-debug-8.json Hollyhock-Farm-debug-9.json Hollyhock-Farm-debug.json Rowan_s-Patch-2026-11-20.json Willow_s-Farm-debug.json"
     }
 ]

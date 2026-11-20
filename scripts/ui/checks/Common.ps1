@@ -19,7 +19,13 @@ function Restart-App([int]$TimeoutSeconds = 60, [switch]$Free) {
 
 function Send-Debug([string]$Command, [int]$WaitMs = 500) { & "$UiDir\Send-Debug.ps1" $Command -WaitMs $WaitMs }
 
-# The look is finished: go to the last category (Item) and press its forward button, which is Finish (there is no separate Finish button).
+# New farm step 1 (name, farm name, pace) is done: go on to design the farmer.
+function Next-To-Look([int]$WaitMs = 900) {
+    [void](Tap-Id 'newfarm.next' $WaitMs)
+}
+
+# The look is finished: go to the last category (Item) and press its forward button, which is Begin (P20: the names come first, so the last
+# button starts the farm and its practice). Give it the wait the practice farm needs.
 function Finish-Look([int]$WaitMs = 900) {
     [void](Tap-Id 'newfarm.tab.item' 500)
     [void](Tap-Id 'newfarm.category.next' $WaitMs)
@@ -31,11 +37,11 @@ function Done-Wardrobe([int]$WaitMs = 1000) {
     [void](Tap-Id 'wardrobe.category.next' $WaitMs)
 }
 
-# New farm through the real screens (title, the look, naming), then Begin: the practice farm opens.
+# New farm through the real screens (title, the names, the look), then Begin: the practice farm opens.
 function Begin-Practice {
     [void](Tap-Id 'title.slot1.new' 1200)
-    Finish-Look 900
-    [void](Tap-Id 'newfarm.begin' 3000)
+    Next-To-Look 900
+    Finish-Look 3000
 }
 
 # Skip tutorial asks twice: the first tap arms the button, the second one skips the walkthrough.

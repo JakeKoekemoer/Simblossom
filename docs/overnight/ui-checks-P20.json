@@ -1,5 +1,45 @@
 [
     {
+        "check":  "names: New farm opens on naming the farm",
+        "status":  "pass",
+        "detail":  "Name your farm"
+    },
+    {
+        "check":  "names: Classic is the pace to begin with",
+        "status":  "pass",
+        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
+    },
+    {
+        "check":  "names: the farm name is built from the name",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Farm"
+    },
+    {
+        "check":  "names: typing the name changes the card",
+        "status":  "pass",
+        "detail":  "Sam"
+    },
+    {
+        "check":  "names: and the farm name follows it",
+        "status":  "pass",
+        "detail":  "of Sam\u0027s Farm"
+    },
+    {
+        "check":  "names: Suggest uses the name too",
+        "status":  "pass",
+        "detail":  "of Sam\u0027s Patch"
+    },
+    {
+        "check":  "names: Design your farmer is the way on",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "names: and the farm name is kept on the farmer step",
+        "status":  "pass",
+        "detail":  "of Sam\u0027s Patch"
+    },
+    {
         "check":  "creator: the farmer step opens",
         "status":  "pass",
         "detail":  ""

@@ -27,9 +27,30 @@ function Doll-Face-Print([string]$Name) {
 Restart-App
 Send-Debug 'deleteslots' 1500
 
-# ---- The figure follows the toggle ----
+# ---- The names come first, and the farm name follows the player's name ----
 [void](Tap-Id 'title.slot1.new' 1500)
-Check 'creator: the farmer step opens' (Screen-Is 'newfarm') ''
+Check 'names: New farm opens on naming the farm' ((Screen-Is 'newfarm') -and ((Label-Of 'newfarm.title') -eq 'Name your farm') -and ((Label-Of 'newfarm.step') -eq 'Step 1 of 2')) (Label-Of 'newfarm.title')
+Check 'names: Classic is the pace to begin with' ((Label-Of 'newfarm.pacenote') -like 'Dry crops slow down*') (Label-Of 'newfarm.pacenote')
+Check 'names: the farm name is built from the name' ((Label-Of 'newfarm.preview.farm') -eq 'of Rowan''s Farm') (Label-Of 'newfarm.preview.farm')
+[void](Tap-Id 'newfarm.name' 900)
+& $SbAdb shell input keyevent KEYCODE_MOVE_END | Out-Null
+for ($i = 0; $i -lt 12; $i++) { & $SbAdb shell input keyevent KEYCODE_DEL | Out-Null }
+& $SbAdb shell input text 'Sam' | Out-Null
+Start-Sleep -Milliseconds 900
+Shot 'P20-05-typed-name'
+Check 'names: typing the name changes the card' ((Label-Of 'newfarm.preview.name') -eq 'Sam') (Label-Of 'newfarm.preview.name')
+Check 'names: and the farm name follows it' ((Label-Of 'newfarm.preview.farm') -eq 'of Sam''s Farm') (Label-Of 'newfarm.preview.farm')
+& $SbAdb shell input keyevent KEYCODE_BACK | Out-Null
+Start-Sleep -Milliseconds 700
+[void](Tap-Id 'newfarm.suggest' 900)
+Check 'names: Suggest uses the name too' ((Label-Of 'newfarm.preview.farm') -eq 'of Sam''s Patch') (Label-Of 'newfarm.preview.farm')
+Shot 'P20-06-suggest'
+Check 'names: Design your farmer is the way on' (Has 'newfarm.next') ''
+Next-To-Look 1000
+Check 'names: and the farm name is kept on the farmer step' ((Label-Of 'newfarm.preview.farm') -eq 'of Sam''s Patch') (Label-Of 'newfarm.preview.farm')
+
+# ---- The figure follows the toggle ----
+Check 'creator: the farmer step opens' ((Screen-Is 'newfarm') -and ((Label-Of 'newfarm.title') -eq 'Your farmer')) ''
 [void](Tap-Id 'newfarm.farmer.woman' 1200)
 $woman = Doll-Face-Print 'P20-01-woman'
 [void](Tap-Id 'newfarm.farmer.man' 1200)

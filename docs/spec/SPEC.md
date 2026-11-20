@@ -326,7 +326,7 @@ Exit gate: the full farm loop (clear, plant, water, sleep stub, harvest) works o
 
 ## Phase 6 — Shell, start, day cycle and personal screens
 6.1 `ScreenHost`, panels, back handling, toasts, the shared control styles (§3.6), `UiProbe` + `DebugReceiver`.
-6.2 Title (three slot cards — filled: Continue; empty: New farm; Delete with confirm and backup — plus the quick settings panel), New farm (both steps exactly as DES, paper-doll preview, Surprise me, Suggest names list DES, Pace).
+6.2 Title (three slot cards — filled: Continue; empty: New farm; Delete with confirm and backup — plus the quick settings panel), New farm (both steps as DES, in the order of P20: names, farm name and Pace first, then the paper-doll farmer with Surprise me; Suggest builds names from the player name; Pace starts on Classic).
 6.3 End of day (DES: "Sleep until {weekday}", Keep working) → night → Morning summary (DES layout; the rows come from night events, each with its shortcut) → Calendar (DES: 7 days, past faded, today ringed, day details, day action buttons by weekday).
 6.4 Satchel (tabs, selection bar actions DES), Tool shed storage (tap moves the whole stack, Store all produce, capacity bars), Plot details (bars, yield note, Harvest / Water / Compost ×N), Wardrobe (DES, Undo changes).
 6.5 Menu (DES list) and Settings (DES groups and switches, all live; D2 changes; Back up / Restore / Credits).
@@ -460,6 +460,16 @@ Exit gate (= the /goal): every phase done or recorded with a fallback; build and
 | G31 | Look | The child is the player's own creation drawn smaller. Grandpa is a paper doll that walks beside the child, and has a portrait on the message card. |
 | G32 | Scope | All 58 steps stay, in the same order with the same checks, reworded as a conversation. |
 | G33 | Ending | When the walkthrough ends the child goes back to school, a "Twenty-five years later" page follows, and then the existing intro storybook ("The Last Commute") and the real farm. |
+
+### Fourth round (20 Nov 2026) — owner play-test of the holidays
+| # | Question | Decision |
+|---|---|---|
+| G34 | New farm order | Name, farm name and pace first, then design the farmer; the last category button is Begin. Pace starts on **Classic** on New farm (the engine default stays Relaxed). The farm name is built from the player name ({name}'s Farm) and follows it until typed over; Suggest cycles name-based ideas, then the fixed ones |
+| G35 | Gender toggle | The big figure on the creator card and in the Wardrobe is redrawn at once when Woman / Man / Non-binary is chosen |
+| G36 | Tutorial card | The card never covers the control to press: on the map, store, counter, upgrades and market screens it sits on the side away from the lit control |
+| G37 | Fishing step | The fishing bar (the green box) and the Hold button are both lit on the Land the fish step (an exception to one highlight at a time) |
+| G38 | Leaving the farm | Opening the map puts the farmer at the road edge (the bus spawn point); the map token goes back to the farm when the map is opened from the farm |
+| G39 | Last step | The Good morning panel is closed when Grandpa says goodbye |
 
 ## 6.3 Defaults chosen in the first draft (all reviewed with the owner on 11 Nov — see the second-round table above)
 | # | Default | Reason |

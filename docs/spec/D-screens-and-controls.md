@@ -61,32 +61,32 @@ Reached from: Menu, New farm
 | Control | Does | Goes to |
 |---|---|---|
 | Continue card | Loads your save and opens the farm | Farm |
-| New farm | Starts a new save: name, look and pace | New farm |
+| New farm | Starts a new save: name, farm name, pace and look | New farm |
 | Settings | Opens the one Settings menu in a panel on this screen: the same five tabs and rows as the in-game Settings (P15.2). Farm-only rows (Pace) say "Open a farm to use this" and are disabled. Held upright the panel is taller | stays here |
 | Settings panel: tabs (`settings.tab.sound`, `.display`, `.controls`, `.game`, `.help`) | Show that tab's rows | stays here |
 | Settings panel: switches | Turn each setting on or off | stays here |
 | Settings panel: Done, ×, or tap outside | Closes the panel | stays here |
 
-### New farm — _Start, 13 controls_
-Set up a new save in two steps: make your farmer, then name the farm and pick a pace.
+### New farm — _Start, 14 controls_
+Set up a new save in two steps (P20, after the owner's play-test): first your name, the farm's name and the pace, then make your farmer.
 
 Reached from: Title
 
 | Control | Does | Goes to |
 |---|---|---|
 | ‹ Back (step 1) | Returns to the title screen | Title |
-| Step 1 · Woman / Man / Non-binary icons (bottom middle) | Sets the farmer and their pronouns (she/her, he/him, they/them), shown on the farmer card; villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
-| Step 1 · Surprise me | Rolls a random look (keeps the farmer choice) | stays here |
-| Step 1 · Icon tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
-| Step 1 · ‹ Previous / Next › (either side of the icons) | Step back or on through the categories; each shows where it goes. Previous is greyed on the first category (a tap says so). On the last category (Item) the forward button becomes **Finish ›**, which goes to step 2: there is no separate Finish button | stays here |
-| Step 1 · Option tiles | Put that piece on; the big preview updates at once. The row scrolls sideways when there are more than fit (two rows when the phone is held upright) | stays here |
-| Step 1 · Hair colour swatches (Hair tab) | Recolour the hair; style tiles update too | stays here |
-| Step 1 · Colour swatches (Top, Bottoms, Shoes, Hat and Item tabs) | The colour the piece wears is named at the left; a cross disc goes back to the colour it was drawn in, then ten swatches. Every tile on the tab and the farmer follow. Not shown for no hat or empty hands | stays here |
-| Step 2 · Your name / Farm name fields | Type to rename; the preview card updates | stays here |
-| Step 2 · Suggest | Fills in another farm name idea | stays here |
-| Step 2 · Relaxed / Classic | Chooses how forgiving watering is; the note explains each | stays here |
-| Step 2 · ‹ / Change look | Back to step 1 with your choices kept | stays here |
-| Step 2 · Begin | Creates the farm and opens day one on the farm | Farm |
+| Step 1 · Your name / Farm name fields | Type to rename; the preview card updates. The farm name starts as "{name}'s Farm" and follows the name as it is typed, until the player types their own farm name | stays here |
+| Step 1 · Suggest | Fills in another farm name idea built from the name ("{name}'s Patch", "{name}'s Acre", "Little {name}"), then the fixed ones (Bramble End, Willow Patch…); it follows the name again afterwards | stays here |
+| Step 1 · Relaxed / Classic | Chooses how forgiving watering is; the note explains each. **Classic** is chosen to begin with | stays here |
+| Step 1 · Design your farmer › (`newfarm.next`) | Goes on to step 2 with the names kept | stays here |
+| Step 2 · Woman / Man / Non-binary icons (bottom middle) | Sets the farmer and their pronouns (she/her, he/him, they/them), shown on the farmer card; villagers use them in dialogue. Every outfit and hairstyle is open to everyone | stays here |
+| Step 2 · Surprise me | Rolls a random look (keeps the farmer choice) | stays here |
+| Step 2 · Icon tabs: Skin · Hair · Top · Bottoms · Shoes · Hat · Item | Switch which part you are changing | stays here |
+| Step 2 · ‹ Previous / Next › (either side of the icons) | Step back or on through the categories; each shows where it goes. Previous is greyed on the first category (a tap says so). On the last category (Item) the forward button becomes **Begin ›**, which creates the farm and opens the practice farm: there is no separate Begin button | stays here |
+| Step 2 · Option tiles | Put that piece on; the big preview updates at once. The row scrolls sideways when there are more than fit (two rows when the phone is held upright) | stays here |
+| Step 2 · Hair colour swatches (Hair tab) | Recolour the hair; style tiles update too | stays here |
+| Step 2 · Colour swatches (Top, Bottoms, Shoes, Hat and Item tabs) | The colour the piece wears is named at the left; a cross disc goes back to the colour it was drawn in, then ten swatches. Every tile on the tab and the farmer follow. Not shown for no hat or empty hands | stays here |
+| Step 2 · ‹ | Back to step 1 (the names) with your choices kept | stays here |
 
 ### Farm — _Farm, 23 controls_
 The home screen. A big farm you drag and zoom; tap plots, buildings, empty lots and land for sale. The controls stay put at the edges.

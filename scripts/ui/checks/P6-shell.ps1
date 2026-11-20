@@ -30,8 +30,14 @@ Check 'title: Done closes the panel' (-not (Panel-Open 'quicksettings'))
 
 # ---- New farm ----
 [void](Tap-Id 'title.slot1.new' 1200)
-Check 'new farm: New farm opens step 1' (Screen-Is 'newfarm')
+Check 'new farm: New farm opens step 1, the names (P20)' ((Screen-Is 'newfarm') -and ((Label-Of 'newfarm.title') -eq 'Name your farm'))
 Shot 'P6-03-newfarm-step1'
+[void](Tap-Id 'newfarm.suggest' 600)
+Check 'new farm: Suggest builds the next farm name from the player name (P20)' ((Label-Of 'newfarm.preview.farm') -like 'of Rowan*') (Label-Of 'newfarm.preview.farm')
+[void](Tap-Id 'newfarm.pace.relaxed' 600)
+Shot 'P6-05-newfarm-step2'
+[void](Tap-Id 'newfarm.next' 900)
+Check 'new farm: Design your farmer opens the look step' ((Has 'newfarm.category.next') -and ((Label-Of 'newfarm.title') -eq 'Your farmer'))
 [void](Tap-Id 'newfarm.farmer.man' 700)
 Check 'new farm: Man sets he/him' ((Label-Of 'newfarm.preview.detail') -eq ('Man ' + [char]0xB7 + ' he/him')) (Label-Of 'newfarm.preview.detail')
 [void](Tap-Id 'newfarm.tab.hair' 700)
@@ -43,15 +49,10 @@ Check 'new farm: the Hair tab shows styles and colour swatches' ($map.Controls.C
 [void](Tap-Id 'newfarm.tile.hat.straw' 600)
 [void](Tap-Id 'newfarm.surprise' 700)
 Shot 'P6-04-newfarm-look'
-Finish-Look 900
-Check 'new farm: Next goes to step 2' ((Get-Map).Controls.ContainsKey('newfarm.begin'))
-[void](Tap-Id 'newfarm.suggest' 600)
-[void](Tap-Id 'newfarm.pace.classic' 600)
-Shot 'P6-05-newfarm-step2'
 [void](Tap-Id 'newfarm.changelook' 800)
-Check 'new farm: < goes back to step 1 with choices kept' ((Get-Map).Controls.ContainsKey('newfarm.category.next'))
-Finish-Look 800
-[void](Tap-Id 'newfarm.begin' 3000)
+Check 'new farm: < goes back to the names with choices kept' ((Get-Map).Controls.ContainsKey('newfarm.next'))
+[void](Tap-Id 'newfarm.next' 900)
+Finish-Look 3000
 Check 'new farm: Begin opens the practice farm first' (((Get-Map).Controls.ContainsKey('tutorial.card')) -and ((Label-Of 'farm.hud.task') -like 'Practice*')) (Label-Of 'farm.hud.task')
 Skip-Tutorial 3000
 Check 'new farm: finishing the practice opens the storybook' (Screen-Is 'intro')

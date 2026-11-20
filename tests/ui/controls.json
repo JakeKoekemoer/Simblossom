@@ -90,11 +90,12 @@
                      {
                          "row":  "7",
                          "screen":  "New farm",
-                         "control":  "Step 1 Woman / Man / Non-binary",
+                         "control":  "Step 2 Woman / Man / Non-binary",
                          "id":  "newfarm.farmer.man",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm"
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -104,11 +105,12 @@
                      {
                          "row":  "7a",
                          "screen":  "New farm",
-                         "control":  "Step 1 Previous / Next category",
+                         "control":  "Step 2 Previous / Next category",
                          "id":  "newfarm.category.next",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm"
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
                                    ],
                          "expect":  {
                                         "prefix":  "newfarm.haircolour."
@@ -118,11 +120,12 @@
                      {
                          "row":  "8",
                          "screen":  "New farm",
-                         "control":  "Step 1 Surprise me",
+                         "control":  "Step 2 Surprise me",
                          "id":  "newfarm.surprise",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm"
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -132,11 +135,12 @@
                      {
                          "row":  "9",
                          "screen":  "New farm",
-                         "control":  "Step 1 Tabs",
+                         "control":  "Step 2 Tabs",
                          "id":  "newfarm.tab.hair",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm"
+                                       "screen newfarm",
+                                       "tap:newfarm.next"
                                    ],
                          "expect":  {
                                         "prefix":  "newfarm.haircolour."
@@ -146,11 +150,12 @@
                      {
                          "row":  "10",
                          "screen":  "New farm",
-                         "control":  "Step 1 Option tiles",
+                         "control":  "Step 2 Option tiles",
                          "id":  "newfarm.tile.skin.2",
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
+                                       "tap:newfarm.next",
                                        "tap:newfarm.tab.skin"
                                    ],
                          "expect":  {
@@ -161,11 +166,12 @@
                      {
                          "row":  "11",
                          "screen":  "New farm",
-                         "control":  "Step 1 Hair colour swatches",
+                         "control":  "Step 2 Hair colour swatches",
                          "id":  "newfarm.haircolour.1",
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
+                                       "tap:newfarm.next",
                                        "tap:newfarm.tab.hair"
                                    ],
                          "expect":  {
@@ -176,28 +182,27 @@
                      {
                          "row":  "12",
                          "screen":  "New farm",
-                         "control":  "Finish (the last category's forward button): Name your farm",
+                         "control":  "Begin (the last category's forward button): the practice farm opens first",
                          "id":  "newfarm.category.next",
                          "setup":  [
                                        "closepanels",
                                        "screen newfarm",
+                                       "tap:newfarm.next",
                                        "tap:newfarm.tab.item"
                                    ],
                          "expect":  {
-                                        "control":  "newfarm.begin"
+                                        "screen":  "farm"
                                     },
-                         "order":  0
+                         "order":  2
                      },
                      {
                          "row":  "13",
                          "screen":  "New farm",
-                         "control":  "Step 2 Your name / Farm name fields",
+                         "control":  "Step 1 Your name / Farm name fields",
                          "id":  "newfarm.farmname",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm",
-                                       "tap:newfarm.tab.item",
-                                       "tap:newfarm.category.next"
+                                       "screen newfarm"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -207,13 +212,11 @@
                      {
                          "row":  "14",
                          "screen":  "New farm",
-                         "control":  "Step 2 Suggest",
+                         "control":  "Step 1 Suggest",
                          "id":  "newfarm.suggest",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm",
-                                       "tap:newfarm.tab.item",
-                                       "tap:newfarm.category.next"
+                                       "screen newfarm"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -223,13 +226,11 @@
                      {
                          "row":  "15",
                          "screen":  "New farm",
-                         "control":  "Step 2 Relaxed / Classic",
+                         "control":  "Step 1 Relaxed / Classic",
                          "id":  "newfarm.pace.classic",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm",
-                                       "tap:newfarm.tab.item",
-                                       "tap:newfarm.category.next"
+                                       "screen newfarm"
                                    ],
                          "expect":  {
                                         "stay":  "newfarm"
@@ -239,34 +240,16 @@
                      {
                          "row":  "16",
                          "screen":  "New farm",
-                         "control":  "Step 2 Change look",
-                         "id":  "newfarm.changelook2",
+                         "control":  "Step 1 Design your farmer (Next)",
+                         "id":  "newfarm.next",
                          "setup":  [
                                        "closepanels",
-                                       "screen newfarm",
-                                       "tap:newfarm.tab.item",
-                                       "tap:newfarm.category.next"
+                                       "screen newfarm"
                                    ],
                          "expect":  {
                                         "control":  "newfarm.category.next"
                                     },
                          "order":  0
-                     },
-                     {
-                         "row":  "17",
-                         "screen":  "New farm",
-                         "control":  "Step 2 Begin (the practice farm opens first)",
-                         "id":  "newfarm.begin",
-                         "setup":  [
-                                       "closepanels",
-                                       "screen newfarm",
-                                       "tap:newfarm.tab.item",
-                                       "tap:newfarm.category.next"
-                                   ],
-                         "expect":  {
-                                        "screen":  "farm"
-                                    },
-                         "order":  2
                      },
                      {
                          "row":  "18",
