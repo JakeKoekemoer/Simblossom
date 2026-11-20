@@ -18,6 +18,7 @@
 | Tutorial | Tip card, How to play (sections: Getting started, On the farm, Around the village, Neighbours and story) | `TipDef`, `tip` panel, `guide` screen, flags `tip.<id>`, setting `Tips` |
 | Walkthrough | Guided walkthrough, coach (steps in tutorial.json) | `TutorialDef`, `CoachOverlay`, flags `tutorial.step`, `tutorial.done`, `tutorial.pending` |
 | Practice farm | Practice farm | `PracticeFarm`, flag `practice`, `GameServices.BeginPractice` / `EndPractice` |
+| Grandpa | Grandpa (the practice farm companion, a memory), the child (the player drawn smaller) | `CompanionFollower`, `CompanionPose`, `GameSession.Companion`, `GameSession.FarmerIsChild`, `TutorialSpeakers`, `TutorialStepDef.Speaker` / `Reply`, `{name}`, `DollLayers.Grandpa`, `portraits/grandpa` |
 | Pace | Relaxed / Classic | `Pace.Relaxed`, `Pace.Classic` |
 | Quality | Low / Fair / High / Exceptional | `Quality` enum |
 | Order slip | Order slip (story, weekly, pooled) | slip ids (story 1 to 29, weekly from 30) |

@@ -7,7 +7,7 @@
     {
         "check":  "begin: it shows the walkthrough even though Tips are off",
         "status":  "pass",
-        "detail":  "Welcome to your farm"
+        "detail":  "Welcome to Grandpa’s farm"
     },
     {
         "check":  "begin: the task chip says this is practice",
@@ -62,7 +62,7 @@
     {
         "check":  "continue: a farm that has not had its practice starts it again",
         "status":  "pass",
-        "detail":  "Welcome to your farm"
+        "detail":  "Welcome to Grandpa’s farm"
     },
     {
         "check":  "pan: the step asks the player to drag",
@@ -77,7 +77,7 @@
     {
         "check":  "pan: the message sits in the middle of the screen",
         "status":  "pass",
-        "detail":  "card x=754 y=299 w=893 h=483"
+        "detail":  "card x=754 y=259 w=893 h=563"
     },
     {
         "check":  "pan: a sliding finger shows how",
@@ -392,7 +392,7 @@
     {
         "check":  "sell: the store paid for it on a weekday",
         "status":  "pass",
-        "detail":  "150 -\u003e 242"
+        "detail":  "150 -\u003e 195"
     },
     {
         "check":  "buy: the ring is on the Buy tab",
@@ -542,12 +542,12 @@
     {
         "check":  "stall: the fish is on the stall, and the step moves on to opening it, which says neighbours arrive one at a time",
         "status":  "pass",
-        "detail":  "Press Open the stall. Then neighbours arrive one at a time; the price setting on the right changes what they pay."
+        "detail":  "Press Open the stall. Neighbours arrive one at a time; the price setting on the right changes what they pay."
     },
     {
         "check":  "market run: the visitors are explained, with the ring on Skip",
         "status":  "pass",
-        "detail":  "Neighbours come to your stall one by one and buy what they like. Watch them, or press Skip to jump to the results."
+        "detail":  "Here they come. Neighbours visit your stall one by one and buy what they like. Watch them, or press Skip to jump to the results."
     },
     {
         "check":  "results: Skip jumps to the results, with the step over them",
@@ -570,14 +570,14 @@
         "detail":  ""
     },
     {
-        "check":  "done: the last step hands over to the real farm",
+        "check":  "done: the last step is Grandpa saying goodbye",
         "status":  "pass",
-        "detail":  "Go to my farm"
+        "detail":  "Say goodbye"
     },
     {
-        "check":  "handover: Go to my farm opens the intro storybook",
+        "check":  "handover: Say goodbye opens the storybook at the end of the holidays",
         "status":  "pass",
-        "detail":  "intro"
+        "detail":  "The end of the holidays"
     },
     {
         "check":  "handover: then the real farm opens with the arrival letter",
@@ -622,7 +622,7 @@
     {
         "check":  "replay: it starts the practice farm from the welcome",
         "status":  "pass",
-        "detail":  "Welcome to your farm"
+        "detail":  "Welcome to Grandpa’s farm"
     },
     {
         "check":  "replay: skipping it goes back to the real farm, not the intro",

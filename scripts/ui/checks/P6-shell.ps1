@@ -56,7 +56,8 @@ Check 'new farm: Begin opens the practice farm first' (((Get-Map).Controls.Conta
 Skip-Tutorial 3000
 Check 'new farm: finishing the practice opens the storybook' (Screen-Is 'intro')
 [void](Tap-Id 'intro.skip' 2500)
-[void](Tap-Id 'scene.next' 1200)
+[void](Tap-Id 'scene.next' 1200)   # the lease letter
+[void](Tap-Id 'scene.next' 1200)   # then the thought of Grandpa (P19)
 Check 'new farm: after the storybook and the lease letter, day one is on the farm' (Screen-Is 'farm')
 Send-Debug 'look 640 400' 1200
 Shot 'P6-06-farm-after-begin'

@@ -5,14 +5,24 @@
         "detail":  ""
     },
     {
-        "check":  "intro: page one has its heading",
+        "check":  "intro: page one is the end of the holidays",
         "status":  "pass",
-        "detail":  "Every weekday, the same"
+        "detail":  "The end of the holidays"
     },
     {
-        "check":  "intro: Next turns the page",
+        "check":  "intro: Next turns the page (seven pages now)",
         "status":  "pass",
-        "detail":  "Page 2 of 5"
+        "detail":  "Page 2 of 7"
+    },
+    {
+        "check":  "intro: page two is twenty-five years later",
+        "status":  "pass",
+        "detail":  "Twenty-five years later"
+    },
+    {
+        "check":  "intro: then The Last Commute begins",
+        "status":  "pass",
+        "detail":  "Every weekday, the same"
     },
     {
         "check":  "intro: the last page says Begin",
@@ -28,6 +38,11 @@
         "check":  "prologue: the letter is the lease office letter",
         "status":  "pass",
         "detail":  "The lease office  Welcome to the restoration lease. The land is yours to work for as long as it\u0027s improving. Rent is due in instalments when you\u0027re able. There\u0027s no penalty for a slow start. The shop in the village holds the lease book. Good luck.  P.S. The roof leaks."
+    },
+    {
+        "check":  "prologue: the letter is followed by a thought of Grandpa (P19)",
+        "status":  "pass",
+        "detail":  "Grandpa would have liked this place."
     },
     {
         "check":  "prologue: Done closes the scene and shows the farm",

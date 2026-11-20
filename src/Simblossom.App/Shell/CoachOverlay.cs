@@ -212,8 +212,8 @@ public sealed class CoachOverlay : Grid
         string key = string.Concat(step.Speaker, "|", string.Join(",", child));
         if (key == _portraitKey) return;
         _portraitKey = key;
-        _portrait.Content = new DollThumb(step.Speaker == "grandpa" ? grandpa : child, 0, -50, 0.72f, 40, 40);
-        _replyPortrait.Content = new DollThumb(child, 0, -50, 0.54f, 30, 30);
+        _portrait.Content = new DollThumb(step.Speaker == "grandpa" ? grandpa : child, 54, 56, 0.72f, 40, 40);
+        _replyPortrait.Content = new DollThumb(child, 54, 56, 0.54f, 30, 30);
         _replyPortrait.IsVisible = true;
     }
 

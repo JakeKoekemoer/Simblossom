@@ -237,12 +237,12 @@
     {
         "check":  "fishing: waiting for a bite lights the round button and says what is coming",
         "status":  "pass",
-        "detail":  "Now wait. The hint at the top tells you when a fish bites: then press the round button quickly."
+        "detail":  "Now we wait. The hint at the top tells you when a fish bites; then press the round button, quick as you can."
     },
     {
         "check":  "fishing: landing the fish explains holding the button to keep the fish in the green zone",
         "status":  "pass",
-        "detail":  "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. Fishing costs no stamina."
+        "detail":  "Hold the round button to lift the green zone. Keep the fish inside it until the bar on the right fills. Let go and the zone sinks. If it slips off, cast again."
     },
     {
         "check":  "market: the card does not cover the stall spaces",

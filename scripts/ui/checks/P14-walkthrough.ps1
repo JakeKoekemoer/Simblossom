@@ -86,7 +86,7 @@ Send-Debug 'deleteslots' 1500
 Finish-Look 900
 [void](Tap-Id 'newfarm.begin' 3000)
 Check 'begin: Begin opens the practice farm, not the intro storybook' ((Screen-Is 'farm') -and (Has 'tutorial.card')) ((Get-Map).Screen)
-Check 'begin: it shows the walkthrough even though Tips are off' (Title-Is 'Welcome to your farm') (Label-Of 'tutorial.title')
+Check 'begin: it shows the walkthrough even though Tips are off' ((Label-Of 'tutorial.title') -like 'Welcome to Grandpa*s farm') (Label-Of 'tutorial.title')
 Check 'begin: the task chip says this is practice' ((Label-Of 'farm.hud.task') -like 'Practice farm*') (Label-Of 'farm.hud.task')
 Check 'begin: no arrival letter, no story scene' (-not (Panel-Open 'scene'))
 $m = Get-Map
@@ -107,7 +107,7 @@ Send-Debug 'screen menu' 1200
 Check 'quit: Save and quit goes to the title' (Screen-Is 'title')
 Check 'quit: the new farm was saved, ready to Continue' (Has 'title.slot1.continue')
 [void](Tap-Id 'title.slot1.continue' 3000)
-Check 'continue: a farm that has not had its practice starts it again' ((Screen-Is 'farm') -and (Title-Is 'Welcome to your farm')) (Label-Of 'tutorial.title')
+Check 'continue: a farm that has not had its practice starts it again' ((Screen-Is 'farm') -and ((Label-Of 'tutorial.title') -like 'Welcome to Grandpa*s farm')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'tutorial.next' 900)
 
 # ---- Pan: the message is in the middle, and it waits ----
@@ -365,12 +365,12 @@ Check 'night 2: back on the farm, the moon is ringed again' ((Screen-Is 'farm') 
 Check 'night 2: the morning shows the finished bench' (@((Get-Map).Controls.Values | Where-Object { $_.Label -like '*Bench*' }).Count -gt 0) ''
 Shot 'P14-morning-2'
 [void](Tap-Id 'morning.start' 2000)
-Check 'done: the last step hands over to the real farm' ((Wait-Step 'That is the whole loop' 6) -and ((Label-Of 'tutorial.next') -eq 'Go to my farm')) (Label-Of 'tutorial.next')
+Check 'done: the last step is Grandpa saying goodbye' ((Wait-Step 'Back to school' 6) -and ((Label-Of 'tutorial.next') -eq 'Say goodbye') -and ((Label-Of 'tutorial.speaker') -eq 'GRANDPA')) (Label-Of 'tutorial.next')
 Shot 'P14-done'
 
 # ---- The real farm follows ----
 [void](Tap-Id 'tutorial.next' 2500)
-Check 'handover: Go to my farm opens the intro storybook' (Screen-Is 'intro') ((Get-Map).Screen)
+Check 'handover: Say goodbye opens the storybook at the end of the holidays' ((Screen-Is 'intro') -and ((Label-Of 'intro.heading') -eq 'The end of the holidays')) (Label-Of 'intro.heading')
 [void](Tap-Id 'intro.skip' 3000)
 Check 'handover: then the real farm opens with the arrival letter' (Panel-Open 'scene')
 Read-Scene
@@ -399,7 +399,7 @@ Send-Debug 'screen guide' 1500
 Check 'replay: How to play offers the practice again' (Has 'guide.replay')
 Shot 'P14-12-guide-replay'
 [void](Tap-Id 'guide.replay' 3000)
-Check 'replay: it starts the practice farm from the welcome' ((Screen-Is 'farm') -and (Title-Is 'Welcome to your farm') -and ((Label-Of 'farm.hud.task') -like 'Practice farm*')) (Label-Of 'tutorial.title')
+Check 'replay: it starts the practice farm from the welcome' ((Screen-Is 'farm') -and ((Label-Of 'tutorial.title') -like 'Welcome to Grandpa*s farm') -and ((Label-Of 'farm.hud.task') -like 'Practice farm*')) (Label-Of 'tutorial.title')
 Skip-Tutorial 2500
 Check 'replay: skipping it goes back to the real farm, not the intro' ((Screen-Is 'farm') -and -not (Has 'tutorial.card') -and ((Label-Of 'farm.hud.task') -like '*Open up the cottage*')) (Label-Of 'farm.hud.task')
 

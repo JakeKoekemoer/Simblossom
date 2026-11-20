@@ -1,0 +1,112 @@
+[
+    {
+        "check":  "begin: the practice farm opens on the welcome (the apostrophe is typographic, so a wildcard)",
+        "status":  "pass",
+        "detail":  "Welcome to Grandpa’s farm"
+    },
+    {
+        "check":  "narration: no portrait and no speaker name on the first step",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "narration: it says this is practice, nothing is kept, and skipping is fine",
+        "status":  "pass",
+        "detail":  "Every spring holiday, you stayed on Grandpa’s farm. This is that holiday, as practice: nothing here is kept, and you can skip whenever you like."
+    },
+    {
+        "check":  "grandpa: the next step has his portrait",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "grandpa: and his name",
+        "status":  "pass",
+        "detail":  "GRANDPA"
+    },
+    {
+        "check":  "grandpa: the name token is filled in with the child",
+        "status":  "pass",
+        "detail":  "Morning, Rowan! Come and have a look round. Put a finger on the farm and drag, and it slides along with you. Go on, try it."
+    },
+    {
+        "check":  "reply: the child answers under Grandpa\u0027s line",
+        "status":  "pass",
+        "detail":  "“It’s bigger than I remembered!”"
+    },
+    {
+        "check":  "reply: with their own small portrait",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "reply: a step without an answer shows none",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "goodbye: the last step is Grandpa\u0027s",
+        "status":  "pass",
+        "detail":  "Back to school"
+    },
+    {
+        "check":  "goodbye: the button says Say goodbye",
+        "status":  "pass",
+        "detail":  "Say goodbye"
+    },
+    {
+        "check":  "storybook: it opens on the end of the holidays",
+        "status":  "pass",
+        "detail":  "The end of the holidays"
+    },
+    {
+        "check":  "storybook: seven pages",
+        "status":  "pass",
+        "detail":  "Page 1 of 7"
+    },
+    {
+        "check":  "storybook: then twenty-five years later",
+        "status":  "pass",
+        "detail":  "Twenty-five years later"
+    },
+    {
+        "check":  "storybook: then The Last Commute begins",
+        "status":  "pass",
+        "detail":  "Every weekday, the same"
+    },
+    {
+        "check":  "storybook: the listing page remembers Grandpa\u0027s farm",
+        "status":  "pass",
+        "detail":  "A land-restoration lease in the countryside: neglected land, a small shack, a low rent, and a long lease if you bring the land back to life. The photo reminded you of Grandpa\u0027s farm. You read it again. Then you signed."
+    },
+    {
+        "check":  "storybook: the last page says Begin",
+        "status":  "pass",
+        "detail":  "Begin"
+    },
+    {
+        "check":  "arrival: the real farm opens with the lease letter",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "arrival: the letter is followed by a thought of Grandpa",
+        "status":  "pass",
+        "detail":  "Grandpa would have liked this place."
+    },
+    {
+        "check":  "real: the real farm has the story task, not the practice one",
+        "status":  "pass",
+        "detail":  "Open up the cottage"
+    },
+    {
+        "check":  "skip: skipping the practice goes to the end of the holidays too",
+        "status":  "pass",
+        "detail":  "The end of the holidays"
+    },
+    {
+        "check":  "skip: then the real farm",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

@@ -50,6 +50,8 @@ Check 'prologue: the farm opens with the lease letter' (Panel-Open 'scene')
 Check 'prologue: the letter is the lease office letter' ((Label-Of 'scene.text') -like '*restoration lease*') (Label-Of 'scene.text')
 Shot 'P9-05-letter'
 [void](Tap-Id 'scene.next' 900)
+Check 'prologue: the letter is followed by a thought of Grandpa (P19)' ((Panel-Open 'scene') -and ((Label-Of 'scene.text') -like '*Grandpa would have liked this place*')) (Label-Of 'scene.text')
+[void](Tap-Id 'scene.next' 900)
 Check 'prologue: Done closes the scene and shows the farm' ((-not (Panel-Open 'scene')) -and (Screen-Is 'farm'))
 Check 'prologue: the task chip says what to do first' ((Label-Of 'farm.hud.task') -like '*Open up the cottage*') (Label-Of 'farm.hud.task')
 
