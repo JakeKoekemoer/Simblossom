@@ -34,6 +34,10 @@ public sealed class CoachOverlay : Grid
     private bool _collapsed;
     private string? _lastStepId;
 
+    /// <summary>Where the card sits now (top, bottom, right, bottomright or centre), and the step and lit control it was last placed for (P20).</summary>
+    private string _position = "top";
+    private string? _placementKey;
+
     /// <summary>A step on a shop or village screen starts minimised by itself (see TutorialStepDef.Minimise); back on the farm the card opens again.</summary>
     private bool _autoMinimised;
 
@@ -260,6 +264,58 @@ public sealed class CoachOverlay : Grid
         nudge.Commit(this, "coach-nudge", 16, 520);
     }
 
+    /// <summary>Puts the card (and the three dots and the pill that stand in for it) at one of its places.</summary>
+    private void ApplyPosition(string position)
+    {
+        _position = position;
+        _card.VerticalOptions = position switch { "centre" => LayoutOptions.Center, "bottom" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
+        _card.HorizontalOptions = position switch { "centre" => LayoutOptions.Center, "right" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
+        _card.WidthRequest = CardWidth(position == "centre" ? 340 : 300);
+        _card.Margin = position switch
+        {
+            "bottom" => new Thickness(24, 0, 0, BottomMargin),
+            "bottomright" => new Thickness(0, 0, 24, BottomMargin),
+            "right" => new Thickness(0, 96, 24, 0),
+            "top" => new Thickness(24, 96, 0, 0),
+            _ => new Thickness(0),
+        };
+
+        // The three dots sit where the card does. The pill sits there too, except for a centred card: a pill in the middle would cover the farm.
+        _waiting.VerticalOptions = _card.VerticalOptions;
+        _waiting.HorizontalOptions = _card.HorizontalOptions;
+        _waiting.Margin = _card.Margin;
+        bool centred = position == "centre";
+        _expand.VerticalOptions = centred ? LayoutOptions.Start : _card.VerticalOptions;
+        _expand.HorizontalOptions = centred ? LayoutOptions.Start : _card.HorizontalOptions;
+        _expand.Margin = centred ? new Thickness(24, 96, 0, 0) : _card.Margin;
+    }
+
+    /// <summary>
+    /// P20: the card never covers the control to press. For a step that points at controls on screen (not at a world target, whose camera fly-to
+    /// is set up for the author's side) the card goes to the free place nearest the author's choice. It is decided again only when the step, the
+    /// lit control, the card's height or the screen size changes, so it never jumps about.
+    /// </summary>
+    private void AutoPlace(TutorialStepInfo step, string litFocus, IReadOnlyList<Rect> lit)
+    {
+        if (step.Position == "centre" || step.Foci.Any(f => f.StartsWith("world:", StringComparison.Ordinal))) return;
+        float cardWidth = (float)CardWidth(300);
+        float cardHeight = _card.Height > 0 ? (float)_card.Height : 190f;
+        string key = $"{step.Id}|{litFocus}|{(int)(cardHeight / 24)}|{(int)Width}x{(int)Height}";
+        if (key == _placementKey) return;
+        _placementKey = key;
+        var spot = Simblossom.Rendering.CardPlacement.Choose(
+            lit.Select(r => new RectF((float)r.X, (float)r.Y, (float)r.Width, (float)r.Height)).ToList(),
+            cardWidth, cardHeight, (float)Width, (float)Height, 24f, 96f, (float)BottomMargin, step.Position);
+        if (spot.Position != _position) ApplyPosition(spot.Position);
+    }
+
+    /// <summary>Nothing is lit (the control is not on screen yet): the card goes back to the author's place.</summary>
+    private void RevertPlacement(TutorialStepInfo step)
+    {
+        _placementKey = null;
+        if (_position != step.Position) ApplyPosition(step.Position);
+    }
+
     /// <summary>
     /// Shows this step, or hides the overlay when there is none. <paramref name="here"/> is false when the player is on a screen the step is
     /// not about: then only the pill shows, at the bottom, and tapping it takes them back to the step.
@@ -299,27 +355,10 @@ public sealed class CoachOverlay : Grid
         SemanticProperties.SetDescription(_card, $"Step {step.Number} of {step.Total}. {step.Title}. {SpokenBy(step)}{step.Text}{(step.Reply is null ? "" : $" {step.ChildName} replies: {step.Reply}")}");
 
         // The big first lessons sit in the middle. Everything else sits at the left, so the thing it points at can be shown on the right.
-        // A screen whose controls are on the left asks for "right" or "bottomright" instead.
-        _card.VerticalOptions = step.Position switch { "centre" => LayoutOptions.Center, "bottom" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
-        _card.HorizontalOptions = step.Position switch { "centre" => LayoutOptions.Center, "right" or "bottomright" => LayoutOptions.End, _ => LayoutOptions.Start };
-        _card.WidthRequest = CardWidth(step.Position == "centre" ? 340 : 300);
-        _card.Margin = step.Position switch
-        {
-            "bottom" => new Thickness(24, 0, 0, BottomMargin),
-            "bottomright" => new Thickness(0, 0, 24, BottomMargin),
-            "right" => new Thickness(0, 96, 24, 0),
-            "top" => new Thickness(24, 96, 0, 0),
-            _ => new Thickness(0),
-        };
-
-        // The three dots sit where the card does. The pill sits there too, except for a centred card: a pill in the middle would cover the farm.
-        _waiting.VerticalOptions = _card.VerticalOptions;
-        _waiting.HorizontalOptions = _card.HorizontalOptions;
-        _waiting.Margin = _card.Margin;
-        bool centred = step.Position == "centre";
-        _expand.VerticalOptions = centred ? LayoutOptions.Start : _card.VerticalOptions;
-        _expand.HorizontalOptions = centred ? LayoutOptions.Start : _card.HorizontalOptions;
-        _expand.Margin = centred ? new Thickness(24, 96, 0, 0) : _card.Margin;
+        // A screen whose controls are on the left asks for "right" or "bottomright" instead. P20: and PlaceRing moves the card to the free side
+        // when it would otherwise sit over the control to press (see AutoPlace).
+        _placementKey = null;
+        ApplyPosition(step.Position);
         if (_away)
         {
             // Away from the step's screen the pill is a fixed item at the bottom middle, where no screen keeps a control.
@@ -392,16 +431,22 @@ public sealed class CoachOverlay : Grid
         // One highlight at a time: the last of the things the step points at that is on screen right now. The green button is only there once a plot
         // is chosen, the Go button once a building is tapped, so the ring moves from the one to the next as the player goes.
         var rects = new List<Rect>();
+        string litFocus = "";
         foreach (string focus in step.Foci)
         {
             if (_host.FocusRect(focus) is { } r && r.Width >= 2 && r.Height >= 2 && r.Right >= 0 && r.Bottom >= 0 && r.X <= Width && r.Y <= Height)
+            {
                 rects = [r];
+                litFocus = focus;
+            }
         }
         if (rects.Count == 0)
         {
+            RevertPlacement(step);
             HideRing();
             return;
         }
+        AutoPlace(step, litFocus, rects);
 
         if (Minimised)
         {

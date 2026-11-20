@@ -340,7 +340,17 @@
         "detail":  ""
     },
     {
+        "check":  "clear (P20): the card is not over the ring: store: the ring is round the store",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "store: once its card is open the one ring moves to Go to the store",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: store: once its card is open the one ring moves to Go to the",
         "status":  "pass",
         "detail":  ""
     },
@@ -355,6 +365,11 @@
         "detail":  "▸ 30/58 · Seeds and supplies"
     },
     {
+        "check":  "clear (P20): the card is not over the ring: counter: the pill names the step, and the ring is on Buy see",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "counter: the lease button is not offered on the practice farm",
         "status":  "pass",
         "detail":  ""
@@ -363,6 +378,11 @@
         "check":  "sell: the counter step is minimised too, and the ring is on the Sell tab",
         "status":  "pass",
         "detail":  "▸ 31/58 · Sell your crops"
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: sell: the counter step is minimised too, and the ring is on ",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "away: leaving the counter, a pill stays at the bottom and says it goes back to the step",
@@ -385,6 +405,11 @@
         "detail":  ""
     },
     {
+        "check":  "clear (P20): the card is not over the ring: sell: with the Sell tab open the one ring moves to a Sell al",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "sell: selling a stack moves on to going back to Buy",
         "status":  "pass",
         "detail":  "Back to Buy"
@@ -400,7 +425,17 @@
         "detail":  ""
     },
     {
+        "check":  "clear (P20): the card is not over the ring: buy: the ring is on the Buy tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "buy: next the carrot seeds are lit, and only they",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: buy: next the carrot seeds are lit, and only they",
         "status":  "pass",
         "detail":  ""
     },
@@ -410,7 +445,17 @@
         "detail":  ""
     },
     {
+        "check":  "clear (P20): the card is not over the ring: buy: once the seeds are in the basket the one ring moves to ",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "shop-back: buying moves on to the way home, with the ring on the counter back button and no Got it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: shop-back: buying moves on to the way home, with the ring on",
         "status":  "pass",
         "detail":  ""
     },
@@ -420,7 +465,17 @@
         "detail":  ""
     },
     {
+        "check":  "clear (P20): the card is not over the ring: shop-back: on the store screen the ring is on its leave butt",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "shop-back: on the map the ring is on its close button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: shop-back: on the map the ring is on its close button",
         "status":  "pass",
         "detail":  ""
     },
@@ -445,12 +500,27 @@
         "detail":  "▸ 38/58 · Pick the bench"
     },
     {
+        "check":  "clear (P20): the card is not over the ring: upgrade: the upgrades screen starts with the message minimis",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "upgrade: picking the bench moves the one ring to the green button",
         "status":  "pass",
         "detail":  ""
     },
     {
+        "check":  "clear (P20): the card is not over the ring: upgrade: picking the bench moves the one ring to the green b",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "upgrade: booking moves on to the way back, with the ring on the back button and no Got it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: upgrade: booking moves on to the way back, with the ring on ",
         "status":  "pass",
         "detail":  ""
     },
@@ -525,7 +595,17 @@
         "detail":  ""
     },
     {
+        "check":  "clear (P20): the card is not over the ring: market: the one ring is on the market square",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "market: once its card is open the one ring moves to the go button, not both at once",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: market: once its card is open the one ring moves to the go b",
         "status":  "pass",
         "detail":  ""
     },
@@ -535,7 +615,17 @@
         "detail":  "Stock the stall"
     },
     {
+        "check":  "clear (P20): the card is not over the ring: stall: the stall shows the stocking step, ringed on a space",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "stall: once the picker opens the one ring moves to the fish, and the space behind it is no longer ringed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: stall: once the picker opens the one ring moves to the fish,",
         "status":  "pass",
         "detail":  ""
     },
@@ -545,9 +635,19 @@
         "detail":  "Press Open the stall. Neighbours arrive one at a time; the price setting on the right changes what they pay."
     },
     {
+        "check":  "clear (P20): the card is not over the ring: stall: the fish is on the stall, and the step moves on to op",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "market run: the visitors are explained, with the ring on Skip",
         "status":  "pass",
         "detail":  "Here they come. Neighbours visit your stall one by one and buy what they like. Watch them, or press Skip to jump to the results."
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: market run: the visitors are explained, with the ring on Ski",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "results: Skip jumps to the results, with the step over them",
@@ -558,6 +658,11 @@
         "check":  "results: the next step points at Head home and does not cover it",
         "status":  "pass",
         "detail":  "Head home"
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: results: the next step points at Head home and does not cove",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "night 2: back on the farm, the moon is ringed again",

@@ -75,6 +75,23 @@ function Tap-Id([string]$Id, [int]$WaitMs = 600) {
 # All toast texts since the log was last cleared.
 function Get-Toasts { (& "$UiDir\Get-UiMap.ps1").Toasts }
 
+# P20: true when the walkthrough card (or the pill that stands in for it) does not overlap a lit ring: the card never covers what the player is asked to
+# press. The ring is the lit control plus a few pixels, so this is a rectangle test, not just "the middle of the control is clear".
+function Card-Clear {
+    $m = Get-Map
+    $card = $m.Controls['tutorial.card']
+    if (-not $card) { $card = $m.Controls['tutorial.expand'] }
+    if (-not $card) { return $true }
+    foreach ($id in 'tutorial.ring', 'tutorial.ring.2') {
+        $r = $m.Controls[$id]
+        if (-not $r) { continue }
+        $overlapX = [Math]::Min($card.X + $card.W, $r.X + $r.W) - [Math]::Max($card.X, $r.X)
+        $overlapY = [Math]::Min($card.Y + $card.H, $r.Y + $r.H) - [Math]::Max($card.Y, $r.Y)
+        if ($overlapX -gt 6 -and $overlapY -gt 6) { return $false }
+    }
+    return $true
+}
+
 function Check([string]$Name, [bool]$Ok, [string]$Detail = '') {
     $script:CheckResults.Add([pscustomobject]@{ check = $Name; status = $(if ($Ok) { 'pass' } else { 'fail' }); detail = $Detail })
     Write-Host ("{0}  {1}  {2}" -f $(if ($Ok) { 'PASS' } else { 'FAIL' }), $Name, $Detail)

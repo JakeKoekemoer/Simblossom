@@ -261,6 +261,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 20.7 | The big figure on the creator card follows the Woman / Man / Non-binary toggle (it kept the old face: the repaint request was lost; DollView now repaints again after the pass) | done | see git log | 2034 | P20 4/4: a screenshot fingerprint of the figure's face differs for each choice and returns on going back; reproduced and checked on the emulator |
 | 20.2 | Creator: names, farm name and pace first (Classic to begin with), then the farmer with Begin on the last category; the farm name is built from the player name and Suggest uses it | done | see git log | 2041 | FarmNaming (Domain, 7 tests); newfarm.next added, newfarm.begin and changelook2 gone; P20 12/12, P15 44/44, P18 38/38, P6 67/67, P9 45/45, P19 22/22 on the emulator; DECISIONS 171 to 173; SPEC G34 to G39 |
+| 20.3 | The coach card moves to the free side when it would cover the lit control (CardPlacement in Rendering, applied in CoachOverlay for steps that point at controls) | done | see git log | 2048 | 7 CardPlacement tests; Card-Clear helper and 21 new checks in P14; P14 147/147, P17 52/52 on the emulator; counter Sell all and the map Go button looked at; DECISIONS 174 |
 
 ## Unfinished
 _None yet._

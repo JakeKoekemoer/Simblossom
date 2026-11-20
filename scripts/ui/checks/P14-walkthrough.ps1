@@ -243,16 +243,20 @@ Check 'village: the map opens (the practice farm has the village now)' (Screen-I
 Check 'store: the step shows on the map, with the ring on the General store' ((Wait-Step 'The general store' 6) -and (Has 'tutorial.card')) (Label-Of 'tutorial.title')
 Start-Sleep -Milliseconds 1000
 Check 'store: the ring is round the store' (Ring-Around 'map.building.store')
+Check 'clear (P20): the card is not over the ring: store: the ring is round the store' (Card-Clear)
 Shot 'P14-map-store'
 [void](Tap-Id 'map.building.store' 1200)
 Check 'store: once its card is open the one ring moves to Go to the store' ((Ring-Around 'map.card.go') -and -not (Ring-Around 'map.building.store'))
+Check 'clear (P20): the card is not over the ring: store: once its card is open the one ring moves to Go to the' (Card-Clear)
 [void](Tap-Id 'map.card.go' 1500)
 Check 'counter: on the store screen the message minimises itself, out of the way of the shop' ((Screen-Is 'store') -and (Has 'tutorial.expand') -and -not (Has 'tutorial.card')) ((Label-Of 'tutorial.expand'))
 Check 'counter: the pill names the step, and the ring is on Buy seeds and supplies' ((Title-Is 'Seeds and supplies') -and (Ring-Around 'store.seeds')) (Label-Of 'tutorial.expand')
+Check 'clear (P20): the card is not over the ring: counter: the pill names the step, and the ring is on Buy see' (Card-Clear)
 Check 'counter: the lease button is not offered on the practice farm' (-not (Has 'store.lease'))
 Shot 'P14-store'
 [void](Tap-Id 'store.seeds' 1500)
 Check 'sell: the counter step is minimised too, and the ring is on the Sell tab' ((Screen-Is 'counter') -and (Title-Is 'Sell your crops') -and (Has 'tutorial.expand') -and (Ring-Around 'counter.tab.sell')) (Label-Of 'tutorial.expand')
+Check 'clear (P20): the card is not over the ring: sell: the counter step is minimised too, and the ring is on ' (Card-Clear)
 
 # Walking away from the step: the pill stays on every screen and takes the player back.
 [void](Tap-Id 'counter.back' 1200)
@@ -263,24 +267,31 @@ Shot 'P14-away'
 Check 'away: tapping the pill goes back to the counter, where the step shows again' ((Screen-Is 'counter') -and (Title-Is 'Sell your crops')) ((Get-Map).Screen)
 [void](Tap-Id 'counter.tab.sell' 1200)
 Check 'sell: with the Sell tab open the one ring moves to a Sell all button' ((Ring-Around 'counter.sellall.') -and -not (Ring-Around 'counter.tab.sell')) ''
+Check 'clear (P20): the card is not over the ring: sell: with the Sell tab open the one ring moves to a Sell al' (Card-Clear)
 Shot 'P14-sell'
 $coinsBefore = (Label-Of 'counter.coins')
 [void](Tap-Prefix 'counter.sellall.' 1500)
 Check 'sell: selling a stack moves on to going back to Buy' (Wait-Step 'Back to Buy' 6) (Label-Of 'tutorial.title')
 Check 'sell: the store paid for it on a weekday' ((Label-Of 'counter.coins') -ne $coinsBefore) "$coinsBefore -> $(Label-Of 'counter.coins')"
 Check 'buy: the ring is on the Buy tab' (Ring-Around 'counter.tab.buy')
+Check 'clear (P20): the card is not over the ring: buy: the ring is on the Buy tab' (Card-Clear)
 [void](Tap-Id 'counter.tab.buy' 1000)
 Check 'buy: next the carrot seeds are lit, and only they' ((Wait-Step 'Add carrot seeds' 6) -and (Ring-Around 'counter.item.seed.carrot') -and -not (Ring-Around 'counter.tab.buy'))
+Check 'clear (P20): the card is not over the ring: buy: next the carrot seeds are lit, and only they' (Card-Clear)
 [void](Tap-Id 'counter.item.seed.carrot' 800)
 Check 'buy: once the seeds are in the basket the one ring moves to the Buy button, which the message does not cover' ((Wait-Step 'Buy' 6) -and (Ring-Around 'counter.buy') -and (Not-Covered 'counter.buy') -and -not (Ring-Around 'counter.item.seed.carrot'))
+Check 'clear (P20): the card is not over the ring: buy: once the seeds are in the basket the one ring moves to ' (Card-Clear)
 Shot 'P14-buy'
 [void](Tap-Id 'counter.buy' 1500)
 Check 'shop-back: buying moves on to the way home, with the ring on the counter back button and no Got it' ((Wait-Step 'Back to the farm' 6) -and (Ring-Around 'counter.back') -and (Veil-On) -and -not (Has 'tutorial.next'))
+Check 'clear (P20): the card is not over the ring: shop-back: buying moves on to the way home, with the ring on' (Card-Clear)
 Shot 'P14-shop-back'
 [void](Tap-Id 'counter.back' 1000)
 Check 'shop-back: on the store screen the ring is on its leave button' (Ring-Around 'store.leave')
+Check 'clear (P20): the card is not over the ring: shop-back: on the store screen the ring is on its leave butt' (Card-Clear)
 [void](Tap-Id 'store.leave' 1000)
 Check 'shop-back: on the map the ring is on its close button' (Ring-Around 'map.close')
+Check 'clear (P20): the card is not over the ring: shop-back: on the map the ring is on its close button' (Card-Clear)
 [void](Tap-Id 'map.close' 1500)
 Check 'home: the back buttons lead to the farm' (Screen-Is 'farm') ((Get-Map).Screen)
 
@@ -293,11 +304,14 @@ while ((Get-Date) -lt $deadline -and -not (Has 'farm.card.upgrades')) { Start-Sl
 Check 'upgrade: with the cottage card open the one ring moves to Upgrades' ((Wait-Step 'Open Upgrades' 8) -and (Ring-Around 'farm.card.upgrades')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.card.upgrades' 1500)
 Check 'upgrade: the upgrades screen starts with the message minimised, and the ring on the Bench row' ((Screen-Is 'upgrades') -and (Has 'tutorial.expand') -and (Title-Is 'Pick the bench') -and (Ring-Around 'upgrades.building.bench')) (Label-Of 'tutorial.expand')
+Check 'clear (P20): the card is not over the ring: upgrade: the upgrades screen starts with the message minimis' (Card-Clear)
 [void](Tap-Id 'upgrades.building.bench' 1000)
 Check 'upgrade: picking the bench moves the one ring to the green button' ((Title-Is 'Book the upgrade') -and (Ring-Around 'upgrades.book') -and -not (Ring-Around 'upgrades.building.bench'))
+Check 'clear (P20): the card is not over the ring: upgrade: picking the bench moves the one ring to the green b' (Card-Clear)
 Shot 'P14-upgrade'
 [void](Tap-Id 'upgrades.book' 1500)
 Check 'upgrade: booking moves on to the way back, with the ring on the back button and no Got it' ((Title-Is 'Booked') -and (Ring-Around 'upgrades.back') -and -not (Has 'tutorial.next'))
+Check 'clear (P20): the card is not over the ring: upgrade: booking moves on to the way back, with the ring on ' (Card-Clear)
 Shot 'P14-upgrade-back'
 [void](Tap-Id 'upgrades.back' 1500)
 Check 'upgrade: back to the farm' (Screen-Is 'farm') ((Get-Map).Screen)
@@ -336,25 +350,32 @@ Check 'market: on the farm again, the step asks for the map' ((Screen-Is 'farm')
 Check 'market: the map shows the market step' ((Screen-Is 'map') -and (Wait-Step 'The market' 6)) (Label-Of 'tutorial.title')
 Start-Sleep -Milliseconds 1000
 Check 'market: the one ring is on the market square' (Ring-Around 'map.building.market')
+Check 'clear (P20): the card is not over the ring: market: the one ring is on the market square' (Card-Clear)
 Shot 'P14-map-market'
 [void](Tap-Id 'map.building.market' 1200)
 Check 'market: once its card is open the one ring moves to the go button, not both at once' ((Ring-Around 'map.card.go') -and -not (Ring-Around 'map.building.market'))
+Check 'clear (P20): the card is not over the ring: market: once its card is open the one ring moves to the go b' (Card-Clear)
 [void](Tap-Id 'map.card.go' 1500)
 Check 'stall: the stall shows the stocking step, ringed on a space' ((Screen-Is 'marketstall') -and (Wait-Step 'Stock the stall' 6) -and (Ring-Around 'stall.space')) (Label-Of 'tutorial.title')
+Check 'clear (P20): the card is not over the ring: stall: the stall shows the stocking step, ringed on a space' (Card-Clear)
 [void](Tap-Id 'stall.space0' 1200)
 Check 'stall: once the picker opens the one ring moves to the fish, and the space behind it is no longer ringed' ((Has 'stall.picker.cancel') -and (Ring-Around 'stall.pickfish.0') -and -not (Ring-Around 'stall.space0'))
+Check 'clear (P20): the card is not over the ring: stall: once the picker opens the one ring moves to the fish,' (Card-Clear)
 Shot 'P14-stall'
 [void](Tap-Prefix 'stall.pickfish.' 1200)
 Check 'stall: the fish is on the stall, and the step moves on to opening it, which says neighbours arrive one at a time' ((Wait-Step 'Open the stall' 6) -and (Ring-Around 'stall.open') -and (Not-Covered 'stall.open') -and ((Label-Of 'tutorial.text') -like '*one at a time*')) (Label-Of 'tutorial.text')
+Check 'clear (P20): the card is not over the ring: stall: the fish is on the stall, and the step moves on to op' (Card-Clear)
 Shot 'P14-stall-open'
 [void](Tap-Id 'stall.open' 2500)
 Check 'market run: the visitors are explained, with the ring on Skip' ((Screen-Is 'marketscene') -and (Wait-Step 'The market runs' 6) -and (Ring-Around 'marketscene.skip') -and ((Label-Of 'tutorial.text') -like '*Skip*results*')) (Label-Of 'tutorial.text')
+Check 'clear (P20): the card is not over the ring: market run: the visitors are explained, with the ring on Ski' (Card-Clear)
 Shot 'P14-market-run'
 for ($i = 0; $i -lt 8 -and -not (Screen-Is 'marketresults'); $i++) { [void](Tap-Id 'marketscene.skip' 1200) }
 Check 'results: Skip jumps to the results, with the step over them' ((Screen-Is 'marketresults') -and (Wait-Step 'How did it go?' 8)) (Label-Of 'tutorial.title')
 Shot 'P14-results'
 [void](Tap-Id 'tutorial.next' 900)
 Check 'results: the next step points at Head home and does not cover it' ((Wait-Step 'Head home' 5) -and (Ring-Around 'results.home') -and (Not-Covered 'results.home')) (Label-Of 'tutorial.title')
+Check 'clear (P20): the card is not over the ring: results: the next step points at Head home and does not cove' (Card-Clear)
 Shot 'P14-head-home'
 [void](Tap-Id 'results.home' 1500)
 
