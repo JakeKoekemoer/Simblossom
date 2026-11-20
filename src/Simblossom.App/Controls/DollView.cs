@@ -47,6 +47,21 @@ public static class DollLayers
     /// <summary>The hair in front of the head for a style in a colour.</summary>
     public static string HairFront(string style, int colour) => $"farmer/hairf_{style}_{Math.Clamp(colour, 0, 4)}";
 
+    /// <summary>Grandpa (P19, OWN G29 to G33): his fixed look on the player's own skin tone, bottom layer first. The stick is left out when he sits.</summary>
+    public static IEnumerable<string> Grandpa(int skin, bool withShadow = true, bool withStick = true)
+    {
+        if (withShadow) yield return "farmer/shadow";
+        yield return "farmer/legs_cord";
+        yield return "farmer/shoes_wellies";
+        yield return "farmer/top_plaid";
+        yield return $"farmer/skin_{Math.Clamp(skin, 0, 4)}";
+        yield return "farmer/face_man";
+        yield return "farmer/moustache";
+        yield return "farmer/hairf_short_grey";
+        yield return "farmer/hat_flat";
+        if (withStick) yield return "farmer/item_stick";
+    }
+
     /// <summary>The asset keys of a look, bottom layer first.</summary>
     public static IEnumerable<string> For(FarmerLook look, string? itemOverride = null, bool withShadow = true)
     {

@@ -18,7 +18,10 @@ public sealed class CoachOverlay : Grid
     private readonly AbsoluteLayout _ringLayer = new() { InputTransparent = true, SafeAreaEdges = SafeAreaEdges.None };
     private readonly Border _ringOuter, _ringInner, _ring2Outer, _ring2Inner;
     private readonly Border _card;
-    private readonly Label _stepLabel, _title, _text, _expandLabel;
+    private readonly Label _stepLabel, _title, _text, _expandLabel, _speakerName, _reply;
+    private readonly Border _portrait, _replyPortrait;
+    private readonly Grid _replyRow;
+    private string? _portraitKey;
     private readonly HorizontalStackLayout _gesture;
     private readonly Border _dot;
     private readonly UiButton _next, _skip, _skipStep;
@@ -79,7 +82,23 @@ public sealed class CoachOverlay : Grid
         _title.AutomationId = "tutorial.title";
         _text = Ui.Text("", 13.5, Fonts.NunitoSemiBold);
         _text.AutomationId = "tutorial.text";
-        foreach (var label in new[] { _stepLabel, _title, _text }) label.InputTransparent = true;
+
+        // P19 (OWN G29 to G33): the walkthrough is a conversation. Who is speaking has a small portrait and a name beside the step label;
+        // the child's short answer, when a step has one, sits under the text with the child's own portrait.
+        _speakerName = Ui.Text("", 13, Fonts.NunitoExtraBold, Palette.DarkInk);
+        _speakerName.AutomationId = "tutorial.speaker";
+        _portrait = MakePortraitFrame(40, "tutorial.portrait");
+        _replyPortrait = MakePortraitFrame(30, "tutorial.reply.portrait");
+        _reply = Ui.Text("", 13, Fonts.NunitoSemiBold);
+        _reply.AutomationId = "tutorial.reply";
+        _reply.FontAttributes = FontAttributes.Italic;
+        _reply.VerticalOptions = LayoutOptions.Center;
+        _replyRow = new Grid { ColumnSpacing = 8, IsVisible = false, Margin = new Thickness(0, 2, 0, 0) };
+        _replyRow.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        _replyRow.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        _replyRow.Add(_replyPortrait, 0);
+        _replyRow.Add(_reply, 1);
+        foreach (var label in new[] { _stepLabel, _title, _text, _speakerName, _reply }) label.InputTransparent = true;
 
         // A finger that slides left and right: the picture for "drag to look around".
         _dot = new Border
@@ -113,13 +132,15 @@ public sealed class CoachOverlay : Grid
         // The step label and the minimise button share the top row.
         var collapse = Ui.RoundButton("tutorial.collapse", null, () => SetCollapsed(true), size: 28, glyph: "\u2013");
         SemanticProperties.SetDescription(collapse, "Minimise the tutorial");
-        var header = new Grid { ColumnSpacing = 6 };
+        var header = new Grid { ColumnSpacing = 8 };
+        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        header.Add(_stepLabel, 0);
-        header.Add(collapse, 1);
+        header.Add(_portrait, 0);
+        header.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, InputTransparent = true, CascadeInputTransparent = true, Children = { _speakerName, _stepLabel } }, 1);
+        header.Add(collapse, 2);
 
-        var content = new VerticalStackLayout { Spacing = 3, Children = { header, _title, _text, _gesture, buttons } };
+        var content = new VerticalStackLayout { Spacing = 3, Children = { header, _title, _text, _replyRow, _gesture, buttons } };
         _card = Ui.Panel("tutorial.card", content, radius: 18, padding: new Thickness(14, 8));
         _card.WidthRequest = 300;
         _card.HorizontalOptions = LayoutOptions.Center;
@@ -155,6 +176,46 @@ public sealed class CoachOverlay : Grid
     }
 
     private readonly Border _waiting;
+
+    private const string GrandpaName = "Grandpa";
+
+    /// <summary>A small rounded window for a portrait; its content is set by <see cref="ShowSpeaker"/>.</summary>
+    private static Border MakePortraitFrame(double size, string id) => new()
+    {
+        WidthRequest = size, HeightRequest = size, Padding = 0, InputTransparent = true, AutomationId = id, IsVisible = false,
+        StrokeShape = new RoundRectangle { CornerRadius = 12 }, Stroke = new SolidColorBrush(Palette.PanelBorder), StrokeThickness = 1.5,
+    };
+
+    private static string SpokenBy(TutorialStepInfo step) => step.Speaker switch
+    {
+        "grandpa" => $"{GrandpaName} says: ",
+        "child" => $"{step.ChildName} says: ",
+        _ => "",
+    };
+
+    /// <summary>The speaker row: Grandpa's portrait and name, the child's own, or none for the narration (shown in italics); and the child's reply under the text.</summary>
+    private void ShowSpeaker(TutorialStepInfo step)
+    {
+        bool narration = step.Speaker == "narration";
+        var look = _host.Game.Session?.State.Player.Look;
+        _speakerName.Text = step.Speaker switch { "grandpa" => GrandpaName.ToUpperInvariant(), "child" => step.ChildName.ToUpperInvariant(), _ => "" };
+        _speakerName.IsVisible = !narration;
+        _text.FontAttributes = narration ? FontAttributes.Italic : FontAttributes.None;
+        _portrait.IsVisible = !narration && look is not null;
+        _reply.Text = step.Reply is null ? "" : $"\u201c{step.Reply}\u201d";
+        _replyRow.IsVisible = step.Reply is not null && look is not null;
+        if (look is null) return;
+
+        // The portraits are rebuilt only when the speaker or the look changes (the look can be edited on New farm before the practice starts).
+        var child = DollLayers.For(look, withShadow: false).Where(k => !k.StartsWith("farmer/item_", StringComparison.Ordinal)).ToArray();
+        var grandpa = DollLayers.Grandpa(look.Skin, withShadow: false, withStick: false).ToArray();
+        string key = string.Concat(step.Speaker, "|", string.Join(",", child));
+        if (key == _portraitKey) return;
+        _portraitKey = key;
+        _portrait.Content = new DollThumb(step.Speaker == "grandpa" ? grandpa : child, 0, -50, 0.72f, 40, 40);
+        _replyPortrait.Content = new DollThumb(child, 0, -50, 0.54f, 30, 30);
+        _replyPortrait.IsVisible = true;
+    }
 
     /// <summary>The card is never wider than about a third of the screen (at least 220), so on a narrow phone it still leaves the controls of the store, the counter and the market usable.</summary>
     private double CardWidth(double wanted) => Width > 0 ? Math.Min(wanted, Math.Max(220, Width * 0.38)) : wanted;
@@ -229,12 +290,13 @@ public sealed class CoachOverlay : Grid
         _stepLabel.Text = $"STEP {step.Number} OF {step.Total}";
         _title.Text = step.Title;
         _text.Text = step.Text;
+        ShowSpeaker(step);
         _gesture.IsVisible = step.Id == "pan";
         _next.IsVisible = step.IsInfo;
         _skipStep.IsVisible = !step.IsInfo;
         _next.Text = step.Button ?? (step.Number == step.Total ? "Finish" : "Next ›");
         _skip.IsVisible = step.Number < step.Total;
-        SemanticProperties.SetDescription(_card, $"Step {step.Number} of {step.Total}. {step.Title}. {step.Text}");
+        SemanticProperties.SetDescription(_card, $"Step {step.Number} of {step.Total}. {step.Title}. {SpokenBy(step)}{step.Text}{(step.Reply is null ? "" : $" {step.ChildName} replies: {step.Reply}")}");
 
         // The big first lessons sit in the middle. Everything else sits at the left, so the thing it points at can be shown on the right.
         // A screen whose controls are on the left asks for "right" or "bottomright" instead.

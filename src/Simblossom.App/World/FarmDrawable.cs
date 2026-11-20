@@ -1,4 +1,5 @@
 using System.Numerics;
+using Simblossom.App.Controls;
 using Simblossom.Contracts;
 using Simblossom.Domain.State;
 using Simblossom.Engine;
@@ -18,6 +19,9 @@ public sealed class FarmDrawable : IDrawable
     public const float CropScale = 0.78f;
     public const float TileScale = 0.778f;
     public const float FarmerScale = 0.5f;
+
+    /// <summary>P19: on the practice farm the farmer is a child, three quarters of the size; Grandpa keeps the usual size.</summary>
+    public const float ChildSize = 0.75f;
     public const float BenchScale = 0.62f;
 
     /// <summary>SB-34: the stump seat is drawn a little larger than a bench so it reads at the same size.</summary>
@@ -57,7 +61,7 @@ public sealed class FarmDrawable : IDrawable
         return path;
     }
 
-    private enum SpriteKind : byte { Crop, Building, Prop, Farmer, Built, Art }
+    private enum SpriteKind : byte { Crop, Building, Prop, Farmer, Built, Art, Companion }
 
     private struct Sprite
     {
@@ -269,20 +273,27 @@ public sealed class FarmDrawable : IDrawable
         }
 
         var farmer = session.Farmer;
-        Add(SpriteKind.Farmer, "", farmer.X, farmer.Y, FarmerScale, DrawOrder.Farmer(farmer.Y));
+        _childSize = session.FarmerIsChild ? ChildSize : 1f;
+        Add(SpriteKind.Farmer, "", farmer.X, farmer.Y, FarmerScale * _childSize, DrawOrder.Farmer(farmer.Y));
+        if (session.Companion is { } grandpa)
+        {
+            _grandpa = grandpa;
+            Add(SpriteKind.Companion, "", grandpa.X, grandpa.Y, FarmerScale, DrawOrder.Farmer(grandpa.Y));
+        }
 
         SortBatch();
         if (RecordOrder)
         {
             RecordOrder = false;
             var order = new System.Text.StringBuilder();
-            for (int i = 0; i < _count; i++) if (_batch[i].Kind != SpriteKind.Crop) order.Append(_batch[i].Kind == SpriteKind.Farmer ? "farmer" : _batch[i].Key).Append('@').Append(_batch[i].SortY.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(';');
+            for (int i = 0; i < _count; i++) if (_batch[i].Kind != SpriteKind.Crop) order.Append(_batch[i].Kind == SpriteKind.Farmer ? "farmer" : _batch[i].Kind == SpriteKind.Companion ? "grandpa" : _batch[i].Key).Append('@').Append(_batch[i].SortY.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)).Append(';');
             LastOrder = order.ToString();
         }
         for (int i = 0; i < _count; i++)
         {
             ref var s = ref _batch[i];
             if (s.Kind == SpriteKind.Farmer) DrawFarmer(canvas, state, farmer);
+            else if (s.Kind == SpriteKind.Companion) DrawGrandpa(canvas, state, _grandpa);
             else if (s.Kind == SpriteKind.Art) _sprites.DrawArt(canvas, camera, s.Art!);
             else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale, s.Mirror, s.Alpha);
         }
@@ -368,15 +379,20 @@ public sealed class FarmDrawable : IDrawable
 
     // ---- the farmer (paper doll, Appendix E2) ----
 
+    private float _childSize = 1f;
+    private float _figureScale = FarmerScale;
+    private Engine.Companions.CompanionPose _grandpa;
+
     private void DrawFarmer(ICanvas canvas, GameState state, FarmerPose pose)
     {
         var look = state.Player.Look;
         float x = pose.X, y = pose.Y;
+        _figureScale = FarmerScale * _childSize;   // the child is smaller, and so are their bob and their seat on the bench
 
         // Walk cycle in code: a 2.5-unit bob at 3.2 Hz. Sitting: drawn 6 units lower on the bench.
         float bob = 0;
-        if (pose.Walking && !ReducedEffects) bob = MathF.Abs(MathF.Sin(Time * MathF.PI * 3.2f)) * 2.5f;
-        if (pose.Sitting) y += 6;
+        if (pose.Walking && !ReducedEffects) bob = MathF.Abs(MathF.Sin(Time * MathF.PI * 3.2f)) * 2.5f * _childSize;
+        if (pose.Sitting) y += 6 * _childSize;
         bool mirror = pose.FacingLeft;
 
         Layer(canvas, "farmer/shadow", x, y, mirror);
@@ -401,8 +417,23 @@ public sealed class FarmDrawable : IDrawable
         if (item is not null && !pose.Sitting) Layer(canvas, item, x, y, mirror);
     }
 
+    /// <summary>
+    /// P19: Grandpa, drawn from the same paper-doll frame as the farmer at the usual size, in his fixed look on the player's skin tone. He walks a little
+    /// slower than the child bobs, and sits beside them on the bench (without his stick).
+    /// </summary>
+    private void DrawGrandpa(ICanvas canvas, GameState state, Engine.Companions.CompanionPose pose)
+    {
+        _figureScale = FarmerScale;
+        float x = pose.X, y = pose.Y;
+        float bob = pose.Walking && !ReducedEffects ? MathF.Abs(MathF.Sin(Time * MathF.PI * 2.6f)) * 2f : 0f;
+        if (pose.Sitting) y += 6;
+        Layer(canvas, "farmer/shadow", x, y, pose.FacingLeft);
+        y -= bob;
+        foreach (string key in DollLayers.Grandpa(state.Player.Look.Skin, withShadow: false, withStick: !pose.Sitting)) Layer(canvas, key, x, y, pose.FacingLeft);
+    }
+
     private void Layer(ICanvas canvas, string key, float x, float y, bool mirror) =>
-        _sprites.DrawSprite(canvas, Camera, key, x, y, FarmerScale, mirror);
+        _sprites.DrawSprite(canvas, Camera, key, x, y, _figureScale, mirror);
 
     private static readonly string[] SkinKeys = ["farmer/skin_0", "farmer/skin_1", "farmer/skin_2", "farmer/skin_3", "farmer/skin_4"];
     private readonly Dictionary<(string, string, int), string> _hairKeys = new();

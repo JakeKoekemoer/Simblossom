@@ -251,6 +251,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 19.2 | Domain: a step has a speaker (grandpa, child, narration) and an optional child reply; {name} token; the step info carries them | done | see git log | 2021 | TutorialSpeakers, validator rules (reply at most 90, message plus reply at most 280, Grandpa steps only), 11 new tests |
 | 19.3 | Engine: the child (FarmerIsChild) and Grandpa (CompanionFollower: walks the child's trail, waits within 44 units, sits beside them on the bench), practice farm only | done | see git log | 2030 | 9 tests (follows, never cuts a corner, sits and gets up, deterministic, practice farm only); follower lives in Engine/Companions because it holds the trail |
 | 19.4 | Art: Grandpa's short grey hair, moustache and walking stick, and portraits/grandpa.svg, authored by gen-farmer-pieces.js and registered in the manifest | done | see git log | 2030 | asset counts 404 to 408 svgs (411 entries); item_stick has a colour rule; portrait checked by eye |
+| 19.5 | App: the card has a speaker row (portrait and name, narration in italics) and the child's reply; the child is drawn at 0.75 size and Grandpa beside them on the practice farm | done | see git log | 2030 | CoachOverlay.ShowSpeaker, DollLayers.Grandpa, FarmDrawable.DrawGrandpa; AutomationIds tutorial.speaker, tutorial.portrait, tutorial.reply, tutorial.reply.portrait; no Grandpa voice (the card is not spoken); checked on the emulator in 19.8 |
 
 ## Unfinished
 _None yet._
