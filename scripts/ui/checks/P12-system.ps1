@@ -7,6 +7,7 @@
 function Screen-Is([string]$Id) { (Get-Map).Screen -eq $Id }
 function Panel-Open([string]$Id) { (Get-Map).Panels -contains $Id }
 function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
+function Screen-Alive { $m = Get-Map; return ($null -ne $m -and -not [string]::IsNullOrEmpty($m.Screen)) }
 function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
 function Width-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.W } else { 0 } }
 function Focus-Now { (& $SbAdb shell dumpsys window | Select-String 'mCurrentFocus' | Select-Object -First 1).Line }
@@ -75,5 +76,21 @@ foreach ($name in 'strongoutlines', 'reducedeffects', 'haptics', 'lefthanded') {
     Check "switches: $name goes on and off, saying so in words" ($on -eq 'On' -and $off -eq 'Off') "$on / $off"
 }
 Send-Debug 'setting haptics on' 800
+
+# P21: the buzz needs no permission, and with everything muted it must not crash the game
+Send-Debug 'setting sound off' 500
+Send-Debug 'setting music off' 500
+Send-Debug 'setting voices off' 500
+Send-Debug 'setting haptics on' 500
+Send-Debug 'buzz' 700
+Send-Debug 'buzz strong' 700
+Check 'vibration: buzzing with every sound muted does not crash' (Screen-Alive) ''
+Send-Debug 'setting haptics off' 500
+Send-Debug 'buzz' 700
+Check 'vibration: and with it off' (Screen-Alive) ''
+Send-Debug 'setting sound on' 500
+Send-Debug 'setting music on' 500
+Send-Debug 'setting voices on' 500
+Send-Debug 'setting haptics on' 500
 
 Finish-Checks 'P12'
