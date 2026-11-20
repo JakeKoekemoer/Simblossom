@@ -4,7 +4,7 @@ using Simblossom.App.Shell;
 namespace Simblossom.App.Screens.Story;
 
 /// <summary>
-/// "The Last Commute" (Appendix C2): five storybook pages, each with a picture drawn in code in the Hedgerow Tales
+/// The intro storybook (Appendix C2): two pages about the end of the holidays at Grandpa's, then the five of "The Last Commute"; seven pages, each with a picture drawn in code in the Hedgerow Tales
 /// palette, a Fraunces heading and a few Nunito sentences. Next › or a tap turns the page; Skip goes straight on.
 /// </summary>
 public sealed class IntroScreen : GameScreen
@@ -13,10 +13,12 @@ public sealed class IntroScreen : GameScreen
 
     private static readonly Page[] Pages =
     [
+        new("The end of the holidays", "Grandpa walked you down the lane to the bus. \"Keep growing things,\" he said, and waved until the bus turned the corner."),
+        new("Twenty-five years later", "School ended. Years went by the way they do."),
         new("Every weekday, the same", "You took the 7:40 bus to a warehouse office, checked stock lists against deliveries, and took the 18:10 bus home. Then you did it again."),
         new("The numbers never matched", "Perfectly good food went in the skip because it arrived a day late, or looked a bit odd. Small growers couldn't get on the trucks at all. You wrote it all down. Nobody read it."),
         new("A notice on a Tuesday", "The department was \"restructured\". You got a modest final payment and a box for your mug."),
-        new("A listing you'd saved", "A land-restoration lease in the countryside: neglected land, a small shack, a low rent, and a long lease if you bring the land back to life. You read it again. Then you signed."),
+        new("A listing you'd saved", "A land-restoration lease in the countryside: neglected land, a small shack, a low rent, and a long lease if you bring the land back to life. The photo reminded you of Grandpa's farm. You read it again. Then you signed."),
         new("The end of the line", "The bus left you at a sign post with a key and a letter. Somewhere past the hedges was a patch of ground with your name on the lease."),
     ];
 
@@ -77,7 +79,7 @@ public sealed class IntroScreen : GameScreen
         _text.Text = p.Text;
         _dots.Text = $"Page {_page + 1} of {Pages.Length}";
         _next.Text = _page == Pages.Length - 1 ? (_replay ? "Close" : "Begin") : "Next ›";
-        Host.Audio?.SetPlace(_page == Pages.Length - 1 ? Simblossom.Audio.MusicPlace.Evening : Simblossom.Audio.MusicPlace.IntroCity);
+        Host.Audio?.SetPlace(_page == 0 ? Simblossom.Audio.MusicPlace.Farm : _page == Pages.Length - 1 ? Simblossom.Audio.MusicPlace.Evening : Simblossom.Audio.MusicPlace.IntroCity);
         _art.Page = _page;
         _art.Invalidate();
         Host.Report();
@@ -113,12 +115,107 @@ public sealed class IntroScreen : GameScreen
         {
             switch (Page)
             {
-                case 0: City(c, r); break;
-                case 1: Desk(c, r); break;
-                case 2: Envelope(c, r); break;
-                case 3: Room(c, r); break;
+                case 0: Lane(c, r); break;
+                case 1: Skyline(c, r); break;
+                case 2: City(c, r); break;
+                case 3: Desk(c, r); break;
+                case 4: Envelope(c, r); break;
+                case 5: Room(c, r); break;
                 default: Road(c, r); break;
             }
+        }
+
+        /// <summary>The end of the holidays: a spring lane, the bus at the far end, Grandpa with his stick and the child waving. No faces.</summary>
+        private static void Lane(ICanvas c, RectF r)
+        {
+            c.FillColor = Color.FromArgb("#CFE3E8");
+            c.FillRectangle(r);
+            c.FillColor = Color.FromArgb("#FBF3D4");
+            c.FillCircle(70, 56, 32);
+            c.FillColor = Palette.Sage;
+            c.FillCircle(90, 190, 110);
+            c.FillCircle(330, 200, 120);
+            c.FillColor = Palette.Meadow;
+            c.FillRectangle(0, 172, r.Width, r.Height - 172);
+            Ink(c);
+            for (int i = 0; i < 7; i++)
+            {
+                c.FillColor = i % 2 == 0 ? Palette.SageDeep : Palette.Sage;
+                c.FillCircle(20 + i * 58, 172, 26);
+            }
+            var lane = new PathF();
+            lane.MoveTo(150, r.Height); lane.LineTo(290, r.Height); lane.LineTo(228, 178); lane.LineTo(196, 178); lane.Close();
+            c.FillColor = Color.FromArgb("#B8A17A");
+            c.FillPath(lane);
+            // the bus, pulling away at the far end
+            c.FillColor = Palette.Thatch;
+            c.FillRoundedRectangle(184, 150, 56, 30, 7);
+            c.DrawRoundedRectangle(184, 150, 56, 30, 7);
+            c.FillColor = Color.FromArgb("#D8E1E6");
+            for (int i = 0; i < 3; i++) c.FillRectangle(190 + i * 16, 156, 11, 10);
+            c.FillColor = Palette.DarkInk;
+            c.FillCircle(198, 181, 5);
+            c.FillCircle(226, 181, 5);
+            // the sign post
+            c.FillColor = Palette.Ink;
+            c.FillRectangle(318, 196, 8, 64);
+            c.FillColor = Palette.Page;
+            c.FillRectangle(298, 186, 48, 22);
+            c.DrawRectangle(298, 186, 48, 22);
+            // Grandpa: a flat cap, a plaid back and a walking stick
+            c.FillColor = Palette.Berry;
+            c.FillRoundedRectangle(52, 208, 26, 48, 8);
+            c.DrawRoundedRectangle(52, 208, 26, 48, 8);
+            c.FillColor = Color.FromArgb("#EFC7A6");
+            c.FillCircle(65, 196, 12);
+            c.DrawCircle(65, 196, 12);
+            c.FillColor = Color.FromArgb("#7E5F44");
+            c.FillRoundedRectangle(52, 184, 26, 9, 4);
+            c.DrawRoundedRectangle(52, 184, 26, 9, 4);
+            c.StrokeColor = Palette.DarkInk;
+            c.StrokeSize = 3;
+            c.DrawLine(86, 222, 86, 262);
+            c.DrawLine(86, 222, 91, 218);
+            Ink(c);
+            // the child, a waving arm up
+            c.FillColor = Palette.Thatch;
+            c.FillRoundedRectangle(104, 228, 20, 32, 7);
+            c.DrawRoundedRectangle(104, 228, 20, 32, 7);
+            c.FillColor = Color.FromArgb("#EFC7A6");
+            c.FillCircle(114, 218, 10);
+            c.DrawCircle(114, 218, 10);
+            c.StrokeSize = 3;
+            c.DrawLine(124, 234, 136, 214);
+        }
+
+        /// <summary>Twenty-five years later: the same sky as the city, at night, one window lit. No characters.</summary>
+        private static void Skyline(ICanvas c, RectF r)
+        {
+            c.FillColor = Color.FromArgb("#2E3A4B");
+            c.FillRectangle(r);
+            c.FillColor = Color.FromRgba(246, 227, 174, 210);
+            for (int i = 0; i < 16; i++) c.FillCircle(12 + i * 53 % 380, 10 + i * 37 % 110, 1.8f);
+            c.FillColor = Color.FromArgb("#FBE6B6");
+            c.FillCircle(322, 62, 26);
+            c.FillColor = Color.FromArgb("#2E3A4B");
+            c.FillCircle(332, 56, 22);
+            Ink(c);
+            for (int i = 0; i < 6; i++)
+            {
+                float x = 12 + i * 64, h = 110 + (i * 41 % 80);
+                c.FillColor = i % 2 == 0 ? Color.FromArgb("#3C4A5C") : Color.FromArgb("#34414F");
+                c.FillRectangle(x, r.Height - 50 - h, 58, h);
+                c.DrawRectangle(x, r.Height - 50 - h, 58, h);
+                for (int row = 0; row < h / 22; row++)
+                    for (int col = 0; col < 3; col++)
+                    {
+                        bool lit = i == 3 && row == 2 && col == 1;
+                        c.FillColor = lit ? Color.FromArgb("#F6D27A") : Color.FromArgb("#4A586A");
+                        c.FillRectangle(x + 8 + col * 17, r.Height - 50 - h + 10 + row * 22, 10, 12);
+                    }
+            }
+            c.FillColor = Color.FromArgb("#28323F");
+            c.FillRectangle(0, r.Height - 50, r.Width, 50);
         }
 
         private static void City(ICanvas c, RectF r)

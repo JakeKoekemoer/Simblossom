@@ -253,6 +253,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 19.4 | Art: Grandpa's short grey hair, moustache and walking stick, and portraits/grandpa.svg, authored by gen-farmer-pieces.js and registered in the manifest | done | see git log | 2030 | asset counts 404 to 408 svgs (411 entries); item_stick has a colour rule; portrait checked by eye |
 | 19.5 | App: the card has a speaker row (portrait and name, narration in italics) and the child's reply; the child is drawn at 0.75 size and Grandpa beside them on the practice farm | done | see git log | 2030 | CoachOverlay.ShowSpeaker, DollLayers.Grandpa, FarmDrawable.DrawGrandpa; AutomationIds tutorial.speaker, tutorial.portrait, tutorial.reply, tutorial.reply.portrait; no Grandpa voice (the card is not spoken); checked on the emulator in 19.8 |
 | 19.6 | Content: all 58 steps rewritten as the holiday conversation (Grandpa speaks, 12 child replies, narration opens, goodbye ends); cheers reworded | done | see git log | 2032 | tutorial.json text only; tests: conversation proportions, goodbye ending, last button Say goodbye; DECISIONS 168 to 170 |
+| 19.7 | The bridge: two storybook pages (the end of the holidays, Twenty-five years later), a Grandpa line on the lease-listing page, one thought of Grandpa in the arrival scene | done | see git log | 2034 | IntroScreen has 7 pages with two new code-drawn pictures (Lane, Skyline); P9 intro checks updated; pictures checked on the emulator in 19.8 |
 
 ## Unfinished
 _None yet._

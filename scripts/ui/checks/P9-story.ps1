@@ -28,17 +28,21 @@ Finish-Look 900
 [void](Tap-Id 'newfarm.begin' 2500)
 Skip-Tutorial 2500   # the practice farm comes first; skipping it goes on to the storybook
 Check 'intro: Begin opens the storybook' (Screen-Is 'intro')
-Check 'intro: page one has its heading' ((Label-Of 'intro.heading') -eq 'Every weekday, the same') (Label-Of 'intro.heading')
+Check 'intro: page one is the end of the holidays' ((Label-Of 'intro.heading') -eq 'The end of the holidays') (Label-Of 'intro.heading')
 Shot 'P9-01-intro-1'
 [void](Tap-Id 'intro.next' 700)
-Check 'intro: Next turns the page' ((Label-Of 'intro.page') -eq 'Page 2 of 5') (Label-Of 'intro.page')
+Check 'intro: Next turns the page (seven pages now)' ((Label-Of 'intro.page') -eq 'Page 2 of 7') (Label-Of 'intro.page')
+Check 'intro: page two is twenty-five years later' ((Label-Of 'intro.heading') -eq 'Twenty-five years later') (Label-Of 'intro.heading')
 Shot 'P9-02-intro-2'
 [void](Tap-Id 'intro.next' 600)
+Check 'intro: then The Last Commute begins' ((Label-Of 'intro.heading') -eq 'Every weekday, the same') (Label-Of 'intro.heading')
 [void](Tap-Id 'intro.next' 600)
-Shot 'P9-03-intro-4'
+[void](Tap-Id 'intro.next' 600)
+Shot 'P9-03-intro-5'
+[void](Tap-Id 'intro.next' 600)
 [void](Tap-Id 'intro.next' 600)
 Check 'intro: the last page says Begin' ((Label-Of 'intro.next') -eq 'Begin') (Label-Of 'intro.next')
-Shot 'P9-04-intro-5'
+Shot 'P9-04-intro-7'
 [void](Tap-Id 'intro.next' 2500)
 
 # ---- Prologue ----

@@ -5,7 +5,8 @@
       "id": "p0_letter", "location": "farm",
       "trigger": { "on": "open", "place": "farm", "chapter": 0 },
       "lines": [
-        { "speaker": "letter", "text": "The lease office\n\nWelcome to the restoration lease. The land is yours to work for as long as it's improving. Rent is due in instalments when you're able. There's no penalty for a slow start. The shop in the village holds the lease book. Good luck.\n\nP.S. The roof leaks." }
+        { "speaker": "letter", "text": "The lease office\n\nWelcome to the restoration lease. The land is yours to work for as long as it's improving. Rent is due in instalments when you're able. There's no penalty for a slow start. The shop in the village holds the lease book. Good luck.\n\nP.S. The roof leaks." },
+        { "speaker": "farmer", "text": "Grandpa would have liked this place." }
       ]
     },
     {
