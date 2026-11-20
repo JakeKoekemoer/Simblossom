@@ -203,6 +203,11 @@ public sealed class MainPage : ContentPage
                 // orientation landscape | free: the emulator checks pin the app to landscape; "free" gives the phone its say again
                 _host.ForceLandscape = words[1] == "landscape";
                 break;
+            case "buzz":
+                // buzz [strong]: the vibration with the Vibration setting as it is; it must never crash (P21 check)
+                _settings.Buzz(words.Length > 1 && words[1] == "strong");
+                UiProbe.Note($"buzz haptics={_settings.Haptics}");
+                break;
             case "audio":
                 UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed} voices={_settings.Voices} voicevolume={_settings.VoiceVolume} spoken={_audio.LinesSpoken} lastvoice={_audio.LastVoice ?? "-"} lastline={_audio.LastLineSeconds:0.0}s speaking={_audio.Engine.VoicePlaying}");
                 break;

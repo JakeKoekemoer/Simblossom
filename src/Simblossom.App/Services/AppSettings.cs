@@ -1,3 +1,5 @@
+using Simblossom.Contracts;
+
 namespace Simblossom.App.Services;
 
 /// <summary>
@@ -7,6 +9,12 @@ namespace Simblossom.App.Services;
 public sealed class AppSettings : Simblossom.Audio.IAudioSettings
 {
     private const string Prefix = "settings.";
+
+    /// <summary>A failing preference, buzz or listener is logged and skipped; it never ends the game.</summary>
+    private readonly BestEffort _safe = new(e => Diagnostics.Warn($"Settings: {e.GetType().Name}: {e.Message}"), giveUpAfter: int.MaxValue);
+
+    /// <summary>The buzz has its own switch-off: a device that cannot buzz is not asked again and again.</summary>
+    private readonly BestEffort _buzzer = new(e => Diagnostics.Warn($"Vibration: {e.GetType().Name}: {e.Message}"), giveUpAfter: 3);
 
     public event Action? Changed;
 
@@ -33,6 +41,7 @@ public sealed class AppSettings : Simblossom.Audio.IAudioSettings
     /// <summary>SB-6: the tags on the farm (field signs, lots for sale, build spots) show only their icon, without words.</summary>
     public bool IconLabels { get => Get(nameof(IconLabels), false); set => Set(nameof(IconLabels), value); }
 
+    /// <summary>Vibration: a short buzz when the farm looks better. Off stops it completely (the Settings switch).</summary>
     public bool Haptics { get => Get(nameof(Haptics), true); set => Set(nameof(Haptics), value); }
 
     public bool LeftHanded { get => Get(nameof(LeftHanded), false); set => Set(nameof(LeftHanded), value); }
@@ -45,35 +54,36 @@ public sealed class AppSettings : Simblossom.Audio.IAudioSettings
     /// <summary>The slot that was played last, so Continue on the title screen can point at it.</summary>
     public int LastSlot { get => Get(nameof(LastSlot), 0); set => Set(nameof(LastSlot), value); }
 
-    /// <summary>A short buzz, when haptics are on and the device can do it.</summary>
+    /// <summary>
+    /// A short buzz, when vibration is on and the device can do it. It uses the window's own haptic feedback, which needs no permission
+    /// (the game asks for none), and no failure in it can reach the player: it is logged and the buzz is skipped.
+    /// </summary>
     public void Buzz(bool strong = false)
     {
         if (!Haptics) return;
-        try
+        _buzzer.Run(() =>
         {
-            HapticFeedback.Default.Perform(strong ? HapticFeedbackType.LongPress : HapticFeedbackType.Click);
-        }
-        catch (Exception e) when (e is FeatureNotSupportedException or InvalidOperationException)
-        {
-            // No vibrator: stay quiet.
-        }
+            var view = Microsoft.Maui.ApplicationModel.Platform.CurrentActivity?.Window?.DecorView;
+            if (view is null) return;
+            view.PerformHapticFeedback(strong ? Android.Views.FeedbackConstants.LongPress : Android.Views.FeedbackConstants.VirtualKey);
+        });
     }
 
-    private static bool Get(string key, bool fallback) => Preferences.Default.Get(Prefix + key, fallback);
+    private bool Get(string key, bool fallback) => _safe.Run(() => Preferences.Default.Get(Prefix + key, fallback), fallback);
 
-    private static int Get(string key, int fallback) => Preferences.Default.Get(Prefix + key, fallback);
+    private int Get(string key, int fallback) => _safe.Run(() => Preferences.Default.Get(Prefix + key, fallback), fallback);
 
     private void Set(string key, bool value)
     {
         if (Get(key, !value) == value) return;
-        Preferences.Default.Set(Prefix + key, value);
-        Changed?.Invoke();
+        _safe.Run(() => Preferences.Default.Set(Prefix + key, value));
+        _safe.Raise(Changed);
     }
 
     private void Set(string key, int value)
     {
         if (Get(key, int.MinValue) == value) return;
-        Preferences.Default.Set(Prefix + key, value);
-        Changed?.Invoke();
+        _safe.Run(() => Preferences.Default.Set(Prefix + key, value));
+        _safe.Raise(Changed);
     }
 }
