@@ -44,6 +44,6 @@
     { "id": "neighbours", "group": "Neighbours and story", "place": "resident", "title": "Neighbours",
       "text": "Chat each day and give a gift now and then to grow hearts. Gifts they like count for more, and hearts unlock thank-you presents." },
     { "id": "settings", "group": "Getting started", "place": "settings", "title": "Settings",
-      "text": "Large text, strong outlines and reduced effects are here, as well as a left-handed layout and the volume sliders. You can turn tips off, and read How to play again, whenever you like." }
+      "text": "Large text, strong outlines and reduced effects are here, as well as a left-handed layout and the volume sliders. You can turn tips off, and read the Field guide, whenever you like." }
   ]
 }

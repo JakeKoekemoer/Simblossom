@@ -27,7 +27,9 @@ public sealed class MarketStallScreen : GameScreen
 
         _preference = Ui.Text("", 12.5, Fonts.NunitoExtraBold);
         _preference.AutomationId = "stall.preference";
-        Place(Ui.Pill("stall.preferencepill", _preference, height: 32), 560, 16);
+        // P22.6: the "?" opens the Field guide page on what the crowd wants and where each kind of goods comes from.
+        Place(Row(6, Ui.Pill("stall.preferencepill", _preference, height: 32),
+            Ui.RoundButton("market.crowd.help", null, () => Host.Go("guide:article.crowd"), size: 32, glyph: "?")), 560, 16);
 
         var left = new VerticalStackLayout
         {

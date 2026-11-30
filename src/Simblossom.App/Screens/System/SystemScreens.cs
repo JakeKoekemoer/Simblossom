@@ -21,7 +21,7 @@ public sealed class MenuPanel : GameScreen
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         header.Add(new VerticalStackLayout { Spacing = 0, Children = { Ui.Heading("Menu", 20), _subtitle } }, 0);
-        var guide = Ui.Button("menu.guide", "How to play", () => { Host.ClosePanel(); Host.Go("guide:menu"); }, ButtonKind.Option, fontSize: 12.5, icon: null);
+        var guide = Ui.Button("menu.guide", "Field guide", () => { Host.ClosePanel(); Host.Go("guide:menu"); }, ButtonKind.Option, fontSize: 12.5, icon: null);
         guide.MinimumHeightRequest = 38;
         guide.Margin = new Thickness(0, 0, 8, 0);
         guide.VerticalOptions = LayoutOptions.Center;

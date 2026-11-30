@@ -68,7 +68,8 @@ public static class UiProbe
 
     private static string LabelOf(Element element)
     {
-        if (element is Label label) return label.Text ?? "";
+        if (element is Label label)
+            return label.FormattedText is { } formatted ? string.Concat(formatted.Spans.Select(s => s.Text)) : label.Text ?? "";
         if (element is IVisualTreeElement tree)
         {
             foreach (var child in tree.GetVisualChildren())

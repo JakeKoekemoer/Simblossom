@@ -76,7 +76,7 @@ public static class SettingsPresenter
         _ =>
         [
             new("tips", "Tips", "A short card the first time you open something", SettingsRowKind.Switch),
-            new("guide", "How to play", "Every tip in one place", SettingsRowKind.Action),
+            new("guide", "Field guide", "Every seed, item, fish and how things work", SettingsRowKind.Action),
         ],
     };
 

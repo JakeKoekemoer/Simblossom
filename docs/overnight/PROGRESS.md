@@ -275,6 +275,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 22.3 | The crowd only wants what the player can sell (MarketAvailability, RollPreference over the available kinds, fixed in the night in flags) | done | see git log | 2090 | 12 Domain and 3 Engine tests; B10 step 1, SPEC G40 to G43; DECISIONS 181 |
 | 22.4 | Field guide content: FieldGuide.Build (135 pages in 8 sections from the content files), content/guide.json (14 articles, notes), GuideText links, GuideBook search, FieldGuideValidator | done | see git log | 2122 | 6 GuideText, 18 FieldGuide, 8 validator tests; B11 wicker corrected; DECISIONS 182 |
 | 22.5 | Field guide history: GuideHistory (Back, Forward, Visit clears forward, at most 50 pages, Restart) | done | see git log | 2128 | 6 Rendering tests |
+| 22.6 | Field guide screen: search, collapsible iconed sections, pages with fact box, linked text and See also, Back/Forward and Android Back; entry points renamed Field guide; market crowd ? and store note link in | done | see git log | 2129 | GameSession.FieldGuide, UiProbe reads formatted labels; D tip card and Field guide rows, GAME_DESIGN; DECISIONS 183; checked on the emulator in 22.7 |
 
 ## Unfinished
 _None yet._

@@ -14,6 +14,10 @@ public sealed partial class GameSession
     public IReadOnlyList<GuideTopic> GuideTopics() =>
         Content.Tips.Select(t => new GuideTopic(t.Id, t.Group, Say(t.Title), Say(t.Text), TipService.IsSeen(State.Flags, t.Id))).ToList();
 
+    /// <summary>P22.4: the Field guide for this farm: the tips say the farm's own names ({player}, {farm}…).</summary>
+    public Domain.Guide.GuideBook FieldGuide() =>
+        Domain.Guide.FieldGuide.Build(Content with { Tips = Content.Tips.Select(t => t with { Title = Say(t.Title), Text = Say(t.Text) }).ToList() });
+
     private CommandResult DoSeeTip(string id)
     {
         if (!Content.Tips.Any(t => t.Id == id)) return CommandResult.Refused($"There is no tip called '{id}'.");

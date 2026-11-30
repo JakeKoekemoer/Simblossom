@@ -409,7 +409,7 @@ public sealed class CoachOverlay : Grid
         }
         DisarmSkip();
         _host.Game.Session?.Execute(new TutorialSkip());
-        _host.Toast("Skipped. You can replay it any time from How to play.");
+        _host.Toast("Skipped. You can replay it any time from the Field guide.");
     }
 
     private void DisarmSkip()

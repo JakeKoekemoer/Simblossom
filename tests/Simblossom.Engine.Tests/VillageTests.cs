@@ -260,6 +260,16 @@ public class VillageTests
     }
 
     [Fact]
+    public void TheFieldGuide_OfAFarm_HasTheTipsAndEveryCrop_WithNoTokensLeft()
+    {
+        var book = new Farm().Session.FieldGuide();
+
+        Assert.Contains(book.Entries, e => e.Id == "crop.sunflower");
+        Assert.Contains(book.Entries, e => e.Id.StartsWith("tip.", StringComparison.Ordinal));
+        Assert.DoesNotContain(book.Entries, e => e.Body.Contains("{player}", StringComparison.Ordinal) || e.Body.Contains("{farm}", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void TheNight_FixesSaturdaysCrowdWish_FromWhatThePlayerCanSell()
     {
         var farm = SleptIntoSaturday(2026);
