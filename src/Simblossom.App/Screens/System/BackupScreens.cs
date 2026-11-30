@@ -60,10 +60,10 @@ public sealed class BackupPanel : GameScreen
             }
 
             string farm = string.Concat(loaded.State.Player.FarmName.Where(char.IsLetterOrDigit));
-            string path = global::System.IO.Path.Combine(FileSystem.CacheDirectory, $"Simblossom-{(farm.Length == 0 ? "farm" : farm)}-{loaded.State.Date.Season}-{loaded.State.Date.Day}.json");
+            string path = global::System.IO.Path.Combine(FileSystem.CacheDirectory, $"SimBlossom-{(farm.Length == 0 ? "farm" : farm)}-{loaded.State.Date.Season}-{loaded.State.Date.Day}.json");
             await File.WriteAllTextAsync(path, SaveRepository.Serialize(loaded.State));
             _note.Text = "Choose where to keep the copy.";
-            await Microsoft.Maui.ApplicationModel.DataTransfer.Share.Default.RequestAsync(new ShareFileRequest("Simblossom backup", new ShareFile(path)));
+            await Microsoft.Maui.ApplicationModel.DataTransfer.Share.Default.RequestAsync(new ShareFileRequest("SimBlossom backup", new ShareFile(path)));
         }
         catch (Exception e)
         {
@@ -74,7 +74,7 @@ public sealed class BackupPanel : GameScreen
 }
 
 /// <summary>
-/// "Restore a backup": pick a backup file with the phone's file picker, check that it is a Simblossom farm, then choose
+/// "Restore a backup": pick a backup file with the phone's file picker, check that it is a SimBlossom farm, then choose
 /// the slot to put it in (a letter card with three slot buttons; a full slot asks twice).
 /// </summary>
 public sealed class RestorePanel : GameScreen
@@ -105,7 +105,7 @@ public sealed class RestorePanel : GameScreen
         _body.Children.Clear();
         if (_json is null)
         {
-            _body.Children.Add(Ui.Text("Pick a Simblossom backup file from your phone. Nothing changes until you choose a slot.", 13, Fonts.NunitoSemiBold));
+            _body.Children.Add(Ui.Text("Pick a SimBlossom backup file from your phone. Nothing changes until you choose a slot.", 13, Fonts.NunitoSemiBold));
             _body.Children.Add(Ui.Button("restore.choose", "Choose a file", () => _ = Pick(), ButtonKind.Main));
             return;
         }
@@ -125,7 +125,7 @@ public sealed class RestorePanel : GameScreen
     {
         try
         {
-            var file = await FilePicker.Default.PickAsync(new PickOptions { PickerTitle = "Choose a Simblossom backup" });
+            var file = await FilePicker.Default.PickAsync(new PickOptions { PickerTitle = "Choose a SimBlossom backup" });
             if (file is null) return; // cancelled
             using var stream = await file.OpenReadAsync();
             using var reader = new StreamReader(stream);
@@ -137,7 +137,7 @@ public sealed class RestorePanel : GameScreen
             }
             catch (Exception e) when (e is SaveFormatException or global::System.Text.Json.JsonException or InvalidOperationException)
             {
-                Host.Toast("That file isn't a Simblossom backup, or it is damaged. Nothing was changed.");
+                Host.Toast("That file isn't a SimBlossom backup, or it is damaged. Nothing was changed.");
                 return;
             }
             _json = json;

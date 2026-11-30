@@ -141,14 +141,14 @@ public sealed class CrashReportsPanel : GameScreen
     {
         string? text = Store.Read(file);
         if (text is null) { Host.Toast("That report is gone."); Refresh(); return; }
-        await ShareText(global::System.IO.Path.GetFileNameWithoutExtension(file) + ".txt", text, "Simblossom crash report");
+        await ShareText(global::System.IO.Path.GetFileNameWithoutExtension(file) + ".txt", text, "SimBlossom crash report");
     }
 
     private async Task ShareAll()
     {
         string text = Store.Combined();
         if (text.Length == 0) { Host.Toast("There are no reports to share."); return; }
-        await ShareText("Simblossom-crash-reports.txt", text, "Simblossom crash reports");
+        await ShareText("SimBlossom-crash-reports.txt", text, "SimBlossom crash reports");
     }
 
     /// <summary>The report goes to a .txt file in the cache and the phone's share sheet offers it; the player decides where it goes.</summary>

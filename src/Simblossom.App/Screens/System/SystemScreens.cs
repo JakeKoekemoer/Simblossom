@@ -257,7 +257,7 @@ public sealed class SettingsScreen : GameScreen
 
         if (_tab == SettingsPresenter.GameTab)
         {
-            var version = Ui.Text($"Simblossom {AppInfo.Current.VersionString}", 11, Fonts.NunitoSemiBold, Palette.MutedText);
+            var version = Ui.Text($"SimBlossom {AppInfo.Current.VersionString}", 11, Fonts.NunitoSemiBold, Palette.MutedText);
             version.AutomationId = "settings.version";
             version.HorizontalTextAlignment = TextAlignment.Center;
             _rows.Children.Add(version);

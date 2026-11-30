@@ -112,7 +112,7 @@ Check 'killed: a report from Android exit record was written' (($files.Count -ge
 Send-Debug 'report 3' 800
 Send-Debug 'screen crashreports' 1000
 [void](Tap-Id 'crashreports.shareall' 1800)
-Check 'share all: one combined file was handed to the share sheet' (Has-Note 'crash-share Simblossom-crash-reports.txt')
+Check 'share all: one combined file was handed to the share sheet' (Has-Note 'crash-share SimBlossom-crash-reports.txt')
 Shot 'P14-crashes-08-share-all'
 & $SbAdb shell input keyevent KEYCODE_BACK
 Start-Sleep -Milliseconds 1200

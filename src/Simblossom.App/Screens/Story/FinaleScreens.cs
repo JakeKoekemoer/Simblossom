@@ -158,7 +158,7 @@ public sealed class CreditsScreen : GameScreen
             Spacing = 10,
             Children =
             {
-                Ui.Heading("Simblossom", 28),
+                Ui.Heading("SimBlossom", 28),
                 Ui.Text("a countryside story", 13, Fonts.NunitoSemiBold, Palette.MutedText),
                 Section("Design and story", "The Hedgerow Tales design, the village and its people."),
                 Section("Code", "C# and .NET MAUI. Every rule is tested; every day is the same for everyone with the same seed."),

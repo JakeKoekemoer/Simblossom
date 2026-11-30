@@ -159,14 +159,14 @@ public sealed class SaveRepository
         JsonObject root;
         try
         {
-            root = JsonNode.Parse(json) as JsonObject ?? throw new SaveFormatException("The file is not a Simblossom save.");
+            root = JsonNode.Parse(json) as JsonObject ?? throw new SaveFormatException("The file is not a SimBlossom save.");
         }
         catch (JsonException e)
         {
             throw new SaveFormatException($"The file is not valid JSON: {e.Message}");
         }
 
-        int version = root["schemaVersion"]?.GetValue<int>() ?? throw new SaveFormatException("The file has no schema version, so it is not a Simblossom save.");
+        int version = root["schemaVersion"]?.GetValue<int>() ?? throw new SaveFormatException("The file has no schema version, so it is not a SimBlossom save.");
         if (version > SaveData.CurrentSchemaVersion)
             throw new SaveFormatException($"The save was made by a newer version of the game (schema {version}).");
 

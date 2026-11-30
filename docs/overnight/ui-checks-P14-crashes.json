@@ -27,7 +27,7 @@
     {
         "check":  "crash: a report file was written",
         "status":  "pass",
-        "detail":  "crash-20261119-123607.txt"
+        "detail":  "crash-20261130-123755.txt"
     },
     {
         "check":  "crash: the title names the exception type",
@@ -92,7 +92,7 @@
     {
         "check":  "overflow: a report from the exit record was written",
         "status":  "pass",
-        "detail":  "crash-20261119-123645.txt"
+        "detail":  "crash-20261130-123837.txt"
     },
     {
         "check":  "overflow: the report names the overflow and shows one lap of the repeated frames",

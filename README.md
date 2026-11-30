@@ -1,4 +1,4 @@
-# Simblossom
+# SimBlossom
 
 A cozy, offline, single-player farming and community game for Android, written in C# on .NET 10 and .NET MAUI.
 You leave the city, take on a small farm, grow and sell crops, get to know seven neighbours and follow a story

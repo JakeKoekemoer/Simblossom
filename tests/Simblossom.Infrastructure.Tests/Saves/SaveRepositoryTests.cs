@@ -474,7 +474,7 @@ public class SaveValidationTests
     [Fact]
     public void AFileWithoutASchemaVersion_IsNotASave()
     {
-        Assert.Contains("not a Simblossom save", Rejects(r => r.Remove("schemaVersion")).Message);
+        Assert.Contains("not a SimBlossom save", Rejects(r => r.Remove("schemaVersion")).Message);
     }
 
     [Fact]

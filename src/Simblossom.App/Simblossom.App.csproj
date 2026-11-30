@@ -11,7 +11,7 @@
     <SkipValidateMauiImplicitPackageReferences>true</SkipValidateMauiImplicitPackageReferences>
     <SingleProject>true</SingleProject>
 
-    <ApplicationTitle>Simblossom</ApplicationTitle>
+    <ApplicationTitle>SimBlossom</ApplicationTitle>
     <ApplicationId>com.koekemoer.simblossom</ApplicationId>
     <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
