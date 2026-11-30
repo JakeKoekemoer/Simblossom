@@ -161,7 +161,7 @@ Inventory stacks are per (item, quality).
 
 Inputs: stall spaces (Lv1 4, Lv2 6, Lv3 8, Lv4 8, Lv5 10), each space holds one stack (item + quality + quantity); price setting Low/Fair/High (DES ×0.85 / ×1.00 / ×1.20); weather; crowd preference; bus stop level; residents.
 
-1. **Crowd preference** of the day (`market` stream): Fruit, Vegetables, Flowers or Preserves. Shown as "Crowd wants {x} today" (DES).
+1. **Crowd preference** of the day (`market` stream): Vegetables, Fruit, Flowers, Preserves or Fish. Shown as "Crowd wants {x} today" (DES). **P22.3 (OWN G42):** only kinds the player can sell are drawn (weights renormalised, still one draw): something held (satchel, shed, stall), growable (seeds held, a crop planted, seeds the store sells today), buyable (store goods, the supplier board when open), gatherable (beehives, apple trees, a rod for fish) or makeable with an unlocked recipe whose ingredients can be had the same ways. Vegetables are always possible. The wish is rolled in the night (step 10) on market days and kept in flags, so it never changes during the day.
 2. **Visitors** `V = 14 + bus + stallLinger + regular + farmhouseGuests + café`
    - bus: Lv2 +6 on Saturday; Lv3 +4 both days; Lv4 +6 on Sunday; Lv5 +6 both days (cumulative)
    - stallLinger: Lv2+ +3

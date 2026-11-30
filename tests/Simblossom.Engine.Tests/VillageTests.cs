@@ -252,6 +252,47 @@ public class VillageTests
         Assert.True(newer);
     }
 
+    private static Farm SleptIntoSaturday(ulong seed)
+    {
+        var farm = new Farm(seed);
+        while (farm.State.Date.Weekday != Weekday.Saturday) farm.Do(new Sleep());
+        return farm;
+    }
+
+    [Fact]
+    public void TheNight_FixesSaturdaysCrowdWish_FromWhatThePlayerCanSell()
+    {
+        var farm = SleptIntoSaturday(2026);
+
+        Assert.Equal(farm.State.Date.DayIndex, farm.State.Flags[GameSession.CrowdDayFlag]);
+        Assert.Contains((Simblossom.Domain.Content.MarketCategory)farm.State.Flags[GameSession.CrowdFlag], farm.Session.SellableCategories());
+    }
+
+    [Fact]
+    public void AnEarlyFarm_IsNeverAskedForFlowersOrPreserves()
+    {
+        for (ulong seed = 1; seed <= 40; seed++)
+        {
+            var farm = SleptIntoSaturday(seed);
+            string words = farm.Session.BuildStall().PreferenceWords;
+            Assert.DoesNotContain("flowers", words);
+            Assert.DoesNotContain("preserves", words);
+        }
+    }
+
+    [Fact]
+    public void TheCrowdWish_StaysTheSameAllDay_EvenWhenThePlayerGetsSomethingNew()
+    {
+        var farm = SleptIntoSaturday(7);
+        string before = farm.Session.BuildStall().PreferenceWords;
+
+        farm.State.BuildingLevels["store"] = 2;
+        farm.State.Inventory.Seeds["sunflower"] = 5;
+        Stock(farm, "jam_strawberry", 2);
+
+        Assert.Equal(before, farm.Session.BuildStall().PreferenceWords);
+    }
+
     [Fact]
     public void TheCrowdPreference_ShownOnTheStall_IsTheOneTheMarketThenUses()
     {

@@ -89,6 +89,7 @@ public static class NightRunner
         {
             session.RunMorningJobs(report);
             session.Night.MorningJobs?.Invoke(session, report);
+            session.FixCrowdPreference(); // P22.3: a market day's crowd wish, from what the player can sell this morning
         });
         Step(report, "11 stamina", () => StaminaService.Sleep(state.Player.Stamina));
         Step(report, "12 save", () => Finish(session, report));

@@ -470,6 +470,10 @@ Exit gate (= the /goal): every phase done or recorded with a fallback; build and
 | G37 | Fishing step | The fishing bar (the green box) and the Hold button are both lit on the Land the fish step (an exception to one highlight at a time) |
 | G38 | Leaving the farm | Opening the map puts the farmer at the road edge (the bus spawn point); the map token goes back to the farm when the map is opened from the farm |
 | G39 | Last step | The Good morning panel is closed when Grandpa says goodbye |
+| G40 | Debug menu | Debug builds get a 🐞 button on the farm HUD (and Settings → Game → Debug menu) instead of the never-built long-press; Release has neither |
+| G41 | Seed shelf | The shelf rule stays (season × store level, so a Lv1 store has no Summer seeds); the counter explains it and the store never runs out |
+| G42 | Crowd wish | The market crowd only wants a kind of goods the player can sell at their point in the story (held, growable, buyable, gatherable or makeable now); fixed for the day in the night |
+| G43 | Field guide | How to play becomes the Field guide: a wiki with a grouped, iconed table of contents, search, links between pages and Back/Forward history; every page is readable from the start |
 
 ## 6.3 Defaults chosen in the first draft (all reviewed with the owner on 11 Nov — see the second-round table above)
 | # | Default | Reason |

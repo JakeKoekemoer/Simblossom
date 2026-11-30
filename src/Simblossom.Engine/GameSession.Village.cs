@@ -219,6 +219,31 @@ public sealed partial class GameSession
 
     public bool MarketOpenedToday => State.Flags.GetValueOrDefault(MarketOpenedFlag, -1) == State.Date.DayIndex;
 
+    /// <summary>P22.3: the day the crowd's wish was fixed for, and the wish (a MarketCategory number). Flags are saved.</summary>
+    public const string CrowdDayFlag = "market.crowd.day", CrowdFlag = "market.crowd";
+
+    /// <summary>The kinds of goods the player could sell today (MarketAvailability): what the crowd may ask for.</summary>
+    public IReadOnlySet<MarketCategory> SellableCategories() =>
+        MarketAvailability.Categories(State, Content, Chapter, SupplierOpen ? SupplierGoods : []);
+
+    private bool CrowdFixedToday => State.Flags.GetValueOrDefault(CrowdDayFlag, -1) == State.Date.DayIndex;
+
+    /// <summary>
+    /// What the crowd wants today. Fixed in the night for market days, so it never changes while the player shops; a
+    /// farm without one yet (an older save) is shown a look at the next roll, from a copy of the stream.
+    /// </summary>
+    public MarketCategory CrowdPreference() => CrowdFixedToday
+        ? (MarketCategory)State.Flags[CrowdFlag]
+        : MarketSimulator.RollPreference(new Pcg32(State.Rng.Get(RngStreams.Market).State), Content.Market, SellableCategories());
+
+    /// <summary>Rolls and stores today's crowd wish on a market day (night step 10, and opening the stall on a farm without one).</summary>
+    internal void FixCrowdPreference()
+    {
+        if (!State.Date.IsMarketDay || CrowdFixedToday) return;
+        State.Flags[CrowdFlag] = (int)MarketSimulator.RollPreference(State.Rng.Get(RngStreams.Market), Content.Market, SellableCategories());
+        State.Flags[CrowdDayFlag] = State.Date.DayIndex;
+    }
+
     private CommandResult DoOpenStall()
     {
         if (!State.Date.IsMarketDay) return CommandResult.Refused("The market only opens on Saturday and Sunday.");
@@ -241,7 +266,8 @@ public sealed partial class GameSession
             CharmPerMille: Charm.MultiplierPerMille,
             Fish: stallFish.Select(f => f.Fish).ToList());
 
-        var outcome = MarketSimulator.Run(input, Content, State.Rng.Get(RngStreams.Market));
+        FixCrowdPreference();
+        var outcome = MarketSimulator.Run(input, Content, State.Rng.Get(RngStreams.Market), CrowdPreference());
 
         State.Flags[MarketOpenedFlag] = State.Date.DayIndex;
         State.Wallet.Coins += outcome.Takings;
@@ -329,9 +355,8 @@ public sealed partial class GameSession
             return new StackSnapshot(s.ItemId, item.Name, (QualityLevel)s.Quality, s.Quantity,
                 PricingService.Market(item, s.Quality, State.StallPrice, Content, Charm.MultiplierPerMille), item.Kind.ToString());
         }).ToList();
-        // Today's crowd preference is read from a copy of the market stream: looking never uses up a roll.
-        var preview = new Pcg32(State.Rng.Get(RngStreams.Market).State);
-        var preference = MarketSimulator.RollPreference(preview, Content.Market);
+        // Today's crowd wish (P22.3): fixed in the night; looking never uses up a roll.
+        var preference = CrowdPreference();
         int level = State.Level(Buildings.Stall);
         string upgrade = level >= 5
             ? $"Market hall · Lv {level}. The best stall there is."

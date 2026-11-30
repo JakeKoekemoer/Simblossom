@@ -55,13 +55,25 @@ public static class MarketSimulator
     }
 
     /// <summary>Step 1: what the crowd wants today.</summary>
-    public static MarketCategory RollPreference(Pcg32 marketRng, MarketRules rules)
+    public static MarketCategory RollPreference(Pcg32 marketRng, MarketRules rules) => RollPreference(marketRng, rules, AllCategories);
+
+    /// <summary>The five kinds of goods a crowd can want, in the order the weights are read.</summary>
+    public static readonly IReadOnlySet<MarketCategory> AllCategories = new HashSet<MarketCategory>(CategoryOrder);
+
+    private static MarketCategory[] CategoryOrder => [MarketCategory.Vegetables, MarketCategory.Fruit, MarketCategory.Flowers, MarketCategory.Preserves, MarketCategory.Fish];
+
+    /// <summary>
+    /// Step 1 (P22.3): what the crowd wants today, among the kinds the player can sell (<see cref="MarketAvailability"/>).
+    /// Weighted by market.json preferenceWeights (SB-11: Fish became the fifth category). Always exactly one draw.
+    /// </summary>
+    public static MarketCategory RollPreference(Pcg32 marketRng, MarketRules rules, IReadOnlySet<MarketCategory> available)
     {
-        // Weighted by market.json preferenceWeights (SB-11: Fish became the fifth category).
-        int roll = marketRng.NextInt(100);
-        foreach (var category in new[] { MarketCategory.Vegetables, MarketCategory.Fruit, MarketCategory.Flowers, MarketCategory.Preserves, MarketCategory.Fish })
+        var order = CategoryOrder.Where(available.Contains).ToList();
+        int total = order.Sum(c => Math.Max(0, rules.PreferenceWeights.GetValueOrDefault(c)));
+        int roll = marketRng.NextInt(Math.Max(1, total));
+        foreach (var category in order)
         {
-            roll -= rules.PreferenceWeights.GetValueOrDefault(category);
+            roll -= Math.Max(0, rules.PreferenceWeights.GetValueOrDefault(category));
             if (roll < 0) return category;
         }
         return MarketCategory.Vegetables;
@@ -102,10 +114,14 @@ public static class MarketSimulator
         return Math.Max(0, PricingService.RoundDivide(count * percent, 100 * scale));
     }
 
-    public static MarketOutcome Run(MarketInput input, GameContent content, Pcg32 marketRng)
+    /// <summary>
+    /// The market day. <paramref name="preference"/> is the crowd's wish already fixed for the day (P22.3: the game rolls
+    /// it in the night, from what the player can sell); without one it is rolled here from all five kinds.
+    /// </summary>
+    public static MarketOutcome Run(MarketInput input, GameContent content, Pcg32 marketRng, MarketCategory? preference = null)
     {
         var m = content.Market;
-        var preference = RollPreference(marketRng, m);
+        preference ??= RollPreference(marketRng, m);
         int visitors = Visitors(input, content);
 
         // The stall holds stacks of goods, then one entry for each fish (a fish takes one space).
@@ -193,7 +209,7 @@ public static class MarketSimulator
             .Select(g => g.Key)
             .FirstOrDefault();
 
-        return new MarketOutcome(preference, visitors, lines, sales, coins.Sum(), best);
+        return new MarketOutcome(preference.Value, visitors, lines, sales, coins.Sum(), best);
     }
 
     /// <summary>The id a fish goes by in market lines and sales: "fish:perch".</summary>
