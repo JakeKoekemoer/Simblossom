@@ -295,6 +295,10 @@ public sealed record GameContent
     public IReadOnlyList<Domain.Tips.TipDef> Tips { get; init; } = [];
     /// <summary>The guided walkthrough for a new farm (content/tutorial.json).</summary>
     public Domain.Tips.TutorialDef Tutorial { get; init; } = new([], []);
+    /// <summary>P22.4: the Field guide's hand-written pages (content/guide.json "articles").</summary>
+    public IReadOnlyList<Domain.Guide.GuideArticleDef> GuideArticles { get; init; } = [];
+    /// <summary>P22.4: words added to generated Field guide pages, by page id (content/guide.json "notes").</summary>
+    public IReadOnlyDictionary<string, Domain.Guide.GuideNoteDef> GuideNotes { get; init; } = new Dictionary<string, Domain.Guide.GuideNoteDef>();
 
     public RecipeDef Recipe(string id) =>
         Recipes.TryGetValue(id, out var r) ? r : throw new KeyNotFoundException($"Unknown recipe '{id}'.");

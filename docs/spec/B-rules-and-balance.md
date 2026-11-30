@@ -185,7 +185,7 @@ Categories: Vegetables = lettuce, potato, turnip, carrot, tomato, pumpkin, corn.
 | Stone | Clear a rock (2–3), store 8 |
 | Paint | Store 25 |
 | Iron | Store 30; 1 iron from each rock with 10% chance |
-| Wicker | Store 10; clearing a hedge bush on a newly bought parcel (2) |
+| Wicker | Store 10 (Store Lv2); cutting back a bramble thicket with the hoe (1 each; more grow on bought parcels). Corrected in P22.4 to match farm-clutter.json |
 | Crop scrap | Harvests/dig-ups (B3) |
 | Compost | Store 15; compost bay (5 scraps → 1 compost after 2 nights); kitchen garden (Farmhouse Lv5) 1 every Monday |
 

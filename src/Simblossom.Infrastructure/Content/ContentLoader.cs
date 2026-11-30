@@ -45,6 +45,7 @@ public static class ContentLoader
         var slips = Read(source, "story/slips.json", ContentJson.Default.SlipsFile, problems);
         var tips = Read(source, "tips.json", ContentJson.Default.TipsFile, problems);
         var tutorial = Read(source, "tutorial.json", ContentJson.Default.TutorialFileDef, problems);
+        var guide = Read(source, "guide.json", ContentJson.Default.GuideFile, problems);
         var charm = Read(source, "charm.json", ContentJson.Default.CharmRules, problems);
         var clutter = Read(source, "farm-clutter.json", ContentJson.Default.ClutterFile, problems);
         var fish = Read(source, "fish.json", ContentJson.Default.FishRules, problems);
@@ -76,6 +77,7 @@ public static class ContentLoader
         Require(slips?.Slips, "story/slips.json", "slips", problems);
         Require(tips?.Tips, "tips.json", "tips", problems);
         Require(tutorial?.Steps, "tutorial.json", "steps", problems);
+        Require(guide?.Articles, "guide.json", "articles", problems);
         Require(charm?.Labels, "charm.json", "labels", problems);
         Require(clutter?.Kinds, "farm-clutter.json", "kinds", problems);
         Require(decor?.Decorations, "decorations.json", "decorations", problems);
@@ -120,6 +122,8 @@ public static class ContentLoader
             Story = new Domain.Story.StoryContent(chapters!.Chapters!.OrderBy(c => c.Number).ToList(), ToMap(scenes!.Scenes!, x => x.Id, "story/scenes.json", "scene", problems), slips!.Slips!.OrderBy(x => x.Id).ToList()),
             Tips = tips!.Tips!,
             Tutorial = new Domain.Tips.TutorialDef(tutorial!.Steps, tutorial.CompletesTips ?? []),
+            GuideArticles = guide!.Articles!,
+            GuideNotes = guide.Notes ?? new Dictionary<string, Domain.Guide.GuideNoteDef>(),
             Charm = charm!,
             Fish = fish!,
             Bench = bench!,
@@ -131,6 +135,7 @@ public static class ContentLoader
         problems.AddRange(ContentValidator.Validate(content));
         problems.AddRange(Domain.Tips.TipValidator.Validate(content.Tips));
         problems.AddRange(Domain.Tips.TutorialValidator.Validate(content.Tutorial, content.Tips, content));
+        problems.AddRange(Domain.Guide.FieldGuideValidator.Validate(content));
         if (problems.Count > 0) throw new ContentException(problems);
         return content;
     }
@@ -236,6 +241,9 @@ public sealed record TipsFile(IReadOnlyList<Domain.Tips.TipDef>? Tips);
 /// <summary>The walkthrough file; its steps are nullable so a missing list is reported by name.</summary>
 public sealed record TutorialFileDef(IReadOnlyList<Domain.Tips.TutorialStepDef>? Steps, IReadOnlyList<string>? CompletesTips);
 
+/// <summary>P22.4: the Field guide's hand-written pages and the lines added to generated pages.</summary>
+public sealed record GuideFile(IReadOnlyList<Domain.Guide.GuideArticleDef>? Articles, IReadOnlyDictionary<string, Domain.Guide.GuideNoteDef>? Notes);
+
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     UseStringEnumConverter = true,
@@ -258,6 +266,7 @@ public sealed record TutorialFileDef(IReadOnlyList<Domain.Tips.TutorialStepDef>?
 [JsonSerializable(typeof(SlipsFile))]
 [JsonSerializable(typeof(TipsFile))]
 [JsonSerializable(typeof(TutorialFileDef))]
+[JsonSerializable(typeof(GuideFile))]
 [JsonSerializable(typeof(Domain.Charm.CharmRules))]
 [JsonSerializable(typeof(Domain.Fishing.FishRules))]
 [JsonSerializable(typeof(Domain.Bench.BenchRules))]

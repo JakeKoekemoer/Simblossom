@@ -273,6 +273,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 22.1 | Debug menu: a 🐞 HUD button and Settings → Game row open a Debug panel that sends existing debug commands (Debug builds only) | done | see git log | 2069 | DebugPanel.cs is all `#if DEBUG`; HUD obstacle box grows in Debug; DECISIONS 179; checked on the emulator in 22.7 |
 | 22.2 | The Buy tab explains an empty or short seed shelf (StoreCatalog.SeedNote, GameSession.ShelfNote, counter.seednote with a How the store works button) | done | see git log | 2075 | 5 Domain and 1 Engine test; B9 and D store counter row; DECISIONS 180 |
 | 22.3 | The crowd only wants what the player can sell (MarketAvailability, RollPreference over the available kinds, fixed in the night in flags) | done | see git log | 2090 | 12 Domain and 3 Engine tests; B10 step 1, SPEC G40 to G43; DECISIONS 181 |
+| 22.4 | Field guide content: FieldGuide.Build (135 pages in 8 sections from the content files), content/guide.json (14 articles, notes), GuideText links, GuideBook search, FieldGuideValidator | done | see git log | 2122 | 6 GuideText, 18 FieldGuide, 8 validator tests; B11 wicker corrected; DECISIONS 182 |
 
 ## Unfinished
 _None yet._

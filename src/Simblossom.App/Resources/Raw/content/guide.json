@@ -1,0 +1,91 @@
+{
+  "_comment": "P22.4 Field guide. 'articles' are hand-written pages (id starts article., section is one of howto crops items fish crafting buildings market basics). 'notes' add lines to generated pages by page id: 'get' is another way to get it (listed under How to get it), 'text' a closing line. Links: [[page id]] or [[page id|words shown]]; '\\n' starts a new line and '## ' a subheading. Crop, item, fish, recipe and building pages are written from the other content files, so numbers stay true.",
+  "articles": [
+    {
+      "id": "article.store", "section": "market", "title": "The store and its seeds", "icon": "ui/icons/seeds",
+      "text": "The [[building.store|General store]] never runs out of anything. It has no stock to sell out: every time you open the counter, its shelf shows the seeds that are in season and that the store's level stocks.\n## Seeds by store level\n• General store (Lv 1): [[crop.lettuce|lettuce]], [[crop.turnip|turnip]], [[crop.potato|potato]] and [[crop.carrot|carrot]], whichever are in season.\n• Restocked (Lv 2) and up: every crop that is in season, plus [[item.iron|iron]] and [[item.wicker|wicker]].\n## Why there are no seeds in summer\nNone of the first four crops grow in summer, so a Lv 1 store has no summer seeds at all. Help the village upgrade the store to Restocked and the summer crops appear: [[crop.tomato|tomato]], [[crop.corn|corn]], [[crop.sunflower|sunflower]], [[crop.strawberry|strawberry]] and [[crop.blueberry|blueberry]]. The upgrade costs are on the [[building.store|General store]] page.\n## Buying and selling\n• You can buy seeds and goods every day. Seeds go straight into your satchel and take no space.\n• The store buys produce and fish on weekdays, at the price it pays. At the weekend take them to the [[article.market|market]] instead, where they fetch more.\n• Seeds you already have can be planted out of season: they [[article.seasons|rest]] until their season comes, or grow at once in the [[building.greenhouse|greenhouse]].",
+      "seeAlso": ["building.store", "article.seasons", "article.market"]
+    },
+    {
+      "id": "article.crowd", "section": "market", "title": "What the crowd wants", "icon": "ui/icons/market",
+      "text": "Each market day the crowd wants one kind of goods: Vegetables, Fruit, Flowers, Preserves or Fish. The stall card says so: \"Crowd wants vegetables today\". Goods of that kind catch more eyes, so they are half as likely again to be picked up. Everything else still sells.\nThe crowd only ever asks for a kind you could sell at this point in your story: something you hold, can grow from seeds you have or the store sells today, can buy, can gather, or can make with what you have unlocked. Their wish is settled when the day begins and does not change while you shop.\n## Where each kind comes from\n• Vegetables: [[crop.lettuce|lettuce]], [[crop.potato|potato]], [[crop.turnip|turnip]], [[crop.carrot|carrot]], [[crop.tomato|tomato]], [[crop.pumpkin|pumpkin]] and [[crop.corn|corn]]. [[item.egg|Eggs]] and [[item.mushrooms|wild mushrooms]] count too.\n• Fruit: [[crop.strawberry|strawberry]] and [[crop.blueberry|blueberry]] from a Restocked [[article.store|store]], and [[item.apple|apples]].\n• Flowers: [[crop.sunflower|sunflowers]] from a Restocked store, [[item.flower_bundle|flower bundles]] from the Kitchen, and [[item.neighbour_flowers|Neighbour's cut flowers]] from the [[article.supplier|supplier board]].\n• Preserves: jam, [[item.pickles|pickles]] and [[item.smoked_fish|smoked fish]] from the Kitchen (it comes with the Farmhouse at Lv 4), [[item.honey|honey]] from beehives, and [[item.flour|flour]] and [[item.bread|bread]] from the [[building.mill|Mill]].\n• Fish: anything you land at the pond. See [[article.fishing|Fishing]].",
+      "seeAlso": ["article.market", "article.store", "article.supplier"]
+    },
+    {
+      "id": "article.market", "section": "market", "title": "Market day", "icon": "ui/icons/market",
+      "text": "The market opens on Saturday and Sunday. Put stacks of goods on your [[building.stall|market stall]] (each stack takes one space; a fish takes one space on its own), choose a price, and open the stall once that day.\n## Who comes\nAbout fourteen visitors come to begin with. The bus stop, a market regular you have befriended, the café and guests at a big farmhouse bring more. Rain thins the crowd until the stall becomes a Market hall; sunshine brings a few more. Four or more different goods on the stall draw a bigger crowd too.\n## What sells\n• Each visitor looks twice and may buy each time. Goods the crowd wants are picked more often: see [[article.crowd|What the crowd wants]].\n• Exceptional goods of a crop sell before Fresh, and Fresh before Standard. See [[article.quality|Quality]].\n• Low prices sell more, high prices sell less: see [[article.prices|Stall prices]].\n• Whatever does not sell goes back to the shed. Nothing is ever lost.\nThe store pays less but buys on weekdays: see [[article.store|The store and its seeds]].",
+      "seeAlso": ["article.crowd", "article.prices", "building.stall"]
+    },
+    {
+      "id": "article.prices", "section": "market", "title": "Stall prices", "icon": "ui/icons/coins",
+      "text": "The stall has three price settings.\n• Low: a little cheaper, and visitors buy much more readily.\n• Fair: the market price.\n• High: a fifth more for each sale, but visitors buy less often.\nQuality multiplies every price: Fresh pays a quarter more and Exceptional pays well over half as much again. A tidy, decorated farm adds a little too: see [[article.charm|Farm charm]].",
+      "seeAlso": ["article.market", "article.quality"]
+    },
+    {
+      "id": "article.supplier", "section": "market", "title": "The supplier board", "icon": "ui/icons/delivery",
+      "text": "From Chapter 3 a neighbouring grower puts goods on the supplier board, on the Buy tab of the store counter. You buy at the price the store pays and sell them at your stall for the market price.\n• [[item.neighbour_honey|Neighbour's honey]] (counts as Preserves)\n• [[item.neighbour_eggs|Neighbour's eggs]] (six to a box; counts as Vegetables)\n• [[item.neighbour_flowers|Neighbour's cut flowers]] (counts as Flowers)\nUp to six of each a week; the neighbour brings more on Monday. A Covered market ([[building.stall|market stall]] Lv 5) lets their own produce sell beside yours.",
+      "seeAlso": ["article.crowd", "article.market"]
+    },
+    {
+      "id": "article.fishing", "section": "fish", "title": "Fishing", "icon": "ui/icons/rod",
+      "text": "You find a battered rod behind the cottage door in Chapter 1. Walk to the pond and cast.\n## Catching a fish\n• Cast, and wait for a bite. Rain makes the wait shorter.\n• When the float dips, tap in time to strike.\n• Then hold the button to keep the fish inside the green zone of the reel bar until it is landed.\nFishing costs no stamina, and the day does not move while you fish.\n## Which fish\nEach fish has its seasons, and some bite more in rain, cloud or sun. Common fish come most often; the Golden Blossom Carp almost never. The Pond almanac in the Journal shows every fish you have caught and its best length.\n## Keeping and selling\nKeep a fish or let it go. A kept fish takes one space; longer fish are worth more. Sell fish at the store on weekdays or on your stall at the weekend, where they count as Fish.\n## Better rods\nAt the [[building.workshop|Workshop]] (Lv 2): the [[recipe.rod2|Mended rod]], then the [[recipe.rod3|Fine rod]]. They give you longer to strike, a shorter wait and a better chance of the rarer fish. Catch every kind of fish and a [[item.framed_print|framed print]] arrives.",
+      "seeAlso": ["recipe.rod2", "recipe.rod3", "article.crowd"]
+    },
+    {
+      "id": "article.water", "section": "basics", "title": "Water and weather", "icon": "ui/icons/water",
+      "text": "Watering fills a plot to the brim. Each night the soil dries by half, so a watered plot usually lasts a night or two. A crop counts as watered when there is still enough water for it; thirsty crops need more.\n• A [[article.fences|picket fence]] or better halves the drying.\n• Hot summer days dry the soil more.\n• Rain waters every outdoor plot for you. The Calendar shows the week's weather.\n• Rain never reaches the beds in the [[building.greenhouse|greenhouse]]: use Water beds on its card.\n## When a crop goes dry\nA dry crop simply doesn't grow that night. On the Relaxed pace that is all; on Classic it also loses a little freshness, which lowers its [[article.quality|quality]].",
+      "seeAlso": ["article.quality", "article.fences", "article.stamina"]
+    },
+    {
+      "id": "article.seasons", "section": "basics", "title": "Seasons", "icon": "ui/icons/calendar",
+      "text": "A year has four seasons of 28 days: Spring, Summer, Autumn and Winter.\n• A crop grows only in its seasons. Outside them it rests (the card says \"resting until\" its season) and carries on when its season returns. Nothing is ever destroyed.\n• You may plant seeds out of season; they rest until their season.\n• The [[building.greenhouse|greenhouse]] grows any crop in any season.\n• When a season changes, the [[article.store|store's]] seed shelf changes with it, and fresh rocks, stumps and mushrooms appear on the meadow.",
+      "seeAlso": ["article.store", "building.greenhouse"]
+    },
+    {
+      "id": "article.quality", "section": "basics", "title": "Quality", "icon": "ui/icons/exceptional",
+      "text": "Every harvest is Standard, Fresh or Exceptional, always shown as a word and its icon. Fresh sells for a quarter more than Standard, and Exceptional for well over half as much again.\n## How to grow Exceptional\n• Water the crop every night it grows. Each watered night adds to its care.\n• Rich [[article.soil|soil]] adds more, and so does growing a crop in its season (the [[building.greenhouse|greenhouse]] always counts as in season).\n• On the Classic pace, nights left dry take some away.\n• A [[article.fences|walled garden]] lifts the quality of everything in its field.\n• Fussy crops need more care to reach the top; easy-going ones need less. Each crop's page says which it is.\nThere is no luck in quality: the same care always gives the same result.",
+      "seeAlso": ["article.soil", "article.water"]
+    },
+    {
+      "id": "article.soil", "section": "basics", "title": "Soil and compost", "icon": "ui/icons/hoe",
+      "text": "Each plot's soil is Poor, Fair, Good or Rich. A newly cleared plot starts Good.\n• Harvesting tires the soil a little; crops that regrow tire it less.\n• Planting something different from the last crop on that plot freshens it.\n• Poor soil gives one less at harvest, though you can always plant.\n## Compost\n[[item.compost|Compost]] makes a plot Rich at once and adds one to its next harvest. Buy it at the store, or make it from [[item.crop_scrap|crop scraps]] in a [[recipe.compostbay|compost bay]].",
+      "seeAlso": ["item.compost", "article.quality"]
+    },
+    {
+      "id": "article.fences", "section": "basics", "title": "Fences", "icon": "ui/icons/map",
+      "text": "Each field has a fence with five levels. Each level keeps the bonuses of the ones below it.\n• Wild hedgerow: no bonus yet. On the Classic pace rabbits may nibble a crop now and then (one less at harvest).\n• Rail fence: keeps rabbits out.\n• Picket fence: the soil holds water an extra day.\n• Dry-stone wall: crops grow a day faster.\n• Walled garden: one more at every harvest and better [[article.quality|quality]].\nAn upgrade costs more for a bigger field, and it is built at once.",
+      "seeAlso": ["article.water", "article.quality"]
+    },
+    {
+      "id": "article.stamina", "section": "basics", "title": "Stamina and resting", "icon": "ui/icons/sleep",
+      "text": "Using your tools takes stamina: watering, clearing weeds and debris, planting, harvesting and collecting. On the Relaxed pace everything costs half.\nWalking, talking, buying, selling, crafting, the market and fishing are free.\n• When you are worn out, sit on the bench by the cottage: your stamina fills up while you rest. A better bench fills it faster.\n• Sleeping fills it completely.\n• Every [[building.cottage|Farmhouse]] level adds to your most stamina.",
+      "seeAlso": ["building.cottage", "building.bench"]
+    },
+    {
+      "id": "article.charm", "section": "basics", "title": "Farm charm", "icon": "ui/icons/friendship",
+      "text": "Charm is how welcoming your farm looks. Rubbish, old tyres and brambles cost charm while they stand; decorations add it. Tap the charm pill on the farm to see the Charm sheet.\n• Clear clutter with your hands or the hoe. Some of it gives [[item.timber|timber]], [[item.iron|iron]] or [[item.wicker|wicker]].\n• Make decorations at the [[building.workshop|Workshop]] and place them on the decor spots.\n• A charming farm earns a little more at the store and the market; an untidy one a little less.",
+      "seeAlso": ["building.workshop", "article.prices"]
+    },
+    {
+      "id": "article.land", "section": "basics", "title": "Land and lots", "icon": "ui/icons/map",
+      "text": "From Chapter 2 you can buy more land: the East meadow, the Pond corner and the South paddock. A new parcel may come with clutter to clear first, including bramble thickets that give [[item.wicker|wicker]].\nEmpty lots take one thing from the build menu at a time: farm land for a new field, a polytunnel, a chicken hutch, a storage shed, a farm stand, an orchard or beehives. Clearing a lot gives back half of what it cost.",
+      "seeAlso": ["item.wicker", "article.charm"]
+    }
+  ],
+  "notes": {
+    "item.wicker": { "get": "More bramble thickets grow on the parcels of [[article.land|land you buy]]: clear them for more." },
+    "item.timber": { "text": "A Timber yard ([[building.workshop|Workshop]] Lv 3) brings the store price of timber down to 4 coins." },
+    "item.crop_scrap": { "get": "Harvest a crop that doesn't regrow, or dig one up: one scrap each.", "text": "Five scraps make one [[item.compost|compost]] in a [[recipe.compostbay|compost bay]]." },
+    "item.compost": { "text": "Use it on a plot to make the soil Rich: see [[article.soil|Soil and compost]]." },
+    "item.egg": { "get": "Hens in the [[building.coop|Chicken coop]] lay an egg each morning after a day you visit and feed them. Coop upgrades and chicken hutches bring more hens." },
+    "item.duck_egg": { "get": "Ducks join the [[building.coop|Chicken coop]] at Lv 4 and lay after a day you feed them." },
+    "item.honey": { "get": "Build beehives on a lot ([[article.land|Land and lots]]): a jar every four nights. Bees also help nearby crops give one more." },
+    "item.apple": { "get": "Plant an orchard on a lot: apples in autumn. The [[building.cottage|Farmhouse]] at Lv 6 adds three apple trees by the cottage." },
+    "item.neighbour_honey": { "get": "The [[article.supplier|supplier board]] from Chapter 3, up to six a week." },
+    "item.neighbour_eggs": { "get": "The [[article.supplier|supplier board]] from Chapter 3, up to six a week." },
+    "item.neighbour_flowers": { "get": "The [[article.supplier|supplier board]] from Chapter 3, up to six a week." },
+    "item.framed_print": { "get": "A gift for catching every kind of fish in the pond. See [[article.fishing|Fishing]]." },
+    "building.greenhouse": { "text": "Its beds grow any crop in any season, and rain never waters them: use Water beds on its card." },
+    "building.store": { "text": "How its seed shelf works: [[article.store|The store and its seeds]]." }
+  }
+}
