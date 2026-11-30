@@ -142,6 +142,10 @@ public sealed partial class FarmScreen
         Place(Ui.RoundButton("farm.hud.overview", "ui/icons/map", ToggleOverview, size: 40, fill: Palette.Butter), 841, 104);
         Place(Ui.RoundButton("farm.hud.zoomin", null, () => { Canvas.ZoomIn(); ReportProbeSoon(); }, size: 40, glyph: "+"), 841, 152);
         Place(Ui.RoundButton("farm.hud.zoomout", null, () => { Canvas.ZoomOut(); ReportProbeSoon(); }, size: 40, glyph: "−"), 841, 198);
+#if DEBUG
+        // Debug builds only: the Debug menu (P22.1). Release builds have neither the button nor the panel.
+        Place(Ui.RoundButton("farm.hud.debug", null, () => Navigate?.Invoke("debug"), size: 40, glyph: "🐞", fill: Palette.Butter), 841, 244);
+#endif
 
         BuildOverview();
 
@@ -843,7 +847,11 @@ public sealed partial class FarmScreen
     {
         yield return new Rect(20, 8, 365, 90);
         yield return new Rect(410, 8, 480, 90);
+#if DEBUG
+        yield return new Rect(830, 98, 60, 196); // the right column, with the Debug button under zoom out
+#else
         yield return new Rect(830, 98, 60, 150);
+#endif
         yield return _leftHanded ? new Rect(655, 292, 240, 108) : new Rect(20, 292, 235, 108);
         yield return _leftHanded ? new Rect(20, 308, 190, 95) : new Rect(745, 308, 150, 95);
     }

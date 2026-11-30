@@ -86,7 +86,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 6 — Shell, start, day cycle and personal screens
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 6.1 | ScreenHost, panels, back, toasts, styles, UiProbe, DebugReceiver | done | (same commit as 6.E) | 719/719 | Steps 6.1–6.5 are one commit: the screens could only be built and checked through the host. The Debug menu behind the version label is still to do (P12) |
+| 6.1 | ScreenHost, panels, back, toasts, styles, UiProbe, DebugReceiver | done | (same commit as 6.E) | 719/719 | Steps 6.1–6.5 are one commit: the screens could only be built and checked through the host. The Debug menu came in P22.1 (a 🐞 HUD button, Debug builds only) |
 | 6.2 | Title, New farm | done | (same commit as 6.E) | 719/719 | Three slots, Continue, New farm, Delete with a kept backup, quick settings; two-step New farm with the paper-doll editor |
 | 6.3 | End of day, Morning summary, Calendar | done | (same commit as 6.E) | 719/719 | Morning rows come from the night report; shortcuts to screens that don't exist yet say so |
 | 6.4 | Satchel, Tool shed storage, Plot details, Wardrobe | done | (same commit as 6.E) | 719/719 | "To market" and "Upgrade at workshop" lead to Phase 7/8 screens |
@@ -266,6 +266,11 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 20.5 | Leaving the farm: opening the map puts the farmer at the road edge (LeaveFarm), the camera follows them back, the map token starts on the farm (a half-finished token walk is cancelled) | done | see git log | 2061 | LeaveFarm (7 tests) and FishingSession.Abandon (1 test); debug command where; P20 checks the position (1180, 640) and the token; P7 51/51 |
 | 20.6 | The practice skips the Good morning screen on the last step, so Grandpa's goodbye shows alone | done | see git log | 2061 | ScreenHost.Go; P14 checks it |
 | 20.8 | Emulator checks and docs | done | see git log | 2061 | P20 24/24, P14 147/147, P17 52/52, P19 22/22, P15 44/44, P18 38/38, P6 67/67, P9 45/45, P7 51/51, P15-zorder 78/78 on the emulator; screenshots looked at; SPEC G34 to G39, D map and coach rows, DECISIONS 171 to 176 |
+
+## Phase 22 - Play-test fixes: debug button, empty seed shelf, fair crowd, Field guide wiki (owner, 29 Nov)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 22.1 | Debug menu: a 🐞 HUD button and Settings → Game row open a Debug panel that sends existing debug commands (Debug builds only) | done | see git log | 2069 | DebugPanel.cs is all `#if DEBUG`; HUD obstacle box grows in Debug; DECISIONS 179; checked on the emulator in 22.7 |
 
 ## Unfinished
 _None yet._

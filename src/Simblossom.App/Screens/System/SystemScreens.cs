@@ -261,6 +261,11 @@ public sealed class SettingsScreen : GameScreen
             version.AutomationId = "settings.version";
             version.HorizontalTextAlignment = TextAlignment.Center;
             _rows.Children.Add(version);
+#if DEBUG
+            var debug = Ui.Button("settings.debug", "Debug menu", () => Host.Go("debug"), ButtonKind.Option, fontSize: 12.5);
+            debug.HorizontalOptions = LayoutOptions.Center;
+            _rows.Children.Add(debug);
+#endif
         }
     }
 

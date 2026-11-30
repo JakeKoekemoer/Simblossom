@@ -40,7 +40,7 @@ Claude Code updates this file at the end of the run: it ticks what it verified o
 - [ ] First open of the farm after launch: under 3 s on the phone.
 
 ## F5. Story (can be checked with the debug menu)
-- [ ] Debug menu (Debug builds only, Settings → long-press the version label): jump to any chapter, add coins/items, advance days. Use it to see Chapters 3–5, both endings and post-game.
+- [ ] Debug menu (Debug builds only: the 🐞 button on the farm HUD, or Settings → Game → Debug menu): jump to any chapter, add coins/items, sleep nights. Use it to see Chapters 3–5, both endings and post-game.
 - [ ] Twist: all 9 clues appear before Chapter 5 (C10).
 
 ## F6. Verified by Claude Code on the emulator

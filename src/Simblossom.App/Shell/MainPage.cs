@@ -106,6 +106,9 @@ public sealed class MainPage : ContentPage
         _host.Register("backup", () => new BackupPanel(_host));
         _host.Register("crashreports", () => new CrashReportsPanel(_host));
         _host.Register("restore", () => new RestorePanel(_host));
+#if DEBUG
+        _host.Register("debug", () => new DebugPanel(_host));
+#endif
     }
 
     /// <summary>The Android back button: close the top panel, else go back a screen, else ask to quit (SPEC §3.5).</summary>
