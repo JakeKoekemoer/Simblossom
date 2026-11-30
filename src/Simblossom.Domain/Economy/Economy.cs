@@ -78,6 +78,35 @@ public static class StoreCatalog
             .OrderBy(c => c.SeedCost).ThenBy(c => c.Id, StringComparer.Ordinal)
             .ToList();
 
+    /// <summary>
+    /// P22.2: why the seed shelf is empty or short. The store has no stock to run out of: it sells what is in season
+    /// at its level. When the next store level would sell more seeds this season the note says so; otherwise null.
+    /// </summary>
+    public static string? SeedNote(Season season, int storeLevel, GameContent content)
+    {
+        if (!content.Buildings.TryGetValue(State.Buildings.Store, out var store)) return null;
+        var now = Seeds(season, storeLevel, content);
+        for (int level = storeLevel + 1; level <= store.MaxLevel; level++)
+        {
+            var more = Seeds(season, level, content).Where(c => now.All(n => n.Id != c.Id)).ToList();
+            if (more.Count == 0) continue;
+            string names = ListWords(more.Select(c => c.Name.ToLowerInvariant()).ToList());
+            string upgrade = $"Upgrade the {store.Name} to {store.Level(level).Name}";
+            return now.Count == 0
+                ? $"No {season.ToString().ToLowerInvariant()} seeds at this store yet. {upgrade} to sell {names}."
+                : $"{upgrade} to add {names}.";
+        }
+        return null;
+    }
+
+    /// <summary>"a", "a and b", "a, b and c".</summary>
+    public static string ListWords(IReadOnlyList<string> words) => words.Count switch
+    {
+        0 => "",
+        1 => words[0],
+        _ => string.Join(", ", words.Take(words.Count - 1)) + " and " + words[^1],
+    };
+
     public static IReadOnlyList<ItemDef> Goods(int storeLevel, GameContent content) =>
         content.Items.Values
             .Where(i => i.SoldByStore && i.StoreLevel <= storeLevel)

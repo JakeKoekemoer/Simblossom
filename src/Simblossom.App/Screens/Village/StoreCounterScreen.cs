@@ -93,6 +93,24 @@ public sealed class StoreCounterScreen : GameScreen
     private void RefreshBuy(GameSession session)
     {
         var shelf = session.BuildShelf();
+
+        // P22.2: the store has no stock to run out of; when the season and the store level leave the seed shelf empty or
+        // short, say so, and offer the Field guide page on how the store works.
+        if (session.ShelfNote() is { } note)
+        {
+            var text = Ui.Text(note, 12, Fonts.NunitoSemiBold, Palette.MutedText);
+            text.AutomationId = "counter.seednote";
+            text.VerticalOptions = LayoutOptions.Center;
+            var more = Ui.Button("counter.seednote.guide", "How the store works", () => Host.Go("guide:article.store"), ButtonKind.Option, fontSize: 11.5);
+            more.MinimumHeightRequest = 34;
+            var row = new Grid { ColumnSpacing = 8, WidthRequest = 548, Margin = new Thickness(0, 0, 0, 6) };
+            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+            row.Add(text, 0);
+            row.Add(more, 1);
+            _shelf.Children.Add(row);
+        }
+
         foreach (var item in shelf)
         {
             var captured = item;

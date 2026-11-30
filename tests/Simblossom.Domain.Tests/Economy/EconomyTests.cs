@@ -101,6 +101,31 @@ public class StoreCatalogTests
     }
 
     [Fact]
+    public void SeedNote_SummerAtLevelOne_SaysThereAreNoSeedsYet_AndWhatRestockedSells()
+    {
+        Assert.Equal(
+            "No summer seeds at this store yet. Upgrade the General store to Restocked to sell corn, tomato, sunflower, strawberry and blueberry.",
+            StoreCatalog.SeedNote(Season.Summer, 1, Content));
+    }
+
+    [Fact]
+    public void SeedNote_SpringAtLevelOne_SaysWhatRestockedAdds()
+    {
+        Assert.Equal(
+            "Upgrade the General store to Restocked to add sunflower, strawberry and blueberry.",
+            StoreCatalog.SeedNote(Season.Spring, 1, Content));
+    }
+
+    [Theory]
+    [InlineData(Season.Summer, 2)]
+    [InlineData(Season.Spring, 3)]
+    [InlineData(Season.Winter, 1)]
+    public void SeedNote_IsEmpty_WhenNoHigherLevelSellsMore(Season season, int level)
+    {
+        Assert.Null(StoreCatalog.SeedNote(season, level, Content));
+    }
+
+    [Fact]
     public void Winter_SellsOnlyTurnipAndCarrot()
     {
         Assert.Equal(["turnip", "carrot"], StoreCatalog.Seeds(Season.Winter, 5, Content).Select(c => c.Id));

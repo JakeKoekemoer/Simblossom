@@ -149,7 +149,7 @@ Inventory stacks are per (item, quality).
 ### Store counter (DES)
 - **Sell** tab (Mon–Fri only; on weekends it says "The store buys produce and fish on weekdays. At the weekend, sell them at the market stall." and the Open the stall button becomes the main action): each row "Sell all · +N" sells that stack at `wholesale × qualityMultiplier` per item. No daily limit (OWN D17).
 - **Buy** tab (every day): seeds by season and store level; goods: Compost 15 (DES), Fence panel 20 (DES, decoration), Timber 6, Stone 8, Paint 25; from Store Lv2 also Iron 30 and Wicker 10 (Workshop Lv3: Timber 4).
-- Store Lv1 seed range: lettuce, turnip, potato, carrot (whatever is in season). Lv2+: all crops in season. Blueberry is sold as "Blueberry bush" (DES).
+- Store Lv1 seed range: lettuce, turnip, potato, carrot (whatever is in season). Lv2+: all crops in season. Blueberry is sold as "Blueberry bush" (DES). The counter explains an empty or short seed shelf in one line naming the store level that sells more (P22.2); the store holds no stock, so nothing ever sells out.
 - Store Lv3 "Produce annex": wholesale prices +10% at the counter.
 - Basket rules (DES): tap item adds 1, "−" removes 1, "Buy for N" pays; greyed with reason when empty or too costly.
 

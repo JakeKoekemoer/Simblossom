@@ -345,7 +345,7 @@ public sealed class SatchelPanel : GameScreen
             }
             case "Seeds":
             {
-                if (inv.Seeds.Count == 0) _selectedTitle.Text = "No seeds. The store sells them.";
+                if (inv.Seeds.Count == 0) _selectedTitle.Text = "No seeds. Buy them at the store counter.";
                 foreach (var seed in inv.Seeds)
                 {
                     var captured = seed;

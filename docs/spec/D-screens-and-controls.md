@@ -251,6 +251,7 @@ Reached from: General store
 | Any shelf item (Buy) | Adds one to the basket; the badge shows how many | stays here |
 | − in the basket | Removes one | stays here |
 | Buy for N | Pays, empties the basket; coins update. Says why if the basket is empty or too costly | stays here |
+| How the store works (Buy, P22.2) | Shown with a line above the shelf when the season and store level leave the seed shelf empty or short ("No summer seeds at this store yet. Upgrade the General store to Restocked to sell …"). The store has no stock and never runs out. | Field guide: store page |
 | Sell all · +N (Sell) | Sells that whole stack; coins update | stays here |
 
 ### Market stall — _Village, 6 controls_

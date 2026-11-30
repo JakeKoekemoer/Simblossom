@@ -193,7 +193,7 @@ public sealed partial class GameSession
     private CommandResult DoNextSeed()
     {
         var owned = State.Inventory.Seeds.Where(s => s.Value > 0).Select(s => s.Key).Order(StringComparer.Ordinal).ToList();
-        if (owned.Count == 0) return CommandResult.Refused("You have no seeds. The store sells them.");
+        if (owned.Count == 0) return CommandResult.Refused("You have no seeds. Buy them at the store counter.");
         int index = State.Tools.SelectedSeed is null ? -1 : owned.IndexOf(State.Tools.SelectedSeed);
         State.Tools.SelectedSeed = owned[(index + 1) % owned.Count];
         return CommandResult.Done;

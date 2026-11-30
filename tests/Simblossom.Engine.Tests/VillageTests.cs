@@ -281,6 +281,19 @@ public class VillageTests
     }
 
     [Fact]
+    public void ShelfNote_InSummer_AtTheFirstStoreLevel_ExplainsTheEmptySeedShelf()
+    {
+        var farm = new Farm();
+        farm.Session.State.Date = GameDate.Start.AddDays(GameDate.DaysPerSeason); // Summer day 1
+
+        Assert.DoesNotContain(farm.Session.BuildShelf(), s => s.IsSeed);
+        Assert.StartsWith("No summer seeds at this store yet. Upgrade the General store to Restocked", farm.Session.ShelfNote());
+
+        farm.Session.State.BuildingLevels["store"] = 2;
+        Assert.Null(farm.Session.ShelfNote());
+    }
+
+    [Fact]
     public void StallSnapshot_ShowsSpacesPriceAndMarketDay()
     {
         var farm = SaturdayFarm();

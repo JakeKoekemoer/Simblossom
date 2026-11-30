@@ -357,6 +357,9 @@ public sealed partial class GameSession
         return shelf;
     }
 
+    /// <summary>P22.2: why the seed shelf is empty or short today (the store has no stock; it sells by season and level), or null.</summary>
+    public string? ShelfNote() => StoreCatalog.SeedNote(State.Date.Season, State.Level(Buildings.Store), Content);
+
     public int BasketTotal(IReadOnlyList<BasketEntry> basket) =>
         TransactionService.BasketTotal(basket.Select(b => new BasketLine(b.Id, b.IsSeed, b.Quantity)).ToList(),
             State.Date.Season, State.Level(Buildings.Store), Content, StorePriceOverrides());
