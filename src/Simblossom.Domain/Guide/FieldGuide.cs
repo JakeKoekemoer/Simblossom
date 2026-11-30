@@ -34,6 +34,7 @@ public static class FieldGuide
     public static GuideBook Build(GameContent content)
     {
         var entries = new List<GuideEntry>();
+        entries.AddRange(Articles(content, howTo: true)); // the welcome page leads How to play
         entries.AddRange(Tips(content));
         entries.AddRange(content.Crops.Values.OrderBy(c => c.Seasons.Min()).ThenBy(c => c.Name, StringComparer.Ordinal).Select(c => Crop(c, content)));
         entries.AddRange(content.Items.Values
@@ -47,8 +48,7 @@ public static class FieldGuide
         entries.AddRange(content.Buildings.Values
             .OrderBy(b => b.Kind == "farm" ? 0 : 1).ThenBy(b => b.Name, StringComparer.Ordinal)
             .Select(b => Building(b, content)));
-        entries.AddRange(content.GuideArticles.Select(a =>
-            new GuideEntry(a.Id, a.Section, "", a.Title, a.Icon, [], a.Text, a.SeeAlso ?? [])));
+        entries.AddRange(Articles(content, howTo: false));
 
         // Hand-written lines for generated pages.
         for (int i = 0; i < entries.Count; i++)
@@ -60,6 +60,11 @@ public static class FieldGuide
     }
 
     // ---- How to play ------------------------------------------------------------------------------------------------
+
+    private static IEnumerable<GuideEntry> Articles(GameContent content, bool howTo) =>
+        content.GuideArticles
+            .Where(a => (a.Section == "howto") == howTo)
+            .Select(a => new GuideEntry(a.Id, a.Section, "", a.Title, a.Icon, [], a.Text, a.SeeAlso ?? []));
 
     private static IEnumerable<GuideEntry> Tips(GameContent content) =>
         Domain.Tips.TipService.Groups.SelectMany(group => content.Tips
@@ -128,7 +133,7 @@ public static class FieldGuide
             get.Add($"Make it: [[recipe.{recipe.Id}|{recipe.Name}]] at the {PlaceLink(recipe.Place)}.");
         foreach (var (_, kind) in content.Clutter.Kinds.OrderBy(k => k.Key, StringComparer.Ordinal))
             foreach (var reward in kind.Items.Where(r => r.Item == item.Id))
-                get.Add($"Clear a {kind.Name.ToLowerInvariant()} on the farm ({Range(reward.Min, reward.Max)}): {kind.Text}");
+                get.Add($"Clear a {kind.Name.ToLowerInvariant()} on the farm. {kind.Text}");
         foreach (string debris in DebrisKinds.Where(d => DebrisGives(d, item.Id)))
             get.Add($"{DebrisService.Name(debris)} on the meadow: {DebrisService.Promise(debris)}");
         if (content.GuideNotes.TryGetValue("item." + item.Id, out var note) && note.Get is not null) get.Add(note.Get);
@@ -295,8 +300,6 @@ public static class FieldGuide
         StoreCatalog.ListWords(seasons.Order().Select(s => s.ToString()).ToList());
 
     private static string Days(int n) => n == 1 ? "1 day" : $"{n} days";
-
-    private static string Range(int min, int max) => min == max ? $"{min}" : $"{min}–{max}";
 
     private static string KindWords(ItemKind kind) => kind switch
     {

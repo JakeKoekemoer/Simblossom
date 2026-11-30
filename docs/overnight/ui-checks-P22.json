@@ -1,0 +1,167 @@
+[
+    {
+        "check":  "debug: the bug button is on the farm HUD",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "debug: it opens the Debug menu",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "debug: Coins +500 says what it did",
+        "status":  "pass",
+        "detail":  "Added 500 coins."
+    },
+    {
+        "check":  "debug: and the coins went up by 500",
+        "status":  "pass",
+        "detail":  "before=150 after=650"
+    },
+    {
+        "check":  "store: the counter opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: it says why there are no summer seeds",
+        "status":  "pass",
+        "detail":  "No summer seeds at this store yet. Upgrade the General store to Restocked to sell corn, tomato, sunflower, strawberry and blueberry."
+    },
+    {
+        "check":  "store: no seed is on the shelf",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: How the store works opens the Field guide page",
+        "status":  "pass",
+        "detail":  "The store and its seeds"
+    },
+    {
+        "check":  "store: Back returns to the counter",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "crowd: an early farm is never asked for flowers or preserves",
+        "status":  "pass",
+        "detail":  "Crowd wants vegetables today; Crowd wants vegetables today; Crowd wants vegetables today; Crowd wants vegetables today; Crowd wants vegetables today; Crowd wants vegetables today"
+    },
+    {
+        "check":  "crowd: the stall still says what the crowd wants",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "crowd: the ? opens the Field guide page",
+        "status":  "pass",
+        "detail":  "What the crowd wants"
+    },
+    {
+        "check":  "guide: the Menu button opens the Field guide on its welcome page",
+        "status":  "pass",
+        "detail":  "Welcome to the Field guide"
+    },
+    {
+        "check":  "guide: every section starts closed, so all eight headings are in reach",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: all eight sections are in the contents",
+        "status":  "pass",
+        "detail":  "missing:"
+    },
+    {
+        "check":  "guide: opening How to play lists its tips",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: tapping How to play again closes it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: opening Crops \u0026 seeds lists the crops, and closes How to play",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: a crop page opens",
+        "status":  "pass",
+        "detail":  "Sunflower"
+    },
+    {
+        "check":  "guide: the sunflower page says the store must be Restocked",
+        "status":  "pass",
+        "detail":  "Flowers at the market | 32 coins (weekdays) | 1–2 a plot | 24 coins at the General store once it is Restocked | 44 coins (weekends) | Easy-going: easier to grow Exceptional | Spring and Summer | 9 days"
+    },
+    {
+        "check":  "guide: and that it counts as Flowers",
+        "status":  "pass",
+        "detail":  "Flowers at the market | 32 coins (weekdays) | 1–2 a plot | 24 coins at the General store once it is Restocked | 44 coins (weekends) | Easy-going: easier to grow Exceptional | Spring and Summer | 9 days"
+    },
+    {
+        "check":  "guide: a See also pill opens its page",
+        "status":  "pass",
+        "detail":  "The store and its seeds"
+    },
+    {
+        "check":  "guide: Back returns to the page before",
+        "status":  "pass",
+        "detail":  "Sunflower"
+    },
+    {
+        "check":  "guide: Forward goes ahead again",
+        "status":  "pass",
+        "detail":  "The store and its seeds"
+    },
+    {
+        "check":  "search: it finds pages",
+        "status":  "pass",
+        "detail":  "14 pages"
+    },
+    {
+        "check":  "search: the wicker page comes first",
+        "status":  "pass",
+        "detail":  "guide.entry.item.wicker, guide.entry.recipe.bunting, guide.entry.recipe.wind_chime"
+    },
+    {
+        "check":  "search: the wicker page opens",
+        "status":  "pass",
+        "detail":  "Wicker"
+    },
+    {
+        "check":  "search: it says to buy it at the store",
+        "status":  "pass",
+        "detail":  "• Buy it at the General store for 10 coins, once it is Restocked."
+    },
+    {
+        "check":  "link: tapping \"General store\" in the text opens its page",
+        "status":  "pass",
+        "detail":  "General store"
+    },
+    {
+        "check":  "android back: it walks back through the pages",
+        "status":  "pass",
+        "detail":  "Wicker"
+    },
+    {
+        "check":  "title: the Field guide opens from the title",
+        "status":  "pass",
+        "detail":  "Welcome to the Field guide"
+    },
+    {
+        "check":  "title: pages read without a farm",
+        "status":  "pass",
+        "detail":  "Gudgeon"
+    },
+    {
+        "check":  "title: Back returns to the title",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

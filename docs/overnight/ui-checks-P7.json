@@ -177,7 +177,7 @@
     {
         "check":  "stall: the crowd preference is shown",
         "status":  "pass",
-        "detail":  "Crowd wants flowers today"
+        "detail":  "Crowd wants vegetables today"
     },
     {
         "check":  "stall: empty spaces say tap to add",
@@ -222,12 +222,12 @@
     {
         "check":  "results: the takings are shown",
         "status":  "pass",
-        "detail":  "Takings +305"
+        "detail":  "Takings +348"
     },
     {
         "check":  "results: it says where unsold produce went",
         "status":  "pass",
-        "detail":  "2 lettuce, 2 blueberry and 8 strawberry went back to the shed"
+        "detail":  "4 lettuce, 1 blueberry and 7 strawberry went back to the shed"
     },
     {
         "check":  "results: the regular can be chatted with in chapter 2",

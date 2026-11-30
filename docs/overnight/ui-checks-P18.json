@@ -50,7 +50,7 @@
         "detail":  ""
     },
     {
-        "check":  "guide: How to play opens",
+        "check":  "guide: the Field guide opens",
         "status":  "pass",
         "detail":  ""
     },
@@ -62,12 +62,12 @@
     {
         "check":  "guide: the topics are above the reading panel when upright",
         "status":  "pass",
-        "detail":  "list y=200 h=950; reader y=1186"
+        "detail":  "list y=163 h=788; reader y=981"
     },
     {
         "check":  "guide: tapping a topic shows it",
         "status":  "pass",
-        "detail":  "Settings"
+        "detail":  "Welcome to the Field guide"
     },
     {
         "check":  "guide: Back returns to the title",

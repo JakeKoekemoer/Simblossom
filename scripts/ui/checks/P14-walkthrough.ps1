@@ -416,7 +416,7 @@ Send-Debug 'screen menu' 1200
 Check 'continue: after the practice, Continue goes straight to the real farm' ((Screen-Is 'farm') -and -not (Has 'tutorial.card') -and ((Label-Of 'farm.hud.task') -like '*Open up the cottage*')) (Label-Of 'farm.hud.task')
 
 # ---- Replay from How to play ----
-Send-Debug 'screen guide' 1500
+Send-Debug 'screen guide:tip.farm-basics' 1500   # P22: a tip page (Replay sits under its short text)
 Check 'replay: How to play offers the practice again' (Has 'guide.replay')
 Shot 'P14-12-guide-replay'
 [void](Tap-Id 'guide.replay' 3000)

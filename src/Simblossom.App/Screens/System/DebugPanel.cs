@@ -31,7 +31,7 @@ public sealed class DebugPanel : GameScreen
             Add($"chapter{c}", $"Chapter {c}", () => $"chapter {c}", $"Now in Chapter {c}.");
         }
         Add("store2", "Store Lv2", () => "level store 2", "The store is Restocked (Lv2).");
-        Add("sunflower", "Sunflower seeds ×10", () => "seeds sunflower 10", "Added 10 sunflower seeds.");
+        Add("sunflower", "Sunflower ×10", () => "seeds sunflower 10", "Added 10 sunflower seeds.");
         Add("timber", "Timber ×20", () => "item timber 20", "Added 20 timber.");
         Add("stone", "Stone ×20", () => "item stone 20", "Added 20 stone.");
         Add("wicker", "Wicker ×20", () => "item wicker 20", "Added 20 wicker.");

@@ -10,7 +10,7 @@ namespace Simblossom.App.Screens.Village;
 /// <summary>"Store counter" (Appendix D): buy seeds and supplies, or sell produce at the wholesale price.</summary>
 public sealed class StoreCounterScreen : GameScreen
 {
-    private readonly FlexLayout _shelf = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start };
+    private readonly FlexLayout _shelf = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start, AlignContent = Microsoft.Maui.Layouts.FlexAlignContent.Start };
     private readonly VerticalStackLayout _basketLines = new() { Spacing = 4 };
     private readonly Label _coins, _total, _hint;
     private readonly UiButton _buy, _buyTab, _sellTab;

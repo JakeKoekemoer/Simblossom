@@ -88,11 +88,14 @@ public sealed class GuideScreen : GameScreen
     private GuideBook _book = new([], []); // built for real each time the guide opens
     private GuideHistory _history = new("");
     private HashSet<string> _seenTips = [];
-    private bool _fromMenu;
+    private const string WelcomePage = "article.welcome";
+    private bool _fromMenu, _leaving, _keepClosed;
+    private View? _currentRow;
 
     public GuideScreen(ScreenHost host) : base("guide", host, isPanel: false)
     {
-        _back = Place(CloseButton("guide.back", back: true), 24, 12);
+        // ‹ leaves the guide; ◀ and ▶ (and Android Back) move through the pages read.
+        _back = Place(Ui.RoundButton("guide.back", null, Leave, size: 38, glyph: "‹"), 24, 12);
         _heading = Place(Ui.Heading("Field guide", 22), 76, 14);
 
         // Left: search and the table of contents.
@@ -109,7 +112,12 @@ public sealed class GuideScreen : GameScreen
             ReturnType = ReturnType.Search,
             MaxLength = 40,
         };
-        _search.TextChanged += (_, _) => { RefreshToc(); Host.Report(); };
+        _search.TextChanged += (_, _) =>
+        {
+            RefreshToc();
+            _ = _tocScroll.ScrollToAsync(0, 0, false); // the best results are at the top
+            Host.Report();
+        };
         var searchBox = Ui.Panel("guide.search.box", new Grid
         {
             ColumnDefinitions = { new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Star) },
@@ -184,7 +192,10 @@ public sealed class GuideScreen : GameScreen
         _book = session?.FieldGuide() ?? FieldGuide.Build(Game.Content);
         _seenTips = session?.GuideTopics().Where(t => t.Seen).Select(t => "tip." + t.Id).ToHashSet(StringComparer.Ordinal) ?? [];
 
-        string first = _book.Resolve(target) ?? _book.Entries.FirstOrDefault()?.Id ?? "";
+        // With no page asked for, the guide opens on its welcome page with every section closed: a short table of contents.
+        string? asked = _book.Resolve(target);
+        string first = asked ?? (_book.Find(WelcomePage) is not null ? WelcomePage : _book.Entries.FirstOrDefault()?.Id ?? "");
+        _keepClosed = asked is null;
         _history = new GuideHistory(first);
         _open.Clear();
         _search.Text = "";
@@ -194,7 +205,7 @@ public sealed class GuideScreen : GameScreen
     /// <summary>Android Back walks back through the pages first; then leaves as before (to the Menu when it was opened from there).</summary>
     public override bool OnBack()
     {
-        if (_history.CanBack)
+        if (_history.CanBack && !_leaving)
         {
             GoBack();
             return true;
@@ -203,6 +214,20 @@ public sealed class GuideScreen : GameScreen
         Host.ShowFarm();
         Host.Go("menu");
         return true;
+    }
+
+    /// <summary>The ‹ button: leave the guide at once, whatever pages were read.</summary>
+    private void Leave()
+    {
+        _leaving = true;
+        try
+        {
+            Host.Back();
+        }
+        finally
+        {
+            _leaving = false;
+        }
     }
 
     private void Open(string target)
@@ -228,6 +253,7 @@ public sealed class GuideScreen : GameScreen
     {
         if (_book.Find(_history.Current) is not { } entry) return;
         _search.Text = "";
+        _open.Clear();
         _open.Add(entry.Section);
         RefreshToc();
     }
@@ -237,6 +263,7 @@ public sealed class GuideScreen : GameScreen
     private void RefreshToc()
     {
         _toc.Children.Clear();
+        _currentRow = null;
         string query = _search.Text?.Trim() ?? "";
         if (query.Length > 0)
         {
@@ -259,7 +286,7 @@ public sealed class GuideScreen : GameScreen
             string group = "";
             foreach (var entry in entries)
             {
-                if (section.Id == "howto" && entry.Group != group)
+                if (section.Id == "howto" && entry.Group != group && entry.Group.Length > 0)
                 {
                     group = entry.Group;
                     var heading = Ui.Text(group.ToUpperInvariant(), 10.5, Fonts.NunitoExtraBold, Palette.MutedText);
@@ -293,7 +320,9 @@ public sealed class GuideScreen : GameScreen
         var tap = new TapGestureRecognizer();
         tap.Tapped += (_, _) =>
         {
-            if (!_open.Remove(section.Id)) _open.Add(section.Id);
+            bool wasOpen = _open.Contains(section.Id);
+            _open.Clear(); // one section open at a time, so every heading stays in reach
+            if (!wasOpen) _open.Add(section.Id);
             RefreshToc();
             Host.Report();
         };
@@ -334,7 +363,7 @@ public sealed class GuideScreen : GameScreen
         var tap = new TapGestureRecognizer();
         tap.Tapped += (_, _) => { Open(entry.Id); Host.Report(); };
         row.GestureRecognizers.Add(tap);
-        return new Border
+        var border = new Border
         {
             Content = row,
             BackgroundColor = current ? Palette.Butter : Colors.Transparent,
@@ -342,6 +371,20 @@ public sealed class GuideScreen : GameScreen
             StrokeThickness = current ? 1 : 0,
             StrokeShape = new RoundRectangle { CornerRadius = 10 },
         };
+        if (current && snippet is null) _currentRow = border;
+        return border;
+    }
+
+    /// <summary>After the contents are rebuilt: show the open page's row, or the top when no row is open.</summary>
+    private void RevealCurrentRow()
+    {
+        if (!string.IsNullOrWhiteSpace(_search.Text)) return; // search results keep their place
+        var row = _currentRow;
+        Dispatcher.Dispatch(() =>
+        {
+            if (row is not null && row.Parent is not null) _ = _tocScroll.ScrollToAsync(row, ScrollToPosition.MakeVisible, false);
+            else _ = _tocScroll.ScrollToAsync(0, 0, false);
+        });
     }
 
     /// <summary>The page's own picture, else the picture of the item it is about, else its section's icon.</summary>
@@ -354,8 +397,14 @@ public sealed class GuideScreen : GameScreen
     {
         var entry = _book.Find(_history.Current);
         if (entry is null) return;
-        _open.Add(entry.Section);
+        if (!_keepClosed)
+        {
+            _open.Clear();
+            _open.Add(entry.Section);
+        }
+        _keepClosed = false;
         RefreshToc();
+        RevealCurrentRow();
 
         _backButton.Opacity = _history.CanBack ? 1 : 0.4;
         _forwardButton.Opacity = _history.CanForward ? 1 : 0.4;

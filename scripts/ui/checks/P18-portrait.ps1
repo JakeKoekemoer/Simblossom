@@ -64,8 +64,9 @@ Check 'quick settings: Done closes it' (-not (Panel-Open 'quicksettings'))
 
 # ---- How to play ----
 [void](Tap-Id 'title.guide' 1200)
-Check 'guide: How to play opens' (Screen-Is 'guide')
-Inside-View 'guide' -ExceptLike 'guide.topic.*'
+[void](Tap-Id 'guide.section.howto' 900)   # P22: the Field guide opens with its sections closed
+Check 'guide: the Field guide opens' (Screen-Is 'guide')
+Inside-View 'guide' -ExceptLike 'guide.topic.*', 'guide.entry.*', 'guide.section.*', 'guide.fact.*', 'guide.seealso.*', 'guide.legend', 'guide.replay', 'guide.tips'
 Shot 'P18-03-guide'
 $list = (Get-Map).Controls['guide.list']; $reader = (Get-Map).Controls['guide.reader']
 Check 'guide: the topics are above the reading panel when upright' (($null -ne $list) -and ($null -ne $reader) -and ($list.Y + $list.H -le $reader.Y + 4)) "list y=$($list.Y) h=$($list.H); reader y=$($reader.Y)"

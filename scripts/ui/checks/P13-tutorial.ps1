@@ -48,6 +48,7 @@ Send-Debug 'screen farm' 800
 
 # ---- How to play ----
 Send-Debug 'screen guide' 1500
+[void](Tap-Id 'guide.section.howto' 900)   # P22: the Field guide opens with its sections closed
 Check 'guide: it lists the topics' ((Has 'guide.topic.map') -and (Has 'guide.topic.farm-basics') -and (Has 'guide.topic.store'))
 Check 'guide: a topic that was seen is marked with a tick' ((Label-Of 'guide.topic.farm-basics') -like '*Getting around') (Label-Of 'guide.topic.farm-basics')
 Check 'guide: a topic not seen has no tick' ((Label-Of 'guide.topic.map') -notlike '*✓*') (Label-Of 'guide.topic.map')
@@ -55,8 +56,13 @@ Shot 'P13-03-guide'
 [void](Tap-Id 'guide.topic.farm-stamina' 900)
 Check 'guide: tapping a topic shows it' ((Label-Of 'guide.title') -eq 'Stamina, not time') (Label-Of 'guide.title')
 Check 'guide: the text says nothing is timed' ((Label-Of 'guide.text') -like '*Nothing here is timed*') (Label-Of 'guide.text')
-& $SbAdb shell input swipe 300 900 300 250 300
-Start-Sleep -Milliseconds 700
+# P22: scroll the contents a little at a time until the row is fully inside the list (below the search box)
+for ($i = 0; $i -lt 8; $i++) {
+    $row = (Get-Map).Controls['guide.topic.map']
+    if ($row -and $row.Y -gt 330 -and ($row.Y + $row.H) -lt 1030) { break }
+    if ($row -and $row.Y -le 330) { & $SbAdb shell input swipe 300 500 300 750 300 } else { & $SbAdb shell input swipe 300 900 300 650 300 }
+    Start-Sleep -Milliseconds 700
+}
 [void](Tap-Id 'guide.topic.map' 900)
 Check 'guide: the list scrolls, and a topic further down opens' ((Label-Of 'guide.title') -eq 'The village map') (Label-Of 'guide.title')
 Check 'guide: Tips are shown as Off' ((Label-Of 'guide.tips') -eq 'Tips while you play: Off') (Label-Of 'guide.tips')
@@ -95,6 +101,7 @@ Send-Debug 'screen title' 1500
 Check 'title: it has a How to play button' (Has 'title.guide')
 Shot 'P13-06-title-guide'
 [void](Tap-Id 'title.guide' 1200)
+[void](Tap-Id 'guide.section.howto' 900)
 Check 'title: How to play opens the guide' ((Screen-Is 'guide') -and (Has 'guide.topic.farm-basics'))
 [void](Tap-Id 'guide.back' 1200)
 Check 'guide: Back from the title returns to the title' (Screen-Is 'title')
@@ -108,6 +115,7 @@ Check 'save: Save and quit goes to the title' (Screen-Is 'title')
 [void](Tap-Id 'title.slot1.continue' 3000)
 Check 'save: the farm opens again with no card (those tips were already read)' ((Screen-Is 'farm') -and -not (Panel-Open 'tip'))
 Send-Debug 'screen guide' 1500
+[void](Tap-Id 'guide.section.howto' 900)   # P22: the Field guide opens with its sections closed
 Check 'save: How to play still shows the tick on Getting around' ((Label-Of 'guide.topic.farm-basics') -like '*Getting around') (Label-Of 'guide.topic.farm-basics')
 
 Send-Debug 'setting tips off' 400

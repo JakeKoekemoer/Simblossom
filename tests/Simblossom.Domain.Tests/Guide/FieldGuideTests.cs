@@ -146,6 +146,13 @@ public class FieldGuideTests
     }
 
     [Fact]
+    public void TheWelcomePage_LeadsHowToPlay()
+    {
+        Assert.Equal("article.welcome", Book.Entries.First(e => e.Section == "howto").Id);
+        Assert.Equal("tip." + Content.Tips[0].Id, Book.Entries.Where(e => e.Section == "howto").Skip(1).First().Id);
+    }
+
+    [Fact]
     public void TheGuide_IsTheSameEveryTime()
     {
         var again = FieldGuide.Build(Content);
