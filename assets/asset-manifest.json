@@ -2295,9 +2295,9 @@
   {
    "key": "brand/logo",
    "file": "assets/brand/logo.svg",
-   "blob": "e58c8f8e60b7c49dfab54bf9618de7b1",
+   "blob": "5f90c6b120562d2e277a3f74da82d7b5",
    "present": true,
-   "sha256": "88d93a03fe1535805fd06d7fa5ba04d54c0b27d846543baf76e9fe3ab6928025"
+   "sha256": "f161276fc6c3934e4825bae6681548de7d9b0bbdd8e728043b51417f39b60a5f"
   },
   {
    "key": "farm/fences/fence_road_2_b",
