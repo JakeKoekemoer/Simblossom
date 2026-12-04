@@ -1,0 +1,38 @@
+{
+  "_comment": "SB-18 starting clutter (Appendix B22). 'kinds' say what each thing is, what it costs charm while it stands (zero or below), what clears it (hand or hoe) and what clearing gives. 'spots' are farm-world units on open meadow, checked against the nav grid by a test. A spot with a 'lot' belongs to that purchasable parcel: it appears, blocks and counts once the parcel is bought, and the parcel cannot be built on until it is cleared. Clutter never grows back.",
+  "kinds": {
+    "rubbish": { "name": "Rubbish pile", "penalty": -6, "tool": "hand", "items": [], "coins": 0, "asset": "props/clutter_rubbish", "text": "Clear it by hand. There is nothing worth keeping." },
+    "crate": { "name": "Broken crate", "penalty": -5, "tool": "hoe", "items": [ { "item": "timber", "min": 2, "max": 2 } ], "coins": 0, "asset": "props/clutter_crate", "text": "Break it up with the hoe for 2 timber." },
+    "tyre": { "name": "Old tyre", "penalty": -8, "tool": "hand", "items": [], "coins": 4, "asset": "props/clutter_tyre", "text": "Haul it off by hand. The shop takes old tyres: 4 coins." },
+    "bathtub": { "name": "Rusty bathtub", "penalty": -10, "tool": "hoe", "items": [ { "item": "iron", "min": 3, "max": 3 } ], "coins": 0, "asset": "props/clutter_bathtub", "text": "Break it up with the hoe for 3 iron. A nice find." },
+    "branch": { "name": "Fallen branch", "penalty": -4, "tool": "hoe", "items": [ { "item": "timber", "min": 1, "max": 2 } ], "coins": 0, "asset": "props/clutter_branch", "text": "Chop it up with the hoe for 1 or 2 timber." },
+    "bramble": { "name": "Bramble thicket", "penalty": -3, "tool": "hoe", "items": [ { "item": "wicker", "min": 1, "max": 1 } ], "coins": 0, "asset": "props/clutter_bramble", "text": "Cut it back with the hoe for 1 wicker." }
+  },
+  "spots": [
+    { "id": "yard1", "kind": "rubbish", "x": 1120, "y": 590 },
+    { "id": "yard2", "kind": "rubbish", "x": 900, "y": 420 },
+    { "id": "yard3", "kind": "rubbish", "x": 60, "y": 200 },
+    { "id": "yard4", "kind": "crate", "x": 1000, "y": 40 },
+    { "id": "yard5", "kind": "crate", "x": 580, "y": 40 },
+    { "id": "yard6", "kind": "tyre", "x": 1380, "y": 100 },
+    { "id": "yard7", "kind": "tyre", "x": 60, "y": 440 },
+    { "id": "yard8", "kind": "bathtub", "x": 360, "y": 160 },
+    { "id": "yard9", "kind": "branch", "x": 1200, "y": 300 },
+    { "id": "yard10", "kind": "branch", "x": 560, "y": 640 },
+    { "id": "yard11", "kind": "bramble", "x": 1380, "y": 300 },
+    { "id": "yard12", "kind": "bramble", "x": 260, "y": 620 },
+
+    { "id": "east1", "lot": "east", "kind": "rubbish", "x": 700, "y": 540 },
+    { "id": "east2", "lot": "east", "kind": "branch", "x": 815, "y": 540 },
+    { "id": "east3", "lot": "east", "kind": "bramble", "x": 757, "y": 505 },
+
+    { "id": "west1", "lot": "west", "kind": "crate", "x": 355, "y": 300 },
+    { "id": "west2", "lot": "west", "kind": "bramble", "x": 460, "y": 300 },
+    { "id": "west3", "lot": "west", "kind": "tyre", "x": 408, "y": 275 },
+
+    { "id": "south1", "lot": "south", "kind": "rubbish", "x": 355, "y": 519 },
+    { "id": "south2", "lot": "south", "kind": "branch", "x": 480, "y": 519 },
+    { "id": "south3", "lot": "south", "kind": "bramble", "x": 416, "y": 490 },
+    { "id": "south4", "lot": "south", "kind": "crate", "x": 416, "y": 548 }
+  ]
+}

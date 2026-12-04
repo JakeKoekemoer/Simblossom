@@ -1,0 +1,159 @@
+{
+  "_comment": "Appendix C1, Phase 10.5: three everyday lines per resident for chapters 3, 4 and 5 and for after an ending (key ch6), in the voice of the first chapters. Said in order, the last one repeating. Merged into residents.json by the loader.",
+  "lines": {
+    "shopkeeper": {
+      "ch3": [
+        "Compost, rotation, restocked shelves. You're turning into a proper grower. Don't tell my knee; it'll want credit.",
+        "I've started saving the good shelf by the till for your greens. People notice. People like being noticed.",
+        "Funny how many orders come in on the same paper. I've started keeping a pencil by the till just for them."
+      ],
+      "ch4": [
+        "There's a letter in the order box that looks expensive. I did not read it. I read it twice, but I did not read it.",
+        "If a company ever offers you steady money, ask who it's steady for.",
+        "Whatever you pick, my door's open and the kettle's hot. The kettle is mostly my knee's idea."
+      ],
+      "ch5": [
+        "A producer-owned cooperative. I said it out loud in the shop mirror to see if it sounded silly. It didn't.",
+        "I used to count the village by what we'd lost. Lately I've been counting what's turned up.",
+        "Whenever you're ready. The decision's yours and so is the lettuce."
+      ],
+      "ch6": [
+        "Shelf's full, roof's mended, and half the village argues about it over my counter. Marvellous.",
+        "I wrote you into the lease book properly now. Not in pencil.",
+        "Funny. I thought the big change would be loud. It was mostly a Tuesday."
+      ]
+    },
+    "cafe_owner": {
+      "ch3": [
+        "The kettle is on, the cake is out, and I've started a list of things to bake when the mill grinds. It's a long list.",
+        "A neighbour's honey at your stall? Bring me a jar. I'll make something that makes people forgive their Mondays.",
+        "I've started sitting at the window to watch the lane. It's mostly your crates now. I don't mind."
+      ],
+      "ch4": [
+        "I've been told there's an offer. I've been told not to say anything. So I made a cake that says nothing, loudly.",
+        "If you went, I'd write you postcards in icing. I'd rather you didn't go, but the icing would be lovely.",
+        "A café is a promise to be there tomorrow. I like being the sort of person who keeps that."
+      ],
+      "ch5": [
+        "Between us, I've been writing the order columns with my left hand for months so you wouldn't know it was mine.",
+        "Every Friday I pack the care centre's cakes myself. Now there's a van. It's a very small revolution.",
+        "Whatever you choose, there's always a table. Mind the cat."
+      ],
+      "ch6": [
+        "The weekly order's got so big I've hired a second oven. Don't tell the oven.",
+        "I did make the cake shaped like a van. It leaned, but it was delicious.",
+        "People come in just to ask what you'll bring next. I tell them it's a surprise. It never is."
+      ]
+    },
+    "school_cook": {
+      "ch3": [
+        "Sixty lunches a day and now the carrots have faces. Well, they have farms. It's the same thing.",
+        "I add everything up twice. Once for the budget, once for the children. They never agree. Lately they nearly do.",
+        "If you see a tidy ruled page about the village's orders, no you didn't."
+      ],
+      "ch4": [
+        "I read the distributor's terms. Some of it was in very small print. I like small print. I wrote the small print once.",
+        "You'd be amazed what you can do with a budget when the produce turns up in the right week.",
+        "Whatever you decide, the children will eat your potatoes. That's not pressure. It's a fact."
+      ],
+      "ch5": [
+        "Yes, it was me. A ruled page, a pencil, a few friends. That's all a cooperative is to begin with.",
+        "I thought I'd be embarrassed when you worked it out. It turns out I'm mostly relieved.",
+        "I've started a fresh book for the cooperative. Page one: 'Everyone gets a vote.'"
+      ],
+      "ch6": [
+        "The paperwork's in order. Nobody touches the columns. That's the one rule.",
+        "Sixty lunches, a shared van, and a fridge that has finally stopped humming. I miss it a little.",
+        "Your potatoes made the soup famous. Kindly don't let it go to your head."
+      ]
+    },
+    "care_worker": {
+      "ch3": [
+        "The residents have started betting on what you'll bring next. The one who used to farm always says beans.",
+        "Flowers on Fridays, and now the occasional jar of honey. The room smells like a field. They've asked me not to open the window.",
+        "A neighbour at the market gave me a pumpkin for the day room. Someone drew a face on it. It has opinions."
+      ],
+      "ch4": [
+        "I don't know much about contracts. I know that when the vans stopped coming, so did the fresh things. That's all I know.",
+        "I asked the residents. They said: 'Does it come with a garden?' So that's the vote so far.",
+        "Whatever you choose, I'll still bring them flowers. I just might ask for sunflowers in bulk."
+      ],
+      "ch5": [
+        "We've been signing the slips in tiny print so it wouldn't look like a conspiracy. It looked exactly like a conspiracy.",
+        "The residents guessed three chapters ago. They were waiting for you to catch up.",
+        "I've written 'cooperative' on the whiteboard in the day room. They've drawn flowers around it."
+      ],
+      "ch6": [
+        "Fresh vegetables on Tuesdays, flowers on Fridays. The day room hasn't looked this alive in years.",
+        "One of them says your rows are straight now. That's the highest praise there is.",
+        "They've started a vegetable patch in the courtyard. Yours is the only advice they'll take."
+      ]
+    },
+    "delivery_driver": {
+      "ch3": [
+        "Funny, I keep noticing the village's orders all leave from one door now. It's tidier. I notice tidy.",
+        "Back when I drove the vans, half the load came back. Now every crate has a name on it. I'd forgotten that was possible.",
+        "If you ever need a hand rotating stock, just whistle. I'll pretend I was passing."
+      ],
+      "ch4": [
+        "That depot's got good bones. I walk past it on Saturdays and count the docks. Four. It could carry a lot.",
+        "Minimum volumes, set prices, exclusive supply. I've driven for people who loved those words.",
+        "I won't tell you what to do. I'll tell you the van smells of diesel and regret."
+      ],
+      "ch5": [
+        "Block capitals on the delivery notes. I thought nobody would ever spot it. Eventually someone did.",
+        "I've been writing the routes in pencil for a month. The route's different every week. It still works.",
+        "The cooperative's van is blue. I picked it. Thought it'd look good on the lane."
+      ],
+      "ch6": [
+        "Tuesday route's the best I've ever driven. Same stops, same faces, no one's in a hurry.",
+        "The depot's got a kettle now. I'll admit that was my doing.",
+        "Funny. Seven years driving for them, and now I look forward to Mondays."
+      ]
+    },
+    "neighbouring_grower": {
+      "ch3": [
+        "Rotate. Lettuce, then roots, then something that flowers. The soil keeps score and it never forgets.",
+        "My pumpkins sold! I've been telling the shed. It didn't react, but I could tell it was proud.",
+        "Across the river the frost comes early. Your side of the water's kinder. Don't tell it I said so."
+      ],
+      "ch4": [
+        "A guaranteed price is a wonderful thing until the person guaranteeing it changes their mind.",
+        "I've farmed this valley for forty years. I've seen three buyers come and go. The soil stayed.",
+        "Whatever you decide, I'll still sell you a bucket of compost. It doesn't come with strings."
+      ],
+      "ch5": [
+        "The pooled orders were partly my idea. I'd been using the same ruled paper for the pumpkins for years.",
+        "A cooperative, if you like. A kind of fence with a gate in it.",
+        "Come across the river for harvest supper. Bring something. Don't tell me what; I'll be surprised either way."
+      ],
+      "ch6": [
+        "We've got six families selling together now. I used to think I'd be the last grower in the valley.",
+        "My grandmother would've loved the mill. She'd have complained about it first, then loved it.",
+        "Come the frost, we'll do it all again. That's the best part."
+      ]
+    },
+    "market_regular": {
+      "ch3": [
+        "Six different things on one stall? Show-off. I'll take a bit of everything and complain about none of it.",
+        "I've been telling everyone about the berries. They've been telling me to stop. I haven't.",
+        "The market's busier than last season. I'd say it was my doing but you'd say it was the weather."
+      ],
+      "ch4": [
+        "I hear there's talk of a contract. If it means no market on Saturdays, I'll riot. Politely.",
+        "I come for the bread and stay for the gossip. Currently the gossip is about you. Just so you know.",
+        "A steady wage is lovely. A market full of chatter is lovelier. That's my entire opinion."
+      ],
+      "ch5": [
+        "The big market! I've brought a folding chair and a long list of things to say about your prices.",
+        "I know everyone's secret and I'm not saying a word. That's the job.",
+        "Take your time with the big decision. I'll be here, eating a very good apple."
+      ],
+      "ch6": [
+        "Best market I've ever been to, and I've been to a few. Same again next week?",
+        "I told them the jam's better than the café's. The café heard. We're not speaking until Thursday.",
+        "Exceptional ones first, always. I can tell from here."
+      ]
+    }
+  }
+}

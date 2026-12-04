@@ -1,0 +1,39 @@
+{
+  "_comment": "SB-24 bench moments. Every number of the bench scene lives here (camera, fades, thoughts, chimes, visitors, the rested buff).",
+  "camera": { "zoom": 0.8, "easeSeconds": 0.6 },
+  "hudFadeSeconds": 0.15,
+  "thoughtDelaySeconds": 2,
+  "thoughtShowSeconds": 6,
+  "thoughtsRemembered": 5,
+  "restedAfterSeconds": 10,
+  "restedCharges": 3,
+  "restedText": "You feel properly rested.",
+  "visitors": {
+    "delaySeconds": 4,
+    "chancePercent": 40,
+    "reactSeconds": 1.2,
+    "kinds": [
+      { "id": "robin", "name": "Robin", "seasons": ["Spring", "Summer", "Autumn", "Winter"], "minFarmhouse": 1, "benches": ["cottage", "garden", "village"], "text": "A small brown bird with a chest like a tiny lantern. It sits on the bench arm as if it had paid for the seat." },
+      { "id": "butterfly", "name": "Butterfly", "seasons": ["Spring", "Summer"], "minFarmhouse": 1, "benches": ["cottage", "garden"], "text": "Orange wings, no plans at all. It drifts past the bell-flowers as though they were exactly what it was after." },
+      { "id": "hedgehog", "name": "Hedgehog", "seasons": ["Autumn"], "minFarmhouse": 1, "benches": ["cottage", "garden"], "text": "A hedgehog, trundling along the path edge with the dignity of someone carrying a lot of cushions." },
+      { "id": "cat", "name": "Cat", "seasons": ["Spring", "Summer", "Autumn", "Winter"], "minFarmhouse": 3, "benches": ["cottage", "garden"], "text": "A cat that is not yours, but is quite sure you are hers. It sits beside you and purrs." }
+    ]
+  },
+  "levels": [
+    { "restPerSecond": 8, "chimes": false, "visitors": false, "rested": false },
+    { "restPerSecond": 12, "chimes": true, "visitors": true, "rested": false },
+    { "restPerSecond": 15, "chimes": true, "visitors": true, "rested": true }
+  ],
+  "chimes": {
+    "flowers": 5,
+    "tubes": 3,
+    "echoDelaySeconds": 2,
+    "echoMinNotes": 3,
+    "echoBuffer": 8,
+    "echoVolume": 0.5,
+    "duckGain": 0.5,
+    "duckSeconds": 1.5,
+    "bendSeconds": 0.3,
+    "echoStepMs": 220
+  }
+}

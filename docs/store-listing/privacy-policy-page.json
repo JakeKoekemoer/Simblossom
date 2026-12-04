@@ -1,0 +1,578 @@
+{
+  "pageKey": "privacy",
+  "title": "Privacy policy",
+  "meta": {
+    "title": "SimBlossom privacy policy",
+    "description": "SimBlossom collects nothing and sends nothing anywhere. What the game keeps on your phone, and what you can choose to share.",
+    "ogImage": null,
+    "noIndex": false,
+    "language": "en"
+  },
+  "content": {
+    "content": [
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-f39f6a74-7d95-47fc-9e69-326b92d7bfa9",
+          "eyebrow": "Privacy policy",
+          "heading": "SimBlossom privacy policy",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Last updated: 1 December 2026",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "SimBlossom is a farming game for Android made by Jacques Koekemoer (\"we\" on this page). This policy explains what the game and this website do with information about you."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The short version: the game collects nothing and sends nothing anywhere.",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-0a941e0f-30ab-4921-959c-4a5c3a85de01",
+          "eyebrow": "The game",
+          "heading": "The game collects nothing",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "SimBlossom works fully offline. The app asks for no permissions at all, not even internet access, so it cannot send anything off your phone."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "There are no accounts, no sign-in, no ads, no in-app purchases and no analytics, and the game contains no tracking or advertising code from anyone else."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "We never see your name, e-mail address, contacts, location, photos or anything else on your phone."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-a927354b-9b9e-42c7-a7a6-812d797bdda5",
+          "eyebrow": "On your phone",
+          "heading": "What stays on your phone",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Your farms and settings are saved in the game's own private storage on your phone. No other app can read them."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "The game switches off Android's automatic cloud backup, so your farms are not copied to your Google account."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Uninstalling the game deletes your farms. If you want to keep one, make a backup first (see below)."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Vibration uses your screen's built-in touch feedback, which needs no permission. You can turn it off in Settings."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-ce4b74ed-7170-437c-9c5e-553a4e3186c8",
+          "eyebrow": "Your choice",
+          "heading": "Backups and crash reports: shared only if you choose",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Back up a farm: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "the game saves that farm (its progress and the farm name you chose) as a file and opens your phone's share sheet. You decide where it goes, for example your own cloud storage or an e-mail to yourself."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Restore a backup: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "your phone's file picker opens, and the game reads only the file you pick."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Crash reports: ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "if the game crashes, it writes a report on your phone. It holds when it happened, the game version, the Android version, your phone make and model, how much memory was in use, and technical details of the error and the last few steps in the game. It holds no farm name or save data."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Nothing is sent anywhere. ",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "text",
+                            "text": "You can read, share or delete crash reports in Settings, under Game, Crash reports. If you choose to share one with us, we use it only to fix the problem."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Whatever you share goes through the app you pick, which handles it under its own privacy policy."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-bf95e33b-a94f-471d-aa29-f5fc1cdec537",
+          "eyebrow": "Google Play",
+          "heading": "Downloading from Google Play",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You get SimBlossom from Google Play. Google may collect information about your download and your device under "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Google's Privacy Policy",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://policies.google.com/privacy"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Like every developer, we can see combined statistics in the Google Play Console, such as the number of installs and ratings and, if you allowed your phone to share usage and diagnostics with Google, anonymous crash reports from Android. They do not tell us who you are. We use them only to make the game better."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-0da6ab8d-1247-47d8-805d-370655dfd896",
+          "eyebrow": "This website",
+          "heading": "This website",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "This website uses no cookies for tracking, analytics or advertising."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Its fonts come from Google Fonts, so your browser asks Google for them and Google sees your IP address when it does."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "The servers that host the site may keep short technical logs, such as your IP address and the page you asked for, to keep it running and secure."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "When you send a message through the "
+                  },
+                  {
+                    "type": "text",
+                    "text": "contact form on koekemoer.co",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://koekemoer.co/#contact"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ", we receive what you type in, such as your name, e-mail address and message. We use it only to answer you. It is stored on our server, never sold, never shared and never used for marketing. We keep a message only as long as we need it to deal with your question, and delete it sooner if you ask. The form is protected by Google reCAPTCHA, which sends Google information about your browser and how you use the page to check that you are not a bot; "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Google's Privacy Policy",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://policies.google.com/privacy"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " and "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Terms of Service",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://policies.google.com/terms"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " apply."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-5a104fda-8c26-4e48-9a42-4b35ce31b36b",
+          "eyebrow": "Children",
+          "heading": "Children",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "SimBlossom is suitable for all ages. Because the game collects no personal information, it collects none from children either. The contact form is meant for grown-ups: if a child has sent us a message, let us know and we will delete it."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-4dd87385-ef19-45ec-955e-9948422cc93a",
+          "eyebrow": "Your rights",
+          "heading": "Your rights and how to reach us",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The only personal information we could hold about you is a message you sent us, or a backup or crash report you chose to share with us. You can ask to see it, correct it or have it deleted, and you can complain to the data protection authority where you live."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "To ask a question about this policy or about your information, use the "
+                  },
+                  {
+                    "type": "text",
+                    "text": "contact form on koekemoer.co",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://koekemoer.co/#contact"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "SectionIntro",
+        "props": {
+          "id": "SectionIntro-b54b777a-11a3-4e95-86f3-33f631c0d730",
+          "eyebrow": "Changes",
+          "heading": "Changes to this policy",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If this policy changes, we will update this page and the date at the top. SimBlossom will never start collecting personal information without saying so here first."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "editor": "puck",
+    "root": {
+      "props": {}
+    },
+    "schemaVersion": 1
+  }
+}

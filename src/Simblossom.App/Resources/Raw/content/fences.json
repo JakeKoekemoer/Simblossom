@@ -1,0 +1,10 @@
+{
+  "_comment": "Appendix B6. Price of an upgrade = plots in the field x costPerPlot. Bonuses stack upward.",
+  "fences": [
+    { "level": 1, "name": "Wild hedgerow",  "bonus": "No bonus yet.",                           "costPerPlot": 0 },
+    { "level": 2, "name": "Rail fence",     "bonus": "Keeps rabbits out: no nibbling.",         "costPerPlot": 15 },
+    { "level": 3, "name": "Picket fence",   "bonus": "Soil holds water an extra day.",          "costPerPlot": 30 },
+    { "level": 4, "name": "Dry-stone wall", "bonus": "Sheltered: crops grow a day faster.",     "costPerPlot": 50 },
+    { "level": 5, "name": "Walled garden",  "bonus": "+1 yield and better quality.",            "costPerPlot": 80 }
+  ]
+}

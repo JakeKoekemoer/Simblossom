@@ -1,0 +1,87 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "charm sheet: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "charm sheet: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "card: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "card: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond card: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond card: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sitting: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sitting: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overview: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overview: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "left-handed: no tappable control is mostly covered by another",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "left-handed: no tappable control is small or partly covered",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

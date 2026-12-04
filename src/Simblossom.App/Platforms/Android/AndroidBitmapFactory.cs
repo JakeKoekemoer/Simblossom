@@ -1,0 +1,27 @@
+using System.Numerics;
+using Microsoft.Maui.Graphics.Platform;
+using Simblossom.Rendering.Cache;
+using Simblossom.Rendering.Svg;
+
+namespace Simblossom.App;
+
+/// <summary>
+/// Fills the bitmap cache on Android: draws a draw list into an off-screen bitmap with MAUI Graphics'
+/// own export context, so no extra graphics package is needed (SPEC §6.5 finding 4).
+/// </summary>
+public sealed class AndroidBitmapFactory : IBitmapFactory
+{
+    public Microsoft.Maui.Graphics.IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight)
+    {
+        // disposeBitmap: false — the bitmap outlives the context; the cache disposes the image when it evicts it.
+        using var context = new PlatformBitmapExportContext(pixelWidth, pixelHeight, 1f, 72, false, true);
+
+        float sx = pixelWidth / source.Width, sy = pixelHeight / source.Height;
+        var transform = Matrix3x2.CreateTranslation(-source.X, -source.Y) * Matrix3x2.CreateScale(sx, sy);
+
+        var canvas = context.Canvas;
+        canvas.Antialias = true;
+        SvgPainter.Draw(canvas, list, transform, source); // shapes outside the region are skipped
+        return context.Image;
+    }
+}

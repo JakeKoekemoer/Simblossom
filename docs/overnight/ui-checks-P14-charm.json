@@ -1,0 +1,97 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: the rubbish pile is a tap target",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: tapping it opens its card with a Clear button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: the card names it and the stamina cost",
+        "status":  "pass",
+        "detail":  "Rubbish pile · Clear it (2 stamina)"
+    },
+    {
+        "check":  "clutter: clearing it removes it from the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: clearing it costs stamina",
+        "status":  "pass",
+        "detail":  "Stamina 100 / 100 -\u003e Stamina 98 / 100"
+    },
+    {
+        "check":  "decor: an empty decor spot is a tap target",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "decor: tapping an empty spot offers what you own",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "decor: placing it closes the sheet",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "decor: tapping it shows the card with Move and Put away",
+        "status":  "pass",
+        "detail":  "Bird bath · +8 charm"
+    },
+    {
+        "check":  "decor: Put away takes it back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "prices: the Sell tab says prices are down and why",
+        "status":  "pass",
+        "detail":  "The store pays the wholesale price. The market pays more on weekends. Prices −19% · your farm looks Neglected. Tidy up to earn more."
+    },
+    {
+        "check":  "pill: the charm pill is on the HUD",
+        "status":  "pass",
+        "detail":  "Neglected −19%"
+    },
+    {
+        "check":  "sheet: tapping the pill opens the Charm sheet",
+        "status":  "pass",
+        "detail":  "Your farm looks Neglected · prices −19%"
+    },
+    {
+        "check":  "sheet: it lists the seven breakdown rows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sheet: it says how far the next label is",
+        "status":  "pass",
+        "detail":  "35 more to Untidy"
+    },
+    {
+        "check":  "overview: the legend names the dots in words",
+        "status":  "pass",
+        "detail":  "Dark dot: clutter · pale dot: empty decor spot"
+    },
+    {
+        "check":  "pill: at score 0 it says Plain",
+        "status":  "pass",
+        "detail":  "Plain"
+    },
+    {
+        "check":  "pill: at score 70 it says Lovely with a plus percent",
+        "status":  "pass",
+        "detail":  "Lovely +14%"
+    }
+]

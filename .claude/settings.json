@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "defaultMode": "auto",
+    "allow": [
+      "Bash(dotnet *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git show *)",
+      "Bash(git branch --show-current)",
+      "Bash(git rev-parse *)",
+      "Bash(adb *)",
+      "Bash(emulator *)",
+      "Bash(powershell *)",
+      "Bash(pwsh *)",
+      "PowerShell(dotnet *)",
+      "PowerShell(git status*)",
+      "PowerShell(git diff*)",
+      "PowerShell(git log*)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "PowerShell(adb *)",
+      "PowerShell(./scripts/*)",
+      "PowerShell(.\\scripts\\*)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git pull*)",
+      "Bash(git fetch*)",
+      "Bash(git rebase*)",
+      "Bash(git reset --hard*)",
+      "Bash(git checkout live*)",
+      "Bash(git switch live*)",
+      "Bash(git merge*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch -d*)",
+      "Bash(git remote*)",
+      "Bash(git commit --amend*)",
+      "PowerShell(git push*)",
+      "PowerShell(git pull*)",
+      "PowerShell(git rebase*)",
+      "PowerShell(git reset --hard*)",
+      "PowerShell(git checkout live*)",
+      "PowerShell(git switch live*)",
+      "PowerShell(git merge*)",
+      "PowerShell(git remote*)",
+      "PowerShell(git commit --amend*)"
+    ]
+  }
+}

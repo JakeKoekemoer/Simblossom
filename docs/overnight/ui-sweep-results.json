@@ -1,0 +1,1838 @@
+[
+    {
+        "row":  "2",
+        "id":  "title.slot2.new",
+        "screen":  "Title",
+        "control":  "New farm",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-2-title.slot2.new.png"
+    },
+    {
+        "row":  "3",
+        "id":  "title.settings",
+        "screen":  "Title",
+        "control":  "Settings",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-3-title.settings.png"
+    },
+    {
+        "row":  "4",
+        "id":  "settings.music",
+        "screen":  "Title",
+        "control":  "Settings panel: switches",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-4-settings.music.png"
+    },
+    {
+        "row":  "5",
+        "id":  "quicksettings.done",
+        "screen":  "Title",
+        "control":  "Settings panel: Done",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-5-quicksettings.done.png"
+    },
+    {
+        "row":  "6",
+        "id":  "newfarm.back",
+        "screen":  "New farm",
+        "control":  "Back (step 1)",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-6-newfarm.back.png"
+    },
+    {
+        "row":  "7",
+        "id":  "newfarm.farmer.man",
+        "screen":  "New farm",
+        "control":  "Step 1 Woman / Man / Non-binary",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-7-newfarm.farmer.man.png"
+    },
+    {
+        "row":  "7a",
+        "id":  "newfarm.category.next",
+        "screen":  "New farm",
+        "control":  "Step 1 Previous / Next category",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-7a-newfarm.category.next.png"
+    },
+    {
+        "row":  "8",
+        "id":  "newfarm.surprise",
+        "screen":  "New farm",
+        "control":  "Step 1 Surprise me",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-8-newfarm.surprise.png"
+    },
+    {
+        "row":  "9",
+        "id":  "newfarm.tab.hair",
+        "screen":  "New farm",
+        "control":  "Step 1 Tabs",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-9-newfarm.tab.hair.png"
+    },
+    {
+        "row":  "10",
+        "id":  "newfarm.tile.skin.2",
+        "screen":  "New farm",
+        "control":  "Step 1 Option tiles",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-10-newfarm.tile.skin.2.png"
+    },
+    {
+        "row":  "11",
+        "id":  "newfarm.haircolour.1",
+        "screen":  "New farm",
+        "control":  "Step 1 Hair colour swatches",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-11-newfarm.haircolour.1.png"
+    },
+    {
+        "row":  "12",
+        "id":  "newfarm.next",
+        "screen":  "New farm",
+        "control":  "Finish: Name your farm",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-12-newfarm.next.png"
+    },
+    {
+        "row":  "13",
+        "id":  "newfarm.farmname",
+        "screen":  "New farm",
+        "control":  "Step 2 Your name / Farm name fields",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-13-newfarm.farmname.png"
+    },
+    {
+        "row":  "14",
+        "id":  "newfarm.suggest",
+        "screen":  "New farm",
+        "control":  "Step 2 Suggest",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-14-newfarm.suggest.png"
+    },
+    {
+        "row":  "15",
+        "id":  "newfarm.pace.classic",
+        "screen":  "New farm",
+        "control":  "Step 2 Relaxed / Classic",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-15-newfarm.pace.classic.png"
+    },
+    {
+        "row":  "16",
+        "id":  "newfarm.changelook2",
+        "screen":  "New farm",
+        "control":  "Step 2 Change look",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-16-newfarm.changelook2.png"
+    },
+    {
+        "row":  "18",
+        "id":  "farm.canvas",
+        "screen":  "Farm",
+        "control":  "Drag anywhere on the farm",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P5-farm.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "19",
+        "id":  "farm.hud.zoomin",
+        "screen":  "Farm",
+        "control":  "+ / -",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-19-farm.hud.zoomin.png"
+    },
+    {
+        "row":  "20",
+        "id":  "farm.hud.overview",
+        "screen":  "Farm",
+        "control":  "Overview button",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-20-farm.hud.overview.png"
+    },
+    {
+        "row":  "21",
+        "id":  "farm.hud.date",
+        "screen":  "Farm",
+        "control":  "Date and weather pill",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-21-farm.hud.date.png"
+    },
+    {
+        "row":  "22",
+        "id":  "farm.hud.task",
+        "screen":  "Farm",
+        "control":  "Task chip",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-22-farm.hud.task.png"
+    },
+    {
+        "row":  "23",
+        "id":  "farm.hud.coins",
+        "screen":  "Farm",
+        "control":  "Coins",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-23-farm.hud.coins.png"
+    },
+    {
+        "row":  "24",
+        "id":  "farm.hud.map",
+        "screen":  "Farm",
+        "control":  "Map",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-24-farm.hud.map.png"
+    },
+    {
+        "row":  "25",
+        "id":  "farm.hud.satchel",
+        "screen":  "Farm",
+        "control":  "Satchel",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-25-farm.hud.satchel.png"
+    },
+    {
+        "row":  "26",
+        "id":  "farm.hud.menu",
+        "screen":  "Farm",
+        "control":  "Menu",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-26-farm.hud.menu.png"
+    },
+    {
+        "row":  "27",
+        "id":  "farm.canvas",
+        "screen":  "Farm",
+        "control":  "Any crop plot",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "28",
+        "id":  "farm.dock.hoe",
+        "screen":  "Farm",
+        "control":  "Tool dock",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-28-farm.dock.hoe.png"
+    },
+    {
+        "row":  "29",
+        "id":  "farm.dock.seedchip",
+        "screen":  "Farm",
+        "control":  "Seed chip",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P5-farm.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "30",
+        "id":  "farm.action",
+        "screen":  "Farm",
+        "control":  "Green action button",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P5-farm.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "31",
+        "id":  "plotdetails.clear",
+        "screen":  "Farm",
+        "control":  "Dig up / Clear with the hoe on a crop",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "32",
+        "id":  "farm.tag.sign.field",
+        "screen":  "Farm",
+        "control":  "Field signs",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P5-farm.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "33",
+        "id":  "farm.sheet",
+        "screen":  "Farm",
+        "control":  "Field upgrades",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "34",
+        "id":  "farm.tag.lot.road",
+        "screen":  "Farm",
+        "control":  "Build here lots",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-34-farm.tag.lot.road.png"
+    },
+    {
+        "row":  "35",
+        "id":  "build.panel",
+        "screen":  "Farm",
+        "control":  "Build menu option",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "36",
+        "id":  "build.panel",
+        "screen":  "Farm",
+        "control":  "Build menu Build for N",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "37",
+        "id":  "farm.card",
+        "screen":  "Farm",
+        "control":  "Something you built",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "38",
+        "id":  "farm.tag.lot.east",
+        "screen":  "Farm",
+        "control":  "For sale signs",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P5-farm.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "39",
+        "id":  "farm.card",
+        "screen":  "Farm",
+        "control":  "Cottage / Tool shed / Greenhouse / Coop sparkles",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "40",
+        "id":  "farm.moon",
+        "screen":  "Farm",
+        "control":  "Moon button",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-40-farm.moon.png"
+    },
+    {
+        "row":  "41",
+        "id":  "plotdetails.close",
+        "screen":  "Plot details",
+        "control":  "Close / tap the farm",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "42",
+        "id":  "plotdetails.harvest",
+        "screen":  "Plot details",
+        "control":  "Harvest",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "43",
+        "id":  "plotdetails.water",
+        "screen":  "Plot details",
+        "control":  "Water",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "44",
+        "id":  "plotdetails.compost",
+        "screen":  "Plot details",
+        "control":  "Compost x3",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "45",
+        "id":  "satchel.close",
+        "screen":  "Satchel",
+        "control":  "Close / tap the farm",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-45-satchel.close.png"
+    },
+    {
+        "row":  "46",
+        "id":  "satchel.tab.seeds",
+        "screen":  "Satchel",
+        "control":  "Produce / Seeds / Tools tabs",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-46-satchel.tab.seeds.png"
+    },
+    {
+        "row":  "47",
+        "id":  "satchel.selected",
+        "screen":  "Satchel",
+        "control":  "Any item",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "48",
+        "id":  "satchel.store",
+        "screen":  "Satchel",
+        "control":  "Store (Produce)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "49",
+        "id":  "satchel.tomarket",
+        "screen":  "Satchel",
+        "control":  "To market (Produce)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "50",
+        "id":  "satchel.plant",
+        "screen":  "Satchel",
+        "control":  "Plant on farm (Seeds)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "51",
+        "id":  "satchel.upgrade",
+        "screen":  "Satchel",
+        "control":  "Upgrade at workshop (Tools)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "52",
+        "id":  "storage.close",
+        "screen":  "Tool shed storage",
+        "control":  "Close / tap outside",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-52-storage.close.png"
+    },
+    {
+        "row":  "53",
+        "id":  "storage.shed.count",
+        "screen":  "Tool shed storage",
+        "control":  "Any item (either side)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "54",
+        "id":  "storage.storeall",
+        "screen":  "Tool shed storage",
+        "control":  "Store all produce",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-54-storage.storeall.png"
+    },
+    {
+        "row":  "55",
+        "id":  "storage.upgrade",
+        "screen":  "Tool shed storage",
+        "control":  "Upgrade shed",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-55-storage.upgrade.png"
+    },
+    {
+        "row":  "56",
+        "id":  "wardrobe.close",
+        "screen":  "Wardrobe",
+        "control":  "Close / Done",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-56-wardrobe.close.png"
+    },
+    {
+        "row":  "57",
+        "id":  "wardrobe.farmer.man",
+        "screen":  "Wardrobe",
+        "control":  "Woman / Man / Non-binary",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-57-wardrobe.farmer.man.png"
+    },
+    {
+        "row":  "58",
+        "id":  "wardrobe.surprise",
+        "screen":  "Wardrobe",
+        "control":  "Surprise me",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-58-wardrobe.surprise.png"
+    },
+    {
+        "row":  "59",
+        "id":  "wardrobe.tab.hair",
+        "screen":  "Wardrobe",
+        "control":  "Tabs",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-59-wardrobe.tab.hair.png"
+    },
+    {
+        "row":  "60",
+        "id":  "wardrobe.tile.skin.2",
+        "screen":  "Wardrobe",
+        "control":  "Option tiles",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-60-wardrobe.tile.skin.2.png"
+    },
+    {
+        "row":  "61",
+        "id":  "wardrobe.haircolour.1",
+        "screen":  "Wardrobe",
+        "control":  "Hair colour swatches",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-61-wardrobe.haircolour.1.png"
+    },
+    {
+        "row":  "62",
+        "id":  "wardrobe.undo",
+        "screen":  "Wardrobe",
+        "control":  "Undo changes",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-62-wardrobe.undo.png"
+    },
+    {
+        "row":  "62a",
+        "id":  "wardrobe.category.next",
+        "screen":  "Wardrobe",
+        "control":  "Previous / Next category",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-62a-wardrobe.category.next.png"
+    },
+    {
+        "row":  "63",
+        "id":  "endofday.sleep",
+        "screen":  "End of day",
+        "control":  "Sleep until",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-63-endofday.sleep.png"
+    },
+    {
+        "row":  "64",
+        "id":  "endofday.keepworking",
+        "screen":  "End of day",
+        "control":  "Keep working / tap outside",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-64-endofday.keepworking.png"
+    },
+    {
+        "row":  "65",
+        "id":  "morning.row0.go",
+        "screen":  "Morning summary",
+        "control":  "View plot",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P6-shell.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "66",
+        "id":  "morning.row0.go",
+        "screen":  "Morning summary",
+        "control":  "Read it",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "67",
+        "id":  "morning.row0.go",
+        "screen":  "Morning summary",
+        "control":  "Go to cafe",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "68",
+        "id":  "morning.start",
+        "screen":  "Morning summary",
+        "control":  "Start the day",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-68-morning.start.png"
+    },
+    {
+        "row":  "69",
+        "id":  "calendar.close",
+        "screen":  "Calendar",
+        "control":  "Close",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-69-calendar.close.png"
+    },
+    {
+        "row":  "70",
+        "id":  "calendar.day3",
+        "screen":  "Calendar",
+        "control":  "Any day",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-70-calendar.day3.png"
+    },
+    {
+        "row":  "71",
+        "id":  "calendar.action",
+        "screen":  "Calendar",
+        "control":  "Day action button",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-71-calendar.action.png"
+    },
+    {
+        "row":  "72",
+        "id":  "map.close",
+        "screen":  "Village map",
+        "control":  "Close",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-72-map.close.png"
+    },
+    {
+        "row":  "73",
+        "id":  "map.building.store",
+        "screen":  "Village map",
+        "control":  "Any building or name tag",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-73-map.building.store.png"
+    },
+    {
+        "row":  "74",
+        "id":  "map.card.go",
+        "screen":  "Village map",
+        "control":  "Go home (Your farm)",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-74-map.card.go.png"
+    },
+    {
+        "row":  "75",
+        "id":  "map.card.go",
+        "screen":  "Village map",
+        "control":  "Go to workshop",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-75-map.card.go.png"
+    },
+    {
+        "row":  "76",
+        "id":  "map.card.go",
+        "screen":  "Village map",
+        "control":  "Help restore it (Cafe)",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-76-map.card.go.png"
+    },
+    {
+        "row":  "77",
+        "id":  "map.card.go",
+        "screen":  "Village map",
+        "control":  "Go to the store",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-77-map.card.go.png"
+    },
+    {
+        "row":  "78",
+        "id":  "map.card.go",
+        "screen":  "Village map",
+        "control":  "Go to market",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-78-map.card.go.png"
+    },
+    {
+        "row":  "79",
+        "id":  "map.building.mill",
+        "screen":  "Village map",
+        "control":  "Bus stop / Mill / Co-op depot",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-79-map.building.mill.png"
+    },
+    {
+        "row":  "80",
+        "id":  "map.card.close",
+        "screen":  "Village map",
+        "control":  "Close on the card",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-80-map.card.close.png"
+    },
+    {
+        "row":  "81",
+        "id":  "store.close",
+        "screen":  "General store",
+        "control":  "Close (top right)",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-81-store.close.png"
+    },
+    {
+        "row":  "82",
+        "id":  "store.title",
+        "screen":  "General store",
+        "control":  "Order slip card",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "83",
+        "id":  "store.title",
+        "screen":  "General store",
+        "control":  "Who keeps sending these?",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "84",
+        "id":  "store.sell",
+        "screen":  "General store",
+        "control":  "Sell 2 lettuce",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "85",
+        "id":  "store.seeds",
+        "screen":  "General store",
+        "control":  "Buy seeds and supplies",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-85-store.seeds.png"
+    },
+    {
+        "row":  "86",
+        "id":  "store.leave",
+        "screen":  "General store",
+        "control":  "Just browsing leave",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-86-store.leave.png"
+    },
+    {
+        "row":  "87",
+        "id":  "counter.back",
+        "screen":  "Store counter",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-87-counter.back.png"
+    },
+    {
+        "row":  "88",
+        "id":  "counter.tab.sell",
+        "screen":  "Store counter",
+        "control":  "Buy / Sell tabs",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-88-counter.tab.sell.png"
+    },
+    {
+        "row":  "89",
+        "id":  "counter.item.seed.turnip",
+        "screen":  "Store counter",
+        "control":  "Any shelf item",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-89-counter.item.seed.turnip.png"
+    },
+    {
+        "row":  "90",
+        "id":  "counter.basket",
+        "screen":  "Store counter",
+        "control":  "minus in the basket",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "91",
+        "id":  "counter.buy",
+        "screen":  "Store counter",
+        "control":  "Buy for N",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "92",
+        "id":  "counter.sellall",
+        "screen":  "Store counter",
+        "control":  "Sell all",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "93",
+        "id":  "stall.back",
+        "screen":  "Market stall",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-93-stall.back.png"
+    },
+    {
+        "row":  "94",
+        "id":  "stall.space0",
+        "screen":  "Market stall",
+        "control":  "A filled space",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "95",
+        "id":  "stall.space0",
+        "screen":  "Market stall",
+        "control":  "An empty space",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-95-stall.space0.png"
+    },
+    {
+        "row":  "96",
+        "id":  "stall.price.high",
+        "screen":  "Market stall",
+        "control":  "Low / Fair / High",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-96-stall.price.high.png"
+    },
+    {
+        "row":  "97",
+        "id":  "stall.upgrades",
+        "screen":  "Market stall",
+        "control":  "Upgrades",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-97-stall.upgrades.png"
+    },
+    {
+        "row":  "98",
+        "id":  "stall.open",
+        "screen":  "Market stall",
+        "control":  "Open the stall (an empty stall on a market day refuses; a stocked stall is covered by P7)",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-98-stall.open.png"
+    },
+    {
+        "row":  "99",
+        "id":  "results.chat",
+        "screen":  "Market day results",
+        "control":  "Chat with the regular",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "100",
+        "id":  "results.storage",
+        "screen":  "Market day results",
+        "control":  "Open storage",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "101",
+        "id":  "results.home",
+        "screen":  "Market day results",
+        "control":  "Head home",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "102",
+        "id":  "results.upgrades",
+        "screen":  "Market day results",
+        "control":  "Stall upgrades",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P7-village.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "103",
+        "id":  "deliver.back",
+        "screen":  "Deliver order slip",
+        "control":  "Back",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "104",
+        "id":  "deliver.pack",
+        "screen":  "Deliver order slip",
+        "control":  "Pack crate",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "105",
+        "id":  "deliver.go",
+        "screen":  "Deliver order slip",
+        "control":  "Set off with the cart",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "106",
+        "id":  "deliver.back",
+        "screen":  "Deliver order slip",
+        "control":  "Back to the farm (after)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "107",
+        "id":  "deliver.back",
+        "screen":  "Deliver order slip",
+        "control":  "Read in journal (after)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "108",
+        "id":  "workshop.back",
+        "screen":  "Workshop",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-108-workshop.back.png"
+    },
+    {
+        "row":  "109",
+        "id":  "workshop.tab.mill",
+        "screen":  "Workshop",
+        "control":  "Tools / Farm items / Mill tabs",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-109-workshop.tab.mill.png"
+    },
+    {
+        "row":  "110",
+        "id":  "workshop.recipe.can2",
+        "screen":  "Workshop",
+        "control":  "A recipe",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-110-workshop.recipe.can2.png"
+    },
+    {
+        "row":  "111",
+        "id":  "workshop.make.can2",
+        "screen":  "Workshop",
+        "control":  "Craft",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-111-workshop.make.can2.png"
+    },
+    {
+        "row":  "112",
+        "id":  "workshop.tab.mill",
+        "screen":  "Workshop",
+        "control":  "See the mill five levels",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "113",
+        "id":  "cafe.back",
+        "screen":  "Cafe restoration",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-113-cafe.back.png"
+    },
+    {
+        "row":  "114",
+        "id":  "cafe.give.coins",
+        "screen":  "Cafe restoration",
+        "control":  "Give N",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-114-cafe.give.coins.png"
+    },
+    {
+        "row":  "115",
+        "id":  "cafe.reopen",
+        "screen":  "Cafe restoration",
+        "control":  "Reopen the cafe",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-115-cafe.reopen.png"
+    },
+    {
+        "row":  "116",
+        "id":  "cafe.back",
+        "screen":  "Cafe restoration",
+        "control":  "Back to the map (after)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "117",
+        "id":  "cafe.back",
+        "screen":  "Cafe restoration",
+        "control":  "Cafe upgrades (after)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "118",
+        "id":  "upgrades.back",
+        "screen":  "Buildings and upgrades",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-118-upgrades.back.png"
+    },
+    {
+        "row":  "119",
+        "id":  "upgrades.building.shed",
+        "screen":  "Buildings and upgrades",
+        "control":  "Building buttons",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-119-upgrades.building.shed.png"
+    },
+    {
+        "row":  "120",
+        "id":  "upgrades.level.3",
+        "screen":  "Buildings and upgrades",
+        "control":  "Level thumbnails",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-120-upgrades.level.3.png"
+    },
+    {
+        "row":  "121",
+        "id":  "upgrades.book",
+        "screen":  "Buildings and upgrades",
+        "control":  "Ask the carpenter / Help fund this upgrade",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-121-upgrades.book.png"
+    },
+    {
+        "row":  "122",
+        "id":  "upgrades.building.cafe",
+        "screen":  "Buildings and upgrades",
+        "control":  "Restore it at the cafe",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P8-build.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "123",
+        "id":  "upgrades.building.mill",
+        "screen":  "Buildings and upgrades",
+        "control":  "Greyed buttons",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-123-upgrades.building.mill.png"
+    },
+    {
+        "row":  "124",
+        "id":  "journal.close",
+        "screen":  "Journal",
+        "control":  "Close",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-124-journal.close.png"
+    },
+    {
+        "row":  "125",
+        "id":  "journal.tab.order_slips",
+        "screen":  "Journal",
+        "control":  "Story / Order slips / Neighbours tabs",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-125-journal.tab.order_slips.png"
+    },
+    {
+        "row":  "126",
+        "id":  "journal.chapter.1",
+        "screen":  "Journal",
+        "control":  "Chapter buttons",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-126-journal.chapter.1.png"
+    },
+    {
+        "row":  "127",
+        "id":  "journal.go.c3a",
+        "screen":  "Journal",
+        "control":  "Go / Deliver / Set up",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "128",
+        "id":  "journal.slip",
+        "screen":  "Journal",
+        "control":  "An order slip",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "129",
+        "id":  "journal.deliver",
+        "screen":  "Journal",
+        "control":  "Plan the delivery (slip 14)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "130",
+        "id":  "journal.go.c3a",
+        "screen":  "Journal",
+        "control":  "Grow it on the farm (slip 15)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "131",
+        "id":  "journal.neighbour",
+        "screen":  "Journal",
+        "control":  "A neighbour",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "132",
+        "id":  "journal.map",
+        "screen":  "Journal",
+        "control":  "Show on map",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "133",
+        "id":  "menu.resume",
+        "screen":  "Menu",
+        "control":  "Close / tap outside / Resume",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-133-menu.resume.png"
+    },
+    {
+        "row":  "134",
+        "id":  "menu.journal",
+        "screen":  "Menu",
+        "control":  "Journal",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-134-menu.journal.png"
+    },
+    {
+        "row":  "135",
+        "id":  "menu.calendar",
+        "screen":  "Menu",
+        "control":  "Calendar",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-135-menu.calendar.png"
+    },
+    {
+        "row":  "136",
+        "id":  "menu.buildings",
+        "screen":  "Menu",
+        "control":  "Buildings",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-136-menu.buildings.png"
+    },
+    {
+        "row":  "137",
+        "id":  "menu.wardrobe",
+        "screen":  "Menu",
+        "control":  "Wardrobe",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-137-menu.wardrobe.png"
+    },
+    {
+        "row":  "138",
+        "id":  "menu.storage",
+        "screen":  "Menu",
+        "control":  "Storage",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-138-menu.storage.png"
+    },
+    {
+        "row":  "139",
+        "id":  "menu.settings",
+        "screen":  "Menu",
+        "control":  "Settings",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-139-menu.settings.png"
+    },
+    {
+        "row":  "141",
+        "id":  "settings.back",
+        "screen":  "Settings",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-141-settings.back.png"
+    },
+    {
+        "row":  "142",
+        "id":  "settings.largetext",
+        "screen":  "Settings",
+        "control":  "Switches",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-142-settings.largetext.png"
+    },
+    {
+        "row":  "143",
+        "id":  "settings.language",
+        "screen":  "Settings",
+        "control":  "Language Change",
+        "status":  "hidden",
+        "detail":  "English only (OWN C14, Appendix A row 22): the Language row is hidden by design.",
+        "screenshot":  ""
+    },
+    {
+        "row":  "144",
+        "id":  "settings.pace",
+        "screen":  "Settings",
+        "control":  "Pace Switch",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-144-settings.pace.png"
+    },
+    {
+        "row":  "145",
+        "id":  "settings.backup",
+        "screen":  "Settings",
+        "control":  "Back up / Choose",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-145-settings.backup.png"
+    },
+    {
+        "row":  "146",
+        "id":  "settings.credits",
+        "screen":  "Settings",
+        "control":  "Credits View",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-146-settings.credits.png"
+    },
+    {
+        "row":  "D2.1",
+        "id":  "settings.musicvolume",
+        "screen":  "Settings (D2)",
+        "control":  "Music volume slider",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D2.1-settings.musicvolume.png"
+    },
+    {
+        "row":  "D2.2",
+        "id":  "settings.soundvolume",
+        "screen":  "Settings (D2)",
+        "control":  "Sound effects volume slider",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D2.2-settings.soundvolume.png"
+    },
+    {
+        "row":  "D3.1",
+        "id":  "intro.next",
+        "screen":  "Intro storybook",
+        "control":  "Next page",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.1-intro.next.png"
+    },
+    {
+        "row":  "D3.2",
+        "id":  "intro.skip",
+        "screen":  "Intro storybook",
+        "control":  "Skip",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P9-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.3",
+        "id":  "talk.chat",
+        "screen":  "Resident chat",
+        "control":  "Chat",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.3-talk.chat.png"
+    },
+    {
+        "row":  "D3.4",
+        "id":  "talk.gift",
+        "screen":  "Resident chat",
+        "control":  "Give a gift",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.4-talk.gift.png"
+    },
+    {
+        "row":  "D3.5",
+        "id":  "contract.keep",
+        "screen":  "Contract offer",
+        "control":  "Keep the farm as it is",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P10-late-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.6",
+        "id":  "finale.coop",
+        "screen":  "Finale choice",
+        "control":  "Choose the coop",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P10-late-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.7",
+        "id":  "ending.credits",
+        "screen":  "Ending",
+        "control":  "Continue to credits",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P10-late-story.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.8",
+        "id":  "credits.back",
+        "screen":  "Credits",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.8-credits.back.png"
+    },
+    {
+        "row":  "D3.9",
+        "id":  "title.guide",
+        "screen":  "Title (tutorial)",
+        "control":  "How to play",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.9-title.guide.png"
+    },
+    {
+        "row":  "D3.10",
+        "id":  "menu.guide",
+        "screen":  "Menu (tutorial)",
+        "control":  "How to play",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.10-menu.guide.png"
+    },
+    {
+        "row":  "D3.11",
+        "id":  "guide.topic.farm-stamina",
+        "screen":  "How to play",
+        "control":  "A topic",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.11-guide.topic.farm-stamina.png"
+    },
+    {
+        "row":  "D3.12",
+        "id":  "guide.tips",
+        "screen":  "How to play",
+        "control":  "Tips while you play switch",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.12-guide.tips.png"
+    },
+    {
+        "row":  "D3.13",
+        "id":  "guide.back",
+        "screen":  "How to play",
+        "control":  "Back",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.13-guide.back.png"
+    },
+    {
+        "row":  "D3.14",
+        "id":  "settings.tips",
+        "screen":  "Settings (tutorial)",
+        "control":  "Tips switch",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.14-settings.tips.png"
+    },
+    {
+        "row":  "D3.15",
+        "id":  "settings.guide",
+        "screen":  "Settings (tutorial)",
+        "control":  "How to play Read",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.15-settings.guide.png"
+    },
+    {
+        "row":  "D3.16",
+        "id":  "tip.gotit",
+        "screen":  "Tip card",
+        "control":  "Got it",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P13-tutorial.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.17",
+        "id":  "tip.off",
+        "screen":  "Tip card",
+        "control":  "Turn tips off",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P13-tutorial.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.18",
+        "id":  "tip.guide",
+        "screen":  "Tip card",
+        "control":  "How to play link",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P13-tutorial.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.19",
+        "id":  "guide.replay",
+        "screen":  "How to play",
+        "control":  "Replay the practice farm and walkthrough",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.19-guide.replay.png"
+    },
+    {
+        "row":  "D3.20",
+        "id":  "tutorial.next",
+        "screen":  "Walkthrough",
+        "control":  "Next (information steps)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-walkthrough.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.21",
+        "id":  "tutorial.skip",
+        "screen":  "Walkthrough",
+        "control":  "Skip tutorial",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-walkthrough.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.22",
+        "id":  "tutorial.card",
+        "screen":  "Walkthrough",
+        "control":  "Drag to look around, + and minus zoom, tap the cottage, clear, plant, water, the moon",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-walkthrough.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.23",
+        "id":  "settings.voices",
+        "screen":  "Settings (voices)",
+        "control":  "Character voices switch",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.23-settings.voices.png"
+    },
+    {
+        "row":  "D3.24",
+        "id":  "settings.voicevolume",
+        "screen":  "Settings (voices)",
+        "control":  "Voices volume slider",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.24-settings.voicevolume.png"
+    },
+    {
+        "row":  "1",
+        "id":  "title.slot1.continue",
+        "screen":  "Title",
+        "control":  "Continue card",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-1-title.slot1.continue.png"
+    },
+    {
+        "row":  "140",
+        "id":  "menu.savequit",
+        "screen":  "Menu",
+        "control":  "Save and quit",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-140-menu.savequit.png"
+    },
+    {
+        "row":  "17",
+        "id":  "newfarm.begin",
+        "screen":  "New farm",
+        "control":  "Step 2 Begin (the practice farm opens first)",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-17-newfarm.begin.png"
+    },
+    {
+        "row":  "D3.52",
+        "id":  "farm.bench.getup",
+        "screen":  "Farm",
+        "control":  "Get up",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.52-farm.bench.getup.png"
+    },
+    {
+        "row":  "D3.53",
+        "id":  "farm.bench.flower.0",
+        "screen":  "Farm",
+        "control":  "Bell-flower 1",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.53-farm.bench.flower.0.png"
+    },
+    {
+        "row":  "D3.54",
+        "id":  "farm.bench.flower.1",
+        "screen":  "Farm",
+        "control":  "Bell-flower 2",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.54-farm.bench.flower.1.png"
+    },
+    {
+        "row":  "D3.55",
+        "id":  "farm.bench.flower.2",
+        "screen":  "Farm",
+        "control":  "Bell-flower 3",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.55-farm.bench.flower.2.png"
+    },
+    {
+        "row":  "D3.56",
+        "id":  "farm.bench.flower.3",
+        "screen":  "Farm",
+        "control":  "Bell-flower 4",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.56-farm.bench.flower.3.png"
+    },
+    {
+        "row":  "D3.57",
+        "id":  "farm.bench.flower.4",
+        "screen":  "Farm",
+        "control":  "Bell-flower 5",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.57-farm.bench.flower.4.png"
+    },
+    {
+        "row":  "D3.58",
+        "id":  "farm.bench.chime.0",
+        "screen":  "Farm",
+        "control":  "Wind chime tube 1",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.58-farm.bench.chime.0.png"
+    },
+    {
+        "row":  "D3.59",
+        "id":  "farm.bench.chime.1",
+        "screen":  "Farm",
+        "control":  "Wind chime tube 2",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.59-farm.bench.chime.1.png"
+    },
+    {
+        "row":  "D3.60",
+        "id":  "farm.bench.chime.2",
+        "screen":  "Farm",
+        "control":  "Wind chime tube 3",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.60-farm.bench.chime.2.png"
+    },
+    {
+        "row":  "D3.61",
+        "id":  "farm.bench.visitor",
+        "screen":  "Farm",
+        "control":  "The small visitor",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.61-farm.bench.visitor.png"
+    },
+    {
+        "row":  "D3.62",
+        "id":  "farm.bench.thought",
+        "screen":  "Farm",
+        "control":  "The farmer thought",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.63",
+        "id":  "farm.bench.bar",
+        "screen":  "Farm",
+        "control":  "The rest bar",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.64",
+        "id":  "farm.decor.sit",
+        "screen":  "Decorations",
+        "control":  "Sit on the Garden bench",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.65",
+        "id":  "village.bench",
+        "screen":  "Village map",
+        "control":  "The market square bench",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.65-village.bench.png"
+    },
+    {
+        "row":  "D3.66",
+        "id":  "village.bench.getup",
+        "screen":  "Village map",
+        "control":  "Get up from the village bench",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.67",
+        "id":  "village.bench.bar",
+        "screen":  "Village map",
+        "control":  "The village rest bar",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.68",
+        "id":  "village.bench.thought",
+        "screen":  "Village map",
+        "control":  "The village thought",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.69",
+        "id":  "village.bench.visitor",
+        "screen":  "Village map",
+        "control":  "The robin on the village bench",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.70",
+        "id":  "journal.visitors.tab",
+        "screen":  "Journal",
+        "control":  "Visitors tab",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.70-journal.visitors.tab.png"
+    },
+    {
+        "row":  "D3.71",
+        "id":  "journal.visitors.slot.robin",
+        "screen":  "Journal",
+        "control":  "A visitor slot",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.71-journal.visitors.slot.robin.png"
+    },
+    {
+        "row":  "D3.74",
+        "id":  "crashreports.close",
+        "screen":  "Crash reports",
+        "control":  "Close",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.74-crashreports.close.png"
+    },
+    {
+        "row":  "D3.72",
+        "id":  "upgrades.building.bench",
+        "screen":  "Buildings and upgrades",
+        "control":  "The Bench building button",
+        "status":  "pass",
+        "detail":  "",
+        "screenshot":  "docs/overnight/screens/sweep-D3.72-upgrades.building.bench.png"
+    },
+    {
+        "row":  "D3.73",
+        "id":  "farm.bench.hint",
+        "screen":  "Farm",
+        "control":  "The bench upgrade hint",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-bench.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.75",
+        "id":  "settings.crashreports",
+        "screen":  "Menu",
+        "control":  "Crash reports row",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.76",
+        "id":  "crashreports.item.0",
+        "screen":  "Crash reports",
+        "control":  "A report in the list",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.77",
+        "id":  "crashreports.shareall",
+        "screen":  "Crash reports",
+        "control":  "Share all",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.78",
+        "id":  "crashreports.deleteall",
+        "screen":  "Crash reports",
+        "control":  "Delete all",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.79",
+        "id":  "crashreports.share",
+        "screen":  "Crash reports",
+        "control":  "Share (one report)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.80",
+        "id":  "crashreports.delete",
+        "screen":  "Crash reports",
+        "control":  "Delete (one report)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    },
+    {
+        "row":  "D3.81",
+        "id":  "crashreports.back",
+        "screen":  "Crash reports",
+        "control":  "All reports (back to the list)",
+        "status":  "covered",
+        "detail":  "scripts/ui/checks/P14-crashes.ps1",
+        "screenshot":  ""
+    }
+]

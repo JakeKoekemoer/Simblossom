@@ -1,0 +1,167 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond: walking to the pond opens its card",
+        "status":  "fail",
+        "detail":  ""
+    },
+    {
+        "check":  "pond: the card names the water in words",
+        "status":  "pass",
+        "detail":  "Something is moving under the surface"
+    },
+    {
+        "check":  "pond: the card has the almanac button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond: casting without a rod says why",
+        "status":  "pass",
+        "detail":  "You need a rod"
+    },
+    {
+        "check":  "pond: with the rod the card names it",
+        "status":  "pass",
+        "detail":  "Something is moving under the surface · Battered rod"
+    },
+    {
+        "check":  "cast: the tap button is shown but disabled while waiting (SB-33)",
+        "status":  "pass",
+        "detail":  "hint=Waiting for a bite · the button at the bottom right lights up when one bites | enabled=False"
+    },
+    {
+        "check":  "cast: a hint says the line is out, in words",
+        "status":  "pass",
+        "detail":  "Waiting for a bite · the button at the bottom right lights up when one bites"
+    },
+    {
+        "check":  "cast: the waiting hint points to the button at the bottom right (SB-33)",
+        "status":  "pass",
+        "detail":  "Waiting for a bite · the button at the bottom right lights up when one bites"
+    },
+    {
+        "check":  "bite: the tap button is enabled at the bite (SB-33)",
+        "status":  "pass",
+        "detail":  "enabled=True"
+    },
+    {
+        "check":  "bite: the hint says something bit, and the big button tapped at once sets the hook",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "reel: the reel bar shows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "reel: the progress is in words and numbers",
+        "status":  "pass",
+        "detail":  "96%"
+    },
+    {
+        "check":  "reel: holding the button lands the fish and opens the Catch card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "catch: the card names the fish and gives its length in words",
+        "status":  "pass",
+        "detail":  "7 cm — a good size"
+    },
+    {
+        "check":  "catch: the card gives its price in words",
+        "status":  "pass",
+        "detail":  "About 8 coins at the store"
+    },
+    {
+        "check":  "catch: Keep closes the card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "catch: the pond card comes back for the next cast",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "bite: the picture of the bite was taken",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "common: the card opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rare: the card opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rare: the tier is named",
+        "status":  "pass",
+        "detail":  "Rare"
+    },
+    {
+        "check":  "very rare: the tier is named",
+        "status":  "pass",
+        "detail":  "Very rare"
+    },
+    {
+        "check":  "legendary: the card opens with the line from the ticket",
+        "status":  "pass",
+        "detail":  "A Golden Blossom Carp. The shopkeeper will not believe you."
+    },
+    {
+        "check":  "almanac: the Pond tab shows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "almanac: it counts the fish kept",
+        "status":  "pass",
+        "detail":  "4 of 14 fish caught"
+    },
+    {
+        "check":  "almanac: a slot for each fish",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "almanac: the how-to-fish card opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "satchel: the kept fish are tiles on the Produce tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: each fish has a Sell row",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: selling a fish says what it fetched",
+        "status":  "pass",
+        "detail":  "Sold · +8 coins"
+    },
+    {
+        "check":  "workshop: the Mended rod recipe is on the Tools tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: the Fine rod recipe is on the Tools tab",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

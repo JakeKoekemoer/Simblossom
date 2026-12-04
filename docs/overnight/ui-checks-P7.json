@@ -1,0 +1,257 @@
+[
+    {
+        "check":  "start: a new farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: the map button opens the village map",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: every place has a name tag",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: the title says the day",
+        "status":  "pass",
+        "detail":  "Village · Tue, Day 3"
+    },
+    {
+        "check":  "map: tapping the store tag opens its card",
+        "status":  "pass",
+        "detail":  "General store"
+    },
+    {
+        "check":  "map: the card lists who is here today with a Chat button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: the card closes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: a closed place explains itself and offers OK",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: OK closes the card and stays on the map",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: Your farm card says Go home",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: Go home returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: Go to the store opens the General store",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: the shopkeeper shows with hearts in words",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: Chat says a line and is used up for today",
+        "status":  "pass",
+        "detail":  "Chatted today"
+    },
+    {
+        "check":  "store: a chat adds friendship (the shopkeeper says a line)",
+        "status":  "pass",
+        "detail":  "Rain\u0027s coming, my knee says. My knee\u0027s usually right."
+    },
+    {
+        "check":  "store: Give a gift opens the picker with what you carry",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: a gift is given once a week",
+        "status":  "pass",
+        "detail":  "Gift given this week"
+    },
+    {
+        "check":  "store: Sell offers the best stack on a weekday",
+        "status":  "pass",
+        "detail":  "Sell 5 lettuce · +44"
+    },
+    {
+        "check":  "store: selling removes the choice",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: Buy seeds \u0026 supplies opens the counter",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: the shelf shows seeds in season",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: tapping an item adds it to the basket and updates the total",
+        "status":  "pass",
+        "detail":  "Total 20"
+    },
+    {
+        "check":  "counter: the basket line has a minus",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: Buy pays and empties the basket",
+        "status":  "pass",
+        "detail":  "1284 -\u003e 1274"
+    },
+    {
+        "check":  "counter: buying an empty basket says why",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: the Sell tab lists stacks with Sell all",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: Sell all adds coins",
+        "status":  "pass",
+        "detail":  "1274 -\u003e 1300"
+    },
+    {
+        "check":  "counter: back returns to the shopkeeper",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: Just browsing returns to the map",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "resident: a resident chat opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "resident: the name is shown",
+        "status":  "pass",
+        "detail":  "Café owner"
+    },
+    {
+        "check":  "resident: Chat adds a heart level of friendship in words",
+        "status":  "pass",
+        "detail":  "0 of 5 hearts"
+    },
+    {
+        "check":  "resident: Leave goes back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: the market stall opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: the title names the day",
+        "status":  "pass",
+        "detail":  "Market square · Saturday"
+    },
+    {
+        "check":  "stall: the crowd preference is shown",
+        "status":  "pass",
+        "detail":  "Crowd wants vegetables today"
+    },
+    {
+        "check":  "stall: empty spaces say tap to add",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: an empty space opens a picker of what you carry",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: tapping a stack puts it out",
+        "status":  "pass",
+        "detail":  "Strawberry ×10 · 26 each"
+    },
+    {
+        "check":  "stall: a filled space takes its produce off",
+        "status":  "pass",
+        "detail":  "Lettuce ×9 · 11 each"
+    },
+    {
+        "check":  "stall: High prices change the note",
+        "status":  "pass",
+        "detail":  "High prices: more per item, but some will go back to the shed. Prices −20% · your farm looks Neglected. Tidy up to earn more."
+    },
+    {
+        "check":  "stall: Open the stall plays the market scene",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "scene: the stall counters are still on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "scene: Skip jumps to the results",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "results: the takings are shown",
+        "status":  "pass",
+        "detail":  "Takings +348"
+    },
+    {
+        "check":  "results: it says where unsold produce went",
+        "status":  "pass",
+        "detail":  "4 lettuce, 1 blueberry and 7 strawberry went back to the shed"
+    },
+    {
+        "check":  "results: the regular can be chatted with in chapter 2",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "results: the chat button changes to Chatted",
+        "status":  "pass",
+        "detail":  "Chatted"
+    },
+    {
+        "check":  "results: Open storage shows where unsold produce went",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "results: Head home returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: after opening, the button says it is closed for today",
+        "status":  "pass",
+        "detail":  "Stall closed for today"
+    }
+]

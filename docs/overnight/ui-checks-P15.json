@@ -1,0 +1,222 @@
+[
+    {
+        "check":  "names: the title and step marks say step 1 of 2",
+        "status":  "pass",
+        "detail":  "Name your farm"
+    },
+    {
+        "check":  "names: Surprise me waits for the farmer step, the back arrow leaves for the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "names: the card says of Rowan\u0027s Farm (the farm name is built from the name)",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Farm"
+    },
+    {
+        "check":  "names: Classic is the pace to begin with, and is explained",
+        "status":  "pass",
+        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
+    },
+    {
+        "check":  "names: Relaxed is explained",
+        "status":  "pass",
+        "detail":  "Crops never wilt. Miss a day of watering and they simply wait for you."
+    },
+    {
+        "check":  "names: Classic again",
+        "status":  "pass",
+        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
+    },
+    {
+        "check":  "names: Suggest gives another farm name from the player name, and the card follows",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Patch"
+    },
+    {
+        "check":  "step 2: the top bar has the title, Surprise me and the step marks",
+        "status":  "pass",
+        "detail":  "Your farmer"
+    },
+    {
+        "check":  "step 2: the farmer card names the farmer and says Woman, she/her",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "step 2: all seven icon tabs are there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: the Skin tab shows five skin tiles",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: Previous is greyed on the first category and says Back",
+        "status":  "pass",
+        "detail":  "Back"
+    },
+    {
+        "check":  "step 2: Next says where it goes (Hair)",
+        "status":  "pass",
+        "detail":  "Hair"
+    },
+    {
+        "check":  "step 2: the three Woman / Man / Non-binary icons are there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: Previous on the first category gives a hint",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: Next moves to the Hair tab, with six style tiles and the colour swatches",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: now Previous says Skin and Next says Top",
+        "status":  "pass",
+        "detail":  "Skin / Top"
+    },
+    {
+        "check":  "step 2: the Top tab names its pieces in full",
+        "status":  "pass",
+        "detail":  "Oatmeal knit"
+    },
+    {
+        "check":  "step 2: the Bottoms tab has eight, the last ones off the right edge",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: the Item tab has Empty hands, a crate, the rod and the seed bag",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "step 2: on the last category the forward button says Begin, and there is no separate Begin button",
+        "status":  "pass",
+        "detail":  "Begin"
+    },
+    {
+        "check":  "step 2: Non-binary changes the card to they/them",
+        "status":  "pass",
+        "detail":  "Non-binary · they/them"
+    },
+    {
+        "check":  "step 2: Surprise me keeps the farmer choice",
+        "status":  "pass",
+        "detail":  "Non-binary · they/them"
+    },
+    {
+        "check":  "colours: the Top tab names the colour it wears (Original) at the left of the swatches",
+        "status":  "pass",
+        "detail":  "Original"
+    },
+    {
+        "check":  "colours: there is the cross disc for the original and ten swatches, and no eleventh",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "colours: choosing a swatch names it in words",
+        "status":  "pass",
+        "detail":  "Blue"
+    },
+    {
+        "check":  "colours: the cross disc goes back to the original",
+        "status":  "pass",
+        "detail":  "Original"
+    },
+    {
+        "check":  "tiles: the row scrolls sideways, so the last tile (Dungaree top) comes on to the screen",
+        "status":  "pass",
+        "detail":  "x=2083 w=248 view=2400"
+    },
+    {
+        "check":  "colours: with the straw hat chosen the Hat tab has swatches",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "colours: with no hat there is nothing to colour, so no swatch row",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "back: the back arrow returns to the names with the choices kept",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Patch"
+    },
+    {
+        "check":  "back: Surprise me is gone again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "back: Design your farmer opens the farmer step again, on the same tab",
+        "status":  "pass",
+        "detail":  "Your farmer"
+    },
+    {
+        "check":  "fresh: opening New farm again starts on the names: Rowan, Rowan\u0027s Farm, Classic",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Farm"
+    },
+    {
+        "check":  "fresh: and the farmer is Woman again, on the Skin tab",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "wardrobe: the top bar has Wardrobe, Surprise me and close",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: same tabs, tiles and category buttons",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: the card says how you look",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "wardrobe: on the last category the forward button says Done, and there is no separate Done button",
+        "status":  "pass",
+        "detail":  "Done"
+    },
+    {
+        "check":  "wardrobe: the colour swatches are there too, and the choice is named",
+        "status":  "pass",
+        "detail":  "Sage"
+    },
+    {
+        "check":  "wardrobe: Non-binary changes the card straight away",
+        "status":  "pass",
+        "detail":  "Non-binary · they/them"
+    },
+    {
+        "check":  "wardrobe: Undo puts it back and says so",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wardrobe: after Undo the card says Woman again",
+        "status":  "pass",
+        "detail":  "Woman · she/her"
+    },
+    {
+        "check":  "wardrobe: Done returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

@@ -1,0 +1,77 @@
+[
+    {
+        "check":  "audio: the output start is reported in logcat",
+        "status":  "pass",
+        "detail":  "note audio started=True"
+    },
+    {
+        "check":  "audio: the output started",
+        "status":  "pass",
+        "detail":  "note audio started=True"
+    },
+    {
+        "check":  "audio: the engine is running on the farm",
+        "status":  "pass",
+        "detail":  "voicevolume=80 running=True speaking=False place=Farm sound=True music=True lastvoice=- musicvolume=70 peak=0.239 soundvolume=80 lastline=0.0s voices=True cues=0 spoken=0"
+    },
+    {
+        "check":  "audio: the farm has its own music",
+        "status":  "pass",
+        "detail":  "Farm"
+    },
+    {
+        "check":  "audio: the music can be heard (the engine is producing sound)",
+        "status":  "pass",
+        "detail":  "0.239"
+    },
+    {
+        "check":  "audio: the village map has the village music",
+        "status":  "pass",
+        "detail":  "Village"
+    },
+    {
+        "check":  "audio: the market has the market music",
+        "status":  "pass",
+        "detail":  "Market"
+    },
+    {
+        "check":  "audio: the end of day has the evening music",
+        "status":  "pass",
+        "detail":  "Evening"
+    },
+    {
+        "check":  "audio: the finale has its own music",
+        "status":  "pass",
+        "detail":  "Finale"
+    },
+    {
+        "check":  "audio: back on the farm the farm music returns",
+        "status":  "pass",
+        "detail":  "Farm"
+    },
+    {
+        "check":  "settings: turning Music off is applied",
+        "status":  "pass",
+        "detail":  "False"
+    },
+    {
+        "check":  "settings: with Music off the engine falls quiet",
+        "status":  "pass",
+        "detail":  "0.001"
+    },
+    {
+        "check":  "settings: turning Music on again brings it back",
+        "status":  "pass",
+        "detail":  "True 0.211"
+    },
+    {
+        "check":  "settings: with Sound effects off, taps make no sound",
+        "status":  "pass",
+        "detail":  "1 -\u003e 1"
+    },
+    {
+        "check":  "settings: with Sound effects on, taps and panels make sounds",
+        "status":  "pass",
+        "detail":  "1 -\u003e 3"
+    }
+]

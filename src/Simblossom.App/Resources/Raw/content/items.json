@@ -1,0 +1,49 @@
+{
+  "_comment": "Appendix B9, B11, B13, B15, B16. Produce items come from crops.json and are not repeated here. wholesale 0 = the store does not buy it. buyPrice 0 = the store does not sell it.",
+  "inventory": {
+    "satchelSpaces": [40, 60, 80],
+    "storageSpaces": [60, 120, 200, 320, 500],
+    "storageShedBonus": 60,
+    "harvestCratesBonus": 20
+  },
+  "items": [
+    { "id": "egg",            "name": "Egg",             "kind": "Gathered", "wholesale": 9,   "market": 10,  "category": "Vegetables" },
+    { "id": "duck_egg",       "name": "Duck egg",        "kind": "Gathered", "wholesale": 14,  "market": 16,  "category": "Vegetables" },
+    { "id": "honey",          "name": "Honey",           "kind": "Gathered", "wholesale": 30,  "market": 36,  "category": "Preserves" },
+    { "id": "apple",          "name": "Apple",           "kind": "Gathered", "wholesale": 12,  "market": 14,  "category": "Fruit" },
+    { "id": "mushrooms",      "name": "Wild mushrooms",  "kind": "Gathered", "wholesale": 10,  "market": 12,  "category": "Vegetables" },
+    { "id": "neighbour_honey",   "name": "Neighbour's honey",       "kind": "Gathered", "wholesale": 24, "market": 36, "category": "Preserves" },
+    { "id": "neighbour_eggs",    "name": "Neighbour's eggs (six)",  "kind": "Gathered", "wholesale": 45, "market": 60, "category": "Vegetables" },
+    { "id": "neighbour_flowers", "name": "Neighbour's cut flowers", "kind": "Gathered", "wholesale": 20, "market": 30, "category": "Flowers" },
+
+    { "id": "jam_strawberry", "name": "Strawberry jam",  "kind": "Crafted",  "wholesale": 90,  "market": 110, "category": "Preserves" },
+    { "id": "jam_blueberry",  "name": "Blueberry jam",   "kind": "Crafted",  "wholesale": 90,  "market": 110, "category": "Preserves" },
+    { "id": "smoked_fish",   "name": "Smoked fish",     "kind": "Crafted",  "wholesale": 60,  "market": 72,  "category": "Preserves" },
+    { "id": "pickles",        "name": "Pickles",         "kind": "Crafted",  "wholesale": 55,  "market": 66,  "category": "Preserves" },
+    { "id": "flower_bundle",  "name": "Flower bundle",   "kind": "Crafted",  "wholesale": 130, "market": 160, "category": "Flowers" },
+    { "id": "flour",          "name": "Flour",           "kind": "Crafted",  "wholesale": 40,  "market": 48,  "category": "Preserves" },
+    { "id": "bread",          "name": "Bread",           "kind": "Crafted",  "wholesale": 110, "market": 130, "category": "Preserves" },
+
+    { "id": "timber",         "name": "Timber",          "kind": "Material", "wholesale": 0,   "market": 0,   "buyPrice": 6 },
+    { "id": "stone",          "name": "Stone",           "kind": "Material", "wholesale": 0,   "market": 0,   "buyPrice": 8 },
+    { "id": "paint",          "name": "Paint",           "kind": "Material", "wholesale": 0,   "market": 0,   "buyPrice": 25 },
+    { "id": "iron",           "name": "Iron",            "kind": "Material", "wholesale": 0,   "market": 0,   "buyPrice": 30, "storeLevel": 2 },
+    { "id": "wicker",         "name": "Wicker",          "kind": "Material", "wholesale": 0,   "market": 0,   "buyPrice": 10, "storeLevel": 2 },
+    { "id": "crop_scrap",     "name": "Crop scraps",     "kind": "Material", "wholesale": 0,   "market": 0 },
+
+    { "id": "compost",        "name": "Compost",         "kind": "Goods",    "wholesale": 0,   "market": 0,   "buyPrice": 15 },
+    { "id": "fence_panel",    "name": "Fence panel",     "kind": "Goods",    "wholesale": 0,   "market": 0,   "buyPrice": 20 },
+
+    { "id": "planter_box", "name": "Planter box", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_planter_box" },
+    { "id": "garden_bench", "name": "Garden bench", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/bench" },
+    { "id": "rail_fence", "name": "Rail fence", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/rail_fence" },
+    { "id": "flower_bed", "name": "Flower bed", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/flower_bed" },
+    { "id": "bird_bath", "name": "Bird bath", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_bird_bath" },
+    { "id": "lantern_post", "name": "Lantern post", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/lantern_post" },
+    { "id": "bunting", "name": "Bunting", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_bunting", "buyPrice": 90, "storeLevel": 2 },
+    { "id": "stepping_stones", "name": "Stepping stones", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_stepping_stones", "buyPrice": 128, "storeLevel": 2 },
+    { "id": "wind_chime", "name": "Wind chime", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_wind_chime" },
+    { "id": "scarecrow", "name": "Scarecrow", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/scarecrow" },
+    { "id": "framed_print", "name": "Framed fish print", "kind": "Decoration", "wholesale": 0, "market": 0, "asset": "props/decor_framed_print" }
+  ]
+}

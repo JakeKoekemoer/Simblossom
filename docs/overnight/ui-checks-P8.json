@@ -1,0 +1,242 @@
+[
+    {
+        "check":  "start: a new farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: the screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: every building is listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: the farmhouse shows 10 levels",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: it opens on the next level",
+        "status":  "pass",
+        "detail":  "Lv 2 Mended shack"
+    },
+    {
+        "check":  "upgrades: with no timber the button is greyed and says what is missing",
+        "status":  "pass",
+        "detail":  "You need 10 more timber."
+    },
+    {
+        "check":  "upgrades: a greyed button still answers with the reason",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: choosing a building shows it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrades: tapping a level previews it",
+        "status":  "pass",
+        "detail":  "Lv 5 Barn \u0026 silo"
+    },
+    {
+        "check":  "upgrades: a story project says when it opens",
+        "status":  "pass",
+        "detail":  "Opens in Chapter 3"
+    },
+    {
+        "check":  "upgrades: with materials the button is the green one",
+        "status":  "pass",
+        "detail":  "Ask the shopkeeper"
+    },
+    {
+        "check":  "upgrades: booking pays the coins",
+        "status":  "pass",
+        "detail":  "5000 -\u003e 4750"
+    },
+    {
+        "check":  "upgrades: the building is marked as building",
+        "status":  "pass",
+        "detail":  "Building · ready in 2 days"
+    },
+    {
+        "check":  "upgrades: two nights later the farmhouse is Lv 2",
+        "status":  "pass",
+        "detail":  "Farmhouse Lv 2 of 10"
+    },
+    {
+        "check":  "upgrades: back leaves the screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: the screen opens on Tools",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: tool recipes are listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: Make books the job (it shows under the tab)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: the Farm items tab lists crates and the compost bay",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: Harvest crates are made at once",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: feeding a bay that does not exist says so",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: the Mill tab shows flour and bread",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: a recipe says what its place needs",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: the night finished the can (its job is gone)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: the screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: jam, pickles and flower bundles are listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: cooking is done at once",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: missing ingredients are listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cafe: the restoration screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cafe: it shows a bar for each need",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cafe: it is closed and says so",
+        "status":  "pass",
+        "detail":  "Closed · waiting to be restored"
+    },
+    {
+        "check":  "cafe: reopening early says what is still needed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cafe: giving fills the bars",
+        "status":  "pass",
+        "detail":  "40 of 40 · full"
+    },
+    {
+        "check":  "cafe: reopening opens the cafÃ©",
+        "status":  "pass",
+        "detail":  "Open for business"
+    },
+    {
+        "check":  "build: the build panel opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "build: every build-menu item is listed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "build: building closes the panel",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "build: a built lot offers Clear lot",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stand: the stand panel opens with its count",
+        "status":  "pass",
+        "detail":  "0 of 8 items · sells 4 a night"
+    },
+    {
+        "check":  "stand: tapping what you carry puts it out",
+        "status":  "pass",
+        "detail":  "3 of 8 items · sells 4 a night"
+    },
+    {
+        "check":  "stand: Take everything back empties it",
+        "status":  "pass",
+        "detail":  "0 of 8 items · sells 4 a night"
+    },
+    {
+        "check":  "greenhouse: the beds panel opens with three beds",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "greenhouse: tapping a bed opens its details with Plant",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "greenhouse: planting works in any season",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "debris: a stump is on the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "debris: its card promises timber",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "debris: clearing gives timber",
+        "status":  "pass",
+        "detail":  "+2 timber"
+    },
+    {
+        "check":  "debris: and removes the stump",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

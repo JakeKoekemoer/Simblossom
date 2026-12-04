@@ -1,0 +1,122 @@
+[
+    {
+        "check":  "names: New farm opens on naming the farm",
+        "status":  "pass",
+        "detail":  "Name your farm"
+    },
+    {
+        "check":  "names: Classic is the pace to begin with",
+        "status":  "pass",
+        "detail":  "Dry crops slow down and lose freshness. Rain still helps."
+    },
+    {
+        "check":  "names: the farm name is built from the name",
+        "status":  "pass",
+        "detail":  "of Rowan\u0027s Farm"
+    },
+    {
+        "check":  "names: typing the name changes the card",
+        "status":  "pass",
+        "detail":  "Sam"
+    },
+    {
+        "check":  "names: and the farm name follows it",
+        "status":  "pass",
+        "detail":  "of Sam\u0027s Farm"
+    },
+    {
+        "check":  "names: Suggest uses the name too",
+        "status":  "pass",
+        "detail":  "of Sam\u0027s Patch"
+    },
+    {
+        "check":  "names: Design your farmer is the way on",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "names: and the farm name is kept on the farmer step",
+        "status":  "pass",
+        "detail":  "of Sam\u0027s Patch"
+    },
+    {
+        "check":  "creator: the farmer step opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "gender: Man changes the face on the big figure (the brows)",
+        "status":  "pass",
+        "detail":  "woman=813711766 man=31976103"
+    },
+    {
+        "check":  "gender: Non-binary changes it again",
+        "status":  "pass",
+        "detail":  "nb=431374601"
+    },
+    {
+        "check":  "gender: going back to Woman gives the same face as the first time",
+        "status":  "pass",
+        "detail":  "813711766 vs 813711766"
+    },
+    {
+        "check":  "leave: before the map the farmer is at the cottage, not at the road edge",
+        "status":  "pass",
+        "detail":  "x=773.6 y=327.5"
+    },
+    {
+        "check":  "leave: the map opens with the token on the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "leave: back on the farm the farmer is at the road edge, where the bus left them",
+        "status":  "pass",
+        "detail":  "x=1180 y=640"
+    },
+    {
+        "check":  "leave: the token walked to the market",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "leave: opened again from the farm, the token is back on the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: at the pond the card has Cast a line",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: a bite came and the button was tapped",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: the reel bar is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: the step is Land the fish",
+        "status":  "pass",
+        "detail":  "Land the fish"
+    },
+    {
+        "check":  "fishing: the bar with the green zone is ringed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: and the Hold button is ringed too",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "fishing: the card is clear of both rings",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

@@ -1,0 +1,122 @@
+[
+    {
+        "check":  "start: a new farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "defaults: voices are on at 80",
+        "status":  "pass",
+        "detail":  "voices=True volume=80"
+    },
+    {
+        "check":  "chat: opening the shopkeeper speaks a line in the shopkeeper voice",
+        "status":  "pass",
+        "detail":  "spoken=1 voice=shopkeeper"
+    },
+    {
+        "check":  "chat: the line is a sensible length",
+        "status":  "pass",
+        "detail":  "0.8s"
+    },
+    {
+        "check":  "chat: the voice is sounding",
+        "status":  "pass",
+        "detail":  "speaking=True"
+    },
+    {
+        "check":  "chat: it finishes by itself",
+        "status":  "pass",
+        "detail":  "speaking=False"
+    },
+    {
+        "check":  "chat: Chat speaks the next line",
+        "status":  "pass",
+        "detail":  "spoken=2"
+    },
+    {
+        "check":  "chat: it is the shopkeeper again",
+        "status":  "pass",
+        "detail":  "shopkeeper"
+    },
+    {
+        "check":  "chat: leaving the screen falls silent",
+        "status":  "pass",
+        "detail":  "speaking=False"
+    },
+    {
+        "check":  "chat: the cafe owner has a different voice",
+        "status":  "pass",
+        "detail":  "cafe_owner"
+    },
+    {
+        "check":  "chat: so does the care worker",
+        "status":  "pass",
+        "detail":  "care_worker"
+    },
+    {
+        "check":  "scene: meeting the grower plays the scene",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "scene: the neighbouring grower speaks the first line",
+        "status":  "pass",
+        "detail":  "neighbouring_grower"
+    },
+    {
+        "check":  "scene: two choices are offered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "scene: picking a choice has the farmer say it",
+        "status":  "pass",
+        "detail":  "spoken=8 voice=farmer_woman"
+    },
+    {
+        "check":  "scene: the reply is on screen straight away",
+        "status":  "pass",
+        "detail":  "Could you? I\u0027ll put some honey and eggs on the board too."
+    },
+    {
+        "check":  "scene: after the pick, the neighbour speaks the reply",
+        "status":  "pass",
+        "detail":  "neighbouring_grower"
+    },
+    {
+        "check":  "scene: the scene ends",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "scene: when it ends nobody is still speaking",
+        "status":  "pass",
+        "detail":  "speaking=False"
+    },
+    {
+        "check":  "settings: the Character voices switch is there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "settings: the Voices volume slider is there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "off: the switch reads off",
+        "status":  "pass",
+        "detail":  "False"
+    },
+    {
+        "check":  "off: with voices off nothing is spoken",
+        "status":  "pass",
+        "detail":  "spoken=9 speaking=False"
+    },
+    {
+        "check":  "on: switched back on, they speak again",
+        "status":  "pass",
+        "detail":  "spoken=10"
+    }
+]

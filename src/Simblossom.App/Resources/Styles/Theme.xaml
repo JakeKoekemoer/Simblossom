@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- The Hedgerow Tales palette (SPEC §3.6, from the design's style tile and brand page). -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- World -->
+    <Color x:Key="Ink">#5A4334</Color>
+    <Color x:Key="Meadow">#A5BF7A</Color>
+    <Color x:Key="Thatch">#D9B25E</Color>
+    <Color x:Key="Plaster">#EFE2C6</Color>
+    <Color x:Key="Berry">#C4553F</Color>
+    <Color x:Key="ShutterGreen">#5F7B66</Color>
+    <Color x:Key="Pond">#6E9AA6</Color>
+
+    <!-- Interface -->
+    <Color x:Key="Parchment">#F7EEDB</Color>
+    <Color x:Key="ParchmentDot">#E6D6B4</Color>
+    <Color x:Key="Page">#FBF5E8</Color>
+    <Color x:Key="PageShade">#EFE2C6</Color>
+    <Color x:Key="SageDeep">#4F6B56</Color>
+    <Color x:Key="BerryDeep">#8F3F31</Color>
+    <Color x:Key="TextColor">#4A372B</Color>
+    <Color x:Key="MutedText">#6E5A49</Color>
+    <Color x:Key="DarkInk">#3B2C22</Color>
+    <Color x:Key="Butter">#F6E3AE</Color>
+    <Color x:Key="FreshTint">#E3ECCF</Color>
+    <Color x:Key="WarningTint">#F6DDD3</Color>
+
+    <!-- Brand -->
+    <Color x:Key="Blossom">#EE97A3</Color>
+    <Color x:Key="BlossomDeep">#D86E80</Color>
+    <Color x:Key="Sage">#86A86C</Color>
+    <Color x:Key="Leaf">#5E8050</Color>
+    <Color x:Key="Cream">#FBF5E8</Color>
+
+</ResourceDictionary>

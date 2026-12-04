@@ -1,0 +1,38 @@
+{
+  "_comment": "Appendix B7, B9, B10. Percent multipliers; purchase chance in thousandths.",
+  "pricing": {
+    "standardPercent": 100,
+    "freshPercent": 125,
+    "exceptionalPercent": 160,
+    "lowPricePercent": 85,
+    "fairPricePercent": 100,
+    "highPricePercent": 120,
+    "annexBonusPercent": 10,
+    "annexStoreLevel": 3
+  },
+  "market": {
+    "baseVisitors": 14,
+    "attemptsPerVisitor": 2,
+    "purchaseChancePerMille": 550,
+    "lowPriceFactor": 130,
+    "fairPriceFactor": 100,
+    "highPriceFactor": 70,
+    "preferredBonus": 50,
+    "rainPercent": 60,
+    "sunnyPercent": 110,
+    "varietyPercent": 110,
+    "varietyItems": 4,
+    "rainProofStallLevel": 4,
+    "lingerBonus": 3,
+    "regularPerHeart": 1,
+    "guestsBonus": 4,
+    "guestsFarmhouseLevel": 8,
+    "cafeBonus": 4,
+    "busLevel2Saturday": 6,
+    "busLevel3BothDays": 4,
+    "busLevel4Sunday": 6,
+    "busLevel5BothDays": 6,
+    "stallSpaces": [4, 6, 8, 8, 10],
+    "preferenceWeights": { "Vegetables": 30, "Fruit": 25, "Flowers": 15, "Preserves": 15, "Fish": 15 }
+  }
+}

@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Android only for the first build (owner decision A5). -->
+    <TargetFrameworks>net10.0-android</TargetFrameworks>
+
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Simblossom.App</RootNamespace>
+    <AssemblyName>Simblossom.App</AssemblyName>
+    <UseMaui>true</UseMaui>
+    <SkipValidateMauiImplicitPackageReferences>true</SkipValidateMauiImplicitPackageReferences>
+    <SingleProject>true</SingleProject>
+
+    <ApplicationTitle>SimBlossom</ApplicationTitle>
+    <ApplicationId>com.devcrafthouse.simblossom</ApplicationId>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+
+    <!-- Debug APKs carry their assemblies, so a plain "adb install" of the file works (scripts/install.ps1). -->
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+
+    <!-- Release builds produce a directly installable .apk. -->
+    <AndroidPackageFormat Condition="'$(Configuration)' == 'Release'">apk</AndroidPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Adaptive launcher icon and splash, straight from the design's brand art. -->
+    <MauiIcon Include="..\..\assets\brand\app_icon_background.svg" Link="Resources\AppIcon\appicon.svg"
+              ForegroundFile="..\..\assets\brand\app_icon_foreground.svg" />
+    <MauiSplashScreen Include="..\..\assets\brand\logo.svg" Link="Resources\Splash\splash_logo.svg" Color="#F7EEDB" BaseSize="338,80" />
+
+    <!-- The logo as a bitmap for the boot page (everything else is drawn by our renderer). -->
+    <MauiImage Include="..\..\assets\brand\logo.svg" Link="Resources\Images\brand_logo.svg" BaseSize="338,80" />
+
+    <!-- Every design asset ships inside the package under assets/… and is drawn by our own SVG renderer. -->
+    <MauiAsset Include="..\..\assets\**\*.svg;..\..\assets\**\*.webp;..\..\assets\asset-manifest.json"
+               LogicalName="assets/%(RecursiveDir)%(Filename)%(Extension)" Link="Resources\Raw\assets\%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <!-- Game content (rules, story, layouts). -->
+    <MauiAsset Include="Resources\Raw\content\**" LogicalName="content/%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <MauiFont Include="..\..\assets\fonts\*.ttf" Link="Resources\Fonts\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Simblossom.Engine\Simblossom.Engine.csproj" />
+    <ProjectReference Include="..\Simblossom.Rendering\Simblossom.Rendering.csproj" />
+    <ProjectReference Include="..\Simblossom.Infrastructure\Simblossom.Infrastructure.csproj" />
+    <ProjectReference Include="..\Simblossom.Audio\Simblossom.Audio.csproj" />
+    <ProjectReference Include="..\Simblossom.Contracts\Simblossom.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

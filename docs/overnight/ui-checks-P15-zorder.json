@@ -1,0 +1,392 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "lot west polytunnel : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/polytunnel@300.8"
+    },
+    {
+        "check":  "lot west hutch : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/chicken_hutch@300.8"
+    },
+    {
+        "check":  "lot west shed : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/storage_shed@300.8"
+    },
+    {
+        "check":  "lot west shed next to the greenhouse : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 13@300.8 building 4@180"
+    },
+    {
+        "check":  "lot west stand : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/farm_stand@300.8"
+    },
+    {
+        "check":  "lot west orchard : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/orchard@300.8"
+    },
+    {
+        "check":  "lot west orchard next to the greenhouse : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 13@300.8 building 4@180"
+    },
+    {
+        "check":  "lot west hives : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/beehives@300.8"
+    },
+    {
+        "check":  "lot west hives next to the greenhouse : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 13@300.8 building 4@180"
+    },
+    {
+        "check":  "lot north polytunnel : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/polytunnel@252.8"
+    },
+    {
+        "check":  "lot north polytunnel next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 10@252.8 building 17@380"
+    },
+    {
+        "check":  "lot north hutch : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/chicken_hutch@252.8"
+    },
+    {
+        "check":  "lot north hutch next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 10@252.8 building 17@380"
+    },
+    {
+        "check":  "lot north shed : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/storage_shed@252.8"
+    },
+    {
+        "check":  "lot north shed next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 10@252.8 building 17@380"
+    },
+    {
+        "check":  "lot north stand : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/farm_stand@252.8"
+    },
+    {
+        "check":  "lot north stand next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 10@252.8 building 17@380"
+    },
+    {
+        "check":  "lot north orchard : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/orchard@252.8"
+    },
+    {
+        "check":  "lot north orchard next to the shed : the nearer one is drawn later",
+        "status":  "pass",
+        "detail":  "art 10@252.8 building 17@380"
+    },
+    {
+        "check":  "lot north hives : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/beehives@252.8"
+    },
+    {
+        "check":  "lot south polytunnel : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/polytunnel@519.6"
+    },
+    {
+        "check":  "lot south hutch : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/chicken_hutch@519.6"
+    },
+    {
+        "check":  "lot south shed : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/storage_shed@519.6"
+    },
+    {
+        "check":  "lot south stand : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/farm_stand@519.6"
+    },
+    {
+        "check":  "lot south orchard : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/orchard@519.6"
+    },
+    {
+        "check":  "lot south hives : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/beehives@519.6"
+    },
+    {
+        "check":  "lot road polytunnel : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/polytunnel@592"
+    },
+    {
+        "check":  "lot road hutch : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/chicken_hutch@592"
+    },
+    {
+        "check":  "lot road shed : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/storage_shed@592"
+    },
+    {
+        "check":  "lot road stand : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/farm_stand@592"
+    },
+    {
+        "check":  "lot road orchard : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/orchard@592"
+    },
+    {
+        "check":  "lot road hives : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/beehives@592"
+    },
+    {
+        "check":  "lot east polytunnel : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/polytunnel@532.4"
+    },
+    {
+        "check":  "lot east hutch : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/chicken_hutch@532.4"
+    },
+    {
+        "check":  "lot east shed : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/storage_shed@532.4"
+    },
+    {
+        "check":  "lot east stand : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/farm_stand@532.4"
+    },
+    {
+        "check":  "lot east orchard : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/orchard@532.4"
+    },
+    {
+        "check":  "lot east hives : drawn in the sorted list at the lot\u0027s ground y",
+        "status":  "pass",
+        "detail":  "farm/build/beehives@532.4"
+    },
+    {
+        "check":  "hives: drawn after (over) the greenhouse behind them",
+        "status":  "pass",
+        "detail":  "greenhouse 4 hives 13"
+    },
+    {
+        "check":  "buildings: every building and level was photographed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "farmer at the cottage : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "38 sprites"
+    },
+    {
+        "check":  "farmer at the shed : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "28 sprites"
+    },
+    {
+        "check":  "farmer at the greenhouse : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "32 sprites"
+    },
+    {
+        "check":  "farmer at the coop : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "23 sprites"
+    },
+    {
+        "check":  "decor planter_box at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor planter_box at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor garden_bench at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor garden_bench at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor rail_fence at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor rail_fence at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor flower_bed at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor flower_bed at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bird_bath at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bird_bath at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor lantern_post at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor lantern_post at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bunting at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor bunting at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor stepping_stones at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor stepping_stones at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor wind_chime at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor wind_chime at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor scarecrow at door1 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor scarecrow at path2 : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "decor framed_print at wall : the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "37 sprites"
+    },
+    {
+        "check":  "wall print: right after the cottage, before the bench",
+        "status":  "pass",
+        "detail":  "cottage 7 print 8 bench 10"
+    },
+    {
+        "check":  "map_skep : drawn after the greenhouse it stands beside",
+        "status":  "pass",
+        "detail":  "prop 8 building 4"
+    },
+    {
+        "check":  "map_shedbarrel : drawn after the shed it stands beside",
+        "status":  "pass",
+        "detail":  "prop 16 building 13"
+    },
+    {
+        "check":  "map_coopboard : drawn after the coop it stands beside",
+        "status":  "pass",
+        "detail":  "prop 21 building 14"
+    },
+    {
+        "check":  "map_cottagecrates : drawn after the cottage it stands beside",
+        "status":  "pass",
+        "detail":  "prop 14 building 7"
+    },
+    {
+        "check":  "bench: the draw list is in ground-y order while sitting",
+        "status":  "pass",
+        "detail":  "40 sprites"
+    },
+    {
+        "check":  "fence level 1 : its front half is in the sorted list",
+        "status":  "pass",
+        "detail":  "index 27"
+    },
+    {
+        "check":  "fence level 2 : its front half is in the sorted list",
+        "status":  "pass",
+        "detail":  "index 27"
+    },
+    {
+        "check":  "fence level 3 : its front half is in the sorted list",
+        "status":  "pass",
+        "detail":  "index 27"
+    },
+    {
+        "check":  "fence level 4 : its front half is in the sorted list",
+        "status":  "pass",
+        "detail":  "index 27"
+    },
+    {
+        "check":  "fence level 5 : its front half is in the sorted list",
+        "status":  "pass",
+        "detail":  "index 27"
+    },
+    {
+        "check":  "clutter: the draw list is in ground-y order",
+        "status":  "pass",
+        "detail":  "23 sprites"
+    }
+]

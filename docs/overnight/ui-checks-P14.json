@@ -1,0 +1,737 @@
+[
+    {
+        "check":  "begin: Begin opens the practice farm, not the intro storybook",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "begin: it shows the walkthrough even though Tips are off",
+        "status":  "pass",
+        "detail":  "Welcome to Grandpa’s farm"
+    },
+    {
+        "check":  "begin: the task chip says this is practice",
+        "status":  "pass",
+        "detail":  "Practice farm: learn the basics"
+    },
+    {
+        "check":  "begin: no arrival letter, no story scene",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "begin: no lots for sale and no debris clutter the practice farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "begin: the field is there to practise on (plots in view)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "welcome: it says which step it is",
+        "status":  "pass",
+        "detail":  "STEP 1 OF 58"
+    },
+    {
+        "check":  "welcome: it can be skipped, and has a Next button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: the practice farm has the menu",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "menu: Journal is part of the real farm and says so",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quit: Save and quit goes to the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quit: the new farm was saved, ready to Continue",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "continue: a farm that has not had its practice starts it again",
+        "status":  "pass",
+        "detail":  "Welcome to Grandpa’s farm"
+    },
+    {
+        "check":  "pan: the step asks the player to drag",
+        "status":  "pass",
+        "detail":  "Look around"
+    },
+    {
+        "check":  "pan: nothing is pointed at, so nothing is greyed out",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pan: the message sits in the middle of the screen",
+        "status":  "pass",
+        "detail":  "card x=754 y=259 w=893 h=563"
+    },
+    {
+        "check":  "pan: a sliding finger shows how",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pan: it waits (nothing happens until the player drags)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pan: dragging the farm moves on, even from the message",
+        "status":  "pass",
+        "detail":  "Zoom in"
+    },
+    {
+        "check":  "zoom: the + button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "zoom: tapping + moves on to zooming out",
+        "status":  "pass",
+        "detail":  "Zoom out"
+    },
+    {
+        "check":  "zoom: the minus button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: the step names the cottage",
+        "status":  "pass",
+        "detail":  "Your cottage"
+    },
+    {
+        "check":  "cottage: everything but the cottage is greyed out under the message and ring",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: the cottage is on screen with the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: the message card is not covering the cottage",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: once tapped, the message shrinks to three dots while the farmer walks",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "cottage: tapping it walks the farmer over and the card opens, with no story scene in the way",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "card: the cottage card step asks for it to be closed",
+        "status":  "pass",
+        "detail":  "The cottage card"
+    },
+    {
+        "check":  "card: when the farmer arrives the dots give way to the next message",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "card: the close button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "field: closing the card moves on; the camera shows the field",
+        "status":  "pass",
+        "detail":  "Your first field"
+    },
+    {
+        "check":  "tools: the dock has the ring round it",
+        "status":  "pass",
+        "detail":  "Your tools"
+    },
+    {
+        "check":  "tools: the veil is on while the dock is pointed at",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "plot: the step asks for a weedy plot, and the ring is round one",
+        "status":  "pass",
+        "detail":  "Choose a plot"
+    },
+    {
+        "check":  "plot: the message card is not covering the plots",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear: walking to the plot and arriving moves on to clearing",
+        "status":  "pass",
+        "detail":  "Clear the weeds"
+    },
+    {
+        "check":  "clear: the green button has the ring round it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "seeds: clearing the plot moves on to picking seeds",
+        "status":  "pass",
+        "detail":  "Pick your seeds"
+    },
+    {
+        "check":  "plant: choosing seeds moves on to planting",
+        "status":  "pass",
+        "detail":  "Plant"
+    },
+    {
+        "check":  "plant: the button says Plant",
+        "status":  "pass",
+        "detail":  "Plant"
+    },
+    {
+        "check":  "can: planting moves on to the watering can",
+        "status":  "pass",
+        "detail":  "Pick the watering can"
+    },
+    {
+        "check":  "water: choosing the can moves on to watering",
+        "status":  "pass",
+        "detail":  "Water it"
+    },
+    {
+        "check":  "details: watering moves on to the plot card, with the ring on Details",
+        "status":  "pass",
+        "detail":  "How is it growing?"
+    },
+    {
+        "check":  "growth: Details opens the plot card and the growth step shows over it",
+        "status":  "pass",
+        "detail":  "The growth bar"
+    },
+    {
+        "check":  "growth: the ring is round the Growth bar",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "growth: the message does not hide the Growth bar words",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "basket: the harvest step has the ring on the basket tool",
+        "status":  "pass",
+        "detail":  "Time to harvest"
+    },
+    {
+        "check":  "harvest: choosing the basket asks for a ripe plot, with the ring round one",
+        "status":  "pass",
+        "detail":  "Pick a lettuce"
+    },
+    {
+        "check":  "harvest: the green button says Harvest",
+        "status":  "pass",
+        "detail":  "Harvest"
+    },
+    {
+        "check":  "harvest: once a plot is chosen the one ring moves from the plot to the green Harvest button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "satchel: picking a lettuce moves on to the satchel, with the ring on it",
+        "status":  "pass",
+        "detail":  "Your satchel"
+    },
+    {
+        "check":  "satchel: it opens and the message steps aside",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "charm: closing the satchel moves on, with the ring on the charm pill",
+        "status":  "pass",
+        "detail":  "Make it pretty"
+    },
+    {
+        "check":  "decor: the step asks for an empty decor spot, with the ring round one",
+        "status":  "pass",
+        "detail":  "Pick a spot"
+    },
+    {
+        "check":  "decor: the message is not covering the decor spot",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "decor: walking there opens the sheet, and the ring is on Place",
+        "status":  "pass",
+        "detail":  "Place it"
+    },
+    {
+        "check":  "decor: placing the bird bath moves on to the charm",
+        "status":  "pass",
+        "detail":  "Charm went up"
+    },
+    {
+        "check":  "worn-out: the stamina is nearly empty",
+        "status":  "pass",
+        "detail":  "Stamina 10 / 100"
+    },
+    {
+        "check":  "bench: the step asks for the bench, with the ring round it",
+        "status":  "pass",
+        "detail":  "The bench"
+    },
+    {
+        "check":  "bench: the message is not covering the bench",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "bench: walking to it and sitting moves on to resting, with the one ring on Get up",
+        "status":  "pass",
+        "detail":  "Rest a while"
+    },
+    {
+        "check":  "bench: the bar fills and the step moves on to Get up",
+        "status":  "pass",
+        "detail":  "Back on your feet"
+    },
+    {
+        "check":  "bench: the ring is on Get up",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "village: it asks for the map, with the ring on it",
+        "status":  "pass",
+        "detail":  "To the village"
+    },
+    {
+        "check":  "village: the map opens (the practice farm has the village now)",
+        "status":  "pass",
+        "detail":  "map"
+    },
+    {
+        "check":  "store: the step shows on the map, with the ring on the General store",
+        "status":  "pass",
+        "detail":  "The general store"
+    },
+    {
+        "check":  "store: the ring is round the store",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: store: the ring is round the store",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: once its card is open the one ring moves to Go to the store",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: store: once its card is open the one ring moves to Go to the",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: on the store screen the message minimises itself, out of the way of the shop",
+        "status":  "pass",
+        "detail":  "▸ 30/58 · Seeds and supplies"
+    },
+    {
+        "check":  "counter: the pill names the step, and the ring is on Buy seeds and supplies",
+        "status":  "pass",
+        "detail":  "▸ 30/58 · Seeds and supplies"
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: counter: the pill names the step, and the ring is on Buy see",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "counter: the lease button is not offered on the practice farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sell: the counter step is minimised too, and the ring is on the Sell tab",
+        "status":  "pass",
+        "detail":  "▸ 31/58 · Sell your crops"
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: sell: the counter step is minimised too, and the ring is on ",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "away: leaving the counter, a pill stays at the bottom and says it goes back to the step",
+        "status":  "pass",
+        "detail":  "▸ Back to the tutorial: Sell your crops"
+    },
+    {
+        "check":  "away: no ring and no grey veil while the player is somewhere else",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "away: tapping the pill goes back to the counter, where the step shows again",
+        "status":  "pass",
+        "detail":  "counter"
+    },
+    {
+        "check":  "sell: with the Sell tab open the one ring moves to a Sell all button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: sell: with the Sell tab open the one ring moves to a Sell al",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sell: selling a stack moves on to going back to Buy",
+        "status":  "pass",
+        "detail":  "Back to Buy"
+    },
+    {
+        "check":  "sell: the store paid for it on a weekday",
+        "status":  "pass",
+        "detail":  "150 -\u003e 195"
+    },
+    {
+        "check":  "buy: the ring is on the Buy tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: buy: the ring is on the Buy tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "buy: next the carrot seeds are lit, and only they",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: buy: next the carrot seeds are lit, and only they",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "buy: once the seeds are in the basket the one ring moves to the Buy button, which the message does not cover",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: buy: once the seeds are in the basket the one ring moves to ",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "shop-back: buying moves on to the way home, with the ring on the counter back button and no Got it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: shop-back: buying moves on to the way home, with the ring on",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "shop-back: on the store screen the ring is on its leave button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: shop-back: on the store screen the ring is on its leave butt",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "shop-back: on the map the ring is on its close button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: shop-back: on the map the ring is on its close button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "home: the back buttons lead to the farm",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "upgrade: back on the farm the card is open again, pointing at the cottage",
+        "status":  "pass",
+        "detail":  "Upgrades"
+    },
+    {
+        "check":  "upgrade: with the cottage card open the one ring moves to Upgrades",
+        "status":  "pass",
+        "detail":  "Open Upgrades"
+    },
+    {
+        "check":  "upgrade: the upgrades screen starts with the message minimised, and the ring on the Bench row",
+        "status":  "pass",
+        "detail":  "▸ 38/58 · Pick the bench"
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: upgrade: the upgrades screen starts with the message minimis",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrade: picking the bench moves the one ring to the green button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: upgrade: picking the bench moves the one ring to the green b",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrade: booking moves on to the way back, with the ring on the back button and no Got it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: upgrade: booking moves on to the way back, with the ring on ",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "upgrade: back to the farm",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "pond: the step points at the pond",
+        "status":  "pass",
+        "detail":  "Time to fish"
+    },
+    {
+        "check":  "pond: the message is not covering the pond (the camera has room past the edge of the farm)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond: walking to the bank opens the pond card with Cast a line ringed",
+        "status":  "pass",
+        "detail":  "Cast a line"
+    },
+    {
+        "check":  "bite: casting moves on to waiting for a bite, with the ring on the round button",
+        "status":  "pass",
+        "detail":  "Land the fish"
+    },
+    {
+        "check":  "reel: a bite moves on to landing the fish, which explains holding the button to keep the fish in the zone",
+        "status":  "pass",
+        "detail":  "Hold the round button to lift the green zone, the box on the bar. Keep the fish inside the box until the bar on the right fills. Let go and the box sinks. If it slips off, cast again."
+    },
+    {
+        "check":  "keep: a catch moves on to Keep, with the ring on it",
+        "status":  "pass",
+        "detail":  "A catch!"
+    },
+    {
+        "check":  "night: the moon has the ring round it",
+        "status":  "pass",
+        "detail":  "End the day"
+    },
+    {
+        "check":  "night: the end-of-day panel opens, and the Sleep step shows over it",
+        "status":  "pass",
+        "detail":  "Sleep"
+    },
+    {
+        "check":  "morning: sleeping goes to the morning summary with the Saturday step over it",
+        "status":  "pass",
+        "detail":  "Saturday morning"
+    },
+    {
+        "check":  "morning: it is Saturday",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "market: on the farm again, the step asks for the map",
+        "status":  "pass",
+        "detail":  "To the market"
+    },
+    {
+        "check":  "market: the map shows the market step",
+        "status":  "pass",
+        "detail":  "The market"
+    },
+    {
+        "check":  "market: the one ring is on the market square",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: market: the one ring is on the market square",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "market: once its card is open the one ring moves to the go button, not both at once",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: market: once its card is open the one ring moves to the go b",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: the stall shows the stocking step, ringed on a space",
+        "status":  "pass",
+        "detail":  "Stock the stall"
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: stall: the stall shows the stocking step, ringed on a space",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: once the picker opens the one ring moves to the fish, and the space behind it is no longer ringed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: stall: once the picker opens the one ring moves to the fish,",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "stall: the fish is on the stall, and the step moves on to opening it, which says neighbours arrive one at a time",
+        "status":  "pass",
+        "detail":  "Press Open the stall. Neighbours arrive one at a time; the price setting on the right changes what they pay."
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: stall: the fish is on the stall, and the step moves on to op",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "market run: the visitors are explained, with the ring on Skip",
+        "status":  "pass",
+        "detail":  "Here they come. Neighbours visit your stall one by one and buy what they like. Watch them, or press Skip to jump to the results."
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: market run: the visitors are explained, with the ring on Ski",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "results: Skip jumps to the results, with the step over them",
+        "status":  "pass",
+        "detail":  "How did it go?"
+    },
+    {
+        "check":  "results: the next step points at Head home and does not cover it",
+        "status":  "pass",
+        "detail":  "Head home"
+    },
+    {
+        "check":  "clear (P20): the card is not over the ring: results: the next step points at Head home and does not cove",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "night 2: back on the farm, the moon is ringed again",
+        "status":  "pass",
+        "detail":  "One more night"
+    },
+    {
+        "check":  "night 2: the last step skips the Good morning screen, so Grandpas goodbye shows alone on the farm (P20)",
+        "status":  "pass",
+        "detail":  "Back to school"
+    },
+    {
+        "check":  "done: the last step is Grandpa saying goodbye",
+        "status":  "pass",
+        "detail":  "Say goodbye"
+    },
+    {
+        "check":  "handover: Say goodbye opens the storybook at the end of the holidays",
+        "status":  "pass",
+        "detail":  "The end of the holidays"
+    },
+    {
+        "check":  "handover: then the real farm opens with the arrival letter",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "real: the real farm has the story task, not the practice one",
+        "status":  "pass",
+        "detail":  "Open up the cottage"
+    },
+    {
+        "check":  "real: the walkthrough is over, and does not run again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "real: the real farm has its lots for sale back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "real: no farm tip card (the practice taught it)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "real: no satchel tip card either",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "continue: after the practice, Continue goes straight to the real farm",
+        "status":  "pass",
+        "detail":  "Open up the cottage"
+    },
+    {
+        "check":  "replay: How to play offers the practice again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "replay: it starts the practice farm from the welcome",
+        "status":  "pass",
+        "detail":  "Welcome to Grandpa’s farm"
+    },
+    {
+        "check":  "replay: skipping it goes back to the real farm, not the intro",
+        "status":  "pass",
+        "detail":  "Open up the cottage"
+    }
+]

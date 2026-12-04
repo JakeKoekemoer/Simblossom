@@ -1,0 +1,126 @@
+namespace Simblossom.Contracts;
+
+public readonly record struct Pt(float X, float Y);
+
+public readonly record struct Box(float X, float Y, float W, float H)
+{
+    public float Right => X + W;
+    public float Bottom => Y + H;
+    public Pt Centre => new(X + W / 2, Y + H / 2);
+    public bool Contains(float x, float y) => x >= X && x <= Right && y >= Y && y <= Bottom;
+}
+
+/// <summary>Where a plot's centre is, in farm-world units (1480 × 700).</summary>
+public sealed record PlotSpot(string Id, float X, float Y);
+
+/// <summary>A picture placed on the farm: the asset key and the world rectangle it fills.</summary>
+public sealed record PlacedArt(string Asset, Box Rect);
+
+/// <summary>A small prop that used to be baked into the base map and is now a sorted sprite: its art, where it sits and the y of the ground under it.</summary>
+public sealed record MapProp(string Asset, Box Rect, float GroundY);
+
+public sealed record FenceLevelArt(PlacedArt Back, PlacedArt Front);
+
+/// <summary>A field: the home field ("field") or the field a lot becomes when farm land is built on it.</summary>
+public sealed record FieldLayout(
+    string Id,
+    string Name,
+    Pt Sign,
+    Pt Centre,
+    IReadOnlyList<PlotSpot> Plots,
+    IReadOnlyDictionary<int, FenceLevelArt> Fences);
+
+/// <summary>A build lot: an empty home lot, or a parcel that is for sale first.</summary>
+public sealed record LotLayout(
+    string Key,
+    string Name,
+    bool IsParcel,
+    Pt Centre,
+    Box Box,
+    IReadOnlyList<Pt> Polygon,
+    int Price,
+    Pt? Sign,
+    string? OverlayAsset,
+    PlacedArt Farmland);
+
+public sealed record BuildingLayout(string Id, string Name, Box HitBox, Pt Origin, float Scale, Pt Sparkle);
+
+public sealed record BuildItemLayout(string Key, string Name, string Effect, int Cost, float W, float H, float AnchorX, float AnchorY, string? Asset);
+
+/// <summary>Something that blocks walking: an ellipse (circle) or a rectangle, in world units.</summary>
+/// <summary>A place a decoration can stand (content/farm-decor.json). The wall spot takes wall decorations only; a spot with a <see cref="Lot"/> exists once that parcel is bought.</summary>
+public sealed record DecorSpot(string Id, float X, float Y, string? Lot = null, bool Wall = false);
+
+/// <summary>One piece of starting clutter (content/farm-clutter.json). A spot with a <see cref="Lot"/> belongs to that purchasable parcel.</summary>
+public sealed record ClutterSpot(string Id, string Kind, float X, float Y, string? Lot = null);
+
+/// <summary>The pond: its water (an ellipse, which also blocks walking), where the farmer fishes from on the south bank, and what they look at (SB-9).</summary>
+public sealed record PondLayout(Pt Centre, float Rx, float Ry, Pt FishingSpot, Pt LookAt);
+
+/// <summary>A rock, stump or mushroom patch on the meadow (content/farm-debris.json).</summary>
+public sealed record DebrisSpot(string Id, string Kind, float X, float Y);
+
+/// <summary>
+/// What the cottage bench looks at and the small things round it (SB-25 to SB-28): the point the camera frames while sitting, which way the
+/// farmer faces, the five bell-flowers at the bench's feet, and the places the visitors come to (the robin's perch, the butterfly's three
+/// points, the hedgehog's start and end, the cat's place beside the farmer).
+/// </summary>
+public sealed record BenchLayout(Pt LookAt, bool FacingLeft, IReadOnlyList<Pt> Flowers, Pt Robin, IReadOnlyList<Pt> Butterfly, Pt HedgehogFrom, Pt HedgehogTo, Pt Cat);
+
+public sealed record Blocker(string Label, bool IsEllipse, float X, float Y, float W, float H)
+{
+    public static Blocker Ellipse(string label, float cx, float cy, float rx, float ry) => new(label, true, cx, cy, rx, ry);
+    public static Blocker Rect(string label, float x, float y, float w, float h) => new(label, false, x, y, w, h);
+}
+
+/// <summary>The farm screen's data from the approved design (content/farm-layout.json + farm-nav.json).</summary>
+public sealed record FarmLayout(
+    float Width,
+    float Height,
+    IReadOnlyList<float> ZoomSteps,
+    IReadOnlyDictionary<string, FieldLayout> Fields,
+    IReadOnlyList<LotLayout> Lots,
+    IReadOnlyDictionary<string, BuildingLayout> Buildings,
+    IReadOnlyList<BuildItemLayout> BuildMenu,
+    IReadOnlyList<Blocker> Blockers,
+    int CellSize,
+    Pt Spawn,
+    Pt Bench,
+    Pt OrderBox,
+    IReadOnlyList<DebrisSpot>? DebrisSpots = null,
+    IReadOnlyList<ClutterSpot>? ClutterSpotList = null,
+    IReadOnlyList<DecorSpot>? DecorSpotList = null,
+    PondLayout? Pond = null,
+    BenchLayout? BenchPlace = null,
+    IReadOnlyList<MapProp>? MapPropList = null)
+{
+    public IReadOnlyList<MapProp> MapProps => MapPropList ?? [];
+
+    public const string HomeField = "field";
+
+    public IReadOnlyList<DebrisSpot> Debris => DebrisSpots ?? [];
+
+    public IReadOnlyList<ClutterSpot> ClutterSpots => ClutterSpotList ?? [];
+
+    public IReadOnlyList<DecorSpot> DecorSpots => DecorSpotList ?? [];
+
+    /// <summary>Half the size of a plot's tap diamond (SPEC §3.5).</summary>
+    public const float PlotHalfWidth = 18.4f, PlotHalfHeight = 9.2f;
+
+    /// <summary>The step between neighbouring plots along a row and along a column of the iso grid.</summary>
+    public const float GridStepX = 36.8f, GridStepY = 18.4f;
+
+    public LotLayout? Lot(string key)
+    {
+        foreach (var lot in Lots) if (lot.Key == key) return lot;
+        return null;
+    }
+
+    public PlotSpot? FindPlot(string plotId)
+    {
+        foreach (var field in Fields.Values)
+            foreach (var p in field.Plots)
+                if (p.Id == plotId) return p;
+        return null;
+    }
+}

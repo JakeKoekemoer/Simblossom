@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Title</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&amp;family=Nunito:wght@500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4F6B56}a:hover{color:#3A5040}
+button{cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 915px; height: 412px; overflow: hidden; background: #A5BF7A; font-family: 'Nunito', system-ui, sans-serif; color: #4A372B">
+  <img src="/_blob/0d904c400acc1511a7872244bdc30365" alt="The farm at golden hour" style="position: absolute; left: -120px; top: -150px; width: 1150px; height: 719px">
+  <div style="position: absolute; inset: 0; background: rgba(247, 238, 219, 0.18)"></div>
+  <div style="position: absolute; left: 20px; top: 14px; display: flex; flex-direction: column; align-items: flex-start">
+    <h1 style="margin: 0"><img src="/_blob/5f90c6b120562d2e277a3f74da82d7b5" alt="SimBlossom" style="display: block; width: 430px; height: 102px"></h1>
+    <span style="margin: -4px 0 0 58px; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 16px; font-weight: 600; color: #3B2C22; background: rgba(251, 245, 232, 0.8); border-radius: 999px; padding: 2px 12px">a countryside story</span>
+  </div>
+  <div style="position: absolute; left: 36px; bottom: 32px; display: flex; flex-direction: column; gap: 12px; width: 300px">
+    <a href="AndFarm.dc.html" style="text-decoration: none; color: #4A372B; display: flex; align-items: center; gap: 14px; background: rgba(251, 245, 232, 0.97); border: 1.5px solid rgba(90, 67, 52, 0.55); border-radius: 20px; box-shadow: 0 8px 22px rgba(59, 44, 34, 0.22); padding: 12px 16px 12px 12px">
+      <img src="/_blob/0dba997a9c925580c6d6d12698e54a54" alt="" style="width: 64px; height: 52px; object-fit: contain">
+      <span style="display: flex; flex-direction: column; flex-grow: 1; line-height: 1.25">
+        <span style="font-family: 'Fraunces', Georgia, serif; font-size: 20px; font-weight: 700">Continue</span>
+        <span style="font-size: 13px; font-weight: 700; color: #6E5A49">Hollyhock Farm · Spring, Day 12</span>
+      </span>
+      <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: #4F6B56; color: #FBF5E8; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800">›</span>
+    </a>
+    <div style="display: flex; gap: 10px">
+      <a href="AndNewFarm.dc.html" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #FBF5E8; color: #4A372B; border: 1.5px solid rgba(90, 67, 52, 0.5); flex: 1; background: rgba(251, 245, 232, 0.94)">New farm</a>
+      <button onClick="{{openSettings}}" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #FBF5E8; color: #4A372B; border: 1.5px solid rgba(90, 67, 52, 0.5); flex: 1; background: rgba(251, 245, 232, 0.94)">Settings</button>
+    </div>
+  </div>
+  <div style="position: absolute; right: 28px; bottom: 22px; font-size: 12px; font-weight: 700; color: #3B2C22; background: rgba(251, 245, 232, 0.88); border-radius: 999px; padding: 5px 12px">Offline · saves stay on this phone</div>
+
+  <sc-if value="{{settingsOpen}}" hint-placeholder-val="{{false}}">
+    <button onClick="{{closeSettings}}" aria-label="Close settings" style="position: absolute; inset: 0; border: none; padding: 0; background: rgba(59, 44, 34, 0.3)"></button>
+    <aside style="position: absolute; right: 12px; top: 12px; bottom: 12px; box-sizing: border-box; background: #FBF5E8; border: 1.5px solid rgba(90, 67, 52, 0.55); border-radius: 24px; box-shadow: 0 12px 30px rgba(59, 44, 34, 0.28); padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; width: 340px">
+      <div style="display: flex; align-items: center; gap: 10px"><span style="font-family: 'Fraunces', Georgia, serif; font-size: 24px; font-weight: 700; line-height: 1.15; flex-grow: 1">Settings</span><button onClick="{{closeSettings}}" aria-label="Close" style="box-sizing: border-box; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(251, 245, 232, 0.96); border: 1.5px solid rgba(90, 67, 52, 0.5); box-shadow: 0 4px 12px rgba(59, 44, 34, 0.16); text-decoration: none; color: #4A372B; font: 800 20px Nunito, sans-serif; cursor: pointer; padding: 0">×</button></div>
+      <sc-for list="{{toggles}}" as="t" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 800"><span>{{t.label}}</span>
+          <button onClick="{{t.flip}}" role="switch" aria-label="{{t.label}}" aria-checked="{{t.on}}" style="width: 56px; height: 34px; flex-shrink: 0; border-radius: 999px; border: 1.5px solid rgba(90, 67, 52, 0.5); background: {{t.bg}}; padding: 4px; display: flex; justify-content: {{t.justify}}"><span style="width: 24px; height: 24px; border-radius: 50%; background: #FBF5E8; box-shadow: 0 1px 3px rgba(59, 44, 34, 0.3)"></span></button>
+        </div>
+      </sc-for>
+      <span style="font-size: 12px; font-weight: 700; color: #6E5A49">Everything else lives in the in-game menu.</span>
+      <button onClick="{{closeSettings}}" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; padding: 0 16px; font: 800 15px Nunito, system-ui, sans-serif; text-decoration: none; cursor: pointer; text-align: center; background: #4F6B56; color: #FBF5E8; border: 1.5px solid #3B2C22; margin-top: auto">Done</button>
+    </aside>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":915,"height":412}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { settings: false, music: true, sfx: true, large: false, calm: false }; }
+  renderVals() {
+    const s = this.state;
+    const t = (label, key) => ({ label, on: s[key] ? 'true' : 'false', bg: s[key] ? '#4F6B56' : '#E6D6B4', justify: s[key] ? 'flex-end' : 'flex-start',
+      flip: () => this.setState({ [key]: !s[key] }) });
+    return {
+      settingsOpen: s.settings,
+      openSettings: () => this.setState({ settings: true }),
+      closeSettings: () => this.setState({ settings: false }),
+      toggles: [t('Music', 'music'), t('Sound effects', 'sfx'), t('Large text', 'large'), t('Reduced effects', 'calm')]
+    };
+  }
+}
+</script>
+</body>
+</html>

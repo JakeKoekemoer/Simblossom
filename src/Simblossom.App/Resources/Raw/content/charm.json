@@ -1,0 +1,24 @@
+{
+  "_comment": "SB-17 farm charm (Appendix B22). Penalties are zero or below, bonuses zero or above. Clutter spots have their own values in farm-clutter.json; decorations in decorations.json. Debris counts with the clutter. Labels: a score at or above 'min' reads as that label, the first label catches everything below.",
+  "overgrownPlot": -1,
+  "debris": -2,
+  "buildingPerLevel": 3,
+  "buildings": ["cottage", "shed", "greenhouse", "coop"],
+  "fencePerLevel": 1,
+  "lotBuildings": { "orchard": 8, "hives": 4, "stand": 3, "polytunnel": 2, "shed": 1, "hutch": 2 },
+  "flowerCrop": "sunflower",
+  "flowerMinStage": 3,
+  "flowerPerPlot": 1,
+  "flowerCap": 10,
+  "orchardBlossom": 2,
+  "multiplierClamp": 100,
+  "multiplierPerMillePerPoint": 2,
+  "labels": [
+    { "label": "Neglected", "min": -1000000 },
+    { "label": "Untidy", "min": -59 },
+    { "label": "Plain", "min": -19 },
+    { "label": "Tidy", "min": 20 },
+    { "label": "Lovely", "min": 60 },
+    { "label": "Charming", "min": 100 }
+  ]
+}

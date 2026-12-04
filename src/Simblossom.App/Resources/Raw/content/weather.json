@@ -1,0 +1,10 @@
+{
+  "_comment": "Appendix B4. Chances in percent per season; hotShare = share of sunny days that are hot. Spring Day 1 of Year 1 is always sunny.",
+  "firstRainNotBeforeDay": 3,
+  "seasons": {
+    "Spring": { "sunny": 50, "cloudy": 25, "rain": 25, "hotShare": 0 },
+    "Summer": { "sunny": 60, "cloudy": 25, "rain": 15, "hotShare": 35 },
+    "Autumn": { "sunny": 40, "cloudy": 30, "rain": 30, "hotShare": 0 },
+    "Winter": { "sunny": 45, "cloudy": 35, "rain": 20, "hotShare": 0 }
+  }
+}

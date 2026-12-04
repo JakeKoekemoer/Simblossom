@@ -1,0 +1,177 @@
+[
+    {
+        "check":  "start: a new farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch3: meeting the grower plays the scene",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch3: it starts with the pumpkins",
+        "status":  "pass",
+        "detail":  "You\u0027re the new one. I\u0027ve got pumpkins rotting in a shed across the river because there\u0027s no one to sell them to."
+    },
+    {
+        "check":  "ch3: the soil advice offers two choices",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch3: selling their pumpkins gets the reply",
+        "status":  "pass",
+        "detail":  "Could you? I\u0027ll put some honey and eggs on the board too."
+    },
+    {
+        "check":  "ch3: the scene ends back on the chat",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch3: the supplier board is open at the counter",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch3: buying a neighbour good says what it cost",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch4: the depot scene plays with the driver",
+        "status":  "pass",
+        "detail":  "That depot\u0027s been boarded up since they left. I keep thinking: one loading dock, one shared van, everyone\u0027s small orders in one run."
+    },
+    {
+        "check":  "ch4: the contract screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch4: it names the offer",
+        "status":  "pass",
+        "detail":  "Exclusive regional supply agreement"
+    },
+    {
+        "check":  "ch4: it has no accept button, only the journal and the neighbours",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch4: Keep it in the journal opens the journal",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch4: the journal shows the task as done",
+        "status":  "pass",
+        "detail":  "Read the distributor\u0027s offer"
+    },
+    {
+        "check":  "ch4: residents are asked what they make of the offer",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch4: the shopkeeper answers",
+        "status":  "pass",
+        "detail":  "Good money. Steady money. I\u0027d lose my greens, but I\u0027d not blame you. Rent\u0027s rent."
+    },
+    {
+        "check":  "ch5: Lay them out is offered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ch5: the reveal plays: handwriting, the farmer thought, the clue recap",
+        "status":  "pass",
+        "detail":  "3"
+    },
+    {
+        "check":  "ch5: the depot card offers the meeting",
+        "status":  "pass",
+        "detail":  "Go to the meeting"
+    },
+    {
+        "check":  "ch5: the meeting has five voices",
+        "status":  "pass",
+        "detail":  "5"
+    },
+    {
+        "check":  "finale: the choice screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "finale: two cards, no timer",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "finale: it says you can take your time",
+        "status":  "pass",
+        "detail":  "You can take your time."
+    },
+    {
+        "check":  "finale: Not yet returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "finale: the journal brings the decision back",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "finale: the decision opens the choice again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ending: the cooperative ending scene plays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ending: it starts with the cafÃ© owner and the cake",
+        "status":  "pass",
+        "detail":  "I\u0027m making a cake shaped like a delivery van. It\u0027s not going well. It\u0027s going to be delicious."
+    },
+    {
+        "check":  "ending: the ending screen follows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ending: Roll credits shows the credits",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ending: credits go back to the ending",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ending: Keep farming returns to the farm",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "ending: the menu now offers Credits",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "post-game: residents have new lines after an ending",
+        "status":  "pass",
+        "detail":  "Shelf\u0027s full, roof\u0027s mended, and half the village argues about it over my counter. Marvellous."
+    },
+    {
+        "check":  "post-game: the decision button is gone once chosen",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

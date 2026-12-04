@@ -1,0 +1,40 @@
+{
+  "_comment": "Appendix C4-C5 order slips and B19. arrives: when the slip lands in the order box. reward.coins is fixed for story slips. 'No deadline' is always printed by the slip screen.",
+  "slips": [
+    {
+      "id": 13,
+      "lines": [ { "item": "lettuce", "quantity": 8, "address": "school_cook" }, { "item": "potato", "quantity": 6, "address": "school_cook" } ],
+      "note": "The first slip. Signed only \"the kitchen\".",
+      "rewardCoins": 180,
+      "friendship": { "school_cook": 30 },
+      "arrives": { "on": "afterObjective", "id": "c1c" }
+    },
+    {
+      "id": 14,
+      "lines": [
+        { "item": "lettuce", "quantity": 6, "address": "cafe_owner" },
+        { "item": "potato", "quantity": 10, "address": "school_cook" },
+        { "item": "strawberry", "quantity": 2, "address": "care_worker" }
+      ],
+      "note": "Same neat columns as last week. Different handwriting.",
+      "clue": "We all order on the same paper now. The school cook started it. Easier for you, she said.",
+      "rewardCoins": 210,
+      "friendship": { "cafe_owner": 30, "school_cook": 30, "care_worker": 30 },
+      "arrives": { "on": "chapterStart", "id": "ch2" }
+    },
+    {
+      "id": 20,
+      "lines": [
+        { "item": "lettuce", "quantity": 8, "address": "cafe_owner" },
+        { "item": "potato", "quantity": 10, "address": "school_cook" },
+        { "item": "carrot", "quantity": 4, "address": "school_cook" },
+        { "item": "sunflower", "quantity": 4, "address": "care_worker" },
+        { "item": "egg", "quantity": 4, "address": "shopkeeper" }
+      ],
+      "note": "Signed by five different people. One of them is the delivery driver.",
+      "rewardCoins": 560,
+      "friendship": { "cafe_owner": 30, "school_cook": 30, "care_worker": 30, "shopkeeper": 30 },
+      "arrives": { "on": "afterObjective", "id": "c4b" }
+    }
+  ]
+}

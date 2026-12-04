@@ -1,0 +1,192 @@
+[
+    {
+        "check":  "title: the phone is upright, so the screen is too",
+        "status":  "pass",
+        "detail":  "w=1080 h=2400 portrait=True"
+    },
+    {
+        "check":  "title: every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: the three farms are stacked down the screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "title: Settings and How to play sit side by side under them",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings: the panel opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings: every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings: the Sound tab has Music and Sound effects",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings: the Display tab has Large text and Reduced effects",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings display tab: every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quick settings: Done closes it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: the Field guide opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "guide: the topics are above the reading panel when upright",
+        "status":  "pass",
+        "detail":  "list y=163 h=788; reader y=981"
+    },
+    {
+        "check":  "guide: tapping a topic shows it",
+        "status":  "pass",
+        "detail":  "Welcome to the Field guide"
+    },
+    {
+        "check":  "guide: Back returns to the title",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: it opens on naming the farm",
+        "status":  "pass",
+        "detail":  "Name your farm"
+    },
+    {
+        "check":  "new farm step 1 (names): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "typing: the name fields are in the top half, where the keyboard will not cover them",
+        "status":  "pass",
+        "detail":  "name bottom=466 farm bottom=671 view h=2400"
+    },
+    {
+        "check":  "typing: the name typed with the keyboard up is on the farmer card",
+        "status":  "pass",
+        "detail":  "Willow"
+    },
+    {
+        "check":  "typing: the screen is still New farm after the keyboard closes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "typing: the farm name followed the name (Willow\u0027s Farm) until it is typed over",
+        "status":  "pass",
+        "detail":  "of Willow\u0027s Farm"
+    },
+    {
+        "check":  "new farm: Design your farmer opens the farmer step",
+        "status":  "pass",
+        "detail":  "Your farmer"
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (Skin): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: the Skin tab shows five skin tiles in two rows of three",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (hair tab): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (top tab): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (bottoms tab): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (shoes tab): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (hat tab): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm step 2 (the farmer) (item tab): every control is inside the view (1080 x 2400)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: the Hair tab has its colour swatches",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: the three farmer buttons and previous / next fit under the tiles",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "new farm: choosing Man changes the card",
+        "status":  "pass",
+        "detail":  "Man · he/him"
+    },
+    {
+        "check":  "new farm: a tile can be chosen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "begin: the last category\u0027s forward button says Begin",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "begin: and it reads Begin",
+        "status":  "pass",
+        "detail":  "Begin"
+    },
+    {
+        "check":  "begin: the practice farm is on a landscape screen",
+        "status":  "pass",
+        "detail":  "w=2400 h=1080 portrait=False"
+    },
+    {
+        "check":  "begin: the screen says to turn the phone sideways",
+        "status":  "pass",
+        "detail":  "The game is played sideways: turn your phone to landscape."
+    }
+]

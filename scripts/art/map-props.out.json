@@ -1,0 +1,38 @@
+[
+ {
+  "name": "skep",
+  "asset": "props/map_skep",
+  "x": 507,
+  "y": 183.4,
+  "w": 62,
+  "h": 67.5,
+  "groundY": 247.9
+ },
+ {
+  "name": "shedbarrel",
+  "asset": "props/map_shedbarrel",
+  "x": 1032.3,
+  "y": 405,
+  "w": 44.1,
+  "h": 28.4,
+  "groundY": 430.4
+ },
+ {
+  "name": "coopboard",
+  "asset": "props/map_coopboard",
+  "x": 1096,
+  "y": 494.2,
+  "w": 31.2,
+  "h": 53.8,
+  "groundY": 545
+ },
+ {
+  "name": "cottagecrates",
+  "asset": "props/map_cottagecrates",
+  "x": 596.4,
+  "y": 272.8,
+  "w": 74.3,
+  "h": 48.6,
+  "groundY": 318.4
+ }
+]

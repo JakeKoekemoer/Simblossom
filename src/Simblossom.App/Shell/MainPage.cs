@@ -1,0 +1,262 @@
+using Microsoft.Extensions.Logging;
+using Simblossom.App.Debugging;
+using Simblossom.App.Screens.Day;
+using Simblossom.App.Screens.Farm;
+using Simblossom.App.Screens.Gallery;
+using Simblossom.App.Screens.Start;
+using Simblossom.App.Screens.Story;
+using Simblossom.App.Screens.System;
+using Simblossom.App.Screens.Village;
+using Simblossom.App.Services;
+using Simblossom.Engine;
+using Simblossom.Rendering.Assets;
+using Simblossom.Rendering.Cache;
+
+namespace Simblossom.App.Shell;
+
+/// <summary>
+/// The single page of the app: it holds the <see cref="ScreenHost"/>, registers every screen, and passes the
+/// Android back button and the debug set-up commands on.
+/// </summary>
+public sealed class MainPage : ContentPage
+{
+    private readonly AssetCatalog _catalog;
+    private readonly BitmapCache _cache;
+    private readonly GameServices _game;
+    private readonly AppSettings _settings;
+    private readonly ScreenHost _host;
+    private readonly Simblossom.Audio.GameAudio _audio;
+    private AssetGalleryView? _gallery;
+    private MapPerfView? _mapPerf;
+
+    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache, GameServices game, AppSettings settings, Simblossom.Audio.GameAudio audio)
+    {
+        _catalog = catalog;
+        _cache = cache;
+        _game = game;
+        _settings = settings;
+        _audio = audio;
+        BackgroundColor = (Color)Application.Current!.Resources["Parchment"];
+        // Backgrounds bleed to the screen edges; each screen keeps its own controls inside the safe area (D1).
+        SafeAreaEdges = SafeAreaEdges.None;
+
+        var farm = new FarmScreen(game, catalog, cache);
+        _host = new ScreenHost(game, settings, farm, audio);
+        Controls.Ui.Audio = audio;
+        RegisterScreens();
+        Content = _host;
+
+        settings.Changed += () => { SettingsApplier.Apply(settings, _host); audio.ApplySettings(); };
+        SettingsApplier.Apply(settings, _host);
+        game.LoadMessage += _host.Toast;
+
+        Loaded += (_, _) =>
+        {
+            log.LogInformation("MainPage loaded (first frame); {Count} assets in the catalog", catalog.Entries.Count);
+            bool audioStarted = audio.Start();
+            log.LogInformation("Audio output started: {Started}", audioStarted);
+            UiProbe.Note($"audio started={audioStarted}");
+            audio.SetPlace(Simblossom.Audio.MusicPlace.Farm);
+            _host.Go(ScreenHost.Title);
+        };
+
+        DebugCommandBus.Command += OnDebugCommand;
+    }
+
+    private void RegisterScreens()
+    {
+        _host.Register("title", () => new TitleScreen(_host));
+        _host.Register("newfarm", () => new NewFarmScreen(_host));
+        _host.Register("deletefarm", () => new DeleteFarmPanel(_host));
+        _host.Register("quicksettings", () => new SettingsScreen(_host, quick: true));
+        _host.Register("endofday", () => new EndOfDayPanel(_host));
+        _host.Register("morning", () => new MorningSummaryScreen(_host));
+        _host.Register("calendar", () => new CalendarPanel(_host));
+        _host.Register("plotdetails", () => new PlotDetailsPanel(_host));
+        _host.Register("satchel", () => new SatchelPanel(_host));
+        _host.Register("storage", () => new StoragePanel(_host));
+        _host.Register("wardrobe", () => new WardrobeScreen(_host));
+        _host.Register("menu", () => new MenuPanel(_host));
+        _host.Register("settings", () => new SettingsScreen(_host, quick: false));
+        _host.Register("quit", () => new QuitPanel(_host));
+        _host.Register("map", () => new VillageMapScreen(_host));
+        _host.Register("store", () => new ConversationScreen(_host, isStore: true));
+        _host.Register("resident", () => new ConversationScreen(_host, isStore: false));
+        _host.Register("counter", () => new StoreCounterScreen(_host));
+        _host.Register("marketstall", () => new MarketStallScreen(_host));
+        _host.Register("marketscene", () => new MarketSceneScreen(_host));
+        _host.Register("marketresults", () => new MarketResultsScreen(_host));
+        _host.Register("upgrades", () => new UpgradesScreen(_host));
+        _host.Register("workshop", () => new CraftScreen(_host, "workshop"));
+        _host.Register("kitchen", () => new CraftScreen(_host, "kitchen"));
+        _host.Register("build", () => new BuildPanel(_host));
+        _host.Register("stand", () => new StandPanel(_host));
+        _host.Register("greenhouse", () => new GreenhousePanel(_host));
+        _host.Register("cafe", () => new CafeScreen(_host));
+        _host.Register("scene", () => new SceneScreen(_host));
+        _host.Register("journal", () => new JournalScreen(_host));
+        _host.Register("deliver", () => new DeliverScreen(_host));
+        _host.Register("intro", () => new IntroScreen(_host));
+        _host.Register("contract", () => new ContractScreen(_host));
+        _host.Register("finale", () => new FinaleScreen(_host));
+        _host.Register("ending", () => new EndingScreen(_host));
+        _host.Register("credits", () => new CreditsScreen(_host));
+        _host.Register("tip", () => new TipPanel(_host));
+        _host.Register("guide", () => new GuideScreen(_host));
+        _host.Register("backup", () => new BackupPanel(_host));
+        _host.Register("crashreports", () => new CrashReportsPanel(_host));
+        _host.Register("restore", () => new RestorePanel(_host));
+#if DEBUG
+        _host.Register("debug", () => new DebugPanel(_host));
+#endif
+    }
+
+    /// <summary>The Android back button: close the top panel, else go back a screen, else ask to quit (SPEC §3.5).</summary>
+    protected override bool OnBackButtonPressed()
+    {
+        if (Content != _host)
+        {
+            Content = _host;
+            _host.Report();
+            return true;
+        }
+        return _host.Back() || base.OnBackButtonPressed();
+    }
+
+    /// <summary>
+    /// Debug set-up commands (Debug builds only): screen &lt;id&gt;[:arg], newfarm [seed], back, gallery &lt;row&gt;,
+    /// asset &lt;key&gt;, mapperf, setting &lt;name&gt; on|off; everything else goes to the farm.
+    /// </summary>
+#if DEBUG
+    private static int Recurse(int depth) => depth > 0 ? Recurse(depth + 1) + 1 : 0;
+#endif
+
+    private void OnDebugCommand(string[] words)
+    {
+        switch (words[0])
+        {
+            case "screen" when words.Length > 1 && words[1] == "gallery":
+                ShowGallery();
+                break;
+            case "screen" when words.Length > 1:
+                Content = _host;
+                if (words[1] == "farm" && _game.Session is null && !_game.Load(1)) _game.StartNew(new NewGameOptions(2026), slot: 1);
+                _host.Go(words[1]);
+                break;
+            case "newfarm":
+                ulong seed = words.Length > 1 && ulong.TryParse(words[1], out ulong s) ? s : 2026;
+                Content = _host;
+                _game.StartNew(new NewGameOptions(seed), slot: words.Length > 2 && int.TryParse(words[2], out int slot) ? slot : 1);
+                _host.ShowFarm();
+                break;
+            case "back":
+                OnBackButtonPressed();
+                break;
+            case "closepanels":
+                _host.CloseAllPanels();
+                _host.Report();
+                break;
+            case "practice": // start the practice farm from the farm that is open (a replay)
+                _game.BeginPractice(firstRun: false);
+                _host.ShowFarm();
+                break;
+            case "setting" when words.Length > 2:
+                SetSetting(words[1], words[2] == "on");
+                break;
+            case "deleteslots":
+                for (int i = 1; i <= 3; i++) _game.Saves.Delete(i, "debug");
+                _host.Go(ScreenHost.Title);
+                break;
+            case "gallery" when words.Length > 1 && int.TryParse(words[1], out int row):
+                ShowGallery().ShowRow(row);
+                break;
+#if DEBUG
+            case "crash":
+                // SB-35 (Debug only): "crash" throws on the UI thread outside this handler's catch, so the app really dies and leaves a
+                // report; "crash overflow" recurses until the stack overflows (leaves only Android's exit record); "crash java" throws a Java exception.
+                if (words.Length > 1 && words[1] == "overflow") new Android.OS.Handler(Android.OS.Looper.MainLooper!).Post(() => Recurse(1));
+                else if (words.Length > 1 && words[1] == "java") new Android.OS.Handler(Android.OS.Looper.MainLooper!).Post(() => throw new Java.Lang.IllegalStateException("Debug crash (java)"));
+                else new Android.OS.Handler(Android.OS.Looper.MainLooper!).Post(() => throw new InvalidOperationException("Debug crash on the UI thread"));
+                break;
+            case "report" when words.Length > 1:
+                // SB-36 (Debug only): "report 3" writes three sample reports without crashing, for the Crash reports screen.
+                if (int.TryParse(words[1], out int sample))
+                    for (int i = 0; i < Math.Clamp(sample, 0, 25); i++)
+                        Diagnostics.Store.Write(DateTime.Now.AddMinutes(-i), "Crash · SampleException", "Sample report " + (i + 1) + "\nWritten by the Debug report command.\n");
+                break;
+#endif
+            case "drawperf":
+            {
+                var perf = _host.FarmScreen.Canvas.Scene.Times.Summary();
+                if (words.Length > 1 && words[1] == "reset") _host.FarmScreen.Canvas.Scene.Times.Clear();
+                UiProbe.Note($"drawperf frames={perf.Frames} avg={perf.Average:0.00} p95={perf.P95:0.00} max={perf.Max:0.00}");
+                break;
+            }
+            case "mapperf":
+                _mapPerf ??= new MapPerfView(_catalog, _cache);
+                Content = _mapPerf;
+                UiProbe.Screen("debug.mapperf");
+                bool half = words.Length > 1 && words[1] == "half";
+                Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), () => _mapPerf.Run(half));
+                break;
+            case "view":
+                _host.ReportView();
+                break;
+            case "orientation" when words.Length > 1:
+                // orientation landscape | free: the emulator checks pin the app to landscape; "free" gives the phone its say again
+                _host.ForceLandscape = words[1] == "landscape";
+                break;
+            case "buzz":
+                // buzz [strong]: the vibration with the Vibration setting as it is; it must never crash (P21 check)
+                _settings.Buzz(words.Length > 1 && words[1] == "strong");
+                UiProbe.Note($"buzz haptics={_settings.Haptics}");
+                break;
+            case "audio":
+                UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed} voices={_settings.Voices} voicevolume={_settings.VoiceVolume} spoken={_audio.LinesSpoken} lastvoice={_audio.LastVoice ?? "-"} lastline={_audio.LastLineSeconds:0.0}s speaking={_audio.Engine.VoicePlaying}");
+                break;
+            case "fishgallery":
+                Content = new Simblossom.App.Screens.Gallery.FishGalleryView();
+                UiProbe.Screen("debug.fishgallery");
+                break;
+            case "asset":
+                ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);
+                break;
+            case "probe" when _host.CurrentScreen != ScreenHost.Farm || _host.Panels.Count > 0:
+                _host.Report();
+                break;
+            default:
+                _host.FarmScreen.OnDebugCommand(words);
+                break;
+        }
+    }
+
+    private void SetSetting(string name, bool on)
+    {
+        switch (name)
+        {
+            case "music": _settings.Music = on; break;
+            case "sound": _settings.SoundEffects = on; break;
+            case "voices": _settings.Voices = on; break;
+            case "largetext": _settings.LargeText = on; break;
+            case "reducedeffects": _settings.ReducedEffects = on; break;
+            case "haptics": _settings.Haptics = on; break;
+            case "lefthanded": _settings.LeftHanded = on; break;
+            case "strongoutlines": _settings.StrongOutlines = on; break;
+            case "tips": _settings.Tips = on; break;
+            case "iconlabels": _settings.IconLabels = on; break;
+        }
+        _host.Report();
+    }
+
+    private AssetGalleryView ShowGallery()
+    {
+        _gallery ??= new AssetGalleryView(_catalog, _cache);
+        if (Content != _gallery)
+        {
+            Content = _gallery;
+            UiProbe.Screen("debug.gallery");
+        }
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(600), _gallery.Report);
+        return _gallery;
+    }
+}

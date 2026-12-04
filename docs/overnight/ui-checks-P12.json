@@ -1,0 +1,97 @@
+[
+    {
+        "check":  "start: a farm is open in slot 1",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "backup: the panel opens with the three slots",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "backup: slot 1 shows the saved farm",
+        "status":  "pass",
+        "detail":  "Slot 1 · Hedgerow Farm · Sunday, Spring 1, Year 1"
+    },
+    {
+        "check":  "backup: an empty slot says so",
+        "status":  "pass",
+        "detail":  "Slot 2 · empty"
+    },
+    {
+        "check":  "backup: an empty slot has nothing to back up",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "backup: the share sheet opens (the game is no longer in front)",
+        "status":  "pass",
+        "detail":  "  mCurrentFocus=Window{aeb3c75 u0 com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher}"
+    },
+    {
+        "check":  "backup: Back closes the share sheet and the game is still there",
+        "status":  "pass",
+        "detail":  "  mCurrentFocus=Window{838eb2a u0 com.koekemoer.simblossom/com.koekemoer.simblossom.MainActivity}"
+    },
+    {
+        "check":  "backup: the panel is still open and the farm is unharmed",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "restore: the panel opens with a Choose a file button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "restore: the file picker opens (the game is no longer in front)",
+        "status":  "pass",
+        "detail":  "  mCurrentFocus=Window{9a97291 u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}"
+    },
+    {
+        "check":  "restore: cancelling the picker returns to the game, nothing changed",
+        "status":  "pass",
+        "detail":  "  mCurrentFocus=Window{838eb2a u0 com.koekemoer.simblossom/com.koekemoer.simblossom.MainActivity} panel=True"
+    },
+    {
+        "check":  "large text: the date pill grows when Large text is on",
+        "status":  "pass",
+        "detail":  "741 -\u003e 853"
+    },
+    {
+        "check":  "large text: the Sound tab still shows its rows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "large text: the Display tab still shows Large text",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "large text: turning it off restores the size",
+        "status":  "pass",
+        "detail":  "741 vs 741"
+    },
+    {
+        "check":  "switches: strongoutlines goes on and off, saying so in words",
+        "status":  "pass",
+        "detail":  "On / Off"
+    },
+    {
+        "check":  "switches: reducedeffects goes on and off, saying so in words",
+        "status":  "pass",
+        "detail":  "On / Off"
+    },
+    {
+        "check":  "switches: haptics goes on and off, saying so in words",
+        "status":  "pass",
+        "detail":  "On / Off"
+    },
+    {
+        "check":  "switches: lefthanded goes on and off, saying so in words",
+        "status":  "pass",
+        "detail":  "On / Off"
+    }
+]

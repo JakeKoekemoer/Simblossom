@@ -1,0 +1,224 @@
+{
+ "_source": "Starting blocker data for the farm nav grid, in farm-world units (1480 x 700). Tree footprints come from the 0.12-opacity shadow ellipses in the design map (two shadows lying outside the world were dropped). Other props were placed by eye from a render of the map and must be checked with the debug nav overlay (Phase 4.3) and adjusted.",
+ "cellSize": 8,
+  "pondFishingSpot": { "x": 152, "y": 340, "_note": "SB-9: the south bank, a free cell; the farmer fishes from here" },
+  "pondLookAt": { "x": 165, "y": 300, "_note": "SB-9: the water the farmer faces (decides the mirror)" },
+ "blockers": {
+  "trees": [
+   {
+    "shape": "ellipse",
+    "cx": 544.0,
+    "cy": 27.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 640.0,
+    "cy": 59.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 400.0,
+    "cy": 67.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 224.0,
+    "cy": 123.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 249.6,
+    "cy": 187.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 956.8,
+    "cy": 188.6,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 112.0,
+    "cy": 195.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 681.6,
+    "cy": 198.2,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 201.6,
+    "cy": 342.2,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 1212.8,
+    "cy": 348.6,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 64.0,
+    "cy": 363.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 1315.2,
+    "cy": 393.4,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 128.0,
+    "cy": 427.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 1296.0,
+    "cy": 451.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 144.0,
+    "cy": 515.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 1408.0,
+    "cy": 523.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 1296.0,
+    "cy": 595.0,
+    "rx": 16,
+    "ry": 7
+   },
+   {
+    "shape": "ellipse",
+    "cx": 1152.0,
+    "cy": 683.0,
+    "rx": 16,
+    "ry": 7
+   }
+  ],
+  "pond": {
+   "shape": "ellipse",
+   "cx": 165,
+   "cy": 288,
+   "rx": 95,
+   "ry": 40
+  },
+  "scarecrow": {
+   "shape": "circle",
+   "cx": 385,
+   "cy": 425,
+   "r": 7
+  },
+  "beeSkep": {
+   "shape": "circle",
+   "cx": 537,
+   "cy": 226,
+   "r": 15
+  },
+  "bushes": [
+   {
+    "shape": "circle",
+    "cx": 555,
+    "cy": 258,
+    "r": 20
+   },
+   {
+    "shape": "circle",
+    "cx": 857,
+    "cy": 390,
+    "r": 20
+   },
+   {
+    "shape": "circle",
+    "cx": 248,
+    "cy": 272,
+    "r": 18
+   }
+  ],
+  "crates": {
+   "shape": "rect",
+   "x": 773,
+   "y": 343,
+   "w": 34,
+   "h": 26
+  },
+  "raisedBeds": {
+   "shape": "rect",
+   "x": 597,
+   "y": 274,
+   "w": 74,
+   "h": 46
+  },
+  "orderBox": {
+   "shape": "circle",
+   "cx": 1110,
+   "cy": 525,
+   "r": 7
+  },
+  "buildings": "use buildingPlacement footprints: each building blocks its sprite's ground plinth (the iso base) minus a doorstep cell at the front-centre",
+  "fences": "computed: for every field, the diamond border around its plots (plot half-size 18.4 x 9.2 plus a 6-unit margin) blocks, except a gate gap 3 cells wide on the side nearest a path (B6 / A.1 #7). Use the gate position from the fence art when the art has one.",
+  "placedObjects": "anything built on a lot (hutch, shed, stand, orchard trees, beehives, polytunnel, compost bay) blocks its sprite footprint; bench blocks except its seat approach cell"
+ },
+ "approachPoints": "plot: nearest free cell south of the plot centre, inside the field; building: doorstep cell; anything else: nearest free cell to the object's anchor",
+ "spawn": {
+  "x": 1180,
+  "y": 640,
+  "_note": "road edge, bottom-right (arrival from the bus)"
+ },
+ "bench": {
+  "x": 700,
+  "y": 250,
+  "_note": "by the cottage, on open grass; move if it overlaps the cottage sprite",
+  "lookAt": { "x": 735, "y": 285 },
+  "facing": "right",
+  "flowers": [ { "x": 656, "y": 276 }, { "x": 678, "y": 284 }, { "x": 700, "y": 288 }, { "x": 722, "y": 284 }, { "x": 744, "y": 276 } ],
+  "robin": { "x": 712, "y": 244 },
+  "butterfly": [ { "x": 600, "y": 300 }, { "x": 700, "y": 270 }, { "x": 800, "y": 320 } ],
+  "hedgehogFrom": { "x": 560, "y": 290 },
+  "hedgehogTo": { "x": 840, "y": 290 },
+  "cat": { "x": 726, "y": 262 }
+ },
+ "mapProps": [
+ { "asset": "props/map_skep", "x": 507, "y": 183.4, "w": 62, "h": 67.5, "groundY": 247.9 },
+ { "asset": "props/map_shedbarrel", "x": 1032.3, "y": 405, "w": 44.1, "h": 28.4, "groundY": 430.4 },
+ { "asset": "props/map_coopboard", "x": 1096, "y": 494.2, "w": 31.2, "h": 53.8, "groundY": 545 },
+ { "asset": "props/map_cottagecrates", "x": 596.4, "y": 272.8, "w": 74.3, "h": 48.6, "groundY": 318.4 }
+ ],
+ "debrisSpots": "8 spots chosen in Phase 8.4 on open meadow, not on paths, fields, lots or blockers"
+}

@@ -1,0 +1,50 @@
+# Performance — emulator numbers
+
+Budgets (SPEC §3.4): 60 fps target (16.6 ms a frame), never under 30 fps, PSS under 300 MB. Real-phone numbers are a morning check (Appendix F4).
+
+Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower than Release).
+
+## P2.7 — farm map from cached tiles (11 Nov 2026)
+`Send-Debug.ps1 "mapperf"`: the base map drawn full-screen (914 × 411 dp) from 512 px tiles at each zoom step, 60 frames per step while panning across the map. "Draw" is the time our `Draw` method takes to issue the frame.
+
+| Zoom step | Zoom | Tiles in view | First fill (tiles) | Draw avg | Draw p95 | Draw max | Cache after |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.5 | 8 | 502 ms (8, includes parsing the map once) | 1.12 ms | 3.79 ms | 8.86 ms | 6.8 MB |
+| 2 | 0.65 | 15 | 345 ms (15) | 1.65 ms | 5.75 ms | 7.32 ms | 18.3 MB |
+| 3 | 0.8 | 18 | 203 ms (15) | 1.67 ms | 1.75 ms | 32.1 ms | 35.8 MB |
+| 4 | 1.0 | 18 | 148 ms (15) | 2.79 ms | 22.0 ms | 40.6 ms | 61.8 MB |
+| 5 | 1.25 | 18 | 119 ms (15) | 3.81 ms | 26.0 ms | 40.8 ms | 95.9 MB |
+
+- **Gate (§3.13):** a full-screen redraw from cache must stay under 8 ms. Averages are 1.1–3.8 ms → **passes; the half-resolution fallback is not applied.**
+- The p95 and max values at steps 3–5 are frames that panned onto tiles not yet rendered (10–30 ms per new tile). The farm screen will render at most a couple of new tiles per frame and warm the tiles around the view.
+- All five zoom levels were kept at once here, which fills the 96 MB budget (3 evictions). The farm screen keeps one zoom level's tiles and drops the others when the zoom settles.
+- `dumpsys gfxinfo` over the run (306 frames): 50th percentile 17 ms, 90th 30 ms, 95th 38 ms; 7.8% janky. These include the cache fills.
+- `dumpsys meminfo`: total PSS 240 MB with every zoom level cached (worst case) — under the 300 MB budget.
+- Tile rendering culls shapes outside the tile, so a tile costs about 10–30 ms instead of the whole map each time.
+
+## P12.3 — farm screen while walking (12 Nov 2026)
+`scripts/ui/Measure-Performance.ps1`: new farm, each of the five zoom steps, the farmer walking between the shed, cottage, plot A1, coop and plot D4 for 12 s, Debug build on the emulator (software-rendered, slower than a phone and than Release). `dumpsys gfxinfo` frame times and `dumpsys meminfo` total PSS. Raw numbers: `docs/overnight/perf-P12.json`.
+
+| Zoom step | Zoom | Frames | p50 | p90 | p95 | Total PSS |
+|---|---|---|---|---|---|---|
+| 1 | 0.5 | 286 | 17 ms | 65 ms | 113 ms | 258 MB |
+| 2 | 0.65 | 303 | 17 ms | 48 ms | 65 ms | 283 MB |
+| 3 | 0.8 | 311 | 17 ms | 48 ms | 65 ms | 294 MB |
+| 4 | 1.0 | 300 | 17 ms | 48 ms | 65 ms | 303 MB |
+| 5 | 1.25 | 323 | 16 ms | 48 ms | 65 ms | 302 MB |
+
+- **Our own drawing** (the `drawperf` debug command, 240 frames while walking): average 4.4 to 5.0 ms, 95th percentile 5.7 to 7.4 ms, the worst frame (a cache fill) 15 to 55 ms. That is well inside the 16.6 ms frame, and the 8 ms redraw gate.
+- **Frame times**: the median frame is 16 to 17 ms (60 fps). The slow tail (90th percentile 48 ms) and the janky-frame share (40 to 55 percent) come from the emulator: its software compositor, the Debug runtime, and the `adb` broadcasts the script sends while walking (`Number Slow UI thread` is about 20 percent of frames, GPU time is 7 ms median). A real phone and a Release build are the morning check (Appendix F4).
+- **Memory**: the bitmap cache budget went from 96 MB to 64 MB. With 96 MB the same run measured 258 MB, 289 MB, 309 MB, 318 MB and 330 MB, over the 300 MB budget from zoom step 3; with 64 MB it measures 258 MB to 303 MB in a Debug build, at the budget at the closest zoom. A Release build carries less runtime overhead.
+- **Allocations**: not profiled separately. The draw time (4 to 7 ms with no growth in the worst frames beyond cache fills) is the evidence that nothing heavy happens per frame; a proper allocation trace is a job for a real phone.
+
+## Pond fishing re-run (14.3h, 14 Nov 2026; Debug build on the emulator, after SB-12)
+| Step | Zoom | Frames | p50 | p90 | p95 | PSS |
+|---|---|---|---|---|---|---|
+| 1 | 0.5 | 268 | 17 ms | 69 ms | 150 ms | 283 MB |
+| 2 | 0.65 | 408 | 16 ms | 48 ms | 65 ms | 299 MB |
+| 3 | 0.8 | 366 | 17 ms | 48 ms | 85 ms | 325 MB |
+| 4 | 1.0 | 425 | 16 ms | 32 ms | 48 ms | 335 MB |
+| 5 | 1.25 | 420 | 17 ms | 38 ms | 48 ms | 363 MB |
+
+The median frame is still 16 to 17 ms. The bitmap cache budget in the app is still 64 MB; the tinted fish are only drawn on cards, slots and the almanac, never on the farm, and a colour bucket costs one bitmap (at most 384 x 3 per asset and scale). Memory is 25 to 60 MB above the Phase 12 run at the higher zoom steps (two more runs gave 284 to 378 MB, so the emulator's run-to-run spread is about 40 MB); the growth since Phase 12 comes from the farm's new props (clutter, decorations) and cannot be pinned on the fish art with this script. Recorded in docs/BLOCKERS.md with a fallback.

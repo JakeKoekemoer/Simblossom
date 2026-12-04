@@ -1,0 +1,190 @@
+using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Content;
+using Simblossom.Domain.Economy;
+using Simblossom.Domain.Farming;
+using Simblossom.Domain.Inventory;
+using Simblossom.Domain.Player;
+using Simblossom.Domain.Rng;
+
+namespace Simblossom.Domain.State;
+
+public enum ToolKind
+{
+    WateringCan,
+    Hoe,
+    Seeds,
+    Basket,
+}
+
+/// <summary>The paper-doll choices (Appendix E2). Indices follow the design's order.</summary>
+public sealed record FarmerLook(
+    int Skin = 1,
+    string Face = "woman",
+    string HairStyle = "short",
+    int HairColor = 0,
+    string Top = "oat",
+    string Legs = "olive",
+    string Shoes = "boots",
+    string? Hat = null,
+    string? Item = null,
+    int TopColor = -1,
+    int LegsColor = -1,
+    int ShoesColor = -1,
+    int HatColor = -1,
+    int ItemColor = -1)
+{
+    /// <summary>How many colour swatches a piece of clothing or a held item can be recoloured with (0 to 9). A colour of -1 is the colour the art was drawn in.</summary>
+    public const int ColourCount = 10;
+}
+
+public sealed class PlayerState
+{
+    public string Name { get; set; } = "Farmer";
+    public string FarmName { get; set; } = "Hedgerow Farm";
+    public string Pronouns { get; set; } = "they";
+    public FarmerLook Look { get; set; } = new();
+    public required Stamina Stamina { get; init; }
+
+    /// <summary>Where the farmer stands, in farm-world units. Movement is the one place floats are allowed.</summary>
+    public float X { get; set; }
+    public float Y { get; set; }
+    public bool Sitting { get; set; }
+}
+
+public sealed class ToolState
+{
+    public int CanLevel { get; set; } = 1;
+    public int HoeLevel { get; set; } = 1;
+    public int BasketLevel { get; set; } = 1;
+    public int SatchelLevel { get; set; } = 1;
+    /// <summary>The fishing rod: 0 until it is found in the Prologue, then 1 to 3 (SB-9). Used from the Pond card only, never from the tool dock.</summary>
+    public int RodLevel { get; set; }
+    public ToolKind Selected { get; set; } = ToolKind.Hoe;
+    public string? SelectedSeed { get; set; }
+}
+
+/// <summary>A field of plots with one fence around it, or the beds of an indoor building.</summary>
+public sealed class FieldState
+{
+    public required string Id { get; init; }
+    public required string Name { get; init; }
+    public bool Indoor { get; init; }
+    public int FenceLevel { get; set; } = 1;
+    public List<Plot> Plots { get; } = [];
+}
+
+/// <summary>Building ids used as keys of <see cref="GameState.BuildingLevels"/>.</summary>
+public static class Buildings
+{
+    public const string Farmhouse = "cottage";
+    public const string Shed = "shed";
+    public const string Greenhouse = "greenhouse";
+    public const string Coop = "coop";
+    public const string Stall = "stall";
+    public const string Store = "store";
+    public const string Cafe = "cafe";
+    public const string Workshop = "workshop";
+    public const string Mill = "mill";
+    public const string Depot = "depot";
+    public const string Bus = "bus";
+    /// <summary>SB-34: internal levels 1 to 3, shown as level 0 (Tree stump seat), 1 and 2.</summary>
+    public const string Bench = "bench";
+
+    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench];
+}
+
+/// <summary>Everything about one farm that the save file keeps. Mutated only by the Engine through commands and the night.</summary>
+public sealed class GameState
+{
+    public required ulong Seed { get; init; }
+    public required RngStreams Rng { get; init; }
+    public GameDate Date { get; set; } = GameDate.Start;
+    public required Forecast Forecast { get; init; }
+    public Pace Pace { get; set; } = Pace.Relaxed;
+    public required PlayerState Player { get; init; }
+    public ToolState Tools { get; } = new();
+    public required PlayerInventory Inventory { get; init; }
+    public required Wallet Wallet { get; init; }
+
+    /// <summary>Fields by id. The home field ("field") exists from the start; others appear when farm land is built.</summary>
+    public Dictionary<string, FieldState> Fields { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Level of every farm and village building (1 = the starting state).</summary>
+    public Dictionary<string, int> BuildingLevels { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Upgrades being built: building id → nights left (Appendix B17). One at a time per building.</summary>
+    public Dictionary<string, int> Constructing { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Debris spots cleared this week (they refill on Monday morning).</summary>
+    public HashSet<string> ClearedDebris { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Clutter spots cleared for good (SB-18); clutter never grows back.</summary>
+    public HashSet<string> ClearedClutter { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>The decorations standing on the farm (SB-19): decor spot id to decoration id. One per spot.</summary>
+    public Dictionary<string, string> PlacedDecor { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Overnight jobs: workshop work, the compost bay and the mill (Appendix B16).</summary>
+    public List<Job> Jobs { get; } = [];
+
+    /// <summary>Free-form flags and counters for story and one-off facts (kept in the save).</summary>
+    public Dictionary<string, int> Flags { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Small text facts later systems keep in the save (jobs, slips, placed objects), each under its own key.</summary>
+    public Dictionary<string, string> Notes { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>Storage sheds built on lots and harvest crates crafted: both add shed space.</summary>
+    public int StorageSheds { get; set; }
+    public int HarvestCrates { get; set; }
+
+    /// <summary>Friendship with each resident met so far (residents never met have no entry).</summary>
+    public Dictionary<string, Village.ResidentState> Residents { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>What is on the market stall, one entry per space in use.</summary>
+    public List<Market.StallStack> StallStacks { get; } = [];
+
+    public Economy.PriceSetting StallPrice { get; set; } = Economy.PriceSetting.Fair;
+
+    /// <summary>The Pond almanac and the Legendary bookkeeping (SB-13).</summary>
+    public Domain.Fishing.FishingRecords FishRecords { get; } = new();
+
+    public Village.ResidentState Resident(string id)
+    {
+        if (!Residents.TryGetValue(id, out var r)) Residents[id] = r = new Village.ResidentState();
+        return r;
+    }
+
+    public int Level(string building) => BuildingLevels.GetValueOrDefault(building, 1);
+
+    public Plot? FindPlot(string plotId, out FieldState? field)
+    {
+        foreach (var f in Fields.Values)
+        {
+            foreach (var p in f.Plots)
+            {
+                if (p.Id == plotId)
+                {
+                    field = f;
+                    return p;
+                }
+            }
+        }
+        field = null;
+        return null;
+    }
+
+    public IEnumerable<(FieldState Field, Plot Plot)> AllPlots()
+    {
+        foreach (var f in Fields.Values)
+            foreach (var p in f.Plots)
+                yield return (f, p);
+    }
+}
+
+/// <summary>A recipe being made overnight. The product's quality is fixed when the work begins.</summary>
+public sealed class Job
+{
+    public required string Recipe { get; init; }
+    public int NightsLeft { get; set; }
+    public Quality Quality { get; init; } = Quality.Standard;
+}
