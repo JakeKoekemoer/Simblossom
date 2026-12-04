@@ -181,11 +181,15 @@ if (-not $typedPass) { $typedPass = Read-Secret 'Keystore password (used to read
 $rows = @(); $unreadable = @()
 foreach ($c in $candidates) {
     $r = Get-KeystoreKeys $c.FullName $typedPass
-    if (-not $r.Opened) {
-        $other = Read-Secret ("Cannot open {0}. Its password (Enter to skip)" -f $c.FullName)
-        if ($other) { $r = Get-KeystoreKeys $c.FullName $other }
+    # A wrong password still lets keytool list the key names, but without their SHA1, so ask again here.
+    for ($try = 0; -not $r.PasswordOk -and $try -lt 3; $try++) {
+        $msg = if ($typedPass -or $try -gt 0) { 'That password was not accepted for {0}. Try again (Enter to skip)' } else { 'Password for {0} (Enter to skip)' }
+        $other = Read-Secret ($msg -f $c.FullName)
+        if (-not $other) { break }
+        $r = Get-KeystoreKeys $c.FullName $other
+        if ($r.PasswordOk) { $typedPass = $other }
     }
-    if (-not $r.Opened) { $unreadable += $c.FullName; continue }
+    if (-not $r.PasswordOk) { $unreadable += $c.FullName; continue }
     foreach ($k in $r.Keys) {
         if ($KeyAlias -and $k.Alias -ine $KeyAlias) { continue }
         $rows += [pscustomobject]@{
@@ -202,7 +206,7 @@ foreach ($row in $rows) {
     $colour = if ($expected -and $row.Match) { 'Green' } else { 'Gray' }
     Write-Host ("  {0}  alias {1}  SHA1 {2}`n         {3}" -f $tag, $row.Alias, $row.Sha1, $row.Path) -ForegroundColor $colour
 }
-foreach ($u in $unreadable) { Write-Host "  (could not read) $u" -ForegroundColor Yellow }
+foreach ($u in $unreadable) { Write-Host "  (password not accepted, so its keys could not be read) $u" -ForegroundColor Yellow }
 if ($ListKeys) { exit 0 }
 
 $matches2 = @($rows | Where-Object { $_.Match })
@@ -235,7 +239,10 @@ for ($try = 0; $try -lt 3; $try++) {
     $storePass = Read-Secret 'Password of this keystore'
 }
 if (-not $storePass -or $check.Code -ne 0) { Fail 'The keystore password was not accepted.' }
+# A PKCS12 keystore (what keytool makes today) has one password for the file and the key, so ask only once.
+$isPkcs12 = [bool]($check.Lines | Where-Object { $_ -match '^Keystore type: *PKCS12' })
 $keyPass = $env:SIMBLOSSOM_KEY_PASS
+if (-not $keyPass -and $isPkcs12) { $keyPass = $storePass }
 if (-not $keyPass) {
     $keyPass = Read-Secret 'Key password (press Enter if it is the same as the keystore password)'
     if (-not $keyPass) { $keyPass = $storePass }
