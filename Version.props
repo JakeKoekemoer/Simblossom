@@ -1,0 +1,18 @@
+<Project>
+
+  <!--
+    The one place to change the app's version. It sits next to Simblossom.sln, which lists it under
+    "Solution Items" so it opens from Solution Explorer. Directory.Build.props imports it.
+
+    VersionCode  The whole number Google Play compares. Every upload needs a higher one than the last
+                 upload that Play accepted, even a failed or rejected one that Play kept. Raise it by 1.
+    VersionName  The version players see (for example 0.1.1). Free text; Play does not compare it.
+
+    Scripts\Build-Aab.ps1 reads both from here, so the bundle name and the build always agree.
+  -->
+  <PropertyGroup>
+    <SimblossomVersionCode>2</SimblossomVersionCode>
+    <SimblossomVersionName>0.1.1</SimblossomVersionName>
+  </PropertyGroup>
+
+</Project>

@@ -242,13 +242,14 @@ if (-not $keyPass) {
 }
 
 # ---- Version being built --------------------------------------------------------------------
-[xml]$csproj = Get-Content $project
-$displayVersion = ($csproj.Project.PropertyGroup.ApplicationDisplayVersion | Where-Object { $_ } | Select-Object -First 1)
-$versionCode    = ($csproj.Project.PropertyGroup.ApplicationVersion        | Where-Object { $_ } | Select-Object -First 1)
+$versionProps = Join-Path (Split-Path -Parent $PSScriptRoot) 'Version.props'
+[xml]$versionXml = Get-Content $versionProps
+$displayVersion = ($versionXml.Project.PropertyGroup.SimblossomVersionName | Where-Object { $_ } | Select-Object -First 1)
+$versionCode    = ($versionXml.Project.PropertyGroup.SimblossomVersionCode | Where-Object { $_ } | Select-Object -First 1)
 Write-Host "Building SimBlossom $displayVersion (version code $versionCode)"
 if (-not $Yes) {
     $answer = Read-Host 'Is that the version you mean to upload? Play needs a higher version code than the last upload. (y/N)'
-    if ($answer -notmatch '^(y|yes)$') { Write-Host 'Stopped. Edit ApplicationVersion / ApplicationDisplayVersion in Simblossom.App.csproj and run again.'; exit 1 }
+    if ($answer -notmatch '^(y|yes)$') { Write-Host 'Stopped. Edit SimblossomVersionCode / SimblossomVersionName in Version.props and run again.'; exit 1 }
 }
 
 $prevStore = $env:SIMBLOSSOM_STORE_PASS; $prevKey = $env:SIMBLOSSOM_KEY_PASS

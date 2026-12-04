@@ -1,5 +1,8 @@
 <Project>
 
+  <!-- App version (Play version code and name): Version.props, next to the solution. -->
+  <Import Project="$(MSBuildThisFileDirectory)Version.props" />
+
   <PropertyGroup>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>

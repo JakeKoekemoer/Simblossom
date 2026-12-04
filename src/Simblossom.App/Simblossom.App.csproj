@@ -13,8 +13,8 @@
 
     <ApplicationTitle>SimBlossom</ApplicationTitle>
     <ApplicationId>com.devcrafthouse.simblossom</ApplicationId>
-    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
-    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>$(SimblossomVersionName)</ApplicationDisplayVersion>
+    <ApplicationVersion>$(SimblossomVersionCode)</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
 
