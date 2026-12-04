@@ -31,7 +31,7 @@ The session runs without a person. It never stops to ask. It commits after every
 
 # 2. What the end product delivers
 
-- An Android app (`com.koekemoer.simblossom`, landscape) that installs and runs on the emulator and on a phone, with no internet permission, no accounts, no ads and no purchases.
+- An Android app (`com.devcrafthouse.simblossom`, landscape) that installs and runs on the emulator and on a phone, with no internet permission, no accounts, no ads and no purchases.
 - A storybook intro, then a farm you pan and zoom. A walking farmer goes wherever you tap and does the work: clearing, planting, watering, harvesting. Stamina comes back with a short sit on a bench.
 - Ten crops with seasons, water, soil, quality and pace settings (Relaxed and Classic). Player-ended days with a morning summary and a calendar.
 - Selling at the village store on weekdays and at a weekend market stall with prices and crowd preferences. Order slips and cart deliveries.
@@ -75,9 +75,9 @@ The session runs without a person. It never stops to ask. It commits after every
 Use Central Package Management (`Directory.Packages.props`). Adding anything else is forbidden: if something seems to need a package, write the code, or take the fallback and log a blocker. Banned outright (V2 §10.2): Unity/Unreal/Godot/Stride/MonoGame, SkiaSharp, EF Core, SQLite, Newtonsoft.Json, CommunityToolkit, animation frameworks, analytics, ads, cloud SDKs.
 
 ## 3.3 App identity and Android settings
-- `ApplicationTitle` Simblossom, `ApplicationId` `com.koekemoer.simblossom`, `ApplicationDisplayVersion` 0.1.0, `ApplicationVersion` 1.
+- `ApplicationTitle` Simblossom, `ApplicationId` `com.devcrafthouse.simblossom`, `ApplicationDisplayVersion` 0.1.0, `ApplicationVersion` 1.
 - App icon (`MauiIcon`): `assets/brand/app_icon_background.svg` + foreground `app_icon_foreground.svg` (adaptive icon, DES). Splash: logo on Parchment `#F7EEDB`.
-- Main activity: starts `ScreenOrientation = FullSensor`; the app asks for `SensorLandscape` whenever a farm is open and for free rotation again when none is (owner, 13 Nov: see 3.13), `ConfigurationChanges` including orientation and screen size, a fixed `Name = "com.koekemoer.simblossom.MainActivity"` so adb can start it (`am start -n com.koekemoer.simblossom/.MainActivity`).
+- Main activity: starts `ScreenOrientation = FullSensor`; the app asks for `SensorLandscape` whenever a farm is open and for free rotation again when none is (owner, 13 Nov: see 3.13), `ConfigurationChanges` including orientation and screen size, a fixed `Name = "com.devcrafthouse.simblossom.MainActivity"` so adb can start it (`am start -n com.devcrafthouse.simblossom/.MainActivity`).
 - No `INTERNET` permission in Release (copy PopBlocks' `scripts/Check-Permissions.ps1` and run it in Phase 12). Release builds produce an `.apk` (`AndroidPackageFormat` apk).
 - Edge-to-edge is enforced on Android 16: handle safe areas explicitly (D1).
 
@@ -141,7 +141,7 @@ Use Central Package Management (`Directory.Packages.props`). Adding anything els
 - **Architecture test:** Domain references no other project and no MAUI assembly; Engine references only Domain and Contracts; Rendering doesn't reference Domain or Engine (checked through `Assembly.GetReferencedAssemblies()`).
 - **Emulator UI checks (adb, no person):**
   - The Debug build has `UiProbe`: on every screen change and layout pass it writes logcat lines (tag `SBUI`): `screen=<ScreenId>`, `ctrl id=<id> x= y= w= h= enabled= label="…"` in device pixels for every MAUI control and world target in view, and `toast="…"` for each toast.
-  - Debug-only broadcast receiver `com.koekemoer.simblossom.DEBUG` accepts setup commands: `newfarm`, `chapter <id>`, `coins <n>`, `item <id> <n>`, `day <n>`, `weekday <name>`, `level <building> <n>`, `screen <id>`, `teleport <target>`. Never compiled into Release.
+  - Debug-only broadcast receiver `com.devcrafthouse.simblossom.DEBUG` accepts setup commands: `newfarm`, `chapter <id>`, `coins <n>`, `item <id> <n>`, `day <n>`, `weekday <name>`, `level <building> <n>`, `screen <id>`, `teleport <target>`. Never compiled into Release.
   - Scripts in `scripts/ui/`: `Start-Emulator.ps1`, `Install-App.ps1`, `Get-UiMap.ps1` (`adb logcat -d -s SBUI`), `Tap.ps1 -Id <ctrl>` (looks up the rect, `adb shell input tap`), `Screenshot.ps1` (`adb exec-out screencap -p`), `Invoke-UiSweep.ps1` (reads `tests/ui/controls.json`: for each control → set up state with DEBUG commands → tap → assert the expected `screen=` or `toast=` line → save a screenshot to `docs/overnight/screens/`).
   - Computer use (screenshots through the Desktop app) is the second line: after each screen is built, look at the adb screenshot yourself. Use computer use only if adb fails to show something (e.g. a system dialog such as the share sheet or file picker).
 
@@ -421,7 +421,7 @@ Exit gate (= the /goal): every phase done or recorded with a fallback; build and
 | B7 | Rendering | Our own SVG reader drawing with MAUI's built-in tools, results cached as images |
 | B8 | Fonts | Download Fraunces and Nunito |
 | B9 | Farmhouse Lv10 "Plantation house" | Rename to "Country estate" |
-| C10 | Name / id | Simblossom, `com.koekemoer.simblossom` |
+| C10 | Name / id | Simblossom, `com.devcrafthouse.simblossom` |
 | C11 | Prologue | A basic non-interactive intro describing the city, then start on the farm |
 | C12 | Cast | The design's cast; the shopkeeper handles building work |
 | C13 | Story text | Draft a full story; it will be revised later |

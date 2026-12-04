@@ -8,10 +8,10 @@ namespace Simblossom.App;
 /// <summary>
 /// The one activity. It starts on the title screen, which follows how the phone is held; the app then asks for landscape the moment
 /// a farm opens and for free rotation again when it closes (<c>DeviceOrientation</c>). The fixed <c>Name</c> lets adb start it:
-/// <c>am start -n com.koekemoer.simblossom/.MainActivity</c>.
+/// <c>am start -n com.devcrafthouse.simblossom/.MainActivity</c>.
 /// </summary>
 [Activity(
-    Name = "com.koekemoer.simblossom.MainActivity",
+    Name = "com.devcrafthouse.simblossom.MainActivity",
     Theme = "@style/Maui.SplashTheme",
     MainLauncher = true,
     LaunchMode = LaunchMode.SingleTop,

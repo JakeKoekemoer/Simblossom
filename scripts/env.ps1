@@ -22,8 +22,8 @@ $global:SbAdb        = Join-Path $SbAndroidSdk 'platform-tools\adb.exe'
 $global:SbEmulator   = Join-Path $SbAndroidSdk 'emulator\emulator.exe'
 $global:SbAvd        = 'pixel_7_-_api_36_0'
 $global:SbRepoRoot   = $script:RepoRoot
-$global:SbAppId      = 'com.koekemoer.simblossom'
-$global:SbActivity   = 'com.koekemoer.simblossom/.MainActivity'
+$global:SbAppId      = 'com.devcrafthouse.simblossom'
+$global:SbActivity   = 'com.devcrafthouse.simblossom/.MainActivity'
 $global:SbScreens    = Join-Path $SbRepoRoot 'docs\overnight\screens'
 $global:SbPopBlocks  = 'E:\PopBlocks'
 

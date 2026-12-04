@@ -35,8 +35,8 @@ Claude Code updates this file at the end of the run: it ticks what it verified o
 - [ ] Rotate/lock/unlock the phone; Android back button behaves like ‹ or ×.
 
 ## F4. Smoothness (real phone)
-- [ ] Farm screen pans and zooms at a steady 60 fps; never visibly drops below 30 fps (`adb shell dumpsys gfxinfo com.koekemoer.simblossom` — janky frames < 5%).
-- [ ] Memory under 300 MB (`adb shell dumpsys meminfo com.koekemoer.simblossom` → TOTAL PSS).
+- [ ] Farm screen pans and zooms at a steady 60 fps; never visibly drops below 30 fps (`adb shell dumpsys gfxinfo com.devcrafthouse.simblossom` — janky frames < 5%).
+- [ ] Memory under 300 MB (`adb shell dumpsys meminfo com.devcrafthouse.simblossom` → TOTAL PSS).
 - [ ] First open of the farm after launch: under 3 s on the phone.
 
 ## F5. Story (can be checked with the debug menu)

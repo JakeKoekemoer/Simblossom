@@ -5,7 +5,7 @@
 
 .EXAMPLE
   .\scripts\Check-Permissions.ps1
-  .\scripts\Check-Permissions.ps1 -Apk .\src\Simblossom.App\bin\Release\net10.0-android\com.koekemoer.simblossom-Signed.apk
+  .\scripts\Check-Permissions.ps1 -Apk .\src\Simblossom.App\bin\Release\net10.0-android\com.devcrafthouse.simblossom-Signed.apk
 #>
 param([string]$Apk)
 

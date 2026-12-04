@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:700;src:url("file:///E:/Simblossom/assets/fonts/Fraunces-700.ttf")}
+@font-face{font-family:Fraunces;font-weight:600;font-style:italic;src:url("file:///E:/Simblossom/assets/fonts/Fraunces-Italic-500.ttf")}
+@font-face{font-family:Nunito;font-weight:700;src:url("file:///E:/Simblossom/assets/fonts/Nunito-700.ttf")}
+@font-face{font-family:Nunito;font-weight:800;src:url("file:///E:/Simblossom/assets/fonts/Nunito-800.ttf")}
+html,body{margin:0;padding:0;overflow:hidden;background:#F7EEDB}
+#c{position:relative;width:1024px;height:500px;overflow:hidden;background:#A8C281}
+#scene{position:absolute;left:215px;top:-83px;width:1100px;height:auto}
+#panel{position:absolute;left:0;top:0;width:446px;height:500px;box-sizing:border-box;
+  background:radial-gradient(circle at 30% 20%,#FFF8E6 0,#F7EEDB 60%,#F0E0BC 100%);
+  border-right:6px solid #5A4334;border-radius:0 70px 70px 0;box-shadow:10px 0 0 rgba(90,67,52,.18);}
+#dots{position:absolute;inset:0;border-radius:0 70px 70px 0;background-image:radial-gradient(circle,rgba(217,178,94,.45) 2.4px,transparent 2.8px);background-size:30px 30px;opacity:.55}
+#logo{position:absolute;left:40px;top:116px;width:360px;height:auto}
+#tag{position:absolute;left:42px;top:224px;width:390px;font:italic 600 42px/1.05 Fraunces,serif;color:#3B2C22;letter-spacing:-.01em}
+#tag b{color:#C4553F;font-style:italic}
+#pills{position:absolute;left:42px;top:318px;display:flex;gap:10px;width:390px}
+.pill{font:800 18px/1 Nunito,sans-serif;color:#3B2C22;background:#F6E3AE;border:3px solid #5A4334;border-radius:999px;padding:9px 15px;white-space:nowrap}
+#play{position:absolute;left:46px;top:410px;font:800 22px/1 Nunito,sans-serif;color:#fff;background:#4F6B56;border:3px solid #3B2C22;border-radius:999px;padding:13px 26px;box-shadow:0 5px 0 rgba(59,44,34,.35)}
+</style>
+<div id="c">
+  <img id="scene" src="file:///E:/Simblossom/assets/scenes/farm_scene.webp">
+  <div id="panel"><div id="dots"></div></div>
+  <img id="logo" src="file:///E:/Simblossom/assets/brand/logo.svg">
+  <div id="tag">Make it <b>bloom</b> again.</div>
+  <div id="pills"><span class="pill">Offline</span><span class="pill">No ads</span><span class="pill">No timers</span></div>
+</div>
