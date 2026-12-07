@@ -301,7 +301,7 @@ public sealed class KitchenScreen : GameScreen
         else
         {
             var result = session.Execute(new Craft(dishId, option.Choice, count));
-            if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
+            if ((result.Ok ? result.Note : result.Reason) is { } words) Host.Toast(words);
         }
         Refresh();
         Host.Report();

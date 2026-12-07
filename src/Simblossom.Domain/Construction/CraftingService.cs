@@ -166,7 +166,10 @@ public static class CraftingService
         }
         while (made / recipe.Quantity < wanted && Blocker(state, content, recipe, chapter, choice) is null);
 
-        return ActionResult.DoneWithNote($"Made {made} {content.Item(recipe.Item!).Name.ToLowerInvariant()}.");
+        string note = $"Made {made} {content.Item(recipe.Item!).Name.ToLowerInvariant()}.";
+        if (KitchenService.ClaimCookbook(state, content))
+            note += $" Every dish cooked: +{content.Kitchen.CookbookReward:N0} coins. The Chef wants to borrow it. You say no.";
+        return ActionResult.DoneWithNote(note);
     }
 
     private static ActionResult StartOne(GameState state, GameContent content, RecipeDef recipe, string? choice)
@@ -232,7 +235,7 @@ public static class CraftingService
         if (recipe.Place == KitchenService.Place)
         {
             InventoryService.Add(state.Inventory, item.Id, quality, recipe.Quantity); // the satchel first
-            KitchenService.RecordCooked(state, item.Id, recipe.Quantity);
+            KitchenService.RecordCooked(state, item.Id, recipe.Quantity, quality);
         }
         else if (!InventoryService.AddToStorageFirst(state.Inventory, item.Id, quality, recipe.Quantity).Result.Ok)
             InventoryService.Add(state.Inventory, item.Id, quality, recipe.Quantity);

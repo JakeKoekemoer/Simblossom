@@ -296,8 +296,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.9 | Weekly requests (B25). | done | cae53d6 | 2217/2217 | weekly requests; mushroom fry; P23-kitchen 20/20 |
 | 23.10 | The Old Inn (building id `inn`, `inn.json`), its restoration and the village map. | done | f292165 | 2228/2228 | InnTests; P23-inn 4/4 |
 | 23.11 | The Chef (C1). | done | be4c66d | 2240/2240 | ChefTests; P23-inn 6/6 |
-| 23.12 | The Inn board and the Tasting menu (B26). | done | (pending) | 2260/2260 | Inn board and Tasting menu; P23-inn 12/12 |
-| 23.13 | Stars, the Cookbook and the new story predicates (C11). | todo |  |  |  |
+| 23.12 | The Inn board and the Tasting menu (B26). | done | cac1b38 | 2260/2260 | Inn board and Tasting menu; P23-inn 12/12 |
+| 23.13 | Stars, the Cookbook and the new story predicates (C11). | done | (pending) | 2271/2271 | Cookbook and story conditions; P23-inn 14/14 |
 | 23.14 | Farm map extension: 2280 × 700, camera, tiles, overview, nav grid. | todo |  |  |  |
 | 23.15 | River, footbridge and its note (B27). | todo |  |  |  |
 | 23.16 | The four parcels (B27). | todo |  |  |  |

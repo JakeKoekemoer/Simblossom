@@ -58,5 +58,15 @@
         "check":  "board: stars are earned",
         "status":  "pass",
         "detail":  "1 star"
+    },
+    {
+        "check":  "cookbook: the cooked dish is named",
+        "status":  "pass",
+        "detail":  "Cooked 1 of 23 · cook all 23 for 1,000 coins"
+    },
+    {
+        "check":  "cookbook: an uncooked dish is hidden",
+        "status":  "pass",
+        "detail":  "? ? ?"
     }
 ]

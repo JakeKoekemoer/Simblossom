@@ -10,8 +10,10 @@ public sealed partial class GameSession
 {
     private CommandResult DoCraft(string recipeId, string? choice, int count)
     {
+        bool claimed = Domain.Kitchen.KitchenService.CookbookClaimed(State);
         var result = CraftingService.Start(State, Content, recipeId, Chapter, choice, count);
         if (!result.Ok) return From(result);
+        if (!claimed && Domain.Kitchen.KitchenService.CookbookClaimed(State)) AddEarnings(Content.Kitchen.CookbookReward);
 
         Raise(new CoinsChanged(State.Wallet.Coins));
         RequestAutosave("craft");

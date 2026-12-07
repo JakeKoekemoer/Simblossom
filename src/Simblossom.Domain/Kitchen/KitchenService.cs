@@ -11,16 +11,16 @@ namespace Simblossom.Domain.Kitchen;
 /// <param name="PantryLevel">From this kitchen level the shed can be cooked from and dishes cooked in batches.</param>
 /// <param name="Batches">The batch buttons from the Pantry on; 0 means all.</param>
 /// <param name="FineRangeLevel">From this level, ingredients that are all Fresh or better make an Exceptional dish.</param>
-public sealed record KitchenRules(string OpensAfter, int PantryFarmhouseLevel, int PantryLevel, IReadOnlyList<int> Batches, int FineRangeLevel)
+public sealed record KitchenRules(string OpensAfter, int PantryFarmhouseLevel, int PantryLevel, IReadOnlyList<int> Batches, int FineRangeLevel, int CookbookReward)
 {
-    public static KitchenRules Default { get; } = new("p1", 4, 2, [1, 5, 0], 5);
+    public static KitchenRules Default { get; } = new("p1", 4, 2, [1, 5, 0], 5, 1000);
 }
 
 /// <summary>The cottage kitchen (Appendix B24): its level, what has been learned, and what cooking gives.</summary>
 public static class KitchenService
 {
     public const string Place = "kitchen";
-    private const string LearnedPrefix = "dish.", CookedPrefix = "cooked.";
+    private const string LearnedPrefix = "dish.", CookedPrefix = "cooked.", BestPrefix = "best.", CookbookFlag = "cookbook.reward";
 
     /// <summary>The level bought, or the Pantry that comes with the Farmhouse, whichever is higher.</summary>
     public static int Level(GameState state, GameContent content)
@@ -62,8 +62,28 @@ public static class KitchenService
 
     public static int TimesCooked(GameState state, string itemId) => state.Flags.GetValueOrDefault(CookedPrefix + itemId);
 
-    public static void RecordCooked(GameState state, string itemId, int quantity) =>
+    public static void RecordCooked(GameState state, string itemId, int quantity, Quality quality)
+    {
         state.Flags[CookedPrefix + itemId] = TimesCooked(state, itemId) + quantity;
+        state.Flags[BestPrefix + itemId] = Math.Max((int)BestQuality(state, itemId), (int)quality);
+        Stats.Bump(state, Stats.Cooked, quantity);
+    }
+
+    public static Quality BestQuality(GameState state, string itemId) => (Quality)state.Flags.GetValueOrDefault(BestPrefix + itemId);
+
+    /// <summary>Every dish there is, in the Cookbook's order.</summary>
+    public static IEnumerable<RecipeDef> Dishes(GameContent content) => content.Recipes.Values.Where(r => r.Place == Place);
+
+    public static bool CookbookClaimed(GameState state) => state.Flags.GetValueOrDefault(CookbookFlag) != 0;
+
+    /// <summary>Pays the Cookbook's reward the first time every dish has been cooked.</summary>
+    public static bool ClaimCookbook(GameState state, GameContent content)
+    {
+        if (state.Flags.GetValueOrDefault(CookbookFlag) != 0 || Dishes(content).Any(r => TimesCooked(state, r.Item!) == 0)) return false;
+        state.Flags[CookbookFlag] = 1;
+        state.Wallet.Coins += content.Kitchen.CookbookReward;
+        return true;
+    }
 
     /// <summary>
     /// All Exceptional makes Exceptional; all Fresh or better makes Fresh (Exceptional on the Chef's range); otherwise

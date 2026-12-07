@@ -198,6 +198,7 @@ public static class KitchenRequestService
 
         int coins = Reward(content, item, request.Quantity);
         s.Wallet.Coins += coins;
+        Story.Stats.Bump(s, Story.Stats.KitchenRequests);
         var resident = s.Resident(request.From);
         resident.Met = true;
         FriendshipService.Add(resident, content.Requests.Friendship, content);

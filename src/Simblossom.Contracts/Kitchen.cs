@@ -55,3 +55,8 @@ public sealed record RequestsSnapshot(IReadOnlyList<RequestRow> Waiting);
 
 /// <summary>"Send it over": instant, with no cart trip.</summary>
 public sealed record SendRequest(string Id) : ICommand;
+
+/// <summary>One dish in the Cookbook. Until it has been cooked the name is hidden and the picture is a silhouette.</summary>
+public sealed record CookbookRow(string ItemId, string Name, bool Cooked, string Meta);
+
+public sealed record CookbookSnapshot(int Cooked, int Total, int Reward, IReadOnlyList<CookbookRow> Rows);

@@ -19,6 +19,9 @@ public sealed class JournalScreen : GameScreen
     private string _tab = "Story";
     private int _chapter = -1;
     private int _slip = -1;
+    private readonly Grid _book = new() { ColumnSpacing = 4, RowSpacing = 4 };
+    private readonly Label _bookCount;
+    private readonly View _leftView, _pageView, _bookView;
 
     public JournalScreen(ScreenHost host) : base("journal", host, isPanel: false)
     {
@@ -26,7 +29,7 @@ public sealed class JournalScreen : GameScreen
         Place(Ui.RoundButton("journal.close", null, () => Host.ShowFarm(), size: 44, glyph: "×"), 851, 12);
 
         var tabs = new HorizontalStackLayout { Spacing = 6 };
-        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Requests", "Pond", "Visitors" })
+        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Requests", "Cookbook", "Pond", "Visitors" })
         {
             string captured = tab;
             var button = Ui.Button(tab == "Pond" ? "journal.pond.tab" : tab == "Visitors" ? "journal.visitors.tab" : $"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 13);
@@ -36,8 +39,23 @@ public sealed class JournalScreen : GameScreen
         }
         Place(tabs, 190, 14);
 
-        Place(new ScrollView { Content = _left, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, 20, 66, 250, 336);
-        Place(Ui.Panel("journal.page", new ScrollView { Content = _page, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(20, 14)), 284, 62, 612, 340);
+        _leftView = new ScrollView { Content = _left, VerticalScrollBarVisibility = ScrollBarVisibility.Never };
+        _pageView = Ui.Panel("journal.page", new ScrollView { Content = _page, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(20, 14));
+        Place(_leftView, 20, 66, 250, 336);
+        Place(_pageView, 284, 62, 612, 340);
+
+        // The Cookbook takes the whole width: 23 dishes, six across.
+        for (int i = 0; i < 6; i++) _book.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        for (int i = 0; i < 4; i++) _book.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+        _bookCount = Ui.Text("", 12, Fonts.NunitoExtraBold, Palette.MutedText);
+        _bookCount.AutomationId = "journal.cookbook.count";
+        var inside = new Grid { RowSpacing = 4 };
+        inside.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        inside.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+        inside.Add(_bookCount, 0, 0);
+        inside.Add(_book, 0, 1);
+        _bookView = Ui.Panel("journal.cookbook", inside, padding: new Thickness(10, 8));
+        Place(_bookView, 20, 62, 876, 342);
     }
 
     public override void OnShown(string? argument)
@@ -48,6 +66,7 @@ public sealed class JournalScreen : GameScreen
         else if (argument == "pond") _tab = "Pond";
         else if (argument == "visitors") _tab = "Visitors";
         else if (argument == "requests") _tab = "Requests";
+        else if (argument == "cookbook") _tab = "Cookbook";
         var session = Game.Session;
         if (session is not null)
         {
@@ -72,11 +91,14 @@ public sealed class JournalScreen : GameScreen
 
         _left.Children.Clear();
         _page.Children.Clear();
+        _leftView.IsVisible = _pageView.IsVisible = _tab != "Cookbook";
+        _bookView.IsVisible = _tab == "Cookbook";
         switch (_tab)
         {
             case "Story": StoryTab(session); break;
             case "Order slips": SlipsTab(session); break;
             case "Requests": RequestsTab(session); break;
+            case "Cookbook": CookbookTab(session); break;
             case "Pond": PondTab(session); break;
             case "Visitors": VisitorsTab(session); break;
             default: NeighboursTab(session); break;
@@ -402,6 +424,33 @@ public sealed class JournalScreen : GameScreen
             go.VerticalOptions = LayoutOptions.Center;
             row.Add(go, 3);
             _page.Children.Add(row);
+        }
+    }
+
+    // ---- Cookbook ----
+
+    private void CookbookTab(GameSession session)
+    {
+        var book = session.BuildCookbook();
+        _bookCount.Text = $"Cooked {book.Cooked} of {book.Total} · cook all {book.Total} for {book.Reward:N0} coins";
+        _book.Children.Clear();
+        for (int i = 0; i < book.Rows.Count; i++)
+        {
+            var row = book.Rows[i];
+            var name = Ui.Text(row.Name, 11.5, Fonts.NunitoExtraBold);
+            name.AutomationId = $"journal.dish.{row.ItemId}";
+            var meta = Ui.Text(row.Meta, 10, Fonts.NunitoBold, Palette.MutedText);
+            var icon = new AssetIcon(row.Cooked ? ItemArt.Icon(row.ItemId) : ItemArt.Icon(row.ItemId) + Rendering.Assets.AssetCatalog.ShadowSuffix, 32)
+            {
+                Opacity = row.Cooked ? 1 : 0.25,
+                VerticalOptions = LayoutOptions.Center,
+            };
+            var cell = new Grid { ColumnSpacing = 5, Padding = new Thickness(5, 1), BackgroundColor = Palette.Page };
+            cell.ColumnDefinitions.Add(new ColumnDefinition(32));
+            cell.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            cell.Add(icon, 0);
+            cell.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { name, meta } }, 1);
+            _book.Add(cell, i % 6, i / 6);
         }
     }
 

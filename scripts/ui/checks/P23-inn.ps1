@@ -70,4 +70,15 @@ Shot 'P23-20-board-ready'
 Check 'board: stars are earned' ((Label-Of 'inn.stars') -match '^[12] stars?$') (Label-Of 'inn.stars')
 Shot 'P23-21-board-sent'
 
+# The Cookbook (B26): a dish is a silhouette until it has been cooked.
+Send-Debug 'item lettuce 5' 300
+Send-Debug 'screen kitchen:lettuce_salad' 2000
+Read-Scenes
+[void](Tap-Id 'kitchen.cook1' 1500)
+Send-Debug 'screen journal:cookbook' 2000
+Read-Scenes
+Check 'cookbook: the cooked dish is named' ((Label-Of 'journal.dish.lettuce_salad') -eq 'Lettuce salad') (Label-Of 'journal.cookbook.count')
+Check 'cookbook: an uncooked dish is hidden' ((Label-Of 'journal.dish.valley_feast') -eq '? ? ?') (Label-Of 'journal.dish.valley_feast')
+Shot 'P23-22-cookbook'
+
 Finish-Checks 'P23inn'

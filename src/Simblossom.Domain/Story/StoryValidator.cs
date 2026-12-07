@@ -75,7 +75,7 @@ public static class StoryValidator
         return errors;
     }
 
-    private static void ValidatePredicate(GameContent content, StoryContent story, PredicateDef p, string where, List<string> errors)
+    public static void ValidatePredicate(GameContent content, StoryContent story, PredicateDef p, string where, List<string> errors)
     {
         if (!ObjectiveEvaluator.KnownTypes.Contains(p.Type))
         {
@@ -90,8 +90,11 @@ public static class StoryValidator
             case "Harvest": Need(p.Item is not null && content.Items.ContainsKey(p.Item), "a real item"); Need(p.Count > 0, "a count above 0"); break;
             case "SellToStore": Need(p.Item is null || content.Items.ContainsKey(p.Item), "a real item or none"); Need(p.Count > 0, "a count above 0"); break;
             case "ClearPlots": case "PlantCount": case "WaterCount": case "DayEnded": case "RecurringSlipsDelivered":
-            case "CompostUses": case "OpinionsHeard": case "StallDistinctItems": case "ClutterCleared":
+            case "CompostUses": case "OpinionsHeard": case "StallDistinctItems": case "ClutterCleared": case "KitchenRequestsDone": case "StarsEarned":
                 Need(p.Count > 0, "a count above 0"); break;
+            case "DishCooked":
+                Need(p.Item is null || content.Recipes.Values.Any(r => r.Place == Kitchen.KitchenService.Place && r.Item == p.Item), "a kitchen dish or none");
+                break;
             case "OpenChat": Need(p.Resident is not null && content.Residents.ContainsKey(p.Resident), "a resident"); break;
             case "BuildingLevel":
                 Need(p.Building is not null && content.Buildings.ContainsKey(p.Building), "a building");

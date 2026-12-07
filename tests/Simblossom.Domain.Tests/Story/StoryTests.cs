@@ -139,7 +139,7 @@ public class StoryTests
 
         Assert.All(ObjectiveEvaluator.KnownTypes, t => Assert.True(ObjectiveEvaluator.Progress(s, new PredicateDef(t, Count: 1, Amount: 1, Level: 2)).Target >= 1));
         Assert.False(ObjectiveEvaluator.IsDone(s, new PredicateDef("Nonsense")));
-        Assert.Equal(22, ObjectiveEvaluator.KnownTypes.Count); // + ClutterCleared (SB-22)
+        Assert.Equal(25, ObjectiveEvaluator.KnownTypes.Count); // + ClutterCleared (SB-22), + the three of 0.2.0 (C11)
     }
 
     // ---- the runner ----

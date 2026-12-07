@@ -11,6 +11,7 @@ public static class Stats
 {
     public const string Cleared = "stat.cleared", Planted = "stat.planted", Watered = "stat.watered", Nights = "stat.nights";
     public const string Harvest = "stat.harvest", Sold = "stat.sold", Recurring = "stat.recurring", Lease = "stat.lease";
+    public const string Cooked = "stat.cooked", KitchenRequests = "stat.requests";
     public const string MarketRuns = "stat.marketruns", MarketDistinct = "stat.marketdistinct", Compost = "stat.compost";
     public const string Supplier = "stat.supplier", Opinions = "stat.opinions", StallDistinct = "stat.stalldistinct";
     public const string RecurringBase = "stat.recurring.base";
@@ -40,7 +41,7 @@ public static class ObjectiveEvaluator
     [
         "ArriveAt", "ClearPlots", "PlantCount", "WaterCount", "DayEnded", "HarvestAny", "Harvest", "SellToStore", "OpenChat",
         "BuildingLevel", "DeliverSlip", "RecurringSlipsDelivered", "PayLease", "MarketRun", "CompostUses", "SupplierGoodSold",
-        "SceneSeen", "OpinionsHeard", "StallDistinctItems", "Flag", "AllOf", "ClutterCleared",
+        "SceneSeen", "OpinionsHeard", "StallDistinctItems", "Flag", "AllOf", "ClutterCleared", "KitchenRequestsDone", "DishCooked", "StarsEarned",
     ];
 
     public static (int Current, int Target) Progress(GameState s, PredicateDef p)
@@ -70,6 +71,9 @@ public static class ObjectiveEvaluator
             case "OpinionsHeard": return Counted(Stats.Opinions);
             case "StallDistinctItems": return Counted(Stats.StallDistinct);
             case "ClutterCleared": return Counted(Stats.Clutter);
+            case "KitchenRequestsDone": return Counted(Stats.KitchenRequests);
+            case "StarsEarned": return Counted(Village.InnService.StarsFlag);
+            case "DishCooked": return ((p.Item is null ? Flag(Stats.Cooked) : Kitchen.KitchenService.TimesCooked(s, p.Item)) > 0 ? 1 : 0, 1);
             case "Flag":
             {
                 int need = Math.Max(1, p.Amount);

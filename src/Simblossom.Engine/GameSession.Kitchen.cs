@@ -16,6 +16,19 @@ public sealed partial class GameSession
     public bool KitchenOpen => KitchenService.IsOpen(State, Content);
 
     /// <summary>Every dish: the ones that can be cooked first, then those missing something, then the unknown ones.</summary>
+    public CookbookSnapshot BuildCookbook()
+    {
+        var rows = KitchenService.Dishes(Content).Select(recipe =>
+        {
+            var item = Content.Item(recipe.Item!);
+            int times = KitchenService.TimesCooked(State, item.Id);
+            return times == 0
+                ? new CookbookRow(item.Id, HiddenDish, false, "Not cooked yet")
+                : new CookbookRow(item.Id, item.Name, true, $"Cooked {times} · {KitchenService.BestQuality(State, item.Id)}");
+        }).ToList();
+        return new CookbookSnapshot(rows.Count(r => r.Cooked), rows.Count, Content.Kitchen.CookbookReward, rows);
+    }
+
     public KitchenSnapshot BuildKitchen()
     {
         int level = KitchenService.Level(State, Content);
