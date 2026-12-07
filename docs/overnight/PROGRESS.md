@@ -301,8 +301,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.14 | Farm map extension: 2280 × 700, camera, tiles, overview, nav grid. | done | 4836b7b | 2278/2278 | Farm 2280 wide with river; P23-land 3/3 |
 | 23.15 | River, footbridge and its note (B27). | done | de569c3 | 2285/2285 | Footbridge and its note; P23-land 6/6 |
 | 23.16 | The four parcels (B27). | done | 124fd8a | 2294/2294 | Four parcels with their gates; P23-land 8/8 |
-| 23.17 | Sprinklers (B28). | done | (pending) | 2307/2307 | sprinklers; P23-sprinkler 4/4 |
-| 23.18 | The full migration and its tests (B29). | todo |  |  |  |
+| 23.17 | Sprinklers (B28). | done | 98b4007 | 2307/2307 | sprinklers; P23-sprinkler 4/4 |
+| 23.18 | The full migration and its tests (B29). | done | (pending) | 2319/2320 | old saves upgrade; owner export checked locally |
 | 23.19 | Morning summary rows, tip cards, Field guide pages, the three cooking steps of the walkthrough, and the new sounds. | todo |  |  |  |
 | 23.20 | Off-season produce on the store's Buy tab (B9). | todo |  |  |  |
 | 23.21 | Tuning, data: move every number written in C# into content; the tuning layer (limits, dials, phone-wide storage) over the loaded content, including season length (B30). | todo |  |  |  |

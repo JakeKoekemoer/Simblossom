@@ -1,0 +1,12 @@
+[
+    {
+        "check":  "title: the old farm is offered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "farm: the note from across the river opens on load",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

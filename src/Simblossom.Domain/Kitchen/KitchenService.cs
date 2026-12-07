@@ -20,7 +20,8 @@ public sealed record KitchenRules(string OpensAfter, int PantryFarmhouseLevel, i
 public static class KitchenService
 {
     public const string Place = "kitchen";
-    private const string LearnedPrefix = "dish.", CookedPrefix = "cooked.", BestPrefix = "best.", CookbookFlag = "cookbook.reward";
+    public const string LearnedPrefix = "dish.";
+    private const string CookedPrefix = "cooked.", BestPrefix = "best.", CookbookFlag = "cookbook.reward";
 
     /// <summary>The level bought, or the Pantry that comes with the Farmhouse, whichever is higher.</summary>
     public static int Level(GameState state, GameContent content)
