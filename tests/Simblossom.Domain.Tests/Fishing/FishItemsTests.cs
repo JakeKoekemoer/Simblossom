@@ -254,6 +254,7 @@ public class FishItemsTests
         };
         foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
         state.BuildingLevels[Buildings.Farmhouse] = 4;
+        state.BuildingLevels[Buildings.Kitchen] = 4;   // the smokehouse (0.2.0, B24)
         foreach (var f in fish) FishInventory.Keep(state.Inventory, f);
         return state;
     }

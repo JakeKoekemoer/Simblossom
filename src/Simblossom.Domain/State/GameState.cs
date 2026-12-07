@@ -89,8 +89,10 @@ public static class Buildings
     public const string Bus = "bus";
     /// <summary>SB-34: internal levels 1 to 3, shown as level 0 (Tree stump seat), 1 and 2.</summary>
     public const string Bench = "bench";
+    /// <summary>The cottage kitchen (0.2.0, Appendix B24). Read it through KitchenService: the Pantry comes with the Farmhouse.</summary>
+    public const string Kitchen = "kitchen";
 
-    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench];
+    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench, Kitchen];
 }
 
 /// <summary>Everything about one farm that the save file keeps. Mutated only by the Engine through commands and the night.</summary>

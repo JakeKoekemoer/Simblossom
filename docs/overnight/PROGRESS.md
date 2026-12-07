@@ -286,8 +286,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 23.0 | Test window beside the emulator | done | 9eaafd1 | 2130/2130 | Invoke-Tests.ps1; P22 33/33 through the window |
 | 23.1 | Save schema 2: `SaveData.CurrentSchemaVersion = 2`, `SaveMigration_1_to_2`, registered where the app builds `SaveRepository`. Later steps extend it. | done | b3dbd5a | 2134/2134 | SaveMigrations.All; the v1 fixture loads through the upgrade |
-| 23.2 | Either/or ingredients in the recipe system; one Pickles recipe. | done | (pending) | 2140/2140 | RecipeDef.Choices |
-| 23.3 | Kitchen state and rules (B24): levels, learned dishes, where ingredients come from, batches, quality, satchel-first output; Farmhouse Lv4 gives Lv2. | todo |  |  |  |
+| 23.2 | Either/or ingredients in the recipe system; one Pickles recipe. | done | c1ee502 | 2140/2140 | RecipeDef.Choices |
+| 23.3 | Kitchen state and rules (B24): levels, learned dishes, where ingredients come from, batches, quality, satchel-first output; Farmhouse Lv4 gives Lv2. | done | (pending) | 2162/2162 | KitchenService, kitchen.json |
 | 23.4 | Content: the 23 dishes, `kitchen.json`, bread moved to the kitchen, Smoked fish at Lv4, Farmhouse Lv4 text, Mill Lv4 "Mill & millstones" with instant flour. | todo |  |  |  |
 | 23.5 | Kitchen Lv3–5 construction on the Farmhouse page. | todo |  |  |  |
 | 23.6 | Kitchen screen and the cottage card's Cook button. | todo |  |  |  |

@@ -253,7 +253,8 @@ public sealed record RecipeDef(
     string? Item = null,
     int Quantity = 1,
     string? Effect = null,
-    IReadOnlyList<RecipeChoice>? Choices = null)
+    IReadOnlyList<RecipeChoice>? Choices = null,
+    string? Learn = null)
 {
     /// <summary>The ingredient sets to choose between: each is the recipe's fixed needs plus one choice. One set when there is no choice.</summary>
     public IEnumerable<(string? Choice, IReadOnlyDictionary<string, int> Needs)> NeedSets()
@@ -302,6 +303,8 @@ public sealed record GameContent
     public required IReadOnlyDictionary<string, ResidentDef> Residents { get; init; }
     public required IReadOnlyDictionary<string, BuildingDef> Buildings { get; init; }
     public required IReadOnlyDictionary<string, RecipeDef> Recipes { get; init; }
+    /// <summary>The cottage kitchen (content/kitchen.json).</summary>
+    public Domain.Kitchen.KitchenRules Kitchen { get; init; } = Domain.Kitchen.KitchenRules.Default;
     public Domain.Story.StoryContent Story { get; init; } = Domain.Story.StoryContent.Empty;
     /// <summary>The farm charm numbers (content/charm.json).</summary>
     public Domain.Charm.CharmRules Charm { get; init; } = Domain.Charm.CharmRules.Empty;

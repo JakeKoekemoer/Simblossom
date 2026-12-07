@@ -22,11 +22,11 @@
     { "id": "scarecrow", "place": "workshop", "name": "Scarecrow", "text": "He keeps watch, mostly. +6 charm.", "minLevel": 2, "needs": { "timber": 4, "wicker": 3 }, "nights": 0, "item": "scarecrow", "quantity": 1 },
     { "id": "compostbay", "place": "workshop", "name": "Compost bay", "text": "Turns 5 crop scraps into 1 compost over 2 nights.", "minLevel": 2, "needs": { "timber": 10, "stone": 4 }, "nights": 0, "effect": "compostbay" },
 
-    { "id": "jam_strawberry", "place": "kitchen", "name": "Strawberry jam", "text": "Three strawberries in a jar.", "minLevel": 4, "needs": { "strawberry": 3 }, "nights": 0, "item": "jam_strawberry", "quantity": 1 },
-    { "id": "jam_blueberry", "place": "kitchen", "name": "Blueberry jam", "text": "Three blueberries in a jar.", "minLevel": 4, "needs": { "blueberry": 3 }, "nights": 0, "item": "jam_blueberry", "quantity": 1 },
-    { "id": "pickles", "place": "kitchen", "name": "Pickles", "text": "Four carrots or four turnips in brine.", "minLevel": 4, "needs": {}, "choices": [ { "id": "carrot", "name": "With carrots", "needs": { "carrot": 4 } }, { "id": "turnip", "name": "With turnips", "needs": { "turnip": 4 } } ], "nights": 0, "item": "pickles", "quantity": 1 },
+    { "id": "jam_strawberry", "place": "kitchen", "name": "Strawberry jam", "text": "Three strawberries in a jar.", "minLevel": 1, "needs": { "strawberry": 3 }, "nights": 0, "item": "jam_strawberry", "quantity": 1 },
+    { "id": "jam_blueberry", "place": "kitchen", "name": "Blueberry jam", "text": "Three blueberries in a jar.", "minLevel": 1, "needs": { "blueberry": 3 }, "nights": 0, "item": "jam_blueberry", "quantity": 1 },
+    { "id": "pickles", "place": "kitchen", "name": "Pickles", "text": "Four carrots or four turnips in brine.", "minLevel": 1, "needs": {}, "choices": [ { "id": "carrot", "name": "With carrots", "needs": { "carrot": 4 } }, { "id": "turnip", "name": "With turnips", "needs": { "turnip": 4 } } ], "nights": 0, "item": "pickles", "quantity": 1 },
     { "id": "smoked_fish", "place": "kitchen", "name": "Smoked fish", "text": "Two fish over the smoke. Very rare and Legendary fish are too fine to smoke.", "minLevel": 4, "needs": { "fish": 2 }, "nights": 0, "item": "smoked_fish", "quantity": 1 },
-    { "id": "flower_bundle", "place": "kitchen", "name": "Flower bundle", "text": "Three sunflowers, tied up.", "minLevel": 4, "needs": { "sunflower": 3 }, "nights": 0, "item": "flower_bundle", "quantity": 1 },
+    { "id": "flower_bundle", "place": "kitchen", "name": "Flower bundle", "text": "Three sunflowers, tied up.", "minLevel": 1, "needs": { "sunflower": 3 }, "nights": 0, "item": "flower_bundle", "quantity": 1 },
 
     { "id": "flour", "place": "mill", "name": "Flour", "text": "Three corn, ground overnight.", "minLevel": 2, "minChapter": 3, "needs": { "corn": 3 }, "nights": 1, "item": "flour", "quantity": 1 },
     { "id": "bread", "place": "mill", "name": "Bread", "text": "Two flour and an egg, baked overnight.", "minLevel": 4, "minChapter": 3, "needs": { "flour": 2, "egg": 1 }, "nights": 1, "item": "bread", "quantity": 1 },

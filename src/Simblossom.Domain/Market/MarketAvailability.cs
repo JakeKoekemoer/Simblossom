@@ -39,7 +39,7 @@ public static class MarketAvailability
 
         // Recipes the player has unlocked, whose ingredients can all be had, until nothing new turns up.
         var recipes = content.Recipes.Values
-            .Where(r => r.Item is not null && Unlocked(state, r, chapter))
+            .Where(r => r.Item is not null && Unlocked(state, content, r, chapter))
             .OrderBy(r => r.Id, StringComparer.Ordinal)
             .ToList();
         bool grew = true;
@@ -64,10 +64,11 @@ public static class MarketAvailability
         return categories;
     }
 
-    private static bool Unlocked(GameState state, RecipeDef recipe, int chapter)
+    private static bool Unlocked(GameState state, GameContent content, RecipeDef recipe, int chapter)
     {
+        if (recipe.Place == Kitchen.KitchenService.Place && !(Kitchen.KitchenService.IsOpen(state, content) && Kitchen.KitchenService.IsLearned(state, content, recipe))) return false;
         if (recipe.Place == "bay" && state.Flags.GetValueOrDefault(CraftingService.BayFlag) == 0) return false;
-        return CraftingService.PlaceLevel(state, recipe.Place) >= recipe.MinLevel && chapter >= recipe.MinChapter;
+        return CraftingService.PlaceLevel(state, content, recipe.Place) >= recipe.MinLevel && chapter >= recipe.MinChapter;
     }
 
     private static MarketCategory CategoryOf(string id, GameContent content)

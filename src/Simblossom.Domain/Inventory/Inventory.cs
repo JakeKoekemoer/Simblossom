@@ -209,10 +209,10 @@ public static class InventoryService
     /// (recipes and deliveries don't care about quality, so the best is kept for selling). All or nothing.
     /// Returns the stacks that were taken.
     /// </summary>
-    public static IReadOnlyList<ItemStack>? Take(PlayerInventory inventory, string itemId, int quantity)
+    public static IReadOnlyList<ItemStack>? Take(PlayerInventory inventory, string itemId, int quantity, bool satchelOnly = false)
     {
         if (quantity <= 0) return [];
-        if (inventory.CountEverywhere(itemId) < quantity) return null;
+        if ((satchelOnly ? inventory.Satchel.Count(itemId) : inventory.CountEverywhere(itemId)) < quantity) return null;
 
         var taken = new List<ItemStack>();
         int need = quantity;

@@ -1,0 +1,8 @@
+{
+  "_comment": "Appendix B24. The kitchen opens after the Prologue step 'opensAfter'. The Pantry (level 'pantryLevel') comes free with Farmhouse level 'pantryFarmhouseLevel'. batches: the buttons from the Pantry on, 0 = all. From 'fineRangeLevel', ingredients that are all Fresh or better make an Exceptional dish.",
+  "opensAfter": "p1",
+  "pantryFarmhouseLevel": 4,
+  "pantryLevel": 2,
+  "batches": [1, 5, 0],
+  "fineRangeLevel": 5
+}

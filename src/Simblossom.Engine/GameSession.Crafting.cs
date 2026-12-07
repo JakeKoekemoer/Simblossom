@@ -10,7 +10,7 @@ public sealed partial class GameSession
 {
     private CommandResult DoCraft(string recipeId, string? choice, int count)
     {
-        var result = CraftingService.Start(State, Content, recipeId, Chapter, choice);
+        var result = CraftingService.Start(State, Content, recipeId, Chapter, choice, count);
         if (!result.Ok) return From(result);
 
         Raise(new CoinsChanged(State.Wallet.Coins));
@@ -42,10 +42,9 @@ public sealed partial class GameSession
         var rows = new List<RecipeRow>();
         foreach (var r in CraftingService.For(Content, place))
         {
-            var needs = r.Needs.OrderBy(p => p.Key, StringComparer.Ordinal)
-                .Select(p => p.Key == FishInventory.AnyFish
-                    ? new MaterialNeed(p.Key, "Fish (Common to Rare)", p.Value, FishInventory.Smokable(State.Inventory, Content).Count)
-                    : new MaterialNeed(p.Key, Content.Item(p.Key).Name, p.Value, State.Inventory.CountEverywhere(p.Key))).ToList();
+            var needs = CraftingService.NeedsFor(State, Content, r).Needs.OrderBy(p => p.Key, StringComparer.Ordinal)
+                .Select(p => new MaterialNeed(p.Key, p.Key == FishInventory.AnyFish ? "Fish (Common to Rare)" : Content.Item(p.Key).Name, p.Value,
+                    CraftingService.Available(State, Content, r, p.Key))).ToList();
             string? blocker = CraftingService.Blocker(State, Content, r, Chapter);
             string time = r.Nights == 0 ? "Made now" : r.Nights == 1 ? "Ready next morning" : $"Ready in {r.Nights} days";
             rows.Add(new RecipeRow(r.Id, r.Name, r.Text, needs, r.Coins, r.Nights, time, blocker, blocker is null, r.Item));
@@ -54,7 +53,7 @@ public sealed partial class GameSession
         var jobs = State.Jobs.Where(j => Content.Recipe(j.Recipe).Place == place)
             .Select(j => new JobRow(j.Recipe, Content.Recipe(j.Recipe).Name, j.NightsLeft <= 1 ? "Ready tomorrow" : $"Ready in {j.NightsLeft} days")).ToList();
 
-        int level = CraftingService.PlaceLevel(State, place);
+        int level = CraftingService.PlaceLevel(State, Content, place);
         string title = place switch { "kitchen" => "Kitchen", "mill" => "Mill", "bay" => "Compost bay", _ => "Workshop" };
         return new WorkshopSnapshot(place, title, level, rows, jobs, State.Wallet.Coins,
             State.Inventory.CountEverywhere("crop_scrap"), State.Flags.GetValueOrDefault(CraftingService.BayFlag) != 0);

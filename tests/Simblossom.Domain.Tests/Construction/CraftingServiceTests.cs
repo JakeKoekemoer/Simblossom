@@ -132,14 +132,12 @@ public class CraftingServiceTests
     }
 
     [Fact]
-    public void TheKitchen_ComesWithFarmhouseLevelFour_AndCooksAtOnce()
+    public void TheKitchen_CooksAtOnce()
     {
         var s = NewState();
         Give(s, "strawberry", 3);
-
-        Assert.Equal("The kitchen comes with Farmhouse Lv 4.", CraftingService.Start(s, Content, "jam_strawberry", 1).Reason);
-
         s.BuildingLevels["cottage"] = 4;
+
         var result = CraftingService.Start(s, Content, "jam_strawberry", 1);
 
         Assert.True(result.Ok);
@@ -149,7 +147,7 @@ public class CraftingServiceTests
     }
 
     [Fact]
-    public void Products_AreStandard_UnlessEveryIngredientWasExceptional()
+    public void KitchenProducts_AreExceptional_OnlyWhenEveryIngredientWas()
     {
         var mixed = NewState();
         mixed.BuildingLevels["cottage"] = 4;
@@ -162,7 +160,7 @@ public class CraftingServiceTests
         Give(best, "carrot", 4, Quality.Exceptional);
         CraftingService.Start(best, Content, "pickles", 1, "carrot");
 
-        Assert.Equal(1, mixed.Inventory.Storage.Count("pickles", Quality.Standard) + mixed.Inventory.Satchel.Count("pickles", Quality.Standard));
+        Assert.Equal(1, mixed.Inventory.Storage.Count("pickles", Quality.Fresh) + mixed.Inventory.Satchel.Count("pickles", Quality.Fresh));
         Assert.Equal(1, best.Inventory.Storage.Count("pickles", Quality.Exceptional) + best.Inventory.Satchel.Count("pickles", Quality.Exceptional));
     }
 

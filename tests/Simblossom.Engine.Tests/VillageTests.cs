@@ -279,14 +279,13 @@ public class VillageTests
     }
 
     [Fact]
-    public void AnEarlyFarm_IsNeverAskedForFlowersOrPreserves()
+    public void AnEarlyFarm_IsNeverAskedForFlowers()   // preserves are possible from 0.2.0: a lettuce salad needs only the hearth
     {
         for (ulong seed = 1; seed <= 40; seed++)
         {
             var farm = SleptIntoSaturday(seed);
             string words = farm.Session.BuildStall().PreferenceWords;
             Assert.DoesNotContain("flowers", words);
-            Assert.DoesNotContain("preserves", words);
         }
     }
 

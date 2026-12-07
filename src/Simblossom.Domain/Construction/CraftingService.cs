@@ -3,6 +3,7 @@ using Simblossom.Domain.Economy;
 using Simblossom.Domain.Farming;
 using Simblossom.Domain.Fishing;
 using Simblossom.Domain.Inventory;
+using Simblossom.Domain.Kitchen;
 using Simblossom.Domain.State;
 
 namespace Simblossom.Domain.Construction;
@@ -26,11 +27,11 @@ public static class CraftingService
         _ => "Compost bay",
     };
 
-    /// <summary>The level of the building a place depends on (the kitchen is part of the farmhouse).</summary>
-    public static int PlaceLevel(GameState state, string place) => place switch
+    /// <summary>The level of the place a recipe is made at.</summary>
+    public static int PlaceLevel(GameState state, GameContent content, string place) => place switch
     {
         "workshop" => state.Level(Buildings.Workshop),
-        "kitchen" => state.Level(Buildings.Farmhouse),
+        "kitchen" => KitchenService.Level(state, content),
         "mill" => state.Level(Buildings.Mill),
         _ => 1,
     };
@@ -71,10 +72,12 @@ public static class CraftingService
     public static string? Blocker(GameState state, GameContent content, RecipeDef recipe, int chapter, string? choice = null)
     {
         if (choice is not null && recipe.NeedSets().All(s => s.Choice != choice)) return "There is no such choice.";
-        int level = PlaceLevel(state, recipe.Place);
+        int level = PlaceLevel(state, content, recipe.Place);
+        bool cooking = recipe.Place == KitchenService.Place;
+        if (cooking && !KitchenService.IsOpen(state, content)) return "Open up the cottage first.";
+        if (cooking && !KitchenService.IsLearned(state, content, recipe)) return "A neighbour might teach you this.";
         if (recipe.Place == "bay" && state.Flags.GetValueOrDefault(BayFlag) == 0) return "Build a compost bay at the workshop first.";
-        if (level < recipe.MinLevel)
-            return recipe.Place == "kitchen" ? $"The kitchen comes with Farmhouse Lv {recipe.MinLevel}." : $"Needs {PlaceWords(recipe.Place)} Lv {recipe.MinLevel}.";
+        if (level < recipe.MinLevel) return $"Needs {PlaceWords(recipe.Place)} Lv {recipe.MinLevel}.";
         if (chapter < recipe.MinChapter) return $"This opens in Chapter {recipe.MinChapter}.";
 
         if (ToolEffect(recipe) is { } tool)
@@ -93,7 +96,11 @@ public static class CraftingService
         var missing = Missing(state, recipe, content, choice);
         if (missing.Any(m => m.Item == FishInventory.AnyFish) && FishInventory.TooFine(state.Inventory, content) > 0 && FishInventory.Smokable(state.Inventory, content).Count == 0)
             return FishInventory.TooFineToSmoke;
-        if (missing.Count > 0) return ConstructionService.MissingWords(missing, content);
+        if (missing.Count > 0)
+        {
+            bool inTheShed = cooking && !KitchenService.UsesShed(state, content) && missing.Any(m => state.Inventory.Storage.Count(m.Item) > 0);
+            return ConstructionService.MissingWords(missing, content) + (inTheShed ? " The hearth cooks from your satchel only." : "");
+        }
 
         if (recipe.Item is not null && recipe.Nights == 0 && state.Inventory.Satchel.Free + state.Inventory.Storage.Free < recipe.Quantity)
             return InventoryService.BothFull;
@@ -105,29 +112,60 @@ public static class CraftingService
     {
         var sets = recipe.NeedSets().ToList();
         if (choice is not null) return sets.First(s => s.Choice == choice);
-        foreach (var set in sets) if (Shortfalls(state, content, recipe.Coins, set.Needs).Count == 0) return set;
+        foreach (var set in sets) if (Shortfalls(state, content, recipe, set.Needs).Count == 0) return set;
         return sets[0];
     }
 
     public static IReadOnlyList<Shortfall> Missing(GameState state, RecipeDef recipe, GameContent content, string? choice = null) =>
-        Shortfalls(state, content, recipe.Coins, NeedsFor(state, content, recipe, choice).Needs);
+        Shortfalls(state, content, recipe, NeedsFor(state, content, recipe, choice).Needs);
 
-    private static List<Shortfall> Shortfalls(GameState state, GameContent content, int coins, IReadOnlyDictionary<string, int> needs)
+    /// <summary>How many of an item a recipe can reach: the kitchen's hearth only has the satchel.</summary>
+    public static int Available(GameState state, GameContent content, RecipeDef recipe, string item)
+    {
+        if (item == FishInventory.AnyFish) return FishInventory.Smokable(state.Inventory, content).Count;
+        return recipe.Place == KitchenService.Place && !KitchenService.UsesShed(state, content)
+            ? state.Inventory.Satchel.Count(item)
+            : state.Inventory.CountEverywhere(item);
+    }
+
+    private static List<Shortfall> Shortfalls(GameState state, GameContent content, RecipeDef recipe, IReadOnlyDictionary<string, int> needs)
     {
         var list = new List<Shortfall>();
+        int coins = recipe.Coins;
         if (state.Wallet.Coins < coins) list.Add(new Shortfall(Shortfall.Coins, coins - state.Wallet.Coins));
         foreach (var (item, need) in needs.OrderBy(p => p.Key, StringComparer.Ordinal))
         {
-            int have = item == FishInventory.AnyFish ? FishInventory.Smokable(state.Inventory, content).Count : state.Inventory.CountEverywhere(item);
+            int have = Available(state, content, recipe, item);
             if (have < need) list.Add(new Shortfall(item, need - have));
         }
         return list;
     }
 
-    public static ActionResult Start(GameState state, GameContent content, string recipeId, int chapter, string? choice = null)
+    /// <summary>
+    /// Starts a recipe. <paramref name="count"/> is the kitchen's batch (0 = all); other places and the first hearth make
+    /// one. A batch that runs out part way keeps what it made.
+    /// </summary>
+    public static ActionResult Start(GameState state, GameContent content, string recipeId, int chapter, string? choice = null, int count = 1)
     {
         if (!content.Recipes.TryGetValue(recipeId, out var recipe)) return ActionResult.Refused("There is no such recipe.");
         if (Blocker(state, content, recipe, chapter, choice) is { } why) return ActionResult.Refused(why);
+
+        if (recipe.Place != KitchenService.Place) return StartOne(state, content, recipe, choice);
+
+        int wanted = KitchenService.UsesShed(state, content) ? count <= 0 ? int.MaxValue : count : 1;
+        int made = 0;
+        do
+        {
+            StartOne(state, content, recipe, choice);
+            made += recipe.Quantity;
+        }
+        while (made / recipe.Quantity < wanted && Blocker(state, content, recipe, chapter, choice) is null);
+
+        return ActionResult.DoneWithNote($"Made {made} {content.Item(recipe.Item!).Name.ToLowerInvariant()}.");
+    }
+
+    private static ActionResult StartOne(GameState state, GameContent content, RecipeDef recipe, string? choice)
+    {
 
         var needs = NeedsFor(state, content, recipe, choice).Needs;
         state.Wallet.Coins -= recipe.Coins;
@@ -139,11 +177,14 @@ public static class CraftingService
                 foreach (var fish in FishInventory.Smokable(state.Inventory, content).Take(need)) FishInventory.Remove(state.Inventory, fish);
                 continue;
             }
-            taken.AddRange(InventoryService.Take(state.Inventory, item, need)!);
+            bool satchelOnly = recipe.Place == KitchenService.Place && !KitchenService.UsesShed(state, content);
+            taken.AddRange(InventoryService.Take(state.Inventory, item, need, satchelOnly)!);
         }
 
-        // Standard, unless every single ingredient was Exceptional.
-        var quality = taken.Count > 0 && taken.All(s => s.Quality == Quality.Exceptional) ? Quality.Exceptional : Quality.Standard;
+        // The kitchen has its own rule (B24). Elsewhere: Standard, unless every single ingredient was Exceptional.
+        var quality = recipe.Place == KitchenService.Place
+            ? KitchenService.DishQuality(taken, KitchenService.Level(state, content), content.Kitchen)
+            : taken.Count > 0 && taken.All(s => s.Quality == Quality.Exceptional) ? Quality.Exceptional : Quality.Standard;
 
         if (recipe.Nights == 0) return ActionResult.DoneWithNote(Finish(state, content, recipe, quality));
 
@@ -182,8 +223,13 @@ public static class CraftingService
         }
 
         var item = content.Item(recipe.Item!);
-        var added = InventoryService.AddToStorageFirst(state.Inventory, item.Id, quality, recipe.Quantity);
-        if (!added.Result.Ok) InventoryService.Add(state.Inventory, item.Id, quality, recipe.Quantity);
+        if (recipe.Place == KitchenService.Place)
+        {
+            InventoryService.Add(state.Inventory, item.Id, quality, recipe.Quantity); // the satchel first
+            KitchenService.RecordCooked(state, item.Id, recipe.Quantity);
+        }
+        else if (!InventoryService.AddToStorageFirst(state.Inventory, item.Id, quality, recipe.Quantity).Result.Ok)
+            InventoryService.Add(state.Inventory, item.Id, quality, recipe.Quantity);
         return $"Made {recipe.Quantity} {item.Name.ToLowerInvariant()}.";
     }
 

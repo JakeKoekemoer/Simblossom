@@ -145,7 +145,7 @@ public class FishItemsEngineTests
     public void FishReaches_TheWorkshopStyleRecipeRows()
     {
         var farm = new Farm();
-        farm.State.BuildingLevels["cottage"] = 4;
+        farm.State.BuildingLevels["kitchen"] = 4;
         var row = farm.Session.BuildWorkshop("kitchen").Recipes.Single(r => r.Id == "smoked_fish");
         Assert.Equal("Fish (Common to Rare)", row.Needs.Single().Name);
         Assert.False(row.CanStart);
