@@ -46,8 +46,9 @@ public sealed partial class GameSession
                 .Select(p => new MaterialNeed(p.Key, p.Key == FishInventory.AnyFish ? "Fish (Common to Rare)" : Content.Item(p.Key).Name, p.Value,
                     CraftingService.Available(State, Content, r, p.Key))).ToList();
             string? blocker = CraftingService.Blocker(State, Content, r, Chapter);
-            string time = r.Nights == 0 ? "Made now" : r.Nights == 1 ? "Ready next morning" : $"Ready in {r.Nights} days";
-            rows.Add(new RecipeRow(r.Id, r.Name, r.Text, needs, r.Coins, r.Nights, time, blocker, blocker is null, r.Item));
+            int nights = CraftingService.Nights(State, Content, r);
+            string time = nights == 0 ? "Made now" : nights == 1 ? "Ready next morning" : $"Ready in {nights} days";
+            rows.Add(new RecipeRow(r.Id, r.Name, r.Text, needs, r.Coins, nights, time, blocker, blocker is null, r.Item));
         }
 
         var jobs = State.Jobs.Where(j => Content.Recipe(j.Recipe).Place == place)

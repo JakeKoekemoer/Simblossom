@@ -24,6 +24,7 @@ public class CraftingServiceTests
             Wallet = new Wallet(coins),
         };
         foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
+        foreach (string dish in new[] { "jam_strawberry", "pickles", "flower_bundle" }) Domain.Kitchen.KitchenService.Learn(state, dish);   // taught by the neighbours
         return state;
     }
 
@@ -32,10 +33,10 @@ public class CraftingServiceTests
     [Fact]
     public void Recipes_AreLoaded_AndConsistent()
     {
-        Assert.Equal(28, Content.Recipes.Count); // 16 + 10 decoration recipes (SB-19) + Smoked fish (SB-11) + Mended and Fine rod (SB-14)
+        Assert.Equal(45, Content.Recipes.Count); // 20 workshop, 23 dishes (0.2.0), flour and compost
         Assert.Equal(["basket2", "bird_bath", "bunting", "can2", "can3", "compostbay", "crates", "flower_bed", "garden_bench", "hoe2", "lantern_post", "planter_box", "rail_fence", "rod2", "rod3", "satchel2", "satchel3", "scarecrow", "stepping_stones", "wind_chime"],
             CraftingService.For(Content, "workshop").Select(r => r.Id).Order(StringComparer.Ordinal));
-        Assert.Equal(5, CraftingService.For(Content, "kitchen").Count); // SB-11 added Smoked fish; Pickles became one recipe (0.2.0)
+        Assert.Equal(23, CraftingService.For(Content, "kitchen").Count); // Appendix B24
         Assert.Empty(ContentValidator.Validate(Content));
     }
 
@@ -182,19 +183,33 @@ public class CraftingServiceTests
     }
 
     [Fact]
-    public void Bread_NeedsMillLevelFour_FlourAndAnEgg()
+    public void Bread_IsBakedInTheKitchensOven_AtOnce()
     {
         var s = NewState();
-        s.BuildingLevels["mill"] = 3;
+        s.BuildingLevels["cottage"] = 4;
         Give(s, "flour", 2);
         Give(s, "egg", 1);
 
-        Assert.Equal("Needs Mill Lv 4.", CraftingService.Start(s, Content, "bread", 3).Reason);
+        Assert.Equal("A neighbour might teach you this.", CraftingService.Start(s, Content, "bread", 3).Reason);
 
-        s.BuildingLevels["mill"] = 4;
+        s.BuildingLevels["kitchen"] = 3;
         Assert.True(CraftingService.Start(s, Content, "bread", 3).Ok);
-        CraftingService.Night(s, Content);
         Assert.Equal(1, s.Inventory.CountEverywhere("bread"));
+    }
+
+    [Fact]
+    public void Millstones_GrindFlourAtOnce()
+    {
+        var s = NewState();
+        s.BuildingLevels["mill"] = 4;
+        Give(s, "corn", 9);
+
+        Assert.True(CraftingService.Start(s, Content, "flour", 3).Ok);
+        Assert.True(CraftingService.Start(s, Content, "flour", 3).Ok);
+        Assert.True(CraftingService.Start(s, Content, "flour", 3).Ok);
+
+        Assert.Empty(s.Jobs);
+        Assert.Equal(3, s.Inventory.CountEverywhere("flour"));
     }
 
     [Fact]

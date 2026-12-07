@@ -254,7 +254,8 @@ public sealed record RecipeDef(
     int Quantity = 1,
     string? Effect = null,
     IReadOnlyList<RecipeChoice>? Choices = null,
-    string? Learn = null)
+    string? Learn = null,
+    int InstantFromLevel = 0)
 {
     /// <summary>The ingredient sets to choose between: each is the recipe's fixed needs plus one choice. One set when there is no choice.</summary>
     public IEnumerable<(string? Choice, IReadOnlyDictionary<string, int> Needs)> NeedSets()

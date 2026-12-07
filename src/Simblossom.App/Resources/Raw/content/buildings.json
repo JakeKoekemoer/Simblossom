@@ -7,7 +7,7 @@
         { "level": 1, "name": "Tumbledown shack", "effect": "Where it all starts. Max stamina 100." },
         { "level": 2, "name": "Mended shack", "effect": "Max stamina 110.", "coins": 250, "materials": { "timber": 10 } },
         { "level": 3, "name": "Repaired cottage", "effect": "Max stamina 120.", "coins": 600, "materials": { "timber": 20, "stone": 10 } },
-        { "level": 4, "name": "Family home", "effect": "Max stamina 130. Kitchen: jam, pickles, flower bundles.", "coins": 1200, "materials": { "timber": 30, "stone": 20, "paint": 4 } },
+        { "level": 4, "name": "Family home", "effect": "Max stamina 130. Pantry: cook from storage, in batches.", "coins": 1200, "materials": { "timber": 30, "stone": 20, "paint": 4 } },
         { "level": 5, "name": "Farmstead", "effect": "Max stamina 140. Kitchen garden: 1 compost every Monday.", "coins": 2000, "materials": { "timber": 40, "stone": 30, "paint": 6 } },
         { "level": 6, "name": "Orchard cottage", "effect": "Max stamina 150. Three apple trees by the cottage.", "coins": 3200, "materials": { "timber": 50, "stone": 40, "paint": 8 } },
         { "level": 7, "name": "Stone manor", "effect": "Max stamina 160. A farmhand lodges and waters the Home field every morning.", "coins": 5000, "materials": { "timber": 60, "stone": 60, "paint": 10, "iron": 10 } },
@@ -100,7 +100,7 @@
         { "level": 1, "name": "Derelict mill", "effect": "Silent for now." },
         { "level": 2, "name": "Restored mill", "effect": "Grinds corn into flour.", "coins": 1500, "materials": { "timber": 40, "stone": 30, "iron": 6 }, "minChapter": 3 },
         { "level": 3, "name": "Mill & granary", "effect": "Two flour jobs per night.", "coins": 2500, "materials": { "timber": 40, "stone": 40 }, "minChapter": 3 },
-        { "level": 4, "name": "Mill & bakery", "effect": "Bread from flour and eggs.", "coins": 4000, "materials": { "timber": 50, "stone": 40, "iron": 10 }, "minChapter": 3 },
+        { "level": 4, "name": "Mill & millstones", "effect": "Flour is ground at once.", "coins": 4000, "materials": { "timber": 50, "stone": 40, "iron": 10 }, "minChapter": 3 },
         { "level": 5, "name": "Mill estate", "effect": "A flour wagon: deliveries need no cart trip.", "coins": 6000, "materials": { "timber": 70, "stone": 60, "iron": 15 }, "minChapter": 3 }
       ]
     },

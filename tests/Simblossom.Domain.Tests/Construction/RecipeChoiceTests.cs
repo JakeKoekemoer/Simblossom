@@ -26,6 +26,7 @@ public class RecipeChoiceTests
         };
         foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
         state.BuildingLevels[Buildings.Farmhouse] = 4;
+        Domain.Kitchen.KitchenService.Learn(state, "pickles");
         return state;
     }
 

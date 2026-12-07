@@ -36,6 +36,10 @@ public static class CraftingService
         _ => 1,
     };
 
+    /// <summary>The nights a recipe takes now: some become instant with a better place (flour with millstones).</summary>
+    public static int Nights(GameState state, GameContent content, RecipeDef recipe) =>
+        recipe.InstantFromLevel > 0 && PlaceLevel(state, content, recipe.Place) >= recipe.InstantFromLevel ? 0 : recipe.Nights;
+
     /// <summary>How many overnight jobs a place can run at once.</summary>
     public static int Capacity(GameState state, string place) => place switch
     {
@@ -90,7 +94,8 @@ public static class CraftingService
         }
 
         if (recipe.Effect == "compostbay" && state.Flags.GetValueOrDefault(BayFlag) != 0) return "You already have a compost bay.";
-        if (recipe.Nights > 0 && JobsAt(state, content, recipe.Place) >= Capacity(state, recipe.Place))
+        int nights = Nights(state, content, recipe);
+        if (nights > 0 && JobsAt(state, content, recipe.Place) >= Capacity(state, recipe.Place))
             return "That's all the work there's room for at once. Try again tomorrow.";
 
         var missing = Missing(state, recipe, content, choice);
@@ -102,7 +107,7 @@ public static class CraftingService
             return ConstructionService.MissingWords(missing, content) + (inTheShed ? " The hearth cooks from your satchel only." : "");
         }
 
-        if (recipe.Item is not null && recipe.Nights == 0 && state.Inventory.Satchel.Free + state.Inventory.Storage.Free < recipe.Quantity)
+        if (recipe.Item is not null && nights == 0 && state.Inventory.Satchel.Free + state.Inventory.Storage.Free < recipe.Quantity)
             return InventoryService.BothFull;
         return null;
     }
@@ -186,10 +191,11 @@ public static class CraftingService
             ? KitchenService.DishQuality(taken, KitchenService.Level(state, content), content.Kitchen)
             : taken.Count > 0 && taken.All(s => s.Quality == Quality.Exceptional) ? Quality.Exceptional : Quality.Standard;
 
-        if (recipe.Nights == 0) return ActionResult.DoneWithNote(Finish(state, content, recipe, quality));
+        int nights = Nights(state, content, recipe);
+        if (nights == 0) return ActionResult.DoneWithNote(Finish(state, content, recipe, quality));
 
-        state.Jobs.Add(new Job { Recipe = recipe.Id, NightsLeft = recipe.Nights, Quality = quality });
-        return ActionResult.DoneWithNote($"{recipe.Name}: ready {(recipe.Nights == 1 ? "tomorrow" : $"in {recipe.Nights} days")}.");
+        state.Jobs.Add(new Job { Recipe = recipe.Id, NightsLeft = nights, Quality = quality });
+        return ActionResult.DoneWithNote($"{recipe.Name}: ready {(nights == 1 ? "tomorrow" : $"in {nights} days")}.");
     }
 
     /// <summary>Hands over the product of a finished recipe and says what happened.</summary>

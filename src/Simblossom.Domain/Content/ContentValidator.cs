@@ -173,6 +173,8 @@ public static class ContentValidator
                 if (item != Fishing.FishInventory.AnyFish && !content.Items.ContainsKey(item)) errors.Add($"{where}: ingredient '{item}' is not an item.");
                 if (n <= 0) errors.Add($"{where}: ingredient '{item}' needs a quantity above 0.");
             }
+            if (r.Learn is not null && !(r.Learn is "start" or "level" or "mushrooms" or "inn" or "chef3" or "k1" or "k2" or "k3" or "k4" or "k5" or "k6" or "k7"))
+                errors.Add($"{where}: learn '{r.Learn}' is not a way a dish can be learned.");
             if ((r.Item is null) == (r.Effect is null)) errors.Add($"{where}: it needs exactly one of item or effect.");
             if (r.Item is not null && !content.Items.ContainsKey(r.Item)) errors.Add($"{where}: result '{r.Item}' is not an item.");
             if (r.Effect is not null && !(r.Effect is "crates" or "compostbay" || r.Effect.StartsWith("tool:", StringComparison.Ordinal)))

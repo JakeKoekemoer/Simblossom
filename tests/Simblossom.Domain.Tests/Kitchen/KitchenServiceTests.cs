@@ -30,6 +30,7 @@ public class KitchenServiceTests
         state.BuildingLevels[Buildings.Kitchen] = kitchen;
         state.BuildingLevels[Buildings.Farmhouse] = farmhouse;
         state.Flags[StoryService.ChapterFlag] = chapter;
+        foreach (string dish in new[] { "jam_strawberry", "pickles", "flower_bundle" }) Domain.Kitchen.KitchenService.Learn(state, dish);   // taught by the neighbours
         return state;
     }
 
@@ -181,7 +182,7 @@ public class KitchenServiceTests
     public void ALearnedFlag_UnlocksADish_ThatMustBeTaught()
     {
         var s = Farm();
-        var taught = Content.Recipe("jam_strawberry") with { Learn = "k3" };
+        var taught = Content.Recipe("jam_blueberry") with { Learn = "k3" };
 
         Assert.False(KitchenService.IsLearned(s, Content, taught));
         Assert.True(KitchenService.Learn(s, taught.Id));
