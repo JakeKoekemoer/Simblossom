@@ -162,7 +162,8 @@ public sealed record PricingRules(
     int FairPricePercent,
     int HighPricePercent,
     int AnnexBonusPercent,
-    int AnnexStoreLevel)
+    int AnnexStoreLevel,
+    int OffSeasonProduceTimes = 2)
 {
     public int QualityPercent(Quality quality) => quality switch
     {

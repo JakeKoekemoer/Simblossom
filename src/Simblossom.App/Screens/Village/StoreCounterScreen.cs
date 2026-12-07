@@ -16,6 +16,7 @@ public sealed class StoreCounterScreen : GameScreen
     private readonly UiButton _buy, _buyTab, _sellTab;
     private readonly Dictionary<string, int> _basket = new(StringComparer.Ordinal);
     private bool _selling;
+    private bool _produce; // the Buy tab's second side: out-of-season produce
 
     public StoreCounterScreen(ScreenHost host) : base("counter", host, isPanel: false)
     {
@@ -58,6 +59,7 @@ public sealed class StoreCounterScreen : GameScreen
     public override void OnShown(string? argument)
     {
         _basket.Clear();
+        _produce = false;
         _selling = argument == "sell";
         Refresh();
     }
@@ -92,11 +94,26 @@ public sealed class StoreCounterScreen : GameScreen
 
     private void RefreshBuy(GameSession session)
     {
-        var shelf = session.BuildShelf();
+        var supplies = session.BuildShelf();
+        var produce = session.BuildProduceShelf();
+        var shelf = _produce ? produce : supplies;
+
+        var sides = new HorizontalStackLayout { Spacing = 6, WidthRequest = 548, Margin = new Thickness(0, 0, 0, 6) };
+        sides.Children.Add(SideButton("counter.shelf.seeds", "Seeds & supplies", false));
+        sides.Children.Add(SideButton("counter.shelf.produce", "Produce", true));
+        _shelf.Children.Add(sides);
+
+        if (_produce && produce.Count == 0)
+        {
+            var none = Ui.Text("Everything the store stocks is in season, so there is nothing picked to sell. Grow it yourself!", 12, Fonts.NunitoSemiBold, Palette.MutedText);
+            none.AutomationId = "counter.noproduce";
+            none.WidthRequest = 548;
+            _shelf.Children.Add(none);
+        }
 
         // P22.2: the store has no stock to run out of; when the season and the store level leave the seed shelf empty or
         // short, say so, and offer the Field guide page on how the store works.
-        if (session.ShelfNote() is { } note)
+        if (!_produce && session.ShelfNote() is { } note)
         {
             var text = Ui.Text(note, 12, Fonts.NunitoSemiBold, Palette.MutedText);
             text.AutomationId = "counter.seednote";
@@ -126,7 +143,7 @@ public sealed class StoreCounterScreen : GameScreen
 
         // The supplier board (Chapter 3): neighbours' goods at wholesale, bought one at a time, to sell at your stall.
         var supplier = session.BuildSupplier();
-        if (supplier.Open)
+        if (supplier.Open && !_produce)
         {
             foreach (var good in supplier.Goods)
             {
@@ -142,7 +159,7 @@ public sealed class StoreCounterScreen : GameScreen
 
         foreach (var (key, count) in _basket.Where(p => p.Value > 0))
         {
-            var entry = shelf.FirstOrDefault(s => (s.IsSeed ? "seed:" : "item:") + s.Id == key);
+            var entry = supplies.Concat(produce).FirstOrDefault(s => (s.IsSeed ? "seed:" : "item:") + s.Id == key);
             if (entry is null) continue;
             string captured = key;
             var line = new Grid { ColumnSpacing = 6 };
@@ -256,6 +273,18 @@ public sealed class StoreCounterScreen : GameScreen
         SemanticProperties.SetDescription(tile, $"{name}, {price} coins");
         tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(onTap) });
         return tile;
+    }
+
+    private UiButton SideButton(string id, string text, bool produce)
+    {
+        bool chosen = _produce == produce;
+        var button = Ui.Button(id, chosen ? "✓ " + text : text, () =>
+        {
+            _produce = produce;
+            Refresh();
+        }, chosen ? ButtonKind.Suggested : ButtonKind.Option, fontSize: 12);
+        button.MinimumHeightRequest = 36;
+        return button;
     }
 
     private void BuyBasket()

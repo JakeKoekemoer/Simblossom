@@ -398,6 +398,12 @@ public sealed partial class GameSession
     /// <summary>P22.2: why the seed shelf is empty or short today (the store has no stock; it sells by season and level), or null.</summary>
     public string? ShelfNote() => StoreCatalog.SeedNote(State.Date.Season, State.Level(Buildings.Store), Content);
 
+    /// <summary>The Produce side of the Buy tab: what is out of season, picked and Standard.</summary>
+    public IReadOnlyList<ShelfItem> BuildProduceShelf() =>
+        StoreCatalog.Produce(State.Date.Season, State.Level(Buildings.Store), Content)
+            .Select(c => new ShelfItem(c.Id, c.Name, false, c.Wholesale * Content.Pricing.OffSeasonProduceTimes, "Standard quality, picked out of season."))
+            .ToList();
+
     public int BasketTotal(IReadOnlyList<BasketEntry> basket) =>
         TransactionService.BasketTotal(basket.Select(b => new BasketLine(b.Id, b.IsSeed, b.Quantity)).ToList(),
             State.Date.Season, State.Level(Buildings.Store), Content, StorePriceOverrides());

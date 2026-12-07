@@ -1,0 +1,17 @@
+[
+    {
+        "check":  "counter: the Buy tab has the two sides",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "produce: summer sells picked lettuce",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "produce: buying takes the coins",
+        "status":  "pass",
+        "detail":  "500 -\u003e 456"
+    }
+]

@@ -107,6 +107,13 @@ public static class StoreCatalog
         _ => string.Join(", ", words.Take(words.Count - 1)) + " and " + words[^1],
     };
 
+    /// <summary>Picked produce of the crops this store level usually stocks that are out of season (B9). It never runs out.</summary>
+    public static IReadOnlyList<CropDef> Produce(Season season, int storeLevel, GameContent content) =>
+        content.Crops.Values
+            .Where(c => !c.InSeason(season) && c.StoreLevel <= storeLevel)
+            .OrderBy(c => c.Wholesale).ThenBy(c => c.Id, StringComparer.Ordinal)
+            .ToList();
+
     public static IReadOnlyList<ItemDef> Goods(int storeLevel, GameContent content) =>
         content.Items.Values
             .Where(i => i.SoldByStore && i.StoreLevel <= storeLevel)
@@ -122,6 +129,9 @@ public static class StoreCatalog
                 ? crop.SeedCost
                 : null;
         }
+
+        if (content.Crops.TryGetValue(line.Id, out var picked))
+            return !picked.InSeason(season) && picked.StoreLevel <= storeLevel ? picked.Wholesale * content.Pricing.OffSeasonProduceTimes : null;
 
         if (!content.Items.TryGetValue(line.Id, out var item) || !item.SoldByStore || item.StoreLevel > storeLevel) return null;
         return priceOverrides is not null && priceOverrides.TryGetValue(item.Id, out int price) ? price : item.BuyPrice;

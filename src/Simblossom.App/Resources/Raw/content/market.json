@@ -8,7 +8,8 @@
     "fairPricePercent": 100,
     "highPricePercent": 120,
     "annexBonusPercent": 10,
-    "annexStoreLevel": 3
+    "annexStoreLevel": 3,
+    "offSeasonProduceTimes": 2
   },
   "market": {
     "baseVisitors": 14,
