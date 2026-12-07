@@ -67,6 +67,14 @@ public static class TargetBuilder
             targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Lot, lot.Key), lot.Polygon, label));
         }
 
+        // The broken footbridge (B27) is something to look at; once mended you just walk over it.
+        if (layout.River is { } river && !bridge && !practice)
+        {
+            var box = river.BridgeBox;
+            targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Footbridge),
+                [new Pt(box.X, box.Y), new Pt(box.Right, box.Y), new Pt(box.Right, box.Bottom), new Pt(box.X, box.Bottom)], "The broken footbridge"));
+        }
+
         // The pond (SB-9): a tap anywhere on the water walks to the fishing spot on the bank.
         if (layout.Pond is { } pond) targets.Add(WorldTarget.Polygon(new TargetId(TargetId.Pond), PondOutline(pond), "The pond"));
 

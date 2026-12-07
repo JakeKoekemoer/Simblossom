@@ -62,7 +62,7 @@ public class BuildingTests
         var mill = rows.Single(r => r.Id == "mill");
         var bus = rows.Single(r => r.Id == "bus");
 
-        Assert.Equal(14, rows.Count); // SB-34: the bench joined the eleven buildings; 0.2.0 added the kitchen and the Old Inn
+        Assert.Equal(15, rows.Count); // SB-34: the bench joined the eleven buildings; 0.2.0 added the kitchen and the Old Inn
         Assert.Equal(("Tumbledown shack", "Mended shack", 250), (cottage.LevelName, cottage.NextName, cottage.Coins));
         Assert.Equal(new MaterialNeed("timber", "Timber", 10, 5), cottage.Materials.Single());
         Assert.False(cottage.CanAfford);

@@ -24,6 +24,7 @@ public readonly record struct TargetId(string Kind, string Key = "")
     public const string Bench = "bench";
     public const string Pond = "pond";
     public const string OrderBox = "orderbox";
+    public const string Footbridge = "footbridge";
     public const string Ground = "ground";
 
     public static TargetId ForPlot(string plotId) => new(Plot, plotId);

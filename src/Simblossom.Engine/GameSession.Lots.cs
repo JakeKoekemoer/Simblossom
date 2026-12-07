@@ -151,6 +151,13 @@ public sealed partial class GameSession
         return new LotSnapshot(lotKey, lot.Name, built, builtName, refund, options, plots);
     }
 
+    /// <summary>Night step 7: once land is for sale, a note comes from across the river (C13).</summary>
+    internal void RunRiverNight()
+    {
+        if (!IsPractice && Chapter >= 2 && State.Level(Buildings.Footbridge) < 2)
+            Domain.Story.StoryService.Enqueue(State, "footbridge_note"); // read once: a seen scene is not queued again
+    }
+
     // ---- animals, bees, trees, the stand ----
 
     private CommandResult DoCollect(Func<GameState, ActionResult> collect)

@@ -215,6 +215,9 @@ public sealed class FarmWorld
             }
             case TargetId.OrderBox:
                 return new Vector2(Layout.OrderBox.X, Layout.OrderBox.Y + 12);
+            case TargetId.Footbridge:
+                // The near end of the deck.
+                return Layout.River is { } river ? new Vector2(river.BridgeFrom.X - 6, river.BridgeFrom.Y + 4) : null;
             case TargetId.Pond:
                 return Layout.Pond is { } pond ? new Vector2(pond.FishingSpot.X, pond.FishingSpot.Y) : null;
             default:

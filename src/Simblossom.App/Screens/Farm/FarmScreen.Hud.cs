@@ -506,6 +506,10 @@ public sealed partial class FarmScreen
             case TargetId.Pond:
                 ShowPondCard();
                 break;
+
+            case TargetId.Footbridge:
+                ShowFootbridgeCard();
+                break;
         }
     }
 
@@ -573,6 +577,22 @@ public sealed partial class FarmScreen
                     ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:coop")));
                 break;
         }
+    }
+
+    /// <summary>The broken footbridge: what mending it needs, and the button that books it (B27).</summary>
+    private void ShowFootbridgeCard()
+    {
+        var row = _session!.BuildUpgrades().Rows.First(r => r.Id == TargetId.Footbridge);
+        if (row.NextName is null) return;
+        string needs = string.Join(" · ", row.Materials.Select(m => $"{m.Name} {m.Have}/{m.Need}").Append($"{row.Coins} coins"));
+        string words = row.Status.Length > 0 ? row.Status : row.Locked ?? (row.CanAfford ? "Mend it" : "Not enough yet");
+        ShowCard("footbridge", row.LevelName, needs,
+            ("farm.card.mend", words, row.CanAfford ? ButtonKind.Main : ButtonKind.NotYet, () =>
+            {
+                var result = Do(new UpgradeBuilding(TargetId.Footbridge));
+                if (result.Ok) CloseCards();
+                if ((result.Ok ? result.Note : result.Reason) is { } note) ShowToast(note);
+            }));
     }
 
     private void ShowLotCard(string lotKey)
@@ -724,7 +744,7 @@ public sealed partial class FarmScreen
         _clutterLegend.IsVisible = false;
         _overviewPanel = Ui.Panel("farm.overview", new VerticalStackLayout { Spacing = 4, Children = { map, _clutterLegend } }, radius: 14, padding: new Thickness(6));
         _overviewPanel.IsVisible = false;
-        Place(_overviewPanel, 598, 104);
+        Place(_overviewPanel, 546, 104); // clear of the overview button, which closes it again
         _overviewMap = map;
     }
 
@@ -812,6 +832,11 @@ public sealed partial class FarmScreen
                 ? (WorldTagPresenter.Present($"For sale · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)}", _iconLabels), "ui/icons/coins", lot.Sign ?? lot.Centre, new TargetId(TargetId.Lot, lot.Key))
                 : (WorldTagPresenter.Present("+ Build", _iconLabels), "ui/icons/storage", lot.Centre, new TargetId(TargetId.Lot, lot.Key));
         }
+
+        // From Chapter 2 the broken footbridge says what it is.
+        if (_game.Layout.River is { } river && !bridge && _session is { IsPractice: false, Chapter: >= 2 })
+            wanted["farm.tag.footbridge"] = (WorldTagPresenter.Present("Broken footbridge", _iconLabels), "ui/icons/hoe",
+                new Pt(river.BridgeBox.Centre.X, river.BridgeBox.Y - 6), new TargetId(TargetId.Footbridge));
 
         foreach (string id in _tagViews.Keys.Where(k => !wanted.ContainsKey(k)).ToList())
         {

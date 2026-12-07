@@ -28,7 +28,8 @@ public sealed partial class GameSession
             int level = State.Level(id);
             Raise(new BuildingFinished(id, def.Level(level).Name, level));
             if (id == Buildings.Greenhouse && State.Fields.ContainsKey(GreenhouseField)) SyncGreenhouse();
-            report.ExtraRows.Add(new MorningRow("ui/icons/storage", $"{def.Name}: {def.Level(level).Name} is finished.", "upgrades"));
+            if (id == Buildings.Footbridge) World?.Rebuild(State); // the way over the river opens
+            report.ExtraRows.Add(new MorningRow("ui/icons/storage", $"{def.Name}: {def.Level(level).Name} is finished.", id == Buildings.Footbridge ? "farm" : "upgrades"));
         }
     }
 

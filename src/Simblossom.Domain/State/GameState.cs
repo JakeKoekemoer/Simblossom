@@ -93,8 +93,10 @@ public static class Buildings
     public const string Kitchen = "kitchen";
     /// <summary>The Old Inn in the village (0.2.0, Appendix B26).</summary>
     public const string Inn = "inn";
+    /// <summary>The way over the river (0.2.0, Appendix B27): level 1 broken, level 2 mended.</summary>
+    public const string Footbridge = "footbridge";
 
-    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench, Kitchen, Inn];
+    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench, Kitchen, Inn, Footbridge];
 }
 
 /// <summary>Everything about one farm that the save file keeps. Mutated only by the Engine through commands and the night.</summary>

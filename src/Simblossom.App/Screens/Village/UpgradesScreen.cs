@@ -62,7 +62,7 @@ public sealed class UpgradesScreen : GameScreen
         foreach (string group in new[] { "farm", "village" })
         {
             _list.Children.Add(Ui.Text(group == "farm" ? "YOUR FARM" : "VILLAGE", 11, Fonts.NunitoExtraBold, Palette.MutedText));
-            foreach (var row in snapshot.Rows.Where(r => r.Kind == group && r.Id != "kitchen")) // the kitchen sits on the Farmhouse page
+            foreach (var row in snapshot.Rows.Where(r => r.Kind == group && r.Id != "kitchen" && r.Id != "footbridge")) // the kitchen sits on the Farmhouse page; the bridge has its own card on the farm
             {
                 var captured = row;
                 bool selected = row.Id == _selected || (row.Id == "cottage" && _selected == "kitchen");

@@ -143,6 +143,13 @@
         { "level": 4, "name": "Bike shelter", "effect": "Sunday visitors.", "coins": 1800, "materials": { "timber": 30, "iron": 6 } },
         { "level": 5, "name": "Village halt", "effect": "More visitors on both days.", "coins": 3500, "materials": { "timber": 50, "stone": 30, "paint": 8 } }
       ]
+    },
+    {
+      "id": "footbridge", "name": "Footbridge", "kind": "farm",
+      "levels": [
+        { "level": 1, "name": "Broken footbridge", "effect": "Half of it is in the river." },
+        { "level": 2, "name": "Mended footbridge", "effect": "The way over to the land across the river.", "coins": 800, "materials": { "timber": 30, "stone": 20 }, "minChapter": 2 }
+      ]
     }
   ]
 }

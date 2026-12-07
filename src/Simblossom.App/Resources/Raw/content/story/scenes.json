@@ -199,6 +199,12 @@
       ]
     },
     {
+      "id": "footbridge_note", "location": "farm", "trigger": null,
+      "lines": [
+        { "speaker": "letter", "text": "\"There's good ground over the river. Nobody's crossed that bridge in years.\"\n\na neighbour across the river" }
+      ]
+    },
+    {
       "id": "ch5_meeting", "location": "depot", "trigger": null,
       "lines": [
         { "speaker": "delivery_driver", "text": "You worked it out. We wanted to tell you, but we didn't want you to feel you owed us." },
