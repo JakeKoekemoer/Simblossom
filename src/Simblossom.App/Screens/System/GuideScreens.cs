@@ -454,7 +454,7 @@ public sealed class GuideScreen : GameScreen
             foreach (string id in seeAlso)
             {
                 var target = _book.Find(id)!;
-                var pill = Ui.Pill($"guide.seealso.{id}", Row(6, new AssetIcon(IconOf(target), 18), Ui.Text(target.Title, 12.5, Fonts.NunitoBold)), onTap: () => { Open(id); Host.Report(); }, height: 36);
+                var pill = Ui.Flat(Ui.Pill($"guide.seealso.{id}", Row(6, new AssetIcon(IconOf(target), 18), Ui.Text(target.Title, 12.5, Fonts.NunitoBold)), onTap: () => { Open(id); Host.Report(); }, height: 36));
                 pill.Margin = new Thickness(0, 0, 6, 6);
                 pills.Children.Add(pill);
             }

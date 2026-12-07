@@ -177,7 +177,7 @@ public sealed class KitchenScreen : GameScreen
             var label = Ui.Text(enough ? $"{need.Name} {need.Have} / {need.Need}" : $"{need.Name} {need.Have} / {need.Need} · need more",
                 12, Fonts.NunitoExtraBold, enough ? Palette.Text : Palette.BerryDeep);
             label.VerticalOptions = LayoutOptions.Center;
-            var chip = Ui.Pill($"kitchen.need.{need.ItemId}", Row(5, new AssetIcon(ItemArt.Icon(need.ItemId), 18), label), height: 30);
+            var chip = Ui.Flat(Ui.Pill($"kitchen.need.{need.ItemId}", Row(5, new AssetIcon(ItemArt.Icon(need.ItemId), 18), label), height: 30));
             chip.Margin = new Thickness(0, 0, 6, 6);
             chip.BackgroundColor = enough ? Palette.FreshTint : Palette.WarningTint;
             chips.Children.Add(chip);

@@ -77,7 +77,7 @@ public sealed class CraftScreen : GameScreen
 
         _list.Children.Clear();
         foreach (var job in snap.Jobs)
-            _list.Children.Add(Ui.Pill($"{_place}.job.{job.RecipeId}", Row(6, new AssetIcon("ui/icons/storage", 18), Ui.Text($"{job.Name} · {job.Status}", 12.5, Fonts.NunitoBold)), height: 32));
+            _list.Children.Add(Ui.Flat(Ui.Pill($"{_place}.job.{job.RecipeId}", Row(6, new AssetIcon("ui/icons/storage", 18), Ui.Text($"{job.Name} · {job.Status}", 12.5, Fonts.NunitoBold)), height: 32)));
 
         IEnumerable<RecipeRow> rows = snap.Recipes;
         if (_place == "workshop" && _tab != "Mill")
@@ -99,7 +99,7 @@ public sealed class CraftScreen : GameScreen
         var chips = new FlexLayout { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap };
         foreach (var n in row.Needs) chips.Children.Add(Chip($"{_place}.need.{row.Id}.{n.ItemId}", ItemArt.Icon(n.ItemId), $"{n.Name} {n.Have} / {n.Need}", n.Have >= n.Need));
         if (row.Coins > 0) chips.Children.Add(Chip($"{_place}.coins.{row.Id}", "ui/icons/coins", $"{row.Coins} coins", session.State.Wallet.Coins >= row.Coins));
-        chips.Children.Add(Ui.Pill($"{_place}.time.{row.Id}", Ui.Text(row.TimeWords, 11.5, Fonts.NunitoBold, Palette.MutedText), height: 28));
+        chips.Children.Add(Ui.Flat(Ui.Pill($"{_place}.time.{row.Id}", Ui.Text(row.TimeWords, 11.5, Fonts.NunitoBold, Palette.MutedText), height: 28)));
 
         string id = row.Id;
         var make = Ui.Button($"{_place}.make.{row.Id}", "Make", () => Make(id, row.Blocker), row.CanStart ? ButtonKind.Main : ButtonKind.NotYet, fontSize: 14);
@@ -127,7 +127,7 @@ public sealed class CraftScreen : GameScreen
         grid.Add(text, 1);
         make.VerticalOptions = LayoutOptions.Center;
         grid.Add(make, 2);
-        return Ui.Panel($"{_place}.card.{row.Id}", grid, radius: 16, padding: new Thickness(14, 10));
+        return Ui.Flat(Ui.Panel($"{_place}.card.{row.Id}", grid, radius: 16, padding: new Thickness(14, 10)));
     }
 
     private View BayCard(GameSession session, WorkshopSnapshot snap)
@@ -148,7 +148,7 @@ public sealed class CraftScreen : GameScreen
         row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         row.Add(info, 0);
         row.Add(feed, 1);
-        return Ui.Panel("workshop.bay", row, radius: 16, padding: new Thickness(14, 8));
+        return Ui.Flat(Ui.Panel("workshop.bay", row, radius: 16, padding: new Thickness(14, 8)));
     }
 
     private void Make(string recipeId, string? blocker)
@@ -165,7 +165,7 @@ public sealed class CraftScreen : GameScreen
     {
         var label = Ui.Text(enough ? text : text + " · need more", 11.5, Fonts.NunitoExtraBold, enough ? Palette.Text : Palette.BerryDeep);
         label.VerticalOptions = LayoutOptions.Center;
-        var chip = Ui.Pill(id, Row(5, new AssetIcon(icon, 16), label), height: 28);
+        var chip = Ui.Flat(Ui.Pill(id, Row(5, new AssetIcon(icon, 16), label), height: 28));
         chip.Margin = new Thickness(0, 4, 6, 0);
         chip.BackgroundColor = enough ? Palette.FreshTint : Palette.WarningTint;
         return chip;

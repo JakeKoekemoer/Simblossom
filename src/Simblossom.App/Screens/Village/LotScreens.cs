@@ -85,7 +85,7 @@ public sealed class BuildPanel : GameScreen
             row.Add(new AssetIcon(IconFor(option.Key), 34) { VerticalOptions = LayoutOptions.Center }, 0);
             row.Add(text, 1);
             row.Add(button, 2);
-            _list.Children.Add(Ui.Panel($"build.row.{option.Key}", row, radius: 14, padding: new Thickness(10, 6)));
+            _list.Children.Add(Ui.Flat(Ui.Panel($"build.row.{option.Key}", row, radius: 14, padding: new Thickness(10, 6))));
         }
     }
 

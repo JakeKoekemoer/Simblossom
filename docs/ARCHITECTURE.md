@@ -23,6 +23,8 @@ Architecture tests fail the build if a layer reaches the wrong way.
 - **Offline.** No network code, no INTERNET permission in Release, no analytics. `scripts/Check-Permissions.ps1` and `scripts/Check-Dependencies.ps1` enforce it.
 - **Debug tooling.** Debug builds log every screen and control (`SBUI` in logcat) and accept set-up commands by broadcast (`scripts/ui/Send-Debug.ps1`). Neither is compiled into Release.
 
+- **Player tuning (B30).** Every game number lives in content (`game-rules.json` holds those that belong nowhere else), and `tuning-rules.json` names, groups and bounds each one. `Tuner` (Infrastructure) writes the player's changes over the content files, loads and validates the result, and refuses a change that fails; with nothing changed the files pass through byte for byte, so tests and the determinism check see the standard game. The changes are kept in `tuning.json` beside the app's settings, never in a farm save. `GameServices.ApplyTuning` hands the new content to the running farm (`GameSession.Retune`) and to the audio. A new number in content needs a rule (or an entry under `ignore`) or `TunerTests` fails.
+
 ## Flow of a command
 `Screen button -> GameSession method (Engine) -> Domain rules -> new GameState + events -> snapshot -> screen redraw`.
 Sleeping runs `NightRunner`: weather, crop growth, animals, construction, jobs, market and story evaluation, in a fixed order.

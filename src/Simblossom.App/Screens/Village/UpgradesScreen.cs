@@ -205,7 +205,7 @@ public sealed class UpgradesScreen : GameScreen
         label.VerticalOptions = LayoutOptions.Center;
         // Not enough is also said in words, with a "need more" mark, never by colour alone.
         if (!enough) label.Text = text + " · need more";
-        var chip = Ui.Pill(id, Row(5, new AssetIcon(icon, 18), label), height: 30);
+        var chip = Ui.Flat(Ui.Pill(id, Row(5, new AssetIcon(icon, 18), label), height: 30));
         chip.Margin = new Thickness(0, 0, 6, 6);
         chip.BackgroundColor = enough ? Palette.FreshTint : Palette.WarningTint;
         return chip;

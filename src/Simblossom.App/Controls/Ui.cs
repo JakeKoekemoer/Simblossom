@@ -246,6 +246,16 @@ public static class Ui
         Shadow = SoftShadow(),
     };
 
+    /// <summary>
+    /// For a card or chip that sits in a list: the outline without the shadow. Android keeps a bitmap for every shadow, and a list
+    /// that is rebuilt on each visit or tap piles them up until the phone runs out of memory.
+    /// </summary>
+    public static Border Flat(Border border)
+    {
+        border.Shadow = null!;
+        return border;
+    }
+
     public static Shadow SoftShadow() => new() { Brush = new SolidColorBrush(Palette.DarkInk), Opacity = 0.18f, Radius = 10, Offset = new Point(0, 3) };
 
     /// <summary>A horizontal bar that fills from the left, with its value always given in words beside it.</summary>

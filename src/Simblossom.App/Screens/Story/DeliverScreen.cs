@@ -78,7 +78,7 @@ public sealed class DeliverScreen : GameScreen
             row.Add(new AssetIcon(address.Portrait, 46) { VerticalOptions = LayoutOptions.Center }, 0);
             row.Add(new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center, Children = { name, lines } }, 1);
             row.Add(pack, 2);
-            _crates.Children.Add(Ui.Panel($"deliver.crate.{address.ResidentId}", row, radius: 16, padding: new Thickness(14, 8)));
+            _crates.Children.Add(Ui.Flat(Ui.Panel($"deliver.crate.{address.ResidentId}", row, radius: 16, padding: new Thickness(14, 8))));
         }
         Host.Report();
     }

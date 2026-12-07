@@ -306,7 +306,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.19 | Morning summary rows, tip cards, Field guide pages, the three cooking steps of the walkthrough, and the new sounds. | done | 9707d4c | 2331/2332 | tips, guide, cooking lesson, sounds; P14 151/151 |
 | 23.20 | Off-season produce on the store's Buy tab (B9). | done | c1cba8d | 2334/2335 | off-season produce; P23-produce 3/3 |
 | 23.21 | Tuning, data: move every number written in C# into content; the tuning layer (limits, dials, phone-wide storage) over the loaded content, including season length (B30). | done | 1aedd33 | 2368/2369 | tuning layer, game-rules.json, season length |
-| 23.22 | Tuning, screens: the Tuning tab and "Every number" (B30). | done | (pending) | 2381/2382 | Tuning tab and Every number; P23-tuning 10/10 |
+| 23.22 | Tuning, screens: the Tuning tab and "Every number" (B30). | done | 09d3b45 | 2381/2382 | Tuning tab and Every number; P23-tuning 10/10 |
 | 23.23 | `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`. | todo |  |  |  |
 
 ## Unfinished

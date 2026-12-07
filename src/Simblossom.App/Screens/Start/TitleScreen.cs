@@ -104,7 +104,7 @@ public sealed class TitleScreen : GameScreen
             grid.Add(delete, 2);
         }
 
-        return Ui.Panel($"title.slot{slot}", grid, radius: 18, padding: new Thickness(14, 8));
+        return Ui.Flat(Ui.Panel($"title.slot{slot}", grid, radius: 18, padding: new Thickness(14, 8)));
     }
 
     private void Continue(int slot)

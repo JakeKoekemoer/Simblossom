@@ -130,7 +130,7 @@ public sealed class InnBoardScreen : GameScreen
             var words = Ui.Text($"Condition: {card.Condition}", 12.5, Fonts.NunitoExtraBold);
             words.AutomationId = "inn.condition";
             words.VerticalOptions = LayoutOptions.Center;
-            var pill = Ui.Pill("inn.condition.pill", words, height: 30);
+            var pill = Ui.Flat(Ui.Pill("inn.condition.pill", words, height: 30));
             pill.BackgroundColor = Palette.Butter;
             pill.HorizontalOptions = LayoutOptions.Start;
             _slip.Children.Add(pill);

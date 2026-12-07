@@ -122,7 +122,7 @@
     {
         "check":  "dragging moves the view",
         "status":  "pass",
-        "detail":  "plot x 1030 -\u003e 649"
+        "detail":  "plot x 1030 -\u003e 652"
     },
     {
         "check":  "plot card opens after the walk",

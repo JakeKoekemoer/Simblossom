@@ -82,6 +82,13 @@ Check 'workshop: the Mill tab shows flour, and bread has moved to the kitchen' (
 Check 'workshop: a recipe says what its place needs' (@((Get-Toasts) -match 'Mill Lv 2').Count -gt 0)
 Shot 'P8-07-workshop-mill'
 
+# Every visit builds the cards again: the memory they use must not pile up (a frozen emulator, a crash on a phone).
+function App-Mb { $l = (& $SbAdb shell dumpsys meminfo $SbAppId) | Select-String 'TOTAL PSS:' | Select-Object -First 1; [int]([regex]::Match($l.Line, '\d+').Value / 1024) }
+foreach ($i in 1..3) { Send-Debug 'screen farm' 900; Send-Debug 'screen workshop:tools' 900 }
+$mb = App-Mb
+Check 'memory: visiting the workshop again and again stays under 450 MB' ($mb -lt 450) "$mb MB"
+Send-Debug 'screen workshop:mill' 900
+
 Send-Debug 'screen farm' 1200
 Send-Debug 'day 1' 4000
 Send-Debug 'screen workshop' 1500

@@ -105,7 +105,7 @@
         "detail":  ""
     },
     {
-        "check":  "workshop: the Mill tab shows flour and bread",
+        "check":  "workshop: the Mill tab shows flour, and bread has moved to the kitchen",
         "status":  "pass",
         "detail":  ""
     },
@@ -113,6 +113,11 @@
         "check":  "workshop: a recipe says what its place needs",
         "status":  "pass",
         "detail":  ""
+    },
+    {
+        "check":  "memory: visiting the workshop again and again stays under 450 MB",
+        "status":  "pass",
+        "detail":  "357 MB"
     },
     {
         "check":  "workshop: the night finished the can (its job is gone)",

@@ -332,6 +332,6 @@
     {
         "check":  "title: a backup copy of the deleted farm is kept",
         "status":  "pass",
-        "detail":  "Hedgerow-Farm-debug-10.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug-5.json Hedgerow-Farm-debug-6.json Hedgerow-Farm-debug-7.json Hedgerow-Farm-debug-8.json Hedgerow-Farm-debug-9.json Hedgerow-Farm-debug.json Hollyhock-Farm-debug.json Rowan_s-Patch-2026-11-30.json Willow_s-Farm-debug-2.json Willow_s-Farm-debug.json"
+        "detail":  "Bramble-Farm-debug.json Hedgerow-Farm-debug-2.json Hedgerow-Farm-debug-3.json Hedgerow-Farm-debug-4.json Hedgerow-Farm-debug-5.json Hedgerow-Farm-debug-6.json Hedgerow-Farm-debug-7.json Hedgerow-Farm-debug-8.json Hedgerow-Farm-debug.json Rowan_s-Farm-debug-2.json Rowan_s-Farm-debug-3.json Rowan_s-Farm-debug-4.json Rowan_s-Farm-debug-5.json Rowan_s-Farm-debug.json Rowan_s-Patch-2026-12-07.json"
     }
 ]
