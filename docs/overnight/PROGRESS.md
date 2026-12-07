@@ -293,7 +293,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.6 | Kitchen screen and the cottage card's Cook button. | done | 6cb8b27 | 2193/2193 | KitchenScreen; P23 13/13, P8 48/48 on the emulator; screenshots looked at |
 | 23.7 | The `requests` random stream. | done | ab29681 | 2193/2193 | RngStreams.Requests |
 | 23.8 | The starter chain (B25) and the Journal Requests tab. | done | 5112c0c | 2205/2205 | KitchenRequestTests; kitchen and journal Requests tabs |
-| 23.9 | Weekly requests (B25). | done | (pending) | 2216/2216 | weekly requests; P23-kitchen 20/20 |
+| 23.9 | Weekly requests (B25). | done | (pending) | 2217/2217 | weekly requests; mushroom fry; P23-kitchen 20/20 |
 | 23.10 | The Old Inn (building id `inn`, `inn.json`), its restoration and the village map. | todo |  |  |  |
 | 23.11 | The Chef (C1). | todo |  |  |  |
 | 23.12 | The Inn board and the Tasting menu (B26). | todo |  |  |  |

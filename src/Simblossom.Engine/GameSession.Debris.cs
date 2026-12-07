@@ -34,6 +34,7 @@ public sealed partial class GameSession
             if (!added.Result.Ok) InventoryService.AddToStorageFirst(State.Inventory, g.Item, Quality.Standard, g.Quantity);
         }
         StaminaService.Spend(State.Player.Stamina, StaminaService.Cost(DebrisService.Cost(spot.Kind), State.Pace, Content), Content);
+        foreach (var g in gains) LearnFromGathering(g.Item);
         State.ClearedDebris.Add(spotId);
         World!.Rebuild(State);
         Raise(new DebrisCleared(spotId));
@@ -42,6 +43,14 @@ public sealed partial class GameSession
 
         string words = string.Join(" and ", gains.Select(g => $"{g.Quantity} {Content.Item(g.Item).Name.ToLowerInvariant()}"));
         return new CommandResult(true, Note: $"+{words}");
+    }
+
+    /// <summary>A dish learned by picking its ingredient for the first time (B24: the mushroom fry).</summary>
+    private void LearnFromGathering(string item)
+    {
+        foreach (var recipe in Content.Recipes.Values.Where(r => r.Learn == item))
+            if (Domain.Kitchen.KitchenService.Learn(State, recipe.Id))
+                Raise(new ToastEvent($"You learned the {recipe.Name.ToLowerInvariant()}."));
     }
 
     /// <summary>Night step 10: on Monday morning the meadow grows new rocks, stumps and mushrooms.</summary>

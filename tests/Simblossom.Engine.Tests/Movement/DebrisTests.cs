@@ -77,6 +77,21 @@ public class DebrisTests
     }
 
     [Fact]
+    public void TheFirstWildMushrooms_TeachTheMushroomFry()
+    {
+        var w = new WalkingFarm();
+        var patch = WalkingFarm.Layout.Debris.First(d => d.Kind == "mushrooms");
+        var fry = Farm.Content.Recipe("mushroom_fry");
+        Assert.False(Simblossom.Domain.Kitchen.KitchenService.IsLearned(w.Farm.State, Farm.Content, fry));
+
+        w.Farm.Do(new ClearDebris(patch.Id));
+        w.WalkUntilStopped();
+
+        Assert.True(Simblossom.Domain.Kitchen.KitchenService.IsLearned(w.Farm.State, Farm.Content, fry));
+        Assert.Contains(w.Farm.Events, e => e is ToastEvent t && t.Text == "You learned the mushroom fry.");
+    }
+
+    [Fact]
     public void ClearedSpots_AreRefused_UntilMonday()
     {
         var w = new WalkingFarm();
