@@ -13,6 +13,8 @@ public enum EffectKind : byte
     HarvestPop,
     /// <summary>SB-26: a small musical note floats up from a struck chime and fades.</summary>
     Note,
+    /// <summary>A sprinkler's morning spray (B28): drops thrown out in a ring.</summary>
+    Spray,
 }
 
 /// <summary>
@@ -57,7 +59,7 @@ public sealed class FarmEffects
         for (int i = 0; i < Max; i++)
         {
             if (_effects[i].Alive) continue;
-            _effects[i] = new Effect { Kind = kind, X = worldX, Y = worldY, Age = 0, Life = Reduced ? 0.25f : kind == EffectKind.Note ? 1.1f : kind == EffectKind.WaterSparkle ? 0.7f : 0.5f, Alive = true };
+            _effects[i] = new Effect { Kind = kind, X = worldX, Y = worldY, Age = 0, Life = kind == EffectKind.Spray ? (Reduced ? 1.2f : 4f) : Reduced ? 0.25f : kind == EffectKind.Note ? 1.1f : kind == EffectKind.WaterSparkle ? 0.7f : 0.5f, Alive = true };
             return;
         }
     }
@@ -145,6 +147,23 @@ public sealed class FarmEffects
                         canvas.FillEllipse(p.X + dx - r, p.Y - 22 * z + fall - r, r * 2, r * 2.6f);
                     }
                     break;
+
+                case EffectKind.Spray:
+                {
+                    // Drops arcing out and falling; with Reduced effects they stand still and only fade.
+                    canvas.Alpha = Math.Min(1f, fade * 2f);
+                    canvas.FillColor = Water;
+                    for (int k = 0; k < 12; k++)
+                    {
+                        float angle = k * MathF.PI / 6f + (Reduced ? 0 : e.Age * 0.9f);
+                        float out_ = Reduced ? 0.7f : (e.Age * 1.3f + k * 0.29f) % 1f;
+                        float reach = (8 + 30 * out_) * z, lift = MathF.Sin(out_ * MathF.PI) * 16f * z;
+                        float r = 1.9f * z;
+                        float dropX = p.X + MathF.Cos(angle) * reach, dropY = p.Y - 14 * z + MathF.Sin(angle) * reach * 0.5f - lift;
+                        canvas.FillEllipse(dropX - r, dropY - r, r * 2, r * 2.4f);
+                    }
+                    break;
+                }
 
                 case EffectKind.Note:
                 {

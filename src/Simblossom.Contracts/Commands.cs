@@ -78,6 +78,11 @@ public sealed record CompostPlot(string PlotId) : ICommand;
 // Movement
 public sealed record WalkTo(TargetId Target) : ICommand;
 public sealed record WalkToPoint(float X, float Y) : ICommand;
+
+/// <summary>Sets a spare sprinkler on an empty plot (0.2.0, B28).</summary>
+public sealed record PlaceSprinkler(string PlotId, string Kind) : ICommand;
+
+public sealed record PickUpSprinkler(string PlotId) : ICommand;
 /// <summary>Sit on a bench. The cottage bench by default; the id of a decor spot holding a Garden bench (SB-30); or "village" for the market square bench.</summary>
 public sealed record Sit(string Spot = "") : ICommand;
 public sealed record StandUp : ICommand;

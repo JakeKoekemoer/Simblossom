@@ -217,8 +217,8 @@ public static class ContentValidator
                 errors.Add($"{where}: learn '{r.Learn}' is not a way a dish can be learned.");
             if ((r.Item is null) == (r.Effect is null)) errors.Add($"{where}: it needs exactly one of item or effect.");
             if (r.Item is not null && !content.Items.ContainsKey(r.Item)) errors.Add($"{where}: result '{r.Item}' is not an item.");
-            if (r.Effect is not null && !(r.Effect is "crates" or "compostbay" || r.Effect.StartsWith("tool:", StringComparison.Ordinal)))
-                errors.Add($"{where}: effect '{r.Effect}' is not one of crates, compostbay or tool:<tool>:<level>.");
+            if (r.Effect is not null && !(r.Effect is "crates" or "compostbay" || r.Effect.StartsWith("tool:", StringComparison.Ordinal) || r.Effect is "sprinkler:sprinkler" or "sprinkler:sprinkler_quality"))
+                errors.Add($"{where}: effect '{r.Effect}' is not one of crates, compostbay, sprinkler:<kind> or tool:<tool>:<level>.");
         }
     }
 

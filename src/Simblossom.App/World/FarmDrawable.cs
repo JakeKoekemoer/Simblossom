@@ -17,6 +17,7 @@ namespace Simblossom.App.World;
 public sealed class FarmDrawable : IDrawable
 {
     public const float CropScale = 0.78f;
+    private const float SprinklerScale = 0.56f;
     public const float TileScale = 0.778f;
     public const float FarmerScale = 0.5f;
 
@@ -208,6 +209,7 @@ public sealed class FarmDrawable : IDrawable
 
             if (plot.Status == PlotStatus.Overgrown) Add(SpriteKind.Crop, "farm/plot_overgrown", spot.X, spot.Y, CropScale, spot.Y);
             else if (plot.CropId is not null) Add(SpriteKind.Crop, CropKey(plot.CropId, plot.Stage), spot.X, spot.Y, CropScale * (Effects?.PlopScale(plot.Id) ?? 1f), spot.Y);
+            else if (plot.Sprinkler is not null) Add(SpriteKind.Crop, "props/" + plot.Sprinkler, spot.X, spot.Y + 4, SprinklerScale, spot.Y);
         }
 
         // 5. Buildings at their level, the bench, things built on lots, and the farmer: sorted by ground y.

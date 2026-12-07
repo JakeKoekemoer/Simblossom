@@ -1,0 +1,22 @@
+[
+    {
+        "check":  "workshop: the sprinkler is offered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "workshop: one spare after making it",
+        "status":  "pass",
+        "detail":  "Spare: 1"
+    },
+    {
+        "check":  "plot card: offers the spare sprinkler",
+        "status":  "pass",
+        "detail":  "Sprinkler (1)"
+    },
+    {
+        "check":  "plot card: placed, it can be picked up",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

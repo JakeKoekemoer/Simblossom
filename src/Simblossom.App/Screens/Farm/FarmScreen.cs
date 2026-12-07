@@ -130,6 +130,8 @@ public sealed partial class FarmScreen : Grid
                 break;
             case DayEnded ended:
                 CloseCards();
+                // The sprinklers run as the day begins.
+                foreach (var head in Simblossom.Domain.Farming.SprinklerService.Placed(_session!.State)) PuffAt(head.PlotId, EffectKind.Spray);
                 if (NavigateHandles("morning")) Navigate?.Invoke("morning");
                 else ShowToast($"{ended.Summary.DateText} · {ended.Summary.Rows[0].Text}");
                 break;
@@ -277,6 +279,15 @@ public sealed partial class FarmScreen : Grid
                 if (_session.State.Fields.TryGetValue(words[1], out var field)) field.FenceLevel = Math.Clamp(fence, 1, 5);
                 _session.World?.Rebuild(_session.State);
                 _session.Touch();
+                break;
+            case "till" when words.Length > 1: // P23.17: make a plot empty cleared soil (for P23-sprinkler.ps1)
+                if (_session.State.FindPlot(words[1], out _) is { } tilled)
+                {
+                    tilled.State = Simblossom.Domain.Farming.PlotState.Empty;
+                    tilled.Crop = null;
+                    tilled.Water = 0;
+                    _session.Touch();
+                }
                 break;
             case "grow":
                 foreach (var (_, plot) in _session.State.AllPlots())

@@ -132,7 +132,10 @@ public sealed record NibbleRules(int ChancePercent, int MaxFenceLevel, int Yield
 public sealed record YieldRules(int RichBonus, int WalledGardenBonus, int WalledGardenLevel, int BeehiveBonus, int GreenhouseBonus, int PoorSoilPenalty);
 
 /// <summary>The farming numbers of Appendix B4–B8 and B14 (content/farming.json).</summary>
-public sealed record FarmingRules(WaterRules Water, GrowthRules Growth, QualityRules Quality, SoilRules Soil, NibbleRules Nibbling, YieldRules Yield);
+public sealed record FarmingRules(WaterRules Water, GrowthRules Growth, QualityRules Quality, SoilRules Soil, NibbleRules Nibbling, YieldRules Yield, SprinklerRules Sprinklers);
+
+/// <summary>How many plot steps each sprinkler reaches (Appendix B28).</summary>
+public sealed record SprinklerRules(int Reach, int QualityReach);
 
 /// <summary>Stamina numbers (content/stamina.json, Appendix B12). Costs are the Classic values.</summary>
 public sealed record StaminaRules(

@@ -95,6 +95,8 @@ public sealed partial class GameSession
         HarvestPlot c => DoHarvest(c.PlotId),
         DigUp c => DoDigUp(c.PlotId, c.Confirmed),
         CompostPlot c => DoCompost(c.PlotId),
+        PlaceSprinkler c => DoPlaceSprinkler(c.PlotId, c.Kind),
+        PickUpSprinkler c => DoPickUpSprinkler(c.PlotId),
         MoveStack c => From(InventoryService.MoveStack(State.Inventory, c.FromSatchel, c.ItemId, (Quality)c.Quality)),
         StoreAllProduce => DoStoreAll(),
         BuyItems c => DoBuy(c.Basket),
@@ -247,6 +249,7 @@ public sealed partial class GameSession
         if (cropId is null || !Content.Crops.TryGetValue(cropId, out var crop)) return CommandResult.Refused("Pick a seed first.");
         if (plot.State == PlotState.Overgrown) return CommandResult.Refused(PlotService.ClearFirst);
         if (plot.State == PlotState.Planted) return CommandResult.Refused(PlotService.AlreadyPlanted);
+        if (SprinklerService.At(State, plotId) is not null) return CommandResult.Refused(SprinklerService.InTheWay);
         if (State.Inventory.SeedCount(cropId) <= 0) return CommandResult.Refused(InventoryService.NoSeeds);
 
         var tired = StaminaService.Check(State.Player.Stamina, Content);

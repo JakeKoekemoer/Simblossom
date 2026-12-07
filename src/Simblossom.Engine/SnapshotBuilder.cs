@@ -91,6 +91,7 @@ public static class SnapshotBuilder
             : YieldService.Words(crop, YieldService.ModifiersFor(plot, content, field.FenceLevel), content);
 
         return new PlotSnapshot(
+            Sprinkler: SprinklerService.At(state, plot.Id),
             Id: plot.Id,
             FieldId: field.Id,
             Indoor: plot.Indoor,

@@ -110,12 +110,23 @@ public sealed class CraftScreen : GameScreen
         var text = new VerticalStackLayout { Spacing = 3, Children = { name, Ui.Text(row.Text, 12, Fonts.NunitoSemiBold, Palette.MutedText), chips } };
         if (row.Blocker is not null) text.Children.Add(Ui.Text(row.Blocker, 11.5, Fonts.NunitoBold, Palette.BerryDeep));
 
+        // A sprinkler shows its picture and how many are waiting to be placed.
+        string? sprinkler = session.Content.Recipes[row.Id].Effect is { } effect && effect.StartsWith("sprinkler:", StringComparison.Ordinal) ? effect["sprinkler:".Length..] : null;
+        if (sprinkler is not null)
+        {
+            var spare = Ui.Text($"Spare: {Simblossom.Domain.Farming.SprinklerService.Spare(session.State, sprinkler)}", 11.5, Fonts.NunitoExtraBold);
+            spare.AutomationId = $"{_place}.spare.{row.Id}";
+            text.Children.Add(spare);
+        }
+
         var grid = new Grid { ColumnSpacing = 12 };
+        grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        grid.Add(text, 0);
+        if (sprinkler is not null) grid.Add(new AssetIcon("props/" + sprinkler, 52) { VerticalOptions = LayoutOptions.Center }, 0);
+        grid.Add(text, 1);
         make.VerticalOptions = LayoutOptions.Center;
-        grid.Add(make, 1);
+        grid.Add(make, 2);
         return Ui.Panel($"{_place}.card.{row.Id}", grid, radius: 16, padding: new Thickness(14, 10));
     }
 

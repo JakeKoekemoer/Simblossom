@@ -394,6 +394,20 @@ public sealed partial class FarmScreen
         };
 
         var buttons = new List<(string, string, ButtonKind, Action)>();
+        if (plot.Sprinkler is not null)
+        {
+            title = $"{plot.Id} · {(plot.Sprinkler == Simblossom.Domain.Farming.SprinklerService.Fine ? "Quality sprinkler" : "Sprinkler")}";
+            detail = "Waters the plots around it each night";
+            buttons.Add(("farm.plotcard.pickup", "Pick up", ButtonKind.Option, () => Sprinkle(plotId, new PickUpSprinkler(plotId))));
+        }
+        else if (plot.Status == PlotStatus.Empty && !plot.Indoor)
+        {
+            foreach (var (kind, label) in new[] { (Simblossom.Domain.Farming.SprinklerService.Basic, "Sprinkler"), (Simblossom.Domain.Farming.SprinklerService.Fine, "Quality sprinkler") })
+            {
+                int spare = Simblossom.Domain.Farming.SprinklerService.Spare(_session!.State, kind);
+                if (spare > 0) buttons.Add(($"farm.plotcard.{kind}", $"{label} ({spare})", ButtonKind.Main, () => Sprinkle(plotId, new PlaceSprinkler(plotId, kind))));
+            }
+        }
         if (plot.CropId is not null)
         {
             buttons.Add(("farm.plotcard.digup", _digUpArmed ? "Tap again to dig up" : "Dig up", _digUpArmed ? ButtonKind.Suggested : ButtonKind.Option, () =>
@@ -412,6 +426,13 @@ public sealed partial class FarmScreen
         if (plot.Status != PlotStatus.Overgrown) buttons.Add(("farm.plotcard.details", "Details", ButtonKind.Option, () => Go($"plotdetails:{plotId}")));
 
         ShowCard("plot", title, detail, buttons.ToArray());
+    }
+
+    private void Sprinkle(string plotId, ICommand command)
+    {
+        var result = Do(command);
+        if (!result.Ok && result.Reason is not null) ShowToast(result.Reason);
+        ShowPlotCard(plotId);
     }
 
     /// <summary>Automation ids for the next card's title, detail and close button, when it is not the common ones (the pond card).</summary>

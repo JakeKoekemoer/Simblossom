@@ -57,6 +57,7 @@ public sealed partial class GameSession
     internal void RunMorningJobs(NightReport report)
     {
         RunFarmhand(report);
+        RunSprinklers(report);
         if (State.Date.Weekday == Weekday.Monday) RefillSupplier();
         if (State.Date.Weekday != Weekday.Monday || State.ClearedDebris.Count == 0) return;
 

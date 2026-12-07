@@ -30,6 +30,7 @@ public enum PlotStatus
 }
 
 /// <summary>One plot as the farm screen and the plot card need it. Every state is also given in words.</summary>
+/// <param name="Sprinkler">The kind of sprinkler standing on the plot, or null.</param>
 public sealed record PlotSnapshot(
     string Id,
     string FieldId,
@@ -52,7 +53,8 @@ public sealed record PlotSnapshot(
     int GrowthDays = 0,
     string QualityWords = "",
     bool Regrows = false,
-    int RegrowDays = 0);
+    int RegrowDays = 0,
+    string? Sprinkler = null);
 
 /// <summary>One fence level as the field upgrades sheet shows it.</summary>
 public sealed record FenceLevelSnapshot(int Level, string Name, string Bonus, int Cost, bool Built, bool IsNext);

@@ -46,5 +46,9 @@
     "beehiveBonus": 1,
     "greenhouseBonus": 1,
     "poorSoilPenalty": 1
+  },
+  "sprinklers": {
+    "reach": 1,
+    "qualityReach": 2
   }
 }

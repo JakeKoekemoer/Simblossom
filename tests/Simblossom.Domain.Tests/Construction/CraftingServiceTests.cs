@@ -33,8 +33,8 @@ public class CraftingServiceTests
     [Fact]
     public void Recipes_AreLoaded_AndConsistent()
     {
-        Assert.Equal(45, Content.Recipes.Count); // 20 workshop, 23 dishes (0.2.0), flour and compost
-        Assert.Equal(["basket2", "bird_bath", "bunting", "can2", "can3", "compostbay", "crates", "flower_bed", "garden_bench", "hoe2", "lantern_post", "planter_box", "rail_fence", "rod2", "rod3", "satchel2", "satchel3", "scarecrow", "stepping_stones", "wind_chime"],
+        Assert.Equal(47, Content.Recipes.Count); // 22 workshop (0.2.0 adds two sprinklers), 23 dishes (0.2.0), flour and compost
+        Assert.Equal(["basket2", "bird_bath", "bunting", "can2", "can3", "compostbay", "crates", "flower_bed", "garden_bench", "hoe2", "lantern_post", "planter_box", "rail_fence", "rod2", "rod3", "satchel2", "satchel3", "scarecrow", "sprinkler", "sprinkler_quality", "stepping_stones", "wind_chime"],
             CraftingService.For(Content, "workshop").Select(r => r.Id).Order(StringComparer.Ordinal));
         Assert.Equal(23, CraftingService.For(Content, "kitchen").Count); // Appendix B24
         Assert.Empty(ContentValidator.Validate(Content));

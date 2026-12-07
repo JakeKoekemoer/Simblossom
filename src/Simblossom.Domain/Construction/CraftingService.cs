@@ -215,6 +215,12 @@ public static class CraftingService
                 return "The compost bay is up by the tool shed.";
         }
 
+        if (recipe.Effect?.StartsWith("sprinkler:", StringComparison.Ordinal) == true)
+        {
+            Farming.SprinklerService.AddSpare(state, recipe.Effect["sprinkler:".Length..]);
+            return $"{recipe.Name} is ready. Place it on empty soil.";
+        }
+
         if (ToolEffect(recipe) is { } tool)
         {
             switch (tool.Tool)
