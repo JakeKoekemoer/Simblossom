@@ -17,8 +17,14 @@ public sealed class KitchenScreen : GameScreen
     private readonly VerticalStackLayout _detail = new() { Spacing = 9 };
     private readonly Label _coins;
     private readonly UiButton _level;
+    private readonly View _recipesList;
+    private readonly View _recipesDetail;
+    private readonly Grid _board = new() { ColumnSpacing = 10, RowSpacing = 10 };
+    private readonly UiButton _recipesTab;
+    private readonly UiButton _requestsTab;
     private string _selected = "";
     private string? _choice;
+    private bool _requests;
 
     public KitchenScreen(ScreenHost host) : base("kitchen", host, isPanel: false)
     {
@@ -29,18 +35,38 @@ public sealed class KitchenScreen : GameScreen
         _level = Ui.Button("kitchen.level", "", () => Host.Go("upgrades:kitchen"), ButtonKind.Option, fontSize: 13);
         Place(_level, 190, 14);
 
+        _recipesTab = Ui.Button("kitchen.tab.recipes", "Recipes", () => ShowTab(false), fontSize: 13);
+        _requestsTab = Ui.Button("kitchen.tab.requests", "Requests", () => ShowTab(true), fontSize: 13);
+        Place(Row(6, _recipesTab, _requestsTab), 470, 14);
+
         _coins = Ui.Text("", 14, Fonts.NunitoExtraBold);
         _coins.AutomationId = "kitchen.coins";
         Place(Ui.Pill("kitchen.coinspill", Row(6, new AssetIcon("ui/icons/coins", 20), _coins), height: 36), 760, 18);
 
-        Place(new ScrollView { Content = _list, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, 24, 72, 300, 326);
-        Place(Ui.Panel("kitchen.detail", new ScrollView { Content = _detail, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(18, 12)), 340, 72, 551, 326);
+        _recipesList = new ScrollView { Content = _list, VerticalScrollBarVisibility = ScrollBarVisibility.Never };
+        _recipesDetail = Ui.Panel("kitchen.detail", new ScrollView { Content = _detail, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(18, 12));
+        Place(_recipesList, 24, 72, 300, 326);
+        Place(_recipesDetail, 340, 72, 551, 326);
+        for (int i = 0; i < 2; i++)
+        {
+            _board.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            _board.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+        }
+        Place(_board, 24, 72, 867, 326);
     }
 
-    /// <param name="argument">A dish id to open on ("Cook it" from a request), or nothing.</param>
+    private void ShowTab(bool requests)
+    {
+        _requests = requests;
+        Refresh();
+        Host.Report();
+    }
+
+    /// <param name="argument">"requests" for the board, a dish id to open on, or nothing.</param>
     public override void OnShown(string? argument)
     {
-        if (argument is { Length: > 0 }) _selected = argument;
+        _requests = argument == "requests";
+        if (!_requests && argument is { Length: > 0 }) _selected = argument;
         _choice = null;
         Refresh();
     }
@@ -52,6 +78,14 @@ public sealed class KitchenScreen : GameScreen
         var kitchen = session.BuildKitchen();
         _coins.Text = $"{kitchen.Coins:N0}";
         _level.Text = $"{kitchen.LevelName} · Lv {kitchen.Level} ›";
+
+        var requests = session.BuildRequests();
+        _requestsTab.Text = $"Requests · {requests.Waiting.Count}";
+        _recipesTab.Kind = _requests ? ButtonKind.Option : ButtonKind.Suggested;
+        _requestsTab.Kind = _requests ? ButtonKind.Suggested : ButtonKind.Option;
+        _recipesList.IsVisible = _recipesDetail.IsVisible = !_requests;
+        _board.IsVisible = _requests;
+        if (_requests) ShowBoard(requests);
 
         var dish = kitchen.Dishes.FirstOrDefault(d => d.Id == _selected) ?? kitchen.Dishes[0];
         _selected = dish.Id;
@@ -170,6 +204,93 @@ public sealed class KitchenScreen : GameScreen
             buttons.Children.Add(button);
         }
         _detail.Children.Add(buttons);
+    }
+
+    // ---- the request board (B25) ----
+
+    private void ShowBoard(RequestsSnapshot requests)
+    {
+        _board.Children.Clear();
+        if (requests.Waiting.Count == 0)
+        {
+            var empty = Ui.Text("Nothing pinned up. Neighbours leave a request here overnight.", 14, Fonts.NunitoBold, Palette.MutedText);
+            empty.AutomationId = "kitchen.noRequests";
+            _board.Add(empty, 0, 0);
+            Grid.SetColumnSpan(empty, 2);
+            return;
+        }
+        for (int i = 0; i < requests.Waiting.Count && i < 4; i++) _board.Add(Card(requests.Waiting[i]), i % 2, i / 2);
+    }
+
+    private View Card(RequestRow request)
+    {
+        var who = Ui.Text(request.Who, 12, Fonts.NunitoExtraBold, Palette.MutedText);
+        var line = Ui.Text($"“{request.Line}”", 12, Fonts.NunitoSemiBold);
+        line.AutomationId = $"kitchen.request.{request.Id}.line";
+        line.MaxLines = 2;
+        line.LineBreakMode = LineBreakMode.WordWrap;
+
+        var ask = Ui.Text(request.Ask, 15, Fonts.NunitoExtraBold);
+        ask.AutomationId = $"kitchen.request.{request.Id}.ask";
+        var reward = Ui.Text(request.Reward, 10.5, Fonts.NunitoBold, Palette.MutedText);
+        reward.MaxLines = 2;
+        reward.WidthRequest = 300;
+        var dish = Row(8, new AssetIcon(request.ItemId is null ? "ui/icons/journal" : ItemArt.Icon(request.ItemId), 34),
+            new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { ask, reward } });
+
+        var state = Ui.Text(request.State, 12, Fonts.NunitoExtraBold, request.CanSend ? Palette.SageDeep : Palette.Text);
+        state.AutomationId = $"kitchen.request.{request.Id}.state";
+        state.VerticalOptions = LayoutOptions.Center;
+        state.MaxLines = 2;
+        var button = request.CanSend
+            ? Ui.Button($"kitchen.send.{request.Id}", "Send it over", () => Send(request.Id), ButtonKind.Main, fontSize: 13)
+            : Ui.Button($"kitchen.cookit.{request.Id}", "Cook it", () =>
+            {
+                if (request.DishId is not null) _selected = request.DishId;
+                _choice = null;
+                ShowTab(false);
+            }, ButtonKind.Option, fontSize: 13);
+        button.WidthRequest = 124;
+        var foot = new Grid { ColumnSpacing = 8 };
+        foot.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        foot.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        foot.Add(state, 0);
+        foot.Add(button, 1);
+
+        var text = new Grid { RowSpacing = 2 };
+        text.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        text.RowDefinitions.Add(new RowDefinition(GridLength.Star));
+        text.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+        text.Add(new VerticalStackLayout { Spacing = 0, Children = { who, line } }, 0, 0);
+        dish.VerticalOptions = LayoutOptions.Center;
+        text.Add(dish, 0, 1);
+        text.Add(foot, 0, 2);
+
+        var body = new Grid { ColumnSpacing = 8 };
+        body.ColumnDefinitions.Add(new ColumnDefinition(50));
+        body.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        body.Add(new AssetIcon(request.Portrait, 50) { VerticalOptions = LayoutOptions.End }, 0);
+        body.Add(text, 1);
+        return new Border
+        {
+            AutomationId = $"kitchen.request.{request.Id}",
+            Padding = new Thickness(10, 6),
+            BackgroundColor = Palette.Page,
+            Stroke = new SolidColorBrush(Palette.OptionBorder),
+            StrokeThickness = 1.5,
+            StrokeShape = new RoundRectangle { CornerRadius = 18 },
+            Content = body,
+        };
+    }
+
+    private void Send(string id)
+    {
+        var session = Game.Session;
+        if (session is null) return;
+        var result = session.Execute(new SendRequest(id));
+        if ((result.Ok ? result.Note : result.Reason) is { } words) Host.Toast(words);
+        Refresh();
+        Host.Report();
     }
 
     private void Cook(string dishId, DishOption option, int count)

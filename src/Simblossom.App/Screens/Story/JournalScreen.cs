@@ -26,7 +26,7 @@ public sealed class JournalScreen : GameScreen
         Place(Ui.RoundButton("journal.close", null, () => Host.ShowFarm(), size: 44, glyph: "×"), 851, 12);
 
         var tabs = new HorizontalStackLayout { Spacing = 6 };
-        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Pond", "Visitors" })
+        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Requests", "Pond", "Visitors" })
         {
             string captured = tab;
             var button = Ui.Button(tab == "Pond" ? "journal.pond.tab" : tab == "Visitors" ? "journal.visitors.tab" : $"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 13);
@@ -47,6 +47,7 @@ public sealed class JournalScreen : GameScreen
         else if (argument == "story") _tab = "Story";
         else if (argument == "pond") _tab = "Pond";
         else if (argument == "visitors") _tab = "Visitors";
+        else if (argument == "requests") _tab = "Requests";
         var session = Game.Session;
         if (session is not null)
         {
@@ -75,6 +76,7 @@ public sealed class JournalScreen : GameScreen
         {
             case "Story": StoryTab(session); break;
             case "Order slips": SlipsTab(session); break;
+            case "Requests": RequestsTab(session); break;
             case "Pond": PondTab(session); break;
             case "Visitors": VisitorsTab(session); break;
             default: NeighboursTab(session); break;
@@ -363,6 +365,44 @@ public sealed class JournalScreen : GameScreen
             else Host.Toast("Deliver slips #13, #14 and #20 first, then lay them all out.");
         }, ready ? ButtonKind.Suggested : ButtonKind.NotYet, fontSize: 13);
         _left.Children.Add(button);
+    }
+
+    // ---- Requests (B25) ----
+
+    private void RequestsTab(GameSession session)
+    {
+        var requests = session.BuildRequests();
+        _left.Children.Add(Ui.Text("Kitchen requests", 13, Fonts.NunitoExtraBold));
+        _left.Children.Add(Ui.Text("Cook what a neighbour fancies and send it over from your kitchen. No deadline.", 11.5, Fonts.NunitoSemiBold, Palette.MutedText));
+
+        var heading = Ui.Heading("Requests", 20);
+        heading.AutomationId = "journal.requests.heading";
+        _page.Children.Add(heading);
+        if (requests.Waiting.Count == 0)
+            _page.Children.Add(Ui.Text("Nothing pinned up just now.", 13, Fonts.NunitoSemiBold, Palette.MutedText));
+
+        foreach (var r in requests.Waiting)
+        {
+            var ask = Ui.Text(r.Ask, 14, Fonts.NunitoExtraBold);
+            ask.AutomationId = $"journal.request.{r.Id}";
+            var sub = Ui.Text($"{r.Who} · {r.Reward}", 11, Fonts.NunitoBold, Palette.MutedText);
+            var state = Ui.Text(r.State, 11.5, Fonts.NunitoExtraBold, r.CanSend ? Palette.SageDeep : Palette.Text);
+
+            var row = new Grid { ColumnSpacing = 10, MinimumHeightRequest = 60 };
+            row.ColumnDefinitions.Add(new ColumnDefinition(40));
+            row.ColumnDefinitions.Add(new ColumnDefinition(40));
+            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+            row.Add(new AssetIcon(r.Portrait, 40) { VerticalOptions = LayoutOptions.Center }, 0);
+            row.Add(new AssetIcon(r.ItemId is null ? "ui/icons/journal" : ItemArt.Icon(r.ItemId), 36) { VerticalOptions = LayoutOptions.Center }, 1);
+            row.Add(new VerticalStackLayout { Spacing = 1, VerticalOptions = LayoutOptions.Center, Children = { ask, sub, state } }, 2);
+            var go = Ui.Button($"journal.request.go.{r.Id}", "Go", () => Host.Go("kitchen:requests"), ButtonKind.Option, fontSize: 12.5);
+            go.MinimumHeightRequest = 40;
+            go.WidthRequest = 70;
+            go.VerticalOptions = LayoutOptions.Center;
+            row.Add(go, 3);
+            _page.Children.Add(row);
+        }
     }
 
     // ---- Neighbours ----

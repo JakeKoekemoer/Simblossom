@@ -34,3 +34,24 @@ public sealed record KitchenSnapshot(
     int Coins,
     IReadOnlyList<int> Batches,
     IReadOnlyList<DishRow> Dishes);
+
+/// <summary>One pinned request (Appendix B25).</summary>
+/// <param name="DishId">The recipe asked for, or null for any Exceptional dish.</param>
+/// <param name="ItemId">The dish to picture; null when none fits yet.</param>
+/// <param name="State">What is missing, or that it is ready.</param>
+public sealed record RequestRow(
+    string Id,
+    string Who,
+    string Portrait,
+    string Line,
+    string? DishId,
+    string? ItemId,
+    string Ask,
+    string Reward,
+    string State,
+    bool CanSend);
+
+public sealed record RequestsSnapshot(IReadOnlyList<RequestRow> Waiting);
+
+/// <summary>"Send it over": instant, with no cart trip.</summary>
+public sealed record SendRequest(string Id) : ICommand;

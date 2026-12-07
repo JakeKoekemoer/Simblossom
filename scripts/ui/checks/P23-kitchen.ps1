@@ -52,4 +52,26 @@ Check 'pickles: both ways are offered' ((Has 'kitchen.choice.carrot') -and (Has 
 Check 'pickles: five jars from turnips' (@((Get-Toasts) -match 'Made 5 pickles').Count -gt 0) ''
 Shot 'P23-06-pickles'
 
+# ---- The first request (B25): pinned the night after the Prologue, then cooked and sent ----
+Send-Debug 'deleteslots' 1500
+Send-Debug 'newfarm 2026 1' 5000
+Send-Debug 'chapter 1' 500
+Send-Debug 'day 1' 4000
+Send-Debug 'screen journal:requests' 1800
+Check 'journal: the shopkeeper has pinned a request' ((Label-Of 'journal.request.k1') -like '1 * Lettuce salad') (Label-Of 'journal.request.k1')
+Shot 'P23-07-journal-requests'
+[void](Tap-Id 'journal.request.go.k1' 1800)
+Check 'journal: Go opens the request board' ((Screen-Is 'kitchen') -and (Has 'kitchen.cookit.k1')) ''
+Shot 'P23-08-request-board'
+Send-Debug 'item lettuce 2' 500
+[void](Tap-Id 'kitchen.cookit.k1' 1200)
+Check 'request: Cook it picks the dish' ((Label-Of 'kitchen.dish') -eq 'Lettuce salad') (Label-Of 'kitchen.dish')
+[void](Tap-Id 'kitchen.cook1' 1000)
+[void](Tap-Id 'kitchen.tab.requests' 1200)
+Check 'request: Send it over is offered' (Has 'kitchen.send.k1') ''
+Shot 'P23-09-ready-to-send'
+[void](Tap-Id 'kitchen.send.k1' 1200)
+Check 'request: sending teaches pickles' (@((Get-Toasts) -match 'learned pickles').Count -gt 0) ''
+Check 'request: and the board is clear' (Has 'kitchen.noRequests') ''
+
 Finish-Checks 'P23'

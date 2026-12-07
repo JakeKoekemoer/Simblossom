@@ -79,6 +79,7 @@ public sealed partial class GameSession
         _morningNotes.Clear();
         RunFishingNight(report);
         RunSlipsNight(report);
+        RunRequestsNight(report);
     }
 
 

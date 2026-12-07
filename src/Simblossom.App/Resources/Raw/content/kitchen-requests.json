@@ -1,0 +1,14 @@
+{
+  "rewardPercent": 160,
+  "friendship": 40,
+  "chain": [
+    { "id": "k1", "from": "shopkeeper", "dish": "lettuce_salad", "quantity": 1, "line": "You've a kitchen in that shack? Prove it. Something green, if you please." },
+    { "id": "k2", "from": "care_worker", "dish": "turnip_mash", "quantity": 2, "line": "Two of the residents have no teeth and strong opinions. Something soft?" },
+    { "id": "k3", "from": "cafe_owner", "dish": "pickles", "quantity": 1, "line": "I can't open yet, but I can practise. Bring me something in a jar.", "openLine": "The chairs are out and the shelves are bare. Bring me something in a jar." },
+    { "id": "k4", "from": "school_cook", "dish": "hearty_soup", "quantity": 2, "line": "Sixty children, one pot. Show me a soup that stretches." },
+    { "id": "k5", "from": "market_regular", "dish": "jam_strawberry", "quantity": 1, "line": "Toast without jam is just warm bread. Fix that." },
+    { "id": "k6", "from": "care_worker", "dish": "flower_bundle", "quantity": 1, "line": "Not to eat. For the dining room table. It still counts as cooking." },
+    { "id": "k7", "from": "delivery_driver", "dish": "garden_salad", "quantity": 2, "line": "Long drives, bad sandwiches. Anything with a vegetable in it." },
+    { "id": "k8", "from": "shopkeeper", "quantity": 1, "line": "Someone left this on my counter years ago. Belongs to a proper cook, I'd say.", "flag": "chefs_notebook", "gift": "an old notebook" }
+  ]
+}

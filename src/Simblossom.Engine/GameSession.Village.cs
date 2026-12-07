@@ -77,6 +77,7 @@ public sealed partial class GameSession
         VisitGreenhouse => DoVisitGreenhouse(),
         PackCrate c => DoPackCrate(c.SlipId, c.Address),
         SetOffCart c => DoSetOffCart(c.SlipId),
+        SendRequest c => DoSendRequest(c.Id),
         _ => CommandResult.Refused($"The game doesn't know how to do that yet ({command.GetType().Name})."),
     };
 

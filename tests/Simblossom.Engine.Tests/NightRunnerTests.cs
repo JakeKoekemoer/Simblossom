@@ -245,6 +245,8 @@ public class NightRunnerTests
     public void MorningSummary_OnAQuietNight_StillHasARow()
     {
         var farm = new Farm();
+        // 0.2.0: a farm in Chapter 1 gets its first kitchen request overnight (B25), so say the chain is behind it.
+        farm.State.Flags[Simblossom.Domain.Kitchen.KitchenRequestService.ChainFlag] = 8;
         ForceTomorrow(farm, WeatherKind.Sunny);
 
         farm.Do(new Sleep());

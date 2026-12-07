@@ -306,6 +306,8 @@ public sealed record GameContent
     public required IReadOnlyDictionary<string, RecipeDef> Recipes { get; init; }
     /// <summary>The cottage kitchen (content/kitchen.json).</summary>
     public Domain.Kitchen.KitchenRules Kitchen { get; init; } = Domain.Kitchen.KitchenRules.Default;
+    /// <summary>Requests from the village (content/kitchen-requests.json).</summary>
+    public Domain.Kitchen.RequestRules Requests { get; init; } = Domain.Kitchen.RequestRules.Empty;
     public Domain.Story.StoryContent Story { get; init; } = Domain.Story.StoryContent.Empty;
     /// <summary>The farm charm numbers (content/charm.json).</summary>
     public Domain.Charm.CharmRules Charm { get; init; } = Domain.Charm.CharmRules.Empty;

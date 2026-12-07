@@ -197,3 +197,6 @@
 | 192 | P23 | The kitchen counts as open from Chapter 1 on, after Prologue step p1, or at Farmhouse Lv4. So the market crowd can ask for preserves on a young farm (a lettuce salad is one). | B24 access and B10: only what the player can make. |
 | 193 | P23 | The hearth's refusal adds that it cooks from the satchel only when the missing ingredients are in the shed. | Otherwise the shed's stock looks ignored for no reason. |
 | 194 | P23 | Unlearned dishes draw as a faint one-colour silhouette ("!shadow" asset keys); the mushroom fry's hint is "Gather some wild mushrooms to learn this." | The spec names silhouettes and hints but not this one's words. |
+| 195 | P23 | **Owner review:** the café owner's K3 line once the café is open: "The chairs are out and the shelves are bare. Bring me something in a jar." | C13 asks the run to write it. |
+| 196 | P23 | **Owner review:** request wording: Morning row "<Neighbour> pinned a request in your kitchen."; K8 is "1 Exceptional dish (any)", its reward names "an old notebook"; the empty board says "Nothing pinned up. Neighbours leave a request here overnight." | Not worded in the spec. |
+| 197 | P23 | "Send it over" on K8 sends the cheapest Exceptional dish held; its reward is 1.6 × that dish's wholesale. | The player keeps the better ones. |

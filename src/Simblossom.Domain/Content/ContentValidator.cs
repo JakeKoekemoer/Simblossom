@@ -24,6 +24,7 @@ public static class ContentValidator
         ValidateResidents(content, errors);
         ValidateBuildings(content, errors);
         ValidateRecipes(content, errors);
+        ValidateRequests(content, errors);
         ValidateCharm(content, errors);
         ValidateFish(content, errors);
         ValidateClutter(content, errors);
@@ -149,6 +150,23 @@ public static class ContentValidator
         if (c.Labels.Count == 0) errors.Add($"{file}: labels must not be empty.");
         for (int i = 1; i < c.Labels.Count; i++)
             if (c.Labels[i].Min <= c.Labels[i - 1].Min) errors.Add($"{file}: label '{c.Labels[i].Label}' must start above '{c.Labels[i - 1].Label}'.");
+    }
+
+    private static void ValidateRequests(GameContent content, List<string> errors)
+    {
+        const string file = "kitchen-requests.json";
+        var r = content.Requests;
+        if (r.RewardPercent <= 0 || r.Friendship < 0) errors.Add($"{file}: rewardPercent must be above 0 and friendship at least 0.");
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var c in r.Chain)
+        {
+            string where = $"{file}: request '{c.Id}'";
+            if (string.IsNullOrWhiteSpace(c.Id) || !seen.Add(c.Id)) errors.Add($"{where}: the id is empty or used twice.");
+            if (!content.Residents.ContainsKey(c.From)) errors.Add($"{where}: '{c.From}' is not a resident.");
+            if (c.Dish is not null && !(content.Recipes.TryGetValue(c.Dish, out var recipe) && recipe.Place == "kitchen"))
+                errors.Add($"{where}: '{c.Dish}' is not a kitchen recipe.");
+            if (c.Quantity <= 0 || string.IsNullOrWhiteSpace(c.Line)) errors.Add($"{where}: it needs a quantity above 0 and a line.");
+        }
     }
 
     private static void ValidateRecipes(GameContent content, List<string> errors)
