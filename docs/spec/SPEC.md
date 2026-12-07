@@ -236,7 +236,7 @@ One `MainPage` hosts a `ScreenHost`: a stack of full screens (Title, New farm, F
 Touch → View → command → `GameSession` → Domain services → events + new snapshot → view models update bindings; `FarmDrawable` draws the snapshot from cached bitmaps → the App reacts to events (open card on `Arrived`, toast on `Toast`, audio cue via `GameAudio`) → `SaveRepository` on autosave triggers.
 
 ## 4.6 Content files (`src/Simblossom.App/Resources/Raw/content/`)
-`crops.json`, `weather.json`, `fences.json`, `buildings.json` (levels, costs, effects, construction nights), `build-menu.json`, `lots.json`, `items.json` (all items incl. materials, produce, crafted, prices, categories, space), `recipes.json`, `market.json`, `stamina.json`, `animals.json`, `store.json` (stock by level and season), `residents.json`, `story/chapters.json`, `story/scenes.json`, `story/slips.json`, `story/intro.json`, `farm-layout.json` (from `design/layout`), `farm-nav.json` (blocked shapes, approach points, bench, debris spots, order box, compost bay, farm stand spot, spawn point), `village-layout.json` (+ path graph), `audio-profiles.json`. Loaded once at start by `ContentLoader` through an injected stream provider (`FileSystem.OpenAppPackageFileAsync`) and validated (V2 §6.2: "report a useful error if a definition is invalid").
+`crops.json`, `weather.json`, `fences.json`, `buildings.json` (levels, costs, effects, construction nights), `build-menu.json`, `lots.json`, `items.json` (all items incl. materials, produce, crafted, prices, categories, space), `recipes.json`, `market.json`, `stamina.json`, `animals.json`, `store.json` (stock by level and season), `residents.json`, `story/chapters.json`, `story/scenes.json`, `story/slips.json`, `story/intro.json`, `kitchen.json`, `kitchen-requests.json` and `inn.json` (0.2.0, B24–B26), `farm-layout.json` (from `design/layout`; lots live here), `farm-nav.json` (blocked shapes, approach points, bench, debris spots, order box, compost bay, farm stand spot, spawn point), `village-layout.json` (+ path graph), `audio-profiles.json`. Loaded once at start by `ContentLoader` through an injected stream provider (`FileSystem.OpenAppPackageFileAsync`) and validated (V2 §6.2: "report a useful error if a definition is invalid").
 
 ---
 
@@ -393,6 +393,37 @@ UI checks: one check file per story (`ui-checks-P14-charm.json`, `-fishing.json`
 
 Exit gate (= the /goal): every phase done or recorded with a fallback; build and tests green; the app runs on the emulator; PROGRESS.md complete; nothing pushed.
 
+## Phase 23 — 0.2.0, the kitchen update (owner, 7 Dec 2026)
+Rules: B24–B30 and the changes to B1–B23. Story: C1, C13. Screens: D2, D3 and the approved design boards. Art: E6, which must be extracted before this phase starts. One release; no feature flags: a feature that can't be finished is left out of reach, listed under "Unfinished" in PROGRESS.md, and holds the release (H73). Phases 15–22 are recorded in PROGRESS.md only. Every step follows §5.0 and adds its new state to `NightRunner.Digest` and the v2 save.
+
+23.0 **Test window (build this first; every later step uses it).** While testing, a separate PowerShell console opens beside the emulator and shows, live, what is being tested and each outcome: the build, `dotnet test`, and the emulator checks (each check by name with PASS or FAIL). The script that opens it also starts the emulator if it isn't running. When testing ends the window shows **DONE**, the passed and failed counts and a list of the failures, and **stays open** until closed; the emulator stays open too. A failure must show in words, not colour alone. The window never waits for input, so an unattended run is not held up; a new test run may reuse or replace it. Existing result files (`docs/overnight/ui-checks-*.json`) are still written.
+23.1 Save schema 2: `SaveData.CurrentSchemaVersion = 2`, `SaveMigration_1_to_2`, registered where the app builds `SaveRepository`. Later steps extend it.
+23.2 Either/or ingredients in the recipe system; one Pickles recipe.
+23.3 Kitchen state and rules (B24): levels, learned dishes, where ingredients come from, batches, quality, satchel-first output; Farmhouse Lv4 gives Lv2.
+23.4 Content: the 23 dishes, `kitchen.json`, bread moved to the kitchen, Smoked fish at Lv4, Farmhouse Lv4 text, Mill Lv4 "Mill & millstones" with instant flour.
+23.5 Kitchen Lv3–5 construction on the Farmhouse page.
+23.6 Kitchen screen and the cottage card's Cook button.
+23.7 The `requests` random stream.
+23.8 The starter chain (B25) and the Journal Requests tab.
+23.9 Weekly requests (B25).
+23.10 The Old Inn (building id `inn`, `inn.json`), its restoration and the village map.
+23.11 The Chef (C1).
+23.12 The Inn board and the Tasting menu (B26).
+23.13 Stars, the Cookbook and the new story predicates (C11).
+23.14 Farm map extension: 2280 × 700, camera, tiles, overview, nav grid.
+23.15 River, footbridge and its note (B27).
+23.16 The four parcels (B27).
+23.17 Sprinklers (B28).
+23.18 The full migration and its tests (B29).
+23.19 Morning summary rows, tip cards, Field guide pages, the three cooking steps of the walkthrough, and the new sounds.
+23.20 Off-season produce on the store's Buy tab (B9).
+23.21 Tuning, data: move every number written in C# into content; the tuning layer (limits, dials, phone-wide storage) over the loaded content, including season length (B30).
+23.22 Tuning, screens: the Tuning tab and "Every number" (B30).
+23.23 `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`.
+
+UI checks: cook from the cottage on day one; K1 pinned and sent; the inn restored and a board request sent; the bridge mended and River meadow bought; a sprinkler waters its plots overnight; the overview at the new width; a schema 1 save opens; off-season produce bought; a dial and a single number changed, then reset.
+Exit gate: build and tests green; the app runs on the emulator; PROGRESS.md complete; nothing pushed. The owner then tests with an exported real save before releasing.
+
 ---
 
 # 6. Findings and evidence
@@ -474,6 +505,40 @@ Exit gate (= the /goal): every phase done or recorded with a fallback; build and
 | G41 | Seed shelf | The shelf rule stays (season × store level, so a Lv1 store has no Summer seeds); the counter explains it and the store never runs out |
 | G42 | Crowd wish | The market crowd only wants a kind of goods the player can sell at their point in the story (held, growable, buyable, gatherable or makeable now); fixed for the day in the night |
 | G43 | Field guide | How to play becomes the Field guide: a wiki with a grouped, iconed table of contents, search, links between pages and Back/Forward history; every page is readable from the start |
+
+### Fifth round (7 Dec 2026) — the 0.2.0 kitchen update
+| # | Question | Decision |
+|---|---|---|
+| H44 | Scope and release | Kitchen, Old Inn and new land all in one release, 0.2.0 / version code 3, built as Phase 23 in an unattended run |
+| H45 | Spec | Folded into B, C, D and E; no separate appendix |
+| H46 | Order of work | Spec, then design boards and art (approved by the owner), then extraction, then the run, then a local test with a real save, then release |
+| H47 | Fishing and charm | Already shipped (B22, B23): no feature flags or fallbacks |
+| H48 | Sprinklers | Added back; spray reaches any outdoor plot in range, across fences; a spare takes no space |
+| H49 | Saves | A real bump to schema 2 with a 1 → 2 migration |
+| H50 | Map | Extend east across a river; no hedge bushes; new parcels have clutter like the old ones |
+| H51 | Footbridge | From Chapter 2, introduced by a note from across the river; old saves see it on loading |
+| H52 | Names | The Old Inn (text and ids `inn`), the Chef, the Inn board; level names as drafted |
+| H53 | Balance | The drafted numbers; existing jam and bread market prices kept |
+| H54 | Pickles | One either/or recipe; the player chooses carrots or turnips |
+| H55 | Quality | Dishes can be Fresh; at Kitchen Lv5 all Fresh or better gives Exceptional |
+| H56 | Bread | Moves from the mill to the oven (23rd dish); Mill Lv4 becomes "Mill & millstones" with instant flour |
+| H57 | Kitchen levels | Lv3 can be bought without Farmhouse Lv4 |
+| H58 | Cooked dishes | Satchel first; all dishes, the flower bundle included, count as Preserves |
+| H59 | Mushroom fry | Learned the first time wild mushrooms are gathered |
+| H60 | Inn board | Dishes of the current or next kitchen level; learned when asked; one request in three has a condition; first requests on reopening |
+| H61 | Bonus and tasting menu | 60% seeds, 25% recipe card, 15% unowned decoration; cards run out into decorations; the Tasting menu is a fifth card with the same pay and bonus |
+| H62 | Weekly requests | Liked dishes have double weight |
+| H63 | Migration | Farmhouse ≥ 4 → Kitchen Lv4; Mill Lv4 → Lv3; running bread and Mill Lv4 flour jobs finish at once |
+| H64 | Extras | Field guide pages, tip cards, Morning summary rows, new sounds, three cooking steps after the harvest in the walkthrough |
+| H65 | Art and text | Claude draws in the design project, fences by hand, mock-ups for every new or changed screen; the run writes the remaining text for review |
+| H66 | Off-season goods | The store sells out-of-season picked produce from its usual range, Standard only, at 2 × wholesale (found testing the owner's Summer save: K1 could not be cooked) |
+| H67 | Mushroom fry for old saves | Not granted; learned the next time mushrooms are gathered (replaces the "holds mushrooms" part of H59's migration) |
+| H68 | Tuning | Players can change the game's numbers, in 0.2.0: everything listed in B30, including presentation, audio and practice-farm gifts |
+| H69 | Tuning controls | A new Settings tab with ten dials (25–400%) and an "Every number" screen; a dial multiplies edited values; reset per row, group and all |
+| H70 | Tuning behaviour | Phone-wide; safe limits; applies straight away; the practice farm follows it; seasons of 14–56 days in whole weeks, ending tonight if already past |
+| H71 | Watching the tests | A console window beside the emulator shows the build, unit tests and emulator checks live, then a DONE summary, and stays open; built as step 23.0 |
+| H72 | How 0.2.0 is built | One unattended run through all 24 steps |
+| H73 | A feature that can't be finished | Finish the rest, leave that feature out of reach, list it, and hold the release (no 0.2.0 version bump) until the owner decides; replaces the §5.0 feature-flag fallback for this phase |
 
 ## 6.3 Defaults chosen in the first draft (all reviewed with the owner on 11 Nov — see the second-round table above)
 | # | Default | Reason |

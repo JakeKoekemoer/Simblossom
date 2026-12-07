@@ -42,8 +42,10 @@ public class AssetCatalogTests
         // SB-9 added farmer/item_rod and ui/icons/rod (two SVGs); SB-12 added the five fish bodies under fish/.
         // Phase 17 added sixteen authored farmer pieces (four tops, three bottoms, two shoes, three hats, four held items; scripts/art/gen-farmer-pieces.js).
         // Phase 19 added Grandpa for the practice farm: short grey hair, a moustache, a walking stick and portraits/grandpa (scripts/art/gen-farmer-pieces.js).
-        Assert.Equal(411, Real.Entries.Count);
-        Assert.Equal(408, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
+        // 0.2.0 added 86 (Appendix E6): 23 dish icons, star and recipe card, 2 sprinklers, the Chef, 5 inn levels, 2 village overlays,
+        // the east map, 2 footbridges, 4 lot overlays, 4 farmland overlays and 40 fence halves.
+        Assert.Equal(497, Real.Entries.Count);
+        Assert.Equal(494, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
         Assert.Equal(3, Real.Entries.Count(e => e.Kind == AssetKind.Raster));
     }
 

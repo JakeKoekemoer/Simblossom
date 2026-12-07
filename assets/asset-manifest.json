@@ -3041,6 +3041,694 @@
    "present": true,
    "sha256": "8e1cbb32058eccdb404f13a847f3d71a439f1a8ffb810238b51716d755917d0f",
    "source": "Phase 19 authored portrait (scripts/art/gen-farmer-pieces.js)"
+  },
+  {
+   "key": "dishes/apple_pie",
+   "file": "assets/dishes/apple_pie.svg",
+   "blob": "30b0dab1fa156b1b0d49d441888b0f52",
+   "present": true,
+   "sha256": "c30b2e6f52c8b344885d97b820b031ea5c34de023de6249e4f29e891fec8b8fd",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/baked_apples",
+   "file": "assets/dishes/baked_apples.svg",
+   "blob": "5251f275783a7a71db3080b69d58fc6c",
+   "present": true,
+   "sha256": "d4f4c01c208cfddfa3bfa95dfdaa99ceda5b56263474cd92840e1bc73ea3f0d7",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/bread",
+   "file": "assets/dishes/bread.svg",
+   "blob": "16c65611965ddce308a67a5bd606632b",
+   "present": true,
+   "sha256": "07f4cc693cf100b39bd029cb76b2be153e9c797033a4f5a65d3f45b604bf5143",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/cornbread",
+   "file": "assets/dishes/cornbread.svg",
+   "blob": "b25646d60ed9b97396ba6d272ac8a191",
+   "present": true,
+   "sha256": "1e09df4cefd33dee796607446ad3158d16aa10d532fc7a763795104be3d9def9",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/corn_chowder",
+   "file": "assets/dishes/corn_chowder.svg",
+   "blob": "af0cd67ac2ffd15de392de3b9e38e15e",
+   "present": true,
+   "sha256": "e01335335883b9684c211e714c8b50a75a0e77b80152d34a53a52595f1f27892",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/flower_bundle",
+   "file": "assets/dishes/flower_bundle.svg",
+   "blob": "4dcc3d3e52d68bcf5f844b007410fd16",
+   "present": true,
+   "sha256": "f776b27a565dbfdbc1a451127b7d9b9155d00dda466db25cf66827f9a89f5ab7",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/garden_salad",
+   "file": "assets/dishes/garden_salad.svg",
+   "blob": "d07e7de0ea042fc581d852035424828e",
+   "present": true,
+   "sha256": "468ec8a81cd038d77e81716e50f688d71f075c10640bc2c59f015f21a44ca264",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/harvest_pie",
+   "file": "assets/dishes/harvest_pie.svg",
+   "blob": "24e24a8e46d15fc1268b9f2d6aeb0a32",
+   "present": true,
+   "sha256": "7133d9cf47e1340e5122f93ebf4d74549a4baec38511f81e48b87f62875343ea",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/hearty_soup",
+   "file": "assets/dishes/hearty_soup.svg",
+   "blob": "de797e1b3f6f10de3d52f5459e5fe993",
+   "present": true,
+   "sha256": "dfd37188e7d1b1624b7a8a81d80111983bebf43dc88bb5772cef66f9db2aa041",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/honey_cake",
+   "file": "assets/dishes/honey_cake.svg",
+   "blob": "7895adb1eb6858d9c6fa833eed20942f",
+   "present": true,
+   "sha256": "1e5d0e7f903db14544c05367523c84abe7d0870d9ddc5c09ad859edcc6c3b524",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/jam_blueberry",
+   "file": "assets/dishes/jam_blueberry.svg",
+   "blob": "875f1e8e28d42ca5e8a71f08fb298b12",
+   "present": true,
+   "sha256": "29b014c378c73c538ef575cfbc5ddf5896b9a2e9e2d7d2f44c4d34da0f0386bf",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/jam_strawberry",
+   "file": "assets/dishes/jam_strawberry.svg",
+   "blob": "f083aa6e10f47bd68cfa9f414743c87b",
+   "present": true,
+   "sha256": "07bc21594fc0cd5472b1bbac3cde8bf8a50f945bd6e355badf327d4f055effa6",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/lettuce_salad",
+   "file": "assets/dishes/lettuce_salad.svg",
+   "blob": "cedc9e72f9425b1e2797deb37ec53ee3",
+   "present": true,
+   "sha256": "982b9a1bc06696549b253971c15a51a1365905ca3c161227f206352cf5c00dfd",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/mushroom_fry",
+   "file": "assets/dishes/mushroom_fry.svg",
+   "blob": "69e1b8afd98650c2c557555991d62482",
+   "present": true,
+   "sha256": "e73082b985c88c124a334d2590a4812aec37a0f472acf2629f52886767781d91",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/pickles",
+   "file": "assets/dishes/pickles.svg",
+   "blob": "50bb44bffcd3e8621f73631398a03a4e",
+   "present": true,
+   "sha256": "93d4db5a452a9c70bf5bddfce2df7d8488b90e3609072112cdf412f0e2804ba4",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/pumpkin_pie",
+   "file": "assets/dishes/pumpkin_pie.svg",
+   "blob": "3c24a31c9feb15d7f3d9cf98a5e4ed1c",
+   "present": true,
+   "sha256": "f9f5a43e3ab60901001c1d6f39ff5417d9f36455290caa07f31607dc7b495009",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/pumpkin_soup",
+   "file": "assets/dishes/pumpkin_soup.svg",
+   "blob": "b036d922ec74a6fd7ce85af979e81841",
+   "present": true,
+   "sha256": "f511ab677a6e339d168ddbd37c58325ea5581a390f0d15112c20ec30b1d21b8f",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/smoked_fish",
+   "file": "assets/dishes/smoked_fish.svg",
+   "blob": "c373139faa622d5dec0065461552fa83",
+   "present": true,
+   "sha256": "1b86bfd306fcc5aaba80b27529dad93f9b672aefe9130928402bbcd787238fde",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/smoked_mushrooms",
+   "file": "assets/dishes/smoked_mushrooms.svg",
+   "blob": "e9f9d858dcf607722c500b9e1a23dedb",
+   "present": true,
+   "sha256": "8d9b83c571ae337a63b7a66ab3874508788e31f7224acdef8f3e6fcdd3aff24f",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/strawberry_tart",
+   "file": "assets/dishes/strawberry_tart.svg",
+   "blob": "a8cdd4f650068c6a43af9085faf5cf9b",
+   "present": true,
+   "sha256": "b4f4ec8130968dff4bbba08a1fa1e455e7fef144254801d6b432a20ade1b1a2e",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/tomato_relish",
+   "file": "assets/dishes/tomato_relish.svg",
+   "blob": "903d13d026b277c57d13f2db811401d6",
+   "present": true,
+   "sha256": "b63fb1b4d13f8103302a67c7f025946e61ff1e71928500e043407808ce3185a8",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/turnip_mash",
+   "file": "assets/dishes/turnip_mash.svg",
+   "blob": "8809b1ede24c620795b0616b26a81656",
+   "present": true,
+   "sha256": "c000888b4db819cc80c224705f3fece493859a0fcf31b64c7f23d8c51342b3dd",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "dishes/valley_feast",
+   "file": "assets/dishes/valley_feast.svg",
+   "blob": "8d11afeea1f0606152235b91e8ccea24",
+   "present": true,
+   "sha256": "857fa5537eae4d2f1f5a3229d30491d48a20ef1f7211396ed38005e5db50fc83",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "ui/icons/star",
+   "file": "assets/ui/icons/star.svg",
+   "blob": "d0c179c6279f219ca632be582de831bc",
+   "present": true,
+   "sha256": "0e9c868fcd4c4981050df4791020ae86611897a234c56785afdea4516721f9b5",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "ui/icons/recipe_card",
+   "file": "assets/ui/icons/recipe_card.svg",
+   "blob": "2990c0b83c63416574c08672c912add3",
+   "present": true,
+   "sha256": "b6898b2521b85a99c42f09ca63f380a4d03c230a1b4f3f2fe18b37ab310812d8",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "props/sprinkler",
+   "file": "assets/props/sprinkler.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "70bbaaf41e24516d928664bb54a17a19d944f5f3b48a6d54b453aafdf99329a3",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "props/sprinkler_quality",
+   "file": "assets/props/sprinkler_quality.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "579267ecf37b190073be4f9f819ea1d83b7c24dcab5416ae6280deec6eb776f8",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "portraits/chef",
+   "file": "assets/portraits/chef.svg",
+   "blob": "874f6fcb063872cf28bff6794e89c42f",
+   "present": true,
+   "sha256": "90140eaf3ade5c88c4b5ab6f19ccb96bb7bba8720b0d031a504895bc236b1952",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "buildings/inn_lv1_boarded_up_inn",
+   "file": "assets/buildings/inn_lv1_boarded_up_inn.svg",
+   "blob": "134e8c7d55801dbbf4b907034c7786ed",
+   "present": true,
+   "sha256": "c18fe42b15c0d9ddb8fc01b6783f5ea7d5e8e3e53a233e6ba505ac3a9e42e7e3",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "buildings/inn_lv2_reopened_kitchen",
+   "file": "assets/buildings/inn_lv2_reopened_kitchen.svg",
+   "blob": "5992bf8827f7ec3225bca2b7acd611e9",
+   "present": true,
+   "sha256": "178350bb989295b447dd7185419ce9cc5fde77cd21860cbca2831614dc19a9e9",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "buildings/inn_lv3_dining_room",
+   "file": "assets/buildings/inn_lv3_dining_room.svg",
+   "blob": "0cbc925cd87c94d5e482f16f968a1035",
+   "present": true,
+   "sha256": "62475a3dccc072362bfa66a2002a5acb6e3c05a38a6539086dd19f1e6126658b",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "buildings/inn_lv4_garden_tables",
+   "file": "assets/buildings/inn_lv4_garden_tables.svg",
+   "blob": "a7da5230f0484d4265cfd142fc4bc283",
+   "present": true,
+   "sha256": "202baa570a968655e50d5aba928242b9de8d2b9cec8c400c6ed3f2881bf6bb96",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "buildings/inn_lv5_valley_restaurant",
+   "file": "assets/buildings/inn_lv5_valley_restaurant.svg",
+   "blob": "29b5d0eacd549d68a0fca7fb5dc111d2",
+   "present": true,
+   "sha256": "4e5dad746a6dd9e14ea5700311bde06ac5e21ee50a9ee8aaff43c03c84501624",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "scenes/village_inn_closed",
+   "file": "assets/scenes/village_inn_closed.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "3e99fb9508b51709e858857d91af6b930b33f1a57351a5f4b58526f1224c747a",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "scenes/village_inn_open",
+   "file": "assets/scenes/village_inn_open.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "429b2edbfe8953346318d3d60d8f35ca4bb670bfff325b04e37f3ba445828f6b",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "scenes/farm_world_map_east",
+   "file": "assets/scenes/farm_world_map_east.svg",
+   "blob": "1ba1e02eba3fa2a5c215500b4c3ef6e8",
+   "present": true,
+   "sha256": "8753cd3a3bef1308748772938dee1786f2c44fda12e3349336a54bc1cb0ce68f",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/footbridge_broken",
+   "file": "assets/farm/footbridge_broken.svg",
+   "blob": "d104a534366fb9ca2112b403313c4371",
+   "present": true,
+   "sha256": "14a68d28f1142fbdeb862ca765ab51782ce0847732bb49401eb95a172f90211d",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/footbridge_mended",
+   "file": "assets/farm/footbridge_mended.svg",
+   "blob": "0f3654589ecf64cdd32989cdb12ce913",
+   "present": true,
+   "sha256": "d4129ed1dbd6feb9dd52b8bbc7902f959de0d50ef8e28ab016b8e4fbb22c2b9f",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/farmland_ford",
+   "file": "assets/farm/lots/farmland_ford.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "96f532a93da94b3d9a8c69bccaae7e3a0ae59ad8ac63fef17f93b63dc79af009",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/farmland_hillside",
+   "file": "assets/farm/lots/farmland_hillside.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "dcab66a205caab151bbdc09044e66c120592c101b78a637d116f26d0fcd0852a",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/farmland_longacre",
+   "file": "assets/farm/lots/farmland_longacre.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "6f11af3d5c1ad1b69ec8d312c19ef5b4dc18e6d1a1c8d158506f1a86be9b8685",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/farmland_river",
+   "file": "assets/farm/lots/farmland_river.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "d067552712ccdc241f9a69f0fb27cf7b497374bdbe07b8a7bcbcf034f0785a28",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/lot_overlay_ford",
+   "file": "assets/farm/lots/lot_overlay_ford.svg",
+   "blob": "32fb3dbfcc908d689b4e39a05e2df7a5",
+   "present": true,
+   "sha256": "107db481b82cc0da72860d8d7cebd693ccf438c5363a80b05544328608dc132d",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/lot_overlay_hillside",
+   "file": "assets/farm/lots/lot_overlay_hillside.svg",
+   "blob": "d67336aba95960e5a4924f4e9e0ef58c",
+   "present": true,
+   "sha256": "245f2eff84fa400fba9e2bcaec3acaec17d676f9b44dfec6c16d91f351919eb6",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/lot_overlay_longacre",
+   "file": "assets/farm/lots/lot_overlay_longacre.svg",
+   "blob": "7ff84869df89d530e1330c7c70d393ea",
+   "present": true,
+   "sha256": "d74866d22a881954d4721012e377eeac20a8fca381c6e2ddf2c91791f9b6c172",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/lots/lot_overlay_river",
+   "file": "assets/farm/lots/lot_overlay_river.svg",
+   "blob": "28f2cca99520f5c3cf161a2658aa9458",
+   "present": true,
+   "sha256": "40d6b1b91a2980b52172ce864b76f2e260c7a820e0b03b3c9acc0e67d2750643",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_1_b",
+   "file": "assets/farm/fences/fence_ford_1_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "11d6cd18fe6d7f43b0eab743e8d5b3bfcd7fbcbeb8ee4d408d19570b24a4dacb",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_1_f",
+   "file": "assets/farm/fences/fence_ford_1_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "1d52232cb2fe0b0536e8d5d2b0de4ee6320a867eadbc1ce643920ac1929fe89c",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_2_b",
+   "file": "assets/farm/fences/fence_ford_2_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "843ff41d39579f6ba2f38ab28fa4a92c88f4a10a6a1d2baaf2c63d4279cbe36f",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_2_f",
+   "file": "assets/farm/fences/fence_ford_2_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "0852f014d233eb6e90033dae03f41dc02c9e8319c7bfbe5b75c4b78eacfb4014",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_3_b",
+   "file": "assets/farm/fences/fence_ford_3_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "3ca38840c10bd89ed1aa106c76293e195ef249bef2c1c5718ed3a5f79075455b",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_3_f",
+   "file": "assets/farm/fences/fence_ford_3_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "fb2ff3e7c9d77ad86c34ebccf2e0d1a5f1dd0dbafeb35a8c93e118bf856a1e3a",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_4_b",
+   "file": "assets/farm/fences/fence_ford_4_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "64c02769da4a05cb768a8059057667f75f877e209fed2b696b059cc56f384b65",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_4_f",
+   "file": "assets/farm/fences/fence_ford_4_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "94c328877551c2421da89baec2a8f1342e635525e2d67120ec8450b86b39d0f5",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_5_b",
+   "file": "assets/farm/fences/fence_ford_5_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "a87776ff1686b2d0d60b38881d46385a71ae42f287764bd31328269a55e3a1e9",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_ford_5_f",
+   "file": "assets/farm/fences/fence_ford_5_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "9556dcee52c721f01265892cf41ab9794f9dfd163184f8e1a438de9ca3da79f7",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_1_b",
+   "file": "assets/farm/fences/fence_hillside_1_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "233fc6265ecb9db719bacfcfc700a7ca4217a469eb39d1461d5d182ab742c160",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_1_f",
+   "file": "assets/farm/fences/fence_hillside_1_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "6285b5301009476ed209ee40fd92d8f45b24f0aba4349e36b1792addedf37889",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_2_b",
+   "file": "assets/farm/fences/fence_hillside_2_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "8f69950ba4a321bab564edafaf83e9d597893c17b23d2162cdb0dc74db90d632",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_2_f",
+   "file": "assets/farm/fences/fence_hillside_2_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "2bf71d3ba5e4ac79aebf93ff07d41dadbbef167a009ae8b618414cfe4f483263",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_3_b",
+   "file": "assets/farm/fences/fence_hillside_3_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "02be2892b0322d695aca67257e61b84669621b6bf5be51e198706e921a123703",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_3_f",
+   "file": "assets/farm/fences/fence_hillside_3_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "3cbb543cc19186487f5787e308e266defbcee091c01a0e2b309eeea2efc892f3",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_4_b",
+   "file": "assets/farm/fences/fence_hillside_4_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "602c1c7211caf792a01f79ba4c241b4ed79f5f9f25d1d27ddb060419aba1d231",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_4_f",
+   "file": "assets/farm/fences/fence_hillside_4_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "b8def8f9be0fb93cfc04d9c5a88cb5b02c2b7c44acbea30ee6892e8888367c9b",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_5_b",
+   "file": "assets/farm/fences/fence_hillside_5_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "9d4409036931d52d7f15e39f2765cb6e5dacfe7ec9a636a460b566335e493c03",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_hillside_5_f",
+   "file": "assets/farm/fences/fence_hillside_5_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "53ba9dc7bd810b017810681cd67d5409e06f9c286541df4ab0ffed32a8da7ce8",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_1_b",
+   "file": "assets/farm/fences/fence_longacre_1_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "5b35bc2d578f2b1d85c9bc5b064b927d84048234d32805cdabe7c900edd9d943",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_1_f",
+   "file": "assets/farm/fences/fence_longacre_1_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "38d6a67b5c1c8e6cc6d94d7d185ed341f8e05ccc5a2d5c8bab3e272269caaa5e",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_2_b",
+   "file": "assets/farm/fences/fence_longacre_2_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "ee112926511f31d7fe10e9ed840578fd0065bd6fe961bef6cd7e4496ae7dae5c",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_2_f",
+   "file": "assets/farm/fences/fence_longacre_2_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "2bcb4451e8ab0611380db27685632d8652bc1f662129b059f723d322d481a322",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_3_b",
+   "file": "assets/farm/fences/fence_longacre_3_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "10c2674f6a32472b09244db4d97b378404e427408e5fe4c4c01d9928d6840fd3",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_3_f",
+   "file": "assets/farm/fences/fence_longacre_3_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "e0e5bdfad7e1914de5d0e69578c6cfba8c93aecae51c2ea9012a110c6473b2cf",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_4_b",
+   "file": "assets/farm/fences/fence_longacre_4_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "c8ca2bdc4947ae527d4d4ef9c4fab65b0b9b46564764899fb5b93764a21d484e",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_4_f",
+   "file": "assets/farm/fences/fence_longacre_4_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "8f7e28f83a0845942a7c3398328dea1dff6e1142866dea2207e7fe1eb5ee1280",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_5_b",
+   "file": "assets/farm/fences/fence_longacre_5_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "b8c9981d1c8772fb064fbc16ed759e3cfa0fc6a042827375e63e403f85a2bd33",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_longacre_5_f",
+   "file": "assets/farm/fences/fence_longacre_5_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "76a1766cb70241b91af8a945444c1f47f4bce2cd14fbfedc6f1ee5c674b275c8",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_1_b",
+   "file": "assets/farm/fences/fence_river_1_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "bef8897e1b6e3c586c666d542022b4620dcfec3156a723256e8ed13d0b336666",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_1_f",
+   "file": "assets/farm/fences/fence_river_1_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "1af7424dff6b6c6afb22bc0e3e7e45d71b2c64fed58944c895b28b5764d1a642",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_2_b",
+   "file": "assets/farm/fences/fence_river_2_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "dbebc982e6e8c742601567814892c156a6e4dcd5c697acf70c0988b16c3f3d3a",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_2_f",
+   "file": "assets/farm/fences/fence_river_2_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "50a497f18635c0047c28883691caf9b8252e1d780f8372be875618a00e0aa453",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_3_b",
+   "file": "assets/farm/fences/fence_river_3_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "708b746363092b6aa8913af9f90898957493842c2c75b39d91f1b72433c4d908",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_3_f",
+   "file": "assets/farm/fences/fence_river_3_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "490189b4fd87ae5d4a0b8402b0dca645537bc2137b713ea61b5032739d29f4a4",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_4_b",
+   "file": "assets/farm/fences/fence_river_4_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "b1158c35b467241aa8a1d2db547af96f03fd6d56f7af0483d28573ae074e06b9",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_4_f",
+   "file": "assets/farm/fences/fence_river_4_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "fe059e79237d85cff2742cabfb4b3435fd5f9344735cc3b4e01be730b1917a51",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_5_b",
+   "file": "assets/farm/fences/fence_river_5_b.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "f3d39c71f97be9033cac3ae13a01a494122923ec90b9d8f6f582c7fefd4569f4",
+   "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "farm/fences/fence_river_5_f",
+   "file": "assets/farm/fences/fence_river_5_f.svg",
+   "blob": null,
+   "present": true,
+   "sha256": "ed0f9231626cf3c8814717d347eaabcf9bd83acbf7067cdef5e739e3150b681e",
+   "source": "design update 0.2.0 (7 Dec 2026)"
   }
  ]
 }

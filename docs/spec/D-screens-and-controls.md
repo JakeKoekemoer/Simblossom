@@ -27,6 +27,16 @@ The approved design is the source of truth for layout, look and behaviour. Open 
 | Settings | Language row hidden (English only). Music and Sound effects rows gain a volume slider each. A Character voices switch and a Voices volume slider follow them (full Settings only). | OWN C14, V2 §18 |
 | Journal | Story tab: "Read the beginning again" (intro). Order slips tab: "Lay them out" in Chapter 5. | C2, C8 |
 | Menu | Adds "Credits" only after an ending (also in Settings). | C8 |
+| Farm | The cottage card shows **Cook** after p1. The overview map covers the wider farm (2280 × 700). The footbridge is a world object with its own card (needs, Mend). An empty cleared plot offers placing a spare sprinkler; a placed one can be picked up. | B24, B27, B28 |
+| Village map | The Old Inn stands beside the café; tag "Old Inn · boarded up" until it opens; its card shows "Here today" and Go. | B26 |
+| Buildings & upgrades | A **Kitchen** row on the Farmhouse page (Lv3 to Lv5); an Old Inn row in Village. | B24, B26 |
+| Journal | New **Requests** tab (with Go to the kitchen) and **Cookbook** tab. | B25, B26 |
+| Morning summary | Rows for a new kitchen request and for a changed Inn board. | B25, B26 |
+| Field guide, tip cards | Pages and one-time tips for cooking, requests, the Old Inn, the footbridge and sprinklers. | 0.2.0 |
+| Practice farm | Three more steps after the harvest: the cottage, Cook, a Lettuce salad. | C1b |
+| Audio | New cues: cooking, sending a request, earning a star, sprinklers. | 0.2.0 |
+| Settings | A sixth tab, **Tuning**: ten dials, an "Every number" screen, reset per row, group and all. | B30 |
+| Store counter | The Buy tab gets a **Seeds & supplies / Produce** switch; Produce lists the off-season produce (Standard). | B9 |
 
 ## D3. New screens (same visual language as the design)
 | Screen | Built like | Contents and controls |
@@ -41,7 +51,11 @@ The approved design is the source of truth for layout, look and behaviour. Open 
 | Ending | Morning summary | Ending text (C8), golden-hour farm, "Roll credits", "Keep farming". |
 | Credits | Settings panel | Scrolling list: design, code, fonts (Fraunces, Nunito — SIL OFL), audio (procedural, from PopBlocks). Skippable. |
 | Supplier board | Store counter (Buy tab) | Neighbour's goods, weekly stock left, Buy for N. |
-| Kitchen | Workshop | Recipes from B16 (Farmhouse Lv4+), Craft. |
+| Kitchen | Workshop | Tabs **Recipes** (23 dishes, silhouettes with hints, Cook; ×1 / ×5 / ×all from Lv2; Pickles offers With carrots / With turnips). The list is ordered **ready to cook first**, then missing ingredients, then not learned; a recipe not learned shows its silhouette with the name hidden ("? ? ?"). A header chip with the kitchen level ("Oven · Lv 3") opens the Kitchen row in Buildings & upgrades and **Requests** (Cook it / Send it over). B24, B25. |
+| Old Inn restoration | Café restoration | Give rows, then Reopen. B26. |
+| Inn board | Journal → Order slips | The requests (and the Tasting menu card at Lv5) with conditions, rewards and the star total; Send it over. While the dishes are not ready the button reads **Cook it** and sends the farmer home to the Kitchen with that dish selected. B26. |
+| Footbridge note | Letter card | C13. |
+| Every number | Field guide (contents left, rows right) | Groups left; each row has its name, value, limits, "changed" in words and Reset. B30. |
 | Farm stand | Satchel picker | Up to 8 items, "Put out", "Take back". |
 | Delete farm | Letter card | "Delete {farm}? A backup copy will be kept." Cancel / Delete. |
 | Market scene | Market stall backdrop | Visitors walk to the stall and buy; item icon + coin pop per sale; stacks count down; Skip. ~30 s. |

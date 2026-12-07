@@ -1,0 +1,1034 @@
+{
+ "_source": "Design update 0.2.0 (7 Dec 2026), gen-world.js. Adds to farm-layout.json: world width, the east map section, the footbridge, four lots and their fields.",
+ "W": 2280,
+ "H": 700,
+ "eastMap": {
+  "img": "asset:scenes/farm_world_map_east",
+  "x": 1480,
+  "y": 0,
+  "w": 800,
+  "h": 700
+ },
+ "footbridge": {
+  "box": [
+   1712,
+   400,
+   142,
+   100
+  ],
+  "broken": "asset:farm/footbridge_broken",
+  "mended": "asset:farm/footbridge_mended"
+ },
+ "lots": [
+  {
+   "key": "river",
+   "name": "River meadow",
+   "kind": "parcel",
+   "c": [
+    1992,
+    440
+   ],
+   "size": [
+    3,
+    4
+   ],
+   "plots": [
+    {
+     "id": "MA1",
+     "c": [
+      2010.4,
+      394
+     ]
+    },
+    {
+     "id": "MB1",
+     "c": [
+      2047.2,
+      412.4
+     ]
+    },
+    {
+     "id": "MC1",
+     "c": [
+      2084,
+      430.8
+     ]
+    },
+    {
+     "id": "MA2",
+     "c": [
+      1973.6,
+      412.4
+     ]
+    },
+    {
+     "id": "MB2",
+     "c": [
+      2010.4,
+      430.8
+     ]
+    },
+    {
+     "id": "MC2",
+     "c": [
+      2047.2,
+      449.2
+     ]
+    },
+    {
+     "id": "MA3",
+     "c": [
+      1936.8,
+      430.8
+     ]
+    },
+    {
+     "id": "MB3",
+     "c": [
+      1973.6,
+      449.2
+     ]
+    },
+    {
+     "id": "MC3",
+     "c": [
+      2010.4,
+      467.6
+     ]
+    },
+    {
+     "id": "MA4",
+     "c": [
+      1900,
+      449.2
+     ]
+    },
+    {
+     "id": "MB4",
+     "c": [
+      1936.8,
+      467.6
+     ]
+    },
+    {
+     "id": "MC4",
+     "c": [
+      1973.6,
+      486
+     ]
+    }
+   ],
+   "box": [
+    1868,
+    378,
+    248,
+    124
+   ],
+   "pts": "141.6,0.0 247.8,53.1 106.2,123.9 0.0,70.8",
+   "farm": {
+    "file": "farmland_river.svg",
+    "x": 1853.5,
+    "y": 367.8,
+    "w": 276.4,
+    "h": 145.3,
+    "img": "asset:farm/lots/farmland_river"
+   },
+   "price": 2500,
+   "sign": [
+    1988,
+    442
+   ],
+   "overlay": "asset:farm/lots/lot_overlay_river"
+  },
+  {
+   "key": "ford",
+   "name": "Ford field",
+   "kind": "parcel",
+   "c": [
+    2096,
+    588
+   ],
+   "size": [
+    4,
+    4
+   ],
+   "plots": [
+    {
+     "id": "FA1",
+     "c": [
+      2096,
+      532.8
+     ]
+    },
+    {
+     "id": "FB1",
+     "c": [
+      2132.8,
+      551.2
+     ]
+    },
+    {
+     "id": "FC1",
+     "c": [
+      2169.6,
+      569.6
+     ]
+    },
+    {
+     "id": "FD1",
+     "c": [
+      2206.4,
+      588
+     ]
+    },
+    {
+     "id": "FA2",
+     "c": [
+      2059.2,
+      551.2
+     ]
+    },
+    {
+     "id": "FB2",
+     "c": [
+      2096,
+      569.6
+     ]
+    },
+    {
+     "id": "FC2",
+     "c": [
+      2132.8,
+      588
+     ]
+    },
+    {
+     "id": "FD2",
+     "c": [
+      2169.6,
+      606.4
+     ]
+    },
+    {
+     "id": "FA3",
+     "c": [
+      2022.4,
+      569.6
+     ]
+    },
+    {
+     "id": "FB3",
+     "c": [
+      2059.2,
+      588
+     ]
+    },
+    {
+     "id": "FC3",
+     "c": [
+      2096,
+      606.4
+     ]
+    },
+    {
+     "id": "FD3",
+     "c": [
+      2132.8,
+      624.8
+     ]
+    },
+    {
+     "id": "FA4",
+     "c": [
+      1985.6,
+      588
+     ]
+    },
+    {
+     "id": "FB4",
+     "c": [
+      2022.4,
+      606.4
+     ]
+    },
+    {
+     "id": "FC4",
+     "c": [
+      2059.2,
+      624.8
+     ]
+    },
+    {
+     "id": "FD4",
+     "c": [
+      2096,
+      643.2
+     ]
+    }
+   ],
+   "box": [
+    1954,
+    517,
+    283,
+    142
+   ],
+   "pts": "141.6,0.0 283.2,70.8 141.6,141.6 0.0,70.8",
+   "farm": {
+    "file": "farmland_ford.svg",
+    "x": 1934.8,
+    "y": 505.4,
+    "w": 322.4,
+    "h": 165.2,
+    "img": "asset:farm/lots/farmland_ford"
+   },
+   "price": 3500,
+   "sign": [
+    2092,
+    590
+   ],
+   "overlay": "asset:farm/lots/lot_overlay_ford"
+  },
+  {
+   "key": "hillside",
+   "name": "Hillside",
+   "kind": "parcel",
+   "c": [
+    2046,
+    280
+   ],
+   "size": [
+    4,
+    4
+   ],
+   "plots": [
+    {
+     "id": "HA1",
+     "c": [
+      2046,
+      224.8
+     ]
+    },
+    {
+     "id": "HB1",
+     "c": [
+      2082.8,
+      243.2
+     ]
+    },
+    {
+     "id": "HC1",
+     "c": [
+      2119.6,
+      261.6
+     ]
+    },
+    {
+     "id": "HD1",
+     "c": [
+      2156.4,
+      280
+     ]
+    },
+    {
+     "id": "HA2",
+     "c": [
+      2009.2,
+      243.2
+     ]
+    },
+    {
+     "id": "HB2",
+     "c": [
+      2046,
+      261.6
+     ]
+    },
+    {
+     "id": "HC2",
+     "c": [
+      2082.8,
+      280
+     ]
+    },
+    {
+     "id": "HD2",
+     "c": [
+      2119.6,
+      298.4
+     ]
+    },
+    {
+     "id": "HA3",
+     "c": [
+      1972.4,
+      261.6
+     ]
+    },
+    {
+     "id": "HB3",
+     "c": [
+      2009.2,
+      280
+     ]
+    },
+    {
+     "id": "HC3",
+     "c": [
+      2046,
+      298.4
+     ]
+    },
+    {
+     "id": "HD3",
+     "c": [
+      2082.8,
+      316.8
+     ]
+    },
+    {
+     "id": "HA4",
+     "c": [
+      1935.6,
+      280
+     ]
+    },
+    {
+     "id": "HB4",
+     "c": [
+      1972.4,
+      298.4
+     ]
+    },
+    {
+     "id": "HC4",
+     "c": [
+      2009.2,
+      316.8
+     ]
+    },
+    {
+     "id": "HD4",
+     "c": [
+      2046,
+      335.2
+     ]
+    }
+   ],
+   "box": [
+    1904,
+    209,
+    283,
+    142
+   ],
+   "pts": "141.6,0.0 283.2,70.8 141.6,141.6 0.0,70.8",
+   "farm": {
+    "file": "farmland_hillside.svg",
+    "x": 1884.8,
+    "y": 197.4,
+    "w": 322.4,
+    "h": 165.2,
+    "img": "asset:farm/lots/farmland_hillside"
+   },
+   "price": 5000,
+   "sign": [
+    2042,
+    282
+   ],
+   "overlay": "asset:farm/lots/lot_overlay_hillside"
+  },
+  {
+   "key": "longacre",
+   "name": "Long acre",
+   "kind": "parcel",
+   "c": [
+    2088,
+    124
+   ],
+   "size": [
+    4,
+    5
+   ],
+   "plots": [
+    {
+     "id": "LA1",
+     "c": [
+      2106.4,
+      59.6
+     ]
+    },
+    {
+     "id": "LB1",
+     "c": [
+      2143.2,
+      78
+     ]
+    },
+    {
+     "id": "LC1",
+     "c": [
+      2180,
+      96.4
+     ]
+    },
+    {
+     "id": "LD1",
+     "c": [
+      2216.8,
+      114.8
+     ]
+    },
+    {
+     "id": "LA2",
+     "c": [
+      2069.6,
+      78
+     ]
+    },
+    {
+     "id": "LB2",
+     "c": [
+      2106.4,
+      96.4
+     ]
+    },
+    {
+     "id": "LC2",
+     "c": [
+      2143.2,
+      114.8
+     ]
+    },
+    {
+     "id": "LD2",
+     "c": [
+      2180,
+      133.2
+     ]
+    },
+    {
+     "id": "LA3",
+     "c": [
+      2032.8,
+      96.4
+     ]
+    },
+    {
+     "id": "LB3",
+     "c": [
+      2069.6,
+      114.8
+     ]
+    },
+    {
+     "id": "LC3",
+     "c": [
+      2106.4,
+      133.2
+     ]
+    },
+    {
+     "id": "LD3",
+     "c": [
+      2143.2,
+      151.6
+     ]
+    },
+    {
+     "id": "LA4",
+     "c": [
+      1996,
+      114.8
+     ]
+    },
+    {
+     "id": "LB4",
+     "c": [
+      2032.8,
+      133.2
+     ]
+    },
+    {
+     "id": "LC4",
+     "c": [
+      2069.6,
+      151.6
+     ]
+    },
+    {
+     "id": "LD4",
+     "c": [
+      2106.4,
+      170
+     ]
+    },
+    {
+     "id": "LA5",
+     "c": [
+      1959.2,
+      133.2
+     ]
+    },
+    {
+     "id": "LB5",
+     "c": [
+      1996,
+      151.6
+     ]
+    },
+    {
+     "id": "LC5",
+     "c": [
+      2032.8,
+      170
+     ]
+    },
+    {
+     "id": "LD5",
+     "c": [
+      2069.6,
+      188.4
+     ]
+    }
+   ],
+   "box": [
+    1929,
+    44,
+    319,
+    159
+   ],
+   "pts": "177.0,0.0 318.6,70.8 141.6,159.3 0.0,88.5",
+   "farm": {
+    "file": "farmland_longacre.svg",
+    "x": 1909.1,
+    "y": 32.6,
+    "w": 357.8,
+    "h": 182.9,
+    "img": "asset:farm/lots/farmland_longacre"
+   },
+   "price": 7500,
+   "sign": [
+    2084,
+    126
+   ],
+   "overlay": "asset:farm/lots/lot_overlay_longacre"
+  }
+ ],
+ "fields": {
+  "river": {
+   "name": "River meadow",
+   "plots": 12,
+   "c": [
+    1992,
+    440
+   ],
+   "sign": [
+    1878.1,
+    454.9
+   ],
+   "fence": {
+    "1": {
+     "back": {
+      "file": "fence_river_1_b.svg",
+      "x": 1819.7,
+      "y": 346.7,
+      "w": 343.8,
+      "h": 127.5,
+      "img": "asset:farm/fences/fence_river_1_b"
+     },
+     "front": {
+      "file": "fence_river_1_f.svg",
+      "x": 1822.1,
+      "y": 406.8,
+      "w": 345.1,
+      "h": 131.9,
+      "img": "asset:farm/fences/fence_river_1_f"
+     }
+    },
+    "2": {
+     "back": {
+      "file": "fence_river_2_b.svg",
+      "x": 1834.9,
+      "y": 341.8,
+      "w": 313.7,
+      "h": 115.1,
+      "img": "asset:farm/fences/fence_river_2_b"
+     },
+     "front": {
+      "file": "fence_river_2_f.svg",
+      "x": 1834.9,
+      "y": 406.9,
+      "w": 313.7,
+      "h": 113.5,
+      "img": "asset:farm/fences/fence_river_2_f"
+     }
+    },
+    "3": {
+     "back": {
+      "file": "fence_river_3_b.svg",
+      "x": 1835.1,
+      "y": 339.8,
+      "w": 314.2,
+      "h": 117,
+      "img": "asset:farm/fences/fence_river_3_b"
+     },
+     "front": {
+      "file": "fence_river_3_f.svg",
+      "x": 1835.1,
+      "y": 404.2,
+      "w": 314.2,
+      "h": 116.1,
+      "img": "asset:farm/fences/fence_river_3_f"
+     }
+    },
+    "4": {
+     "back": {
+      "file": "fence_river_4_b.svg",
+      "x": 1833.9,
+      "y": 345.6,
+      "w": 314.7,
+      "h": 113,
+      "img": "asset:farm/fences/fence_river_4_b"
+     },
+     "front": {
+      "file": "fence_river_4_f.svg",
+      "x": 1834.2,
+      "y": 409.8,
+      "w": 315.7,
+      "h": 112.1,
+      "img": "asset:farm/fences/fence_river_4_f"
+     }
+    },
+    "5": {
+     "back": {
+      "file": "fence_river_5_b.svg",
+      "x": 1827.4,
+      "y": 327.8,
+      "w": 328.6,
+      "h": 132.9,
+      "img": "asset:farm/fences/fence_river_5_b"
+     },
+     "front": {
+      "file": "fence_river_5_f.svg",
+      "x": 1827.4,
+      "y": 391.8,
+      "w": 329.2,
+      "h": 132.3,
+      "img": "asset:farm/fences/fence_river_5_f"
+     }
+    }
+   }
+  },
+  "ford": {
+   "name": "Ford field",
+   "plots": 16,
+   "c": [
+    2096,
+    588
+   ],
+   "sign": [
+    1964.4,
+    594
+   ],
+   "fence": {
+    "1": {
+     "back": {
+      "file": "fence_ford_1_b.svg",
+      "x": 1905.3,
+      "y": 485.5,
+      "w": 379.4,
+      "h": 127.5,
+      "img": "asset:farm/fences/fence_ford_1_b"
+     },
+     "front": {
+      "file": "fence_ford_1_f.svg",
+      "x": 1907.7,
+      "y": 564,
+      "w": 381.9,
+      "h": 131.9,
+      "img": "asset:farm/fences/fence_ford_1_f"
+     }
+    },
+    "2": {
+     "back": {
+      "file": "fence_ford_2_b.svg",
+      "x": 1921.4,
+      "y": 480.8,
+      "w": 349.5,
+      "h": 114.7,
+      "img": "asset:farm/fences/fence_ford_2_b"
+     },
+     "front": {
+      "file": "fence_ford_2_f.svg",
+      "x": 1921.4,
+      "y": 562.9,
+      "w": 349.5,
+      "h": 115.3,
+      "img": "asset:farm/fences/fence_ford_2_f"
+     }
+    },
+    "3": {
+     "back": {
+      "file": "fence_ford_3_b.svg",
+      "x": 1921.4,
+      "y": 477.3,
+      "w": 349.4,
+      "h": 118.2,
+      "img": "asset:farm/fences/fence_ford_3_b"
+     },
+     "front": {
+      "file": "fence_ford_3_f.svg",
+      "x": 1921.4,
+      "y": 560.4,
+      "w": 349.4,
+      "h": 117.8,
+      "img": "asset:farm/fences/fence_ford_3_f"
+     }
+    },
+    "4": {
+     "back": {
+      "file": "fence_ford_4_b.svg",
+      "x": 1919.7,
+      "y": 484.1,
+      "w": 352.6,
+      "h": 113.7,
+      "img": "asset:farm/fences/fence_ford_4_b"
+     },
+     "front": {
+      "file": "fence_ford_4_f.svg",
+      "x": 1919.8,
+      "y": 566.3,
+      "w": 352.3,
+      "h": 113.5,
+      "img": "asset:farm/fences/fence_ford_4_f"
+     }
+    },
+    "5": {
+     "back": {
+      "file": "fence_ford_5_b.svg",
+      "x": 1913.1,
+      "y": 466.6,
+      "w": 366.3,
+      "h": 133,
+      "img": "asset:farm/fences/fence_ford_5_b"
+     },
+     "front": {
+      "file": "fence_ford_5_f.svg",
+      "x": 1913.2,
+      "y": 549,
+      "w": 365.6,
+      "h": 133.3,
+      "img": "asset:farm/fences/fence_ford_5_f"
+     }
+    }
+   }
+  },
+  "hillside": {
+   "name": "Hillside",
+   "plots": 16,
+   "c": [
+    2046,
+    280
+   ],
+   "sign": [
+    1914.4,
+    286
+   ],
+   "fence": {
+    "1": {
+     "back": {
+      "file": "fence_hillside_1_b.svg",
+      "x": 1855.3,
+      "y": 177.5,
+      "w": 379.4,
+      "h": 127.5,
+      "img": "asset:farm/fences/fence_hillside_1_b"
+     },
+     "front": {
+      "file": "fence_hillside_1_f.svg",
+      "x": 1857.7,
+      "y": 256,
+      "w": 381.9,
+      "h": 131.9,
+      "img": "asset:farm/fences/fence_hillside_1_f"
+     }
+    },
+    "2": {
+     "back": {
+      "file": "fence_hillside_2_b.svg",
+      "x": 1871.4,
+      "y": 172.8,
+      "w": 349.5,
+      "h": 114.7,
+      "img": "asset:farm/fences/fence_hillside_2_b"
+     },
+     "front": {
+      "file": "fence_hillside_2_f.svg",
+      "x": 1871.4,
+      "y": 254.9,
+      "w": 349.5,
+      "h": 115.3,
+      "img": "asset:farm/fences/fence_hillside_2_f"
+     }
+    },
+    "3": {
+     "back": {
+      "file": "fence_hillside_3_b.svg",
+      "x": 1871.4,
+      "y": 169.3,
+      "w": 349.4,
+      "h": 118.2,
+      "img": "asset:farm/fences/fence_hillside_3_b"
+     },
+     "front": {
+      "file": "fence_hillside_3_f.svg",
+      "x": 1871.4,
+      "y": 252.4,
+      "w": 349.4,
+      "h": 117.8,
+      "img": "asset:farm/fences/fence_hillside_3_f"
+     }
+    },
+    "4": {
+     "back": {
+      "file": "fence_hillside_4_b.svg",
+      "x": 1869.7,
+      "y": 176.1,
+      "w": 352.6,
+      "h": 113.7,
+      "img": "asset:farm/fences/fence_hillside_4_b"
+     },
+     "front": {
+      "file": "fence_hillside_4_f.svg",
+      "x": 1869.8,
+      "y": 258.3,
+      "w": 352.3,
+      "h": 113.5,
+      "img": "asset:farm/fences/fence_hillside_4_f"
+     }
+    },
+    "5": {
+     "back": {
+      "file": "fence_hillside_5_b.svg",
+      "x": 1863.1,
+      "y": 158.6,
+      "w": 366.3,
+      "h": 133,
+      "img": "asset:farm/fences/fence_hillside_5_b"
+     },
+     "front": {
+      "file": "fence_hillside_5_f.svg",
+      "x": 1863.2,
+      "y": 241,
+      "w": 365.6,
+      "h": 133.3,
+      "img": "asset:farm/fences/fence_hillside_5_f"
+     }
+    }
+   }
+  },
+  "longacre": {
+   "name": "Long acre",
+   "plots": 20,
+   "c": [
+    2088,
+    124
+   ],
+   "sign": [
+    1938.7,
+    138.9
+   ],
+   "fence": {
+    "1": {
+     "back": {
+      "file": "fence_longacre_1_b.svg",
+      "x": 1878.9,
+      "y": 12.3,
+      "w": 416.2,
+      "h": 145.9,
+      "img": "asset:farm/fences/fence_longacre_1_b"
+     },
+     "front": {
+      "file": "fence_longacre_1_f.svg",
+      "x": 1881.3,
+      "y": 90.8,
+      "w": 418.7,
+      "h": 150.3,
+      "img": "asset:farm/fences/fence_longacre_1_f"
+     }
+    },
+    "2": {
+     "back": {
+      "file": "fence_longacre_2_b.svg",
+      "x": 1895,
+      "y": 7.6,
+      "w": 386.3,
+      "h": 133.1,
+      "img": "asset:farm/fences/fence_longacre_2_b"
+     },
+     "front": {
+      "file": "fence_longacre_2_f.svg",
+      "x": 1895,
+      "y": 89.7,
+      "w": 386.3,
+      "h": 133.7,
+      "img": "asset:farm/fences/fence_longacre_2_f"
+     }
+    },
+    "3": {
+     "back": {
+      "file": "fence_longacre_3_b.svg",
+      "x": 1895,
+      "y": 4.1,
+      "w": 386.2,
+      "h": 136.6,
+      "img": "asset:farm/fences/fence_longacre_3_b"
+     },
+     "front": {
+      "file": "fence_longacre_3_f.svg",
+      "x": 1895,
+      "y": 87.2,
+      "w": 386.2,
+      "h": 136.2,
+      "img": "asset:farm/fences/fence_longacre_3_f"
+     }
+    },
+    "4": {
+     "back": {
+      "file": "fence_longacre_4_b.svg",
+      "x": 1893.3,
+      "y": 10.9,
+      "w": 389.4,
+      "h": 132.1,
+      "img": "asset:farm/fences/fence_longacre_4_b"
+     },
+     "front": {
+      "file": "fence_longacre_4_f.svg",
+      "x": 1893.4,
+      "y": 93.1,
+      "w": 389.1,
+      "h": 131.9,
+      "img": "asset:farm/fences/fence_longacre_4_f"
+     }
+    },
+    "5": {
+     "back": {
+      "file": "fence_longacre_5_b.svg",
+      "x": 1886.7,
+      "y": -6.6,
+      "w": 403.1,
+      "h": 151.4,
+      "img": "asset:farm/fences/fence_longacre_5_b"
+     },
+     "front": {
+      "file": "fence_longacre_5_f.svg",
+      "x": 1886.8,
+      "y": 75.8,
+      "w": 402.4,
+      "h": 151.7,
+      "img": "asset:farm/fences/fence_longacre_5_f"
+     }
+    }
+   }
+  }
+ }
+}

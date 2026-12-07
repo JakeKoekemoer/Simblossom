@@ -32,3 +32,37 @@ All 345 design assets are now in `assets/` (11 Nov 2026). 107 of them were not i
 
 ## E5. Art you author in code (allowed and expected)
 Intro storybook illustrations (C2), gates for fence levels 1–2 (B6), sign tags, selection outlines, sparkles, dust and plop puffs, rain streaks, the stamina leaf bar, tool dock frames. Author them as small SVG files in the same style (ink outlines, palette, slight wobble: jitter path points by ±0.6 units when authoring, never per frame) under `assets/authored/` and load them through the same renderer, so everything looks of a piece.
+
+## E6. Art for 0.2.0 (drawn in the design project, approved by the owner before the Phase 23 run)
+| Asset | Count | Notes |
+|---|---:|---|
+| Old Inn, village building | 5 | One per level, in the café's style |
+| Chef portrait | 1 | Chat and the Journal's Neighbours tab |
+| Dish icons | one for each of the 23 dishes that has none | |
+| Kitchen screen header | 1 | Optional cottage-interior strip |
+| Star icon, recipe card | 2 | UI icons |
+| East base-map section with the river; footbridge broken and mended | 3 | Stitched to the farm map's east edge (world 2280 × 700) |
+| Parcel lot overlays and for-sale tags | 4 | Like east, west and south |
+| Farmland overlays | 4 | |
+| Fence halves | 40 | 4 fields × 5 levels × back and front, made by script (`gen-world.js`) from the existing hand-drawn fences: River meadow, Ford field and Hillside are moved copies; Long acre is one row longer |
+| Sprinkler, quality sprinkler | 2 | The spray is code |
+
+Screen boards in the same project cover every new or changed screen (D2, D3). The art is **in `assets/` and the manifest** (86 files, owner approved 7 Dec 2026). Use it; do not redraw it. The generators and `install.js` are in `design/updates/2026-12-07/`.
+
+| Keys | What | Placement |
+|---|---|---|
+| `dishes/{item id}` (23) | Dish icons, 64 × 64 | The icon for each dish item, including the older jam, pickles, bread, smoked fish and flower bundle |
+| `ui/icons/star`, `ui/icons/recipe_card` | UI icons | |
+| `props/sprinkler`, `props/sprinkler_quality` | World sprites, ground anchor (0, 0) | Also the item icons |
+| `portraits/chef` | Chef portrait | Like the other portraits |
+| `buildings/inn_lv{1-5}_*` | The Old Inn | Same frame as the café levels |
+| `scenes/village_inn_closed`, `scenes/village_inn_open` | The inn and its lane, in village-map units (915 × 412) | Drawn over `scenes/village_map`: closed at Lv1, open from Lv2. Hit box and label: `design/layout/village-layout.json` (`inn`) |
+| `scenes/farm_world_map_east` | East map section, viewBox `720 -200 800 700` | World x 1480 to 2280, beside the base map |
+| `farm/footbridge_broken`, `farm/footbridge_mended` | World-sized overlays, viewBox `-760 -200 2280 700` | Over the east section |
+| `farm/lots/lot_overlay_{river,ford,hillside,longacre}` | For-sale overlays, viewBox `-760 -200 2280 700` | The three older overlays keep their 1480-wide frame |
+| `farm/lots/farmland_{river,ford,hillside,longacre}` | Farmland overlays | Position and size in the layout file |
+| `farm/fences/fence_{river,ford,hillside,longacre}_{1-5}_{b,f}` (40) | Fence halves | Position and size in the layout file |
+
+**Layout data:** `design/layout/farm-layout-east.json` (world width 2280, east map, footbridge hit box, the four lots with their plots, farmland, price and sign points, and their fields with fence placement). It adds to `farm-layout.json`; Phase 23 merges it into the game's content copy. Plot ids start `M` (River meadow), `F` (Ford field), `H` (Hillside), `L` (Long acre). Sizes are 3 × 4, 4 × 4, 4 × 4 and 4 × 5 (columns × rows).
+
+No kitchen header picture was drawn (it was optional).

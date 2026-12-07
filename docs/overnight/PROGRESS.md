@@ -281,5 +281,33 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 22.9 | Owner change: the name reads SimBlossom in the app (label, finale, backup, crash reports, save errors, version line), the README title and the design canvas | done | see git log | 2130 | save-error test changed first (red, then green); APK label SimBlossom (aapt2); settings.version "SimBlossom 0.1.0" on the emulator (P22-rename-settings); P14-crashes 24/24 with the new share file name; DECISIONS 186 |
 | 22.10 | Owner report: Visual Studio would not start Simblossom.App ("needs to be deployed"); the solution now marks the app for Deploy in every configuration | done | see git log | 2130 | Simblossom.sln gains Deploy.0 for Simblossom.App (Debug/Release x Any CPU/x64/x86); build green, tests green; DECISIONS 187 |
 
+## Phase 23 - 0.2.0, the kitchen update (owner, 7 Dec)
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 23.0 | Test window beside the emulator | todo |  |  |  |
+| 23.1 | Save schema 2: `SaveData.CurrentSchemaVersion = 2`, `SaveMigration_1_to_2`, registered where the app builds `SaveRepository`. Later steps extend it. | todo |  |  |  |
+| 23.2 | Either/or ingredients in the recipe system; one Pickles recipe. | todo |  |  |  |
+| 23.3 | Kitchen state and rules (B24): levels, learned dishes, where ingredients come from, batches, quality, satchel-first output; Farmhouse Lv4 gives Lv2. | todo |  |  |  |
+| 23.4 | Content: the 23 dishes, `kitchen.json`, bread moved to the kitchen, Smoked fish at Lv4, Farmhouse Lv4 text, Mill Lv4 "Mill & millstones" with instant flour. | todo |  |  |  |
+| 23.5 | Kitchen Lv3–5 construction on the Farmhouse page. | todo |  |  |  |
+| 23.6 | Kitchen screen and the cottage card's Cook button. | todo |  |  |  |
+| 23.7 | The `requests` random stream. | todo |  |  |  |
+| 23.8 | The starter chain (B25) and the Journal Requests tab. | todo |  |  |  |
+| 23.9 | Weekly requests (B25). | todo |  |  |  |
+| 23.10 | The Old Inn (building id `inn`, `inn.json`), its restoration and the village map. | todo |  |  |  |
+| 23.11 | The Chef (C1). | todo |  |  |  |
+| 23.12 | The Inn board and the Tasting menu (B26). | todo |  |  |  |
+| 23.13 | Stars, the Cookbook and the new story predicates (C11). | todo |  |  |  |
+| 23.14 | Farm map extension: 2280 × 700, camera, tiles, overview, nav grid. | todo |  |  |  |
+| 23.15 | River, footbridge and its note (B27). | todo |  |  |  |
+| 23.16 | The four parcels (B27). | todo |  |  |  |
+| 23.17 | Sprinklers (B28). | todo |  |  |  |
+| 23.18 | The full migration and its tests (B29). | todo |  |  |  |
+| 23.19 | Morning summary rows, tip cards, Field guide pages, the three cooking steps of the walkthrough, and the new sounds. | todo |  |  |  |
+| 23.20 | Off-season produce on the store's Buy tab (B9). | todo |  |  |  |
+| 23.21 | Tuning, data: move every number written in C# into content; the tuning layer (limits, dials, phone-wide storage) over the loaded content, including season length (B30). | todo |  |  |  |
+| 23.22 | Tuning, screens: the Tuning tab and "Every number" (B30). | todo |  |  |  |
+| 23.23 | `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`. | todo |  |  |  |
+
 ## Unfinished
 _None yet._

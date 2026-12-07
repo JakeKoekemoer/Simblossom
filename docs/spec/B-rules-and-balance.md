@@ -13,14 +13,15 @@ Integers only for money ("coins"). Percentages are applied with `Math.Round(x, M
 | Satchel | 12 Lettuce seeds, 6 Turnip seeds (gift from the shopkeeper, given in the Prologue) |
 | Tools | Watering can Lv1, Hoe Lv1, Harvest basket Lv1 |
 | Farmhouse | Lv1 Tumbledown shack |
+| Kitchen | Lv1 Hearth, part of the cottage; opens after Prologue step p1 (B24) |
 | Storage (tool shed) | Lv1 Leaky shed (60 spaces) |
 | Greenhouse | Lv1 Polytunnel (3 beds) — locked until Chapter 1 task "Patch the polytunnel" completes (costs nothing, it is a story beat) |
 | Chicken coop | Lv1 Hutch, 0 hens. First hen arrives in Chapter 2 (gift from the School cook). |
 | Market stall | Lv1 Trestle table (4 spaces) |
 | Home field | 16 plots, all overgrown (weeds), fence Lv1 Wild hedgerow |
-| Other fields | Not present. Home lots "north" and "road" are empty build lots. Parcels "east" (600), "west" (900), "south" (1500) are for sale **(DES)**. |
+| Other fields | Not present. Home lots "north" and "road" are empty build lots. Parcels "east" (600), "west" (900), "south" (1500) are for sale **(DES)**. Four more parcels lie across the river behind a broken footbridge (B27). |
 | Debris | 8 debris spots (B11) start filled |
-| Village | Store Lv1 Struggling, Café Lv1 Closed up, Workshop Lv1 Disused, Mill Lv1 Derelict (locked to Ch3), Co-op depot Lv1 Abandoned (locked to Ch4), Bus stop Lv1 Sign post |
+| Village | Store Lv1 Struggling, Café Lv1 Closed up, Workshop Lv1 Disused, Mill Lv1 Derelict (locked to Ch3), Co-op depot Lv1 Abandoned (locked to Ch4), Bus stop Lv1 Sign post, Old Inn Lv1 Boarded-up inn |
 | Pace | Chosen on New farm (Relaxed default) **(DES)** |
 | Stamina | 100 / 100 |
 
@@ -39,10 +40,10 @@ Integers only for money ("coins"). Percentages are applied with `Math.Round(x, M
 4. **Animals and trees**: eggs, honey, apples (B13).
 5. **Jobs**: workshop jobs finish; compost bays turn scraps to compost; construction counters go down by 1 and buildings finish at 0 (B17).
 6. **Passive sales**: farm stand, egg stand, store produce annex (B9).
-7. **Story and orders**: evaluate objective triggers; deliver new order slips into the order box; queue morning notes (Appendix C).
+7. **Story and orders**: evaluate objective triggers; deliver new order slips into the order box; queue morning notes (Appendix C); pin the next kitchen request (B25) and, on the night before a Monday, pin the weekly requests and refresh the Inn board (B25, B26; `requests` stream).
 8. **Date** moves forward; on day 1 of a season, run the season change (B5.4) and the "harvest supper" (Farmhouse Lv9).
 9. **Weather** of the new day is taken from the forecast; if it is Rain, every outdoor plot's water becomes 100.
-10. **Morning jobs**: farmhand waters the Home field (Farmhouse Lv7); debris respawns on Mondays (B11); kitchen garden compost on Mondays (Farmhouse Lv5).
+10. **Morning jobs**: farmhand waters the Home field (Farmhouse Lv7); debris respawns on Mondays (B11); kitchen garden compost on Mondays (Farmhouse Lv5); sprinklers water the plots they cover (B28).
 11. **Stamina** set to max.
 12. **Save** (atomic, SPEC §3.8). Build the Morning summary from the events raised in steps 1–11.
 
@@ -119,7 +120,7 @@ Price = plots in that field × cost per plot (DES). Bonuses stack upward (Lv5 ha
 
 **Nibbling** (Classic pace only, fence Lv1 only): each night each ready-or-growing crop has a 4% chance (`events` stream) to be nibbled: yield −1 at harvest (minimum 1). Shown on the plot card as "Nibbled by rabbits". Max once per crop.
 
-Fields (DES): Home 16 plots; North 9; Road 9; East 12; Pond corner ("west") 9; South 12. A field exists once Farm land is built on its lot (home field exists from the start).
+Fields (DES): Home 16 plots; North 9; Road 9; East 12; Pond corner ("west") 9; South 12; River meadow 12; Ford field 16; Hillside 16; Long acre 20 (131 plots in all). A field exists once Farm land is built on its lot (home field exists from the start).
 
 ## B7. Quality (Standard, Fresh, Exceptional)
 
@@ -150,6 +151,7 @@ Inventory stacks are per (item, quality).
 - **Sell** tab (Mon–Fri only; on weekends it says "The store buys produce and fish on weekdays. At the weekend, sell them at the market stall." and the Open the stall button becomes the main action): each row "Sell all · +N" sells that stack at `wholesale × qualityMultiplier` per item. No daily limit (OWN D17).
 - **Buy** tab (every day): seeds by season and store level; goods: Compost 15 (DES), Fence panel 20 (DES, decoration), Timber 6, Stone 8, Paint 25; from Store Lv2 also Iron 30 and Wicker 10 (Workshop Lv3: Timber 4).
 - Store Lv1 seed range: lettuce, turnip, potato, carrot (whatever is in season). Lv2+: all crops in season. Blueberry is sold as "Blueberry bush" (DES). The counter explains an empty or short seed shelf in one line naming the store level that sells more (P22.2); the store holds no stock, so nothing ever sells out.
+- **Off-season produce (0.2.0):** the Buy tab also sells **picked produce** of crops that are out of season, from the store's usual range (Lv1: lettuce, turnip, potato, carrot; Lv2+: all ten). Always **Standard** quality, at **2 × the crop's wholesale price**. It never runs out.
 - Store Lv3 "Produce annex": wholesale prices +10% at the counter.
 - Basket rules (DES): tap item adds 1, "−" removes 1, "Buy for N" pays; greyed with reason when empty or too costly.
 
@@ -167,7 +169,7 @@ Inputs: stall spaces (Lv1 4, Lv2 6, Lv3 8, Lv4 8, Lv5 10), each space holds one 
    - stallLinger: Lv2+ +3
    - regular: +1 per heart of the Market regular
    - farmhouseGuests: +4 on Saturday at Farmhouse Lv8+
-   - café: +4 when the café is open (Lv2+)
+   - café: +4 when the café is open (Lv2+); +6 instead once the Old Inn is Lv3+ (B26)
    - weather: Rain × 0.6 (no reduction at Market stall Lv4+, DES "rain no longer thins the crowd"); Sunny × 1.1
    - variety: ×1.10 when 4+ different items are on the stall
 3. Each visitor makes up to 2 purchase attempts. For each attempt pick a stack weighted by `appeal = 1.0 (+0.5 if in the preferred category) × priceFactor` where priceFactor Low 1.3, Fair 1.0, High 0.7. Buy if a `market` roll < `0.55 × priceFactor`. Exceptional items of the same crop sell before Fresh, Fresh before Standard (DES "Exceptional quality sold first").
@@ -175,7 +177,7 @@ Inputs: stall spaces (Lv1 4, Lv2 6, Lv3 8, Lv4 8, Lv5 10), each space holds one 
 5. **Market scene (OWN Q4):** after "Open the stall" the simulation result is computed first (steps 1–4), then played back as a ~30 s animated scene on the market-square backdrop (`scenes/market_square`): visitors (simple doll figures built from the farmer layers with random looks) walk in, stop at the stall, and each purchase shows a small item icon and a coin pop with the price; stall stacks count down. A **Skip** button (top right) jumps straight to the results. Reduced effects: a 5 s fade summary instead. The scene only plays back the computed result — it never changes it.
 6. Results screen (DES): per row "sold N of M · +coins", total takings, best seller, one line of feedback, unsold count "went back to the shed". Unsold → storage (overflow to satchel if storage full; never lost).
 
-Categories: Vegetables = lettuce, potato, turnip, carrot, tomato, pumpkin, corn. Fruit = strawberry, blueberry, apple. Flowers = sunflower, flower bundle. Preserves = jam, pickles, honey, bread. Eggs count as Vegetables for preference purposes.
+Categories: Vegetables = lettuce, potato, turnip, carrot, tomato, pumpkin, corn. Fruit = strawberry, blueberry, apple. Flowers = sunflower, neighbour's cut flowers. Preserves = every kitchen dish (B24, the flower bundle included) and honey. Eggs count as Vegetables for preference purposes.
 
 ## B11. Materials and debris
 
@@ -225,7 +227,7 @@ The bench also exists on the village map (market square bench) for the same purp
 - Harvest when the satchel is full: items go to storage automatically ("Satchel full · 3 sent to the shed"). If both are full: harvest is refused with a message and the crop stays ready (never lost).
 - Moving stacks (DES): tap a stack moves the whole stack to the other side; "Store all produce".
 
-## B16. Workshop, kitchen and mill recipes
+## B16. Workshop and mill recipes (kitchen: B24)
 
 | Where | Recipe | Needs | Time | Effect |
 |---|---|---|---|---|
@@ -239,13 +241,13 @@ The bench also exists on the village map (market square bench) for the same purp
 | Workshop Lv2+ | Compost bay | Timber 10, Stone 4 | now | Placed by the tool shed (fixed spot); turns 5 scraps → 1 compost over 2 nights |
 | Workshop Lv4+ | Planter box | Timber 3, Sunflower 1 (DES) | now | Decoration by the cottage door; market visitors +1 |
 | Workshop Lv4+ | Garden bench | Timber 6, Iron 1 (DES) | now | Second rest bench (by the fields) |
-| Kitchen (Farmhouse Lv4+) | Strawberry jam / Blueberry jam | 3 strawberries / 3 blueberries | now | Jam: wholesale 90, market 110 |
-| Kitchen | Pickles | 4 carrots or 4 turnips | now | 55 / 66 |
-| Kitchen | Flower bundle | 3 sunflowers | now | 130 / 160 |
-| Mill Lv2+ (Ch3) | Flour | 3 corn | 1 night | 40 / 48 |
-| Mill Lv4+ | Bread | 2 flour, 1 egg | 1 night | 110 / 130; the café orders 2 bread a week at Café Lv3+ |
+| Workshop Lv4+ | Sprinkler | Iron 4, Stone 2, Coins 250 | now | Waters the plots around it, 3 × 3 (B28) |
+| Workshop Lv5 | Quality sprinkler | Iron 8, Stone 4, Coins 500 | now | Waters the plots around it, 5 × 5 (B28) |
+| Mill Lv2+ (Ch3) | Flour | 3 corn | 1 night; **at once from Mill Lv4** | 40 / 48 |
 
-A recipe's ingredient quality does not matter; products are Standard unless all ingredients are Exceptional (then Exceptional). The craft screen lists exactly what is missing (DES).
+Bread is a kitchen dish from 0.2.0 (B24).
+
+At the workshop and mill a recipe's ingredient quality does not matter; products are Standard unless all ingredients are Exceptional (then Exceptional). Kitchen quality is in B24. The craft screen lists exactly what is missing (DES).
 
 ## B17. Buildings, levels, costs and effects
 
@@ -257,7 +259,7 @@ Construction: farm buildings and village projects take **2 nights** (DES "ready 
 | 1 | Tumbledown shack | — | Where it all starts. Max stamina 100. |
 | 2 | Mended shack | 250 coins, Timber 10 | Max stamina 110. |
 | 3 | Repaired cottage | 600, Timber 20, Stone 10 | Max stamina 120. |
-| 4 | Family home | 1,200, Timber 30, Stone 20, Paint 4 | Max stamina 130. Kitchen: jam, pickles, flower bundles. |
+| 4 | Family home | 1,200, Timber 30, Stone 20, Paint 4 | Max stamina 130. Pantry: cook from storage, in batches. |
 | 5 | Farmstead | 2,000, Timber 40, Stone 30, Paint 6 | Max stamina 140. Kitchen garden: 1 compost every Monday. |
 | 6 | Orchard cottage | 3,200, Timber 50, Stone 40, Paint 8 | Max stamina 150. Three apple trees by the cottage. |
 | 7 | Stone manor | 5,000, Timber 60, Stone 60, Paint 10, Iron 10 | Max stamina 160. A farmhand lodges and waters the Home field every morning. |
@@ -283,7 +285,7 @@ Lv2 Coop and run 2 hens: 300, Timber 12 · Lv3 Big run 4 hens: 900, Timber 25, W
 | General store | Restocked — full seed range, iron and wicker for sale: 400, Timber 15 | Produce annex — wholesale +10%: 1,200, Timber 30, Paint 4 | Two-storey store — one extra order slip each week: 2,500, Timber 50, Stone 30, Paint 8 | Heart of the village — +1 extra heart progress when you chat at the store: 4,500, Timber 70, Stone 50, Paint 12 |
 | Café | **Restoration** (DES): Timber 40, Stone 20, Paint 6, Coins 600 — reopens, weekly greens order | Garden terrace — café orders +50% items and pay: 1,500, Timber 30, Paint 6 | Tea room — weekly sunflower order: 3,000, Timber 50, Stone 20, Paint 8 | Conservatory café — weekly jam order at 1.5× wholesale: 5,000, Timber 60, Iron 15, Paint 10 |
 | Workshop | Working workshop — tools & farm items: 300, Timber 10 | Timber yard — timber costs 4: 900, Timber 25, Stone 10 | Joinery — decorations: 1,800, Timber 40, Iron 6 | Builder's yard — construction 1 night: 3,500, Timber 60, Stone 30, Iron 12 |
-| Mill (Ch3 unlock) | Restored mill — flour: 1,500, Timber 40, Stone 30, Iron 6 | Mill & granary — flour jobs ×2 per night: 2,500, Timber 40, Stone 40 | Mill & bakery — bread: 4,000, Timber 50, Stone 40, Iron 10 | Mill estate — flour wagon: deliveries need no cart trip: 6,000, Timber 70, Stone 60, Iron 15 |
+| Mill (Ch3 unlock) | Restored mill — flour: 1,500, Timber 40, Stone 30, Iron 6 | Mill & granary — flour jobs ×2 per night: 2,500, Timber 40, Stone 40 | Mill & millstones — flour is ground at once: 4,000, Timber 50, Stone 40, Iron 10 | Mill estate — flour wagon: deliveries need no cart trip: 6,000, Timber 70, Stone 60, Iron 15 |
 | Co-op depot (Ch4 unlock) | Delivery area — combined orders, Ch4 story: 1,200, Timber 40, Stone 20 | Cooperative hub — delivery rewards +20%: 2,500, Timber 50, Iron 10 | Co-op sign — +1 heart with every resident: 3,500, Paint 12, Timber 30 | Co-op hall — post-game meeting hall: 6,000, Timber 80, Stone 60, Paint 12 |
 | Bus stop | Shelter — Saturday visitors: 300, Timber 10 | Green-roof stop — more visitors, supplier notice board: 900, Timber 20, Paint 4 | Bike shelter — Sunday visitors: 1,800, Timber 30, Iron 6 | Village halt — more visitors both days: 3,500, Timber 50, Stone 30, Paint 8 |
 
@@ -293,7 +295,9 @@ Upgrades are never required to finish the story except where Appendix C names on
 Farm land 100 (adds the lot's plots as a new field, fence Lv1) · Polytunnel 400 (3 indoor beds) · Chicken hutch 250 (+1 hen) · Storage shed 200 (+60 storage) · Farm stand 300 · Orchard 350 · Beehives 220. "Clear lot" refunds 50% (DES) and returns any contents to storage. One building per lot.
 
 ### Land (DES)
-East meadow 600 · Pond corner 900 · South paddock 1,500. Available from Chapter 2 onward (before that the sign says "Not for sale yet").
+East meadow 600 · Pond corner 900 · South paddock 1,500. Available from Chapter 2 onward (before that the sign says "Not for sale yet"). Across the river: River meadow 2,500 · Ford field 3,500 · Hillside 5,000 · Long acre 7,500 (B27).
+
+The Old Inn is a village project of its own (B26). The footbridge is a farm project (B27). Kitchen Lv3 to Lv5 are bought on the Farmhouse page (B24).
 
 ## B18. Supplier goods (Chapter 3+)
 From Chapter 3 the Neighbouring grower offers goods at the **supplier board** (bus stop Lv3 notice board, or the market square card before that): buy at wholesale, sell at market base. Goods: Neighbour's honey (24 → 36), Neighbour's eggs ×6 (45 → 60), Neighbour's cut flowers (Flowers category, 20 → 30). Up to 6 of each per week. With Market stall Lv5, neighbours bring 2 stacks of their own produce to the market and you earn 10% commission on what sells.
@@ -306,16 +310,16 @@ From Chapter 3 the Neighbouring grower offers goods at the **supplier board** (b
 - Story slips are fixed (Appendix C). Recurring slips (from Chapter 2): one per week per open buyer (Café when open; School kitchen; Care centre from Chapter 2; Shop from Chapter 3), rolled from the buyer's likes (Appendix C §C1), size 4–10 items, plus one more at Store Lv4. Unfilled slips simply wait; at most 6 waiting (older recurring ones stay, new recurring ones skip that week).
 
 ## B20. Friendship (hearts 0–5, DES)
-Points 0–500, hearts = points / 100. Gains: chat once per resident per day +20 (DES: chat then button becomes "Chatted"); a liked item given as a gift (once per week per resident) +40, other gifts +15; delivery +30; birthday doubles a gift. Never decreases. Hearts unlock nothing required, only extra lines and a thank-you gift at 3 and 5 hearts (Appendix C §C1).
+Points 0–500, hearts = points / 100. Gains: chat once per resident per day +20 (DES: chat then button becomes "Chatted"); a liked item given as a gift (once per week per resident) +40, other gifts +15; delivery +30; birthday doubles a gift. Never decreases. A finished kitchen request or Inn board request gives +40 and does not use up the weekly gift. For the Chef, anything Exceptional counts as a liked gift. Hearts unlock nothing required, only extra lines and a thank-you gift at 3 and 5 hearts (Appendix C §C1).
 
 ## B21. Randomness
-One save-level seed (from `Guid` at new farm). Named streams derived with SplitMix64 (`weather`, `yield`, `market`, `events`, `orders`, `fishing`). Implement our own PCG32 (≈30 lines) — never `System.Random` or `Random.Shared` in Domain/Engine — so results are identical across .NET versions. Each stream stores its state in the save.
+One save-level seed (from `Guid` at new farm). Named streams derived with SplitMix64 (`weather`, `yield`, `market`, `events`, `orders`, `fishing`, `bench`, `requests`). Implement our own PCG32 (≈30 lines) — never `System.Random` or `Random.Shared` in Domain/Engine — so results are identical across .NET versions. Each stream stores its state in the save.
 
 ## B22. Farm charm (SB-17 to SB-23; numbers in `content/charm.json`, `farm-clutter.json`, `decorations.json`, `farm-decor.json`)
 One whole-number **charm** for the farm, worked out from its state every time it is needed (never a stored total): Clutter (each starting clutter spot while it stands, per kind: rubbish pile -6, broken crate -5, old tyre -8, rusty bathtub -10, fallen branch -4, bramble thicket -3; each filled debris spot -2) + Overgrown plots (-1 each) + Buildings (+3 per level above 1 for the farmhouse, shed, greenhouse and coop; lot buildings Orchard +8, Beehives +4, Farm stand +3, Polytunnel +2, Storage shed +1, Chicken hutch +2) + Fences (+1 per level above 1 per field) + Decorations (placed ones) + Flowers (+1 per sunflower plot at stage 3 or more, cap +10; spring orchard blossom +2) + Special (the Framed fish print +10).
 **A new farm reads -100** (12 clutter spots -68, 8 debris spots -16, 16 overgrown plots -16; owner decision 14 Nov: debris counts). Clutter, decor spots and parcel clutter count only on parcels the player owns.
 **Labels** (words, never colour alone): -60 or below Neglected, -59 to -20 Untidy, -19 to 19 Plain, 20 to 59 Tidy, 60 to 99 Lovely, 100 or more Charming. **Multiplier** = 1 + clamp(charm, -100, 100) / 500, 0.80 to 1.20, kept in whole thousandths and shown as a signed whole percent rounded away from zero.
-**Clutter.** 12 spots on open meadow (3 rubbish, 2 crates, 2 tyres, 1 bathtub, 2 branches, 2 brambles), each blocks walking until cleared. Clearing: 3 stamina (Relaxed 2); rubbish gives nothing, a crate 2 timber, a tyre 4 coins, the bathtub 3 iron, a branch 1 to 2 timber, a bramble 1 wicker. Clutter never grows back. Each parcel (east, west, south) arrives with 3 or 4 spots once bought; a parcel cannot be built on until they are cleared.
+**Clutter.** 12 spots on open meadow (3 rubbish, 2 crates, 2 tyres, 1 bathtub, 2 branches, 2 brambles), each blocks walking until cleared. Clearing: 3 stamina (Relaxed 2); rubbish gives nothing, a crate 2 timber, a tyre 4 coins, the bathtub 3 iron, a branch 1 to 2 timber, a bramble 1 wicker. Clutter never grows back. Each parcel (east, west, south, and the four across the river) arrives with 3 or 4 spots once bought; a parcel cannot be built on until they are cleared.
 **Decorations.** 14 decor spots, 2 more per bought parcel, and the cottage wall. One per spot; a stored decoration takes 1 storage space, a placed one none. Charm: planter box +6, garden bench +8, rail fence +1 each (4 per recipe), flower bed +6, bird bath +8, lantern post +5, bunting +4, stepping stones +5, wind chime +5, scarecrow +6, Framed fish print +10 (reward only). Recipes at the Workshop; bunting (90) and stepping stones (128) also at the store from level 2.
 **Prices.** Every sale of produce (store counter, market stall, farm stand, egg stand) is multiplied by the charm multiplier and rounded once per stack line (7 lettuce at 11 x 0.92 = 70.84, so 71); a market sale is rounded per customer. Order slips, lease, purchases, friendship and gifts are untouched.
 
@@ -341,10 +345,172 @@ Each species also has a base colour (HSL), a colour jitter (hue plus or minus de
 
 **The cast and the reel (SB-10; `minigame` in `fish.json`).** No stamina, no coins, and the game date never moves while fishing (it joins the free list of B12). Idle, Casting (600 ms), Waiting, Bite, Reeling, then the fish is caught or slips away. **Wait** = a random 2 000 to 7 000 ms from the `fishing` stream, minus the rod's bite-wait reduction (Lv2 1 s, Lv3 2 s), minus 1 s on a rainy day, never below 1 500 ms. **Bite window**: Classic 1 200 ms, Relaxed 2 500 ms, plus the rod's bonus (+300 ms from Lv2). Missing it: "It got away. Cast again." The fish (species, length, colour, pattern) is **rolled at the bite**, in this order from the `fishing` stream: species by the tier weights, length, hue, saturation, lightness, pattern, and a seed for the reel; the reel never changes it. **Reel**: a bar 0 to 1 000; the catch zone is 260 tall and rises at 900 per second while the button is held and falls at 700 when released, eased over 250 ms, never leaving the bar. The fish marker drifts to a random place at its tier's speed (Common 220, Uncommon 300, Rare 400, Very rare 520, Legendary 700 per second), holds there for its tier's time, then chooses another. Progress starts at 25% and fills 35% per second while the marker is in the zone, drains 20% per second outside it in Classic and not at all in Relaxed; 100% lands the fish. Classic: progress at 0 for 2 s lets it slip ("It slipped away."). Relaxed never loses a fish. Reduced effects: zone 1.5 times taller, marker 30% slower. A tap on the world or the back button reels a line in quietly until a fish is on; then the reel comes first.
 
-**Fish as items, selling and the Fish crowd (SB-11).** Each landed fish is its own item: species, length (whole cm), colour (hue, saturation, lightness, whole numbers) and a pattern seed (0 to 255, picks plain, spots or stripes). It takes **one space** in the satchel or the shed (fish never stack) or one space on the market stall. A landed fish waits to be Kept or Released; **Keep** with a full satchel lets it swim off ("Your satchel is full. The fish swims off."), nothing else lost. "Store all produce" takes the fish too. **Price** = base price x length factor x charm, rounded once at the end; the length factor is 0.8 at the species' shortest length rising evenly to 1.4 at its longest (a 26 cm perch, 15 to 35 cm, is 1.13: market 19 x 1.13 = 21.47, so 21). The store pays the **store price** (weekdays, from the satchel); the stall's visitors pay **market base** x length factor x the price setting x charm. **Market crowd** gains a fifth category, **Fish**; the crowd's preference is rolled with weights Vegetables 30, Fruit 25, Flowers 15, Preserves 15, Fish 15 (`preferenceWeights` in market.json). A fish is one stall space and one market entry; within a species the larger fish sells first. Unsold fish go back to the shed (or the satchel). **Smoked fish** (kitchen, Farmhouse Lv4): 2 fish of any Common, Uncommon or Rare species make 1 Smoked fish (Preserves, store 60, market 72); the two cheapest eligible fish are used so the dear ones are kept; Very rare and Legendary are "Too fine to smoke". Saves gain an optional `inventory.fish` array (species, lengthCm, h, s, l, patternSeed, place Satchel/Storage/Stall); the schema stays v1.
+**Fish as items, selling and the Fish crowd (SB-11).** Each landed fish is its own item: species, length (whole cm), colour (hue, saturation, lightness, whole numbers) and a pattern seed (0 to 255, picks plain, spots or stripes). It takes **one space** in the satchel or the shed (fish never stack) or one space on the market stall. A landed fish waits to be Kept or Released; **Keep** with a full satchel lets it swim off ("Your satchel is full. The fish swims off."), nothing else lost. "Store all produce" takes the fish too. **Price** = base price x length factor x charm, rounded once at the end; the length factor is 0.8 at the species' shortest length rising evenly to 1.4 at its longest (a 26 cm perch, 15 to 35 cm, is 1.13: market 19 x 1.13 = 21.47, so 21). The store pays the **store price** (weekdays, from the satchel); the stall's visitors pay **market base** x length factor x the price setting x charm. **Market crowd** gains a fifth category, **Fish**; the crowd's preference is rolled with weights Vegetables 30, Fruit 25, Flowers 15, Preserves 15, Fish 15 (`preferenceWeights` in market.json). A fish is one stall space and one market entry; within a species the larger fish sells first. Unsold fish go back to the shed (or the satchel). **Smoked fish** (Kitchen Lv4, B24): 2 fish of any Common, Uncommon or Rare species make 1 Smoked fish (Preserves, store 60, market 72); the two cheapest eligible fish are used so the dear ones are kept; Very rare and Legendary are "Too fine to smoke". Saves gain an optional `inventory.fish` array (species, lengthCm, h, s, l, patternSeed, place Satchel/Storage/Stall); the schema stays v1.
 
 **Catch card, the Legendary and the Pond almanac (SB-13).** A landed fish opens the **Catch card**: the fish at twice the size, its name and tier, its length in words ("31 cm — a good size", "a tiddler", "the biggest yet!" when it is the longest kept of its species and not the first; "a tiddler" below 20 percent of the species' range, "a good size" from 60 percent), and its price in words ("About 19 coins at the store"). **Keep** (green) puts it in the satchel; **Release** gives nothing but the species still counts as seen; the close button keeps it. Rare: a sparkle ring. Very rare: a gold frame (Butter). Legendary: both, a 3 s golden shimmer over the farm (Reduced effects: one plain fade) and the line "A Golden Blossom Carp. The shopkeeper will not believe you." **Legendary odds**: 2 per mille, doubled by the Fine rod, plus 1 per mille for every 50 landings from the 400th without one (the pity counter, saved, reset when one is landed); only **one Legendary per season**: once landed, none bites until the season changes and the almanac says "seen, not biting". The next morning the Morning summary says "Word of your golden carp has reached the village", every resident met gains 40 friendship points and the shopkeeper has a one-off scene. The **Pond almanac** (Journal, Pond tab) has fourteen slots: a caught species shows its best catch tinted, its name, best length, times caught and its note; an uncaught one shows an ink silhouette and "?" with when it bites ("Autumn and Winter · Likes grey skies"). Keeping all fourteen brings the Framed fish print (+10 charm) in the next Morning summary ("The shopkeeper framed a print of your catches"), once. Almanac state is saved (optional \`fishing\` section). Numbers and words are in \`fish.json\` ("legendary", "words").
 
 **Rod upgrades (SB-14; recipes in `recipes.json`, rod numbers in `fish.json` "rods").** Two workshop recipes on the Tools tab (Workshop Lv2 or more, ready after 1 night, like the can and the hoe): **Mended rod** (Lv2): Timber 4, Iron 1, 200 coins. **Fine rod** (Lv3): Timber 6, Iron 3, Wicker 2, 500 coins; the Lv2 must be made first, and nothing can be made before the battered rod is found. Mended: bite window +0.3 s, bite wait 1 s shorter, Rare tier weight 100 to 130 per mille (taken from Common). Fine: the same, wait 2 s shorter, Rare 130, Very rare 18 to 30, Legendary odds x2 (2 to 4 per mille). The Pond card names the rod in words.
 
 **Fishing sounds (SB-15; `Simblossom.Audio/Sounds.cs`).** Eight cues in the music's key: cast (a filtered noise sweep), bobber plop, bite (two short high plucks), reel tick (a ratchet tick every tenth of a second while the button is held on a fish), slip (the soft low error tone), and the catch chime by tier: a rising three-note arpeggio, a fourth note for Rare and better, and for the Legendary a six-note bell fanfare that dips the music to 40 percent for 3 seconds and gives it back (the birdsong ambience is never dipped). Sound effects off means silence; Music off leaves the effects.
+
+## B24. The kitchen (0.2.0; numbers in `content/kitchen.json`, `recipes.json`, `items.json`)
+**Access.** Completing Prologue step p1 adds a **Cook** button to the cottage card. The farmer walks to the doorstep and the Kitchen screen opens on two tabs, **Recipes** and **Requests**.
+
+**Cooking** is instant, uses no stamina and never moves the date. A cooked dish goes to the **satchel first**, then the shed. A locked recipe shows as a silhouette with its unlock hint ("A neighbour might teach you this").
+
+**Quality.** All ingredients Exceptional → Exceptional. Otherwise all ingredients Fresh or better → **Fresh**. Otherwise Standard. At Kitchen Lv5, all ingredients Fresh or better → **Exceptional**.
+
+**Selling.** Dishes are items (1 space each), sold at the store counter on weekdays and at the market, and count as Preserves (B10). Market price is `round(wholesale × 1.2)` unless a price is given in the table.
+
+### Kitchen levels
+| Lv | Name | How you get it | Effect |
+|---|---|---|---|
+| 1 | Hearth | Free, after p1 | Cook from the satchel, one dish per tap |
+| 2 | Pantry | Free with Farmhouse Lv4 | Cook from storage too; batches ×1 / ×5 / ×all |
+| 3 | Oven | 1,200 coins, Stone 20, Iron 4 | Oven recipes. Includes Pantry |
+| 4 | Smokehouse | 2,500, Timber 30, Stone 20, Iron 8 | Smoked recipes |
+| 5 | Chef's range | 4,500, Stone 30, Iron 15, Paint 6 | Feast recipes; the Lv5 quality rule |
+
+**Lv3 can be bought at any time**, with or without Farmhouse Lv4. Lv4 needs Lv3 and Lv5 needs Lv4. Lv3 to Lv5 are bought from a **Kitchen** row on the Farmhouse page of Buildings & upgrades and follow the B17 construction rules (2 nights; 1 with Workshop Lv5).
+
+### Dishes (23)
+| # | Dish | Kitchen | Needs | Wholesale / market | Learned by |
+|---|---|---|---|---|---|
+| 1 | Lettuce salad | 1 | 2 lettuce | 32 | Day one |
+| 2 | Turnip mash | 1 | 2 turnip | 28 | Day one |
+| 3 | Pickles | 1 | 4 carrots **or** 4 turnips | 55 / 66 | K1 |
+| 4 | Hearty soup | 1 | 2 potato, 1 carrot, 1 turnip | 60 | K2 |
+| 5 | Strawberry jam | 1 | 3 strawberries | 90 / 110 | K3 |
+| 6 | Blueberry jam | 1 | 3 blueberries | 90 / 110 | K3 |
+| 7 | Garden salad | 1 | 2 lettuce, 1 carrot, 1 tomato | 70 | K4 |
+| 8 | Flower bundle | 1 | 3 sunflowers | 130 / 160 | K5 |
+| 9 | Corn chowder | 1 | 2 corn, 1 potato, 1 egg | 85 | K6 |
+| 10 | Pumpkin soup | 1 | 1 pumpkin, 1 potato | 90 | K7 |
+| 11 | Mushroom fry | 1 | 3 wild mushrooms, 1 egg | 58 | The first time wild mushrooms are gathered |
+| 12 | Baked apples | 1 | 3 apples, 1 honey | 95 | Inn board |
+| 13 | Strawberry tart | 3 | 3 strawberries, 1 flour, 1 egg | 180 | Kitchen Lv3 |
+| 14 | Honey cake | 3 | 2 flour, 2 eggs, 1 honey | 190 | Kitchen Lv3 |
+| 15 | Apple pie | 3 | 4 apples, 1 flour, 1 egg | 145 | Inn board |
+| 16 | Pumpkin pie | 3 | 1 pumpkin, 1 flour, 2 eggs | 160 | Inn board |
+| 17 | Cornbread | 3 | 2 corn, 1 flour, 1 egg | 130 | Chef 3♥ |
+| 18 | Bread | 3 | 2 flour, 1 egg | 110 / 130 | Kitchen Lv3 |
+| 19 | Smoked mushrooms | 4 | 4 wild mushrooms | 62 | Kitchen Lv4 |
+| 20 | Smoked fish | 4 | 2 fish (not Very rare or Legendary; B23) | 60 / 72 | Kitchen Lv4 |
+| 21 | Tomato relish | 4 | 4 tomatoes, 1 honey | 135 | Inn board |
+| 22 | Harvest pie | 5 | 1 pumpkin, 2 potatoes, 2 carrots, 1 flour | 200 | Kitchen Lv5 |
+| 23 | Valley feast | 5 | 1 hearty soup, 1 garden salad, 1 strawberry tart | 460 | Kitchen Lv5 |
+
+**Pickles** is one recipe with an either/or ingredient and no mixing; the screen offers **With carrots** and **With turnips**. The old note "the café orders 2 bread a week at Café Lv3+" was never built and is unchanged by this update.
+
+## B25. Kitchen requests (numbers in `content/kitchen-requests.json`)
+Residents pin requests on the kitchen's **Requests** pinboard; they also show in the Journal's **Requests** tab with a Go link. A request reads **Cook it** (it lists what is missing) or **Send it over** (the dishes are in the satchel or shed). Sending is instant, with no cart trip. Requests are optional, never expire and never gate a chapter.
+
+**Reward:** `round(Σ dish wholesale × quantity × 1.6)` coins and +40 friendship with the resident. A chain request also teaches its recipe.
+
+### The starter chain
+One at a time; the next pins the morning after the last one is sent. K1 pins the morning after the Prologue ends. A request pins only when every crop its dish uses has been harvested before or has seeds the store sells this season (indoor beds grow any crop, B5.2); otherwise it waits. Lines are in Appendix C §C13.
+
+| Id | From | Asks for | Unlocks |
+|---|---|---|---|
+| K1 | Shopkeeper | 1 Lettuce salad | Pickles |
+| K2 | Care worker | 2 Turnip mash | Hearty soup |
+| K3 | Café owner | 1 Pickles | Strawberry and blueberry jam |
+| K4 | School cook | 2 Hearty soup | Garden salad |
+| K5 | Market regular | 1 Strawberry jam | Flower bundle |
+| K6 | Care worker | 1 Flower bundle | Corn chowder |
+| K7 | Delivery driver | 2 Garden salad | Pumpkin soup |
+| K8 | Shopkeeper | 1 Exceptional dish (any) | The Chef's notebook (flag `chefs_notebook`) |
+
+### Weekly (rotating) requests
+- After K8, **2** pin every Monday; **1** once the Old Inn is Lv2.
+- Each comes from a resident the player has met and asks for 1–3 of one dish the player has learned. A dish the resident likes, or one using an ingredient they like, has **double weight**.
+- At most 4 wait at once; when the pinboard is full, that week's are skipped.
+
+## B26. The Old Inn, the Inn board, stars and the Cookbook (numbers in `content/inn.json`)
+A village building beside the café. Map tag "Old Inn · boarded up" until it opens.
+
+| Lv | Name | Cost | Needs | Effect |
+|---|---|---|---|---|
+| 1 | Boarded-up inn | — | — | The Chef can be met outside on Sundays once the player has the notebook |
+| 2 | Reopened kitchen | Timber 50, Stone 30, Paint 8, 1,000 coins | Chef's notebook; Chapter 2 complete | The Inn board, 2 requests |
+| 3 | Dining room | 2,500, Timber 40, Paint 6 | 5 ★ | 3 requests; café's market visitors +6 instead of +4 |
+| 4 | Garden tables | 4,000, Timber 50, Stone 30 | 12 ★ | 4 requests; board rewards +25% |
+| 5 | Valley restaurant | 7,000, Timber 70, Stone 50, Iron 15, Paint 12 | 25 ★ | The weekly Tasting menu; +1 heart with every resident |
+
+Lv2 is a restoration (give rows, then Reopen), like the café. Lv3 to Lv5 follow the B17 village-project rules.
+
+### The Inn board
+- Two requests are there **as soon as the inn reopens**. After that it refreshes every Monday: unfinished requests stay, new ones fill only the empty places.
+- **Which dishes:** any dish the player's kitchen can cook now **or at its next level**, learned or not. A dish not yet learned comes with its recipe card and is **learned as soon as it is asked**.
+- Quantity 1–4. **One request in three** has a condition (never more than one), picked evenly from those that fit the dish: **Fresh or better**, **Exceptional**, **Foraged** (uses wild mushrooms, honey or apples), **From the oven** (a Lv3 dish), **From the smokehouse** (a Lv4 dish).
+- Handed over at the inn: the farmer walks there, the board opens, **Send it over** as in B25.
+- **Reward:** `round(Σ dish wholesale × quantity × 2.0)` coins, × 1.25 from inn Lv4; **1 ★** (**2 ★** for an Exceptional condition); +40 Chef friendship; a **15%** chance of a bonus.
+- **Bonus:** 60% three seeds (blueberry bush or pumpkin, even odds), 25% a recipe card for a dish not yet learned, 15% one decoration the player does not own yet (planter box, garden bench, rail fence, flower bed, bird bath, lantern post, bunting, stepping stones, wind chime, scarecrow; once all are owned, any of them). With every recipe learned, the 25% goes to decorations (60 / 40).
+
+### The Tasting menu (inn Lv5)
+A fifth card beside the four requests, refreshed on Mondays and waiting until done: 1 each of 3 different dishes. Coins as a board request (× 2.0 × 1.25), **3 ★**, +40 Chef friendship, the same 15% bonus.
+
+### Stars and the Cookbook
+**Stars** are a running total that never goes down. They gate inn Lv3 to Lv5 and the last two parcels (B27). The **Cookbook** (a Journal tab) shows all 23 dishes as silhouettes until cooked once, then times cooked and best quality. Cooking all 23 gives 1,000 coins and the line "The Chef wants to borrow it. You say no."
+
+## B27. The river, the footbridge and the new land
+The farm map grows **east**, across a river: world 1480 × 700 → **2280 × 700**. Every existing coordinate stays as it is.
+
+**Mend the footbridge:** a one-off farm project on the river bank, Timber 30, Stone 20, 800 coins, 2 nights (B17 rules). Available from **Chapter 2**, introduced when land goes on sale by a note from across the river (C13). The bridge blocks walking until mended.
+
+| Lot id | Name | Plots | Price | Also needs |
+|---|---|---:|---:|---|
+| river | River meadow | 12 | 2,500 | Footbridge mended |
+| ford | Ford field | 16 | 3,500 | Footbridge mended |
+| hillside | Hillside | 16 | 5,000 | Footbridge mended, 10 ★ ("Cook for the valley and they'll sell you the hillside.") |
+| longacre | Long acre | 20 | 7,500 | Footbridge mended, 20 ★ |
+
+They follow the same rules as the older parcels: clutter to clear before building (B22), 2 decor spots each, Farm land makes a field with a Lv1 hedgerow, fences per field with the gate on the front-left edge at every level (B6).
+
+## B28. Sprinklers
+- Made at the Workshop (B16). A spare one takes **no space**.
+- Placed on an empty, cleared outdoor plot, which it takes up. Picked up again with no loss.
+- In night step 10, after the weather, it sets the water of every covered outdoor plot to 100. **Covered** = within 1 plot step (quality: 2) of the sprinkler in both directions of the farm's slanted plot grid, **in whichever field the plot is**. Indoor beds are never covered.
+- Walkable. The spray is drawn in code; under Reduced effects it only fades.
+
+## B29. Save schema 2 and the 1 → 2 migration
+`SaveMigration_1_to_2` runs on every schema 1 save:
+- **Kitchen level:** Farmhouse Lv4 or more → 4. Otherwise Mill Lv4 or more → 3. Otherwise 1.
+- **Recipes learned:** the day-one dishes; jams, pickles and flower bundle if Farmhouse ≥ 4; whatever the kitchen level teaches. Mushroom fry is **not** granted: it is learned the next time wild mushrooms are gathered.
+- **Chain:** at Chapter 2 or later, or Farmhouse ≥ 4, K1–K3 are marked done (no reward), their unlocks granted, and the chain resumes at K4.
+- **Mill jobs:** any bread job finishes at once; a flour job at a Mill Lv4 or more finishes at once. Output goes to the shed, or the satchel if the shed is full.
+- Adds the inn (level 1, 0 ★, empty board), an empty cookbook, the four new lots (locked) and the broken footbridge.
+- A save already at Chapter 2 or later can mend the bridge at once, and the footbridge note opens **as soon as the farm loads**.
+- Every existing coordinate, plot and inventory stack is left alone.
+
+**Tests:** the v1 fixture → migrate → save → load is equal apart from the new fields; a Chapter 3, Farmhouse Lv4 save gives Kitchen Lv4, the chain at K4 and the bridge available; a damaged v2 save falls back to the v1 backup, which then migrates. A local-only test reads the owner's exported save from a path outside the repo (skipped when absent). **That file is never committed.**
+
+## B30. Tuning (0.2.0)
+Players may change the game's numbers. It is a single-player game.
+
+**Where and for whom.** A new **Tuning** tab in Settings (also in the title screen's settings panel). The values belong to **the phone**: all three farm slots share them. They are kept with the app's settings, not in a farm save or its backup.
+
+Dials move with **− / +** through 25, 50, 75, 100, 125, 150, 200, 300 and 400%. Values on Every number also change with **− / +** only (holding a button repeats).
+
+**Ten dials**, each 25% to 400% of standard: Rare fish · Rainy days · Market buyers · Selling prices · Buying and building costs · Growth speed · Stamina use · Storage space · Friendship gain · Quest rewards.
+
+**Every number** (a separate screen from the same tab), grouped by topic:
+- chances, weights and rarity (fish, weather, nibbling, finds, bench visitors, Inn board and bonus);
+- the market crowd; prices, multipliers and rewards; every cost, per level; sizes and capacities (satchel, shed, stall);
+- difficulty and effort (fishing mini-game, water, soil, quality thresholds, stamina);
+- crop, animal and construction timing; story requirements (lease, café materials, task counts, slip rewards, star gates); friendship points; season length;
+- unlock gates; limits and caps; the starting kit (new farms only);
+- game feel (walking speed, bite wait and window, rest speed, market scene length);
+- screen presentation (zoom steps, fades, animation and thought times); music and sound-effect generation; the practice farm's gifts.
+
+Not editable: map positions, art and story wording.
+
+**Rules**
+- Every number has a **safe minimum and maximum**: generous, but nothing that breaks the game. Rules the content validator enforces (for example prices rising Standard → Exceptional) still hold.
+- A dial **multiplies** the value of the numbers it covers, hand-edited ones included; the row shows the result, kept inside its limits.
+- A change takes effect **straight away**. What is already paid for, growing or forecast stays as it is. Lowering a capacity never deletes anything.
+- **Season length:** whole weeks, 14 to 56 days (standard 28). A birthday past the end falls on the last day. If today is already at or past the new length, the next sleep starts the next season.
+- The **practice farm** uses the player's values too.
+- Changed values are marked in words. **Reset** one row, one group or everything.
+- Numbers now written in C# (honey and orchard timing, iron from rocks, season length and the like) move into content data first, so they can be tuned like the rest.
+- With standard values the game behaves exactly as B1–B29 say; tests and the determinism check run on standard values.

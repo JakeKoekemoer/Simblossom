@@ -5,7 +5,7 @@ This appendix settles every place where the three sources disagree. When you (Cl
 **Sources**
 - **V2** = `docs/reference/Countryside_Farming_Game_Technical_Specification_v2.md` (the original spec).
 - **DES** = the approved design ("Simblossom — UI & Assets"), exported to `design/exports/*.html` and extracted to `assets/` + `design/layout/*.json`.
-- **OWN** = the owner's answers of 10 Nov 2026 (recorded in SPEC §6 Findings, F-Q list).
+- **OWN** = the owner's answers of 10 Nov 2026 and later rounds (recorded in SPEC §6.2). The latest round wins; the 7 Dec 2026 round covers the 0.2.0 update.
 
 **Precedence order (highest first)**
 1. OWN answers.
@@ -35,7 +35,7 @@ This appendix settles every place where the three sources disagree. When you (Cl
 | 15 | Water (V2 §6.5) | 0–100, tool tier adds a known amount | Water fills to 100; farm card says "watered / needs water"; Pace Relaxed/Classic | Water 0–100, watering fills to 100, nightly drain 50. "Watered" = water ≥ the crop's daily need. Pace setting decides what happens when dry. Appendix B §B4. |
 | 16 | Wholesaler (V2 §7.1) | Separate wholesaler, daily demand, price range | General store "Store counter" Sell tab, Sell all per stack | **DES (OWN D17):** sell at the store counter Mon–Fri, no daily limit, fixed wholesale price per crop × quality. |
 | 17 | Market (V2 §7.2) | Choose display, preferences, presentation, recap | Stall spaces, Low/Fair/High prices, "crowd wants fruit today", Open the stall → results, unsold to shed, chat with the regular | **DES**, with the simulation in Appendix B §B10. **OWN Q4 (11 Nov):** before the results, a ~30 s animated market scene plays (visitors walk up and buy), with a Skip button. |
-| 18 | Upgrades (V2 §8) | 11 lines, 2–4 tiers | Farmhouse 10 levels; Storage, Greenhouse, Market stall, Chicken coop, General store, Café, Workshop, Mill, Co-op depot, Bus stop 5 levels; field fences 5 levels; tools via Workshop | **DES.** V2-only items: Seed satchel → satchel upgrades at the workshop; Compost bin → "Compost bay" farm item; Sprinkler → dropped (the farmhand at Farmhouse Lv7 covers automation); Delivery cart → co-op depot levels. Costs: Appendix B §B17 (DES costs were placeholders). |
+| 18 | Upgrades (V2 §8) | 11 lines, 2–4 tiers | Farmhouse 10 levels; Storage, Greenhouse, Market stall, Chicken coop, General store, Café, Workshop, Mill, Co-op depot, Bus stop 5 levels; field fences 5 levels; tools via Workshop | **DES.** V2-only items: Seed satchel → satchel upgrades at the workshop; Compost bin → "Compost bay" farm item; Sprinkler → dropped in the first build, **back from 0.2.0** (OWN, 7 Dec 2026; B28), alongside the farmhand at Farmhouse Lv7; Delivery cart → co-op depot levels. Costs: Appendix B §B17 (DES costs were placeholders). |
 | 19 | Animals, crafting (V2 §9) | Phase 7, optional | Coop, eggs, hutch, beehives, orchard, workshop, mill | **In scope (OWN A3).** |
 | 20 | Farmhouse Lv10 | — | "Plantation house" | **Renamed "Country estate"** (OWN B9). Asset file already renamed. |
 | 21 | Farmhouse Lv2 / Lv3 text | — | "Sleeping restores more energy" / "Saves the day" | Lv2: "A proper roof, a chimney and a porch step. Max stamina +10." Lv3: "Moved into the cottage: fresh thatch and a real bed. Max stamina +10." Saving is automatic at every level. |

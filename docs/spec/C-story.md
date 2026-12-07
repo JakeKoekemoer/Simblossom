@@ -5,7 +5,7 @@ The owner asked for a full story that can be revised later (OWN C13). Everything
 ## C0. Writing rules
 - British English (the design uses "colour", "neighbours", "jumper").
 - Warm, practical, lightly funny. Setbacks are real but never bleak. No villains with faces: "the distributor" is a company, not a person.
-- Residents are named by role (Shopkeeper, Café owner, School cook, Care worker, Delivery driver, Neighbouring grower, Market regular). No proper names except the player's and the farm's (player-chosen).
+- Residents are named by role (Shopkeeper, Café owner, School cook, Care worker, Delivery driver, Neighbouring grower, Market regular, Chef). No proper names except the player's and the farm's (player-chosen).
 - Residents speak to the player as "you". When they speak *about* the player, use the pronoun tokens `{they}`, `{them}`, `{their}` (set on New farm: she/her, he/him, they/them, DES) and write sentences that work for all three ("I told {them} so", not "{they} is").
 - Tokens: `{player}` player name, `{farm}` farm name, `{season}`, `{weekday}`.
 - No clocks or deadlines in any line. Orders always say "no deadline".
@@ -22,6 +22,9 @@ The owner asked for a full story that can be revised later (OWN C13). Everything
 | Delivery driver | Used to drive for the distributor that left town. | Bus stop on Saturdays (DES); co-op depot from Chapter 4 | Anything on time (DES) → eggs, bread, apples | Summer 23 |
 | Neighbouring grower | Has land across the river and nobody to sell to. (Chapter 3) | Market square on Saturdays and Sundays; the mill from Chapter 3 | Compost, honey, pumpkins | Autumn 4 |
 | Market regular | A weekend market visitor with opinions. | Market day results (DES), market square on market days | Blueberries, strawberries | Spring 26 |
+| Chef | Trained in the city, came home to cook what grows here. | Outside the Old Inn on Sundays once you have the notebook; in the inn every day from Lv2 | Tomatoes, wild mushrooms, honey, anything Exceptional | Winter 18 |
+
+**The Chef** has 3 everyday lines per chapter in the C0 voice, for example: "A good tomato needs nothing. A bad one needs a chef." / "The city taught me knives. This valley taught me patience." / "Bring me something I can't buy. That's the whole job." Thank-yous: 3♥ the Cornbread recipe and 5 compost; 5♥ 10 iron and 400 coins "for the first season's tomatoes". The Chef knows nothing about the order-slip twist and must never hint at it (C10).
 
 **Chat lines.** Each resident has, per chapter, 3 everyday lines (picked in order, then repeated last), plus a birthday line and a thank-you at 3 and 5 hearts. A thank-you gives a one-off item (items only, no new art): Shopkeeper 3♥ 5 compost, 5♥ 20 timber; Café owner 3♥ 2 jam, 5♥ 300 coins "for the first year's lettuce"; School cook 3♥ 6 eggs, 5♥ 2 flour; Care worker 3♥ flower bundle, 5♥ 10 paint; Delivery driver 3♥ 10 timber, 5♥ iron 6; Neighbouring grower 3♥ 5 compost, 5♥ 10 pumpkin seeds; Market regular 3♥ 1 strawberry jam, 5♥ 2 blueberry bush seeds.
 
@@ -35,7 +38,7 @@ Everyday lines (Chapters 1–2; write further chapters in the same voice, 3 per 
 
 ## C1b. Spring holidays at Grandpa's (OWN G29–G33, the practice farm)
 
-The practice farm (D3) is a memory. A child version of the player spends the spring holidays on Grandpa's farm; Grandpa shows them around, one lesson at a time. The player's own look is drawn smaller; Grandpa is a paper doll that walks beside the child. The 58 lessons are the same, told as a conversation.
+The practice farm (D3) is a memory. A child version of the player spends the spring holidays on Grandpa's farm; Grandpa shows them around, one lesson at a time. The player's own look is drawn smaller; Grandpa is a paper doll that walks beside the child. The 58 lessons are the same, told as a conversation. From 0.2.0 three more follow the harvest: open the cottage, press Cook, make a Lettuce salad.
 - **Speakers.** `grandpa` (the default), `child` (a short reply under Grandpa's line, at most 90 characters) and `narration` (centred italics, no portrait). The first step is narration; the last is Grandpa saying goodbye (button "Say goodbye").
 - **Grandpa's voice.** Warm, dry, patient, short sentences. He calls the child `{name}` now and then, not in every line. He never hurries the child: "no deadline" applies. He never explains more than the step needs.
 - **The child's voice.** Curious and a little cheeky ("It's taller than me!"). Replies are optional and sparse, about one step in four.
@@ -80,6 +83,8 @@ Shown once, when the practice farm ends (finished or skipped), before the real f
 > (Farmer thought, italic) "One room, a hard bed, and a tin roof that sings when it rains. It's a start."
 > A paper bag on the step: 12 lettuce seeds, 6 turnip seeds, and a note: "Welcome. Lettuce is quick, turnips are forgiving. — the shop."
 
+From p1 on, the cottage card also shows **Cook** (B24).
+
 Completing p5 → Chapter 1 unlocks; Morning summary shows "The shop left you a welcome note" (opens Journal).
 
 ## C4. Chapter 1 · Bare Ground
@@ -122,7 +127,7 @@ Chapter end card: "You did a full day's work that made your own future a little 
 | c2c | Help reopen the café | Give timber, paint and coins | 0/4 | Café restoration complete |
 | c2d | Try the weekend market | Stalls open Saturday and Sunday | Sat | One market day run |
 
-Also in Chapter 2 (not tasks): land parcels go on sale; the School cook gives the first hen (scene below); the Delivery driver can be met at the bus stop on Saturdays; Market regular appears at the first market.
+Also in Chapter 2 (not tasks): land parcels go on sale, with the footbridge note from across the river (C13); the School cook gives the first hen (scene below); the Delivery driver can be met at the bus stop on Saturdays; Market regular appears at the first market.
 
 **Store scene — the order slip question (DES lines):**
 > **Shopkeeper:** "Morning! The café's been asking after your lettuce again. And another of those order slips came. Different handwriting, same neat little columns." (DES)
@@ -293,8 +298,29 @@ Do not reveal before Chapter 5. On replay all clues are visible in the journal's
 // slips.json: { "id": 14, "lines": [ { "item", "qty", "address" } ], "note", "clue", "reward": { "coins": 210, "friendship": { ... } } }
 // residents.json: role, about, schedule (weekday → location), likes, birthday, lines per chapter, thank-you gifts
 ```
-Predicate types (closed set; add new ones only with tests): `ArriveAt`, `ClearPlots`, `PlantCount`, `WaterCount`, `DayEnded`, `HarvestAny`, `Harvest(item,count)`, `SellToStore(item?,count)`, `OpenChat(resident)`, `BuildingLevel(building,level)`, `DeliverSlip(id)`, `RecurringSlipsDelivered(count)`, `PayLease(amount)`, `MarketRun(minDistinctItems?)`, `CompostUses(count)`, `SupplierGoodSold`, `SceneSeen(id)`, `OpinionsHeard(count)`, `StallDistinctItems(count)`, `Flag(name)`.
+Predicate types (closed set; add new ones only with tests): `ArriveAt`, `ClearPlots`, `PlantCount`, `WaterCount`, `DayEnded`, `HarvestAny`, `Harvest(item,count)`, `SellToStore(item?,count)`, `OpenChat(resident)`, `BuildingLevel(building,level)`, `DeliverSlip(id)`, `RecurringSlipsDelivered(count)`, `PayLease(amount)`, `MarketRun(minDistinctItems?)`, `CompostUses(count)`, `SupplierGoodSold`, `SceneSeen(id)`, `OpinionsHeard(count)`, `StallDistinctItems(count)`, `Flag(name)`, `KitchenRequestsDone(count)`, `DishCooked(dish?)`, `StarsEarned(count)`.
 Validation at load: every reference resolves, every chapter is reachable, no objective can complete before its prerequisites (V2 §19 "Story flags cannot skip required prerequisites").
 
 ## C12. Bench thoughts (`content/story/bench-thoughts.json`, SB-27)
 The farmer's thoughts on the bench follow the same voice as the rest of the story (C0): British English, warm, lightly funny, no clocks, no deadlines, never a fact the player could not know yet, and the twist clues stay in C10. A line carries `set` (farm or village), optional `season`, `weather`, `chapter` (the first chapter it can appear in) and `untilChapter`, and `when`: conditions over the known facts `hasHen`, `hasRod`, `cafeOpen`, `legendaryCaught`, `pondFished`, `clutterRemaining`, `charmLabel` and `finaleReached`, written `name`, `!name`, `name>N`, `name>=N`, `name<N` or `name=N`. The validator checks that every id is unique, every condition names a known fact, no line mentions a clock or a deadline, and the minimum counts: 10 plain lines for each season, 3 for each of chapters 0 to 5, 3 for the finale and 12 for the village square. The chooser picks with the `bench` random stream and never repeats any of the last five shown (kept in the save). Nudges toward the pond or the rubbish are phrased as a wondering, never as a task.
+
+## C13. The kitchen, the Old Inn and the river (0.2.0)
+
+**Starter-chain request lines** (B25):
+| Id | From | Line |
+|---|---|---|
+| K1 | Shopkeeper | "You've a kitchen in that shack? Prove it. Something green, if you please." |
+| K2 | Care worker | "Two of the residents have no teeth and strong opinions. Something soft?" |
+| K3 | Café owner | "I can't open yet, but I can practise. Bring me something in a jar." |
+| K4 | School cook | "Sixty children, one pot. Show me a soup that stretches." |
+| K5 | Market regular | "Toast without jam is just warm bread. Fix that." |
+| K6 | Care worker | "Not to eat. For the dining room table. It still counts as cooking." |
+| K7 | Delivery driver | "Long drives, bad sandwiches. Anything with a vegetable in it." |
+| K8 | Shopkeeper | "Someone left this on my counter years ago. Belongs to a proper cook, I'd say." |
+
+K3's line is for a closed café. If the café has already reopened when K3 pins, a second line is used (written by the Phase 23 run, for the owner to review).
+
+**Footbridge note** (a letter card, when land goes on sale), signed "a neighbour across the river", before the player has met the Neighbouring grower:
+> "There's good ground over the river. Nobody's crossed that bridge in years."
+
+**Still to be written by the Phase 23 run**, in the C0 voice, and listed in DECISIONS for the owner to review: the Chef's first meeting and remaining chapter lines, the inn reopening, weekly-request lines, Morning summary rows, tip cards, Field guide pages, Grandpa's three cooking steps, and level and item text.
