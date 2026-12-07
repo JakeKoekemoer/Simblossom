@@ -1,0 +1,37 @@
+{
+  "calendar": {
+    "daysPerSeason": 28
+  },
+  "animals": {
+    "honeyEveryNights": 4,
+    "honeyPerHiveMax": 3,
+    "orchardEveryNights": 3,
+    "orchardApples": 5,
+    "houseApples": 3,
+    "standCapacity": 8,
+    "standSellsPerNight": 4
+  },
+  "cafeMinChapter": 2,
+  "debrisIronPerMille": 100,
+  "slipWaitingCap": 6,
+  "supplierWeeklyLimit": 6,
+  "newFarm": {
+    "coins": 150,
+    "lettuceSeeds": 12,
+    "turnipSeeds": 6
+  },
+  "practice": {
+    "ripeLettuce": 3,
+    "growingTurnips": 2,
+    "clearedSoil": 3
+  },
+  "feel": {
+    "walkSpeed": 180,
+    "companionSpeed": 200
+  },
+  "presentation": {
+    "marketSceneMs": 27000,
+    "toastMs": 2600,
+    "plopMs": 340
+  }
+}

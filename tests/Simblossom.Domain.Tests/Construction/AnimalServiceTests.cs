@@ -73,19 +73,19 @@ public class AnimalServiceTests
     {
         var s = WithHens(2);
 
-        AnimalService.Night(s, Season.Spring);
+        AnimalService.Night(s, Content, Season.Spring);
         Assert.Equal(0, s.Flags.GetValueOrDefault(AnimalService.EggTray)); // never visited, so never fed
 
         var visit = AnimalService.CollectEggs(s, Content);
         Assert.True(visit.Ok);
         Assert.Equal("No eggs yet. The hens are fed.", visit.Note);
 
-        var night = AnimalService.Night(s, Season.Spring);
+        var night = AnimalService.Night(s, Content, Season.Spring);
         Assert.Equal(2, night.Eggs);
         Assert.Equal(2, s.Flags[AnimalService.EggTray]);
 
         // A day without a visit: no egg tomorrow, and nothing else happens.
-        AnimalService.Night(s, Season.Spring);
+        AnimalService.Night(s, Content, Season.Spring);
         Assert.Equal(2, s.Flags[AnimalService.EggTray]);
     }
 
@@ -94,7 +94,7 @@ public class AnimalServiceTests
     {
         var s = WithHens(4);
         AnimalService.CollectEggs(s, Content);
-        AnimalService.Night(s, Season.Spring);
+        AnimalService.Night(s, Content, Season.Spring);
 
         var result = AnimalService.CollectEggs(s, Content);
 
@@ -126,12 +126,12 @@ public class AnimalServiceTests
         var s = NewState();
         s.Flags[AnimalService.Hives] = 2;
 
-        for (int i = 0; i < 3; i++) AnimalService.Night(s, Season.Spring);
+        for (int i = 0; i < 3; i++) AnimalService.Night(s, Content, Season.Spring);
         Assert.Equal(0, s.Flags.GetValueOrDefault(AnimalService.HoneyTray));
-        var fourth = AnimalService.Night(s, Season.Spring);
+        var fourth = AnimalService.Night(s, Content, Season.Spring);
         Assert.Equal(2, fourth.Honey);
 
-        for (int i = 0; i < 40; i++) AnimalService.Night(s, Season.Spring);
+        for (int i = 0; i < 40; i++) AnimalService.Night(s, Content, Season.Spring);
         Assert.Equal(6, s.Flags[AnimalService.HoneyTray]); // 3 per hive, never more
 
         var collected = AnimalService.CollectHoney(s);
@@ -145,15 +145,15 @@ public class AnimalServiceTests
         var s = NewState();
         s.Flags[AnimalService.Orchards] = 1;
 
-        for (int i = 0; i < 10; i++) AnimalService.Night(s, Season.Summer);
+        for (int i = 0; i < 10; i++) AnimalService.Night(s, Content, Season.Summer);
         Assert.Equal(0, s.Flags.GetValueOrDefault(AnimalService.AppleTray));
 
-        for (int i = 0; i < 2; i++) AnimalService.Night(s, Season.Autumn);
+        for (int i = 0; i < 2; i++) AnimalService.Night(s, Content, Season.Autumn);
         Assert.Equal(0, s.Flags.GetValueOrDefault(AnimalService.AppleTray));
-        var third = AnimalService.Night(s, Season.Autumn);
+        var third = AnimalService.Night(s, Content, Season.Autumn);
         Assert.Equal(5, third.Apples);
 
-        for (int i = 0; i < 9; i++) AnimalService.Night(s, Season.Autumn);
+        for (int i = 0; i < 9; i++) AnimalService.Night(s, Content, Season.Autumn);
         Assert.Equal(5, s.Flags[AnimalService.AppleTray]); // max 5 waiting
         Assert.Equal("Picked 5 apples.", AnimalService.CollectApples(s).Note);
     }
@@ -164,7 +164,7 @@ public class AnimalServiceTests
         var s = NewState();
         s.BuildingLevels["cottage"] = 6;
 
-        for (int i = 0; i < 3; i++) AnimalService.Night(s, Season.Autumn);
+        for (int i = 0; i < 3; i++) AnimalService.Night(s, Content, Season.Autumn);
 
         Assert.Equal(3, s.Flags[AnimalService.HouseAppleTray]);
         Assert.Equal("Picked 3 apples.", AnimalService.CollectApples(s).Note);

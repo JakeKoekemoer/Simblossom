@@ -25,6 +25,7 @@ public static class SaveMapper
                 Year = s.Date.Year,
                 Season = s.Date.Season.ToString(),
                 Day = s.Date.Day,
+                SeasonLength = SeasonLength(s.Date),
                 Pace = s.Pace.ToString(),
                 Forecast = s.Forecast.Days.Select(d => d.Hot ? $"{d.Kind}!" : d.Kind.ToString()).ToList(),
             },
@@ -130,7 +131,7 @@ public static class SaveMapper
         GameDate date;
         try
         {
-            date = new GameDate(calendar.Year, season, calendar.Day);
+            date = GameDate.Saved(calendar.Year, season, calendar.Day, calendar.SeasonLength ?? GameDate.StandardDaysPerSeason);
         }
         catch (ArgumentOutOfRangeException)
         {
@@ -331,6 +332,12 @@ public static class SaveMapper
         Enum.TryParse<T>(text, ignoreCase: false, out var value) && Enum.IsDefined(value)
             ? value
             : throw new SaveFormatException($"The save has an unknown value '{text}' for {where}.");
+
+    private static int? SeasonLength(GameDate date)
+    {
+        int length = Math.Max(GameDate.DaysPerSeason, date.Day);
+        return length == GameDate.StandardDaysPerSeason ? null : length;
+    }
 
     private static SaveFormatException Missing(string part) => new($"The save has no \"{part}\" part.");
 }

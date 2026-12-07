@@ -45,6 +45,18 @@ public sealed class GameAudio : IDisposable
         Output.Interruption += OnInterruption;
     }
 
+    private AudioTuning _tuning = new(new Dictionary<string, double>());
+
+    /// <summary>The player's sound numbers changed (B30): the tunes are written again and the one playing starts over.</summary>
+    public void Tune(IReadOnlyDictionary<string, double> values)
+    {
+        _tuning = new AudioTuning(new Dictionary<string, double>(values));
+        _scores.Clear();
+        if (_place is not { } playing) return;
+        _place = null;
+        SetPlace(playing);
+    }
+
     public AudioEngine Engine { get; }
 
     public IAudioOutput Output { get; }
@@ -77,7 +89,7 @@ public sealed class GameAudio : IDisposable
         _place = place;
         try
         {
-            var profile = MusicProfiles.For(place);
+            var profile = _tuning.Music(place);
             if (!_scores.TryGetValue(place, out var score)) _scores[place] = score = Composer.Compose(profile);
 
             Engine.LoadScore(new ScoreRequest(score, 0, StateMask.All, Composer.LayerTargets(profile), 1.2f, 1.2f));
@@ -115,8 +127,8 @@ public sealed class GameAudio : IDisposable
         if (_disposed || !_settings.SoundEffects) return;
         try
         {
-            int root = _place is { } p ? MusicProfiles.For(p).RootMidi : 60;
-            Engine.PlayCue(Sfx.For(sound), 1f, Sfx.KeyShift(root));
+            int root = _place is { } p ? _tuning.Music(p).RootMidi : 60;
+            Engine.PlayCue(_tuning.Cue(sound), 1f, Sfx.KeyShift(root));
         }
         catch
         {
@@ -130,7 +142,7 @@ public sealed class GameAudio : IDisposable
         if (_disposed || !_settings.SoundEffects) return;
         try
         {
-            Engine.PlayCue(ChimeScale.Tap(MusicProfiles.For(_place ?? MusicPlace.Farm), index, duckGain, duckSeconds), 1f, 0f);
+            Engine.PlayCue(ChimeScale.Tap(_tuning.Music(_place ?? MusicPlace.Farm), index, duckGain, duckSeconds), 1f, 0f);
         }
         catch
         {
@@ -144,7 +156,7 @@ public sealed class GameAudio : IDisposable
         if (_disposed || !_settings.SoundEffects || notes.Count == 0) return;
         try
         {
-            Engine.PlayCue(ChimeScale.Echo(MusicProfiles.For(_place ?? MusicPlace.Farm), notes, stepMs), volume, 0f);
+            Engine.PlayCue(ChimeScale.Echo(_tuning.Music(_place ?? MusicPlace.Farm), notes, stepMs), volume, 0f);
         }
         catch
         {
@@ -218,7 +230,7 @@ public sealed class GameAudio : IDisposable
         _dialogue = talking;
         try
         {
-            Engine.SetMusicDuck(talking ? DialogueDuck : 1f, talking ? 0.4f : 0.9f);
+            Engine.SetMusicDuck(talking ? _tuning.DialogueDuck : 1f, talking ? 0.4f : 0.9f);
         }
         catch
         {

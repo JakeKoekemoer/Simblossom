@@ -27,7 +27,7 @@ public sealed partial class GameSession
 
     public GameState State { get; }
 
-    public GameContent Content { get; }
+    public GameContent Content { get; private set; }
 
     /// <summary>Raised for everything that happens, in order.</summary>
     public event Action<IGameEvent>? EventRaised;

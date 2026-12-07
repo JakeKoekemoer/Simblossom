@@ -1,3 +1,4 @@
+using Simblossom.Domain.Content;
 using Simblossom.Domain.Player;
 using Simblossom.Domain.Rng;
 
@@ -9,7 +10,6 @@ public readonly record struct DebrisGain(string Item, int Quantity);
 /// <summary>Rocks give stone (and sometimes iron), stumps give timber, mushroom patches give mushrooms.</summary>
 public static class DebrisService
 {
-    public const int IronChancePerMille = 100;
 
     public static string Name(string kind) => kind switch
     {
@@ -29,7 +29,7 @@ public static class DebrisService
     public static StaminaAction Cost(string kind) => kind == "mushrooms" ? StaminaAction.Collect : StaminaAction.ClearDebris;
 
     /// <summary>Rolls what a cleared spot gives, from the "events" stream.</summary>
-    public static IReadOnlyList<DebrisGain> Clear(string kind, Pcg32 events)
+    public static IReadOnlyList<DebrisGain> Clear(string kind, Pcg32 events, GameContent content)
     {
         int amount = 2 + events.NextInt(2); // 2 or 3
         switch (kind)
@@ -37,7 +37,7 @@ public static class DebrisService
             case "rock":
             {
                 var gains = new List<DebrisGain> { new("stone", amount) };
-                if (events.ChancePerMille(IronChancePerMille)) gains.Add(new DebrisGain("iron", 1));
+                if (events.ChancePerMille(content.Rules.DebrisIronPerMille)) gains.Add(new DebrisGain("iron", 1));
                 return gains;
             }
             case "stump":

@@ -39,6 +39,13 @@ public static class ContentLoader
         var residents = Read(source, "residents.json", ContentJson.Default.ResidentsFile, problems);
         var buildings = Read(source, "buildings.json", ContentJson.Default.BuildingsFile, problems);
         var recipes = Read(source, "recipes.json", ContentJson.Default.RecipesFile, problems);
+        var rules = Read(source, "game-rules.json", ContentJson.Default.GameRules, problems);
+        Require(rules?.Calendar, "game-rules.json", "calendar", problems);
+        Require(rules?.Animals, "game-rules.json", "animals", problems);
+        Require(rules?.NewFarm, "game-rules.json", "newFarm", problems);
+        Require(rules?.Practice, "game-rules.json", "practice", problems);
+        Require(rules?.Feel, "game-rules.json", "feel", problems);
+        Require(rules?.Presentation, "game-rules.json", "presentation", problems);
         var kitchen = Read(source, "kitchen.json", ContentJson.Default.KitchenRules, problems);
         Require(kitchen?.Batches, "kitchen.json", "batches", problems);
         Require(kitchen?.OpensAfter, "kitchen.json", "opensAfter", problems);
@@ -113,6 +120,7 @@ public static class ContentLoader
 
         var content = new GameContent
         {
+            Rules = rules!,
             Kitchen = kitchen!,
             Requests = requests!,
             Inn = inn!,
@@ -260,6 +268,7 @@ public sealed record GuideFile(IReadOnlyList<Domain.Guide.GuideArticleDef>? Arti
     ReadCommentHandling = JsonCommentHandling.Skip,
     AllowTrailingCommas = true,
     PropertyNameCaseInsensitive = true)]
+[JsonSerializable(typeof(GameRules))]
 [JsonSerializable(typeof(CropsFile))]
 [JsonSerializable(typeof(FencesFile))]
 [JsonSerializable(typeof(ItemsFile))]

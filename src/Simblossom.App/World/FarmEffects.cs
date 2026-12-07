@@ -24,7 +24,7 @@ public enum EffectKind : byte
 public sealed class FarmEffects
 {
     private const int Max = 48;
-    public const float PlopSeconds = 0.34f;
+    public float PlopSeconds { get; set; } = 0.34f;
 
     private struct Effect
     {

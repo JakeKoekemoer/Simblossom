@@ -8,7 +8,6 @@ namespace Simblossom.Engine;
 /// <summary>The supplier board, the contract, the big market, the finale choice and the endings (Appendix B18, C7-C9).</summary>
 public sealed partial class GameSession
 {
-    public const int SupplierWeeklyLimit = 6;
     public static readonly IReadOnlyList<string> SupplierGoods = ["neighbour_honey", "neighbour_eggs", "neighbour_flowers"];
     public const string EndingFlag = "ending", FinaleReadyFlag = "finale.ready", FinalePromptedFlag = "finale.prompted", EndingShownFlag = "ending.shown";
 
@@ -34,7 +33,7 @@ public sealed partial class GameSession
         if (!SupplierOpen) return CommandResult.Refused("The neighbouring grower hasn't put anything on the board yet.");
         if (!SupplierGoods.Contains(itemId) || quantity <= 0) return CommandResult.Refused("That isn't on the board.");
 
-        int left = SupplierWeeklyLimit - State.Flags.GetValueOrDefault(SupplierBought(itemId));
+        int left = Content.Rules.SupplierWeeklyLimit - State.Flags.GetValueOrDefault(SupplierBought(itemId));
         if (left <= 0) return CommandResult.Refused("That's all the neighbour has brought this week. More on Monday.");
         quantity = Math.Min(quantity, left);
 
@@ -52,11 +51,11 @@ public sealed partial class GameSession
         return new CommandResult(true, Note: $"Bought {quantity} {item.Name.ToLowerInvariant()} · -{cost} coins");
     }
 
-    public SupplierSnapshot BuildSupplier() => new(SupplierOpen, SupplierWeeklyLimit,
+    public SupplierSnapshot BuildSupplier() => new(SupplierOpen, Content.Rules.SupplierWeeklyLimit,
         SupplierGoods.Select(id =>
         {
             var item = Content.Item(id);
-            return new SupplierRow(id, item.Name, item.Wholesale, item.Market, SupplierWeeklyLimit - State.Flags.GetValueOrDefault(SupplierBought(id)));
+            return new SupplierRow(id, item.Name, item.Wholesale, item.Market, Content.Rules.SupplierWeeklyLimit - State.Flags.GetValueOrDefault(SupplierBought(id)));
         }).ToList());
 
     /// <summary>The neighbours bring fresh stock every Monday.</summary>

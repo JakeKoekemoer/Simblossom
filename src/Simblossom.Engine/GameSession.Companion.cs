@@ -13,7 +13,7 @@ public sealed partial class GameSession
     /// <summary>Where Grandpa is, or null away from the practice farm. Read every frame by the App; not part of the cached snapshot.</summary>
     public CompanionPose? Companion => IsPractice ? Follower().Pose : null;
 
-    private CompanionFollower Follower() => _companion ??= CompanionFollower.Start(State.Player.X, State.Player.Y, _facingLeft);
+    private CompanionFollower Follower() => _companion ??= CompanionFollower.Start(State.Player.X, State.Player.Y, _facingLeft, Content.Rules.Feel.CompanionSpeed);
 
     /// <summary>Moves Grandpa on with the same animation clock as the farmer. Returns true while he is walking, so the farm keeps drawing.</summary>
     private bool TickCompanion(float seconds)

@@ -45,8 +45,18 @@ public sealed partial class FarmScreen : Grid
         if (_session is not null) _session.EventRaised -= OnGameEvent;
         _session = session;
         if (session is not null) session.FishingReducedEffects = _effects.Reduced;
+        if (session is not null) _effects.PlopSeconds = session.Content.Rules.Presentation.PlopMs / 1000f;
         Canvas.Attach(session);
         if (session is not null) session.EventRaised += OnGameEvent;
+        RefreshHud();
+    }
+
+    /// <summary>The player's numbers changed (B30): the camera's steps, the bounce and the HUD follow at once.</summary>
+    public void ApplyTuning()
+    {
+        Canvas.Camera.SetZoomSteps(_game.Layout.ZoomSteps);
+        if (_session is not null) _effects.PlopSeconds = _session.Content.Rules.Presentation.PlopMs / 1000f;
+        Canvas.Attach(_session);
         RefreshHud();
     }
 

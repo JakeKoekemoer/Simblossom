@@ -34,7 +34,6 @@ public static class SlipService
 {
     public const string ListNote = "slips.list", ArrivingNote = "slips.arriving", PackedNote = "slips.packed";
     public const string NextRecurringId = "slips.nextid", MaxWaiting = "slips.maxwaiting";
-    public const int WaitingCap = 6;
     public const string NoDeadline = "No deadline.";
 
     // ---- storage ----
@@ -138,13 +137,13 @@ public static class SlipService
                 int ending = s.Flags.GetValueOrDefault("ending");
                 int week = s.Date.DayIndex / 7;
                 bool villageWeek = ending != 1 || week % 2 == 0;
-                var pooled = villageWeek && waiting.Count < WaitingCap ? RollPooled(s, content, OpenBuyers(s, chapter), orders, ending == 2 ? 2 : 1) : null;
+                var pooled = villageWeek && waiting.Count < content.Rules.SlipWaitingCap ? RollPooled(s, content, OpenBuyers(s, chapter), orders, ending == 2 ? 2 : 1) : null;
                 if (pooled is not null)
                 {
                     waiting.Add(pooled);
                     arrived.Add(pooled);
                 }
-                if (ending == 1 && waiting.Count < WaitingCap && RollCollection(s, content, orders) is { } collection)
+                if (ending == 1 && waiting.Count < content.Rules.SlipWaitingCap && RollCollection(s, content, orders) is { } collection)
                 {
                     waiting.Add(collection);
                     arrived.Add(collection);
@@ -154,14 +153,14 @@ public static class SlipService
             {
                 foreach (var buyer in OpenBuyers(s, chapter))
                 {
-                    if (waiting.Count >= WaitingCap) break; // unfilled ones wait; new weekly ones skip
+                    if (waiting.Count >= content.Rules.SlipWaitingCap) break; // unfilled ones wait; new weekly ones skip
                     var slip = Roll(s, content, buyer, orders);
                     if (slip is null) continue;
                     waiting.Add(slip);
                     arrived.Add(slip);
                 }
             }
-            if (s.Level(Buildings.Store) >= 4 && waiting.Count < WaitingCap)
+            if (s.Level(Buildings.Store) >= 4 && waiting.Count < content.Rules.SlipWaitingCap)
             {
                 var extra = Roll(s, content, "school_cook", orders);
                 if (extra is not null)

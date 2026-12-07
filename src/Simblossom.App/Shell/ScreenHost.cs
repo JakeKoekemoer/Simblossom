@@ -251,6 +251,12 @@ public sealed class ScreenHost : Grid
         farm.ProbeExtra = () => UiProbe.Controls(_coach);
 
         game.SessionChanged += HookSession;
+        Audio?.Tune(game.Tuner.Profile.Values);
+        game.TuningChanged += () =>
+        {
+            Audio?.Tune(Game.Tuner.Profile.Values);
+            farm.ApplyTuning();
+        };
         settings.Changed += () => Dispatcher.Dispatch(RefreshCoach); // Tips switched on or off: the walkthrough shows or hides
     }
 
@@ -658,7 +664,7 @@ public sealed class ScreenHost : Grid
         _toast.Margin = atTop ? new Thickness(0, 66, 0, 0) : new Thickness(0, 0, 0, 22);
         _toast.IsVisible = true;
         int token = ++_toastToken;
-        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(2600), () =>
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(Game.Content.Rules.Presentation.ToastMs), () =>
         {
             if (token == _toastToken) _toast.IsVisible = false;
         });

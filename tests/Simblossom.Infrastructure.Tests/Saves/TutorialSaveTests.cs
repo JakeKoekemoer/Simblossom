@@ -47,7 +47,7 @@ public class TutorialSaveTests
         practice.Wallet.Coins = 9999;
         practice.Flags["anything"] = 1;
 
-        Assert.Equal(NewGame.StartingCoins, real.Wallet.Coins);
+        Assert.Equal(150, real.Wallet.Coins);
         Assert.False(real.Flags.ContainsKey("anything"));
         Assert.False(real.Flags.ContainsKey(PracticeFarm.Flag));
     }

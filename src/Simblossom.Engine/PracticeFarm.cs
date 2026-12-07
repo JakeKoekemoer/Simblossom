@@ -21,9 +21,6 @@ public static class PracticeFarm
     /// <summary>A Friday in spring: weekday store prices today, a market day after one night.</summary>
     public static readonly GameDate StartDate = new(1, Season.Spring, 6);
 
-    /// <summary>How the plots of the home field are dressed, in plot order: ripe lettuce, growing turnips, cleared soil, then weeds.</summary>
-    public const int RipeLettuce = 3, GrowingTurnips = 2, ClearedSoil = 3;
-
     public static bool IsPractice(IReadOnlyDictionary<string, int> flags) => flags.GetValueOrDefault(Flag) != 0;
 
     /// <summary>Builds the practice farm for this player. The walkthrough starts at its first step.</summary>
@@ -47,17 +44,19 @@ public static class PracticeFarm
         var season = state.Date.Season;
         var lettuce = content.Crop("lettuce");
         var turnip = content.Crop("turnip");
-        for (int i = 0; i < plots.Count && i < RipeLettuce + GrowingTurnips + ClearedSoil; i++)
+        // The home field is dressed in plot order: ripe lettuce, growing turnips, cleared soil, then weeds.
+        var (ripe, growing, cleared) = (content.Rules.Practice.RipeLettuce, content.Rules.Practice.GrowingTurnips, content.Rules.Practice.ClearedSoil);
+        for (int i = 0; i < plots.Count && i < ripe + growing + cleared; i++)
         {
             var plot = plots[i];
             Require(PlotService.Clear(plot, content), plot.Id);
-            if (i < RipeLettuce)
+            if (i < ripe)
             {
                 Require(PlotService.Plant(plot, lettuce, season, content), plot.Id);
                 plot.Crop!.Progress = lettuce.GrowthDays; // planting never starts a crop ready, so ripen it here
                 plot.Water = 60;
             }
-            else if (i < RipeLettuce + GrowingTurnips)
+            else if (i < ripe + growing)
             {
                 Require(PlotService.Plant(plot, turnip, season, content, startProgress: 1), plot.Id);
                 plot.Water = 60;

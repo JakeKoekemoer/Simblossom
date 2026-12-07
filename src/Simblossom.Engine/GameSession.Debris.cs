@@ -24,7 +24,7 @@ public sealed partial class GameSession
         var tired = StaminaService.Check(State.Player.Stamina, Content);
         if (!tired.Ok) return From(tired);
 
-        var gains = DebrisService.Clear(spot.Kind, State.Rng.Get(RngStreams.Events));
+        var gains = DebrisService.Clear(spot.Kind, State.Rng.Get(RngStreams.Events), Content);
         int room = State.Inventory.Satchel.Free + State.Inventory.Storage.Free;
         if (room < gains.Sum(g => g.Quantity)) return CommandResult.Refused(InventoryService.BothFull);
 

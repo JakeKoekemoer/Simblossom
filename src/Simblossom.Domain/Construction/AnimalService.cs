@@ -28,8 +28,6 @@ public static class AnimalService
     public const string StandBuilt = "count.stand";
     public const string StandNote = "stand";
 
-    public const int HoneyEveryNights = 4, HoneyPerHiveMax = 3, OrchardEveryNights = 3, OrchardApples = 5, HouseApples = 3, StandCapacity = 8, StandSellsPerNight = 4;
-
     private static int Flag(GameState s, string key) => s.Flags.GetValueOrDefault(key);
 
     /// <summary>Hens: the coop's by level (1, 2, 4, 4, 4), plus one per chicken hutch.</summary>
@@ -49,8 +47,9 @@ public static class AnimalService
     // ---- the night (step 4) ----
 
     /// <summary>Eggs, honey and apples. Returns what appeared, for the morning summary.</summary>
-    public static NightFarmProduce Night(GameState s, Season season)
+    public static NightFarmProduce Night(GameState s, GameContent content, Season season)
     {
+        var animals = content.Rules.Animals;
         int eggs = 0, ducks = 0, honey = 0, apples = 0;
 
         // A hen fed today lays one egg tomorrow; a day without a visit: no egg, nothing else happens.
@@ -67,11 +66,11 @@ public static class AnimalService
         if (hives > 0)
         {
             s.Flags[HiveClock] = Flag(s, HiveClock) + 1;
-            if (s.Flags[HiveClock] >= HoneyEveryNights)
+            if (s.Flags[HiveClock] >= animals.HoneyEveryNights)
             {
                 s.Flags[HiveClock] = 0;
                 int before = Flag(s, HoneyTray);
-                s.Flags[HoneyTray] = Math.Min(hives * HoneyPerHiveMax, before + hives);
+                s.Flags[HoneyTray] = Math.Min(hives * animals.HoneyPerHiveMax, before + hives);
                 honey = s.Flags[HoneyTray] - before;
             }
         }
@@ -81,23 +80,23 @@ public static class AnimalService
             if (Flag(s, Orchards) > 0)
             {
                 s.Flags[OrchardClock] = Flag(s, OrchardClock) + 1;
-                if (s.Flags[OrchardClock] >= OrchardEveryNights)
+                if (s.Flags[OrchardClock] >= animals.OrchardEveryNights)
                 {
                     s.Flags[OrchardClock] = 0;
                     int before = Flag(s, AppleTray);
-                    s.Flags[AppleTray] = OrchardApples;
-                    apples += OrchardApples - before;
+                    s.Flags[AppleTray] = animals.OrchardApples;
+                    apples += animals.OrchardApples - before;
                 }
             }
             if (s.Level(Buildings.Farmhouse) >= 6)
             {
                 s.Flags[HouseClock] = Flag(s, HouseClock) + 1;
-                if (s.Flags[HouseClock] >= OrchardEveryNights)
+                if (s.Flags[HouseClock] >= animals.OrchardEveryNights)
                 {
                     s.Flags[HouseClock] = 0;
                     int before = Flag(s, HouseAppleTray);
-                    s.Flags[HouseAppleTray] = HouseApples;
-                    apples += HouseApples - before;
+                    s.Flags[HouseAppleTray] = animals.HouseApples;
+                    apples += animals.HouseApples - before;
                 }
             }
         }
@@ -188,10 +187,10 @@ public static class AnimalService
         if (stand.Count > 0)
         {
             int sold = 0, earned = 0;
-            for (int i = 0; i < stand.Count && sold < StandSellsPerNight;)
+            for (int i = 0; i < stand.Count && sold < content.Rules.Animals.StandSellsPerNight;)
             {
                 var stack = stand[i];
-                int take = Math.Min(StandSellsPerNight - sold, stack.Quantity);
+                int take = Math.Min(content.Rules.Animals.StandSellsPerNight - sold, stack.Quantity);
                 earned += PricingService.WholesaleTotal(content.Item(stack.ItemId), stack.Quality, s.Level(Buildings.Store), take, charmPerMille, content);
                 sold += take;
                 if (take == stack.Quantity) stand.RemoveAt(i);
@@ -241,7 +240,7 @@ public static class AnimalService
         if (!content.Items.TryGetValue(itemId, out var item) || !item.CanBeSold) return ActionResult.Refused("The stand can't sell that.");
 
         var stand = Stand(s);
-        int room = StandCapacity - stand.Sum(x => x.Quantity);
+        int room = content.Rules.Animals.StandCapacity - stand.Sum(x => x.Quantity);
         if (room <= 0) return ActionResult.Refused("The stand is full: it holds 8 items.");
         quantity = Math.Min(quantity, room);
 

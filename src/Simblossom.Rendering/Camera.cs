@@ -10,7 +10,7 @@ namespace Simblossom.Rendering;
 /// </summary>
 public sealed class Camera
 {
-    private readonly float[] _zoomSteps;
+    private float[] _zoomSteps;
 
     public Camera(float worldWidth, float worldHeight, IReadOnlyList<float> zoomSteps, float overscroll = 80f)
     {
@@ -35,6 +35,14 @@ public sealed class Camera
     public float ViewHeight { get; private set; } = 412;
 
     public int ZoomIndex { get; private set; }
+
+    /// <summary>New zoom steps (the player may change them); the step in use stays.</summary>
+    public void SetZoomSteps(IReadOnlyList<float> zoomSteps)
+    {
+        if (zoomSteps.Count == 0 || zoomSteps.SequenceEqual(_zoomSteps)) return;
+        _zoomSteps = [.. zoomSteps];
+        ZoomIndex = Math.Min(ZoomIndex, _zoomSteps.Length - 1);
+    }
 
     public int ZoomStepCount => _zoomSteps.Length;
 

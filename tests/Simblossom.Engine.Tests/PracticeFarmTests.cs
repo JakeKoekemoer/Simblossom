@@ -33,10 +33,10 @@ public class PracticeFarmTests
         var plots = HomePlots(farm).ToList();
 
         Assert.Equal(16, plots.Count);
-        Assert.Equal(PracticeFarm.RipeLettuce, plots.Count(p => p.IsReady(Farm.Content)));
-        Assert.Equal(PracticeFarm.GrowingTurnips, plots.Count(p => p.State == PlotState.Planted && !p.IsReady(Farm.Content)));
-        Assert.Equal(PracticeFarm.ClearedSoil, plots.Count(p => p.State == PlotState.Empty));
-        Assert.Equal(16 - PracticeFarm.RipeLettuce - PracticeFarm.GrowingTurnips - PracticeFarm.ClearedSoil, plots.Count(p => p.State == PlotState.Overgrown));
+        Assert.Equal(Farm.Content.Rules.Practice.RipeLettuce, plots.Count(p => p.IsReady(Farm.Content)));
+        Assert.Equal(Farm.Content.Rules.Practice.GrowingTurnips, plots.Count(p => p.State == PlotState.Planted && !p.IsReady(Farm.Content)));
+        Assert.Equal(Farm.Content.Rules.Practice.ClearedSoil, plots.Count(p => p.State == PlotState.Empty));
+        Assert.Equal(16 - Farm.Content.Rules.Practice.RipeLettuce - Farm.Content.Rules.Practice.GrowingTurnips - Farm.Content.Rules.Practice.ClearedSoil, plots.Count(p => p.State == PlotState.Overgrown));
         Assert.All(plots.Where(p => p.IsReady(Farm.Content)), p => Assert.Equal("lettuce", p.Crop!.CropId));
     }
 
@@ -123,7 +123,7 @@ public class PracticeFarmTests
 
         var state = PracticeFarm.Create(content, player);
 
-        Assert.Equal(NewGame.StartingCoins + 40, state.Wallet.Coins);
+        Assert.Equal(Farm.Content.Rules.NewFarm.Coins + 40, state.Wallet.Coins);
     }
 
     [Fact]

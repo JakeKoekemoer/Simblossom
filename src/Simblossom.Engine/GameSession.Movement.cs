@@ -10,10 +10,7 @@ namespace Simblossom.Engine;
 public readonly record struct FarmerPose(float X, float Y, bool FacingLeft, bool Walking, bool Sitting, bool HoldingRod = false);
 
 public sealed partial class GameSession
-{
-    /// <summary>World units per second (SPEC §3.5).</summary>
-    public const float WalkSpeed = 180f;
-
+{
     private List<Vector2>? _path;
     private int _pathIndex;
     private TargetId _walkTarget;
@@ -268,7 +265,7 @@ public sealed partial class GameSession
 
         if (_path is null) return FishingActive;
 
-        float budget = WalkSpeed * seconds;
+        float budget = Content.Rules.Feel.WalkSpeed * seconds;
         var position = Position;
         while (budget > 0 && _pathIndex < _path.Count)
         {

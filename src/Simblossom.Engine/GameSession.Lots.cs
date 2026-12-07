@@ -202,7 +202,7 @@ public sealed partial class GameSession
     /// <summary>Night step 4: eggs, honey and apples appear.</summary>
     internal void RunAnimals(NightReport report)
     {
-        var made = AnimalService.Night(State, State.Date.Season);
+        var made = AnimalService.Night(State, Content, State.Date.Season);
         if (made.Eggs > 0) report.ExtraRows.Add(new MorningRow("props/chicken_hutch", $"{made.Eggs} {(made.Eggs == 1 ? "egg is" : "eggs are")} waiting in the coop.", "collecteggs"));
         if (made.Honey > 0) report.ExtraRows.Add(new MorningRow("props/bee_skep", $"{made.Honey} {(made.Honey == 1 ? "jar" : "jars")} of honey {(made.Honey == 1 ? "is" : "are")} ready.", "farm"));
         if (made.Apples > 0) report.ExtraRows.Add(new MorningRow("props/apple_tree", $"{made.Apples} apples have ripened.", "farm"));

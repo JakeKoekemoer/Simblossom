@@ -13,7 +13,7 @@ public readonly record struct CompanionPose(float X, float Y, bool FacingLeft, b
 public sealed class CompanionFollower
 {
     /// <summary>World units per second: a little faster than the farmer (180), so he never falls further behind.</summary>
-    public const float Speed = 200f;
+    public float Speed { get; set; }
 
     /// <summary>How far behind along their trail he walks, and how near the farmer has to be for him to stand still.</summary>
     public const float Lag = 44f;
@@ -36,9 +36,9 @@ public sealed class CompanionFollower
     public CompanionPose Pose => new(_pos.X, _pos.Y, _left, _walking, _sitting);
 
     /// <summary>Grandpa starts beside the farmer, on the side they are not facing.</summary>
-    public static CompanionFollower Start(float farmerX, float farmerY, bool facingLeft)
+    public static CompanionFollower Start(float farmerX, float farmerY, bool facingLeft, float speed)
     {
-        var follower = new CompanionFollower();
+        var follower = new CompanionFollower { Speed = speed };
         follower.Reset(farmerX, farmerY, facingLeft);
         return follower;
     }

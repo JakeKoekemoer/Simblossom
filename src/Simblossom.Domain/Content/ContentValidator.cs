@@ -325,8 +325,8 @@ public static class ContentValidator
             if (sum != 100) errors.Add($"weather.json: {season}: sunny + cloudy + rain must add up to 100 (is {sum}).");
             if (s.HotShare is < 0 or > 100) errors.Add($"weather.json: {season}: hotShare must be 0 to 100 (is {s.HotShare}).");
         }
-        if (weather.FirstRainNotBeforeDay is < 1 or > GameDate.DaysPerSeason)
-            errors.Add($"weather.json: firstRainNotBeforeDay must be 1 to {GameDate.DaysPerSeason} (is {weather.FirstRainNotBeforeDay}).");
+        if (weather.FirstRainNotBeforeDay is < 1 or > GameDate.MaxDaysPerSeason)
+            errors.Add($"weather.json: firstRainNotBeforeDay must be 1 to {GameDate.MaxDaysPerSeason} (is {weather.FirstRainNotBeforeDay}).");
     }
 
     private static void ValidateFarming(FarmingRules f, List<string> errors)
@@ -408,7 +408,7 @@ public static class ContentValidator
             string where = $"{file}: resident '{key}'";
             CheckId(r.Id, where, errors);
             if (string.IsNullOrWhiteSpace(r.Name)) errors.Add($"{where}: name is empty.");
-            if (r.BirthdayDay is < 1 or > GameDate.DaysPerSeason) errors.Add($"{where}: birthdayDay must be 1 to {GameDate.DaysPerSeason} (is {r.BirthdayDay}).");
+            if (r.BirthdayDay is < 1 or > GameDate.MaxDaysPerSeason) errors.Add($"{where}: birthdayDay must be 1 to {GameDate.MaxDaysPerSeason} (is {r.BirthdayDay}).");
             foreach (string like in r.Likes)
                 if (!content.Items.ContainsKey(like)) errors.Add($"{where}: likes an unknown item '{like}'.");
             foreach (var (day, place) in r.Schedule)

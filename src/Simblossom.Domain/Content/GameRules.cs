@@ -1,0 +1,31 @@
+namespace Simblossom.Domain.Content;
+
+/// <summary>
+/// The numbers of the game that belong to no other content file (game-rules.json). They are data so the player can change them (B30).
+/// </summary>
+public sealed record GameRules(
+    CalendarRules Calendar,
+    AnimalRules Animals,
+    int CafeMinChapter,
+    int DebrisIronPerMille,
+    int SlipWaitingCap,
+    int SupplierWeeklyLimit,
+    NewFarmRules NewFarm,
+    PracticeRules Practice,
+    FeelRules Feel,
+    PresentationRules Presentation);
+
+public sealed record CalendarRules(int DaysPerSeason);
+
+public sealed record AnimalRules(
+    int HoneyEveryNights, int HoneyPerHiveMax, int OrchardEveryNights, int OrchardApples, int HouseApples,
+    int StandCapacity, int StandSellsPerNight);
+
+public sealed record NewFarmRules(int Coins, int LettuceSeeds, int TurnipSeeds);
+
+public sealed record PracticeRules(int RipeLettuce, int GrowingTurnips, int ClearedSoil);
+
+/// <summary>How fast things move on the farm, in world units a second.</summary>
+public sealed record FeelRules(int WalkSpeed, int CompanionSpeed);
+
+public sealed record PresentationRules(int MarketSceneMs, int ToastMs, int PlopMs);

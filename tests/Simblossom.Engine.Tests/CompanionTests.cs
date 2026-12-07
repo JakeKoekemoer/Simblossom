@@ -20,7 +20,7 @@ public class CompanionTests
         {
             while (Vector2.Distance(farmer, leg) > 0.01f)
             {
-                float step = Math.Min(GameSession.WalkSpeed * Dt, Vector2.Distance(farmer, leg));
+                float step = Math.Min(Farm.Content.Rules.Feel.WalkSpeed * Dt, Vector2.Distance(farmer, leg));
                 farmer += Vector2.Normalize(leg - farmer) * step;
                 follower.Tick(Dt, farmer.X, farmer.Y, facingLeft, farmerSitting: false);
                 poses.Add(follower.Pose);
@@ -38,7 +38,7 @@ public class CompanionTests
     public void Grandpa_StartsBesideTheFarmer_OnTheSideTheyAreNotFacing_AndStandsStill()
     {
         var farmer = new Vector2(400, 300);
-        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: true);
+        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: true, speed: Farm.Content.Rules.Feel.CompanionSpeed);
 
         Assert.Equal(farmer.X + CompanionFollower.Lag, follower.Pose.X, 3);
         Assert.Equal(farmer.Y, follower.Pose.Y, 3);
@@ -56,8 +56,8 @@ public class CompanionTests
     public void Grandpa_FacesTheFarmer_WhenHeIsStanding()
     {
         var farmer = new Vector2(400, 300);
-        var onTheRight = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: true);
-        var onTheLeft = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false);
+        var onTheRight = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: true, speed: Farm.Content.Rules.Feel.CompanionSpeed);
+        var onTheLeft = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false, speed: Farm.Content.Rules.Feel.CompanionSpeed);
 
         Idle(onTheRight, farmer, true, false, 1);
         Idle(onTheLeft, farmer, false, false, 1);
@@ -70,7 +70,7 @@ public class CompanionTests
     public void Grandpa_FollowsAcrossTheFarm_AndEndsCloseBehind_NotWalkingOnceTheFarmerStops()
     {
         var farmer = new Vector2(100, 300);
-        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false);
+        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false, speed: Farm.Content.Rules.Feel.CompanionSpeed);
 
         var poses = Walk(follower, ref farmer, facingLeft: false, new Vector2(700, 300));
         Assert.Contains(poses, p => p.Walking);
@@ -87,7 +87,7 @@ public class CompanionTests
     {
         // The farmer goes up round something that is in the way (a fence at x = 400 from y = 0 to y = 280), then back down. A straight chase would cut the corner.
         var farmer = new Vector2(300, 200);
-        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false);
+        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false, speed: Farm.Content.Rules.Feel.CompanionSpeed);
         Vector2[] legs = [new(300, 320), new(520, 320), new(520, 200)];
 
         var poses = Walk(follower, ref farmer, false, legs);
@@ -115,7 +115,7 @@ public class CompanionTests
     public void Grandpa_SitsBesideTheFarmerOnTheBench_AndGetsUpWhenTheyDo()
     {
         var farmer = new Vector2(500, 250);
-        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false);
+        var follower = CompanionFollower.Start(farmer.X, farmer.Y, facingLeft: false, speed: Farm.Content.Rules.Feel.CompanionSpeed);
         Walk(follower, ref farmer, false, new Vector2(560, 250));
 
         Idle(follower, farmer, facingLeft: false, sitting: true, seconds: 5);
@@ -135,7 +135,7 @@ public class CompanionTests
         List<CompanionPose> Run()
         {
             var farmer = new Vector2(100, 100);
-            var f = CompanionFollower.Start(farmer.X, farmer.Y, false);
+            var f = CompanionFollower.Start(farmer.X, farmer.Y, false, speed: Farm.Content.Rules.Feel.CompanionSpeed);
             return Walk(f, ref farmer, false, new Vector2(500, 100), new Vector2(500, 400), new Vector2(120, 380));
         }
 
@@ -146,7 +146,7 @@ public class CompanionTests
     public void Grandpa_CatchesUpAfterTheFarmerIsPlacedSomewhereElse()
     {
         var farmer = new Vector2(100, 100);
-        var follower = CompanionFollower.Start(farmer.X, farmer.Y, false);
+        var follower = CompanionFollower.Start(farmer.X, farmer.Y, false, speed: Farm.Content.Rules.Feel.CompanionSpeed);
 
         farmer = new Vector2(1200, 600);
         follower.Reset(farmer.X, farmer.Y, facingLeft: true);

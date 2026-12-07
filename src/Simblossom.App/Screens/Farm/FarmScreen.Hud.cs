@@ -962,7 +962,7 @@ public sealed partial class FarmScreen
         _toast.IsVisible = true;
         int token = ++_toastToken;
         // About 2.6 seconds (DES), then it goes; a newer toast keeps the pill up.
-        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(2600), () =>
+        Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(_game.Content.Rules.Presentation.ToastMs), () =>
         {
             if (token == _toastToken) _toast.IsVisible = false;
         });

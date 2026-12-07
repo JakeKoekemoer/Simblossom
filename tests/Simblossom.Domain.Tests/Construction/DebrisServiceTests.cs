@@ -13,9 +13,9 @@ public class DebrisServiceTests
         int iron = 0;
         for (ulong seed = 0; seed < 600; seed++)
         {
-            foreach (var g in DebrisService.Clear("stump", Pcg32.Seeded(seed, 1))) { Assert.Equal("timber", g.Item); amounts["timber"].Add(g.Quantity); }
-            foreach (var g in DebrisService.Clear("mushrooms", Pcg32.Seeded(seed, 2))) { Assert.Equal("mushrooms", g.Item); amounts["mushrooms"].Add(g.Quantity); }
-            foreach (var g in DebrisService.Clear("rock", Pcg32.Seeded(seed, 3)))
+            foreach (var g in DebrisService.Clear("stump", Pcg32.Seeded(seed, 1), TestContent.Real)) { Assert.Equal("timber", g.Item); amounts["timber"].Add(g.Quantity); }
+            foreach (var g in DebrisService.Clear("mushrooms", Pcg32.Seeded(seed, 2), TestContent.Real)) { Assert.Equal("mushrooms", g.Item); amounts["mushrooms"].Add(g.Quantity); }
+            foreach (var g in DebrisService.Clear("rock", Pcg32.Seeded(seed, 3), TestContent.Real))
             {
                 if (g.Item == "iron") { iron += g.Quantity; Assert.Equal(1, g.Quantity); }
                 else { Assert.Equal("stone", g.Item); amounts["stone"].Add(g.Quantity); }
@@ -29,8 +29,8 @@ public class DebrisServiceTests
     [Fact]
     public void ClearingIsDeterministic()
     {
-        var a = DebrisService.Clear("rock", Pcg32.Seeded(9, 9));
-        var b = DebrisService.Clear("rock", Pcg32.Seeded(9, 9));
+        var a = DebrisService.Clear("rock", Pcg32.Seeded(9, 9), TestContent.Real);
+        var b = DebrisService.Clear("rock", Pcg32.Seeded(9, 9), TestContent.Real);
 
         Assert.Equal(a, b);
     }

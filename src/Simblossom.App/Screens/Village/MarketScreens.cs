@@ -264,7 +264,7 @@ public sealed class MarketStallScreen : GameScreen
 /// </summary>
 public sealed class MarketSceneScreen : GameScreen
 {
-    private const int SceneMillis = 27000;
+    private int SceneMillis => Game.Content.Rules.Presentation.MarketSceneMs;
     private readonly AbsoluteLayout _stage = new() { WidthRequest = DesignWidth, HeightRequest = DesignHeight, InputTransparent = true };
     private readonly Label _caption = Ui.Text("", 13, Fonts.NunitoExtraBold, Palette.Page);
     private readonly Label _tally = Ui.Text("", 13, Fonts.NunitoExtraBold, Palette.Page);

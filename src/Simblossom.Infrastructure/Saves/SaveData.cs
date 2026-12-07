@@ -37,6 +37,8 @@ public sealed class CalendarData
     public int Year { get; set; } = 1;
     public string Season { get; set; } = "Spring";
     public int Day { get; set; } = 1;
+    /// <summary>How long a season was when this was saved; absent when it was the standard 28 days (B30).</summary>
+    public int? SeasonLength { get; set; }
     public string Pace { get; set; } = "Relaxed";
     /// <summary>Today and the next seven days, e.g. "Sunny", "Sunny!" (hot), "Cloudy", "Rain".</summary>
     public List<string> Forecast { get; set; } = [];

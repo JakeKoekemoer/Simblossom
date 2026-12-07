@@ -27,7 +27,6 @@ public sealed record NewGameOptions(
 public static class NewGame
 {
     public const string HomeFieldId = "field";
-    public const int StartingCoins = 150;
 
     /// <summary>The 16 home plots of the design: columns A–D, rows 1–4.</summary>
     public static readonly IReadOnlyList<string> DefaultHomePlotIds =
@@ -57,7 +56,7 @@ public static class NewGame
             Inventory = new PlayerInventory(
                 InventoryService.SatchelCapacity(1, content),
                 InventoryService.StorageCapacity(1, 0, 0, content)),
-            Wallet = new Wallet(StartingCoins),
+            Wallet = new Wallet(content.Rules.NewFarm.Coins),
         };
 
         // Every building starts at level 1 (shack, leaky shed, polytunnel, hutch, trestle table, struggling store…).
@@ -73,8 +72,8 @@ public static class NewGame
         state.Fields[HomeFieldId] = home;
 
         // The shopkeeper's gift.
-        InventoryService.AddSeeds(state.Inventory, "lettuce", 12);
-        InventoryService.AddSeeds(state.Inventory, "turnip", 6);
+        InventoryService.AddSeeds(state.Inventory, "lettuce", content.Rules.NewFarm.LettuceSeeds);
+        InventoryService.AddSeeds(state.Inventory, "turnip", content.Rules.NewFarm.TurnipSeeds);
         state.Tools.SelectedSeed = "lettuce";
         state.Tools.Selected = ToolKind.Hoe;
 

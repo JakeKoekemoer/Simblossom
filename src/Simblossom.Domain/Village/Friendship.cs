@@ -48,7 +48,7 @@ public static class FriendshipService
     public static int WeekIndex(GameDate date) => date.DayIndex / 7;
 
     public static bool IsBirthday(ResidentDef resident, GameDate date) =>
-        resident.BirthdaySeason == date.Season && resident.BirthdayDay == date.Day;
+        resident.BirthdaySeason == date.Season && Math.Min(resident.BirthdayDay, GameDate.DaysPerSeason) == date.Day;
 
     /// <summary>Whether the resident has turned up in this farm's village at all.</summary>
     public static bool IsAround(ResidentDef resident, Simblossom.Domain.State.GameState state, int chapter) =>

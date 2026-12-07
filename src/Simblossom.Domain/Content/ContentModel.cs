@@ -305,6 +305,7 @@ public sealed record InventoryRules(
 /// <summary>Everything the rules read. Built once at start by the ContentLoader and never changed.</summary>
 public sealed record GameContent
 {
+    public required GameRules Rules { get; init; }
     public required IReadOnlyDictionary<string, CropDef> Crops { get; init; }
     public required IReadOnlyList<FenceDef> Fences { get; init; }
     /// <summary>All items, including one produce item per crop.</summary>

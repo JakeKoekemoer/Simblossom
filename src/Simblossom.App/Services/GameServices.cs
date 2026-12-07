@@ -5,6 +5,7 @@ using Simblossom.Domain.Tips;
 using Simblossom.Engine;
 using Simblossom.Infrastructure.Content;
 using Simblossom.Infrastructure.Saves;
+using Simblossom.Infrastructure.Tuning;
 
 namespace Simblossom.App.Services;
 
@@ -25,16 +26,45 @@ public sealed class GameServices
     public GameServices(PackageAssetSource assets, ILogger<GameServices> log)
     {
         _log = log;
-        var source = new PackageContentSource(assets);
-        Content = ContentLoader.Load(source);
-        Layout = FarmLayoutLoader.Load(source);
+        // The player's own numbers (B30) are kept with the app and written over the packaged content before anything reads it.
+        _tuningStore = new TuningStore(FileSystem.AppDataDirectory);
+        var sounds = Simblossom.Audio.AudioTuning.Numbers()
+            .Select(n => new TunableNumber(n.Key, "Music and sounds", n.Name, n.Standard, n.Min, n.Max, n.Step)).ToList();
+        Tuner = new Tuner(new PackageContentSource(assets), _tuningStore.Load(), sounds);
+        Domain.Calendar.GameDate.SetSeasonLength(Content.Rules.Calendar.DaysPerSeason);
         Saves = new SaveRepository(FileSystem.AppDataDirectory, Content, SaveMigrations.All);
         log.LogInformation("Content loaded: {Crops} crops, {Items} items, {Fields} fields", Content.Crops.Count, Content.Items.Count, Layout.Fields.Count);
     }
 
-    public GameContent Content { get; }
+    private readonly TuningStore _tuningStore;
 
-    public FarmLayout Layout { get; }
+    /// <summary>Every number the player can change, and the game as it comes out with their changes.</summary>
+    public Tuner Tuner { get; }
+
+    public GameContent Content => Tuner.Content;
+
+    public FarmLayout Layout => Tuner.Layout;
+
+    /// <summary>Raised after the player's numbers changed and the farm has taken them up.</summary>
+    public event Action? TuningChanged;
+
+    /// <summary>Call after any change through <see cref="Tuner"/>: keeps it, and hands it to the farm being played.</summary>
+    public void ApplyTuning()
+    {
+        try
+        {
+            _tuningStore.Save(Tuner.Profile);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            _log.LogError(e, "Keeping the tuning numbers failed");
+        }
+        Domain.Calendar.GameDate.SetSeasonLength(Content.Rules.Calendar.DaysPerSeason);
+        _real?.Retune(Content, Layout);
+        Session?.Retune(Content, Layout);
+        Save("tuning");
+        TuningChanged?.Invoke();
+    }
 
     public SaveRepository Saves { get; }
 
@@ -151,6 +181,7 @@ public sealed class GameServices
     private void Attach(GameSession session, int slot)
     {
         session.AttachWorld(Layout);
+        session.Retune(Content); // a farm saved under other numbers takes today's sizes
         session.AutosaveRequested += Save;
         Session = session;
         Slot = slot;

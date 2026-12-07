@@ -14,7 +14,6 @@ public readonly record struct CafeNeed(string Item, string Name, int Needed, int
 public static class CafeService
 {
     public const string CoinsItem = "coins";
-    public const int MinChapter = 2;
 
     public static bool IsOpen(GameState s) => RestorationService.IsOpen(s, Buildings.Cafe);
 

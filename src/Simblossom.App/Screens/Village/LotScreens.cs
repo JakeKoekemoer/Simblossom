@@ -143,7 +143,7 @@ public sealed class StandPanel : GameScreen
         if (session is null) return;
 
         var stand = AnimalService.Stand(session.State);
-        _count.Text = $"{stand.Sum(s => s.Quantity)} of {AnimalService.StandCapacity} items · sells 4 a night";
+        _count.Text = $"{stand.Sum(s => s.Quantity)} of {session.Content.Rules.Animals.StandCapacity} items · sells {session.Content.Rules.Animals.StandSellsPerNight} a night";
 
         _onStand.Children.Clear();
         foreach (var s in stand)
