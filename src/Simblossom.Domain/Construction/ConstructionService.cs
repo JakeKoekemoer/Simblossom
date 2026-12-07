@@ -25,6 +25,17 @@ public static class ConstructionService
     /// <summary>2 nights, or 1 with the Workshop's Builder's yard (level 5).</summary>
     public static int Nights(GameState state) => state.Level(Buildings.Workshop) >= 5 ? 1 : 2;
 
+    /// <summary>The level a building is at now (the kitchen's Pantry comes with the Farmhouse).</summary>
+    public static int CurrentLevel(GameState state, GameContent content, string buildingId) =>
+        buildingId == Buildings.Kitchen ? Kitchen.KitchenService.Level(state, content) : state.Level(buildingId);
+
+    /// <summary>The level an upgrade would build. The Pantry is never bought, so the kitchen goes from the hearth to the oven.</summary>
+    public static int NextLevel(GameState state, GameContent content, string buildingId)
+    {
+        int level = CurrentLevel(state, content, buildingId);
+        return buildingId == Buildings.Kitchen ? Math.Max(level, content.Kitchen.PantryLevel) + 1 : level + 1;
+    }
+
     /// <summary>What is missing for the next level, in the order coins then materials. Empty when everything is there.</summary>
     public static IReadOnlyList<Shortfall> Missing(BuildingLevelDef next, Wallet wallet, PlayerInventory inventory)
     {
@@ -59,7 +70,7 @@ public static class ConstructionService
         if (state.Constructing.ContainsKey(buildingId)) return ActionResult.Refused(AlreadyBuilding);
 
         int level = state.Level(buildingId);
-        var next = def.Next(level);
+        var next = def.Next(NextLevel(state, content, buildingId) - 1);
         if (next is null) return ActionResult.Refused(BestLevel);
         if (chapter < next.MinChapter) return ActionResult.Refused($"This opens in Chapter {next.MinChapter}.");
         if (def.Restoration && level == 1) return ActionResult.Refused("The café is restored piece by piece: use the café restoration screen.");
@@ -85,7 +96,7 @@ public static class ConstructionService
             state.Constructing[id]--;
             if (state.Constructing[id] > 0) continue;
             state.Constructing.Remove(id);
-            state.BuildingLevels[id] = state.Level(id) + 1;
+            state.BuildingLevels[id] = NextLevel(state, content, id);
             ApplyLevel(state, content, id);
             finished.Add(id);
         }

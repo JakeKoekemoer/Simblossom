@@ -288,8 +288,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.1 | Save schema 2: `SaveData.CurrentSchemaVersion = 2`, `SaveMigration_1_to_2`, registered where the app builds `SaveRepository`. Later steps extend it. | done | b3dbd5a | 2134/2134 | SaveMigrations.All; the v1 fixture loads through the upgrade |
 | 23.2 | Either/or ingredients in the recipe system; one Pickles recipe. | done | c1ee502 | 2140/2140 | RecipeDef.Choices |
 | 23.3 | Kitchen state and rules (B24): levels, learned dishes, where ingredients come from, batches, quality, satchel-first output; Farmhouse Lv4 gives Lv2. | done | 2814347 | 2162/2162 | KitchenService, kitchen.json |
-| 23.4 | Content: the 23 dishes, `kitchen.json`, bread moved to the kitchen, Smoked fish at Lv4, Farmhouse Lv4 text, Mill Lv4 "Mill & millstones" with instant flour. | done | (pending) | 2177/2177 | 23 dishes; instantFromLevel |
-| 23.5 | Kitchen Lv3–5 construction on the Farmhouse page. | todo |  |  |  |
+| 23.4 | Content: the 23 dishes, `kitchen.json`, bread moved to the kitchen, Smoked fish at Lv4, Farmhouse Lv4 text, Mill Lv4 "Mill & millstones" with instant flour. | done | 347218b | 2177/2177 | 23 dishes; instantFromLevel |
+| 23.5 | Kitchen Lv3–5 construction on the Farmhouse page. | done | (pending) | 2182/2182 | kitchen building; Farmhouse page row (emulator check with 23.6) |
 | 23.6 | Kitchen screen and the cottage card's Cook button. | todo |  |  |  |
 | 23.7 | The `requests` random stream. | todo |  |  |  |
 | 23.8 | The starter chain (B25) and the Journal Requests tab. | todo |  |  |  |

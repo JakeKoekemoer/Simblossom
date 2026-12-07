@@ -95,6 +95,16 @@
       ]
     },
     {
+      "id": "kitchen", "name": "Kitchen", "kind": "farm",
+      "levels": [
+        { "level": 1, "name": "Hearth", "effect": "Cook from the satchel, one dish at a time." },
+        { "level": 2, "name": "Pantry", "effect": "Cook from storage, in batches. Comes free with the Family home." },
+        { "level": 3, "name": "Oven", "effect": "Oven recipes. Includes the Pantry.", "coins": 1200, "materials": { "stone": 20, "iron": 4 } },
+        { "level": 4, "name": "Smokehouse", "effect": "Smoked recipes.", "coins": 2500, "materials": { "timber": 30, "stone": 20, "iron": 8 } },
+        { "level": 5, "name": "Chef's range", "effect": "Feast recipes. Ingredients all Fresh or better make an Exceptional dish.", "coins": 4500, "materials": { "stone": 30, "iron": 15, "paint": 6 } }
+      ]
+    },
+    {
       "id": "mill", "name": "Mill", "kind": "village",
       "levels": [
         { "level": 1, "name": "Derelict mill", "effect": "Silent for now." },

@@ -195,7 +195,8 @@ public static class ContentValidator
                 var level = b.Levels[i];
                 if (level.Level != i + 1) errors.Add($"{where}: level {i + 1} is numbered {level.Level}.");
                 if (string.IsNullOrWhiteSpace(level.Name) || string.IsNullOrWhiteSpace(level.Effect)) errors.Add($"{where} level {i + 1}: name and effect must not be empty.");
-                if (i > 0 && level.Coins <= 0 && level.Needs.Count == 0) errors.Add($"{where} level {i + 1}: an upgrade must cost something.");
+                if (i > 0 && level.Coins <= 0 && level.Needs.Count == 0 && !(key == "kitchen" && i == 1)) // the Pantry comes with the Farmhouse
+                    errors.Add($"{where} level {i + 1}: an upgrade must cost something.");
                 foreach (var (item, n) in level.Needs)
                 {
                     if (!content.Items.ContainsKey(item)) errors.Add($"{where} level {i + 1}: material '{item}' is not an item.");
@@ -203,7 +204,7 @@ public static class ContentValidator
                 }
             }
         }
-        foreach (string id in new[] { "cottage", "shed", "greenhouse", "stall", "coop", "store", "cafe", "workshop", "mill", "depot", "bus", "bench" })
+        foreach (string id in new[] { "cottage", "shed", "greenhouse", "stall", "coop", "store", "cafe", "workshop", "mill", "depot", "bus", "bench", "kitchen" })
             if (!content.Buildings.ContainsKey(id)) errors.Add($"buildings.json: building '{id}' is missing.");
     }
 

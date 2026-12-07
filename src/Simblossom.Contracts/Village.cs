@@ -124,7 +124,8 @@ public sealed record UpgradeRow(
     string Status,
     bool CanAfford,
     string? Locked,
-    string? Missing);
+    string? Missing,
+    int NextLevel = 0);
 
 public sealed record UpgradesSnapshot(IReadOnlyList<UpgradeRow> Rows, int Coins);
 

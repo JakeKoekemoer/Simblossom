@@ -62,10 +62,10 @@ public sealed class UpgradesScreen : GameScreen
         foreach (string group in new[] { "farm", "village" })
         {
             _list.Children.Add(Ui.Text(group == "farm" ? "YOUR FARM" : "VILLAGE", 11, Fonts.NunitoExtraBold, Palette.MutedText));
-            foreach (var row in snapshot.Rows.Where(r => r.Kind == group))
+            foreach (var row in snapshot.Rows.Where(r => r.Kind == group && r.Id != "kitchen")) // the kitchen sits on the Farmhouse page
             {
                 var captured = row;
-                bool selected = row.Id == _selected;
+                bool selected = row.Id == _selected || (row.Id == "cottage" && _selected == "kitchen");
                 var text = Ui.Text($"{row.Name} Lv {row.Level} of {row.MaxLevel}", 13, selected ? Fonts.NunitoExtraBold : Fonts.NunitoBold);
                 text.VerticalOptions = LayoutOptions.Center;
                 var line = new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { text } };
@@ -88,14 +88,17 @@ public sealed class UpgradesScreen : GameScreen
 
         var current = snapshot.Rows.FirstOrDefault(r => r.Id == _selected) ?? snapshot.Rows[0];
         var def = session.Content.Building(current.Id);
-        int previewLevel = _preview == 0 ? Math.Min(current.Level + 1, current.MaxLevel) : _preview;
+        int nextLevel = current.NextLevel > 0 ? current.NextLevel : current.Level + 1;
+        int previewLevel = _preview == 0 ? Math.Min(nextLevel, current.MaxLevel) : _preview;
         var shown = def.Level(previewLevel);
 
         _detail.Children.Clear();
+        if (current.Id == "kitchen")
+            _detail.Children.Add(Ui.Button("upgrades.kitchen.back", "‹ Farmhouse", () => { Select("cottage"); }, ButtonKind.Option));
         var title = Ui.Heading($"Lv {previewLevel} {shown.Name}", 20);
         title.AutomationId = "upgrades.title";
         _detail.Children.Add(title);
-        var marker = previewLevel == current.Level ? "You are here" : previewLevel < current.Level ? "Built" : previewLevel == current.Level + 1 ? "Next level" : "Later";
+        var marker = previewLevel == current.Level ? "You are here" : previewLevel < current.Level ? "Built" : previewLevel == nextLevel ? "Next level" : "Later";
         _detail.Children.Add(Ui.Text($"{current.Name} · {marker}", 12, Fonts.NunitoBold, Palette.MutedText));
 
         // The level strip: 5 (or 10) chips, your level marked "You".
@@ -136,7 +139,14 @@ public sealed class UpgradesScreen : GameScreen
         effect.AutomationId = "upgrades.effect";
         _detail.Children.Add(effect);
 
-        if (previewLevel != current.Level + 1 || current.NextName is null)
+        var kitchen = current.Id == "cottage" ? snapshot.Rows.FirstOrDefault(r => r.Id == "kitchen") : null;
+        if (kitchen is not null)
+        {
+            string next = kitchen.Status.Length > 0 ? kitchen.Status : $"next: {kitchen.NextName}";
+            _detail.Children.Add(Ui.Button("upgrades.kitchen", $"Kitchen · {kitchen.LevelName} · Lv {kitchen.Level} of {kitchen.MaxLevel} · {next} ›", () => Select("kitchen"), ButtonKind.Option));
+        }
+
+        if (previewLevel != nextLevel || current.NextName is null)
         {
             if (current.NextName is null && previewLevel == current.Level) _detail.Children.Add(Ui.Text("Fully upgraded. Nothing more to build here.", 12.5, Fonts.NunitoBold, Palette.SageDeep));
             return;

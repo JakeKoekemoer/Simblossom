@@ -9,12 +9,12 @@ public sealed partial class GameSession
 {
     private CommandResult DoUpgrade(string buildingId)
     {
-        int before = State.Level(buildingId);
+        int next = Content.Buildings.ContainsKey(buildingId) ? ConstructionService.NextLevel(State, Content, buildingId) : 0;
         var result = ConstructionService.Book(State, Content, buildingId, Chapter);
         if (!result.Ok) return From(result);
 
         Raise(new CoinsChanged(State.Wallet.Coins));
-        Raise(new BuildingBooked(buildingId, before + 1));
+        Raise(new BuildingBooked(buildingId, next));
         RequestAutosave("upgrade");
         return From(result);
     }
@@ -38,9 +38,10 @@ public sealed partial class GameSession
         var rows = new List<UpgradeRow>();
         foreach (var def in Content.Buildings.Values.OrderBy(b => b.Kind, StringComparer.Ordinal).ThenBy(b => Array.IndexOf(Buildings.All.ToArray(), b.Id)))
         {
-            int level = State.Level(def.Id);
+            int level = ConstructionService.CurrentLevel(State, Content, def.Id);
+            int nextNumber = ConstructionService.NextLevel(State, Content, def.Id);
             var current = def.Level(level);
-            var next = def.Next(level);
+            var next = def.Next(nextNumber - 1);
             string status = ConstructionService.StatusWords(State, def.Id) is { } building ? $"Building · {building.ToLowerInvariant()}" : next is null ? "Fully upgraded" : "";
 
             var materials = next is null
@@ -55,7 +56,8 @@ public sealed partial class GameSession
                 next?.Name, next?.Effect, next?.Coins ?? 0, materials, status,
                 next is not null && missing.Count == 0 && locked is null && !State.Constructing.ContainsKey(def.Id),
                 locked,
-                missing.Count == 0 ? null : ConstructionService.MissingWords(missing, Content)));
+                missing.Count == 0 ? null : ConstructionService.MissingWords(missing, Content),
+                next is null ? 0 : nextNumber));
         }
         return new UpgradesSnapshot(rows, State.Wallet.Coins);
     }
