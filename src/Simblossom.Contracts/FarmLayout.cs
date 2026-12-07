@@ -41,7 +41,9 @@ public sealed record LotLayout(
     int Price,
     Pt? Sign,
     string? OverlayAsset,
-    PlacedArt Farmland);
+    PlacedArt Farmland,
+    int Stars = 0,
+    string? StarsText = null);
 
 public sealed record BuildingLayout(string Id, string Name, Box HitBox, Pt Origin, float Scale, Pt Sparkle);
 

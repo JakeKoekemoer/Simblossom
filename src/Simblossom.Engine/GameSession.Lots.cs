@@ -6,6 +6,7 @@ using Simblossom.Domain.Inventory;
 using Simblossom.Domain.Player;
 using Simblossom.Domain.State;
 using Simblossom.Domain.Calendar;
+using Simblossom.Domain.Village;
 
 namespace Simblossom.Engine;
 
@@ -24,7 +25,7 @@ public sealed partial class GameSession
         var lot = World?.Layout.Lot(lotKey);
         if (lot is null || !lot.IsParcel) return CommandResult.Refused("That isn't land for sale.");
         if (State.Flags.GetValueOrDefault($"lot.owned.{lotKey}") != 0) return CommandResult.Refused("You already own this.");
-        if (Chapter < 2) return CommandResult.Refused(LandOpensChapterMessage);
+        if (LandBlocker(lotKey) is { } why) return CommandResult.Refused(why);
         if (State.Wallet.Coins < lot.Price) return CommandResult.Refused($"You need {lot.Price - State.Wallet.Coins} more coins.");
 
         State.Wallet.Coins -= lot.Price;
@@ -33,6 +34,16 @@ public sealed partial class GameSession
         Raise(new CoinsChanged(State.Wallet.Coins));
         RequestAutosave("land");
         return new CommandResult(true, Note: $"{lot.Name} is yours. It's an empty lot you can build on.");
+    }
+
+    /// <summary>Why a parcel is not for sale yet (coins aside), or null when it is.</summary>
+    public string? LandBlocker(string lotKey)
+    {
+        var lot = World?.Layout.Lot(lotKey);
+        if (lot is null || !lot.IsParcel) return null;
+        if (Chapter < 2) return LandOpensChapterMessage;
+        if (World!.Layout.AcrossRiver(lot) && State.Level(Buildings.Footbridge) < 2) return "Mend the footbridge first.";
+        return InnService.Stars(State) < lot.Stars ? lot.StarsText : null;
     }
 
     private CommandResult DoBuildOnLot(string lotKey, string itemKey)

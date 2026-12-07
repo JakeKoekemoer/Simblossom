@@ -28,5 +28,15 @@
         "check":  "farm: with the bridge mended the land is for sale",
         "status":  "pass",
         "detail":  "For sale · 2,500"
+    },
+    {
+        "check":  "land: River meadow is bought",
+        "status":  "pass",
+        "detail":  "+ Build"
+    },
+    {
+        "check":  "land: the hillside waits for stars",
+        "status":  "pass",
+        "detail":  "Cook for the valley and they\u0027ll sell you the hillside."
     }
 ]

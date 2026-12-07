@@ -612,9 +612,12 @@ public sealed partial class FarmScreen
         if (forSale)
         {
             int coins = _session!.State.Wallet.Coins;
-            bool open = _session.Chapter >= 2;
-            string reason = !open ? "Not for sale yet" : coins >= lot.Price ? $"Buy for {lot.Price}" : $"Need {lot.Price - coins} more";
-            ShowCard("lot", lot.Name, $"Room for {plots} plots · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)} coins",
+            string? blocked = _session.LandBlocker(lotKey);
+            bool open = blocked is null;
+            bool starsShort = !open && lot.Stars > Simblossom.Domain.Village.InnService.Stars(_session.State) && _session.Chapter >= 2;
+            string reason = starsShort ? $"Needs {lot.Stars} ★" : !open ? "Not for sale yet" : coins >= lot.Price ? $"Buy for {lot.Price}" : $"Need {lot.Price - coins} more";
+            string detail = starsShort ? blocked! : $"Room for {plots} plots · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)} coins";
+            ShowCard("lot", lot.Name, detail,
                 ("farm.card.buy", reason, open && coins >= lot.Price ? ButtonKind.Main : ButtonKind.NotYet, () =>
                 {
                     var result = Do(new BuyLand(lotKey));

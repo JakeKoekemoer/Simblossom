@@ -299,8 +299,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.12 | The Inn board and the Tasting menu (B26). | done | cac1b38 | 2260/2260 | Inn board and Tasting menu; P23-inn 12/12 |
 | 23.13 | Stars, the Cookbook and the new story predicates (C11). | done | 07657cf | 2271/2271 | Cookbook and story conditions; P23-inn 14/14 |
 | 23.14 | Farm map extension: 2280 × 700, camera, tiles, overview, nav grid. | done | 4836b7b | 2278/2278 | Farm 2280 wide with river; P23-land 3/3 |
-| 23.15 | River, footbridge and its note (B27). | done | (pending) | 2285/2285 | Footbridge and its note; P23-land 6/6 |
-| 23.16 | The four parcels (B27). | todo |  |  |  |
+| 23.15 | River, footbridge and its note (B27). | done | de569c3 | 2285/2285 | Footbridge and its note; P23-land 6/6 |
+| 23.16 | The four parcels (B27). | done | (pending) | 2294/2294 | Four parcels with their gates; P23-land 8/8 |
 | 23.17 | Sprinklers (B28). | todo |  |  |  |
 | 23.18 | The full migration and its tests (B29). | todo |  |  |  |
 | 23.19 | Morning summary rows, tip cards, Field guide pages, the three cooking steps of the walkthrough, and the new sounds. | todo |  |  |  |

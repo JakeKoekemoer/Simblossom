@@ -2273,7 +2273,9 @@
     2042,
     282
    ],
-   "overlay": "asset:farm/lots/lot_overlay_hillside"
+   "overlay": "asset:farm/lots/lot_overlay_hillside",
+   "stars": 10,
+   "starsText": "Cook for the valley and they'll sell you the hillside."
   },
   {
    "key": "longacre",
@@ -2449,7 +2451,9 @@
     2084,
     126
    ],
-   "overlay": "asset:farm/lots/lot_overlay_longacre"
+   "overlay": "asset:farm/lots/lot_overlay_longacre",
+   "stars": 20,
+   "starsText": "Long acre goes to a name the valley knows."
   }
  ],
  "build": {

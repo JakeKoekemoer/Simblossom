@@ -161,7 +161,9 @@ public static class FarmLayoutLoader
                 l.TryGetProperty("price", out var price) ? price.GetInt32() : 0,
                 l.TryGetProperty("sign", out var sign) ? Point(sign) : null,
                 l.TryGetProperty("overlay", out var overlay) ? AssetKey(overlay.GetString()) : null,
-                Art(l.GetProperty("farm"))));
+                Art(l.GetProperty("farm")),
+                l.TryGetProperty("stars", out var stars) ? stars.GetInt32() : 0,
+                l.TryGetProperty("starsText", out var starsText) ? starsText.GetString() : null));
         }
 
         var placement = root.GetProperty("buildingPlacement");

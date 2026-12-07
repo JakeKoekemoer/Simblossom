@@ -38,4 +38,13 @@ Read-Scenes
 Check 'farm: with the bridge mended the land is for sale' (Has 'farm.tag.lot.river') (Label-Of 'farm.tag.lot.river')
 Shot 'P23-32-across-the-river'
 
+Send-Debug 'coins 20000' 500
+Send-Debug 'walk lot:river' 3000
+[void](Tap-Id 'farm.card.buy' 1500)
+Check 'land: River meadow is bought' (-not (Has 'farm.tag.lot.river') -or (Label-Of 'farm.tag.lot.river') -eq '+ Build') (Label-Of 'farm.tag.lot.river')
+Shot 'P23-34-meadow-bought'
+Send-Debug 'walk lot:hillside' 6000
+Check 'land: the hillside waits for stars' ((Label-Of 'farm.card.buy') -like 'Needs 10*') (Label-Of 'farm.card.detail')
+Shot 'P23-35-hillside-stars'
+
 Finish-Checks 'P23land'
