@@ -77,7 +77,7 @@ Check 'workshop: Harvest crates are made at once' (@((Get-Toasts) -match 'Harves
 [void](Tap-Id 'workshop.bay.feed' 700)
 Check 'workshop: feeding a bay that does not exist says so' (@((Get-Toasts) -match 'compost bay').Count -gt 0)
 [void](Tap-Id 'workshop.tab.mill' 900)
-Check 'workshop: the Mill tab shows flour and bread' ((Has 'workshop.make.flour') -and (Has 'workshop.make.bread'))
+Check 'workshop: the Mill tab shows flour, and bread has moved to the kitchen' ((Has 'workshop.make.flour') -and -not (Has 'workshop.make.bread'))
 [void](Tap-Id 'workshop.make.flour' 800)
 Check 'workshop: a recipe says what its place needs' (@((Get-Toasts) -match 'Mill Lv 2').Count -gt 0)
 Shot 'P8-07-workshop-mill'
@@ -93,9 +93,15 @@ Send-Debug 'screen kitchen' 1500
 Check 'kitchen: the screen opens' (Screen-Is 'kitchen')
 Check 'kitchen: jam, pickles and flower bundles are listed' ((Has 'kitchen.recipe.jam_strawberry') -and (Has 'kitchen.recipe.pickles') -and (Has 'kitchen.recipe.flower_bundle'))
 Shot 'P8-08-kitchen'
-[void](Tap-Id 'kitchen.make.jam_strawberry' 900)
+Send-Debug 'flag dish.jam_strawberry 1' 300
+Send-Debug 'flag dish.jam_blueberry 1' 300
+Send-Debug 'screen farm' 900
+Send-Debug 'screen kitchen:jam_strawberry' 1500
+[void](Tap-Id 'kitchen.cook1' 900)
 Check 'kitchen: cooking is done at once' (@((Get-Toasts) -match 'Made 1 strawberry jam').Count -gt 0)
-[void](Tap-Id 'kitchen.make.jam_blueberry' 700)
+Send-Debug 'screen farm' 900
+Send-Debug 'screen kitchen:jam_blueberry' 1500
+[void](Tap-Id 'kitchen.cook1' 700)
 Check 'kitchen: missing ingredients are listed' (@((Get-Toasts) -match 'You need 3 more blueberry').Count -gt 0)
 
 # ---- Café restoration ----

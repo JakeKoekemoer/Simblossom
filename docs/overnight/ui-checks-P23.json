@@ -1,0 +1,67 @@
+[
+    {
+        "check":  "kitchen: the cottage card offers Cook on day one",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: Cook opens the Kitchen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: the first hearth says so",
+        "status":  "pass",
+        "detail":  "Hearth · Lv 1 ›"
+    },
+    {
+        "check":  "kitchen: what can be cooked is picked first",
+        "status":  "pass",
+        "detail":  "Lettuce salad"
+    },
+    {
+        "check":  "kitchen: the hearth has one Cook button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: the salad is cooked at once",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "kitchen: and you now have one",
+        "status":  "pass",
+        "detail":  "Sells for 32 · 38 at market · you have 1"
+    },
+    {
+        "check":  "kitchen: an unlearned dish shows ? ? ? and a hint",
+        "status":  "pass",
+        "detail":  "A neighbour might teach you this."
+    },
+    {
+        "check":  "upgrades: the level chip opens the kitchen levels",
+        "status":  "pass",
+        "detail":  "Lv 3 Oven"
+    },
+    {
+        "check":  "upgrades: the Farmhouse page has a Kitchen row",
+        "status":  "pass",
+        "detail":  "Kitchen · Hearth · Lv 1 of 5 · next: Oven ›"
+    },
+    {
+        "check":  "pantry: batches appear",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pickles: both ways are offered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pickles: five jars from turnips",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

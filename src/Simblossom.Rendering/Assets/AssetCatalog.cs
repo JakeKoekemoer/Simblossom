@@ -73,6 +73,9 @@ public sealed class AssetCatalog
 
     public bool Contains(string key) => _byKey.ContainsKey(key);
 
+    /// <summary>Added to a key to draw the art as a one-colour silhouette.</summary>
+    public const string ShadowSuffix = "!shadow";
+
     public AssetEntry? Find(string key) => _byKey.GetValueOrDefault(key);
 
     /// <summary>The compiled art for a key. Never throws and never returns an empty list: failures give fallback art.</summary>
@@ -81,6 +84,18 @@ public sealed class AssetCatalog
         lock (_gate)
         {
             if (_drawLists.TryGetValue(key, out var cached)) return cached;
+        }
+
+        // The shape of something not found yet ("dishes/bread!shadow").
+        if (key.EndsWith(ShadowSuffix, StringComparison.Ordinal))
+        {
+            var shadow = GetDocument(key[..^ShadowSuffix.Length]) is { } art ? DrawListCompiler.Compile(art, null, -1, Silhouette.Ink) : GetDrawList(key[..^ShadowSuffix.Length]);
+            lock (_gate)
+            {
+                if (_drawLists.TryGetValue(key, out var raced)) return raced;
+                _drawLists[key] = shadow;
+            }
+            return shadow;
         }
 
         // A recoloured piece of clothing ("farmer/top_oat@6"): the same art drawn with the swatch swapped in.

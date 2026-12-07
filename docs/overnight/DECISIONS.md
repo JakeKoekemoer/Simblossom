@@ -196,3 +196,4 @@
 | 191 | P23 | Commit 1b23577 is step 23.4 (the 23 dishes, millstones) although its message says P23.3; history is left as it is (no amend). | A failed edit left the previous message file in place. |
 | 192 | P23 | The kitchen counts as open from Chapter 1 on, after Prologue step p1, or at Farmhouse Lv4. So the market crowd can ask for preserves on a young farm (a lettuce salad is one). | B24 access and B10: only what the player can make. |
 | 193 | P23 | The hearth's refusal adds that it cooks from the satchel only when the missing ingredients are in the shed. | Otherwise the shed's stock looks ignored for no reason. |
+| 194 | P23 | Unlearned dishes draw as a faint one-colour silhouette ("!shadow" asset keys); the mushroom fry's hint is "Gather some wild mushrooms to learn this." | The spec names silhouettes and hints but not this one's words. |

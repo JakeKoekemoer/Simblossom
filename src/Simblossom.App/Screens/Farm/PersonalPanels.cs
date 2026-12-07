@@ -12,6 +12,7 @@ public static class ItemArt
     public static string Icon(string itemId)
     {
         if (Ui.Catalog is not null && Ui.Catalog.Contains("produce/" + itemId)) return "produce/" + itemId;
+        if (Ui.Catalog is not null && Ui.Catalog.Contains("dishes/" + itemId)) return "dishes/" + itemId;
         return itemId switch
         {
             "timber" => "props/stump",

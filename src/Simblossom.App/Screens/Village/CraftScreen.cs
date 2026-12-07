@@ -8,7 +8,7 @@ using Simblossom.Engine;
 namespace Simblossom.App.Screens.Village;
 
 /// <summary>
-/// The workshop (Tools / Farm items / Mill tabs), the kitchen and the mill (Appendix D "Workshop", B16). Every
+/// The workshop (Tools / Farm items / Mill tabs) and the mill (Appendix D "Workshop", B16). Every
 /// recipe lists what it needs and what you have; a greyed Make still answers and says exactly what is missing.
 /// </summary>
 public sealed class CraftScreen : GameScreen
@@ -71,7 +71,7 @@ public sealed class CraftScreen : GameScreen
         var snap = session.BuildWorkshop(DataPlace);
 
         _title.Text = _place == "workshop" ? "Workshop" : snap.Title;
-        _sub.Text = _place == "kitchen" ? $"Farmhouse Lv {snap.Level}" : $"{snap.Title} Lv {snap.Level}";
+        _sub.Text = $"{snap.Title} Lv {snap.Level}";
         _coins.Text = $"{snap.Coins:N0}";
         foreach (var (name, button) in _tabButtons) button.Kind = name == _tab ? ButtonKind.Suggested : ButtonKind.Option;
 
