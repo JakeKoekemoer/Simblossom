@@ -94,7 +94,7 @@ public static class Buildings
     /// <summary>The Old Inn in the village (0.2.0, Appendix B26).</summary>
     public const string Inn = "inn";
 
-    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench, Kitchen];
+    public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench, Kitchen, Inn];
 }
 
 /// <summary>Everything about one farm that the save file keeps. Mutated only by the Engine through commands and the night.</summary>

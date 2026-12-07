@@ -20,6 +20,7 @@ public sealed record MarketInput(
     int RegularHearts = 0,
     int FarmhouseLevel = 1,
     bool CafeOpen = false,
+    int? CafeVisitors = null,
     int ExtraVisitors = 0,
     int VisitorPercent = 100,
     int CharmPerMille = 1000,
@@ -95,7 +96,7 @@ public static class MarketSimulator
         if (input.StallLevel >= 2) count += m.LingerBonus;
         count += m.RegularPerHeart * Math.Clamp(input.RegularHearts, 0, 5);
         if (saturday && input.FarmhouseLevel >= m.GuestsFarmhouseLevel) count += m.GuestsBonus;
-        if (input.CafeOpen) count += m.CafeBonus;
+        if (input.CafeOpen) count += input.CafeVisitors ?? m.CafeBonus;
 
         long percent = 100;
         long scale = 1;

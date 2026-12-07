@@ -174,16 +174,18 @@ public sealed class UpgradesScreen : GameScreen
         {
             label = current.Locked;
             kind = ButtonKind.NotYet;
-            tap = () => Host.Toast($"{current.Locked}: the story brings this one.");
+            tap = () => Host.Toast(current.Locked.StartsWith("Opens", StringComparison.Ordinal) ? $"{current.Locked}: the story brings this one." : $"{current.Locked}.");
         }
         else
         {
-            label = current.Id == "cafe" && current.Level == 1 ? "Restore it at the café" : current.Kind == "farm" ? "Ask the shopkeeper" : "Help fund this upgrade";
-            kind = current.CanAfford || (current.Id == "cafe" && current.Level == 1) ? ButtonKind.Main : ButtonKind.NotYet;
+            // The café and the Old Inn are restored piece by piece on their own screens.
+            string? restore = current.Level != 1 ? null : current.Id switch { "cafe" => "cafe", "inn" => "innrestore", _ => null };
+            label = restore is not null ? current.Id == "inn" ? "Restore it at the inn" : "Restore it at the café" : current.Kind == "farm" ? "Ask the shopkeeper" : "Help fund this upgrade";
+            kind = current.CanAfford || restore is not null ? ButtonKind.Main : ButtonKind.NotYet;
             string id = current.Id;
             tap = () =>
             {
-                if (id == "cafe" && current.Level == 1 && Host.Knows("cafe")) { Host.Go("cafe"); return; }
+                if (restore is not null && Host.Knows(restore)) { Host.Go(restore); return; }
                 var result = session.Execute(new UpgradeBuilding(id));
                 if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
                 Refresh();

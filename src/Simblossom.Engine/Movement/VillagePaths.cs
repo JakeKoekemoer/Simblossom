@@ -8,7 +8,7 @@ namespace Simblossom.Engine.Movement;
 /// </summary>
 public static class VillagePaths
 {
-    public static readonly IReadOnlyList<string> Places = ["farm", "workshop", "cafe", "store", "market", "bus", "mill", "depot"];
+    public static readonly IReadOnlyList<string> Places = ["farm", "workshop", "cafe", "store", "market", "bus", "mill", "depot", "inn"];
 
     private static readonly Dictionary<string, Pt> Nodes = new(StringComparer.Ordinal)
     {
@@ -20,6 +20,8 @@ public static class VillagePaths
         ["bus"] = new Pt(262, 298),
         ["mill"] = new Pt(786, 218),
         ["depot"] = new Pt(812, 377),
+        ["inn"] = new Pt(366, 94),
+        ["j.inn"] = new Pt(400, 160),
         ["j.west"] = new Pt(240, 250),
         ["j.centre"] = new Pt(450, 240),
         ["j.east"] = new Pt(690, 262),
@@ -31,6 +33,7 @@ public static class VillagePaths
         ("farm", "j.west"), ("bus", "j.west"), ("workshop", "j.west"), ("j.west", "j.centre"),
         ("cafe", "j.centre"), ("market", "j.centre"), ("store", "j.centre"), ("store", "j.east"),
         ("mill", "j.east"), ("j.east", "j.south"), ("market", "j.south"), ("depot", "j.south"),
+        ("inn", "j.inn"), ("j.inn", "j.centre"), ("j.inn", "workshop"),
     ];
 
     public static Pt Position(string place) => Nodes.TryGetValue(place, out var p) ? p : throw new ArgumentException($"Unknown place '{place}'.", nameof(place));

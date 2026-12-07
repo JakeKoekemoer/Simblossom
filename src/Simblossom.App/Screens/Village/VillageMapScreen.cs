@@ -25,9 +25,11 @@ public sealed class VillageMapScreen : GameScreen
         new("market", "Market square", "Set up your weekend stall.", "marketstall", "Go to market", null),
         new("bus", "Bus stop", "Saturday visitors arrive here once the bus stop is built. It opens when you build it in Buildings & upgrades.", null, "OK", "bus"),
         new("mill", "Mill", "Grinds corn into flour (and, later, bread). It opens when you restore it in Buildings & upgrades.", "workshop:mill", "Go to the mill", "mill"),
+        new("inn", "Old Inn", "Boards on the windows. It was the valley's kitchen once.", "innrestore", "Look inside", "inn"),
         new("depot", "Co-op depot", "Neighbours' goods and bigger orders, once the depot is built. It opens when you build it in Buildings & upgrades.", null, "OK", "depot"),
     ];
 
+    private readonly AssetIcon _inn;
     private readonly Border _token;
     private readonly Label _title;
     private readonly Border _card;
@@ -40,6 +42,9 @@ public sealed class VillageMapScreen : GameScreen
     public VillageMapScreen(ScreenHost host) : base("map", host, isPanel: false)
     {
         Place(new AssetIcon("scenes/village_map", 915) { WidthRequest = DesignWidth, HeightRequest = DesignHeight }, 0, 0, DesignWidth, DesignHeight);
+        // The Old Inn and its lane lie over the map, boarded up or open.
+        _inn = new AssetIcon("scenes/village_inn_closed", 915) { WidthRequest = DesignWidth, HeightRequest = DesignHeight, InputTransparent = true };
+        Place(_inn, 0, 0, DesignWidth, DesignHeight);
 
         _title = Ui.Text("", 13, Fonts.NunitoExtraBold);
         _title.AutomationId = "map.title";
@@ -237,6 +242,7 @@ public sealed class VillageMapScreen : GameScreen
             ["bus"] = [226.4, 330.2, 71.3, 67.8],
             ["mill"] = [730.0, 60.0, 112.0, 152.0],
             ["depot"] = [757.8, 290.0, 100.3, 86.0],
+            ["inn"] = [318.0, 10.0, 100.0, 82.0],
         };
     }
 
@@ -281,13 +287,14 @@ public sealed class VillageMapScreen : GameScreen
     {
         var session = Game.Session;
         if (session is null) return;
+        _inn.Key = session.State.Level("inn") >= 2 ? "scenes/village_inn_open" : "scenes/village_inn_closed";
         foreach (var info in Places)
         {
             bool closed = info.Building is not null && session.State.Level(info.Building) < 2;
             var tag = _tags[info.Id];
             tag.StrokeDashArray = closed ? new DoubleCollection { 3, 2 } : null;
             tag.BackgroundColor = closed ? Palette.PageShade : Palette.Page;
-            if (tag.Content is Label label) label.Text = closed ? $"{info.Name} · closed" : info.Name;
+            if (tag.Content is Label label) label.Text = closed ? $"{info.Name} · {(info.Id == "inn" ? "boarded up" : "closed")}" : info.Name;
         }
     }
 
@@ -362,6 +369,7 @@ public sealed class VillageMapScreen : GameScreen
         blurb.AutomationId = "map.card.text";
         _cardBody.Children.Add(blurb);
         if (info.Id == "cafe" && session.State.Level("cafe") >= 2) blurb.Text = "Open for business. The smell of toast drifts down the lane.";
+        if (info.Id == "inn" && !closed) blurb.Text = "The range is lit again. The board by the door has its requests.";
         if (info.Id == "market") blurb.Text = session.State.Date.IsMarketDay ? "The market is open today. Set up your stall." : "The market opens on Saturday and Sunday. You can set up the stall any day.";
         if (info.Id == "store") blurb.Text = session.State.Date.IsStoreBuyingDay ? "Seeds and supplies, and the shopkeeper's news. The store buys produce today." : "Seeds and supplies. The store buys produce on weekdays only.";
 
@@ -388,8 +396,10 @@ public sealed class VillageMapScreen : GameScreen
             }
         }
 
-        string? screen = closed ? null : info.Screen;
-        string goLabel = closed ? "OK" : info.GoLabel;
+        // The inn can be looked into while it is still shut: that is where it is restored.
+        bool inside = closed && info.Id != "inn";
+        string? screen = inside ? null : info.Screen;
+        string goLabel = inside ? "OK" : info.GoLabel;
         if (!closed && info.Id == "depot")
         {
             // The depot: the Chapter 5 meeting, otherwise just a look.

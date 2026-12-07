@@ -1,0 +1,38 @@
+# Phase 23 UI checks: the Old Inn.
+#   .\scripts\ui\checks\P23-inn.ps1
+. "$PSScriptRoot\Common.ps1"
+
+function Screen-Is([string]$Id) { (Get-Map).Screen -eq $Id }
+function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
+function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
+function Read-Scenes { for ($i = 0; $i -lt 14 -and (Has 'scene.next'); $i++) { [void](Tap-Id 'scene.next' 900) } }
+
+Restart-App
+Send-Debug 'deleteslots' 1500
+Send-Debug 'newfarm 2026 1' 5000
+Send-Debug 'screen map' 2000
+Read-Scenes
+Check 'map: the Old Inn is boarded up' ((Label-Of 'map.tag.inn') -like 'Old Inn*boarded up') (Label-Of 'map.tag.inn')
+Shot 'P23-11-map-boarded'
+
+Send-Debug 'chapter 3' 500
+Send-Debug 'flag chefs_notebook 1' 300
+Send-Debug 'coins 5000' 300
+Send-Debug 'storage 600' 300
+foreach ($item in 'timber', 'stone', 'paint') { Send-Debug "stall $item standard 60" 300 }
+Send-Debug 'screen innrestore' 2000
+Read-Scenes
+Check 'inn: the restoration screen opens' (Screen-Is 'innrestore') ''
+Shot 'P23-12-inn-restoration'
+foreach ($item in 'timber', 'stone', 'paint', 'coins') { [void](Tap-Id "innrestore.give.$item" 900) }
+[void](Tap-Id 'innrestore.reopen' 1500)
+Read-Scenes
+Check 'inn: it reopens' ((Label-Of 'innrestore.state') -eq 'Open for business') (Label-Of 'innrestore.state')
+Shot 'P23-13-inn-open'
+
+Send-Debug 'screen map' 2000
+Read-Scenes
+Check 'map: the tag loses boarded up' ((Label-Of 'map.tag.inn') -eq 'Old Inn') (Label-Of 'map.tag.inn')
+Shot 'P23-14-map-open'
+
+Finish-Checks 'P23inn'

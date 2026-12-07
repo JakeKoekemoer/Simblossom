@@ -216,7 +216,12 @@ public sealed record ReopenCafe : ICommand;
 
 public sealed record CafeBar(string Item, string Name, int Needed, int Given, int Have);
 
-public sealed record CafeSnapshot(bool Open, bool Unlocked, IReadOnlyList<CafeBar> Bars, bool AllFull, string Story);
+public sealed record CafeSnapshot(bool Open, bool Unlocked, IReadOnlyList<CafeBar> Bars, bool AllFull, string Story, string? LockedText = null);
+
+// The Old Inn restoration (0.2.0, Appendix B26) uses the café's shapes.
+public sealed record GiveToInn(string Item) : ICommand;
+
+public sealed record ReopenInn : ICommand;
 
 // The story (Phase 9)
 

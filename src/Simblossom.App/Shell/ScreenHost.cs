@@ -276,7 +276,7 @@ public sealed class ScreenHost : Grid
     /// <summary>Which music a screen has: the farm and its personal screens, the village, the market, the evening, the finale.</summary>
     public static Simblossom.Audio.MusicPlace PlaceFor(string screen) => screen switch
     {
-        "map" or "store" or "counter" or "resident" or "cafe" or "contract" or "deliver" => Simblossom.Audio.MusicPlace.Village,
+        "map" or "store" or "counter" or "resident" or "cafe" or "innrestore" or "contract" or "deliver" => Simblossom.Audio.MusicPlace.Village,
         "marketstall" or "marketscene" or "marketresults" => Simblossom.Audio.MusicPlace.Market,
         "endofday" or "morning" => Simblossom.Audio.MusicPlace.Evening,
         "intro" => Simblossom.Audio.MusicPlace.IntroCity,
@@ -532,7 +532,7 @@ public sealed class ScreenHost : Grid
     /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so. The village map, the store, its counter, the upgrades and the market are there to learn on.</summary>
     private static readonly HashSet<string> PracticeBlocked = new(StringComparer.Ordinal)
     {
-        "resident", "workshop", "kitchen", "build", "stand", "greenhouse", "cafe", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
+        "resident", "workshop", "kitchen", "build", "stand", "greenhouse", "cafe", "innrestore", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
     };
 
     public void ShowFarm()

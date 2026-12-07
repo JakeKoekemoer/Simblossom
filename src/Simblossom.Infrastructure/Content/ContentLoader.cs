@@ -44,6 +44,7 @@ public static class ContentLoader
         Require(kitchen?.OpensAfter, "kitchen.json", "opensAfter", problems);
         var requests = Read(source, "kitchen-requests.json", ContentJson.Default.RequestRules, problems);
         Require(requests?.Chain, "kitchen-requests.json", "chain", problems);
+        var inn = Read(source, "inn.json", ContentJson.Default.InnRules, problems);
         var lines = ReadOptional(source, "story/lines.json", ContentJson.Default.LinesFile, problems);
         var chapters = Read(source, "story/chapters.json", ContentJson.Default.ChaptersFile, problems);
         var scenes = Read(source, "story/scenes.json", ContentJson.Default.ScenesFile, problems);
@@ -113,6 +114,7 @@ public static class ContentLoader
         {
             Kitchen = kitchen!,
             Requests = requests!,
+            Inn = inn!,
             Crops = cropMap,
             Fences = fences!.Fences!,
             Items = itemMap,
@@ -269,6 +271,7 @@ public sealed record GuideFile(IReadOnlyList<Domain.Guide.GuideArticleDef>? Arti
 [JsonSerializable(typeof(RecipesFile))]
 [JsonSerializable(typeof(Simblossom.Domain.Kitchen.KitchenRules))]
 [JsonSerializable(typeof(Simblossom.Domain.Kitchen.RequestRules))]
+[JsonSerializable(typeof(Simblossom.Domain.Village.InnRules))]
 [JsonSerializable(typeof(LinesFile))]
 [JsonSerializable(typeof(ChaptersFile))]
 [JsonSerializable(typeof(ScenesFile))]

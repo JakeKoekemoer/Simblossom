@@ -202,3 +202,5 @@
 | 197 | P23 | "Send it over" on K8 sends the cheapest Exceptional dish held; its reward is 1.6 × that dish's wholesale. | The player keeps the better ones. |
 | 198 | P23 | **Owner review:** the weekly request lines, two per neighbour, in `content/kitchen-requests.json`. | C13 asks the run to write them. |
 | 199 | P23 | A weekly request only asks for a dish the current kitchen can cook, and picks a neighbour who isn't already on the board while there is one. | No request that cannot be met; variety. |
+| 200 | P23 | **Owner review:** Old Inn wording: the level effects in `content/buildings.json`, the two descriptions on its restoration screen, and the map card ("Boards on the windows. It was the valley's kitchen once." / "The range is lit again. The board by the door has its requests."). | C13 asks the run to write them. |
+| 201 | P23 | "Chapter 2 complete" for the inn means the farm is in Chapter 3 or later. The restoration screen is reachable while boarded up and says what it still waits for. | B26. |

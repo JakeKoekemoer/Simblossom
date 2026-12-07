@@ -70,6 +70,8 @@ public sealed partial class GameSession
         EndingSeen => DoEndingSeen(),
         GiveToCafe c => DoGiveToCafe(c.Item),
         ReopenCafe => DoReopenCafe(),
+        GiveToInn c => DoGiveToInn(c.Item),
+        ReopenInn => DoReopenInn(),
         FinishScene c => DoFinishScene(c.SceneId),
         PickChoice c => DoPickChoice(c.SceneId, c.Line, c.Choice),
         OpenChat c => DoOpenChat(c.ResidentId),
@@ -263,6 +265,7 @@ public sealed partial class GameSession
             RegularHearts: State.Residents.TryGetValue("market_regular", out var regular) ? FriendshipService.Hearts(regular, Content) : 0,
             FarmhouseLevel: State.Level(Buildings.Farmhouse),
             CafeOpen: State.Level(Buildings.Cafe) >= 2,
+            CafeVisitors: InnService.CafeVisitorBonus(State, Content),
             VisitorPercent: big ? 150 : 100,
             CharmPerMille: Charm.MultiplierPerMille,
             Fish: stallFish.Select(f => f.Fish).ToList());

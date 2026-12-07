@@ -1,0 +1,22 @@
+[
+    {
+        "check":  "map: the Old Inn is boarded up",
+        "status":  "pass",
+        "detail":  "Old Inn · boarded up"
+    },
+    {
+        "check":  "inn: the restoration screen opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "inn: it reopens",
+        "status":  "pass",
+        "detail":  "Open for business"
+    },
+    {
+        "check":  "map: the tag loses boarded up",
+        "status":  "pass",
+        "detail":  "Old Inn"
+    }
+]

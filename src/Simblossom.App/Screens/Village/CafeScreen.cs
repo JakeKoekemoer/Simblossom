@@ -6,7 +6,10 @@ using Simblossom.Contracts;
 
 namespace Simblossom.App.Screens.Village;
 
-/// <summary>"Café restoration" (Appendix D): picture on the left, a give / need row for each thing on the right.</summary>
+/// <summary>
+/// "Café restoration" and "Old Inn restoration" (Appendix D): picture on the left, a give / need row for each thing on
+/// the right. The control ids start with the screen's own id.
+/// </summary>
 public sealed class CafeScreen : GameScreen
 {
     private readonly VerticalStackLayout _bars = new() { Spacing = 7 };
@@ -14,28 +17,38 @@ public sealed class CafeScreen : GameScreen
     private readonly UiButton _reopen;
     private readonly AssetIcon _picture;
 
-    public CafeScreen(ScreenHost host) : base("cafe", host, isPanel: false)
-    {
-        Place(Ui.RoundButton("cafe.back", null, () => Host.Back(), size: 44, glyph: "‹"), 16, 12);
-        Place(Ui.Heading("Café restoration", 21), 72, 20);
+    public const string Cafe = "cafe", Inn = "innrestore";
 
-        _picture = new AssetIcon("buildings/cafe_lv1_closed_up", 300);
+    private readonly string _id;
+    private bool Old => _id == Inn;
+
+    public CafeScreen(ScreenHost host, string id = Cafe) : base(id, host, isPanel: false)
+    {
+        _id = id;
+        Place(Ui.RoundButton($"{_id}.back", null, () => Host.Back(), size: 44, glyph: "‹"), 16, 12);
+        Place(Ui.Heading(Old ? "Old Inn restoration" : "Café restoration", 21), 72, 20);
+
+        _picture = new AssetIcon(Art(false), Old ? 224 : 300) { HorizontalOptions = LayoutOptions.Center };
         _story = Ui.Text("", 12.5, Fonts.NunitoSemiBold);
-        _story.AutomationId = "cafe.story";
+        _story.AutomationId = $"{_id}.story";
         _state = Ui.Text("", 12.5, Fonts.NunitoExtraBold, Palette.SageDeep);
-        _state.AutomationId = "cafe.state";
+        _state.AutomationId = $"{_id}.state";
 
         var left = new VerticalStackLayout { Spacing = 8, Children = { _picture, _state, _story } };
-        Place(Ui.Panel("cafe.left", left, padding: new Thickness(14, 10)), 20, 68, 330, 332);
+        Place(Ui.Panel($"{_id}.left", left, padding: new Thickness(14, 10)), 20, 68, 330, 332);
 
-        _reopen = Ui.Button("cafe.reopen", "Reopen the café", Reopen, ButtonKind.NotYet);
+        _reopen = Ui.Button($"{_id}.reopen", Old ? "Reopen the inn" : "Reopen the café", Reopen, ButtonKind.NotYet);
         var right = new VerticalStackLayout
         {
             Spacing = 8,
             Children = { Ui.Text("Give a little at a time. Nothing is lost, and there is no deadline.", 12, Fonts.NunitoSemiBold, Palette.MutedText), _bars, _reopen },
         };
-        Place(Ui.Panel("cafe.right", new ScrollView { Content = right, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(16, 12)), 366, 68, 530, 332);
+        Place(Ui.Panel($"{_id}.right", new ScrollView { Content = right, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(16, 12)), 366, 68, 530, 332);
     }
+
+    private string Art(bool open) => Old
+        ? open ? "buildings/inn_lv2_reopened_kitchen" : "buildings/inn_lv1_boarded_up_inn"
+        : open ? "buildings/cafe_lv2_reopened" : "buildings/cafe_lv1_closed_up";
 
     public override void OnShown(string? argument) => Refresh();
 
@@ -43,11 +56,11 @@ public sealed class CafeScreen : GameScreen
     {
         var session = Game.Session;
         if (session is null) return;
-        var cafe = session.BuildCafe();
+        var cafe = Old ? session.BuildInnRestoration() : session.BuildCafe();
 
-        _state.Text = cafe.Open ? "Open for business" : cafe.Unlocked ? "Closed · waiting to be restored" : "Closed · opens in Chapter 2";
+        _state.Text = cafe.Open ? "Open for business" : cafe.Unlocked ? "Closed · waiting to be restored" : $"Closed · {cafe.LockedText?.Replace("Opens", "opens").Replace("Needs", "needs")}";
         _story.Text = cafe.Story;
-        _picture.Key = cafe.Open ? "buildings/cafe_lv2_reopened" : "buildings/cafe_lv1_closed_up";
+        _picture.Key = Art(cafe.Open);
 
         _bars.Children.Clear();
         foreach (var bar in cafe.Bars)
@@ -55,12 +68,12 @@ public sealed class CafeScreen : GameScreen
             string item = bar.Item;
             bool full = bar.Given >= bar.Needed;
             var name = Ui.Text(bar.Name, 13, Fonts.NunitoExtraBold);
-            name.AutomationId = $"cafe.bar.{bar.Item}";
+            name.AutomationId = $"{_id}.bar.{bar.Item}";
             var words = Ui.Text(cafe.Open ? "Done" : full ? $"{bar.Given} of {bar.Needed} · full" : $"{bar.Given} of {bar.Needed} · you have {bar.Have}", 11.5, Fonts.NunitoSemiBold, Palette.MutedText);
-            words.AutomationId = $"cafe.words.{bar.Item}";
+            words.AutomationId = $"{_id}.words.{bar.Item}";
             var texts = new VerticalStackLayout { Spacing = 1, VerticalOptions = LayoutOptions.Center, Children = { name, words } };
 
-            var give = Ui.Button($"cafe.give.{bar.Item}", full || cafe.Open ? "Full" : "Give", () => Give(item), full || cafe.Open ? ButtonKind.NotYet : ButtonKind.Main, fontSize: 13);
+            var give = Ui.Button($"{_id}.give.{bar.Item}", full || cafe.Open ? "Full" : "Give", () => Give(item), full || cafe.Open ? ButtonKind.NotYet : ButtonKind.Main, fontSize: 13);
             give.MinimumHeightRequest = 38;
             give.WidthRequest = 84;
             give.VerticalOptions = LayoutOptions.Center;
@@ -77,21 +90,21 @@ public sealed class CafeScreen : GameScreen
             _bars.Children.Add(row);
         }
 
-        _reopen.Text = cafe.Open ? "The café is open" : "Reopen the café";
+        _reopen.Text = Old ? cafe.Open ? "The inn is open" : "Reopen the inn" : cafe.Open ? "The café is open" : "Reopen the café";
         _reopen.Kind = cafe.AllFull && !cafe.Open ? ButtonKind.Main : ButtonKind.NotYet;
         Host.Report();
     }
 
     private void Give(string item)
     {
-        var result = Game.Session?.Execute(new GiveToCafe(item));
+        var result = Game.Session?.Execute(Old ? new GiveToInn(item) : new GiveToCafe(item));
         if (result is { Ok: false, Reason: not null }) Host.Toast(result.Value.Reason);
         Refresh();
     }
 
     private void Reopen()
     {
-        var result = Game.Session?.Execute(new ReopenCafe());
+        var result = Game.Session?.Execute(Old ? new ReopenInn() : new ReopenCafe());
         if (result is { Ok: false, Reason: not null }) Host.Toast(result.Value.Reason);
         Refresh();
     }

@@ -230,7 +230,7 @@ public static class ContentValidator
                 }
             }
         }
-        foreach (string id in new[] { "cottage", "shed", "greenhouse", "stall", "coop", "store", "cafe", "workshop", "mill", "depot", "bus", "bench", "kitchen" })
+        foreach (string id in new[] { "cottage", "shed", "greenhouse", "stall", "coop", "store", "cafe", "workshop", "mill", "depot", "bus", "bench", "kitchen", "inn" })
             if (!content.Buildings.ContainsKey(id)) errors.Add($"buildings.json: building '{id}' is missing.");
     }
 

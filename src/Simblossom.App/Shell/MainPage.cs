@@ -93,6 +93,7 @@ public sealed class MainPage : ContentPage
         _host.Register("stand", () => new StandPanel(_host));
         _host.Register("greenhouse", () => new GreenhousePanel(_host));
         _host.Register("cafe", () => new CafeScreen(_host));
+        _host.Register("innrestore", () => new CafeScreen(_host, CafeScreen.Inn));
         _host.Register("scene", () => new SceneScreen(_host));
         _host.Register("journal", () => new JournalScreen(_host));
         _host.Register("deliver", () => new DeliverScreen(_host));

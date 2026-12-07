@@ -49,7 +49,7 @@ public sealed partial class GameSession
                 : next.Needs.OrderBy(p => p.Key, StringComparer.Ordinal)
                     .Select(p => new MaterialNeed(p.Key, Content.Item(p.Key).Name, p.Value, State.Inventory.CountEverywhere(p.Key))).ToList();
             var missing = next is null ? [] : ConstructionService.Missing(next, State.Wallet, State.Inventory);
-            string? locked = next is not null && Chapter < next.MinChapter ? $"Opens in Chapter {next.MinChapter}" : null;
+            string? locked = next is null ? null : ConstructionService.Locked(State, next, Chapter);
 
             rows.Add(new UpgradeRow(
                 def.Id, def.Name, def.Kind, level, def.MaxLevel, current.Name, current.Effect,

@@ -63,6 +63,15 @@ public static class ConstructionService
         };
     }
 
+    /// <summary>What the next level still waits for (the story, a thing to find, or stars), or null.</summary>
+    public static string? Locked(GameState state, BuildingLevelDef next, int chapter)
+    {
+        if (chapter < next.MinChapter) return $"Opens in Chapter {next.MinChapter}";
+        if (next.RequiresFlag is not null && state.Flags.GetValueOrDefault(next.RequiresFlag) == 0) return $"Needs {next.Requires}";
+        int stars = Village.InnService.Stars(state);
+        return stars < next.MinStars ? $"Needs {next.MinStars} ★ · you have {stars}" : null;
+    }
+
     /// <summary>Pays for the next level and books the work. The chapter says which projects are open yet.</summary>
     public static ActionResult Book(GameState state, GameContent content, string buildingId, int chapter)
     {
@@ -72,8 +81,12 @@ public static class ConstructionService
         int level = state.Level(buildingId);
         var next = def.Next(NextLevel(state, content, buildingId) - 1);
         if (next is null) return ActionResult.Refused(BestLevel);
-        if (chapter < next.MinChapter) return ActionResult.Refused($"This opens in Chapter {next.MinChapter}.");
-        if (def.Restoration && level == 1) return ActionResult.Refused("The café is restored piece by piece: use the café restoration screen.");
+        if (Locked(state, next, chapter) is { } why) return ActionResult.Refused(RestorationService.Sentence(why));
+        if (def.Restoration && level == 1)
+        {
+            string called = buildingId == Buildings.Inn ? "Old Inn" : "café";
+            return ActionResult.Refused($"The {called} is restored piece by piece: use the {called} restoration screen.");
+        }
 
         var missing = Missing(next, state.Wallet, state.Inventory);
         if (missing.Count > 0) return ActionResult.Refused(MissingWords(missing, content));
@@ -110,6 +123,9 @@ public static class ConstructionService
         {
             case Buildings.Farmhouse:
                 StaminaService.SetFarmhouseLevel(state.Player.Stamina, state.Level(Buildings.Farmhouse), content);
+                break;
+            case Buildings.Inn:
+                Village.InnService.ApplyLevel(state, content);
                 break;
             case Buildings.Shed:
                 state.Inventory.Storage.Capacity = InventoryService.StorageCapacity(state.Level(Buildings.Shed), state.StorageSheds, state.HarvestCrates, content);

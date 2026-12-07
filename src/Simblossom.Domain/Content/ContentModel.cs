@@ -224,7 +224,10 @@ public sealed record BuildingLevelDef(
     string Effect,
     int Coins = 0,
     IReadOnlyDictionary<string, int>? Materials = null,
-    int MinChapter = 0)
+    int MinChapter = 0,
+    int MinStars = 0,
+    string? RequiresFlag = null,
+    string? Requires = null)
 {
     public IReadOnlyDictionary<string, int> Needs => Materials ?? new Dictionary<string, int>();
 }
@@ -308,6 +311,8 @@ public sealed record GameContent
     public Domain.Kitchen.KitchenRules Kitchen { get; init; } = Domain.Kitchen.KitchenRules.Default;
     /// <summary>Requests from the village (content/kitchen-requests.json).</summary>
     public Domain.Kitchen.RequestRules Requests { get; init; } = Domain.Kitchen.RequestRules.Empty;
+    /// <summary>The Old Inn (content/inn.json).</summary>
+    public Domain.Village.InnRules Inn { get; init; } = Domain.Village.InnRules.Default;
     public Domain.Story.StoryContent Story { get; init; } = Domain.Story.StoryContent.Empty;
     /// <summary>The farm charm numbers (content/charm.json).</summary>
     public Domain.Charm.CharmRules Charm { get; init; } = Domain.Charm.CharmRules.Empty;
