@@ -16,21 +16,35 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
+. "$PSScriptRoot\TestLog.ps1"
+Start-TestRun $(if ($Step) { "gate for step $Step" } else { 'build and unit tests' })
+
 if (-not $SkipBuild) {
+    Write-TestLog 'SECTION' 'Build'
     $build = & dotnet build Simblossom.sln -c Debug -v q -nologo 2>&1
     if ($LASTEXITCODE -ne 0) {
         $build | Select-String -Pattern 'error' | Select-Object -First 40 | ForEach-Object { Write-Host $_.Line }
         Write-Host 'GATE FAILED: build' -ForegroundColor Red
+        Write-TestLog 'FAIL' 'Build'
+        Complete-TestRun
         exit 1
     }
     $warn = ($build | Select-String -Pattern '^\s+(\d+) Warning\(s\)' | Select-Object -Last 1)
     Write-Host "Build OK. $($warn.Line.Trim())"
+    Write-TestLog 'PASS' 'Build'
 }
 
 $passed = 0; $total = 0; $failed = 0
 $hasTests = Test-Path (Join-Path $root 'tests\*\*.csproj')
 if ($hasTests) {
-    $test = & dotnet test Simblossom.sln -c Debug --no-build -nologo 2>&1
+    Write-TestLog 'SECTION' 'Unit tests'
+    $test = & dotnet test Simblossom.sln -c Debug --no-build -nologo 2>&1 | ForEach-Object {
+        if ("$_" -match 'Failed:\s+(\d+), Passed:\s+(\d+), Skipped:\s+\d+, Total:\s+\d+.*- (\S+)\.dll') {
+            Write-TestLog 'UNIT' "$($Matches[2])|$($Matches[1])"
+            if ([int]$Matches[1] -eq 0) { Write-TestLog 'PASS' "$($Matches[3]) ($($Matches[2]) tests)" } else { Write-TestLog 'FAIL' "$($Matches[3]) ($($Matches[1]) failed)" }
+        } elseif ("$_" -match '^\s+Failed (\S+)') { Write-TestLog 'FAIL' $Matches[1] }
+        $_
+    }
     $testExit = $LASTEXITCODE
     foreach ($line in $test) {
         if ("$line" -match 'Failed:\s+(\d+), Passed:\s+(\d+), Skipped:\s+(\d+), Total:\s+(\d+)') {
@@ -40,11 +54,13 @@ if ($hasTests) {
     if ($testExit -ne 0 -or $failed -gt 0) {
         $test | Select-String -Pattern '\[FAIL\]|error|Failed ' | Select-Object -First 40 | ForEach-Object { Write-Host $_.Line }
         Write-Host "GATE FAILED: tests ($failed failed, $passed/$total passed)" -ForegroundColor Red
+        Complete-TestRun
         exit 1
     }
 }
 $summary = if ($hasTests) { "$passed/$total" } else { 'not run: no test projects yet' }
 Write-Host "Tests: $summary"
+Complete-TestRun
 
 if ($Step) {
     # PROGRESS.md: the previous step's "(pending)" becomes its commit hash; this step's row is marked,

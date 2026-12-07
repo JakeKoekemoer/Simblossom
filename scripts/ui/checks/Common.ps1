@@ -1,8 +1,15 @@
 # Helpers shared by the per-phase UI check scripts. Dot-source it:  . "$PSScriptRoot\Common.ps1"
 . "$PSScriptRoot\..\..\env.ps1"
+. "$PSScriptRoot\..\..\TestLog.ps1"
 
 $script:CheckResults = New-Object System.Collections.Generic.List[object]
 $script:UiDir = Split-Path -Parent $PSScriptRoot
+
+# A check script run on its own opens the test window itself; under Invoke-Tests.ps1 it joins that run.
+if (-not $env:SB_TEST_RUN) {
+    $caller = @(Get-PSCallStack | Where-Object { $_.ScriptName -and $_.ScriptName -notlike '*Common.ps1' })
+    Start-TestRun $(if ($caller.Count) { Split-Path -Leaf $caller[0].ScriptName } else { 'emulator checks' })
+}
 
 # Restarts the app and waits until its first screen is up, so every check script starts from the same place.
 function Restart-App([int]$TimeoutSeconds = 60, [switch]$Free) {
@@ -95,6 +102,7 @@ function Card-Clear {
 function Check([string]$Name, [bool]$Ok, [string]$Detail = '') {
     $script:CheckResults.Add([pscustomobject]@{ check = $Name; status = $(if ($Ok) { 'pass' } else { 'fail' }); detail = $Detail })
     Write-Host ("{0}  {1}  {2}" -f $(if ($Ok) { 'PASS' } else { 'FAIL' }), $Name, $Detail)
+    Write-TestLog $(if ($Ok) { 'PASS' } else { 'FAIL' }) $(if ($Detail -and -not $Ok) { "$Name ($Detail)" } else { $Name })
 }
 
 function Finish-Checks([string]$Phase) {
@@ -102,5 +110,8 @@ function Finish-Checks([string]$Phase) {
     [System.IO.File]::WriteAllText($out, ($script:CheckResults | ConvertTo-Json -Depth 4), (New-Object System.Text.UTF8Encoding($false)))
     $pass = @($script:CheckResults | Where-Object { $_.status -eq 'pass' }).Count
     Write-Host "$Phase UI checks: $pass / $($script:CheckResults.Count) passed. Results: $out"
+    Write-TestLog 'NOTE' "$Phase UI checks: $pass / $($script:CheckResults.Count) passed"
+    if ($env:SB_CHECK_FINISHED) { [System.IO.File]::WriteAllText($env:SB_CHECK_FINISHED, '') }
+    if (-not $env:SB_TEST_RUN) { Complete-TestRun }
     if ($pass -ne $script:CheckResults.Count) { exit 1 }
 }

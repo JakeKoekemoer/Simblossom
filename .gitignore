@@ -12,3 +12,6 @@ TestResults/
 _handoff.tar.gz
 # copies the Claude app saves when sharing files
 Claude outputs/
+
+# live test log read by the test window (scripts/Watch-Tests.ps1)
+.testrun/
