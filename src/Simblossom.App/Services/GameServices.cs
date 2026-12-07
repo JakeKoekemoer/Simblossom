@@ -28,7 +28,7 @@ public sealed class GameServices
         var source = new PackageContentSource(assets);
         Content = ContentLoader.Load(source);
         Layout = FarmLayoutLoader.Load(source);
-        Saves = new SaveRepository(FileSystem.AppDataDirectory, Content);
+        Saves = new SaveRepository(FileSystem.AppDataDirectory, Content, SaveMigrations.All);
         log.LogInformation("Content loaded: {Crops} crops, {Items} items, {Fields} fields", Content.Crops.Count, Content.Items.Count, Layout.Fields.Count);
     }
 

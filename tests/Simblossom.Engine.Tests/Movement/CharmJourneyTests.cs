@@ -71,7 +71,7 @@ public class CharmJourneyTests
         Directory.CreateDirectory(folder);
         try
         {
-            var repo = new SaveRepository(folder, Farm.Content);
+            var repo = new SaveRepository(folder, Farm.Content, SaveMigrations.All);
             repo.Save(1, w.Farm.State);
             var loaded = new GameSession(repo.Load(1).State!, Farm.Content);
             loaded.AttachWorld(layout);

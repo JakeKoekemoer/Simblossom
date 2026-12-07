@@ -20,7 +20,7 @@ public sealed class TempSaves : IDisposable
     {
         Root = Path.Combine(Path.GetTempPath(), "simblossom-tests", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Root);
-        Repository = new SaveRepository(Root, Content, migrations);
+        Repository = new SaveRepository(Root, Content, migrations ?? SaveMigrations.All);   // what the app registers
     }
 
     public string Root { get; }
@@ -204,7 +204,7 @@ public class SaveRoundTripTests
     {
         var root = JsonNode.Parse(SaveRepository.Serialize(TempSaves.PlayedFarm().State))!.AsObject();
 
-        Assert.Equal(1, root["schemaVersion"]!.GetValue<int>());
+        Assert.Equal(2, root["schemaVersion"]!.GetValue<int>());
         foreach (string part in new[] { "seed", "rngStates", "calendar", "player", "farm", "inventory", "economy", "village", "story", "residents", "settings" })
             Assert.True(root.ContainsKey(part), part);
         Assert.Equal(7, root["rngStates"]!.AsObject().Count); // weather, yield, market, events, orders (SB-8) fishing and (SB-27) bench
@@ -541,7 +541,7 @@ public class SaveMigrationTests
     [Fact]
     public void AnOlderSave_IsUpgradedStepByStep()
     {
-        using var saves = new TempSaves([new V0ToV1()]);
+        using var saves = new TempSaves([new V0ToV1(), .. SaveMigrations.All]);
         var root = JsonNode.Parse(SaveRepository.Serialize(TempSaves.PlayedFarm().State))!.AsObject();
         root["schemaVersion"] = 0;
         root.Remove("economy");

@@ -284,8 +284,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 ## Phase 23 - 0.2.0, the kitchen update (owner, 7 Dec)
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 23.0 | Test window beside the emulator | done | (pending) | 2130/2130 | Invoke-Tests.ps1; P22 33/33 through the window |
-| 23.1 | Save schema 2: `SaveData.CurrentSchemaVersion = 2`, `SaveMigration_1_to_2`, registered where the app builds `SaveRepository`. Later steps extend it. | todo |  |  |  |
+| 23.0 | Test window beside the emulator | done | 9eaafd1 | 2130/2130 | Invoke-Tests.ps1; P22 33/33 through the window |
+| 23.1 | Save schema 2: `SaveData.CurrentSchemaVersion = 2`, `SaveMigration_1_to_2`, registered where the app builds `SaveRepository`. Later steps extend it. | done | (pending) | 2134/2134 | SaveMigrations.All; the v1 fixture loads through the upgrade |
 | 23.2 | Either/or ingredients in the recipe system; one Pickles recipe. | todo |  |  |  |
 | 23.3 | Kitchen state and rules (B24): levels, learned dishes, where ingredients come from, batches, quality, satchel-first output; Farmhouse Lv4 gives Lv2. | todo |  |  |  |
 | 23.4 | Content: the 23 dishes, `kitchen.json`, bread moved to the kitchen, Smoked fish at Lv4, Farmhouse Lv4 text, Mill Lv4 "Mill & millstones" with instant flour. | todo |  |  |  |

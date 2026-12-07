@@ -2,13 +2,13 @@ using System.Text.Json.Serialization;
 
 namespace Simblossom.Infrastructure.Saves;
 
-// The save file's shape, schema version 1 (SPEC §3.8). Plain data only; SaveMapper turns it into game state and back.
+// The save file's shape, schema version 2 (SPEC §3.8). Plain data only; SaveMapper turns it into game state and back.
 // New optional parts may be added without a version bump as long as old files still load; anything else needs an
 // ISaveMigration.
 
 public sealed class SaveData
 {
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     public int SchemaVersion { get; set; } = CurrentSchemaVersion;
     public ulong Seed { get; set; }
