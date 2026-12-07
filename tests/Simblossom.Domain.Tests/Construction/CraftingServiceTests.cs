@@ -32,10 +32,10 @@ public class CraftingServiceTests
     [Fact]
     public void Recipes_AreLoaded_AndConsistent()
     {
-        Assert.Equal(29, Content.Recipes.Count); // 16 + 10 decoration recipes (SB-19) + Smoked fish (SB-11) + Mended and Fine rod (SB-14)
+        Assert.Equal(28, Content.Recipes.Count); // 16 + 10 decoration recipes (SB-19) + Smoked fish (SB-11) + Mended and Fine rod (SB-14)
         Assert.Equal(["basket2", "bird_bath", "bunting", "can2", "can3", "compostbay", "crates", "flower_bed", "garden_bench", "hoe2", "lantern_post", "planter_box", "rail_fence", "rod2", "rod3", "satchel2", "satchel3", "scarecrow", "stepping_stones", "wind_chime"],
             CraftingService.For(Content, "workshop").Select(r => r.Id).Order(StringComparer.Ordinal));
-        Assert.Equal(6, CraftingService.For(Content, "kitchen").Count); // SB-11 added Smoked fish
+        Assert.Equal(5, CraftingService.For(Content, "kitchen").Count); // SB-11 added Smoked fish; Pickles became one recipe (0.2.0)
         Assert.Empty(ContentValidator.Validate(Content));
     }
 
@@ -155,12 +155,12 @@ public class CraftingServiceTests
         mixed.BuildingLevels["cottage"] = 4;
         Give(mixed, "carrot", 2, Quality.Exceptional);
         Give(mixed, "carrot", 2, Quality.Fresh);
-        CraftingService.Start(mixed, Content, "pickles_carrot", 1);
+        CraftingService.Start(mixed, Content, "pickles", 1, "carrot");
 
         var best = NewState();
         best.BuildingLevels["cottage"] = 4;
         Give(best, "carrot", 4, Quality.Exceptional);
-        CraftingService.Start(best, Content, "pickles_carrot", 1);
+        CraftingService.Start(best, Content, "pickles", 1, "carrot");
 
         Assert.Equal(1, mixed.Inventory.Storage.Count("pickles", Quality.Standard) + mixed.Inventory.Satchel.Count("pickles", Quality.Standard));
         Assert.Equal(1, best.Inventory.Storage.Count("pickles", Quality.Exceptional) + best.Inventory.Satchel.Count("pickles", Quality.Exceptional));

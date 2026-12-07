@@ -166,8 +166,8 @@ public static class FieldGuide
     private static void AddUsedIn(List<string> body, string id, GameContent content)
     {
         var uses = new List<string>();
-        foreach (var recipe in content.Recipes.Values.Where(r => r.Needs.ContainsKey(id)).OrderBy(r => r.Name, StringComparer.Ordinal))
-            uses.Add($"[[recipe.{recipe.Id}|{recipe.Name}]] ({recipe.Needs[id]})");
+        foreach (var recipe in content.Recipes.Values.Where(r => r.IngredientIds().Contains(id)).OrderBy(r => r.Name, StringComparer.Ordinal))
+            uses.Add($"[[recipe.{recipe.Id}|{recipe.Name}]] ({recipe.NeedSets().First(s => s.Needs.ContainsKey(id)).Needs[id]})");
         foreach (var building in content.Buildings.Values.OrderBy(b => b.Name, StringComparer.Ordinal))
         {
             var levels = building.Levels.Where(l => l.Needs.ContainsKey(id)).Select(l => l.Level).ToList();
@@ -210,7 +210,7 @@ public static class FieldGuide
                 "bay" => "the [[recipe.compostbay|Compost bay]]",
                 _ => $"the {PlaceLink(recipe.Place)} Lv {recipe.MinLevel}",
             }),
-            new("Needs", string.Join(", ", recipe.Needs.Select(n => $"{IngredientLink(n.Key, content)} ×{n.Value}"))),
+            new("Needs", string.Join(" or ", recipe.NeedSets().Select(set => string.Join(", ", set.Needs.Select(n => $"{IngredientLink(n.Key, content)} ×{n.Value}"))))),
         };
         if (recipe.Coins > 0) facts.Add(new GuideFact("Costs", $"{recipe.Coins} coins"));
         facts.Add(new GuideFact("Ready", recipe.Nights == 0 ? "at once" : recipe.Nights == 1 ? "after 1 night" : $"after {recipe.Nights} nights"));

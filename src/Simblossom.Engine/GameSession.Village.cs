@@ -38,7 +38,7 @@ public sealed partial class GameSession
         SetStallPrice c => DoSetStallPrice(c.Price),
         OpenStall => DoOpenStall(),
         UpgradeBuilding c => DoUpgrade(c.BuildingId),
-        Craft c => DoCraft(c.RecipeId),
+        Craft c => DoCraft(c.RecipeId, c.Choice, c.Count),
         FeedCompostBay => DoFeedBay(),
         ClearDebris c => DoClearDebris(c.SpotId),
         ClearClutter c => DoClearClutter(c.SpotId),

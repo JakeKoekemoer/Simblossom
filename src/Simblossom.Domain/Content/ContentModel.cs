@@ -252,7 +252,31 @@ public sealed record RecipeDef(
     int MinChapter = 0,
     string? Item = null,
     int Quantity = 1,
-    string? Effect = null);
+    string? Effect = null,
+    IReadOnlyList<RecipeChoice>? Choices = null)
+{
+    /// <summary>The ingredient sets to choose between: each is the recipe's fixed needs plus one choice. One set when there is no choice.</summary>
+    public IEnumerable<(string? Choice, IReadOnlyDictionary<string, int> Needs)> NeedSets()
+    {
+        if (Choices is null || Choices.Count == 0)
+        {
+            yield return (null, Needs);
+            yield break;
+        }
+        foreach (var choice in Choices)
+        {
+            var all = new Dictionary<string, int>(Needs, StringComparer.Ordinal);
+            foreach (var (item, n) in choice.Needs) all[item] = all.GetValueOrDefault(item) + n;
+            yield return (choice.Id, all);
+        }
+    }
+
+    /// <summary>Every item the recipe can take, whichever choice is made.</summary>
+    public IEnumerable<string> IngredientIds() => NeedSets().SelectMany(s => s.Needs.Keys).Distinct(StringComparer.Ordinal);
+}
+
+/// <summary>One side of an either/or ingredient (Pickles: with carrots or with turnips). Never mixed.</summary>
+public sealed record RecipeChoice(string Id, string Name, IReadOnlyDictionary<string, int> Needs);
 
 /// <summary>Satchel and storage sizes (content/items.json "inventory", Appendix B15).</summary>
 public sealed record InventoryRules(

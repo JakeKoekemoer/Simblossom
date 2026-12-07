@@ -68,8 +68,9 @@ public static class CraftingService
         state.Jobs.Count(j => content.Recipe(j.Recipe).Place == place);
 
     /// <summary>Why the recipe can't start right now, in words, or null when it can. A greyed button says this.</summary>
-    public static string? Blocker(GameState state, GameContent content, RecipeDef recipe, int chapter)
+    public static string? Blocker(GameState state, GameContent content, RecipeDef recipe, int chapter, string? choice = null)
     {
+        if (choice is not null && recipe.NeedSets().All(s => s.Choice != choice)) return "There is no such choice.";
         int level = PlaceLevel(state, recipe.Place);
         if (recipe.Place == "bay" && state.Flags.GetValueOrDefault(BayFlag) == 0) return "Build a compost bay at the workshop first.";
         if (level < recipe.MinLevel)
@@ -89,7 +90,7 @@ public static class CraftingService
         if (recipe.Nights > 0 && JobsAt(state, content, recipe.Place) >= Capacity(state, recipe.Place))
             return "That's all the work there's room for at once. Try again tomorrow.";
 
-        var missing = Missing(state, recipe, content);
+        var missing = Missing(state, recipe, content, choice);
         if (missing.Any(m => m.Item == FishInventory.AnyFish) && FishInventory.TooFine(state.Inventory, content) > 0 && FishInventory.Smokable(state.Inventory, content).Count == 0)
             return FishInventory.TooFineToSmoke;
         if (missing.Count > 0) return ConstructionService.MissingWords(missing, content);
@@ -99,11 +100,23 @@ public static class CraftingService
         return null;
     }
 
-    public static IReadOnlyList<Shortfall> Missing(GameState state, RecipeDef recipe, GameContent content)
+    /// <summary>The ingredient set a recipe would use: the choice asked for, else the first that nothing is missing from, else the first.</summary>
+    public static (string? Choice, IReadOnlyDictionary<string, int> Needs) NeedsFor(GameState state, GameContent content, RecipeDef recipe, string? choice = null)
+    {
+        var sets = recipe.NeedSets().ToList();
+        if (choice is not null) return sets.First(s => s.Choice == choice);
+        foreach (var set in sets) if (Shortfalls(state, content, recipe.Coins, set.Needs).Count == 0) return set;
+        return sets[0];
+    }
+
+    public static IReadOnlyList<Shortfall> Missing(GameState state, RecipeDef recipe, GameContent content, string? choice = null) =>
+        Shortfalls(state, content, recipe.Coins, NeedsFor(state, content, recipe, choice).Needs);
+
+    private static List<Shortfall> Shortfalls(GameState state, GameContent content, int coins, IReadOnlyDictionary<string, int> needs)
     {
         var list = new List<Shortfall>();
-        if (state.Wallet.Coins < recipe.Coins) list.Add(new Shortfall(Shortfall.Coins, recipe.Coins - state.Wallet.Coins));
-        foreach (var (item, need) in recipe.Needs.OrderBy(p => p.Key, StringComparer.Ordinal))
+        if (state.Wallet.Coins < coins) list.Add(new Shortfall(Shortfall.Coins, coins - state.Wallet.Coins));
+        foreach (var (item, need) in needs.OrderBy(p => p.Key, StringComparer.Ordinal))
         {
             int have = item == FishInventory.AnyFish ? FishInventory.Smokable(state.Inventory, content).Count : state.Inventory.CountEverywhere(item);
             if (have < need) list.Add(new Shortfall(item, need - have));
@@ -111,14 +124,15 @@ public static class CraftingService
         return list;
     }
 
-    public static ActionResult Start(GameState state, GameContent content, string recipeId, int chapter)
+    public static ActionResult Start(GameState state, GameContent content, string recipeId, int chapter, string? choice = null)
     {
         if (!content.Recipes.TryGetValue(recipeId, out var recipe)) return ActionResult.Refused("There is no such recipe.");
-        if (Blocker(state, content, recipe, chapter) is { } why) return ActionResult.Refused(why);
+        if (Blocker(state, content, recipe, chapter, choice) is { } why) return ActionResult.Refused(why);
 
+        var needs = NeedsFor(state, content, recipe, choice).Needs;
         state.Wallet.Coins -= recipe.Coins;
         var taken = new List<ItemStack>();
-        foreach (var (item, need) in recipe.Needs)
+        foreach (var (item, need) in needs)
         {
             if (item == FishInventory.AnyFish)
             {

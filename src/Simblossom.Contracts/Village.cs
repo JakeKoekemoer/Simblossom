@@ -131,7 +131,7 @@ public sealed record UpgradesSnapshot(IReadOnlyList<UpgradeRow> Rows, int Coins)
 // Workshop, kitchen, mill, compost bay (Phase 8)
 
 /// <summary>Start a recipe at the workshop, kitchen or mill.</summary>
-public sealed record Craft(string RecipeId) : ICommand;
+public sealed record Craft(string RecipeId, string? Choice = null, int Count = 1) : ICommand;
 
 /// <summary>Put crop scraps into the compost bay (in fives).</summary>
 public sealed record FeedCompostBay : ICommand;

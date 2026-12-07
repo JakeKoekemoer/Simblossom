@@ -91,7 +91,7 @@ Send-Debug 'level cottage 4' 300
 Send-Debug 'item strawberry 3' 300
 Send-Debug 'screen kitchen' 1500
 Check 'kitchen: the screen opens' (Screen-Is 'kitchen')
-Check 'kitchen: jam, pickles and flower bundles are listed' ((Has 'kitchen.recipe.jam_strawberry') -and (Has 'kitchen.recipe.pickles_carrot') -and (Has 'kitchen.recipe.flower_bundle'))
+Check 'kitchen: jam, pickles and flower bundles are listed' ((Has 'kitchen.recipe.jam_strawberry') -and (Has 'kitchen.recipe.pickles') -and (Has 'kitchen.recipe.flower_bundle'))
 Shot 'P8-08-kitchen'
 [void](Tap-Id 'kitchen.make.jam_strawberry' 900)
 Check 'kitchen: cooking is done at once' (@((Get-Toasts) -match 'Made 1 strawberry jam').Count -gt 0)

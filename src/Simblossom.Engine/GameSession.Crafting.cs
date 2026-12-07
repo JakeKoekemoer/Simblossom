@@ -8,9 +8,9 @@ namespace Simblossom.Engine;
 /// <summary>The workshop, kitchen, mill and compost bay (Appendix B16).</summary>
 public sealed partial class GameSession
 {
-    private CommandResult DoCraft(string recipeId)
+    private CommandResult DoCraft(string recipeId, string? choice, int count)
     {
-        var result = CraftingService.Start(State, Content, recipeId, Chapter);
+        var result = CraftingService.Start(State, Content, recipeId, Chapter, choice);
         if (!result.Ok) return From(result);
 
         Raise(new CoinsChanged(State.Wallet.Coins));

@@ -24,8 +24,7 @@
 
     { "id": "jam_strawberry", "place": "kitchen", "name": "Strawberry jam", "text": "Three strawberries in a jar.", "minLevel": 4, "needs": { "strawberry": 3 }, "nights": 0, "item": "jam_strawberry", "quantity": 1 },
     { "id": "jam_blueberry", "place": "kitchen", "name": "Blueberry jam", "text": "Three blueberries in a jar.", "minLevel": 4, "needs": { "blueberry": 3 }, "nights": 0, "item": "jam_blueberry", "quantity": 1 },
-    { "id": "pickles_carrot", "place": "kitchen", "name": "Pickled carrots", "text": "Four carrots in brine.", "minLevel": 4, "needs": { "carrot": 4 }, "nights": 0, "item": "pickles", "quantity": 1 },
-    { "id": "pickles_turnip", "place": "kitchen", "name": "Pickled turnips", "text": "Four turnips in brine.", "minLevel": 4, "needs": { "turnip": 4 }, "nights": 0, "item": "pickles", "quantity": 1 },
+    { "id": "pickles", "place": "kitchen", "name": "Pickles", "text": "Four carrots or four turnips in brine.", "minLevel": 4, "needs": {}, "choices": [ { "id": "carrot", "name": "With carrots", "needs": { "carrot": 4 } }, { "id": "turnip", "name": "With turnips", "needs": { "turnip": 4 } } ], "nights": 0, "item": "pickles", "quantity": 1 },
     { "id": "smoked_fish", "place": "kitchen", "name": "Smoked fish", "text": "Two fish over the smoke. Very rare and Legendary fish are too fine to smoke.", "minLevel": 4, "needs": { "fish": 2 }, "nights": 0, "item": "smoked_fish", "quantity": 1 },
     { "id": "flower_bundle", "place": "kitchen", "name": "Flower bundle", "text": "Three sunflowers, tied up.", "minLevel": 4, "needs": { "sunflower": 3 }, "nights": 0, "item": "flower_bundle", "quantity": 1 },
 

@@ -49,7 +49,7 @@ public static class MarketAvailability
             foreach (var recipe in recipes)
             {
                 if (reachable.Contains(recipe.Item!)) continue;
-                if (recipe.Needs.Keys.All(need => need == FishInventory.AnyFish ? fish : reachable.Contains(need)))
+                if (recipe.NeedSets().Any(set => set.Needs.Keys.All(need => need == FishInventory.AnyFish ? fish : reachable.Contains(need))))
                     grew |= reachable.Add(recipe.Item!);
             }
         }

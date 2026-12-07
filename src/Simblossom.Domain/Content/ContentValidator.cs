@@ -160,9 +160,15 @@ public static class ContentValidator
             if (r.Id != key) errors.Add($"{where}: its id does not match its key.");
             if (!places.Contains(r.Place)) errors.Add($"{where}: place '{r.Place}' must be workshop, kitchen, mill or bay.");
             if (string.IsNullOrWhiteSpace(r.Name) || string.IsNullOrWhiteSpace(r.Text)) errors.Add($"{where}: name and text must not be empty.");
-            if (r.Needs.Count == 0 && r.Coins <= 0) errors.Add($"{where}: it must need something.");
+            if (r.Needs.Count == 0 && r.Coins <= 0 && (r.Choices is null || r.Choices.Count == 0)) errors.Add($"{where}: it must need something.");
             if (r.Nights < 0 || r.Coins < 0) errors.Add($"{where}: nights and coins cannot be negative.");
-            foreach (var (item, n) in r.Needs)
+            if (r.Choices is not null)
+            {
+                if (r.Choices.Count == 1) errors.Add($"{where}: a choice needs at least two options.");
+                if (r.Choices.Select(c => c.Id).Distinct(StringComparer.Ordinal).Count() != r.Choices.Count) errors.Add($"{where}: two choices share an id.");
+                if (r.Choices.Any(c => string.IsNullOrWhiteSpace(c.Name) || c.Needs.Count == 0)) errors.Add($"{where}: every choice needs a name and an ingredient.");
+            }
+            foreach (var (item, n) in r.NeedSets().SelectMany(s => s.Needs))
             {
                 if (item != Fishing.FishInventory.AnyFish && !content.Items.ContainsKey(item)) errors.Add($"{where}: ingredient '{item}' is not an item.");
                 if (n <= 0) errors.Add($"{where}: ingredient '{item}' needs a quantity above 0.");
