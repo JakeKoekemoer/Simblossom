@@ -48,6 +48,12 @@ Shot 'P23-83-tuning-reset'
 [void](Tap-Id 'settings.resettuning' 900)
 [void](Tap-Id 'settings.resettuning' 2000)
 Check 'tuning: reset puts everything back' ((Label-Of 'settings.dial.costs') -like '100%*standard') (Label-Of 'settings.dial.costs')
+# The line under Back to standard follows the dials at once, without leaving the tab.
+[void](Tap-Id 'settings.dial.rewards.up' 1500)
+$line = Label-Of 'settings.resettuning.detail'
+Check 'tuning: the reset line follows a dial at once' ($line -and $line -notlike 'Everything is standard*') $line
+[void](Tap-Id 'settings.dial.rewards.down' 1500)
+Check 'tuning: and says standard again when the dial goes back' ((Label-Of 'settings.resettuning.detail') -like 'Everything is standard*') (Label-Of 'settings.resettuning.detail')
 Send-Debug 'screen everynumber:Costs' 3000
 Check 'every number: the price is the standard one again' ([int](Label-Of "tuning.value.$lettuce") -lt [int]$doubled) (Label-Of "tuning.value.$lettuce")
 Finish-Checks 'P23tuning'

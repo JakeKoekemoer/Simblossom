@@ -17,6 +17,10 @@ Send-Debug 'newfarm 2026 1' 5000
 Send-Debug 'date 2' 400
 Check 'start: the farm is open with no card' ((Get-Map).Screen -eq 'farm' -and -not (Has 'farm.card.title'))
 
+# The farmer starts at the road, and the farm goes on east of there, so drag the view over to the home field first.
+& $SbAdb shell input swipe 600 350 1800 750 600
+Start-Sleep -Milliseconds 900
+
 # Walk onto the field by tapping a bare spot between the soil squares' paths: the plots' own tap targets are smaller than their tiles.
 $m = Get-Map
 $plot = $m.Controls.Values | Where-Object { $_.Id -like 'farm.world.plot:*' } | Select-Object -First 1

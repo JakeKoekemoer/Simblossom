@@ -1,5 +1,13 @@
 # Simblossom — overnight progress
 
+## Summary of Phase 23 (0.2.0, finished 7 Dec 2026)
+_On branch `development`; nothing was pushed and `live` is untouched. Version 0.2.0, code 3._
+
+- **Done:** 23.0 to 23.23: the test window, save schema 2 with the upgrade from 0.1.x, the kitchen and 23 dishes, requests, the Old Inn and Chef, the land across the river, sprinklers, off-season produce, and player tuning (the Tuning tab and Every number).
+- **Checks:** unit tests green (one skipped: it reads the owner's save from a path outside the repo); every emulator script passes on its latest run; Debug and Release build; the Release APK asks for no INTERNET permission and uses only approved packages.
+- **Found at the end and fixed:** list screens piled up shadow bitmaps until the emulator froze (DECISIONS 219); the "Back to standard" line did not follow the dials; the Tuning tab was clipped upright; three check scripts still used the walkthrough step numbers from before the cooking lesson.
+- **For the owner:** review the new story and screen text (DECISIONS rows marked owner review, and 219 to 221), play it on a real phone, then build with `scripts/Build-Aab.ps1`.
+
 ## Summary
 _Run finished on 12 Nov 2026 (started 11 Nov 2026). Everything is on branch `development`; nothing was pushed and `live` is untouched._
 
@@ -307,7 +315,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.20 | Off-season produce on the store's Buy tab (B9). | done | c1cba8d | 2334/2335 | off-season produce; P23-produce 3/3 |
 | 23.21 | Tuning, data: move every number written in C# into content; the tuning layer (limits, dials, phone-wide storage) over the loaded content, including season length (B30). | done | 1aedd33 | 2368/2369 | tuning layer, game-rules.json, season length |
 | 23.22 | Tuning, screens: the Tuning tab and "Every number" (B30). | done | 09d3b45 | 2381/2382 | Tuning tab and Every number; P23-tuning 10/10 |
-| 23.23 | `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`. | todo |  |  |  |
+| 23.23 | `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`. | done | (pending) | 2381/2382 | 0.2.0 / code 3; all UI scripts pass; memory, settings and check-script fixes (DECISIONS 219-221) |
 
 ## Unfinished
-_None yet._
+_None._

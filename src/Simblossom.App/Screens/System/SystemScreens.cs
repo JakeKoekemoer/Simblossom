@@ -135,7 +135,8 @@ public sealed class SettingsScreen : GameScreen
 {
     private readonly bool _quick;
     private readonly VerticalStackLayout _rows = new() { Spacing = 6 };
-    private readonly HorizontalStackLayout _tabs = new() { Spacing = 4, HorizontalOptions = LayoutOptions.Center };
+    // The tabs wrap onto a second line when they do not fit (a phone held upright, large text).
+    private readonly FlexLayout _tabs = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, JustifyContent = Microsoft.Maui.Layouts.FlexJustify.Center };
     private string _tab = SettingsPresenter.DefaultTab;
 
     public SettingsScreen(ScreenHost host, bool quick) : base(quick ? "quicksettings" : "settings", host, isPanel: quick)
@@ -178,7 +179,8 @@ public sealed class SettingsScreen : GameScreen
     protected override void ApplyLayout(bool portrait)
     {
         if (_quickBox is null || _scroll is null) return;
-        _scroll.HeightRequest = portrait ? 400 : 220;
+        // Upright, the tabs take two lines, so the list under them is shorter.
+        _scroll.HeightRequest = portrait ? 350 : 220;
         if (portrait) Move(_quickBox, 12, 150, 388, 600);
         else Move(_quickBox, 150, 6, 615, 400);
     }
@@ -222,12 +224,14 @@ public sealed class SettingsScreen : GameScreen
                 if (_scroll is not null) _ = _scroll.ScrollToAsync(0, 0, false);
             }, active ? ButtonKind.Main : ButtonKind.Option, fontSize: 12);
             button.MinimumHeightRequest = 40;
-            button.Padding = new Thickness(8, 0);
+            button.Padding = new Thickness(6, 0);
+            button.Margin = new Thickness(2, 1);
             SemanticProperties.SetDescription(button, SettingsPresenter.TabDescription(tab, active));
             _tabs.Children.Add(button);
         }
 
         _rows.Children.Clear();
+        _resetDetail = null;
         if (_tab == SettingsPresenter.TuningTab)
             foreach (var dial in Game.Tuner.Dials) _rows.Children.Add(DialRow(dial));
         foreach (var row in SettingsPresenter.Rows(_tab))
@@ -254,8 +258,7 @@ public sealed class SettingsScreen : GameScreen
                     Diagnostics.Store.Count == 0 ? "None, which is good news" : CrashListPresenter.Count(Diagnostics.Store.Count) + " on this phone"),
                 "credits" => ActionRow(row, "View", () => Host.Go("credits")),
                 "everynumber" => ActionRow(row, "Open", () => Host.Go("everynumber")),
-                "resettuning" => ActionRow(row, _resetArmed ? "Tap again" : "Reset", ResetTuning,
-                    Game.Tuner.Profile.IsStandard ? "Everything is standard now" : null),
+                "resettuning" => ResetRow(row),
                 _ => ActionRow(row, "Read", () => Host.Go("guide")),
             };
             _rows.Children.Add(view);
@@ -276,6 +279,24 @@ public sealed class SettingsScreen : GameScreen
     }
 
     private bool _resetArmed;
+    private (Label Line, SettingsRowDef Row)? _resetDetail;
+
+    private Grid ResetRow(SettingsRowDef row)
+    {
+        var grid = ActionRow(row, _resetArmed ? "Tap again" : "Reset", ResetTuning);
+        var line = (Label)((VerticalStackLayout)grid.Children[0]).Children[1];
+        line.AutomationId = Id("resettuning.detail");
+        _resetDetail = (line, row);
+        ShowResetDetail();
+        return grid;
+    }
+
+    /// <summary>The line under "Back to standard" says whether there is anything to put back.</summary>
+    private void ShowResetDetail()
+    {
+        if (_resetDetail is not { } reset) return;
+        reset.Line.Text = Game.Tuner.Profile.IsStandard ? "Everything is standard now" : reset.Row.Detail;
+    }
 
     /// <summary>Everything back to standard, on the second tap.</summary>
     private void ResetTuning()
@@ -313,6 +334,7 @@ public sealed class SettingsScreen : GameScreen
             if (!dirty) return;
             dirty = false;
             Game.ApplyTuning();
+            ShowResetDetail();
             Host.Report();
         }
         var down = new HoldButton(Id($"dial.{dial.Id}.down"), "−", $"Lower {dial.Name}", () => Step(-1), Done);

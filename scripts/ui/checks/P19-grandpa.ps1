@@ -53,7 +53,7 @@ Shot 'P19-05-arrived-cottage-grandpa-follows'
 [void](Tap-Id 'farm.card.close' 800)
 
 # ---- Sitting: Grandpa sits beside the child ----
-Send-Debug 'tutorial 25' 1500
+Send-Debug 'tutorial 29' 1500
 [void](Tap-Id 'farm.world.bench' 800)
 $deadline = (Get-Date).AddSeconds(30)
 while ((Get-Date) -lt $deadline -and -not (Has 'farm.bench.getup')) { Start-Sleep -Milliseconds 700 }
@@ -62,7 +62,7 @@ Shot 'P19-06-bench-grandpa-sits-beside'
 [void](Tap-Id 'farm.bench.getup' 1200)
 
 # ---- The goodbye and the storybook ----
-Send-Debug 'tutorial 58' 1200
+Send-Debug 'tutorial 62' 1200
 Check 'goodbye: the last step is Grandpa''s' (((Label-Of 'tutorial.title') -eq 'Back to school') -and ((Label-Of 'tutorial.speaker') -eq 'GRANDPA')) (Label-Of 'tutorial.title')
 Check 'goodbye: the button says Say goodbye' ((Label-Of 'tutorial.next') -eq 'Say goodbye') (Label-Of 'tutorial.next')
 Shot 'P19-07-goodbye'

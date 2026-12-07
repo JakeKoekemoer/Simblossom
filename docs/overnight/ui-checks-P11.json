@@ -12,7 +12,7 @@
     {
         "check":  "audio: the engine is running on the farm",
         "status":  "pass",
-        "detail":  "voicevolume=80 running=True speaking=False place=Farm sound=True music=True lastvoice=- musicvolume=70 peak=0.239 soundvolume=80 lastline=0.0s voices=True cues=0 spoken=0"
+        "detail":  "voicevolume=80 running=True speaking=False place=Farm sound=True music=True lastvoice=- musicvolume=70 peak=0.212 soundvolume=80 lastline=0.0s voices=True cues=0 spoken=0"
     },
     {
         "check":  "audio: the farm has its own music",
@@ -22,7 +22,7 @@
     {
         "check":  "audio: the music can be heard (the engine is producing sound)",
         "status":  "pass",
-        "detail":  "0.239"
+        "detail":  "0.212"
     },
     {
         "check":  "audio: the village map has the village music",
@@ -62,7 +62,7 @@
     {
         "check":  "settings: turning Music on again brings it back",
         "status":  "pass",
-        "detail":  "True 0.211"
+        "detail":  "True 0.207"
     },
     {
         "check":  "settings: with Sound effects off, taps make no sound",

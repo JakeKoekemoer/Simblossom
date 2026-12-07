@@ -45,6 +45,16 @@
         "detail":  "100% · standard"
     },
     {
+        "check":  "tuning: the reset line follows a dial at once",
+        "status":  "pass",
+        "detail":  "Every dial and number as the game shipped"
+    },
+    {
+        "check":  "tuning: and says standard again when the dial goes back",
+        "status":  "pass",
+        "detail":  "Everything is standard now"
+    },
+    {
         "check":  "every number: the price is the standard one again",
         "status":  "pass",
         "detail":  "10"

@@ -129,7 +129,7 @@ Check 'ahead: the lessons already done are passed, so the walkthrough lands on t
 Shot 'P17-04-played-ahead'
 
 # ---- The bench lesson lights Get up ----
-Go-Step 24
+Go-Step 28
 Check 'bench: the worn-out step shows the nearly empty bar' ((Title-Is 'Worn out') -and ((Label-Of 'farm.hud.stamina') -like '*10 / 100*')) (Label-Of 'farm.hud.stamina')
 [void](Tap-Id 'tutorial.next' 900)
 Check 'bench: the next step asks for the bench' (Wait-Step 'The bench' 6) (Label-Of 'tutorial.title')
@@ -140,9 +140,9 @@ Shot 'P17-05-get-up'
 [void](Tap-Id 'farm.bench.getup' 1200)
 
 # ---- The store: the message minimises itself, and the pill follows the player ----
-Go-Step 29 'map'
+Go-Step 33 'map'
 Check 'store: on the map the card does not cover the General store' ((Title-Is 'The general store') -and (Not-Covered 'map.building.store')) (Label-Of 'tutorial.title')
-Go-Step 30 'store'
+Go-Step 34 'store'
 Check 'store: on the store screen the message is already minimised (a pill, no card, no veil)' ((Has 'tutorial.expand') -and -not (Has 'tutorial.card') -and -not (Has 'tutorial.spotlight')) (Label-Of 'tutorial.expand')
 Check 'store: the pill names the step and the ring is on Buy seeds and supplies' ((Title-Is 'Seeds and supplies') -and (Ring-Around 'store.seeds')) (Label-Of 'tutorial.expand')
 Shot 'P17-06-store'
@@ -150,7 +150,7 @@ Open-Card
 Check 'store: opened, the card does not cover Buy seeds and supplies' ((Has 'tutorial.card') -and (Not-Covered 'store.seeds')) (Label-Of 'tutorial.title')
 
 # ---- The counter: one highlight at a time ----
-Go-Step 31 'counter'
+Go-Step 35 'counter'
 Open-Card
 Check 'counter: the card does not cover the Sell tab or the Buy tab' ((Title-Is 'Sell your crops') -and (Not-Covered 'counter.tab.sell') -and -not (Has 'tutorial.ring.2')) (Label-Of 'tutorial.title')
 Check 'counter: only the Sell tab is lit at first (the Sell all buttons come once the tab is open)' ((Ring-Around 'counter.tab.sell') -and -not (Ring-Around 'counter.tab.buy'))
@@ -158,7 +158,7 @@ Check 'counter: only the Sell tab is lit at first (the Sell all buttons come onc
 Check 'counter: with the Sell tab open the one ring is on a Sell all button, not on both' ((Ring-Around 'counter.sellall.') -and -not (Ring-Around 'counter.tab.sell') -and -not (Has 'tutorial.ring.2'))
 Shot 'P17-07-counter-sell'
 
-Go-Step 33 'counter'
+Go-Step 37 'counter'
 Open-Card
 Check 'counter: the carrot seeds are the one lit thing, and the card does not cover them' ((Title-Is 'Add carrot seeds') -and (Ring-Around 'counter.item.seed.carrot') -and (Not-Covered 'counter.item.seed.carrot')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'counter.item.seed.carrot' 900)
@@ -177,7 +177,7 @@ Check 'away: on the farm the pill is there too, and tapping it opens the counter
 Check 'away: it lands on the counter' (Screen-Is 'counter') ((Get-Map).Screen)
 
 # ---- The way home lights the back button on every screen ----
-Go-Step 35 'counter'
+Go-Step 39 'counter'
 Check 'back: on the counter the ring is on its back button' (Ring-Around 'counter.back')
 Send-Debug 'screen store' 1500
 Check 'back: on the store screen it is on Leave' (Ring-Around 'store.leave')
@@ -187,30 +187,30 @@ Shot 'P17-10-map-back'
 Send-Debug 'screen farm' 1200
 
 # ---- Upgrades ----
-Go-Step 39 'upgrades:bench'
+Go-Step 43 'upgrades:bench'
 Open-Card
 Check 'upgrades: the card does not cover the Bench row or the green button, and only the green button is lit' ((Title-Is 'Book the upgrade') -and (Not-Covered 'upgrades.building.bench') -and (Not-Covered 'upgrades.book') -and (Ring-Around 'upgrades.book') -and -not (Ring-Around 'upgrades.building.bench')) (Label-Of 'tutorial.title')
-Go-Step 40 'upgrades:bench'
+Go-Step 44 'upgrades:bench'
 Check 'upgrades: after booking, the ring is on the back button' (Ring-Around 'upgrades.back')
 Send-Debug 'screen farm' 1000
 
 # ---- Fishing and the market are explained ----
-Go-Step 41
+Go-Step 45
 Start-Sleep -Milliseconds 3000
 Check 'pond: the pond is not under the message (the camera has room past the edge of the farm)' ((Title-Is 'Time to fish') -and (Not-Covered 'farm.world.pond')) (Label-Of 'tutorial.title')
 Shot 'P17-11-pond'
-Go-Step 43
+Go-Step 47
 Check 'fishing: waiting for a bite lights the round button and says what is coming' ((Title-Is 'Wait for a bite') -and ((Label-Of 'tutorial.text') -like '*bite*')) (Label-Of 'tutorial.text')
-Go-Step 44
+Go-Step 48
 Check 'fishing: landing the fish explains holding the button to keep the fish in the green zone' ((Title-Is 'Land the fish') -and ((Label-Of 'tutorial.text') -like '*Hold*green zone*fish*bar*')) (Label-Of 'tutorial.text')
 Shot 'P17-12-reel'
-Go-Step 51 'marketstall'
+Go-Step 55 'marketstall'
 Open-Card
 Check 'market: the card does not cover the stall spaces' ((Title-Is 'Stock the stall') -and (Not-Covered 'stall.space0')) (Label-Of 'tutorial.title')
 Send-Debug 'screen farm' 800
 
 # ---- The store is usable with the card minimised by hand ----
-Go-Step 31 'counter'
+Go-Step 35 'counter'
 Open-Card
 [void](Tap-Id 'tutorial.collapse' 900)
 Check 'minimised: on the counter only the pill is left, so nothing is covered' ((Has 'tutorial.expand') -and -not (Has 'tutorial.card') -and -not (Has 'tutorial.spotlight'))

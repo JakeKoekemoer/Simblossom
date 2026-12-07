@@ -117,7 +117,7 @@ function Ring-Around([string]$IdOrPrefix, [string]$RingId = 'tutorial.ring') {
 Restart-App
 Send-Debug 'deleteslots' 1500
 Begin-Practice
-Send-Debug 'tutorial 41' 1500        # the pond step gives the rod
+Send-Debug 'tutorial 45' 1500        # the pond step gives the rod
 Send-Debug 'walk pond' 400
 $opened = Wait-Until { Has 'farm.pond.cast' } 45
 Check 'fishing: at the pond the card has Cast a line' $opened ''

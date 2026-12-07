@@ -6,7 +6,7 @@
     },
     {
         "check":  "pond: walking to the pond opens its card",
-        "status":  "fail",
+        "status":  "pass",
         "detail":  ""
     },
     {
@@ -62,7 +62,7 @@
     {
         "check":  "reel: the progress is in words and numbers",
         "status":  "pass",
-        "detail":  "96%"
+        "detail":  "78%"
     },
     {
         "check":  "reel: holding the button lands the fish and opens the Catch card",
