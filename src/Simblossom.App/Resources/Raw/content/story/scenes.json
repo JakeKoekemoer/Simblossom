@@ -249,6 +249,28 @@
         { "speaker": "narration", "text": "The shared van leaves the depot on Tuesdays. Your farm is still yours. You're not the only one carrying it anymore." }
       ],
       "effects": [ { "type": "flag", "name": "ending", "value": 2 } ]
+    },
+    {
+      "id": "chef_meet", "location": "inn",
+      "trigger": { "on": "open", "place": "resident.chef" },
+      "lines": [
+        { "speaker": "chef", "text": "That's my notebook. Gravy stain on the cover, rude remark about turnips on page four." },
+        { "speaker": "chef", "text": "I left to cook in the city. The city has everything except anything that was picked this morning." },
+        { "speaker": "chef", "text": "If this old place ever opens its doors again, I'll run the kitchen. You grow, I'll cook.",
+          "choices": [
+            { "text": "What would it take?", "reply": [ { "speaker": "chef", "text": "Timber, stone, paint and some money. Less than it looks, more than I've got." } ] },
+            { "text": "I can only cook soup.", "reply": [ { "speaker": "chef", "text": "Everyone can only cook soup. Then one day they can't stop." } ] }
+          ] }
+      ]
+    },
+    {
+      "id": "inn_reopened", "location": "inn",
+      "trigger": null,
+      "lines": [
+        { "speaker": "narration", "text": "The boards come off one window at a time. By evening there is smoke from the chimney for the first time in years." },
+        { "speaker": "chef", "text": "Listen. That's a kitchen. I've pinned two things by the door already; bring them when they're ready, there's no rush." },
+        { "speaker": "shopkeeper", "text": "I can smell onions from my counter. This is going to cost me a fortune." }
+      ]
     }
   ]
 }

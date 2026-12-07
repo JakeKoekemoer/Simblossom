@@ -50,6 +50,14 @@ public static class FriendshipService
     public static bool IsBirthday(ResidentDef resident, GameDate date) =>
         resident.BirthdaySeason == date.Season && resident.BirthdayDay == date.Day;
 
+    /// <summary>Whether the resident has turned up in this farm's village at all.</summary>
+    public static bool IsAround(ResidentDef resident, Simblossom.Domain.State.GameState state, int chapter) =>
+        chapter >= resident.FromChapter && (resident.RequiresFlag is null || state.Flags.GetValueOrDefault(resident.RequiresFlag) != 0);
+
+    /// <summary>Their home once it is open, otherwise the day's place from the schedule.</summary>
+    public static string? LocationOn(ResidentDef resident, GameDate date, Simblossom.Domain.State.GameState state) =>
+        resident.Home is { } home && state.Level(home.Building) >= home.Level ? home.Place : LocationOn(resident, date);
+
     /// <summary>Where a resident is on a given day, or null when they are not out and about.</summary>
     public static string? LocationOn(ResidentDef resident, GameDate date) =>
         resident.Schedule.TryGetValue(date.Weekday, out string? place) ? place : null;
@@ -95,12 +103,12 @@ public static class FriendshipService
     }
 
     /// <summary>A gift: once a week. Liked items earn more, and a birthday doubles it.</summary>
-    public static FriendshipOutcome Gift(ResidentState state, ResidentDef resident, string itemId, GameDate date, GameContent content)
+    public static FriendshipOutcome Gift(ResidentState state, ResidentDef resident, string itemId, GameDate date, GameContent content, Quality quality = Quality.Standard)
     {
         if (GiftedThisWeek(state, date)) return new FriendshipOutcome(ActionResult.Refused(AlreadyGifted), 0);
 
         state.Met = true;
-        bool liked = resident.Likes.Contains(itemId);
+        bool liked = resident.Likes.Contains(itemId) || (resident.LikesExceptional && quality == Quality.Exceptional);
         bool birthday = IsBirthday(resident, date);
         int points = (liked ? content.Friendship.LikedGift : content.Friendship.OtherGift) * (birthday ? content.Friendship.BirthdayGiftMultiplier : 1);
         state.LastGiftWeek = WeekIndex(date);

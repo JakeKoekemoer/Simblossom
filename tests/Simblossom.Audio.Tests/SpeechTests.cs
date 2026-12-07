@@ -333,7 +333,7 @@ public class SpeechTests
     [Fact]
     public void EveryoneInTheGameHasAVoice_AndTheNarratorHasNone()
     {
-        foreach (string resident in new[] { "shopkeeper", "cafe_owner", "school_cook", "care_worker", "delivery_driver", "neighbouring_grower", "market_regular" })
+        foreach (string resident in new[] { "shopkeeper", "cafe_owner", "school_cook", "care_worker", "delivery_driver", "neighbouring_grower", "market_regular", "chef" })
             Assert.NotNull(Voices.For(resident));
         Assert.Equal(Voices.FarmerMan, Voices.For("farmer", "man"));
         Assert.Equal(Voices.FarmerWoman, Voices.For("farmer", "woman"));
@@ -344,9 +344,9 @@ public class SpeechTests
     }
 
     [Fact]
-    public void TheSevenNeighbours_AllSoundDifferent()
+    public void TheNeighbours_AllSoundDifferent()
     {
-        var neighbours = new[] { Voices.Shopkeeper, Voices.CafeOwner, Voices.SchoolCook, Voices.CareWorker, Voices.DeliveryDriver, Voices.NeighbouringGrower, Voices.MarketRegular };
+        var neighbours = new[] { Voices.Shopkeeper, Voices.CafeOwner, Voices.SchoolCook, Voices.CareWorker, Voices.DeliveryDriver, Voices.NeighbouringGrower, Voices.MarketRegular, Voices.Chef };
         var clips = neighbours.Select(v => Say(Sentence, v)).ToList();
 
         for (int i = 0; i < clips.Count; i++)
@@ -354,6 +354,6 @@ public class SpeechTests
                 Assert.False(clips[i].SequenceEqual(clips[j]));
 
         // And they differ in at least pitch or speed: no two share both.
-        Assert.Equal(7, neighbours.Select(v => (Math.Round(v.PitchHz / 15), Math.Round(v.Rate * 10 / 2))).Distinct().Count());
+        Assert.Equal(8, neighbours.Select(v => (Math.Round(v.PitchHz / 15), Math.Round(v.Rate * 10 / 2))).Distinct().Count());
     }
 }

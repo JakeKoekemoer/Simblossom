@@ -379,7 +379,7 @@ public static class ContentValidator
         }
     }
 
-    private static readonly string[] Places = ["store", "cafe", "market", "bus", "mill", "depot", "workshop", "farm"];
+    private static readonly string[] Places = ["store", "cafe", "market", "bus", "mill", "depot", "workshop", "farm", "inn"];
 
     private static void ValidateResidents(GameContent content, List<string> errors)
     {
@@ -409,6 +409,9 @@ public static class ContentValidator
                              || (thanks.Item.StartsWith("seed:", StringComparison.Ordinal) && content.Crops.ContainsKey(thanks.Item[5..]))
                              || content.Items.ContainsKey(thanks.Item);
                 if (!known) errors.Add($"{where}: a thank-you gives an unknown item '{thanks.Item}'.");
+                if (thanks.Recipe is not null && !content.Recipes.ContainsKey(thanks.Recipe)) errors.Add($"{where}: a thank-you teaches an unknown recipe '{thanks.Recipe}'.");
+                if (thanks.AlsoItem is not null && thanks.AlsoItem != "coins" && !content.Items.ContainsKey(thanks.AlsoItem))
+                    errors.Add($"{where}: a thank-you also gives an unknown item '{thanks.AlsoItem}'.");
             }
         }
     }

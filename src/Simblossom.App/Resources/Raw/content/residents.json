@@ -1,5 +1,5 @@
 {
-  "_comment": "Appendix C1 and B20. Residents are named by role. schedule: weekday -> place on the village map (store, cafe, market, bus, mill, depot). lines: chapter id -> everyday lines, said in order, the last one repeating. Tokens: {player}, {farm}.",
+  "_comment": "Appendix C1 and B20. Residents are named by role. schedule: weekday -> place on the village map (store, cafe, market, bus, mill, depot, inn). lines: chapter id -> everyday lines, said in order, the last one repeating. Tokens: {player}, {farm}.",
   "friendship": {
     "pointsPerHeart": 100,
     "maxPoints": 500,
@@ -177,6 +177,58 @@
       "thankYous": [
         { "hearts": 3, "item": "jam_strawberry", "quantity": 1, "line": "A jar of my sister's jam. Don't tell her it's better than the café's." },
         { "hearts": 5, "item": "seed:blueberry", "quantity": 2, "line": "Two blueberry bushes from my own garden. Now you owe me berries for life." }
+      ]
+    },
+    {
+      "id": "chef",
+      "name": "Chef",
+      "about": "Trained in the city, came home to cook what grows here.",
+      "portrait": "portraits/chef",
+      "likes": ["tomato", "mushrooms", "honey"],
+      "likesExceptional": true,
+      "birthdaySeason": "Winter",
+      "birthdayDay": 18,
+      "fromChapter": 0,
+      "requiresFlag": "chefs_notebook",
+      "home": { "building": "inn", "level": 2, "place": "inn" },
+      "where": "Outside the Old Inn on Sundays; inside every day once it reopens",
+      "schedule": { "Sunday": "inn" },
+      "lines": {
+        "ch1": [
+          "A good tomato needs nothing. A bad one needs a chef.",
+          "The city taught me knives. This valley taught me patience.",
+          "Bring me something I can't buy. That's the whole job."
+        ],
+        "ch2": [
+          "That range in there is older than me and better behaved.",
+          "I wrote half that notebook at nineteen. The other half is crossing it out.",
+          "Salt early, taste often, apologise to nobody."
+        ],
+        "ch3": [
+          "Menus in the city never changed. Here the field changes them for me.",
+          "Your carrots had mud on them. Good. Keep doing that.",
+          "I made a sauce today and nobody sent it back. Mostly because nobody's seated yet."
+        ],
+        "ch4": [
+          "People will travel for a dinner. They won't travel for a warehouse.",
+          "Autumn is the only season that cooks itself.",
+          "You grow it, I don't ruin it. That's a partnership."
+        ],
+        "ch5": [
+          "I burnt the first loaf this morning. It's good luck if you say it quickly.",
+          "A full table is the only review I read.",
+          "Sit down sometime. You've earned the warm end of the room."
+        ],
+        "ch6": [
+          "Same stove, same valley, better onions.",
+          "Someone asked for the recipe. I gave them your address.",
+          "Whatever you decided, the kitchen's open. Come and eat."
+        ]
+      },
+      "birthdayLine": "A present. Nobody cooks for the cook, and nobody wraps things for one either. Thank you.",
+      "thankYous": [
+        { "hearts": 3, "item": "compost", "quantity": 5, "recipe": "cornbread", "line": "My cornbread, written out properly. And compost, because good food starts lower down than people think." },
+        { "hearts": 5, "item": "iron", "quantity": 10, "alsoItem": "coins", "alsoQuantity": 400, "line": "Iron for whatever you build next, and this for the first season's tomatoes." }
       ]
     }
   ]

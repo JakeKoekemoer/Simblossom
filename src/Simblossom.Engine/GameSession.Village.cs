@@ -118,7 +118,7 @@ public sealed partial class GameSession
         if (FriendshipService.GiftedThisWeek(state, State.Date)) return CommandResult.Refused(FriendshipService.AlreadyGifted);
         if (!TakeAnywhere(itemId, quality, 1)) return CommandResult.Refused("You don't have any of that to give.");
 
-        var outcome = FriendshipService.Gift(state, resident, itemId, State.Date, Content);
+        var outcome = FriendshipService.Gift(state, resident, itemId, State.Date, Content, quality);
         ApplyThankYou(outcome.ThankYou);
         Raise(new FriendshipChanged(residentId, FriendshipService.Hearts(state, Content), outcome.PointsGained));
         RequestAutosave("gift");
@@ -138,20 +138,28 @@ public sealed partial class GameSession
     private void ApplyThankYou(ThankYou? thanks)
     {
         if (thanks is null) return;
-        if (thanks.Item == "coins")
+        GiveThanks(thanks.Item, thanks.Quantity);
+        if (thanks.AlsoItem is not null) GiveThanks(thanks.AlsoItem, thanks.AlsoQuantity);
+        Raise(new ToastEvent(thanks.Line));
+        if (thanks.Recipe is not null && Domain.Kitchen.KitchenService.Learn(State, thanks.Recipe))
+            Raise(new ToastEvent($"You learned the {Content.Recipe(thanks.Recipe).Name.ToLowerInvariant()}."));
+    }
+
+    private void GiveThanks(string item, int quantity)
+    {
+        if (item == "coins")
         {
-            State.Wallet.Coins += thanks.Quantity;
+            State.Wallet.Coins += quantity;
             Raise(new CoinsChanged(State.Wallet.Coins));
         }
-        else if (thanks.Item.StartsWith("seed:", StringComparison.Ordinal))
+        else if (item.StartsWith("seed:", StringComparison.Ordinal))
         {
-            InventoryService.AddSeeds(State.Inventory, thanks.Item["seed:".Length..], thanks.Quantity);
+            InventoryService.AddSeeds(State.Inventory, item["seed:".Length..], quantity);
         }
         else
         {
-            InventoryService.Add(State.Inventory, thanks.Item, Quality.Standard, thanks.Quantity);
+            InventoryService.Add(State.Inventory, item, Quality.Standard, quantity);
         }
-        Raise(new ToastEvent(thanks.Line));
     }
 
     /// <summary>Takes items from the satchel first, then the shed. All or nothing.</summary>
@@ -337,9 +345,9 @@ public sealed partial class GameSession
         var residents = new List<ResidentSnapshot>();
         foreach (var r in Content.Residents.Values.OrderBy(r => r.Id, StringComparer.Ordinal))
         {
-            if (Chapter < r.FromChapter) continue;
+            if (!FriendshipService.IsAround(r, State, Chapter)) continue;
             var state = State.Residents.GetValueOrDefault(r.Id) ?? new ResidentState();
-            string? place = FriendshipService.LocationOn(r, date);
+            string? place = FriendshipService.LocationOn(r, date, State);
             residents.Add(new ResidentSnapshot(
                 r.Id, r.Name, r.About, r.Portrait,
                 FriendshipService.Hearts(state, Content), FriendshipService.HeartWords(state, Content), state.Met,
@@ -402,6 +410,7 @@ public sealed partial class GameSession
         "mill" => "The mill",
         "depot" => "The depot",
         "workshop" => "The workshop",
+        "inn" => "Old Inn",
         _ => "On the farm",
     };
 }

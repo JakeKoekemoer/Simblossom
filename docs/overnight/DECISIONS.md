@@ -204,3 +204,5 @@
 | 199 | P23 | A weekly request only asks for a dish the current kitchen can cook, and picks a neighbour who isn't already on the board while there is one. | No request that cannot be met; variety. |
 | 200 | P23 | **Owner review:** Old Inn wording: the level effects in `content/buildings.json`, the two descriptions on its restoration screen, and the map card ("Boards on the windows. It was the valley's kitchen once." / "The range is lit again. The board by the door has its requests."). | C13 asks the run to write them. |
 | 201 | P23 | "Chapter 2 complete" for the inn means the farm is in Chapter 3 or later. The restoration screen is reachable while boarded up and says what it still waits for. | B26. |
+| 202 | P23 | **Owner review:** the Chef's first meeting (`chef_meet`), the inn reopening scene (`inn_reopened`), the Chef's everyday lines for chapters 1 to 5 and after an ending (the three C1 examples are chapter 1), birthday and thank-you lines, and two weekly request lines. | C13 asks the run to write them. |
+| 203 | P23 | The Chef's voice: low and unhurried (`Speech.cs`), unlike the other seven. | Every neighbour has a voice. |

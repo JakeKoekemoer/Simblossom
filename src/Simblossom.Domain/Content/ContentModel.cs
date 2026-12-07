@@ -199,7 +199,12 @@ public sealed record MarketRules(
 public sealed record FriendshipRules(int PointsPerHeart, int MaxPoints, int Chat, int LikedGift, int OtherGift, int Delivery, int BirthdayGiftMultiplier);
 
 /// <summary>A thank-you gift at 3 or 5 hearts: an item (or coins when Item is "coins").</summary>
-public sealed record ThankYou(int Hearts, string Item, int Quantity, string Line);
+/// <param name="Recipe">A dish taught along with the gift.</param>
+/// <param name="AlsoItem">A second thing given with it.</param>
+public sealed record ThankYou(int Hearts, string Item, int Quantity, string Line, string? Recipe = null, string? AlsoItem = null, int AlsoQuantity = 0);
+
+/// <summary>Where a resident is every day once a building has reached a level.</summary>
+public sealed record ResidentHome(string Building, int Level, string Place);
 
 /// <summary>One resident (content/residents.json, Appendix C1). Residents are named by role.</summary>
 public sealed record ResidentDef(
@@ -215,7 +220,10 @@ public sealed record ResidentDef(
     string Where,
     IReadOnlyDictionary<string, IReadOnlyList<string>> Lines,
     string BirthdayLine,
-    IReadOnlyList<ThankYou> ThankYous);
+    IReadOnlyList<ThankYou> ThankYous,
+    string? RequiresFlag = null,
+    ResidentHome? Home = null,
+    bool LikesExceptional = false);
 
 /// <summary>One level of a building: what it is called, what it does, what the upgrade to it costs (Appendix B17).</summary>
 public sealed record BuildingLevelDef(

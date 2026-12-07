@@ -16,7 +16,8 @@
       "care_worker": [ "The day room could do with a treat.", "Someone at the home has been dropping hints." ],
       "delivery_driver": [ "Something for the cab, if you've got it.", "I'll eat it parked, I promise." ],
       "neighbouring_grower": [ "I can grow it, but I can't make it taste like that.", "Fancy feeding the competition?" ],
-      "market_regular": [ "I have an opinion on this one. Make it anyway.", "Surprise me. Not too much." ]
+      "market_regular": [ "I have an opinion on this one. Make it anyway.", "Surprise me. Not too much." ],
+      "chef": [ "Cook for me. I promise to be kind.", "My day off. I want food somebody else made." ]
     },
     "otherLine": "Something home-cooked would go down well."
   },

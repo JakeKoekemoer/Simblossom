@@ -18,5 +18,15 @@
         "check":  "map: the tag loses boarded up",
         "status":  "pass",
         "detail":  "Old Inn"
+    },
+    {
+        "check":  "map: the Chef is at the inn",
+        "status":  "pass",
+        "detail":  "Chef · 0 of 5 hearts"
+    },
+    {
+        "check":  "chef: the first meeting plays",
+        "status":  "pass",
+        "detail":  "Chef"
     }
 ]

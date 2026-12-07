@@ -14,7 +14,7 @@ public class FriendshipServiceTests
     public void TheSevenResidents_AreLoaded_ByRole()
     {
         Assert.Equal(
-            ["cafe_owner", "care_worker", "delivery_driver", "market_regular", "neighbouring_grower", "school_cook", "shopkeeper"],
+            ["cafe_owner", "care_worker", "chef", "delivery_driver", "market_regular", "neighbouring_grower", "school_cook", "shopkeeper"],
             Content.Residents.Keys.Order(StringComparer.Ordinal));
         Assert.Equal("Runs the general store and hears everything first.", Shopkeeper.About);
         Assert.Equal((Season.Spring, 15), (Content.Resident("cafe_owner").BirthdaySeason, Content.Resident("cafe_owner").BirthdayDay));

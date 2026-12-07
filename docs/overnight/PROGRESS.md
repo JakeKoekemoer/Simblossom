@@ -294,8 +294,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.7 | The `requests` random stream. | done | ab29681 | 2193/2193 | RngStreams.Requests |
 | 23.8 | The starter chain (B25) and the Journal Requests tab. | done | 5112c0c | 2205/2205 | KitchenRequestTests; kitchen and journal Requests tabs |
 | 23.9 | Weekly requests (B25). | done | cae53d6 | 2217/2217 | weekly requests; mushroom fry; P23-kitchen 20/20 |
-| 23.10 | The Old Inn (building id `inn`, `inn.json`), its restoration and the village map. | done | (pending) | 2228/2228 | InnTests; P23-inn 4/4 |
-| 23.11 | The Chef (C1). | todo |  |  |  |
+| 23.10 | The Old Inn (building id `inn`, `inn.json`), its restoration and the village map. | done | f292165 | 2228/2228 | InnTests; P23-inn 4/4 |
+| 23.11 | The Chef (C1). | done | (pending) | 2240/2240 | ChefTests; P23-inn 6/6 |
 | 23.12 | The Inn board and the Tasting menu (B26). | todo |  |  |  |
 | 23.13 | Stars, the Cookbook and the new story predicates (C11). | todo |  |  |  |
 | 23.14 | Farm map extension: 2280 × 700, camera, tiles, overview, nav grid. | todo |  |  |  |

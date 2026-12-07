@@ -47,6 +47,9 @@ public static class Voices
     /// <summary>Bright and very expressive: opinions, with feeling.</summary>
     public static readonly VoiceProfile MarketRegular = new("market_regular", 200, 8.0f, 0.85f, 0.00f, 1.05f, 8, 1.5f, 0.3f);
 
+    /// <summary>Warm and low, taking their time over the good words.</summary>
+    public static readonly VoiceProfile Chef = new("chef", 108, 6.0f, 0.70f, 0.10f, 0.92f, 7, 1.3f, 0.4f);
+
     /// <summary>The player's voice when the farmer is a woman.</summary>
     public static readonly VoiceProfile FarmerWoman = new("farmer_woman", 225, 5.0f, 0.50f, 0.10f, 1.00f, 5, 1.0f, 0.5f);
 
@@ -57,7 +60,7 @@ public static class Voices
     public static readonly VoiceProfile FarmerNonBinary = new("farmer_nb", 180, 5.0f, 0.50f, 0.10f, 1.00f, 5, 1.0f, 0.5f);
 
     public static IReadOnlyList<VoiceProfile> All { get; } =
-        [Shopkeeper, CafeOwner, SchoolCook, CareWorker, DeliveryDriver, NeighbouringGrower, MarketRegular, FarmerWoman, FarmerMan, FarmerNonBinary];
+        [Shopkeeper, CafeOwner, SchoolCook, CareWorker, DeliveryDriver, NeighbouringGrower, MarketRegular, Chef, FarmerWoman, FarmerMan, FarmerNonBinary];
 
     /// <summary>The voice of a resident by id ("shopkeeper"…), or of the farmer ("farmer" with the look's face), or null for narration and letters.</summary>
     public static VoiceProfile? For(string speaker, string farmerFace = "woman") => speaker switch
@@ -69,6 +72,7 @@ public static class Voices
         "delivery_driver" => DeliveryDriver,
         "neighbouring_grower" => NeighbouringGrower,
         "market_regular" => MarketRegular,
+        "chef" => Chef,
         "farmer" => ForFarmer(farmerFace),
         _ => null,
     };

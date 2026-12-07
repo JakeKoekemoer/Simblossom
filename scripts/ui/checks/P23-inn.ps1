@@ -35,4 +35,13 @@ Read-Scenes
 Check 'map: the tag loses boarded up' ((Label-Of 'map.tag.inn') -eq 'Old Inn') (Label-Of 'map.tag.inn')
 Shot 'P23-14-map-open'
 
+[void](Tap-Id 'map.tag.inn' 2500)
+Check 'map: the Chef is at the inn' (Has 'map.card.chat.chef') (Label-Of 'map.card.resident.chef')
+Shot 'P23-15-chef-card'
+[void](Tap-Id 'map.card.chat.chef' 2000)
+Check 'chef: the first meeting plays' (Has 'scene.next') (Label-Of 'scene.speaker')
+Shot 'P23-16-chef-meeting'
+Read-Scenes
+Shot 'P23-17-chef-chat'
+
 Finish-Checks 'P23inn'
