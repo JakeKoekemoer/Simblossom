@@ -46,10 +46,14 @@ public sealed class GameAudio : IDisposable
     }
 
     private AudioTuning _tuning = new(new Dictionary<string, double>());
+    private List<KeyValuePair<string, double>> _tunedWith = [];
 
     /// <summary>The player's sound numbers changed (B30): the tunes are written again and the one playing starts over.</summary>
     public void Tune(IReadOnlyDictionary<string, double> values)
     {
+        var sounds = values.Where(v => v.Key.StartsWith("audio:", StringComparison.Ordinal)).OrderBy(v => v.Key, StringComparer.Ordinal).ToList();
+        if (sounds.SequenceEqual(_tunedWith)) return; // another number changed: the music carries on
+        _tunedWith = sounds;
         _tuning = new AudioTuning(new Dictionary<string, double>(values));
         _scores.Clear();
         if (_place is not { } playing) return;

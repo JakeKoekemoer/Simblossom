@@ -187,6 +187,7 @@ public sealed class SettingsScreen : GameScreen
     public override void OnShown(string? argument)
     {
         _tab = SettingsPresenter.Normalise(argument);
+        _resetArmed = false;
         Refresh();
     }
 
@@ -227,6 +228,8 @@ public sealed class SettingsScreen : GameScreen
         }
 
         _rows.Children.Clear();
+        if (_tab == SettingsPresenter.TuningTab)
+            foreach (var dial in Game.Tuner.Dials) _rows.Children.Add(DialRow(dial));
         foreach (var row in SettingsPresenter.Rows(_tab))
         {
             View view = row.Id switch
@@ -250,6 +253,9 @@ public sealed class SettingsScreen : GameScreen
                 "crashreports" => ActionRow(row, "View", () => Host.Go("crashreports"),
                     Diagnostics.Store.Count == 0 ? "None, which is good news" : CrashListPresenter.Count(Diagnostics.Store.Count) + " on this phone"),
                 "credits" => ActionRow(row, "View", () => Host.Go("credits")),
+                "everynumber" => ActionRow(row, "Open", () => Host.Go("everynumber")),
+                "resettuning" => ActionRow(row, _resetArmed ? "Tap again" : "Reset", ResetTuning,
+                    Game.Tuner.Profile.IsStandard ? "Everything is standard now" : null),
                 _ => ActionRow(row, "Read", () => Host.Go("guide")),
             };
             _rows.Children.Add(view);
@@ -267,6 +273,64 @@ public sealed class SettingsScreen : GameScreen
             _rows.Children.Add(debug);
 #endif
         }
+    }
+
+    private bool _resetArmed;
+
+    /// <summary>Everything back to standard, on the second tap.</summary>
+    private void ResetTuning()
+    {
+        if (Game.Tuner.Profile.IsStandard) return;
+        _resetArmed = !_resetArmed;
+        if (!_resetArmed)
+        {
+            Game.Tuner.ResetAll();
+            Game.ApplyTuning();
+        }
+        Refresh();
+        Host.Report();
+    }
+
+    /// <summary>One dial (B30): its percentage in words, with − and + that move through the nine settings.</summary>
+    private Grid DialRow(TuningDial dial)
+    {
+        var value = Ui.Text(TuningPresenter.DialText(Game.Tuner.Dial(dial.Id)), 12.5, Fonts.NunitoExtraBold);
+        value.AutomationId = Id($"dial.{dial.Id}");
+        value.WidthRequest = 108;
+        value.HorizontalTextAlignment = TextAlignment.Center;
+        value.VerticalOptions = LayoutOptions.Center;
+        bool dirty = false;
+        void Step(int direction)
+        {
+            int before = Game.Tuner.Dial(dial.Id);
+            var result = Game.Tuner.StepDial(dial.Id, direction);
+            if (result is { Ok: false, Reason: { } reason }) Host.Toast(reason);
+            dirty |= Game.Tuner.Dial(dial.Id) != before;
+            value.Text = TuningPresenter.DialText(Game.Tuner.Dial(dial.Id));
+        }
+        void Done()
+        {
+            if (!dirty) return;
+            dirty = false;
+            Game.ApplyTuning();
+            Host.Report();
+        }
+        var down = new HoldButton(Id($"dial.{dial.Id}.down"), "−", $"Lower {dial.Name}", () => Step(-1), Done);
+        var up = new HoldButton(Id($"dial.{dial.Id}.up"), "+", $"Raise {dial.Name}", () => Step(1), Done);
+
+        var grid = new Grid
+        {
+            ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Auto), new ColumnDefinition(GridLength.Auto) },
+            ColumnSpacing = 6,
+            MinimumHeightRequest = 44,
+        };
+        var name = Ui.Text(dial.Name, 13.5, Fonts.NunitoExtraBold);
+        name.VerticalOptions = LayoutOptions.Center;
+        grid.Add(name, 0);
+        grid.Add(down, 1);
+        grid.Add(value, 2);
+        grid.Add(up, 3);
+        return grid;
     }
 
     private Grid PaceRow(SettingsRowDef row, GameSession? session)

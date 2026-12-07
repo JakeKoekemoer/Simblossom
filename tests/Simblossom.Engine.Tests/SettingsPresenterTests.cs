@@ -12,13 +12,17 @@ public class SettingsPresenterTests
         "haptics", "lefthanded", "strongoutlines", "pace", "backup", "restore", "crashreports", "credits", "tips", "guide",
     ];
 
+    // 0.2.0 adds the Tuning tab (B30).
+    private static readonly string[] TuningIds = ["everynumber", "resettuning"];
+
     [Fact]
     public void EveryOldRowIsOnExactlyOneTab()
     {
         var all = SettingsPresenter.AllRowIds.ToList();
         Assert.Equal(all.Count, all.Distinct().Count());
         foreach (var id in OldIds) Assert.Contains(id, all);
-        Assert.Equal(OldIds.Length, all.Count);
+        foreach (var id in TuningIds) Assert.Contains(id, all);
+        Assert.Equal(OldIds.Length + TuningIds.Length, all.Count);
     }
 
     [Fact]

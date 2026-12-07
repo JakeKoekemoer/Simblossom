@@ -105,6 +105,7 @@ public sealed class MainPage : ContentPage
         _host.Register("credits", () => new CreditsScreen(_host));
         _host.Register("tip", () => new TipPanel(_host));
         _host.Register("guide", () => new GuideScreen(_host));
+        _host.Register("everynumber", () => new TuningScreen(_host));
         _host.Register("backup", () => new BackupPanel(_host));
         _host.Register("crashreports", () => new CrashReportsPanel(_host));
         _host.Register("restore", () => new RestorePanel(_host));

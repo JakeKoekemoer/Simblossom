@@ -21,6 +21,7 @@ public static class SettingsPresenter
     public const string ControlsTab = "controls";
     public const string GameTab = "game";
     public const string HelpTab = "help";
+    public const string TuningTab = "tuning";
 
     public static readonly IReadOnlyList<SettingsTab> Tabs =
     [
@@ -29,6 +30,7 @@ public static class SettingsPresenter
         new(ControlsTab, "Controls"),
         new(GameTab, "Game"),
         new(HelpTab, "Help"),
+        new(TuningTab, "Tuning"),
     ];
 
     /// <summary>The tab shown when the menu first opens.</summary>
@@ -72,6 +74,12 @@ public static class SettingsPresenter
             new("restore", "Restore a backup", "Pick a backup file to load", SettingsRowKind.Action),
             new("crashreports", "Crash reports", "", SettingsRowKind.Action),
             new("credits", "Credits", "Who made the game", SettingsRowKind.Action),
+        ],
+        // The ten dials sit above these two rows (B30).
+        TuningTab =>
+        [
+            new("everynumber", "Every number", "Each chance, price and size on its own", SettingsRowKind.Action),
+            new("resettuning", "Back to standard", "Every dial and number as the game shipped", SettingsRowKind.Action),
         ],
         _ =>
         [

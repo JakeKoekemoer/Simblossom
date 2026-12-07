@@ -1,0 +1,52 @@
+[
+    {
+        "check":  "tuning: the tab has its dials",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tuning: a dial says it is standard",
+        "status":  "pass",
+        "detail":  "100% · standard"
+    },
+    {
+        "check":  "tuning: + moves the dial through its settings",
+        "status":  "pass",
+        "detail":  "200% · changed"
+    },
+    {
+        "check":  "every number: the groups and rows show",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "every number: + raises one number",
+        "status":  "pass",
+        "detail":  "20 -\u003e 22"
+    },
+    {
+        "check":  "every number: the row can be reset",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tuning: the numbers are kept",
+        "status":  "pass",
+        "detail":  "22 = 22"
+    },
+    {
+        "check":  "tuning: Every number and Back to standard are under the dials",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "tuning: reset puts everything back",
+        "status":  "pass",
+        "detail":  "100% · standard"
+    },
+    {
+        "check":  "every number: the price is the standard one again",
+        "status":  "pass",
+        "detail":  "10"
+    }
+]
