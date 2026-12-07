@@ -15,7 +15,10 @@ public sealed class RngStreams
     /// <summary>SB-27, SB-28: the bench's thought and visitor rolls. Its own stream so sitting never shifts later debris or clutter rolls.</summary>
     public const string Bench = "bench";
 
-    public static readonly IReadOnlyList<string> Names = [Weather, Yield, Market, Events, Orders, Fishing, Bench];
+    /// <summary>0.2.0: which residents ask for which dishes (weekly requests and the Inn board).</summary>
+    public const string Requests = "requests";
+
+    public static readonly IReadOnlyList<string> Names = [Weather, Yield, Market, Events, Orders, Fishing, Bench, Requests];
 
     private readonly Dictionary<string, Pcg32> _streams = new(StringComparer.Ordinal);
 

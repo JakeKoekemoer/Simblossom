@@ -290,8 +290,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.3 | Kitchen state and rules (B24): levels, learned dishes, where ingredients come from, batches, quality, satchel-first output; Farmhouse Lv4 gives Lv2. | done | 2814347 | 2162/2162 | KitchenService, kitchen.json |
 | 23.4 | Content: the 23 dishes, `kitchen.json`, bread moved to the kitchen, Smoked fish at Lv4, Farmhouse Lv4 text, Mill Lv4 "Mill & millstones" with instant flour. | done | 347218b | 2177/2177 | 23 dishes; instantFromLevel |
 | 23.5 | Kitchen Lv3–5 construction on the Farmhouse page. | done | da8bb3d | 2182/2182 | kitchen building; Farmhouse page row (emulator check with 23.6) |
-| 23.6 | Kitchen screen and the cottage card's Cook button. | done | (pending) | 2193/2193 | KitchenScreen; P23 13/13, P8 48/48 on the emulator; screenshots looked at |
-| 23.7 | The `requests` random stream. | todo |  |  |  |
+| 23.6 | Kitchen screen and the cottage card's Cook button. | done | 6cb8b27 | 2193/2193 | KitchenScreen; P23 13/13, P8 48/48 on the emulator; screenshots looked at |
+| 23.7 | The `requests` random stream. | done | (pending) | 2193/2193 | RngStreams.Requests |
 | 23.8 | The starter chain (B25) and the Journal Requests tab. | todo |  |  |  |
 | 23.9 | Weekly requests (B25). | todo |  |  |  |
 | 23.10 | The Old Inn (building id `inn`, `inn.json`), its restoration and the village map. | todo |  |  |  |
