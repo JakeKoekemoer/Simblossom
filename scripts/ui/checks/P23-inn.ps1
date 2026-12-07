@@ -44,4 +44,30 @@ Shot 'P23-16-chef-meeting'
 Read-Scenes
 Shot 'P23-17-chef-chat'
 
+# The board (B26): two cards the moment the inn reopens.
+Send-Debug 'screen map' 2000
+Read-Scenes
+[void](Tap-Id 'map.tag.inn' 2500)
+[void](Tap-Id 'map.card.go' 2000)
+Read-Scenes
+$cards = @((Get-Map).Controls.Keys | Where-Object { $_ -like 'inn.have.*' })
+Check 'board: it opens from the map' (Screen-Is 'inn') ''
+Check 'board: a card is showing' ($cards.Count -ge 1) ($cards -join ' ')
+Check 'board: no stars yet' ((Label-Of 'inn.stars') -eq '0 stars') (Label-Of 'inn.stars')
+Shot 'P23-18-board'
+
+$dish = ($cards | Select-Object -First 1) -replace '^inn.have.', ''
+[void](Tap-Id 'inn.cook' 2000)
+Check 'board: Cook it opens the kitchen on the dish' (Screen-Is 'kitchen') (Label-Of 'kitchen.dish')
+Shot 'P23-19-cook-it'
+
+Send-Debug "stall $dish exceptional 8" 500
+Send-Debug 'screen inn' 2000
+Read-Scenes
+Check 'board: ready to send' (Has 'inn.send') (Label-Of 'inn.state')
+Shot 'P23-20-board-ready'
+[void](Tap-Id 'inn.send' 1500)
+Check 'board: stars are earned' ((Label-Of 'inn.stars') -match '^[12] stars?$') (Label-Of 'inn.stars')
+Shot 'P23-21-board-sent'
+
 Finish-Checks 'P23inn'

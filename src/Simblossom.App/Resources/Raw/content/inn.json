@@ -2,5 +2,27 @@
   "cafeBonusLevel": 3,
   "cafeVisitorBonus": 6,
   "heartsLevel": 5,
-  "heartsGift": 1
+  "heartsGift": 1,
+  "board": {
+    "places": [ 2, 3, 4, 4 ],
+    "rewardPercent": 200,
+    "bonusPayLevel": 4,
+    "bonusPayPercent": 125,
+    "friendship": 40,
+    "stars": 1,
+    "exceptionalStars": 2,
+    "minQuantity": 1,
+    "maxQuantity": 4,
+    "conditionPerMille": 333,
+    "tastingLevel": 5,
+    "tastingDishes": 3,
+    "tastingStars": 3,
+    "bonusPerMille": 150,
+    "seedWeight": 60,
+    "recipeWeight": 25,
+    "decorationWeight": 15,
+    "seedCount": 3,
+    "seeds": [ "blueberry", "pumpkin" ],
+    "decorations": [ "planter_box", "garden_bench", "rail_fence", "flower_bed", "bird_bath", "lantern_post", "bunting", "stepping_stones", "wind_chime", "scarecrow" ]
+  }
 }

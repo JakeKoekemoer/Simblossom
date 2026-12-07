@@ -28,5 +28,35 @@
         "check":  "chef: the first meeting plays",
         "status":  "pass",
         "detail":  "Chef"
+    },
+    {
+        "check":  "board: it opens from the map",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "board: a card is showing",
+        "status":  "pass",
+        "detail":  "inn.have.pickles"
+    },
+    {
+        "check":  "board: no stars yet",
+        "status":  "pass",
+        "detail":  "0 stars"
+    },
+    {
+        "check":  "board: Cook it opens the kitchen on the dish",
+        "status":  "pass",
+        "detail":  "Pickles"
+    },
+    {
+        "check":  "board: ready to send",
+        "status":  "pass",
+        "detail":  "✓ Ready to send"
+    },
+    {
+        "check":  "board: stars are earned",
+        "status":  "pass",
+        "detail":  "1 star"
     }
 ]

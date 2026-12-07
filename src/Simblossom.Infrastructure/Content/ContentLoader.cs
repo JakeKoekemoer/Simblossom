@@ -45,6 +45,7 @@ public static class ContentLoader
         var requests = Read(source, "kitchen-requests.json", ContentJson.Default.RequestRules, problems);
         Require(requests?.Chain, "kitchen-requests.json", "chain", problems);
         var inn = Read(source, "inn.json", ContentJson.Default.InnRules, problems);
+        Require(inn?.Board, "inn.json", "board", problems);
         var lines = ReadOptional(source, "story/lines.json", ContentJson.Default.LinesFile, problems);
         var chapters = Read(source, "story/chapters.json", ContentJson.Default.ChaptersFile, problems);
         var scenes = Read(source, "story/scenes.json", ContentJson.Default.ScenesFile, problems);

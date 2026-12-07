@@ -193,7 +193,7 @@ public class KitchenServiceTests
     [Fact]
     public void ADishThatComesWithALevel_IsKnownOnceTheKitchenIsThatGood()
     {
-        var recipe = Content.Recipe("jam_strawberry") with { Learn = "level", MinLevel = 3 };
+        var recipe = Content.Recipe("lettuce_salad") with { Learn = "level", MinLevel = 3 }; // one the fixture has not taught
 
         Assert.False(KitchenService.IsLearned(Farm(1), Content, recipe));
         Assert.True(KitchenService.IsLearned(Farm(3), Content, recipe));

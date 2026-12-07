@@ -53,6 +53,7 @@ public sealed partial class GameSession
         if (!result.Ok) return From(result);
 
         Raise(new BuildingFinished(Domain.State.Buildings.Inn, Content.Building(Domain.State.Buildings.Inn).Level(2).Name, 2));
+        Domain.Village.InnBoardService.Fill(State, Content, State.Rng.Get(Domain.Rng.RngStreams.Requests)); // two cards are up at once
         Domain.Story.StoryService.Enqueue(State, "inn_reopened");
         Raise(new ScenePending("inn_reopened"));
         RequestAutosave("inn");

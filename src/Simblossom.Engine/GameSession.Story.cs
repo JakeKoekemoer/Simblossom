@@ -80,6 +80,7 @@ public sealed partial class GameSession
         RunFishingNight(report);
         RunSlipsNight(report);
         RunRequestsNight(report);
+        RunInnNight(report);
     }
 
 

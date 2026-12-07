@@ -25,6 +25,7 @@ public static class ContentValidator
         ValidateBuildings(content, errors);
         ValidateRecipes(content, errors);
         ValidateRequests(content, errors);
+        ValidateInn(content, errors);
         ValidateCharm(content, errors);
         ValidateFish(content, errors);
         ValidateClutter(content, errors);
@@ -150,6 +151,19 @@ public static class ContentValidator
         if (c.Labels.Count == 0) errors.Add($"{file}: labels must not be empty.");
         for (int i = 1; i < c.Labels.Count; i++)
             if (c.Labels[i].Min <= c.Labels[i - 1].Min) errors.Add($"{file}: label '{c.Labels[i].Label}' must start above '{c.Labels[i - 1].Label}'.");
+    }
+
+    private static void ValidateInn(GameContent content, List<string> errors)
+    {
+        const string file = "inn.json";
+        var b = content.Inn.Board;
+        if (b.MinQuantity < 1 || b.MaxQuantity < b.MinQuantity) errors.Add($"{file}: board quantities must run from at least 1 upwards.");
+        if (b.RewardPercent <= 0 || b.TastingDishes < 1 || b.SeedCount < 1) errors.Add($"{file}: rewardPercent, tastingDishes and seedCount must be above 0.");
+        if (b.BonusPerMille > 0 && b.Seeds.Count == 0) errors.Add($"{file}: the bonus needs at least one seed.");
+        foreach (string seed in b.Seeds)
+            if (!content.Crops.ContainsKey(seed)) errors.Add($"{file}: seed '{seed}' is not a crop.");
+        foreach (string decor in b.Decorations)
+            if (!content.Decor.Decorations.ContainsKey(decor)) errors.Add($"{file}: '{decor}' is not a decoration.");
     }
 
     private static void ValidateRequests(GameContent content, List<string> errors)

@@ -400,6 +400,11 @@ public sealed class VillageMapScreen : GameScreen
         bool inside = closed && info.Id != "inn";
         string? screen = inside ? null : info.Screen;
         string goLabel = inside ? "OK" : info.GoLabel;
+        if (!closed && info.Id == "inn")
+        {
+            screen = "inn";
+            goLabel = "See the board";
+        }
         if (!closed && info.Id == "depot")
         {
             // The depot: the Chapter 5 meeting, otherwise just a look.

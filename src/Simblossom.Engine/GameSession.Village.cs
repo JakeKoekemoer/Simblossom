@@ -72,6 +72,7 @@ public sealed partial class GameSession
         ReopenCafe => DoReopenCafe(),
         GiveToInn c => DoGiveToInn(c.Item),
         ReopenInn => DoReopenInn(),
+        SendInnRequest c => DoSendInnRequest(c.Id),
         FinishScene c => DoFinishScene(c.SceneId),
         PickChoice c => DoPickChoice(c.SceneId, c.Line, c.Choice),
         OpenChat c => DoOpenChat(c.ResidentId),

@@ -43,12 +43,14 @@ public static class KitchenService
         UsesShed(state, content) ? content.Kitchen.Batches : [1];
 
     /// <summary>"start" dishes are known from the beginning, "level" dishes with a good enough kitchen, the rest once taught.</summary>
-    public static bool IsLearned(GameState state, GameContent content, RecipeDef recipe) => recipe.Learn switch
-    {
-        null or "start" => true,
-        "level" => Level(state, content) >= recipe.MinLevel,
-        _ => state.Flags.GetValueOrDefault(LearnedPrefix + recipe.Id) != 0,
-    };
+    public static bool IsLearned(GameState state, GameContent content, RecipeDef recipe) =>
+        state.Flags.GetValueOrDefault(LearnedPrefix + recipe.Id) != 0
+        || recipe.Learn switch
+        {
+            null or "start" => true,
+            "level" => Level(state, content) >= recipe.MinLevel,
+            _ => false,
+        };
 
     /// <summary>Teaches a dish. False when it was already taught.</summary>
     public static bool Learn(GameState state, string recipeId)
