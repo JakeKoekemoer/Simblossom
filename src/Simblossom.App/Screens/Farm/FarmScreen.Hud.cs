@@ -704,15 +704,18 @@ public sealed partial class FarmScreen
 
     // ---- the overview map ----
 
+    // The farm's own shape: 2280 × 700.
+    private const float OverviewWidth = 270f, OverviewHeight = 83f;
+
     private void BuildOverview()
     {
-        var map = new GraphicsView { WidthRequest = 222, HeightRequest = 105, AutomationId = "farm.overview.map" };
+        var map = new GraphicsView { WidthRequest = OverviewWidth, HeightRequest = OverviewHeight, AutomationId = "farm.overview.map" };
         map.Drawable = new OverviewDrawable(this);
         map.StartInteraction += (_, e) =>
         {
             if (e.Touches.Length == 0) return;
             // Tap a spot to jump there.
-            float wx = e.Touches[0].X / 222f * _game.Layout.Width, wy = e.Touches[0].Y / 105f * _game.Layout.Height;
+            float wx = e.Touches[0].X / OverviewWidth * _game.Layout.Width, wy = e.Touches[0].Y / OverviewHeight * _game.Layout.Height;
             Canvas.JumpTo(new Vector2(wx, wy));
             map.Invalidate();
         };
@@ -741,7 +744,13 @@ public sealed partial class FarmScreen
             float sx = rect.Width / layout.Width, sy = rect.Height / layout.Height;
             canvas.FillColor = Palette.Meadow;
             canvas.FillRoundedRectangle(rect, 8);
-            screen.Canvas.Sprites.DrawFitted(canvas, "scenes/farm_world_map_nobuildings", rect);
+            if (layout.River is { } river)
+            {
+                var sprites = screen.Canvas.Sprites;
+                sprites.DrawFitted(canvas, "scenes/farm_world_map_nobuildings", new RectF(rect.X, rect.Y, river.Map.Rect.X * sx, rect.Height));
+                sprites.DrawFitted(canvas, river.Map.Asset, new RectF(rect.X + river.Map.Rect.X * sx, rect.Y, river.Map.Rect.W * sx, rect.Height));
+            }
+            else screen.Canvas.Sprites.DrawFitted(canvas, "scenes/farm_world_map_nobuildings", rect);
 
             var session = screen._session;
             if (session is null) return;
@@ -794,7 +803,8 @@ public sealed partial class FarmScreen
                 wanted[$"farm.tag.sign.{field.Id}"] = (WorldTagPresenter.Present(field.SignText, _iconLabels, field.CanUpgrade), "ui/icons/hoe", fl.Sign, new TargetId(TargetId.Sign, field.Id));
         }
         // The practice farm has no lots for sale.
-        foreach (var lot in _game.Layout.Lots.Where(_ => _session?.IsPractice != true))
+        bool bridge = _session?.State.Level(FarmLayout.Footbridge) >= 2;
+        foreach (var lot in _game.Layout.Lots.Where(l => _session?.IsPractice != true && (bridge || !_game.Layout.AcrossRiver(l))))
         {
             if (_session!.State.Fields.ContainsKey(lot.Key) || _session.State.Flags.GetValueOrDefault($"lot.built.{lot.Key}") != 0) continue;
             bool forSale = lot.IsParcel && _session.State.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;

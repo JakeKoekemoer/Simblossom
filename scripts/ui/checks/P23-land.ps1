@@ -1,0 +1,29 @@
+# Phase 23 UI checks: the river, the footbridge and the new land.
+#   .\scripts\ui\checks\P23-land.ps1
+. "$PSScriptRoot\Common.ps1"
+
+function Screen-Is([string]$Id) { (Get-Map).Screen -eq $Id }
+function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
+function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
+function Read-Scenes { for ($i = 0; $i -lt 14 -and (Has 'scene.next'); $i++) { [void](Tap-Id 'scene.next' 900) } }
+
+Restart-App
+Send-Debug 'deleteslots' 1500
+Send-Debug 'newfarm 2026 1' 5000
+Read-Scenes
+Check 'farm: no for-sale tag across the river yet' (-not (Has 'farm.tag.lot.river')) ''
+Send-Debug 'goto 1650 430' 6000
+Shot 'P23-30-river-broken'
+[void](Tap-Id 'farm.hud.overview' 1500)
+Check 'farm: the overview opens' (Has 'farm.overview.map') ''
+Shot 'P23-31-overview'
+[void](Tap-Id 'farm.hud.overview' 800)
+
+Send-Debug 'chapter 2' 500
+Send-Debug 'level footbridge 2' 800
+Send-Debug 'walk lot:river' 9000
+Read-Scenes
+Check 'farm: with the bridge mended the land is for sale' (Has 'farm.tag.lot.river') (Label-Of 'farm.tag.lot.river')
+Shot 'P23-32-across-the-river'
+
+Finish-Checks 'P23land'

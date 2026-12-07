@@ -74,16 +74,19 @@ public sealed class FarmDrawable : IDrawable
 
     private readonly SpriteStore _sprites;
     private readonly MapTileRenderer _tiles;
+    private readonly MapTileRenderer? _eastTiles;
     private readonly Sprite[] _batch = new Sprite[MaxSprites];
     private int _count;
 
-    public FarmDrawable(SpriteStore sprites, MapTileRenderer tiles, Camera camera, FarmLayout layout)
+    public FarmDrawable(SpriteStore sprites, MapTileRenderer tiles, Camera camera, FarmLayout layout, MapTileRenderer? eastTiles = null)
     {
         _sprites = sprites;
         _tiles = tiles;
         Camera = camera;
         Layout = layout;
         _tiles.RenderBudgetPerFrame = 3;
+        _eastTiles = eastTiles;
+        if (_eastTiles is not null) _eastTiles.RenderBudgetPerFrame = 3;
     }
 
     public Camera Camera { get; }
@@ -165,6 +168,14 @@ public sealed class FarmDrawable : IDrawable
         var map = _tiles.MapRect;
         var mapView = new RectF(visible.X + map.X, visible.Y + map.Y, visible.Width, visible.Height);
         _tiles.Draw(canvas, mapView, camera.Zoom, camera.ZoomIndex, _sprites.Density);
+        // The east section and the footbridge share the base map's coordinates.
+        _eastTiles?.Draw(canvas, mapView, camera.Zoom, camera.ZoomIndex, _sprites.Density);
+        if (Layout.River is { } river && Intersects(cull, river.BridgeBox))
+        {
+            bool mended = session.State.Level(FarmLayout.Footbridge) >= 2;
+            var around = new Box(river.BridgeBox.X - 22, river.BridgeBox.Y - 22, river.BridgeBox.W + 44, river.BridgeBox.H + 34);
+            _sprites.DrawRegion(canvas, camera, mended ? river.MendedAsset : river.BrokenAsset, around, map.X, map.Y);
+        }
 
         var state = session.State;
         var snapshot = session.Snapshot;
@@ -311,7 +322,7 @@ public sealed class FarmDrawable : IDrawable
         if (farmer.Sitting && !ReducedEffects) DrawVignette(canvas, dirtyRect);
         if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
 
-        NeedsAnotherFrame = _tiles.Unfinished;
+        NeedsAnotherFrame = _tiles.Unfinished || _eastTiles?.Unfinished == true;
         LastDrawTicks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
     }
 

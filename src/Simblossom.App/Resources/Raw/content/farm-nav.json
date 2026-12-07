@@ -1,10 +1,30 @@
 {
  "_source": "Starting blocker data for the farm nav grid, in farm-world units (1480 x 700). Tree footprints come from the 0.12-opacity shadow ellipses in the design map (two shadows lying outside the world were dropped). Other props were placed by eye from a render of the map and must be checked with the debug nav overlay (Phase 4.3) and adjusted.",
  "cellSize": 8,
+ "river": {
+  "_note": "0.2.0 (B27): the water's centre line, read from scenes/farm_world_map_east. It blocks walking; the mended footbridge's deck is the one way over.",
+  "halfWidth": 40,
+  "points": [ [1806,-30], [1791,17], [1780,58], [1772,92], [1769,120], [1769,145], [1771,170], [1776,195], [1783,220], [1791,244], [1797,267], [1802,288], [1805,308], [1806,327], [1805,346], [1802,367], [1796,388], [1789,409], [1783,431], [1777,453], [1772,475], [1768,498], [1767,520], [1768,543], [1771,565], [1776,588], [1780,614], [1785,641], [1790,670], [1800,730] ],
+  "bridge": { "from": [1708, 421], "to": [1858, 496], "radius": 11 }
+ },
   "pondFishingSpot": { "x": 152, "y": 340, "_note": "SB-9: the south bank, a free cell; the farmer fishes from here" },
   "pondLookAt": { "x": 165, "y": 300, "_note": "SB-9: the water the farmer faces (decides the mirror)" },
  "blockers": {
   "trees": [
+   { "shape": "ellipse", "cx": 2266.2, "cy": 71.5, "rx": 18, "ry": 5 },
+   { "shape": "ellipse", "cx": 1898.6, "cy": 71.8, "rx": 16, "ry": 4 },
+   { "shape": "ellipse", "cx": 1876.5, "cy": 84.3, "rx": 23, "ry": 6 },
+   { "shape": "ellipse", "cx": 1672.2, "cy": 91.5, "rx": 21, "ry": 6 },
+   { "shape": "ellipse", "cx": 1594.5, "cy": 108.3, "rx": 23, "ry": 6 },
+   { "shape": "ellipse", "cx": 1534.8, "cy": 163.1, "rx": 21, "ry": 6 },
+   { "shape": "ellipse", "cx": 1866.2, "cy": 199.5, "rx": 18, "ry": 5 },
+   { "shape": "ellipse", "cx": 2260.8, "cy": 385.1, "rx": 21, "ry": 6 },
+   { "shape": "ellipse", "cx": 2244.5, "cy": 468.3, "rx": 23, "ry": 6 },
+   { "shape": "ellipse", "cx": 1614.2, "cy": 571.5, "rx": 21, "ry": 6 },
+   { "shape": "ellipse", "cx": 1549.8, "cy": 653.1, "rx": 24, "ry": 6 },
+   { "shape": "ellipse", "cx": 1716.2, "cy": 661.5, "rx": 18, "ry": 5 },
+   { "shape": "ellipse", "cx": 1870.2, "cy": 673.5, "rx": 21, "ry": 6 },
+   { "shape": "ellipse", "cx": 2266.2, "cy": 699.5, "rx": 21, "ry": 6 },
    {
     "shape": "ellipse",
     "cx": 544.0,

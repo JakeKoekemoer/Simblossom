@@ -25,6 +25,7 @@ public sealed class FarmCanvasView : GraphicsView
 
     private readonly FarmDrawable _drawable;
     private readonly MapTileRenderer _tiles;
+    private readonly MapTileRenderer? _eastTiles;
     private readonly IDispatcherTimer _timer;
     private readonly Stopwatch _clock = new();
     private GameSession? _session;
@@ -51,7 +52,8 @@ public sealed class FarmCanvasView : GraphicsView
         Sprites = new SpriteStore(catalog, cache, density);
         _tiles = new MapTileRenderer(catalog, cache, "scenes/farm_world_map_nobuildings");
         Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll);
-        _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout);
+        _eastTiles = layout.River is { } river ? new MapTileRenderer(catalog, cache, river.Map.Asset) : null;
+        _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, _eastTiles);
         Drawable = _drawable;
         BackgroundColor = Color.FromArgb("#A5BF7A");
 
@@ -229,6 +231,7 @@ public sealed class FarmCanvasView : GraphicsView
         if (!busy && bucket != _lastTilesBucket)
         {
             _tiles.ReleaseOtherScales(bucket);
+            _eastTiles?.ReleaseOtherScales(bucket);
             _lastTilesBucket = bucket;
         }
 

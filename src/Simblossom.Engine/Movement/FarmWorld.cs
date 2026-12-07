@@ -96,6 +96,15 @@ public sealed class FarmWorld
             BlockFence(grid, fieldLayout);
         }
 
+        // The river, with one way over it once the footbridge is mended (B27).
+        if (Layout.River is { } river)
+        {
+            for (int i = 1; i < river.Water.Count; i++)
+                grid.BlockSegment(new Vector2(river.Water[i - 1].X, river.Water[i - 1].Y), new Vector2(river.Water[i].X, river.Water[i].Y), river.HalfWidth);
+            if (state.Level(FarmLayout.Footbridge) >= 2)
+                grid.ClearSegment(new Vector2(river.BridgeFrom.X, river.BridgeFrom.Y), new Vector2(river.BridgeTo.X, river.BridgeTo.Y), river.BridgeRadius);
+        }
+
         // Doorsteps, the bench seat and the order box front are always reachable.
         foreach (var building in Layout.Buildings.Values)
         {

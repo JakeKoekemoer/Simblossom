@@ -146,8 +146,8 @@ public class TargetBuilderTests
         var w = new WalkingFarm(allFields: true);
 
         Assert.DoesNotContain(w.Session.Targets, t => t.Id.Kind == TargetId.Lot);
-        Assert.Equal(67, w.Session.Targets.Count(t => t.Id.Kind == TargetId.Plot));
-        Assert.Equal(6, w.Session.Targets.Count(t => t.Id.Kind == TargetId.Sign));
+        Assert.Equal(131, w.Session.Targets.Count(t => t.Id.Kind == TargetId.Plot));
+        Assert.Equal(10, w.Session.Targets.Count(t => t.Id.Kind == TargetId.Sign));
     }
 
     [Fact]

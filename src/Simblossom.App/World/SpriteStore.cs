@@ -67,6 +67,25 @@ public sealed class SpriteStore(AssetCatalog catalog, BitmapCache cache, float d
         if (alpha < 1f) canvas.Alpha = 1f;
     }
 
+    /// <summary>
+    /// Draws just one part of a world-sized overlay (the footbridge), so only that part is turned into a bitmap.
+    /// <paramref name="originX"/> and <paramref name="originY"/> are where the world's (0, 0) sits in the art.
+    /// </summary>
+    public void DrawRegion(ICanvas canvas, Camera camera, string key, Box world, float originX, float originY)
+    {
+        float pixelScale = camera.Zoom * density;
+        var cacheKey = new BitmapKey(key, ScaleBuckets.Bucket(pixelScale));
+        var image = cache.TryGet(cacheKey);
+        if (image is null)
+        {
+            RendersThisFrame++;
+            image = cache.GetOrRender(cacheKey, catalog.GetDrawList(key), new RectF(originX + world.X, originY + world.Y, world.W, world.H),
+                (int)MathF.Ceiling(world.W * pixelScale), (int)MathF.Ceiling(world.H * pixelScale));
+        }
+        var topLeft = camera.WorldToScreen(new System.Numerics.Vector2(world.X, world.Y));
+        canvas.DrawImage(image, topLeft.X, topLeft.Y, world.W * camera.Zoom, world.H * camera.Zoom);
+    }
+
     /// <summary>Draws an icon or picture fitted into a screen rectangle (HUD drawing on a canvas).</summary>
     public void DrawFitted(ICanvas canvas, string key, RectF box)
     {

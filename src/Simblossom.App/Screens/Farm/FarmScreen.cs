@@ -176,6 +176,9 @@ public sealed partial class FarmScreen : Grid
             case "walk" when words.Length > 1:
                 _session.Execute(new WalkTo(TargetId.Parse(words[1])));
                 break;
+            case "goto" when words.Length > 2 && float.TryParse(words[1], global::System.Globalization.CultureInfo.InvariantCulture, out float gx) && float.TryParse(words[2], global::System.Globalization.CultureInfo.InvariantCulture, out float gy):
+                _session.Execute(new WalkToPoint(gx, gy));
+                break;
             case "coins" when words.Length > 1 && int.TryParse(words[1], out int coins):
                 _session.State.Wallet.Coins = coins;
                 _session.Touch();
@@ -267,6 +270,7 @@ public sealed partial class FarmScreen : Grid
                 break;
             case "level" when words.Length > 2 && int.TryParse(words[2], out int level):
                 _session.State.BuildingLevels[words[1]] = level;
+                _session.World?.Rebuild(_session.State);
                 _session.Touch();
                 break;
             case "fence" when words.Length > 2 && int.TryParse(words[2], out int fence):

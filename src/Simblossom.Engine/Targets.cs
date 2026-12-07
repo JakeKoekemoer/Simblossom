@@ -55,7 +55,8 @@ public static class TargetBuilder
         bool practice = PracticeFarm.IsPractice(state.Flags);
 
         // Lots that have no field on them yet: empty home lots, and parcels (for sale or bought).
-        foreach (var lot in layout.Lots.OrderBy(l => l.Centre.Y).Where(_ => !practice))
+        bool bridge = state.Level(FarmLayout.Footbridge) >= 2;
+        foreach (var lot in layout.Lots.OrderBy(l => l.Centre.Y).Where(l => !practice && (bridge || !layout.AcrossRiver(l))))
         {
             if (state.Fields.ContainsKey(lot.Key)) continue;
             bool forSale = lot.IsParcel && state.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;

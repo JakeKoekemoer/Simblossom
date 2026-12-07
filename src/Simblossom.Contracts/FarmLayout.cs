@@ -10,7 +10,7 @@ public readonly record struct Box(float X, float Y, float W, float H)
     public bool Contains(float x, float y) => x >= X && x <= Right && y >= Y && y <= Bottom;
 }
 
-/// <summary>Where a plot's centre is, in farm-world units (1480 × 700).</summary>
+/// <summary>Where a plot's centre is, in farm-world units (2280 × 700).</summary>
 public sealed record PlotSpot(string Id, float X, float Y);
 
 /// <summary>A picture placed on the farm: the asset key and the world rectangle it fills.</summary>
@@ -67,6 +67,21 @@ public sealed record DebrisSpot(string Id, string Kind, float X, float Y);
 /// </summary>
 public sealed record BenchLayout(Pt LookAt, bool FacingLeft, IReadOnlyList<Pt> Flowers, Pt Robin, IReadOnlyList<Pt> Butterfly, Pt HedgehogFrom, Pt HedgehogTo, Pt Cat);
 
+/// <summary>
+/// The river that splits the farm (0.2.0): the east map section, the water's centre line and half width, and the
+/// footbridge: its art, the box that is tapped and the deck that can be walked once it is mended.
+/// </summary>
+public sealed record RiverLayout(
+    PlacedArt Map,
+    IReadOnlyList<Pt> Water,
+    float HalfWidth,
+    Box BridgeBox,
+    Pt BridgeFrom,
+    Pt BridgeTo,
+    float BridgeRadius,
+    string BrokenAsset,
+    string MendedAsset);
+
 public sealed record Blocker(string Label, bool IsEllipse, float X, float Y, float W, float H)
 {
     public static Blocker Ellipse(string label, float cx, float cy, float rx, float ry) => new(label, true, cx, cy, rx, ry);
@@ -92,8 +107,11 @@ public sealed record FarmLayout(
     IReadOnlyList<DecorSpot>? DecorSpotList = null,
     PondLayout? Pond = null,
     BenchLayout? BenchPlace = null,
-    IReadOnlyList<MapProp>? MapPropList = null)
+    IReadOnlyList<MapProp>? MapPropList = null,
+    RiverLayout? River = null)
 {
+    public const string Footbridge = "footbridge";
+
     public IReadOnlyList<MapProp> MapProps => MapPropList ?? [];
 
     public const string HomeField = "field";
@@ -109,6 +127,9 @@ public sealed record FarmLayout(
 
     /// <summary>The step between neighbouring plots along a row and along a column of the iso grid.</summary>
     public const float GridStepX = 36.8f, GridStepY = 18.4f;
+
+    /// <summary>Land on the far bank: no way there until the footbridge is mended.</summary>
+    public bool AcrossRiver(LotLayout lot) => River is not null && lot.Centre.X > River.BridgeBox.Centre.X;
 
     public LotLayout? Lot(string key)
     {

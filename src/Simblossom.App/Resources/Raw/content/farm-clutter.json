@@ -33,6 +33,22 @@
     { "id": "south1", "lot": "south", "kind": "rubbish", "x": 355, "y": 519 },
     { "id": "south2", "lot": "south", "kind": "branch", "x": 480, "y": 519 },
     { "id": "south3", "lot": "south", "kind": "bramble", "x": 416, "y": 490 },
-    { "id": "south4", "lot": "south", "kind": "crate", "x": 416, "y": 548 }
+    { "id": "south4", "lot": "south", "kind": "crate", "x": 416, "y": 548 },
+
+    { "id": "river1", "lot": "river", "kind": "rubbish", "x": 1940, "y": 440 },
+    { "id": "river2", "lot": "river", "kind": "branch", "x": 2044, "y": 440 },
+    { "id": "river3", "lot": "river", "kind": "bramble", "x": 1992, "y": 415 },
+    { "id": "ford1", "lot": "ford", "kind": "rubbish", "x": 2044, "y": 588 },
+    { "id": "ford2", "lot": "ford", "kind": "branch", "x": 2148, "y": 588 },
+    { "id": "ford3", "lot": "ford", "kind": "bramble", "x": 2096, "y": 563 },
+    { "id": "ford4", "lot": "ford", "kind": "crate", "x": 2096, "y": 616 },
+    { "id": "hillside1", "lot": "hillside", "kind": "rubbish", "x": 1994, "y": 280 },
+    { "id": "hillside2", "lot": "hillside", "kind": "branch", "x": 2098, "y": 280 },
+    { "id": "hillside3", "lot": "hillside", "kind": "bramble", "x": 2046, "y": 255 },
+    { "id": "hillside4", "lot": "hillside", "kind": "crate", "x": 2046, "y": 308 },
+    { "id": "longacre1", "lot": "longacre", "kind": "rubbish", "x": 2036, "y": 124 },
+    { "id": "longacre2", "lot": "longacre", "kind": "branch", "x": 2140, "y": 124 },
+    { "id": "longacre3", "lot": "longacre", "kind": "bramble", "x": 2088, "y": 99 },
+    { "id": "longacre4", "lot": "longacre", "kind": "crate", "x": 2088, "y": 152 }
   ]
 }

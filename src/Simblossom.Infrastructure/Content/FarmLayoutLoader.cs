@@ -19,12 +19,23 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement), BenchPlace = ReadBench(navDoc.RootElement), MapPropList = ReadMapProps(navDoc.RootElement) };
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement), BenchPlace = ReadBench(navDoc.RootElement), MapPropList = ReadMapProps(navDoc.RootElement), River = ReadRiver(layoutDoc.RootElement, navDoc.RootElement) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
             throw new ContentException([$"{LayoutFile} / {NavFile}: {e.Message}"]);
         }
+    }
+
+    /// <summary>The east section and the footbridge (farm-layout.json) with the water to walk round (farm-nav.json). Optional.</summary>
+    private static RiverLayout? ReadRiver(JsonElement layout, JsonElement nav)
+    {
+        if (!nav.TryGetProperty("river", out var river) || !layout.TryGetProperty("eastMap", out var map)) return null;
+        var bridge = river.GetProperty("bridge");
+        var foot = layout.GetProperty("footbridge");
+        return new RiverLayout(Art(map), river.GetProperty("points").EnumerateArray().Select(Point).ToList(), Opt(river, "halfWidth"),
+            BoxOf(foot.GetProperty("box")), Point(bridge.GetProperty("from")), Point(bridge.GetProperty("to")), Opt(bridge, "radius"),
+            AssetKey(Str(foot, "broken"))!, AssetKey(Str(foot, "mended"))!);
     }
 
     /// <summary>The props lifted out of the base map (farm-nav.json "mapProps"), each with the y of the ground it stands on.</summary>

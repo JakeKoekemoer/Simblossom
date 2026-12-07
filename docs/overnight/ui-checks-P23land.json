@@ -1,0 +1,17 @@
+[
+    {
+        "check":  "farm: no for-sale tag across the river yet",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "farm: the overview opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "farm: with the bridge mended the land is for sale",
+        "status":  "pass",
+        "detail":  "For sale · 2,500"
+    }
+]

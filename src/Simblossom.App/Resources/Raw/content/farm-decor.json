@@ -23,6 +23,15 @@
     { "id": "west1", "lot": "west", "x": 408, "y": 312 },
     { "id": "west2", "lot": "west", "x": 440, "y": 328 },
     { "id": "south1", "lot": "south", "x": 385, "y": 535 },
-    { "id": "south2", "lot": "south", "x": 450, "y": 500 }
+    { "id": "south2", "lot": "south", "x": 450, "y": 500 },
+
+    { "id": "river1", "lot": "river", "x": 1964, "y": 454 },
+    { "id": "river2", "lot": "river", "x": 2020, "y": 426 },
+    { "id": "ford1", "lot": "ford", "x": 2068, "y": 602 },
+    { "id": "ford2", "lot": "ford", "x": 2124, "y": 574 },
+    { "id": "hillside1", "lot": "hillside", "x": 2018, "y": 294 },
+    { "id": "hillside2", "lot": "hillside", "x": 2074, "y": 266 },
+    { "id": "longacre1", "lot": "longacre", "x": 2060, "y": 138 },
+    { "id": "longacre2", "lot": "longacre", "x": 2116, "y": 110 }
   ]
 }

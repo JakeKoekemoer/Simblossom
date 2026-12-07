@@ -25,6 +25,7 @@ public sealed class WalkingFarm
                 Farm.State.Fields[field.Id] = state;
             }
         }
+        if (allFields) Farm.State.BuildingLevels[FarmLayout.Footbridge] = 2; // the way over to the new land
         Farm.Session.AttachWorld(Layout);
         Farm.Session.PlaceFarmer(Layout.Spawn.X, Layout.Spawn.Y);
         Farm.Events.Clear();
@@ -54,9 +55,9 @@ public class FarmLayoutTests
     private static readonly FarmLayout Layout = WalkingFarm.Layout;
 
     [Fact]
-    public void TheWorld_Is1480By700_WithFiveZoomSteps()
+    public void TheWorld_Is2280By700_WithFiveZoomSteps()
     {
-        Assert.Equal((1480f, 700f), (Layout.Width, Layout.Height));
+        Assert.Equal((2280f, 700f), (Layout.Width, Layout.Height));
         Assert.Equal([0.5f, 0.65f, 0.8f, 1f, 1.25f], Layout.ZoomSteps);
         Assert.Equal(8, Layout.CellSize);
     }
@@ -86,7 +87,7 @@ public class FarmLayoutTests
         var ids = Layout.Fields.Values.SelectMany(f => f.Plots).Select(p => p.Id).ToList();
 
         Assert.Equal(ids.Count, ids.Distinct().Count());
-        Assert.Equal(67, ids.Count);
+        Assert.Equal(67 + 64, ids.Count); // and the four parcels across the river
     }
 
     [Fact]
@@ -102,9 +103,9 @@ public class FarmLayoutTests
     [Fact]
     public void Lots_HaveTheDesignsPrices_AndOutlines()
     {
-        Assert.Equal(["north", "road", "east", "west", "south"], Layout.Lots.Select(l => l.Key));
-        Assert.Equal([0, 0, 600, 900, 1500], Layout.Lots.Select(l => l.Price));
-        Assert.Equal([false, false, true, true, true], Layout.Lots.Select(l => l.IsParcel));
+        Assert.Equal(["north", "road", "east", "west", "south", "river", "ford", "hillside", "longacre"], Layout.Lots.Select(l => l.Key));
+        Assert.Equal([0, 0, 600, 900, 1500, 2500, 3500, 5000, 7500], Layout.Lots.Select(l => l.Price));
+        Assert.Equal([false, false, true, true, true, true, true, true, true], Layout.Lots.Select(l => l.IsParcel));
         Assert.All(Layout.Lots, l => Assert.Equal(4, l.Polygon.Count));
         // The outline is in world units: the north lot's top corner.
         Assert.Equal(new Pt(910 + 105.6f, 200), Layout.Lot("north")!.Polygon[0]);
@@ -120,7 +121,7 @@ public class FarmLayoutTests
         Assert.Equal(new Pt(1180, 640), Layout.Spawn);
         Assert.Equal(new Pt(700, 250), Layout.Bench);
         Assert.Equal(new Pt(1110, 525), Layout.OrderBox);
-        Assert.Equal(18, Layout.Blockers.Count(b => b.Label.StartsWith("trees", StringComparison.Ordinal)));
+        Assert.Equal(18 + 14, Layout.Blockers.Count(b => b.Label.StartsWith("trees", StringComparison.Ordinal)));
     }
 }
 
@@ -239,7 +240,7 @@ public class FarmWorldTests
         }
 
         Assert.True(unreachable.Count == 0, "Unreachable: " + string.Join(", ", unreachable));
-        Assert.Equal(67 + 4 + 5 + 6 + 2, targets.Count);
+        Assert.Equal(131 + 4 + 9 + 10 + 2, targets.Count);
     }
 
     [Fact]
