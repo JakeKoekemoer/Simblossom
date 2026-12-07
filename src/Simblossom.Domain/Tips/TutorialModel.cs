@@ -76,14 +76,14 @@ public static class TutorialService
         Next, "pan", "zoom.in", "zoom.out", "arrived.building.cottage", "card.closed", "arrived.plot", "plot.cleared",
         "tool.hoe", "tool.seeds", "tool.can", "tool.basket", "planted", "watered", "harvested", "panel.satchel", "panel.endofday", "slept",
         "panel.plotdetails", "arrived.decor", "decor.placed", "sat", "rested", "stood", "panel.map", "panel.store", "panel.counter", "sold", "bought",
-        "screen.farm", "panel.upgrades", "upgrade.booked", "arrived.pond", "cast", "caught", "fish.kept", "panel.marketstall", "stall.fish", "market.opened",
+        "screen.farm", "panel.kitchen", "cooked", "panel.upgrades", "upgrade.booked", "arrived.pond", "cast", "caught", "fish.kept", "panel.marketstall", "stall.fish", "market.opened",
         "counter.tab.buy", "counter.added", "upgrades.picked.bench", "bite", "panel.marketresults",
     ];
 
     /// <summary>The screens and panels a step may belong to (the ids the screen host uses).</summary>
     public static readonly IReadOnlyList<string> Screens =
     [
-        "farm", "plotdetails", "satchel", "endofday", "morning", "map", "store", "counter", "upgrades", "marketstall", "marketscene", "marketresults",
+        "farm", "plotdetails", "satchel", "endofday", "morning", "map", "store", "counter", "upgrades", "kitchen", "marketstall", "marketscene", "marketresults",
     ];
 
     public static int Number(IReadOnlyDictionary<string, int> flags) => flags.GetValueOrDefault(StepFlag);

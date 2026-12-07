@@ -12,7 +12,7 @@ public class TipContentTests
     [
         "farm", "plotdetails", "satchel", "storage", "wardrobe", "endofday", "morning", "calendar", "map", "store", "resident",
         "counter", "marketstall", "upgrades", "workshop", "kitchen", "build", "stand", "greenhouse", "cafe", "journal", "deliver",
-        "settings", "backup", "restore",
+        "settings", "backup", "restore", "inn",
     ];
 
     [Fact]

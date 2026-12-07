@@ -87,7 +87,7 @@ public class TutorialEngineTests
     {
         var steps = Farm.Content.Tutorial.Steps;
 
-        Assert.Equal(["cottage", "tap-plot", "decor-spot", "upgrade-cottage", "pond"], steps.Where(s => s.Wait.StartsWith("arrived.")).Select(s => s.Id));
+        Assert.Equal(["cottage", "tap-plot", "cook-cottage", "decor-spot", "upgrade-cottage", "pond"], steps.Where(s => s.Wait.StartsWith("arrived.")).Select(s => s.Id));
         foreach (var def in steps)
         {
             var farm = Practice();
@@ -174,6 +174,11 @@ public class TutorialEngineTests
         Assert.Equal(6, farm.State.Inventory.CountEverywhere("turnip"));
 
         farm.Session.Signal("panel.satchel");
+        Assert.Equal("cook-cottage", Current(farm));
+        farm.Session.Signal("arrived.building.cottage");
+        farm.Session.Signal("panel.kitchen");
+        Assert.True(farm.Do(new Craft("lettuce_salad")).Ok);
+        farm.Session.Signal("screen.farm");
         Assert.Equal("charm", Current(farm));
         Assert.Equal(1, farm.State.Inventory.CountEverywhere("bird_bath"));
     }
@@ -323,6 +328,16 @@ public class TutorialEngineTests
         Assert.True(farm.Do(new HarvestPlot("A1")).Ok);
         Expect(farm, "satchel");
         farm.Session.Signal("panel.satchel");
+
+        // Grandpa's lettuce salad
+        Expect(farm, "cook-cottage");
+        WalkTo(farm, new TargetId(TargetId.Building, "cottage"));
+        Expect(farm, "cook-open");
+        farm.Session.Signal("panel.kitchen");
+        Expect(farm, "cook-salad");
+        Assert.True(farm.Do(new Craft("lettuce_salad")).Ok);
+        Expect(farm, "cook-back");
+        farm.Session.Signal("screen.farm");
 
         // 6. Decoration
         Expect(farm, "charm");

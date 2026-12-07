@@ -13,7 +13,8 @@ public sealed partial class GameSession
     public const string HiddenDish = "? ? ?";
 
     /// <summary>True once the cottage card offers Cook.</summary>
-    public bool KitchenOpen => KitchenService.IsOpen(State, Content);
+    /// <summary>Open once the Prologue starts, and always for Grandpa's lesson on the practice farm.</summary>
+    public bool KitchenOpen => IsPractice || KitchenService.IsOpen(State, Content);
 
     /// <summary>Every dish: the ones that can be cooked first, then those missing something, then the unknown ones.</summary>
     public CookbookSnapshot BuildCookbook()

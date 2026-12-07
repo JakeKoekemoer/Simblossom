@@ -323,6 +323,10 @@ public sealed class ScreenHost : Grid
         }
         var sound = e switch
         {
+            Simblossom.Contracts.Cooked => Simblossom.Audio.Sound.Cooking,
+            Simblossom.Contracts.RequestDelivered => Simblossom.Audio.Sound.SendDish,
+            Simblossom.Contracts.StarsGained => Simblossom.Audio.Sound.StarEarned,
+            Simblossom.Contracts.SprinklersRan => Simblossom.Audio.Sound.Sprinklers,
             Simblossom.Contracts.Planted => Simblossom.Audio.Sound.PlopIn,
             Simblossom.Contracts.PlotCleared or Simblossom.Contracts.Composted or Simblossom.Contracts.DebrisCleared or Simblossom.Contracts.ClutterCleared => Simblossom.Audio.Sound.DirtPuff,
             Simblossom.Contracts.Watered => Simblossom.Audio.Sound.Watering,
@@ -529,10 +533,10 @@ public sealed class ScreenHost : Grid
     /// <summary>The farmer was sent to the road edge when the map opened (see <see cref="Go"/>), so the camera follows them when the farm comes back.</summary>
     private bool _farmerLeft;
 
-    /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so. The village map, the store, its counter, the upgrades and the market are there to learn on.</summary>
+    /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so. The kitchen, the village map, the store, its counter, the upgrades and the market are there to learn on.</summary>
     private static readonly HashSet<string> PracticeBlocked = new(StringComparer.Ordinal)
     {
-        "resident", "workshop", "kitchen", "build", "stand", "greenhouse", "cafe", "innrestore", "inn", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
+        "resident", "workshop", "build", "stand", "greenhouse", "cafe", "innrestore", "inn", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
     };
 
     public void ShowFarm()

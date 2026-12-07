@@ -25,14 +25,9 @@
         "detail":  ""
     },
     {
-        "check":  "begin: the field is there to practise on (plots in view)",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
         "check":  "welcome: it says which step it is",
         "status":  "pass",
-        "detail":  "STEP 1 OF 58"
+        "detail":  "STEP 1 OF 62"
     },
     {
         "check":  "welcome: it can be skipped, and has a Next button",
@@ -160,6 +155,11 @@
         "detail":  "Your first field"
     },
     {
+        "check":  "field: the field is there to practise on (plots in view)",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "tools: the dock has the ring round it",
         "status":  "pass",
         "detail":  "Your tools"
@@ -265,6 +265,26 @@
         "detail":  ""
     },
     {
+        "check":  "cook: closing the satchel points at the cottage",
+        "status":  "pass",
+        "detail":  "Something to eat"
+    },
+    {
+        "check":  "cook: the cottage card offers Cook, with the ring on it",
+        "status":  "pass",
+        "detail":  "Into the kitchen"
+    },
+    {
+        "check":  "cook: the kitchen opens with the salad lesson",
+        "status":  "pass",
+        "detail":  "A lettuce salad"
+    },
+    {
+        "check":  "cook: one salad moves the lesson on",
+        "status":  "pass",
+        "detail":  "Lovely"
+    },
+    {
         "check":  "charm: closing the satchel moves on, with the ring on the charm pill",
         "status":  "pass",
         "detail":  "Make it pretty"
@@ -357,12 +377,12 @@
     {
         "check":  "counter: on the store screen the message minimises itself, out of the way of the shop",
         "status":  "pass",
-        "detail":  "▸ 30/58 · Seeds and supplies"
+        "detail":  "▸ 34/62 · Seeds and supplies"
     },
     {
         "check":  "counter: the pill names the step, and the ring is on Buy seeds and supplies",
         "status":  "pass",
-        "detail":  "▸ 30/58 · Seeds and supplies"
+        "detail":  "▸ 34/62 · Seeds and supplies"
     },
     {
         "check":  "clear (P20): the card is not over the ring: counter: the pill names the step, and the ring is on Buy see",
@@ -377,7 +397,7 @@
     {
         "check":  "sell: the counter step is minimised too, and the ring is on the Sell tab",
         "status":  "pass",
-        "detail":  "▸ 31/58 · Sell your crops"
+        "detail":  "▸ 35/62 · Sell your crops"
     },
     {
         "check":  "clear (P20): the card is not over the ring: sell: the counter step is minimised too, and the ring is on ",
@@ -497,7 +517,7 @@
     {
         "check":  "upgrade: the upgrades screen starts with the message minimised, and the ring on the Bench row",
         "status":  "pass",
-        "detail":  "▸ 38/58 · Pick the bench"
+        "detail":  "▸ 42/62 · Pick the bench"
     },
     {
         "check":  "clear (P20): the card is not over the ring: upgrade: the upgrades screen starts with the message minimis",

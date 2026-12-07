@@ -23,6 +23,7 @@ public sealed partial class GameSession
         if (!result.Ok) return From(result);
 
         AddEarnings(sent.Coins);
+        Raise(new StarsGained(sent.Stars));
         Raise(new CoinsChanged(State.Wallet.Coins));
         RequestAutosave("inn");
 

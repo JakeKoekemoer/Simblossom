@@ -44,6 +44,11 @@
     { "id": "neighbours", "group": "Neighbours and story", "place": "resident", "title": "Neighbours",
       "text": "Chat each day and give a gift now and then to grow hearts. Gifts they like count for more, and hearts unlock thank-you presents." },
     { "id": "settings", "group": "Getting started", "place": "settings", "title": "Settings",
-      "text": "Large text, strong outlines and reduced effects are here, as well as a left-handed layout and the volume sliders. You can turn tips off, and read the Field guide, whenever you like." }
+      "text": "Large text, strong outlines and reduced effects are here, as well as a left-handed layout and the volume sliders. You can turn tips off, and read the Field guide, whenever you like." },
+    {"id":"cooking","group":"On the farm","place":"kitchen","title":"Your kitchen","text":"Dishes are ready at once and sell for more than what went in them. A better kitchen, booked from the chip at the top, cooks from the shed, in batches, and teaches new recipes."},
+    {"id":"requests","group":"Neighbours and story","place":"kitchen","after":["cooking"],"title":"Neighbours ask for dishes","text":"The Requests tab shows who would like what. Send a dish over for coins and friendship; some requests teach you a recipe. Nothing runs out, so take your time."},
+    {"id":"old-inn","group":"Around the village","place":"inn","title":"The Inn board","text":"The Chef pins orders here. Each one you send pays well and earns stars, and stars let the inn grow. A better dish than asked is always welcome."},
+    {"id":"footbridge","group":"On the farm","place":"farm","when":"footbridge","title":"The broken footbridge","text":"There is more land across the river, to the east. Walk to the footbridge and mend it with coins, timber and stone to get over."},
+    {"id":"sprinklers","group":"On the farm","place":"farm","when":"sprinkler","title":"A sprinkler to place","text":"Tap an empty, cleared plot and set your sprinkler down. It waters the plots around it every night, and you can pick it up again whenever you like."}
   ]
 }

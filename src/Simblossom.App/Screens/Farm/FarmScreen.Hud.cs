@@ -574,7 +574,7 @@ public sealed partial class FarmScreen
             case "cottage" when _session.KitchenOpen:
                 ShowCard("building", title, "Home. A night's sleep fills your stamina, and the hearth is warm.",
                     ("farm.card.bed", "Go to bed", ButtonKind.Main, AskEndOfDay),
-                    ("farm.card.kitchen", "Cook", ButtonKind.Option, () => Go("kitchen")),
+                    ("farm.card.kitchen", "Cook", ButtonKind.Option, () => { CloseCards(); Go("kitchen"); }),
                     ("farm.card.upgrades", "Upgrades", ButtonKind.Option, () => Go("upgrades:cottage")));
                 break;
             case "cottage":

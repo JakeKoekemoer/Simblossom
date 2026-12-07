@@ -60,3 +60,15 @@ public sealed record SendRequest(string Id) : ICommand;
 public sealed record CookbookRow(string ItemId, string Name, bool Cooked, string Meta);
 
 public sealed record CookbookSnapshot(int Cooked, int Total, int Reward, IReadOnlyList<CookbookRow> Rows);
+
+/// <summary>A dish came off the stove.</summary>
+public sealed record Cooked(string RecipeId, int Count) : IGameEvent;
+
+/// <summary>A neighbour's request was sent over.</summary>
+public sealed record RequestDelivered(string RequestId) : IGameEvent;
+
+/// <summary>An Inn order earned stars.</summary>
+public sealed record StarsGained(int Stars) : IGameEvent;
+
+/// <summary>The sprinklers watered overnight.</summary>
+public sealed record SprinklersRan(int Plots) : IGameEvent;

@@ -302,8 +302,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.15 | River, footbridge and its note (B27). | done | de569c3 | 2285/2285 | Footbridge and its note; P23-land 6/6 |
 | 23.16 | The four parcels (B27). | done | 124fd8a | 2294/2294 | Four parcels with their gates; P23-land 8/8 |
 | 23.17 | Sprinklers (B28). | done | 98b4007 | 2307/2307 | sprinklers; P23-sprinkler 4/4 |
-| 23.18 | The full migration and its tests (B29). | done | (pending) | 2319/2320 | old saves upgrade; owner export checked locally |
-| 23.19 | Morning summary rows, tip cards, Field guide pages, the three cooking steps of the walkthrough, and the new sounds. | todo |  |  |  |
+| 23.18 | The full migration and its tests (B29). | done | 7b672c6 | 2319/2320 | old saves upgrade; owner export checked locally |
+| 23.19 | Morning summary rows, tip cards, Field guide pages, the three cooking steps of the walkthrough, and the new sounds. | done | (pending) | 2331/2332 | tips, guide, cooking lesson, sounds; P14 151/151 |
 | 23.20 | Off-season produce on the store's Buy tab (B9). | todo |  |  |  |
 | 23.21 | Tuning, data: move every number written in C# into content; the tuning layer (limits, dials, phone-wide storage) over the loaded content, including season length (B30). | todo |  |  |  |
 | 23.22 | Tuning, screens: the Tuning tab and "Every number" (B30). | todo |  |  |  |

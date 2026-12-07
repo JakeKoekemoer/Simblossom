@@ -15,6 +15,7 @@ public sealed partial class GameSession
         if (!result.Ok) return From(result);
         if (!claimed && Domain.Kitchen.KitchenService.CookbookClaimed(State)) AddEarnings(Content.Kitchen.CookbookReward);
 
+        if (Content.Recipe(recipeId).Place == Domain.Kitchen.KitchenService.Place) Raise(new Cooked(recipeId, count));
         Raise(new CoinsChanged(State.Wallet.Coins));
         RequestAutosave("craft");
         return From(result);

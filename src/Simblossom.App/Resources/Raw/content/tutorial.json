@@ -8,6 +8,7 @@
     "plot-card",
     "satchel",
     "end-of-day",
+    "cooking",
     "morning",
     "map",
     "store",
@@ -63,7 +64,7 @@
       "position": "top",
       "focus": "hud:farm.card.close",
       "title": "The cottage card",
-      "text": "Every building has a card like this one. This one is for bed, and for Upgrades. Close it with the ×."
+      "text": "Every building has a card like this one. This one is for bed, for cooking and for Upgrades. Close it with the ×."
     },
     {
       "id": "field",
@@ -184,6 +185,42 @@
         }
       ],
       "text": "Whatever you pick goes in your satchel. A neighbour left 8 lettuce and 6 turnips in there to sell later. Open it, then close with the ×."
+    },
+    {
+      "id": "cook-cottage",
+      "wait": "arrived.building.cottage",
+      "position": "top",
+      "camera": "building:cottage",
+      "focus": "world:building:cottage",
+      "title": "Something to eat",
+      "text": "All that picking makes a body hungry. Tap the cottage and we’ll make ourselves something."
+    },
+    {
+      "id": "cook-open",
+      "wait": "panel.kitchen",
+      "position": "top",
+      "focus": "hud:farm.card.kitchen",
+      "title": "Into the kitchen",
+      "text": "There’s the stove. Press Cook."
+    },
+    {
+      "id": "cook-salad",
+      "wait": "cooked",
+      "screen": "kitchen",
+      "position": "bottom",
+      "focus": "hud:kitchen.recipe.lettuce_salad,hud:kitchen.cook1",
+      "title": "A lettuce salad",
+      "text": "Two lettuces and a good toss. Pick the Lettuce salad, then press Cook.",
+      "reply": "Can I do the tossing?"
+    },
+    {
+      "id": "cook-back",
+      "wait": "screen.farm",
+      "screen": "kitchen",
+      "position": "bottom",
+      "focus": "hud:kitchen.back",
+      "title": "Lovely",
+      "text": "Look at that. Neighbours will pay for a dish like it. Tap the back button."
     },
     {
       "id": "charm",

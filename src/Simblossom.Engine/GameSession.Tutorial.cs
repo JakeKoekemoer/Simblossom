@@ -113,6 +113,7 @@ public sealed partial class GameSession
             StoodUp => "stood",
             StaminaChanged c when State.Player.Sitting && c.Current >= c.Max => "rested",
             DecorationPlaced => "decor.placed",
+            Cooked => "cooked",
             Sold => "sold",
             Bought => "bought",
             BuildingBooked => "upgrade.booked",

@@ -34,6 +34,11 @@ public enum Sound
     RobinChirp,
     CatPurr,
     HedgehogRustle,
+    // The kitchen, the Inn and the sprinklers (0.2.0)
+    Cooking,
+    SendDish,
+    StarEarned,
+    Sprinklers,
 }
 
 /// <summary>The cues for every <see cref="Sound"/>. Nothing here is ever harsh: errors are a soft low tone.</summary>
@@ -100,6 +105,15 @@ public static class Sfx
         {
             Name = "hedgehog-rustle",
             Notes = new[] { 0f, 110f, 190f, 330f, 420f }.Select((at, i) => Noise(Patches.AirNoise, at, 70f + (i % 2) * 25f, 2600f - i * 120f, 1500f, 0.4f, gain: 0.7f)).ToArray(),
+        },
+        // 0.2.0: a lid and a simmer for a dish; a small send-off; a bright pair of chimes for stars; soft ticks of water for the sprinklers.
+        [Sound.Cooking] = new() { Name = "cooking", Notes = [Note(Patches.WoodNote, 60f, 0, 90, 0.34f), Noise(Patches.AirNoise, 60, 420, 1300f, 700f, 0.28f, gain: 0.6f), Note(Patches.RoundBell, 79f, 380, 260, 0.34f)] },
+        [Sound.SendDish] = new() { Name = "send-dish", Notes = [Note(Patches.SoftPluck, 72f, 0, 150, 0.4f), Note(Patches.SoftPluck, 76f, 110, 150, 0.4f), Note(Patches.RoundBell, 84f, 230, 300, 0.42f)] },
+        [Sound.StarEarned] = new() { Name = "star-earned", Notes = [Note(Patches.GlassChime, 84f, 0, 220, 0.44f), Note(Patches.GlassChime, 91f, 140, 420, 0.48f), Note(Patches.PureTone, 96f, 260, 260, 0.12f, gain: 0.6f)] },
+        [Sound.Sprinklers] = new()
+        {
+            Name = "sprinklers",
+            Notes = Enumerable.Range(0, 7).Select(i => Noise(Patches.AirNoise, i * 130f, 90f, 3000f, 1800f, 0.55f, gain: 0.9f, pan: i % 2 == 0 ? -0.3f : 0.3f)).ToArray(),
         },
         [Sound.SitStand] = new() { Name = "sit-stand", Notes = [Note(Patches.Thump, 45f, 0, 160, 0.3f, transposes: false), Noise(Patches.AirNoise, 0, 120, 500f, 250f, 0.2f, gain: 0.5f)] },
     };

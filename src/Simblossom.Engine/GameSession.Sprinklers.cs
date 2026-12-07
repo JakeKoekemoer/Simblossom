@@ -46,6 +46,7 @@ public sealed partial class GameSession
             plot.Water = Content.Farming.Water.Full;
             watered++;
         }
+        if (watered > 0) Raise(new SprinklersRan(watered));
         report.ExtraRows.Add(new MorningRow("props/sprinkler", $"Your sprinklers watered {watered} {(watered == 1 ? "plot" : "plots")}.", "farm"));
     }
 }

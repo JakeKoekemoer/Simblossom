@@ -89,12 +89,13 @@ public sealed partial class FarmScreen
         return _session!.Targets.FirstOrDefault(t => t.Id.ToString() == key);
     }
 
-    /// <summary>The decor spot with nothing on it that is nearest the farmer (so it is close, and the camera has little to travel).</summary>
+    /// <summary>The ground decor spot with nothing on it that is nearest the farmer (so it is close, and the camera has little to travel).</summary>
     private WorldTarget? NearestEmptyDecorSpot()
     {
         var farmer = new Vector2(_session!.Farmer.X, _session.Farmer.Y);
         return _session.Targets
-            .Where(t => t.Id.Kind == TargetId.Decor && t.Label == "Decor spot")
+            // Not a wall spot: the lesson hands over a bird bath, which only stands on the ground.
+            .Where(t => t.Id.Kind == TargetId.Decor && t.Label == "Decor spot" && _game.Layout.DecorSpots.Any(d => d.Id == t.Id.Key && !d.Wall))
             .OrderBy(t => Vector2.DistanceSquared(new Vector2(t.Bounds.X + t.Bounds.W / 2, t.Bounds.Y + t.Bounds.H / 2), farmer))
             .FirstOrDefault();
     }

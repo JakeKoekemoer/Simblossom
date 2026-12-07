@@ -92,8 +92,7 @@ Check 'begin: the task chip says this is practice' ((Label-Of 'farm.hud.task') -
 Check 'begin: no arrival letter, no story scene' (-not (Panel-Open 'scene'))
 $m = Get-Map
 Check 'begin: no lots for sale and no debris clutter the practice farm' (@($m.Controls.Keys | Where-Object { $_ -like 'farm.tag.lot.*' -or $_ -like 'farm.world.lot:*' -or $_ -like 'farm.world.debris:*' }).Count -eq 0)
-Check 'begin: the field is there to practise on (plots in view)' (@($m.Controls.Values | Where-Object { $_.Id -like 'farm.world.plot:*' }).Count -ge 1)
-Check 'welcome: it says which step it is' ((Label-Of 'tutorial.step') -eq 'STEP 1 OF 58') (Label-Of 'tutorial.step')
+Check 'welcome: it says which step it is' ((Label-Of 'tutorial.step') -eq 'STEP 1 OF 62') (Label-Of 'tutorial.step')
 Check 'welcome: it can be skipped, and has a Next button' ((Has 'tutorial.skip') -and (Has 'tutorial.next'))
 Shot 'P14-01-welcome'
 
@@ -156,6 +155,7 @@ Check 'card: the close button has the ring round it' (Ring-Around 'farm.card.clo
 # ---- The field and the tools ----
 Check 'field: closing the card moves on; the camera shows the field' (Wait-Step 'Your first field' 5) (Label-Of 'tutorial.title')
 Start-Sleep -Milliseconds 2500
+Check 'field: the field is there to practise on (plots in view)' (@((Get-Map).Controls.Values | Where-Object { $_.Id -like 'farm.world.plot:*' }).Count -ge 1)
 Shot 'P14-05-field'
 [void](Tap-Id 'tutorial.next' 900)
 Check 'tools: the dock has the ring round it' ((Title-Is 'Your tools') -and (Ring-Around 'farm.dock')) (Label-Of 'tutorial.title')
@@ -207,6 +207,19 @@ Check 'satchel: picking a lettuce moves on to the satchel, with the ring on it' 
 Check 'satchel: it opens and the message steps aside' ((Panel-Open 'satchel') -and -not (Has 'tutorial.card'))
 Shot 'P14-satchel'
 [void](Tap-Id 'satchel.close' 1200)
+
+# ---- 0.2.0: Grandpa's lettuce salad ----
+Check 'cook: closing the satchel points at the cottage' ((Wait-Step 'Something to eat' 8) -and (Ring-Around 'farm.world.building:cottage')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.world.building:cottage' 800)
+Check 'cook: the cottage card offers Cook, with the ring on it' ((Wait-Step 'Into the kitchen' 20) -and (Ring-Around 'farm.card.kitchen')) (Label-Of 'tutorial.title')
+Shot 'P23-60-cook-card'
+[void](Tap-Id 'farm.card.kitchen' 2000)
+Check 'cook: the kitchen opens with the salad lesson' (Title-Is 'A lettuce salad') (Label-Of 'tutorial.title')
+Shot 'P23-61-cook-salad'
+[void](Tap-Id 'kitchen.cook1' 1500)
+Check 'cook: one salad moves the lesson on' (Title-Is 'Lovely') (Label-Of 'tutorial.title')
+Shot 'P23-62-cook-done'
+[void](Tap-Id 'kitchen.back' 1500)
 
 # ---- Decoration: a bird bath is given, then placed ----
 Check 'charm: closing the satchel moves on, with the ring on the charm pill' ((Wait-Step 'Make it pretty' 8) -and (Ring-Around 'farm.hud.charm')) (Label-Of 'tutorial.title')

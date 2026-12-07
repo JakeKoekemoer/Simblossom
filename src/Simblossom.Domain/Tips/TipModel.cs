@@ -5,13 +5,25 @@ namespace Simblossom.Domain.Tips;
 /// opens, and stays readable in the How to play guide. <see cref="After"/> lists tips that must have been read first, so a
 /// place with several tips shows them one visit at a time.
 /// </summary>
-public sealed record TipDef(string Id, string Group, string Place, string Title, string Text, IReadOnlyList<string>? After = null);
+public sealed record TipDef(string Id, string Group, string Place, string Title, string Text, IReadOnlyList<string>? After = null, string? When = null);
 
 /// <summary>Which tip comes next (pure rules; what was read is kept as flags in the farm's save).</summary>
 public static class TipService
 {
     /// <summary>The sections of the How to play guide, in order.</summary>
     public static readonly IReadOnlyList<string> Groups = ["Getting started", "On the farm", "Around the village", "Neighbours and story"];
+
+    /// <summary>The "when" words a tip may use: a tip about something not there yet waits for it.</summary>
+    public static readonly IReadOnlyList<string> Conditions = ["footbridge", "sprinkler"];
+
+    /// <summary>Whether what the tip talks about is there to be seen.</summary>
+    public static bool Ready(State.GameState state, TipDef tip) => tip.When switch
+    {
+        "footbridge" => state.Flags.GetValueOrDefault(Story.StoryService.ChapterFlag) >= 2 && state.Level(State.Buildings.Footbridge) < 2,
+        "sprinkler" => Farming.SprinklerService.Spare(state, Farming.SprinklerService.Basic) > 0
+                       || Farming.SprinklerService.Spare(state, Farming.SprinklerService.Fine) > 0,
+        _ => true,
+    };
 
     public static string FlagFor(string tipId) => "tip." + tipId;
 
@@ -54,6 +66,7 @@ public static class TipValidator
             if (string.IsNullOrWhiteSpace(tip.Title)) problems.Add($"{name} has no title.");
             if (string.IsNullOrWhiteSpace(tip.Text)) problems.Add($"{name} has no text.");
             if (string.IsNullOrWhiteSpace(tip.Place)) problems.Add($"{name} has no place (the screen it belongs to).");
+            if (tip.When is not null && !TipService.Conditions.Contains(tip.When)) problems.Add($"{name} waits for '{tip.When}', which is not something the game knows.");
             if (string.IsNullOrWhiteSpace(tip.Group)) problems.Add($"{name} has no group.");
             else if (!TipService.Groups.Contains(tip.Group)) problems.Add($"{name} is in an unknown group '{tip.Group}'.");
             if (tip.Text is { Length: > MaxTextLength }) problems.Add($"{name} is too long ({tip.Text.Length} characters; at most {MaxTextLength}).");
