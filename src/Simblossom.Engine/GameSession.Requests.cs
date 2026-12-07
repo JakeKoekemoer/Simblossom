@@ -1,5 +1,6 @@
 using Simblossom.Contracts;
 using Simblossom.Domain.Kitchen;
+using Simblossom.Domain.Rng;
 using Simblossom.Domain.Story;
 
 namespace Simblossom.Engine;
@@ -10,7 +11,7 @@ public sealed partial class GameSession
     /// <summary>Night step 7: a new request may be pinned for the morning.</summary>
     internal void RunRequestsNight(NightReport report)
     {
-        var arrived = KitchenRequestService.Night(State, Content, StoryService.Chapter(State), State.Date.Next().Season);
+        var arrived = KitchenRequestService.Night(State, Content, StoryService.Chapter(State), State.Date.Next(), State.Rng.Get(RngStreams.Requests));
         foreach (var request in arrived)
             report.ExtraRows.Add(new MorningRow(Content.Resident(request.From).Portrait,
                 $"{Content.Resident(request.From).Name} pinned a request in your kitchen.", "journal:requests"));

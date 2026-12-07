@@ -91,6 +91,8 @@ public static class Buildings
     public const string Bench = "bench";
     /// <summary>The cottage kitchen (0.2.0, Appendix B24). Read it through KitchenService: the Pantry comes with the Farmhouse.</summary>
     public const string Kitchen = "kitchen";
+    /// <summary>The Old Inn in the village (0.2.0, Appendix B26).</summary>
+    public const string Inn = "inn";
 
     public static readonly IReadOnlyList<string> All = [Farmhouse, Shed, Greenhouse, Coop, Stall, Store, Cafe, Workshop, Mill, Depot, Bus, Bench, Kitchen];
 }

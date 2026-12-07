@@ -63,5 +63,40 @@
         "check":  "pickles: five jars from turnips",
         "status":  "pass",
         "detail":  ""
+    },
+    {
+        "check":  "journal: the shopkeeper has pinned a request",
+        "status":  "pass",
+        "detail":  "1 × Lettuce salad"
+    },
+    {
+        "check":  "journal: Go opens the request board",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "request: Cook it picks the dish",
+        "status":  "pass",
+        "detail":  "Lettuce salad"
+    },
+    {
+        "check":  "request: Send it over is offered",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "request: sending teaches pickles",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "request: and the board is clear",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "weekly: the board holds at most four",
+        "status":  "pass",
+        "detail":  "4"
     }
 ]

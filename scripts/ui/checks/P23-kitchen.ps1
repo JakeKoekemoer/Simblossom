@@ -74,4 +74,19 @@ Shot 'P23-09-ready-to-send'
 Check 'request: sending teaches pickles' (@((Get-Toasts) -match 'learned pickles').Count -gt 0) ''
 Check 'request: and the board is clear' (Has 'kitchen.noRequests') ''
 
+# ---- Weekly requests: after the chain, Mondays fill the board (B25) ----
+Send-Debug 'deleteslots' 1500
+Send-Debug 'newfarm 2026 1' 5000
+Send-Debug 'chapter 2' 500
+Send-Debug 'flag requests.chain 8' 300
+foreach ($who in 'shopkeeper', 'school_cook', 'care_worker', 'delivery_driver') { Send-Debug "screen resident:$who" 1500 }
+Send-Debug 'screen farm' 900
+Send-Debug 'day 15' 6000
+Send-Debug 'screen kitchen:requests' 2000
+# Meeting people queues their story scenes: read through them.
+for ($i = 0; $i -lt 12 -and (Has 'scene.next'); $i++) { [void](Tap-Id 'scene.next' 900) }
+$cards = @((Get-Map).Controls.Keys | Where-Object { $_ -match '^kitchen\.(cookit|send)\.w\d+$' })
+Check 'weekly: the board holds at most four' ($cards.Count -eq 4) "$($cards.Count)"
+Shot 'P23-10-weekly-board'
+
 Finish-Checks 'P23'

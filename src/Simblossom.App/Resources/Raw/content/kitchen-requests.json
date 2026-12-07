@@ -1,6 +1,25 @@
 {
   "rewardPercent": 160,
   "friendship": 40,
+  "weekly": {
+    "count": 2,
+    "countWithInn": 1,
+    "innLevel": 2,
+    "cap": 4,
+    "minQuantity": 1,
+    "maxQuantity": 3,
+    "likedWeight": 2,
+    "lines": {
+      "shopkeeper": [ "My lunch is a biscuit again. Take pity.", "If it's going spare, I know a counter it could sit on." ],
+      "cafe_owner": [ "I want to taste what you've been up to.", "Cook me something, so I stop baking at midnight." ],
+      "school_cook": [ "It's on my list. Everything is on my list.", "The children have been asking. Loudly." ],
+      "care_worker": [ "The day room could do with a treat.", "Someone at the home has been dropping hints." ],
+      "delivery_driver": [ "Something for the cab, if you've got it.", "I'll eat it parked, I promise." ],
+      "neighbouring_grower": [ "I can grow it, but I can't make it taste like that.", "Fancy feeding the competition?" ],
+      "market_regular": [ "I have an opinion on this one. Make it anyway.", "Surprise me. Not too much." ]
+    },
+    "otherLine": "Something home-cooked would go down well."
+  },
   "chain": [
     { "id": "k1", "from": "shopkeeper", "dish": "lettuce_salad", "quantity": 1, "line": "You've a kitchen in that shack? Prove it. Something green, if you please." },
     { "id": "k2", "from": "care_worker", "dish": "turnip_mash", "quantity": 2, "line": "Two of the residents have no teeth and strong opinions. Something soft?" },

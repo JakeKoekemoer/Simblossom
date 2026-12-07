@@ -4,6 +4,7 @@ using Simblossom.Domain.Content;
 using Simblossom.Domain.Economy;
 using Simblossom.Domain.Farming;
 using Simblossom.Domain.Inventory;
+using Simblossom.Domain.Rng;
 using Simblossom.Domain.State;
 using Simblossom.Domain.Village;
 
@@ -16,8 +17,21 @@ namespace Simblossom.Domain.Kitchen;
 /// <param name="Gift">What the reward line calls that flag's thing.</param>
 public sealed record ChainRequestDef(string Id, string From, int Quantity, string Line, string? Dish = null, string? OpenLine = null, string? Flag = null, string? Gift = null);
 
+/// <summary>The weekly requests that follow the chain.</summary>
+/// <param name="Lines">What each neighbour might say; <paramref name="OtherLine"/> for one without lines.</param>
+public sealed record WeeklyRequestRules(
+    int Count,
+    int CountWithInn,
+    int InnLevel,
+    int Cap,
+    int MinQuantity,
+    int MaxQuantity,
+    int LikedWeight,
+    IReadOnlyDictionary<string, IReadOnlyList<string>> Lines,
+    string OtherLine);
+
 /// <summary>The numbers of kitchen requests (Appendix B25).</summary>
-public sealed record RequestRules(int RewardPercent, int Friendship, IReadOnlyList<ChainRequestDef> Chain)
+public sealed record RequestRules(int RewardPercent, int Friendship, IReadOnlyList<ChainRequestDef> Chain, WeeklyRequestRules? Weekly = null)
 {
     public static RequestRules Empty { get; } = new(160, 40, []);
 }
@@ -37,6 +51,7 @@ public static class KitchenRequestService
     public const string ListNote = "requests.list";
     /// <summary>How many of the starter chain have been sent.</summary>
     public const string ChainFlag = "requests.chain";
+    private const string NextIdFlag = "requests.nextid";
 
     private static string Encode(RequestInstance r) =>
         string.Join('\t', r.Id, r.From, r.Dish ?? "", r.Quantity.ToString(CultureInfo.InvariantCulture), r.Line);
@@ -60,24 +75,78 @@ public static class KitchenRequestService
         else s.Notes[ListNote] = string.Join('\n', requests.Select(Encode));
     }
 
-    /// <summary>Night step 7: the next request of the chain is pinned. Returns what is new on the board.</summary>
-    /// <param name="morning">The season of the morning about to start.</param>
-    public static IReadOnlyList<RequestInstance> Night(GameState s, GameContent content, int chapter, Season morning)
+    /// <summary>Night step 7: the next request of the chain, or Monday's weekly ones. Returns what is new on the board.</summary>
+    /// <param name="morning">The day about to start.</param>
+    public static IReadOnlyList<RequestInstance> Night(GameState s, GameContent content, int chapter, GameDate morning, Pcg32 rng)
     {
         if (chapter < 1) return [];
 
         int sent = s.Flags.GetValueOrDefault(ChainFlag);
-        if (sent >= content.Requests.Chain.Count) return [];
+        if (sent >= content.Requests.Chain.Count)
+            return morning.Weekday == Weekday.Monday ? Weekly(s, content, rng) : [];
 
         var next = content.Requests.Chain[sent];
         var waiting = Waiting(s).ToList();
-        if (waiting.Any(r => r.Id == next.Id) || !CanBeGrown(s, content, next.Dish, morning)) return [];
+        if (waiting.Any(r => r.Id == next.Id) || !CanBeGrown(s, content, next.Dish, morning.Season)) return [];
 
         string line = next.OpenLine is not null && s.Level(Buildings.Cafe) >= 2 ? next.OpenLine : next.Line;
         var request = new RequestInstance(next.Id, next.From, next.Dish, next.Quantity, line);
         waiting.Add(request);
         Save(s, waiting);
         return [request];
+    }
+
+    /// <summary>A neighbour's weight for a dish: more when they like it, or something in it.</summary>
+    public static int DishWeight(GameContent content, string resident, RecipeDef recipe)
+    {
+        var likes = content.Resident(resident).Likes;
+        bool liked = likes.Contains(recipe.Item!) || recipe.IngredientIds().Any(likes.Contains);
+        return liked ? content.Requests.Weekly?.LikedWeight ?? 1 : 1;
+    }
+
+    private static IReadOnlyList<RequestInstance> Weekly(GameState s, GameContent content, Pcg32 rng)
+    {
+        var rules = content.Requests.Weekly;
+        if (rules is null) return [];
+
+        var waiting = Waiting(s).ToList();
+        var met = content.Residents.Keys.Where(id => s.Residents.TryGetValue(id, out var r) && r.Met).Order(StringComparer.Ordinal).ToList();
+        int level = KitchenService.Level(s, content);
+        var dishes = content.Recipes.Values
+            .Where(r => r.Place == KitchenService.Place && r.MinLevel <= level && KitchenService.IsLearned(s, content, r))
+            .OrderBy(r => r.Id, StringComparer.Ordinal)
+            .ToList();
+        if (met.Count == 0 || dishes.Count == 0) return [];
+
+        int count = Math.Min(s.Level(Buildings.Inn) >= rules.InnLevel ? rules.CountWithInn : rules.Count, rules.Cap - waiting.Count);
+        var arrived = new List<RequestInstance>();
+        for (int i = 0; i < count; i++)
+        {
+            // Somebody who isn't on the board already, while there is one.
+            var free = met.Where(id => waiting.All(r => r.From != id)).ToList();
+            var from = free.Count > 0 ? free : met;
+            string resident = from[rng.NextInt(from.Count)];
+
+            int roll = rng.NextInt(dishes.Sum(d => DishWeight(content, resident, d)));
+            var dish = dishes[0];
+            foreach (var candidate in dishes)
+            {
+                dish = candidate;
+                roll -= DishWeight(content, resident, candidate);
+                if (roll < 0) break;
+            }
+
+            int quantity = rules.MinQuantity + rng.NextInt(rules.MaxQuantity - rules.MinQuantity + 1);
+            string line = rules.Lines.TryGetValue(resident, out var lines) && lines.Count > 0 ? lines[rng.NextInt(lines.Count)] : rules.OtherLine;
+            int id = s.Flags.GetValueOrDefault(NextIdFlag, 1);
+            s.Flags[NextIdFlag] = id + 1;
+
+            var request = new RequestInstance($"w{id}", resident, dish.Id, quantity, line);
+            waiting.Add(request);
+            arrived.Add(request);
+        }
+        Save(s, waiting);
+        return arrived;
     }
 
     /// <summary>Every crop the dish uses has been harvested before, or its seeds are on the store's shelf (any one way, for a dish with two).</summary>

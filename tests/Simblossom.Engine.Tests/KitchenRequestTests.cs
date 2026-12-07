@@ -134,6 +134,124 @@ public class KitchenRequestTests
         Assert.True(session.Execute(new SendRequest("k1")).Ok);
     }
 
+    // ---- weekly requests (SPEC 23.9) ----
+
+    /// <summary>A farm past the chain, on a Sunday, so the next morning is Monday. The named neighbours have been met.</summary>
+    private static GameSession WeeklyFarm(ulong seed = 2026, params string[] met)
+    {
+        var state = NewGame.Create(Farm.Content, new NewGameOptions(seed, "Rowan"));
+        state.Flags[StoryService.ChapterFlag] = 2;
+        state.Flags[KitchenRequestService.ChainFlag] = 8;
+        state.Date = new GameDate(1, Season.Spring, 1);
+        foreach (string id in met.Length > 0 ? met : ["shopkeeper", "school_cook", "care_worker"]) state.Resident(id).Met = true;
+        return new GameSession(state, Farm.Content);
+    }
+
+    [Fact]
+    public void AfterTheChain_TwoArePinnedForMonday()
+    {
+        var session = WeeklyFarm();
+        Assert.Equal(Weekday.Monday, session.State.Date.Next().Weekday);
+
+        Night(session);
+
+        Assert.Equal(2, Waiting(session).Count);
+        Assert.Equal(2, Waiting(session).Select(r => r.Id).Distinct().Count());
+        Assert.All(Waiting(session), r =>
+        {
+            Assert.Contains(r.Who, new[] { "Shopkeeper", "School cook", "Care worker" });
+            Assert.Contains(r.DishId, new[] { "lettuce_salad", "turnip_mash" }); // only what has been learned
+            Assert.NotEmpty(r.Line);
+            Assert.DoesNotContain("recipe", r.Reward);
+        });
+        Assert.All(KitchenRequestService.Waiting(session.State), r => Assert.InRange(r.Quantity, 1, 3));
+    }
+
+    [Fact]
+    public void TheyArriveOnlyOnMondays()
+    {
+        var session = WeeklyFarm();
+        session.State.Date = new GameDate(1, Season.Spring, 3);
+
+        Night(session);
+
+        Assert.Empty(Waiting(session));
+    }
+
+    [Fact]
+    public void OnlyOneAWeek_OnceTheInnIsOpen()
+    {
+        var session = WeeklyFarm();
+        session.State.BuildingLevels[Buildings.Inn] = 2;
+
+        Night(session);
+
+        Assert.Single(Waiting(session));
+    }
+
+    [Fact]
+    public void AFullBoard_SkipsThatWeek()
+    {
+        var session = WeeklyFarm();
+        for (int week = 0; week < 3; week++)
+        {
+            session.State.Date = new GameDate(1, Season.Spring, 1 + 7 * week);
+            Night(session);
+        }
+
+        Assert.Equal(4, Waiting(session).Count);
+    }
+
+    [Fact]
+    public void OnlyNeighboursYouHaveMet_Ask()
+    {
+        var alone = NewGame.Create(Farm.Content, new NewGameOptions(7, "Rowan"));
+        alone.Flags[StoryService.ChapterFlag] = 2;
+        alone.Flags[KitchenRequestService.ChainFlag] = 8;
+        alone.Date = new GameDate(1, Season.Spring, 1);
+        foreach (var resident in alone.Residents.Values) resident.Met = false;
+        var session = new GameSession(alone, Farm.Content);
+
+        Night(session);
+
+        Assert.Empty(Waiting(session));
+    }
+
+    [Theory]
+    [InlineData("shopkeeper", "lettuce_salad", 2)] // uses lettuce, which the shopkeeper likes
+    [InlineData("shopkeeper", "pickles", 2)]
+    [InlineData("shopkeeper", "turnip_mash", 1)]
+    [InlineData("care_worker", "flower_bundle", 2)]
+    public void ADishTheyLike_CountsDouble(string resident, string dish, int weight) =>
+        Assert.Equal(weight, KitchenRequestService.DishWeight(Farm.Content, resident, Farm.Content.Recipe(dish)));
+
+    [Fact]
+    public void TheSameFarm_GetsTheSameRequests()
+    {
+        var first = WeeklyFarm(99);
+        var second = WeeklyFarm(99);
+
+        Night(first);
+        Night(second);
+
+        Assert.Equal(first.State.Notes[KitchenRequestService.ListNote], second.State.Notes[KitchenRequestService.ListNote]);
+    }
+
+    [Fact]
+    public void AWeeklyRequest_CanBeSent_AndTheChainStaysDone()
+    {
+        var session = WeeklyFarm();
+        Night(session);
+        var request = KitchenRequestService.Waiting(session.State)[0];
+        session.State.Inventory.Satchel.Restore([]);
+        Give(session, request.Dish!, request.Quantity);
+
+        Assert.True(session.Execute(new SendRequest(request.Id)).Ok);
+
+        Assert.Equal(8, session.State.Flags[KitchenRequestService.ChainFlag]);
+        Assert.Single(Waiting(session));
+    }
+
     [Fact]
     public void ARequestWaits_UntilItsCropsCanBeGrown()
     {

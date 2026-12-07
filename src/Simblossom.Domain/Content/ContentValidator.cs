@@ -157,6 +157,14 @@ public static class ContentValidator
         const string file = "kitchen-requests.json";
         var r = content.Requests;
         if (r.RewardPercent <= 0 || r.Friendship < 0) errors.Add($"{file}: rewardPercent must be above 0 and friendship at least 0.");
+        if (r.Weekly is { } w)
+        {
+            if (w.Count <= 0 || w.CountWithInn < 0 || w.Cap <= 0 || w.LikedWeight < 1) errors.Add($"{file}: weekly counts, cap and likedWeight must be positive.");
+            if (w.MinQuantity < 1 || w.MaxQuantity < w.MinQuantity) errors.Add($"{file}: weekly quantities must run from at least 1 upwards.");
+            if (string.IsNullOrWhiteSpace(w.OtherLine)) errors.Add($"{file}: weekly needs an otherLine.");
+            foreach (string id in w.Lines.Keys)
+                if (!content.Residents.ContainsKey(id)) errors.Add($"{file}: weekly lines name '{id}', who is not a resident.");
+        }
         var seen = new HashSet<string>(StringComparer.Ordinal);
         foreach (var c in r.Chain)
         {

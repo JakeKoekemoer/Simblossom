@@ -200,3 +200,5 @@
 | 195 | P23 | **Owner review:** the café owner's K3 line once the café is open: "The chairs are out and the shelves are bare. Bring me something in a jar." | C13 asks the run to write it. |
 | 196 | P23 | **Owner review:** request wording: Morning row "<Neighbour> pinned a request in your kitchen."; K8 is "1 Exceptional dish (any)", its reward names "an old notebook"; the empty board says "Nothing pinned up. Neighbours leave a request here overnight." | Not worded in the spec. |
 | 197 | P23 | "Send it over" on K8 sends the cheapest Exceptional dish held; its reward is 1.6 × that dish's wholesale. | The player keeps the better ones. |
+| 198 | P23 | **Owner review:** the weekly request lines, two per neighbour, in `content/kitchen-requests.json`. | C13 asks the run to write them. |
+| 199 | P23 | A weekly request only asks for a dish the current kitchen can cook, and picks a neighbour who isn't already on the board while there is one. | No request that cannot be met; variety. |
