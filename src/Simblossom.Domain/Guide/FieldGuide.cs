@@ -206,7 +206,7 @@ public static class FieldGuide
         {
             new("Made at", recipe.Place switch
             {
-                "kitchen" => $"the Kitchen ([[building.{Buildings.Farmhouse}|{FarmhouseName(content)}]] Lv {recipe.MinLevel})",
+                "kitchen" => $"the Kitchen Lv {recipe.MinLevel}, in your [[building.{Buildings.Farmhouse}|cottage]]",
                 "bay" => "the [[recipe.compostbay|Compost bay]]",
                 _ => $"the {PlaceLink(recipe.Place)} Lv {recipe.MinLevel}",
             }),
@@ -220,7 +220,10 @@ public static class FieldGuide
 
         string group = CraftingService.PlaceWords(recipe.Place);
         string? icon = recipe.Item is not null ? content.Items.GetValueOrDefault(recipe.Item)?.Asset : null;
-        string body = recipe.Text + (recipe.Item is not null ? "\nIngredient quality never matters, but if every ingredient is Exceptional, so is what you make." : "");
+        string quality = recipe.Place == "kitchen"
+            ? "\nGood ingredients make a good dish: all Fresh or better makes it Fresh, all Exceptional makes it Exceptional."
+            : "\nIngredient quality never matters, but if every ingredient is Exceptional, so is what you make.";
+        string body = recipe.Text + (recipe.Item is not null ? quality : "");
         return new GuideEntry("recipe." + recipe.Id, "crafting", group, recipe.Name, icon, facts, body, [], recipe.Item);
     }
 
