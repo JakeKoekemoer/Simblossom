@@ -73,6 +73,7 @@ The session runs without a person. It never stops to ask. It commits after every
 | `MeltySynth` 2.4.1 | Audio | SoundFont synthesiser for the soundtrack (owner, 8 Dec) |
 | `Xamarin.Google.Android.Play.Asset.Delivery` 2.3.0.4 | App | Google Play downloads the art and SoundFont after install (owner, 8 Dec) |
 | `Microsoft.NET.Test.Sdk` 17.12.0, `xunit` 2.9.3, `xunit.runner.visualstudio` 3.0.0 | tests only | Same versions PopBlocks uses on this machine |
+| `BenchmarkDotNet` 0.15.8 | `tools/Simblossom.Benchmarks` only, never the app | Timing the game's own code on the PC (owner, 8 Dec) |
 
 Use Central Package Management (`Directory.Packages.props`). Adding anything else is forbidden: if something seems to need a package, write the code, or take the fallback and log a blocker. Banned outright (V2 §10.2): Unity/Unreal/Godot/Stride/MonoGame, SkiaSharp, EF Core, SQLite, Newtonsoft.Json, CommunityToolkit, animation frameworks, analytics, ads, cloud SDKs.
 

@@ -11,6 +11,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Simblossom.Audio.Tests" />
     <InternalsVisibleTo Include="Simblossom.MusicLab" />
+    <InternalsVisibleTo Include="Simblossom.Benchmarks" />
   </ItemGroup>
 
 </Project>

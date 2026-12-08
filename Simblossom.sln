@@ -43,6 +43,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tools", "tools", "{07C2787E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Simblossom.MusicLab", "tools\Simblossom.MusicLab\Simblossom.MusicLab.csproj", "{3138A535-1FA6-49C3-A21B-6989C1816F67}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Simblossom.Benchmarks", "tools\Simblossom.Benchmarks\Simblossom.Benchmarks.csproj", "{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -215,6 +217,18 @@ Global
 		{3138A535-1FA6-49C3-A21B-6989C1816F67}.Release|x64.Build.0 = Release|Any CPU
 		{3138A535-1FA6-49C3-A21B-6989C1816F67}.Release|x86.ActiveCfg = Release|Any CPU
 		{3138A535-1FA6-49C3-A21B-6989C1816F67}.Release|x86.Build.0 = Release|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Debug|x64.Build.0 = Debug|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Debug|x86.Build.0 = Debug|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Release|x64.ActiveCfg = Release|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Release|x64.Build.0 = Release|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Release|x86.ActiveCfg = Release|Any CPU
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -233,5 +247,6 @@ Global
 		{9A89ADAF-AA3B-4A98-9057-81CBBD450697} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{E2DA3EFC-E09D-45EE-BAB4-884D42D64968} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{3138A535-1FA6-49C3-A21B-6989C1816F67} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
+		{C6F7BB0B-CAFF-4DD7-AF13-B21E722AE723} = {07C2787E-EAC7-C090-1BA3-A61EC2A24D84}
 	EndGlobalSection
 EndGlobal

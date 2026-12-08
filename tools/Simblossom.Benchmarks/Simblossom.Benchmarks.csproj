@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- PC-only timings of the game's own code with BenchmarkDotNet. Not part of the app. See scripts/perf/Run-Benchmarks.ps1. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Simblossom.Audio\Simblossom.Audio.csproj" />
+    <ProjectReference Include="..\..\src\Simblossom.Engine\Simblossom.Engine.csproj" />
+    <ProjectReference Include="..\..\src\Simblossom.Infrastructure\Simblossom.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

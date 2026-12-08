@@ -7,13 +7,13 @@
   .\scripts\Check-Dependencies.ps1
 #>
 $root = Split-Path -Parent $PSScriptRoot
-$approved = @('Microsoft.Maui.Controls', 'Microsoft.Maui.Graphics', 'Microsoft.Extensions.Logging.Debug', 'Microsoft.NET.Test.Sdk', 'xunit', 'xunit.runner.visualstudio', 'MeltySynth', 'Xamarin.Google.Android.Play.Asset.Delivery')
+$approved = @('Microsoft.Maui.Controls', 'Microsoft.Maui.Graphics', 'Microsoft.Extensions.Logging.Debug', 'Microsoft.NET.Test.Sdk', 'xunit', 'xunit.runner.visualstudio', 'MeltySynth', 'Xamarin.Google.Android.Play.Asset.Delivery', 'BenchmarkDotNet')
 $banned = 'SkiaSharp', 'Newtonsoft', 'EntityFramework', 'SQLite', 'CommunityToolkit', 'Firebase', 'Crashlytics', 'AppCenter', 'Analytics', 'AdMob', 'Ads', 'Sentry', 'Segment', 'Mixpanel', 'RestSharp', 'Refit', 'Polly', 'Grpc', 'Amazon', 'Azure', 'Unity', 'MonoGame', 'Godot'
 
 $failed = $false
 
 Write-Host '== Direct package references =='
-foreach ($proj in Get-ChildItem (Join-Path $root 'src'), (Join-Path $root 'tests') -Recurse -Filter *.csproj) {
+foreach ($proj in Get-ChildItem (Join-Path $root 'src'), (Join-Path $root 'tests'), (Join-Path $root 'tools') -Recurse -Filter *.csproj) {
     $refs = [xml](Get-Content $proj.FullName -Raw)
     $names = @($refs.Project.ItemGroup.PackageReference | Where-Object { $_ } | ForEach-Object { $_.Include })
     foreach ($n in $names) {
