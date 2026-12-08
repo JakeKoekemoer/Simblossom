@@ -36,6 +36,9 @@
   },
   "perks": {
     "kitchenGardenCompost": 1,
-    "harvestSupperHearts": 1
+    "harvestSupperHearts": 1,
+    "storeChatBonusPoints": 20,
+    "coopSignHearts": 1,
+    "coopHallMeetingDay": "Wednesday"
   }
 }

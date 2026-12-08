@@ -91,7 +91,8 @@ public sealed partial class GameSession
         if (!Content.Residents.TryGetValue(residentId, out var resident)) return CommandResult.Refused("There's nobody by that name here.");
 
         var state = State.Resident(residentId);
-        var outcome = FriendshipService.Chat(state, resident, State.Date, ChatChapter, Content, bunting: State.Flags.GetValueOrDefault(BuntingFlag) != 0);
+        var outcome = FriendshipService.Chat(state, resident, State.Date, ChatChapter, Content, StoreChatBonus(resident),
+            bunting: State.Flags.GetValueOrDefault(BuntingFlag) != 0);
         ApplyThankYou(outcome.ThankYou);
         if (outcome.PointsGained > 0) Raise(new FriendshipChanged(residentId, FriendshipService.Hearts(state, Content), outcome.PointsGained));
         RequestAutosave("chat");
@@ -348,7 +349,7 @@ public sealed partial class GameSession
         {
             if (!FriendshipService.IsAround(r, State, Chapter)) continue;
             var state = State.Residents.GetValueOrDefault(r.Id) ?? new ResidentState();
-            string? place = FriendshipService.LocationOn(r, date, State);
+            string? place = FriendshipService.LocationOn(r, date, State, Content);
             residents.Add(new ResidentSnapshot(
                 r.Id, r.Name, r.About, r.Portrait,
                 FriendshipService.Hearts(state, Content), FriendshipService.HeartWords(state, Content), state.Met,

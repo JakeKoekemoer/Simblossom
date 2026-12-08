@@ -9,6 +9,22 @@ namespace Simblossom.Engine;
 /// <summary>What the higher building levels do on their own (Appendix B17).</summary>
 public sealed partial class GameSession
 {
+    /// <summary>Store Lv5: a chat with someone who is at the store today counts for more.</summary>
+    private int StoreChatBonus(ResidentDef resident) =>
+        State.Level(Buildings.Store) >= 5 && FriendshipService.LocationOn(resident, State.Date, State, Content) == Buildings.Store
+            ? Content.Rules.Perks.StoreChatBonusPoints
+            : 0;
+
+    /// <summary>The co-op hall's weekly meeting is today.</summary>
+    public bool MeetingToday => CoopService.IsMeeting(State, State.Date, Content);
+
+    /// <summary>Night step 10. Depot Lv4: the co-op sign, also for a farm that reached the level before the sign did anything.</summary>
+    private void RunCoopSign(NightReport report)
+    {
+        if (CoopService.ApplySign(State, Content))
+            report.ExtraRows.Add(new MorningRow("ui/icons/journal", "The co-op sign is up: one more heart with every neighbour.", "journal"));
+    }
+
     /// <summary>Farmhouse Lv5: compost every Monday, into the shed first.</summary>
     private void RunKitchenGarden(NightReport report)
     {

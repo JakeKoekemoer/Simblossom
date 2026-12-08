@@ -5,6 +5,75 @@ using Simblossom.Domain.State;
 
 namespace Simblossom.Engine.Tests;
 
+public class StoreAndDepotPerkTests
+{
+    private const string SignRow = "The co-op sign is up: one more heart with every neighbour.";
+
+    [Theory]
+    [InlineData(4, "shopkeeper", 20)]
+    [InlineData(5, "shopkeeper", 40)]
+    [InlineData(5, "cafe_owner", 20)] // outside the café, not at the store
+    public void ChattingAtTheStore_CountsDouble_AtTheHeartOfTheVillage(int store, string resident, int points)
+    {
+        var farm = new Farm();
+        farm.State.BuildingLevels[Buildings.Store] = store;
+
+        farm.Do(new ChatWith(resident));
+
+        Assert.Equal(points, farm.State.Resident(resident).Points);
+    }
+
+    [Fact]
+    public void TheCoopSign_WarmsEveryNeighbour_Once()
+    {
+        var farm = new Farm();
+        farm.State.BuildingLevels[Buildings.Depot] = 4;
+
+        farm.Do(new Sleep());
+
+        Assert.All(Farm.Content.Residents.Keys, id => Assert.Equal(100, farm.State.Resident(id).Points));
+        Assert.Contains(farm.Session.LastMorningSummary!.Rows, r => r.Text == SignRow);
+
+        farm.Do(new Sleep());
+
+        Assert.Equal(100, farm.State.Resident("shopkeeper").Points);
+        Assert.DoesNotContain(farm.Session.LastMorningSummary!.Rows, r => r.Text == SignRow);
+    }
+
+    private static Farm Hall(Weekday day, int depot, int ending)
+    {
+        var farm = new Farm();
+        farm.State.Flags[GameSession.ChapterFlag] = 5;
+        farm.State.Flags[GameSession.EndingFlag] = ending;
+        farm.State.BuildingLevels[Buildings.Depot] = depot;
+        while (farm.State.Date.Weekday != day) farm.State.Date = farm.State.Date.Next();
+        return farm;
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void OnMeetingDay_EveryNeighbourIsAtTheCoopHall_AfterEitherEnding(int ending)
+    {
+        var farm = Hall(Weekday.Wednesday, depot: 5, ending);
+
+        Assert.True(farm.Session.MeetingToday);
+        Assert.All(farm.Session.BuildVillage().Residents, r => Assert.Equal("depot", r.PlaceKey));
+    }
+
+    [Theory]
+    [InlineData(Weekday.Thursday, 5, 2)]
+    [InlineData(Weekday.Wednesday, 4, 2)]
+    [InlineData(Weekday.Wednesday, 5, 0)]
+    public void NoMeeting_OnOtherDays_WithoutTheHall_OrBeforeAnEnding(Weekday day, int depot, int ending)
+    {
+        var farm = Hall(day, depot, ending);
+
+        Assert.False(farm.Session.MeetingToday);
+        Assert.Equal("store", farm.Session.BuildVillage().Residents.Single(r => r.Id == "shopkeeper").PlaceKey);
+    }
+}
+
 /// <summary>What the upgrade screen promises, the farm does (Appendix B17).</summary>
 public class FarmhousePerkTests
 {

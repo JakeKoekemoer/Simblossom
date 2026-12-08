@@ -58,6 +58,7 @@ public sealed partial class GameSession
     {
         RunFarmhand(report);
         RunSprinklers(report);
+        RunCoopSign(report);
         if (State.Date.Weekday == Weekday.Monday)
         {
             RefillSupplier();

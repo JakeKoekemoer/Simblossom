@@ -377,6 +377,9 @@ public sealed class VillageMapScreen : GameScreen
         if (here.Count > 0)
         {
             _cardBody.Children.Add(Ui.Text("Here today", 11.5, Fonts.NunitoExtraBold, Palette.SageDeep));
+            // A few fit on the card; the whole village (a meeting day) scrolls.
+            var list = new VerticalStackLayout { Spacing = 6 };
+            _cardBody.Children.Add(here.Count > 3 ? new ScrollView { Content = list, HeightRequest = 126 } : list);
             foreach (var r in here)
             {
                 var resident = r;
@@ -391,8 +394,8 @@ public sealed class VillageMapScreen : GameScreen
                 row.Add(name, 1);
                 var chat = Ui.Button($"map.card.chat.{resident.Id}", resident.ChattedToday ? "Chatted" : "Chat", () => Host.Go($"resident:{resident.Id}"), resident.ChattedToday ? ButtonKind.NotYet : ButtonKind.Option, fontSize: 12);
                 chat.MinimumHeightRequest = 36;
-                row.Add(chat, 2);
-                _cardBody.Children.Add(row);
+                row.Add(Ui.Flat(chat), 2);
+                list.Children.Add(row);
             }
         }
 
@@ -418,7 +421,9 @@ public sealed class VillageMapScreen : GameScreen
             {
                 screen = null;
                 goLabel = "OK";
-                blurb.Text = "The depot is open. The village's orders go out from here.";
+                blurb.Text = session.MeetingToday
+                    ? "Meeting day at the co-op hall. Everyone is here."
+                    : "The depot is open. The village's orders go out from here.";
             }
         }
         var go = Ui.Button("map.card.go", goLabel, () =>

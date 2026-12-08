@@ -19,6 +19,8 @@
   {"file":"game-rules.json","path":"supplierWeeklyLimit","group":"Limits and caps","name":"Supplier sells a week, each","min":1,"max":100},
   {"file":"game-rules.json","path":"perks.kitchenGardenCompost","group":"Sizes and capacities","name":"Compost from the kitchen garden","min":0,"max":20},
   {"file":"game-rules.json","path":"perks.harvestSupperHearts","group":"Sizes and capacities","name":"Hearts from the harvest supper","min":0,"max":5},
+  {"file":"game-rules.json","path":"perks.storeChatBonusPoints","group":"Sizes and capacities","name":"Extra friendship for a chat at the store","min":0,"max":500},
+  {"file":"game-rules.json","path":"perks.coopSignHearts","group":"Sizes and capacities","name":"Hearts from the co-op sign","min":0,"max":5},
   {"file":"game-rules.json","path":"newFarm.coins","group":"Starting kit","name":"Coins on a new farm","min":0,"max":100000},
   {"file":"game-rules.json","path":"newFarm.lettuceSeeds","group":"Starting kit","name":"Lettuce seeds on a new farm","min":0,"max":99},
   {"file":"game-rules.json","path":"newFarm.turnipSeeds","group":"Starting kit","name":"Turnip seeds on a new farm","min":0,"max":99},
