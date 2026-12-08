@@ -140,8 +140,8 @@
       "birthdaySeason": "Autumn",
       "birthdayDay": 4,
       "fromChapter": 3,
-      "where": "Market square on Saturdays and Sundays",
-      "schedule": { "Saturday": "market", "Sunday": "market" },
+      "where": "The mill on weekdays; the market square at weekends",
+      "schedule": { "Monday": "mill", "Tuesday": "mill", "Wednesday": "mill", "Thursday": "mill", "Friday": "mill", "Saturday": "market", "Sunday": "market" },
       "lines": {
         "ch3": [
           "Rotate. Lettuce, then roots, then something that flowers. The soil keeps score.",

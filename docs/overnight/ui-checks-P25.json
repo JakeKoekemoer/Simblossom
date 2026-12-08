@@ -18,5 +18,15 @@
         "check":  "after the talk: the bus stop is empty of them",
         "status":  "pass",
         "detail":  ""
+    },
+    {
+        "check":  "weekday: the grower is at the mill",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "weekday: the way out is still on the card",
+        "status":  "pass",
+        "detail":  ""
     }
 ]

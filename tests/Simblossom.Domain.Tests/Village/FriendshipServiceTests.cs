@@ -175,6 +175,9 @@ public class FriendshipServiceTests
     [InlineData("care_worker", Weekday.Monday, null)]
     [InlineData("delivery_driver", Weekday.Saturday, "bus")]
     [InlineData("market_regular", Weekday.Sunday, "market")]
+    [InlineData("neighbouring_grower", Weekday.Monday, "mill")]
+    [InlineData("neighbouring_grower", Weekday.Friday, "mill")]
+    [InlineData("neighbouring_grower", Weekday.Saturday, "market")]
     public void Schedules_SayWhereEachResidentIs(string id, Weekday weekday, string? place)
     {
         var date = GameDate.Start.AddDays((int)weekday);

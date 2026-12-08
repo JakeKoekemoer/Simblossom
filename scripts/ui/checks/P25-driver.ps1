@@ -31,4 +31,11 @@ Shot 'P25-02-driver-at-depot'
 
 Open-Place 'bus'
 Check 'after the talk: the bus stop is empty of them' ((Has 'map.card.title') -and -not (Has 'map.card.resident.delivery_driver'))
+
+# ---- The neighbouring grower: the mill on weekdays ----
+Send-Debug 'date 8' 600 # a Monday
+Open-Place 'mill'
+Check 'weekday: the grower is at the mill' (Has 'map.card.resident.neighbouring_grower')
+Check 'weekday: the way out is still on the card' (Has 'map.card.go')
+Shot 'P25-03-grower-at-mill'
 Finish-Checks 'P25'

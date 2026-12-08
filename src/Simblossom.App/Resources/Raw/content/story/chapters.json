@@ -47,7 +47,7 @@
       "endScene": "ch3_end",
       "morningNote": "You've noticed the slips come from many hands but one plan.",
       "objectives": [
-        { "id": "c3a", "text": "Meet the neighbouring grower", "hint": "They're at the market square this weekend", "predicate": { "type": "OpenChat", "resident": "neighbouring_grower" }, "goTo": "map" },
+        { "id": "c3a", "text": "Meet the neighbouring grower", "hint": "The mill on weekdays, the market square at weekends", "predicate": { "type": "OpenChat", "resident": "neighbouring_grower" }, "goTo": "map" },
         { "id": "c3b", "text": "Try compost on three plots", "hint": "Tap a plot, then Details, then Compost", "predicate": { "type": "CompostUses", "count": 3 }, "goTo": "farm" },
         { "id": "c3c", "text": "Help restock the store", "hint": "Buildings & upgrades, General store", "predicate": { "type": "BuildingLevel", "building": "store", "level": 2 }, "goTo": "upgrades:store" },
         { "id": "c3d", "text": "Sell a neighbour's goods at market", "hint": "The supplier board is at the store counter", "predicate": { "type": "SupplierGoodSold" }, "goTo": "counter" },

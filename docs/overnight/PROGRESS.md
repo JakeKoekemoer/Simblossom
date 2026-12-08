@@ -328,6 +328,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 24.5 | Neighbours' produce at the stall. | done | 70a93f1 | 2418/2419 | |
 | 24.6 | Emulator checks and the depot card. | done | df99e2c | 2418/2419 | P24-perks 9/9 (DECISIONS 223-228) |
 | 25.1 | The delivery driver moves to the depot. | done | this commit | 2421/2422 | P25-driver 4/4 (DECISIONS 229) |
+| 25.2 | The neighbouring grower spends weekdays at the mill. | done | this commit | 2424/2425 | P25-driver 6/6 (DECISIONS 230) |
 
 ## Unfinished
 _None._
