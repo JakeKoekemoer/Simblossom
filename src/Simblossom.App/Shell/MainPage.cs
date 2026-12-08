@@ -205,6 +205,19 @@ public sealed class MainPage : ContentPage
             case "perfreport":
                 Perf.Write();
                 break;
+            case "memory":
+                // "memory clean" first runs both garbage collectors, to tell what is in use from what is only waiting to be freed.
+                if (words.Length > 1 && words[1] == "clean")
+                {
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
+                    Java.Lang.JavaSystem.Gc();
+                    Java.Lang.JavaSystem.RunFinalization();
+                }
+                UiProbe.Note(FormattableString.Invariant(
+                    $"memory cacheMB={_cache.Bytes / 1048576.0:0.0} cacheCount={_cache.Count} evictions={_cache.Evictions} managedMB={GC.GetTotalMemory(false) / 1048576.0:0.0}"));
+                break;
             case "crash":
                 // SB-35 (Debug only): "crash" throws on the UI thread outside this handler's catch, so the app really dies and leaves a
                 // report; "crash overflow" recurses until the stack overflows (leaves only Android's exit record); "crash java" throws a Java exception.

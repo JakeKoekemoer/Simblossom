@@ -371,7 +371,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 29.3 | Ground and border trees baked into tiles. | done | 50b3f58 | 2691/2692 | Look and timings checked in 29.E |
 | 29.E | Emulator check and timings. | done | 38299f8 | 2691/2692 | UI checks 11/11; frame 14.6 to 3.9 ms |
 | 29.4 | With a full satchel the catch card stays; the waiting fish is saved. | done | 46ba17f | 2694/2695 | UI checks 16/16 |
-| 29.5 | Fix: the ground could stay half painted on an untouched farm. | done | (pending) | 2694/2695 | Seen and re-checked on a release build |
+| 29.5 | Fix: the ground could stay half painted on an untouched farm. | done | ba97652 | 2694/2695 | Seen and re-checked on a release build |
+| 29.6 | End-to-end memory and processor measurement of a Release build. | done | (pending) | 2694/2695 | Release build measured end to end; results in PERFORMANCE.md |
 
 ## Unfinished
 _None._

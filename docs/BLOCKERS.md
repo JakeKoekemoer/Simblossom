@@ -26,4 +26,5 @@ Format: what · why · fallback · how to fix.
 - **Release:** the Release bundle on the same emulator is 260 MB at the title screen with the SoundFont loaded; the farm has not been measured in Release.
 - **Fallback:** none taken. The game runs; `P27-music.ps1` holds a fresh farm under 400 MB so it cannot grow unnoticed.
 - **P29:** with the border baked into the ground, the timed play session peaks at 504 MB instead of 530 MB.
+- **P29.6:** the Release build measures 291 MB on the farm and 421 MB after a full session. Pictures (143 MB) now weigh more than the instruments; see `docs/overnight/PERFORMANCE.md`.
 - **How to fix:** measure a Release build on a real phone first. If it matters, cut the SoundFont down to the instruments the game uses (a few MB), or lower the bitmap cache.
