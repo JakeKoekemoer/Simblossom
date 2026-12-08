@@ -372,7 +372,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 29.E | Emulator check and timings. | done | 38299f8 | 2691/2692 | UI checks 11/11; frame 14.6 to 3.9 ms |
 | 29.4 | With a full satchel the catch card stays; the waiting fish is saved. | done | 46ba17f | 2694/2695 | UI checks 16/16 |
 | 29.5 | Fix: the ground could stay half painted on an untouched farm. | done | ba97652 | 2694/2695 | Seen and re-checked on a release build |
-| 29.6 | End-to-end memory and processor measurement of a Release build. | done | (pending) | 2694/2695 | Release build measured end to end; results in PERFORMANCE.md |
+| 29.6 | End-to-end memory and processor measurement of a Release build. | done | eaa1167 | 2694/2695 | Release build measured end to end; results in PERFORMANCE.md |
+| 29.7 | Fix: switched-off sound cost more than sound on. | done | (pending) | 2695/2696 | Muted release build: audio thread 8-9% to 6%, audio service 7-8% to 2% |
 
 ## Unfinished
 _None._

@@ -116,6 +116,8 @@ public sealed class AudioEngine
         public float Step()
         {
             Value += (Target - Value) * Coeff;
+            // Arrive. Left alone it creeps on in numbers so small that processors, Android's mixer too, handle them very slowly.
+            if (MathF.Abs(Target - Value) < 1e-5f) Value = Target;
             return Value;
         }
     }

@@ -37,7 +37,7 @@ Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower t
 
 - Of the pictures, the game's own cache is at most 64 MB (full by then). The rest is held outside it. Screens are never let go once opened, and three of them use a 2880 x 1800 painting (up to 20 MB each); how much of the rest those are was not traced.
 - .NET memory in a Debug build: 79 MB after start-up, 54 MB after a forced clean-up (`memory clean`), so about 25 MB is left over from loading the SoundFont.
-- **Sound off costs more than sound on.** The volume fader (`AudioEngine.Smooth`) nears zero in ever smaller steps and never arrives, so the muted mix is made of denormal numbers: 77% of samples on the PC, 0.49 ms a block against 0.19. Not fixed yet. A phone's processor may suffer less than the emulator's.
+- **Sound off costs more than sound on.** The volume fader (`AudioEngine.Smooth`) nears zero in ever smaller steps and never arrives, so the muted mix is made of denormal numbers: 77% of samples on the PC, 0.49 ms a block against 0.19. Fixed in 29.7: muted on the Release build is now 5.5 to 6.5% (sound) and 2% (Android's audio service), as with sound on. A phone's processor may have suffered less than the emulator's.
 - Found and fixed while measuring (29.5): the ground could stay half painted on a farm nobody touched.
 
 ## P29.E - after baking the border into the ground (8 Dec 2026)
