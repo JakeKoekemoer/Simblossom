@@ -4,11 +4,11 @@ The numbers live in `docs/spec/B-rules-and-balance.md` and in the content JSON; 
 
 **Promise.** A cosy, offline farming-and-community game. No clocks, no countdowns, no deadlines, no penalties for a slow start. Every order slip says "no deadline".
 
-**The day.** A farm day has stamina, not time. Tools (can, hoe, seeds, basket) cost stamina; sleeping at the cottage or the bench ends the day and runs the night. Pace is chosen at New farm: Relaxed (gentler stamina) or Classic. It can be switched in Settings.
+**The day.** A farm day has stamina, not time. Tools (can, hoe, seeds, basket) cost stamina; sleeping at the cottage ends the day and runs the night, and sitting on a bench restores stamina without moving the date. Pace is chosen at New farm: Relaxed (gentler stamina) or Classic. It can be switched in Settings.
 
-**The farm.** Four fields of plots (levelled up with coins and materials), a tool shed, cottage (10 levels), greenhouse, coop and bought lots (east meadow, road lot) where a stand, shelf or extra buildings go. Overgrown land and debris are cleared by hand. Crops have seeds, stages, water, compost and quality (Low / Fair / High / Exceptional by care).
+**The farm.** Four fields of plots (levelled up with coins and materials), a tool shed, cottage (10 levels), greenhouse, coop and bought lots (east meadow, road lot) where a stand, shelf or extra buildings go. Overgrown land and debris are cleared by hand. Crops have seeds, stages, water, compost and quality (Standard / Fresh / Exceptional by care).
 
-**The village.** A general store (seeds and supplies, the lease book, order slips), a workshop (tool and farm-item recipes, the mill), a cafe to restore a little at a time, a market square with your stall, and seven neighbours known by role. Walking takes no game time.
+**The village.** A general store (seeds and supplies, the lease book, order slips), a workshop (tool and farm-item recipes, the mill), a cafe to restore a little at a time, a market square with your stall, and seven neighbours known by role (and, later, the Chef). Walking takes no game time.
 
 **Market.** The stall holds a few spaces; the crowd wants something each day; prices Low / Fair / High change how fast things sell. A market day ends in a results screen with the best seller and the regular.
 

@@ -27,7 +27,7 @@ Architecture tests fail the build if a layer reaches the wrong way.
 
 ## Flow of a command
 `Screen button -> GameSession method (Engine) -> Domain rules -> new GameState + events -> snapshot -> screen redraw`.
-Sleeping runs `NightRunner`: weather, crop growth, animals, construction, jobs, market and story evaluation, in a fixed order.
+Sleeping runs `NightRunner`, always in this order: crop growth, water drain, rabbits, animals and trees, construction and jobs, passive sales, story and order slips, the date (and the season change), the new day's weather, morning jobs, stamina, save. The market is not part of the night: it runs when the player opens the stall.
 
 ## Scripts
 `scripts/build.ps1`, `test.ps1`, `install.ps1`, `Check-Permissions.ps1`, `Check-Dependencies.ps1`; `scripts/ui/` has the emulator helpers, the per-phase checks (`checks/P5..P12`), `Invoke-UiSweep.ps1` (over `tests/ui/controls.json`) and `Measure-Performance.ps1`.

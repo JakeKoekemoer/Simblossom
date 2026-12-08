@@ -289,6 +289,14 @@ Lv2 Coop and run 2 hens: 300, Timber 12 · Lv3 Big run 4 hens: 900, Timber 25, W
 | Co-op depot (Ch4 unlock) | Delivery area — combined orders, Ch4 story: 1,200, Timber 40, Stone 20 | Cooperative hub — delivery rewards +20%: 2,500, Timber 50, Iron 10 | Co-op sign — +1 heart with every resident: 3,500, Paint 12, Timber 30 | Co-op hall — post-game meeting hall: 6,000, Timber 80, Stone 60, Paint 12 |
 | Bus stop | Shelter — Saturday visitors: 300, Timber 10 | Green-roof stop — more visitors, supplier notice board: 900, Timber 20, Paint 4 | Bike shelter — Sunday visitors: 1,800, Timber 30, Iron 6 | Village halt — more visitors both days: 3,500, Timber 50, Stone 30, Paint 8 |
 
+**What the perks do (P24; numbers in `game-rules.json` under `perks`).**
+- Kitchen garden (Farmhouse Lv5): 1 compost on Monday morning, to the shed first; none if shed and satchel are both full.
+- Harvest supper (Farmhouse Lv9): on day 1 of a season, +1 heart with everyone met.
+- Heart of the village (Store Lv5): a chat with someone who is at the store that day gives 40 points instead of 20.
+- Garden terrace (Café Lv3): the café's weekly order lines are 150% of the rolled size, rounded up. Tea room (Lv4): a weekly slip for 4 sunflowers at the usual slip pay. Conservatory (Lv5): a weekly slip for 2 jars of strawberry or blueberry jam at 1.5× wholesale (×1.2 more with the depot bonus). Only one of each waits at a time.
+- Mill estate (Mill Lv5): the flour wagon delivers a slip with no packing, leaving alone what is packed for other slips.
+- Co-op sign (Depot Lv4): +1 heart with every resident, once, the next morning. Co-op hall (Depot Lv5): after either ending, every Wednesday all residents are at the depot.
+
 Upgrades are never required to finish the story except where Appendix C names one (café restoration Ch2, mill Lv2 Ch3, depot Lv2 Ch4) — those are cheap enough with basic crops (each under 1,600 coins of value).
 
 ### Build menu (DES costs; empty lot → building, instant)
@@ -300,7 +308,7 @@ East meadow 600 · Pond corner 900 · South paddock 1,500. Available from Chapte
 The Old Inn is a village project of its own (B26). The footbridge is a farm project (B27). Kitchen Lv3 to Lv5 are bought on the Farmhouse page (B24).
 
 ## B18. Supplier goods (Chapter 3+)
-From Chapter 3 the Neighbouring grower offers goods at the **supplier board** (bus stop Lv3 notice board, or the market square card before that): buy at wholesale, sell at market base. Goods: Neighbour's honey (24 → 36), Neighbour's eggs ×6 (45 → 60), Neighbour's cut flowers (Flowers category, 20 → 30). Up to 6 of each per week. With Market stall Lv5, neighbours bring 2 stacks of their own produce to the market and you earn 10% commission on what sells.
+From Chapter 3 the Neighbouring grower offers goods at the **supplier board** (bus stop Lv3 notice board, or the market square card before that): buy at wholesale, sell at market base. Goods: Neighbour's honey (24 → 36), Neighbour's eggs ×6 (45 → 60), Neighbour's cut flowers (Flowers category, 20 → 30). Up to 6 of each per week. With Market stall Lv5, neighbours bring 2 stacks of their own produce to the market and you earn 10% commission on what sells. (P24) From Chapter 3, or at any stall level after the cooperative ending: 2 different supplier goods, 4 of each, each selling at the market's purchase chance, apart from your own goods so they take no space and no customers.
 
 ## B19. Order slips and deliveries (DES)
 

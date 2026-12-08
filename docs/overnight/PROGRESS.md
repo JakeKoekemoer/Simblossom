@@ -317,5 +317,16 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.22 | Tuning, screens: the Tuning tab and "Every number" (B30). | done | 09d3b45 | 2381/2382 | Tuning tab and Every number; P23-tuning 10/10 |
 | 23.23 | `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`. | done | (pending) | 2381/2382 | 0.2.0 / code 3; all UI scripts pass; memory, settings and check-script fixes (DECISIONS 219-221) |
 
+## Phase 24 - The building perks that were promised and not built (owner, 8 Dec)
+
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 24.1 | Kitchen garden compost, harvest supper. | done | 0bc4b43 | 2390/2391 | |
+| 24.2 | Store chat bonus, co-op sign, co-op hall. | done | d2979d9 | 2399/2400 | |
+| 24.3 | Café orders (levels 3 to 5). | done | b60d401 | 2408/2409 | |
+| 24.4 | Flour wagon. | done | b2b9b66 | 2412/2413 | |
+| 24.5 | Neighbours' produce at the stall. | done | 70a93f1 | 2418/2419 | |
+| 24.6 | Emulator checks and the depot card. | done | df99e2c | 2418/2419 | P24-perks 9/9 (DECISIONS 223-228) |
+
 ## Unfinished
 _None._
