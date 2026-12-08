@@ -30,7 +30,7 @@ Architecture tests fail the build if a layer reaches the wrong way.
 Sleeping runs `NightRunner`, always in this order: crop growth, water drain, rabbits, animals and trees, construction and jobs, passive sales, story and order slips, the date (and the season change), the new day's weather, morning jobs, stamina, save. The market is not part of the night: it runs when the player opens the stall.
 
 ## Scripts
-`scripts/build.ps1`, `test.ps1`, `install.ps1`, `Check-Permissions.ps1`, `Check-Dependencies.ps1`; `scripts/ui/` has the emulator helpers, the per-phase checks (`checks/P5..P12`), `Invoke-UiSweep.ps1` (over `tests/ui/controls.json`) and `Measure-Performance.ps1`.
+`scripts/build.ps1`, `test.ps1`, `install.ps1` (APK), `ui/Install-Bundle.ps1` (the Play bundle, with the asset pack delivered after install), `Check-Permissions.ps1`, `Check-Dependencies.ps1`; `scripts/ui/` has the emulator helpers, the per-phase checks (`checks/P5..P12`), `Invoke-UiSweep.ps1` (over `tests/ui/controls.json`) and `Measure-Performance.ps1`.
 
 ## Crash reports (SB-31)
 The game itself stays offline: no INTERNET permission, no network code. A crash is written down on the phone and the player decides what happens to it.

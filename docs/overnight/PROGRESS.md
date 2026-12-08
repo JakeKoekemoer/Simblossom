@@ -342,8 +342,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
-| 27.0 | Spec, MeltySynth and Play delivery packages, SoundFont. | done | (pending) | 2452/2453 | DECISIONS 235-238 |
-| 27.1 | Play asset pack and download screen. | pending |  |  |  |
+| 27.0 | Spec, MeltySynth and Play delivery packages, SoundFont. | done | d143bf4 | 2452/2453 | DECISIONS 235-238 |
+| 27.1 | Play asset pack and download screen. | done | (pending) | 2477/2478 | Bundle install on the emulator: download screen, then title; second launch skips it (DECISIONS 239-240) |
 | 27.2 | Pluggable music voices. | pending |  |  |  |
 | 27.3 | MeltySynth on the music bus. | pending |  |  |  |
 | 27.4 | The app loads the SoundFont. | pending |  |  |  |

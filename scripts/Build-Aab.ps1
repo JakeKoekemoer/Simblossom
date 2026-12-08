@@ -346,6 +346,17 @@ if ($text -match 'android\.permission\.INTERNET') {
 }
 Write-Host 'PASS: no INTERNET permission.' -ForegroundColor Green
 
+# ---- The art and SoundFont must be in the asset pack Play downloads after install -----------
+Step 'Checking the asset pack'
+$zip = [IO.Compression.ZipFile]::OpenRead($found.FullName)
+try { $names = @($zip.Entries | ForEach-Object { $_.FullName }) }
+finally { $zip.Dispose() }
+foreach ($file in 'assets/asset-manifest.json', 'audio/GeneralUser-GS.sf2') {
+    if ($names -notcontains "gameassets/assets/$file") { Fail "$file is missing from the gameassets pack. Not copied." }
+    if ($names -contains "base/assets/$file") { Fail "$file is in the base app as well as the pack. Not copied." }
+}
+Write-Host 'PASS: art and SoundFont are in the gameassets pack.' -ForegroundColor Green
+
 # ---- Copy to the output folder, then go there -----------------------------------------------
 New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
 $destination = Join-Path (Resolve-Path $OutputDir).Path ("SimBlossom-{0}-code{1}.aab" -f $displayVersion, $versionCode)

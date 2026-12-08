@@ -25,6 +25,13 @@
     <AndroidPackageFormat Condition="'$(Configuration)' == 'Release'">apk</AndroidPackageFormat>
   </PropertyGroup>
 
+  <!-- A bundle for Google Play (scripts/Build-Aab.ps1) leaves the art and the SoundFont to a fast-follow asset pack,
+       which Play downloads right after install (SPEC 3.9). An APK carries everything inside, so adb installs work. -->
+  <PropertyGroup Condition="'$(AndroidPackageFormat)' == 'aab'">
+    <SimblossomAssetPack>gameassets</SimblossomAssetPack>
+    <SimblossomDelivery>FastFollow</SimblossomDelivery>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- Adaptive launcher icon and splash, straight from the design's brand art. -->
     <MauiIcon Include="..\..\assets\brand\app_icon_background.svg" Link="Resources\AppIcon\appicon.svg"
@@ -36,7 +43,12 @@
 
     <!-- Every design asset ships inside the package under assets/… and is drawn by our own SVG renderer. -->
     <MauiAsset Include="..\..\assets\**\*.svg;..\..\assets\**\*.webp;..\..\assets\asset-manifest.json"
-               LogicalName="assets/%(RecursiveDir)%(Filename)%(Extension)" Link="Resources\Raw\assets\%(RecursiveDir)%(Filename)%(Extension)" />
+               LogicalName="assets/%(RecursiveDir)%(Filename)%(Extension)" Link="Resources\Raw\assets\%(RecursiveDir)%(Filename)%(Extension)"
+               AssetPack="$(SimblossomAssetPack)" DeliveryType="$(SimblossomDelivery)" />
+
+    <!-- The instruments the music is played on, and their licence. -->
+    <MauiAsset Include="Resources\Raw\audio\**" LogicalName="audio/%(RecursiveDir)%(Filename)%(Extension)"
+               AssetPack="$(SimblossomAssetPack)" DeliveryType="$(SimblossomDelivery)" />
 
     <!-- Game content (rules, story, layouts). -->
     <MauiAsset Include="Resources\Raw\content\**" LogicalName="content/%(RecursiveDir)%(Filename)%(Extension)" />
@@ -46,6 +58,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" />
+    <!-- Asks Play where the asset pack is, and for it when it is missing. -->
+    <PackageReference Include="Xamarin.Google.Android.Play.Asset.Delivery" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">

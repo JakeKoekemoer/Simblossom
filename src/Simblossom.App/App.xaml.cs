@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Simblossom.App.Screens.Start;
 using Simblossom.App.Services;
 using Simblossom.App.Shell;
 
@@ -24,7 +25,8 @@ public partial class SimblossomApp : Application
     protected override Window CreateWindow(IActivationState? activationState)
     {
         Diagnostics.Crumb("App.CreateWindow");
-        var window = new Window(_services.GetRequiredService<MainPage>());
+        var window = new Window();
+        ShowFirstPage(window);
 
         // Autosave whenever the app leaves the foreground (SPEC §3.8).
         var game = _services.GetRequiredService<GameServices>();
@@ -34,5 +36,26 @@ public partial class SimblossomApp : Application
         window.Stopped += (_, _) => audio.Pause();
         window.Resumed += (_, _) => audio.Resume();
         return window;
+    }
+
+    /// <summary>
+    /// The game, or first the download screen: a Play bundle's art may still be on its way (SPEC 3.9, delivery).
+    /// MainPage reads the art as it is built, so it is only asked for once the files are there.
+    /// </summary>
+    private void ShowFirstPage(Window window)
+    {
+        var source = _services.GetRequiredService<PackageAssetSource>();
+        var packs = new PlayAssetPacks();
+        if (packs.TryUse(source))
+        {
+            window.Page = _services.GetRequiredService<MainPage>();
+            return;
+        }
+
+        Diagnostics.Crumb("The asset pack is not here yet: download screen");
+        var download = new DownloadPage(packs, () => packs.TryUse(source));
+        window.Resumed += (_, _) => download.Refresh();
+        download.Ready += () => window.Page = _services.GetRequiredService<MainPage>();
+        window.Page = download;
     }
 }
