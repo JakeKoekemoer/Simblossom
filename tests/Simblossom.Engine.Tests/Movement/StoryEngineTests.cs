@@ -77,14 +77,32 @@ public class StoryEngineTests
     [Fact]
     public void ChoicesInAScene_ApplyTheirEffects_AndDisappearOnceUsed()
     {
+        // A scene of the test's own, so the check does not lean on which story choices happen to give something.
+        const string counter = "test.choice";
+        var choice = new ChoiceDef("Yes", Effects: [new EffectDef("bump", Name: counter)]);
+        var scene = new SceneDef("test_choice", "store", null, [new LineDef("shopkeeper", "Well?", [choice])]);
+        var story = Farm.Content.Story;
+        var scenes = new Dictionary<string, SceneDef>(story.Scenes) { [scene.Id] = scene };
+        var w = new WalkingFarm();
+        var session = new GameSession(w.Farm.State, Farm.Content with { Story = story with { Scenes = scenes } });
+
+        Assert.True(session.Execute(new PickChoice(scene.Id, 0, 0)).Ok);
+
+        Assert.Equal(1, w.Farm.State.Flags[counter]);
+        Assert.True(StoryService.ChoiceUsed(w.Farm.State, scene.Id, 0, 0));
+        Assert.False(session.Execute(new PickChoice(scene.Id, 5, 0)).Ok);
+    }
+
+    [Fact]
+    public void AskingTheShopkeeperAboutTheSlips_IsNotAnOpinionOnTheOffer()
+    {
         var w = new WalkingFarm();
         w.Farm.State.Flags[StoryService.ChapterFlag] = 2;
 
         Assert.True(w.Farm.Do(new PickChoice("ch2_shop_slips", 0, 0)).Ok);
 
-        Assert.Equal(1, w.Farm.State.Flags[Stats.Opinions]);
+        Assert.Equal(0, w.Farm.State.Flags.GetValueOrDefault(Stats.Opinions));
         Assert.True(StoryService.ChoiceUsed(w.Farm.State, "ch2_shop_slips", 0, 0));
-        Assert.False(w.Farm.Do(new PickChoice("ch2_shop_slips", 5, 0)).Ok);
     }
 
     [Fact]

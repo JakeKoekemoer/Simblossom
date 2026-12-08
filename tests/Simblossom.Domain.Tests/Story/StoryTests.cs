@@ -542,6 +542,18 @@ public class LateChapterTests
     }
 
     [Fact]
+    public void OnlyTheOfferScenes_CountAsOpinionsHeard()
+    {
+        var counting = Content.Story.Scenes.Values
+            .Where(scene => (scene.Effects ?? [])
+                .Concat(scene.Lines.SelectMany(l => l.Choices ?? []).SelectMany(c => c.Effects ?? []))
+                .Any(e => e.Name == Stats.Opinions))
+            .Select(scene => scene.Id);
+
+        Assert.All(counting, id => Assert.StartsWith("ch4_op_", id));
+    }
+
+    [Fact]
     public void ChapterFour_AsksSevenResidentsOpinions_AndThreeIsEnough()
     {
         var s = NewState(4);

@@ -61,8 +61,7 @@
       "lines": [
         { "speaker": "shopkeeper", "text": "Morning! The café's been asking after your lettuce again. And another of those order slips came. Different handwriting, same neat little columns.",
           "choices": [
-            { "text": "Who keeps sending these?", "reply": [ { "speaker": "shopkeeper", "text": "Couldn't rightly say. Different folk drop them in. Funny thing: the school cook was in yesterday asking the very same about you." } ],
-              "effects": [ { "type": "bump", "name": "stat.opinions" } ] }
+            { "text": "Who keeps sending these?", "reply": [ { "speaker": "shopkeeper", "text": "Couldn't rightly say. Different folk drop them in. Funny thing: the school cook was in yesterday asking the very same about you." } ] }
           ] }
       ]
     },
