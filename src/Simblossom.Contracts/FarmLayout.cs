@@ -84,8 +84,16 @@ public sealed record RiverLayout(
     string BrokenAsset,
     string MendedAsset);
 
-/// <summary>The edge of the farm: the farmer stops <c>Inset</c> short of it; trees <c>Spacing</c> apart stand on it and <c>Depth</c> past it.</summary>
-public sealed record EdgeLayout(float Inset, float Spacing, float Depth);
+/// <summary>
+/// The edge of the farm: the farmer stops <c>Inset</c> short of it; trees <c>Spacing</c> apart stand on it and <c>Depth</c> past it.
+/// The south has its own two numbers, because trees there stand in front: the farmer stops above their tops.
+/// </summary>
+public sealed record EdgeLayout(float Inset, float Spacing, float Depth, float SouthInset = 0, float SouthDepth = 0)
+{
+    public float SouthStop => SouthInset > 0 ? SouthInset : Inset;
+
+    public float SouthReach => SouthDepth > 0 ? SouthDepth : Depth;
+}
 
 public sealed record Blocker(string Label, bool IsEllipse, float X, float Y, float W, float H)
 {

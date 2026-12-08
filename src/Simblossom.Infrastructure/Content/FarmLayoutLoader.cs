@@ -28,7 +28,7 @@ public static class FarmLayoutLoader
     }
 
     private static EdgeLayout? ReadEdge(JsonElement layout) =>
-        layout.TryGetProperty("edge", out var edge) ? new EdgeLayout(Opt(edge, "inset"), Opt(edge, "spacing"), Opt(edge, "depth")) : null;
+        layout.TryGetProperty("edge", out var edge) ? new EdgeLayout(Opt(edge, "inset"), Opt(edge, "spacing"), Opt(edge, "depth"), Opt(edge, "southInset"), Opt(edge, "southDepth")) : null;
 
     /// <summary>The east section and the footbridge (farm-layout.json) with the water to walk round (farm-nav.json). Optional.</summary>
     private static RiverLayout? ReadRiver(JsonElement layout, JsonElement nav)

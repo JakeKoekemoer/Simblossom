@@ -59,6 +59,27 @@ public class EdgeTreesTests
         Assert.All(xs.Zip(xs.Skip(1)), pair => Assert.True(pair.Second - pair.First <= 40, $"gap at {pair.First}"));
     }
 
+    private static readonly EdgeLayout Deep = new(24, 60, 220, 36, 340);
+
+    private static List<EdgeTree> DeepSouth() => EdgeTrees.Around(Width, Height, Deep, new RectF(-400, -400, Width + 800, Height + 900));
+
+    /// <summary>How far each picture reaches above the place it stands, from the art's viewBox.</summary>
+    private static float ArtHeight(string asset) => asset == "props/oak" ? 153f : asset == "props/pine" ? 124.6f : 33.1f;
+
+    [Fact]
+    public void NothingBelowTheFarm_ReachesAboveWhereTheFarmerStops() =>
+        Assert.All(DeepSouth().Where(t => t.Y > Height), t => Assert.True(t.Y - ArtHeight(t.Asset) * t.Scale >= Height - Deep.SouthStop, $"{t}"));
+
+    [Fact]
+    public void TheSouthernBorder_IsDeeperThanTheOtherSides()
+    {
+        var trees = DeepSouth();
+
+        Assert.Contains(trees, t => t.Y > Height + 280 && t.Asset != EdgeTrees.Bush);
+        Assert.DoesNotContain(trees, t => t.Y > Height + Deep.SouthReach);
+        Assert.DoesNotContain(trees, t => t.Y < -Deep.Depth - 20 || t.X < -Deep.Depth - 20 || t.X > Width + Deep.Depth + 20);
+    }
+
     [Fact]
     public void TheyComeInDrawingOrder_BackToFront()
     {

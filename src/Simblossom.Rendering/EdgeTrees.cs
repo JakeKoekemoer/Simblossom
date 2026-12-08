@@ -16,8 +16,8 @@ public static class EdgeTrees
     public const string Bush = "props/hedge_bush";
     private const string Oak = "props/oak", Pine = "props/pine";
 
-    /// <summary>How far a full-size tree reaches up from its foot, and how much of a farmer's feet it may cover.</summary>
-    private const float TreeHeight = 155, FootCover = 20;
+    /// <summary>How far a full-size tree reaches up from its foot.</summary>
+    private const float TreeHeight = 155;
 
     /// <summary>How far apart the bushes over the top edge stand: close enough to overlap.</summary>
     private const float HedgeStep = 30;
@@ -52,7 +52,7 @@ public static class EdgeTrees
         // The scatter beyond it, only over the part of the grid the view can see.
         float rowStep = edge.Spacing * 0.8f;
         int firstRow = (int)MathF.Floor((MathF.Max(view.Top, -edge.Depth) - rowStep) / rowStep);
-        int lastRow = (int)MathF.Ceiling((MathF.Min(view.Bottom, height + edge.Depth) + rowStep) / rowStep);
+        int lastRow = (int)MathF.Ceiling((MathF.Min(view.Bottom, height + edge.SouthReach) + rowStep) / rowStep);
         int firstColumn = (int)MathF.Floor((MathF.Max(view.Left, -edge.Depth) - edge.Spacing * 2) / edge.Spacing);
         int lastColumn = (int)MathF.Ceiling((MathF.Min(view.Right, width + edge.Depth) + edge.Spacing * 2) / edge.Spacing);
         for (int row = firstRow; row <= lastRow; row++)
@@ -62,7 +62,8 @@ public static class EdgeTrees
                 float x = column * edge.Spacing + (row & 1) * edge.Spacing / 2 + Jitter(column, row, 3) * edge.Spacing * 0.28f;
                 float y = row * rowStep + Jitter(column, row, 4) * rowStep * 0.28f;
                 float outward = MathF.Max(MathF.Max(-x, x - width), MathF.Max(-y, y - height));
-                if (outward < rowStep / 2 || outward > edge.Depth) continue;
+                // The south reaches further than the other three sides.
+                if (outward < rowStep / 2 || MathF.Max(MathF.Max(-x, x - width), -y) > edge.Depth || y - height > edge.SouthReach) continue;
                 Add(trees, width, height, edge, view, x, y, column, row);
             }
         }
@@ -75,10 +76,10 @@ public static class EdgeTrees
     {
         if (!view.Contains(x, y)) return;
         float scale = 0.9f + (Jitter(a, b, 5) + 1) * 0.1f;
-        bool inFront = y > height - edge.Inset;
+        bool inFront = y > height - edge.SouthStop;
         string asset = (Hash(a, b, 6) % 5) switch { 0 or 1 => Oak, 2 or 3 => Pine, _ => Bush };
-        // In front of the farm, a tall tree must stand far enough down that it cannot hide the farmer.
-        if (inFront && y - TreeHeight * scale < height - edge.Inset - FootCover) asset = Bush;
+        // In front of the farm, a tall tree must stand so far down that its top stays below where the farmer stops.
+        if (inFront && y - TreeHeight * scale < height - edge.SouthStop) asset = Bush;
         trees.Add(new EdgeTree(asset, x, y, scale, inFront));
     }
 

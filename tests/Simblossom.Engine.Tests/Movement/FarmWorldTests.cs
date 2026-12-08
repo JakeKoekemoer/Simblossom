@@ -231,6 +231,16 @@ public class FarmWorldTests
         Assert.False(w.World.Grid.IsFreeAt(x, y));
     }
 
+    [Theory]
+    [InlineData(700, 668)]
+    [InlineData(1100, 668)]
+    public void TheFarmerStopsAboveTheSouthernTrees(float x, float y)
+    {
+        var w = new WalkingFarm();
+
+        Assert.False(w.World.Grid.IsFreeAt(x, y));
+    }
+
     [Fact]
     public void EveryTarget_IsReachableFromTheSpawnPoint()
     {

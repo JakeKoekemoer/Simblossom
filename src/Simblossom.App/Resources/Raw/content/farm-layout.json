@@ -1078,7 +1078,9 @@
  "edge": {
   "inset": 24,
   "spacing": 60,
-  "depth": 220
+  "depth": 220,
+  "southInset": 36,
+  "southDepth": 340
  },
  "sprite": {
   "w": 96,

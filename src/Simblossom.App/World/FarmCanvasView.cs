@@ -23,6 +23,9 @@ public sealed class FarmCanvasView : GraphicsView
     /// </summary>
     private const float FarmOverscroll = 160f;
 
+    /// <summary>Further to the south, so the deeper band of trees there can be seen.</summary>
+    private const float FarmSouthOverscroll = 220f;
+
     private readonly FarmDrawable _drawable;
     private readonly MapTileRenderer _tiles;
     private readonly MapTileRenderer? _eastTiles;
@@ -51,7 +54,7 @@ public sealed class FarmCanvasView : GraphicsView
         float density = (float)DeviceDisplay.MainDisplayInfo.Density;
         Sprites = new SpriteStore(catalog, cache, density);
         _tiles = new MapTileRenderer(catalog, cache, "scenes/farm_world_map_nobuildings");
-        Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll);
+        Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll, FarmSouthOverscroll);
         _eastTiles = layout.River is { } river ? new MapTileRenderer(catalog, cache, river.Map.Asset) : null;
         _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, _eastTiles);
         Drawable = _drawable;

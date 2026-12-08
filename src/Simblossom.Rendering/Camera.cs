@@ -12,12 +12,13 @@ public sealed class Camera
 {
     private float[] _zoomSteps;
 
-    public Camera(float worldWidth, float worldHeight, IReadOnlyList<float> zoomSteps, float overscroll = 80f)
+    public Camera(float worldWidth, float worldHeight, IReadOnlyList<float> zoomSteps, float overscroll = 80f, float? southOverscroll = null)
     {
         if (zoomSteps.Count == 0) throw new ArgumentException("At least one zoom step is needed.", nameof(zoomSteps));
         WorldWidth = worldWidth;
         WorldHeight = worldHeight;
         Overscroll = overscroll;
+        SouthOverscroll = southOverscroll ?? overscroll;
         _zoomSteps = zoomSteps.ToArray();
         ZoomIndex = Math.Min(3, _zoomSteps.Length - 1);
         Centre = new Vector2(worldWidth / 2, worldHeight / 2);
@@ -29,6 +30,9 @@ public sealed class Camera
 
     /// <summary>How far past each edge of the farm the view may be dragged, in world units.</summary>
     public float Overscroll { get; }
+
+    /// <summary>The same for the southern edge, whose border is deeper.</summary>
+    public float SouthOverscroll { get; }
 
     public float ViewWidth { get; private set; } = 915;
 
@@ -91,7 +95,8 @@ public sealed class Camera
     public void JumpTo(Vector2 world, bool tight = false)
     {
         Centre = world;
-        Clamp(tight ? MathF.Min(Overscroll, 80f) : Overscroll);
+        if (tight) Clamp(MathF.Min(Overscroll, 80f), MathF.Min(SouthOverscroll, 80f));
+        else Clamp();
     }
 
     /// <summary>Changes the zoom step, keeping the given screen point (default: the middle) over the same world point.</summary>
@@ -169,16 +174,16 @@ public sealed class Camera
     }
 
     /// <summary>Keeps the view within the world plus the overscroll; a view wider than that is centred.</summary>
-    private void Clamp() => Clamp(Overscroll);
+    private void Clamp() => Clamp(Overscroll, SouthOverscroll);
 
-    private void Clamp(float overscroll)
+    private void Clamp(float overscroll, float south)
     {
-        Centre = new Vector2(ClampAxis(Centre.X, WorldWidth, ViewWidth / Zoom, overscroll), ClampAxis(Centre.Y, WorldHeight, ViewHeight / Zoom, overscroll));
+        Centre = new Vector2(ClampAxis(Centre.X, WorldWidth, ViewWidth / Zoom, overscroll, overscroll), ClampAxis(Centre.Y, WorldHeight, ViewHeight / Zoom, overscroll, south));
     }
 
-    private static float ClampAxis(float centre, float world, float view, float overscroll)
+    private static float ClampAxis(float centre, float world, float view, float before, float after)
     {
-        float min = -overscroll + view / 2, max = world + overscroll - view / 2;
+        float min = -before + view / 2, max = world + after - view / 2;
         return min > max ? world / 2 : Math.Clamp(centre, min, max);
     }
 }

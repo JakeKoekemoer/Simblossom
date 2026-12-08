@@ -78,6 +78,18 @@ public class CameraTests
     }
 
     [Fact]
+    public void Dragging_CanGoFurtherSouthThanElsewhere_WhenAskedTo()
+    {
+        var camera = new Camera(2280, 700, [1f], overscroll: 160, southOverscroll: 220);
+        camera.SetView(915, 412);
+
+        camera.PanByScreen(0, -10000);
+        Assert.Equal(920, camera.VisibleWorld.Bottom, 2);
+        camera.PanByScreen(0, 10000);
+        Assert.Equal(-160, camera.VisibleWorld.Top, 2);
+    }
+
+    [Fact]
     public void Dragging_StopsEightyUnitsPastEveryEdge()
     {
         var camera = Farm();
