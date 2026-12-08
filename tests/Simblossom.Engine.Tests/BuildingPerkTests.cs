@@ -1,6 +1,7 @@
 using Simblossom.Contracts;
 using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Content;
+using Simblossom.Domain.Inventory;
 using Simblossom.Domain.State;
 
 namespace Simblossom.Engine.Tests;
@@ -71,6 +72,59 @@ public class StoreAndDepotPerkTests
 
         Assert.False(farm.Session.MeetingToday);
         Assert.Equal("store", farm.Session.BuildVillage().Residents.Single(r => r.Id == "shopkeeper").PlaceKey);
+    }
+}
+
+/// <summary>The neighbours' produce beside yours (Appendix B18, C9).</summary>
+public class NeighbourProduceTests
+{
+    private static (Farm Farm, MarketReport Report) Market(int stall, int chapter, int ending = 0)
+    {
+        var farm = new Farm();
+        farm.State.BuildingLevels[Buildings.Stall] = stall;
+        farm.State.Flags[GameSession.ChapterFlag] = chapter;
+        farm.State.Flags[GameSession.EndingFlag] = ending;
+        while (farm.State.Date.Weekday != Weekday.Saturday) farm.State.Date = farm.State.Date.Next();
+        InventoryService.Add(farm.State.Inventory, "lettuce", Quality.Standard, 20);
+        Assert.True(farm.Do(new StallPut("lettuce", QualityLevel.Standard, 20)).Ok);
+        Assert.True(farm.Do(new OpenStall()).Ok);
+        return (farm, farm.Last<MarketOpened>().Report);
+    }
+
+    [Theory]
+    [InlineData(5, 3, 0)]
+    [InlineData(1, 5, 2)] // the cooperative ending, whatever the stall
+    public void NeighboursSellBesideYou_AndYouEarnACommission(int stall, int chapter, int ending)
+    {
+        var (farm, report) = Market(stall, chapter, ending);
+
+        Assert.StartsWith("Neighbours' produce: sold ", report.Neighbours);
+        Assert.True(report.Commission > 0);
+        Assert.Equal(report.Rows.Sum(r => r.Coins) + report.Commission, report.Takings);
+        Assert.Equal(150 + report.Takings, farm.State.Wallet.Coins);
+        Assert.Single(report.Rows); // their goods are not yours: no stall space, nothing goes back to your shed
+    }
+
+    [Theory]
+    [InlineData(4, 3, 0)]
+    [InlineData(5, 2, 0)]
+    [InlineData(1, 5, 1)]
+    public void NoNeighbours_BeforeTheCoveredMarket_BeforeChapterThree_OrAfterTheCommercialEnding(int stall, int chapter, int ending)
+    {
+        var (_, report) = Market(stall, chapter, ending);
+
+        Assert.Equal("", report.Neighbours);
+        Assert.Equal(0, report.Commission);
+    }
+
+    [Fact]
+    public void TheNeighbours_TakeNoneOfYourCustomers()
+    {
+        var (_, alone) = Market(1, 5);
+        var (_, together) = Market(1, 5, ending: 2);
+
+        Assert.Equal(alone.Visitors, together.Visitors);
+        Assert.Equal(alone.Rows, together.Rows);
     }
 }
 

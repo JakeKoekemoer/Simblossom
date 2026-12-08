@@ -484,6 +484,17 @@ public sealed class MarketResultsScreen : GameScreen
             _rows.Children.Add(grid);
         }
         if (report.Rows.Count == 0) _rows.Children.Add(Ui.Text("Nothing was on the stall.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));
+        if (report.Neighbours.Length > 0)
+        {
+            var theirs = new Grid { ColumnSpacing = 6 };
+            theirs.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            theirs.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+            var words = Ui.Text(report.Neighbours, 12.5, Fonts.NunitoBold, Palette.MutedText);
+            words.AutomationId = "results.neighbours";
+            theirs.Add(words, 0);
+            theirs.Add(Ui.Text($"+{report.Commission} for you", 12.5, Fonts.NunitoExtraBold, Palette.SageDeep), 1);
+            _rows.Children.Add(theirs);
+        }
 
         _total.Text = $"Takings +{report.Takings}";
         var went = report.Rows.Where(r => r.Offered > r.Sold).Select(r => $"{r.Offered - r.Sold} {r.Name.ToLowerInvariant()}").ToList();

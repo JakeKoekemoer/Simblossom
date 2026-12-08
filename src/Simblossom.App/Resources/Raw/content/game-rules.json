@@ -43,6 +43,9 @@
     "cafeTerracePercent": 150,
     "teaRoomSunflowers": 4,
     "conservatoryJars": 2,
-    "conservatoryPayPercent": 150
+    "conservatoryPayPercent": 150,
+    "neighbourStacks": 2,
+    "neighbourStackSize": 4,
+    "neighbourCommissionPercent": 10
   }
 }

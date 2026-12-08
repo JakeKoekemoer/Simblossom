@@ -282,10 +282,15 @@ public sealed partial class GameSession
 
         FixCrowdPreference();
         var outcome = MarketSimulator.Run(input, Content, State.Rng.Get(RngStreams.Market), CrowdPreference());
+        // The neighbours sell after the player's own day is settled, so theirs can never change it.
+        var neighbours = NeighbourStall.Comes(State, Chapter)
+            ? NeighbourStall.Run(Content, SupplierGoods, State.Rng.Get(RngStreams.Market))
+            : default;
+        int takings = outcome.Takings + neighbours.Commission;
 
         State.Flags[MarketOpenedFlag] = State.Date.DayIndex;
-        State.Wallet.Coins += outcome.Takings;
-        AddEarnings(outcome.Takings);
+        State.Wallet.Coins += takings;
+        AddEarnings(takings);
 
         // Unsold goods go back; sold ones are gone.
         var stacks = State.StallStacks.ToList();
@@ -318,11 +323,13 @@ public sealed partial class GameSession
             outcome.Visitors,
             outcome.Lines.Select(l => new MarketRow(l.ItemId, Name(l.ItemId), (QualityLevel)l.Quality, l.Offered, l.Sold, l.Coins)).ToList(),
             outcome.Sales.Select(s => new MarketSaleRow(s.Visitor, s.ItemId, Name(s.ItemId), (QualityLevel)s.Quality, s.Price)).ToList(),
-            outcome.Takings,
+            takings,
             outcome.BestSellerItemId is null ? "" : Name(outcome.BestSellerItemId),
             MarketSimulator.Feedback(outcome),
             wentBack,
-            CharmPricing.MarketFeedback(CharmReader.ToSnapshot(Charm)));
+            CharmPricing.MarketFeedback(CharmReader.ToSnapshot(Charm)),
+            neighbours.Offered > 0 ? $"Neighbours' produce: sold {neighbours.Sold} of {neighbours.Offered}" : "",
+            neighbours.Commission);
 
         Stats.Bump(State, Stats.MarketRuns);
         Stats.Bump(State, Stats.MarketRunsChapter);
