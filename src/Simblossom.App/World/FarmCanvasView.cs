@@ -60,6 +60,8 @@ public sealed class FarmCanvasView : GraphicsView
         Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll, FarmSouthOverscroll);
         _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, new PointF(map.ViewBox.X, map.ViewBox.Y));
         Drawable = _drawable;
+        // Without this the ground stays partly unpainted on a farm nobody touches. Posted, so it is not asked for mid-draw.
+        _drawable.AnotherFrameWanted = () => Dispatcher.Dispatch(Wake);
         BackgroundColor = Color.FromArgb("#A5BF7A");
 
         StartInteraction += OnStart;

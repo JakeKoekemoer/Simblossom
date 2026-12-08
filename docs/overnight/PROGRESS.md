@@ -370,7 +370,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 29.2 | Deeper southern border; the farmer stops above the trees. | done | 8d4763a | 2685/2686 | Look checked in 29.E |
 | 29.3 | Ground and border trees baked into tiles. | done | 50b3f58 | 2691/2692 | Look and timings checked in 29.E |
 | 29.E | Emulator check and timings. | done | 38299f8 | 2691/2692 | UI checks 11/11; frame 14.6 to 3.9 ms |
-| 29.4 | With a full satchel the catch card stays; the waiting fish is saved. | done | (pending) | 2694/2695 | UI checks 16/16 |
+| 29.4 | With a full satchel the catch card stays; the waiting fish is saved. | done | 46ba17f | 2694/2695 | UI checks 16/16 |
+| 29.5 | Fix: the ground could stay half painted on an untouched farm. | done | (pending) | 2694/2695 | Seen and re-checked on a release build |
 
 ## Unfinished
 _None._

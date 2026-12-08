@@ -132,6 +132,9 @@ public sealed class FarmDrawable : IDrawable
     /// <summary>True when the last frame left work for the next one (tiles or sprites still to render).</summary>
     public bool NeedsAnotherFrame { get; private set; }
 
+    /// <summary>Raised at the end of such a frame. The frame timer may already have stopped by the time a frame is drawn.</summary>
+    public Action? AnotherFrameWanted { get; set; }
+
     public long LastDrawTicks { get; private set; }
 
     /// <summary>How long each of the last frames took to draw, for the performance pass (a debug aid; costs two clock reads a frame).</summary>
@@ -332,6 +335,7 @@ public sealed class FarmDrawable : IDrawable
         Debugging.Perf.Add("farm draw: effects and overlays", lap);
 
         NeedsAnotherFrame = _tiles.Unfinished;
+        if (NeedsAnotherFrame) AnotherFrameWanted?.Invoke();
         LastDrawTicks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
     }
 
