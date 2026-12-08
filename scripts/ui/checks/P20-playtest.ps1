@@ -119,9 +119,9 @@ Send-Debug 'deleteslots' 1500
 Begin-Practice
 Send-Debug 'tutorial 45' 1500        # the pond step gives the rod
 Send-Debug 'walk pond' 400
-$opened = Wait-Until { Has 'farm.pond.cast' } 45
-Check 'fishing: at the pond the card has Cast a line' $opened ''
-[void](Tap-Id 'farm.pond.cast' 700)
+$opened = Wait-Until { (Label-Of 'farm.action') -eq 'Fish' } 45
+Check 'fishing: at the pond the green button says Fish' $opened ''
+[void](Tap-Id 'farm.action' 700)
 # The bite window is short and the probe is slow: the moment the probe sees the hint, tap the round button where it is (as P14-fishing does).
 $bite = $false
 $deadline = (Get-Date).AddSeconds(30)

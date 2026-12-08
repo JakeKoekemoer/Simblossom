@@ -109,7 +109,7 @@ Reached from: Buildings & upgrades, Calendar, Deliver order slip, End of day, Jo
 
 | Control | Does | Goes to |
 |---|---|---|
-| Drag anywhere on the farm | Moves the view; you can drag a little past the farm edge on every side to see it all | stays here |
+| Drag anywhere on the farm | Moves the view; you can drag a little past the farm edge on every side. Trees stand out there, and the farmer stops just short of them | stays here |
 | + / − | Zoom in and out (five steps). Fully out shows the whole farm on one screen | stays here |
 | Overview button (farm thumbnail) | Shows or hides the overview map. On the map, tap a spot to jump there; gold dots = for sale, cream = empty lots | stays here |
 | Date & weather pill | Opens the week calendar and forecast | Calendar |
@@ -119,9 +119,9 @@ Reached from: Buildings & upgrades, Calendar, Deliver order slip, End of day, Jo
 | Satchel | Opens what you are carrying | Satchel |
 | Menu (red dot = new) | Opens the menu | Menu |
 | Any crop plot | Selects it (dashed outline). A card shows what is growing; Details opens the plot screen | Plot details |
-| Tool dock: can / hoe / seeds / basket | Selects a tool; the green button changes to Water, Clear, Plant or Harvest | stays here |
+| Tool dock: can / hoe / seeds / basket | Only on screen while a plot is selected or the farmer stands on one (or the walkthrough points at it). Selects a tool; the green button changes to Water, Clear, Plant or Harvest | stays here |
 | Seed chip (when Seeds selected) | Steps through all 10 seed types you own | stays here |
-| Green action button | Uses the tool on the selected plot. New crops plop into the soil; picked or cleared ones plop out with a puff of dirt | stays here |
+| Green action button | Only on screen when there is something to do, and says what: the tool's verb on a plot; **Clear** by a rock, stump or rubbish pile; **Pick** by mushrooms; **Fish** at the pond (greyed **No rod** before the rod is found, and says "You need a rod"). It goes when the farmer walks away. New crops plop into the soil; picked or cleared ones plop out with a puff of dirt | stays here |
 | Dig up (plot card) / Clear with the hoe on a crop | Removes the crop: first tap asks you to confirm (button turns gold), second tap plops it out and leaves empty soil | stays here |
 | Field signs (“Home field · Lv 2 ↑”) | Opens field upgrades: 5 fence levels (hedgerow, rail, picket, dry-stone wall, plastered walled garden), each with a bonus. Price = plots × coins per plot, so bigger fields cost more | stays here |
 | Field upgrades: a level / Upgrade for N | Previews that fence and its bonus; Upgrade builds the next level with a plop. Greyed buttons say why (built, or needs the level before) | stays here |
@@ -401,7 +401,7 @@ Reached from: Menu
 | Settings, Icons instead of words | Settings switch | `settings.iconlabels`: the tags on the farm show only icons. |
 | Farm HUD, charm pill | The stamina pill, tappable | `farm.hud.charm`: label and percent in words ("Untidy -9%"). Opens the Charm sheet. |
 | Charm sheet | Field sheet | `charm.sheet` heading, seven breakdown rows `charm.sheet.row.*`, `charm.sheet.next`, buttons `charm.sheet.where` (sparkles and overview dots for about 10 seconds), `charm.sheet.decorations`, `charm.sheet.close`. |
-| Clutter card | Debris card | `farm.clutter.clear`: "Rubbish pile · Clear it (2 stamina)". |
+| Clutter card | Debris card | "Rubbish pile · Clear it (2 stamina)". No button of its own: the green button (`farm.action`) clears it, as it does rocks, stumps and mushrooms. |
 | Decor sheet and card | Field sheet and card | `farm.decor.sheet`, `farm.decor.place.<id>`, `farm.decor.close`; the card has `farm.decor.move` and `farm.decor.putaway`. Empty decor spots show a faint dashed circle only while something can be placed or moved. |
 | Sell lists and market results | Store counter, market stall | One hint line: "Prices -9% · your farm looks Untidy. Tidy up to earn more." (none when Plain); market results add "Shoppers liked the look of your farm." when charm is above zero. |
 | Morning summary row | Morning summary | "Your farm now looks Tidy · prices +4%" with a See why button that opens the Charm sheet. |
@@ -409,7 +409,7 @@ Reached from: Menu
 ### D3 additions for pond fishing (SB-9 to SB-15)
 | Screen | Built like | Contents and controls |
 |---|---|---|
-| Pond card | Farm card | Opens when the farmer reaches the south bank (tap anywhere on the pond). `farm.pond.title` "The pond", `farm.pond.state` the water in words ("Still water", "Rain patters on the pond", "Something is moving under the surface") and the rod ("Mended rod"), buttons `farm.pond.cast` (green; greyed with "You need a rod" until it is found), `farm.pond.almanac` (opens the Journal Pond tab), `farm.pond.close`. Probe id `farm.pond.card`. |
+| Pond card | Farm card | Opens when the farmer reaches the south bank (tap anywhere on the pond). `farm.pond.title` "The pond", `farm.pond.state` the water in words ("Still water", "Rain patters on the pond", "Something is moving under the surface") and the rod ("Mended rod"), buttons `farm.pond.almanac` (opens the Journal Pond tab), `farm.pond.close`. Casting is the green button (`farm.action`, "Fish"; greyed "No rod" until the rod is found, and says "You need a rod"). Probe id `farm.pond.card`. |
 | Fishing | Farm HUD | While a line is out: a hint pill `farm.fishing.hint` (no clocks), the big round button `farm.fishing.hold` ("Tap!" at a bite, "Hold" while reeling; it takes the green action button's place) and the reel bar `farm.fishing.reel` on the right with the strip's `farm.fishing.progress` percentage. Tap the ground or press back while waiting to reel in. |
 | Catch card | Field sheet | `farm.catch.card`: the fish at 2x (`farm.catch.name`, `.tier`, `.length`, `.price`, `.special` for the Legendary), buttons `farm.catch.keep` (green), `farm.catch.release`, `farm.catch.close` (keeps the fish). Rare: sparkle ring; Very rare: gold frame; Legendary: both and a golden shimmer. |
 | Journal, Pond tab | Journal tab | `journal.pond.tab`, `journal.pond.heading`, `journal.pond.summary` ("3 of 14 fish caught"), fourteen slots `journal.pond.slot.<id>` (tinted best catch with length and count, or a silhouette and a "when it bites" hint), `journal.pond.tutorial` ("How to fish", shows `journal.pond.tips`), `journal.pond.go`. |

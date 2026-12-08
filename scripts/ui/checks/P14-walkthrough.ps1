@@ -336,8 +336,8 @@ Start-Sleep -Milliseconds 3500
 Check 'pond: the message is not covering the pond (the camera has room past the edge of the farm)' (Not-Covered 'farm.world.pond')
 Shot 'P14-pond'
 [void](Tap-Id 'farm.world.pond' 800)
-Check 'pond: walking to the bank opens the pond card with Cast a line ringed' ((Wait-Step 'Cast a line' 30) -and (Ring-Around 'farm.pond.cast')) (Label-Of 'tutorial.title')
-[void](Tap-Id 'farm.pond.cast' 100)   # a bite comes two to seven seconds after the cast, and a missed one ends the line: look at once
+Check 'pond: walking to the bank opens the pond card with the green Fish button ringed' ((Wait-Step 'Cast a line' 30) -and (Ring-Around 'farm.action')) (Label-Of 'tutorial.title')
+[void](Tap-Id 'farm.action' 100)   # a bite comes two to seven seconds after the cast, and a missed one ends the line: look at once
 Check 'bite: casting moves on to waiting for a bite, with the ring on the round button' (((Title-Is 'Wait for a bite') -or (Title-Is 'Land the fish')) -and ((Ring-Around 'farm.fishing.hold') -or (Ring-Around 'farm.fishing.hold' 'tutorial.ring.2'))) (Label-Of 'tutorial.title')
 Shot 'P14-bite-wait'
 Check 'reel: a bite moves on to landing the fish, which explains holding the button to keep the fish in the zone' ((Wait-Step 'Land the fish' 40) -and ((Label-Of 'tutorial.text') -like '*Hold the round button*green zone*')) (Label-Of 'tutorial.text')

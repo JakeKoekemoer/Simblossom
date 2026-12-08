@@ -95,6 +95,7 @@ Check 'settings: Pace switches to Classic' ((Get-Map).Controls['settings.pace'] 
 Check 'settings: < goes back to the menu it was opened from' ((Screen-Is 'farm') -and (Panel-Open 'menu'))
 Shot 'P6-10-menu-after-settings'
 Send-Debug 'closepanels' 700
+Send-Debug 'teleport plot:B2' 900 # the tools and the green button only show on a plot
 Shot 'P6-10-farm-left-handed'
 $map = Get-Map
 Check 'settings: left-handed swaps the dock and the action button' ($map.Controls['farm.action'].X -lt 400 -and $map.Controls['farm.dock'].X -gt 1500) "action x=$($map.Controls['farm.action'].X) dock x=$($map.Controls['farm.dock'].X)"

@@ -55,37 +55,17 @@
         "detail":  ""
     },
     {
-        "check":  "control farm.dock.can is on screen",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "control farm.dock.hoe is on screen",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "control farm.dock.seeds is on screen",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "control farm.dock.basket is on screen",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
-        "check":  "control farm.action is on screen",
-        "status":  "pass",
-        "detail":  ""
-    },
-    {
         "check":  "control farm.moon is on screen",
         "status":  "pass",
         "detail":  ""
     },
     {
         "check":  "control farm.tag.sign.field is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "away from a plot there are no tools and no green button",
         "status":  "pass",
         "detail":  ""
     },
@@ -122,7 +102,7 @@
     {
         "check":  "dragging moves the view",
         "status":  "pass",
-        "detail":  "plot x 1030 -\u003e 652"
+        "detail":  "plot x 1030 -\u003e 737"
     },
     {
         "check":  "plot card opens after the walk",
@@ -133,6 +113,31 @@
         "check":  "plot card says what it is",
         "status":  "pass",
         "detail":  "B2 · Overgrown"
+    },
+    {
+        "check":  "on a plot, control farm.dock.can is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "on a plot, control farm.dock.hoe is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "on a plot, control farm.dock.seeds is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "on a plot, control farm.dock.basket is on screen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "on a plot, control farm.action is on screen",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "Clear: the plot becomes empty soil",

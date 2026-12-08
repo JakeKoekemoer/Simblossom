@@ -24,15 +24,15 @@ Check 'clutter: the rubbish pile is a tap target' (Has $id)
 
 # 2. Tap it: the farmer walks there and its card opens, in words.
 [void](Tap-Id $id 400)
-$opened = Wait-Until { Has 'farm.clutter.clear' } 20
-Check 'clutter: tapping it opens its card with a Clear button' $opened
+$opened = Wait-Until { (Label-Of 'farm.action') -eq 'Clear' } 20
+Check 'clutter: tapping it opens its card and the green button says Clear' $opened
 $title = Label-Of 'farm.card.title'
 Check 'clutter: the card names it and the stamina cost' ($title -like 'Rubbish pile*stamina*') $title
 Shot 'P14-charm-02-clutter-card'
 
 # 3. Clear it: it goes, and the stamina drops.
 $before = Label-Of 'farm.hud.stamina'
-[void](Tap-Id 'farm.clutter.clear' 1500)
+[void](Tap-Id 'farm.action' 1500)
 $gone = Wait-Until { -not (Has $id) } 8
 Check 'clutter: clearing it removes it from the farm' $gone
 $after = Label-Of 'farm.hud.stamina'

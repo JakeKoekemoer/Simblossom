@@ -208,7 +208,7 @@ public sealed class JournalScreen : GameScreen
             var tips = new VerticalStackLayout { Spacing = 4, Children =
             {
                 Ui.Heading("How to fish", 17),
-                Ui.Text("Walk to the pond and tap Cast a line. It costs no stamina and never moves the day.", 12.5, Fonts.NunitoSemiBold),
+                Ui.Text("Walk to the pond and press the green Fish button. It costs no stamina and never moves the day.", 12.5, Fonts.NunitoSemiBold),
                 Ui.Text("Wait for the bobber to dip, then tap the big button before the ripple fades.", 12.5, Fonts.NunitoSemiBold),
                 Ui.Text("Hold the button to lift the green zone and keep the fish inside it until the strip fills.", 12.5, Fonts.NunitoSemiBold),
                 Ui.Text("On Relaxed pace a fish is never lost. A better rod gives longer bites and finer fish.", 12.5, Fonts.NunitoSemiBold),

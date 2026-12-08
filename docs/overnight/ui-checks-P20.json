@@ -85,7 +85,7 @@
         "detail":  ""
     },
     {
-        "check":  "fishing: at the pond the card has Cast a line",
+        "check":  "fishing: at the pond the green button says Fish",
         "status":  "pass",
         "detail":  ""
     },

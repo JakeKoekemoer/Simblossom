@@ -414,7 +414,7 @@ public sealed class SatchelPanel : GameScreen
         }
     }
 
-    /// <summary>The tools the satchel lists. The rod (SB-9) shows once it is found; it is used from the Pond card, never the tool dock.</summary>
+    /// <summary>The tools the satchel lists. The rod (SB-9) shows once it is found; it is used from the green button at the pond, never the tool dock.</summary>
     private static IEnumerable<(string Id, string Name, int Level, string Icon)> ToolRows(InventorySnapshot inv, Simblossom.Engine.GameSession session)
     {
         yield return ("can", "Watering can", inv.Tools.WateringCan, "ui/icons/watering_can");

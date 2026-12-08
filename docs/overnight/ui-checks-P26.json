@@ -1,0 +1,67 @@
+[
+    {
+        "check":  "open ground: no tools and no green button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "plot: the tools show",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "plot: the green button says Clear",
+        "status":  "pass",
+        "detail":  "Clear"
+    },
+    {
+        "check":  "walking away: both go",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rubbish: the green button says Clear",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rubbish: no tools",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rubbish: the card has no button of its own",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "rubbish: one press clears it and the button goes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "mushrooms: the green button says Pick",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "mushrooms: one press picks them and the button goes",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond: with no rod the button says so",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "pond: with a rod it says Fish",
+        "status":  "pass",
+        "detail":  "Fish"
+    },
+    {
+        "check":  "pond: walking away takes the button with it",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

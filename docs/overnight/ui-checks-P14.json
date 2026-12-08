@@ -560,7 +560,7 @@
         "detail":  ""
     },
     {
-        "check":  "pond: walking to the bank opens the pond card with Cast a line ringed",
+        "check":  "pond: walking to the bank opens the pond card with the green Fish button ringed",
         "status":  "pass",
         "detail":  "Cast a line"
     },

@@ -19,6 +19,9 @@ public static class EdgeTrees
     /// <summary>How far a full-size tree reaches up from its foot, and how much of a farmer's feet it may cover.</summary>
     private const float TreeHeight = 155, FootCover = 20;
 
+    /// <summary>How far apart the bushes over the top edge stand: close enough to overlap.</summary>
+    private const float HedgeStep = 30;
+
     /// <summary>The trees whose feet are inside <paramref name="view"/>, back to front.</summary>
     public static List<EdgeTree> Around(float width, float height, EdgeLayout edge, RectF view)
     {
@@ -36,6 +39,14 @@ public static class EdgeTrees
         {
             Add(trees, width, height, edge, view, Jitter(j, 2, 1) * 8, j * step + Jitter(j, 2, 2) * 12, j, 2);
             Add(trees, width, height, edge, view, width + Jitter(j, 3, 1) * 8, j * step + Jitter(j, 3, 2) * 12, j, 3);
+        }
+
+        // Undergrowth along the top: the map art's own trees are cut flat there, and trunks are too narrow to hide it.
+        // Each bush is nudged and sized differently, so it reads as scrub and not as a clipped hedge.
+        for (int i = 0; i * HedgeStep <= width + HedgeStep; i++)
+        {
+            float x = i * HedgeStep + Jitter(i, 4, 1) * 5, y = 10 + Jitter(i, 4, 2) * 9;
+            if (view.Contains(x, y)) trees.Add(new EdgeTree(Bush, x, y, 0.85f + Jitter(i, 4, 5) * 0.25f, false));
         }
 
         // The scatter beyond it, only over the part of the grid the view can see.

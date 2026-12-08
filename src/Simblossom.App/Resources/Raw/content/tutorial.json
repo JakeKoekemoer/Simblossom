@@ -455,9 +455,9 @@
       "id": "cast",
       "wait": "cast",
       "position": "top",
-      "focus": "hud:farm.pond.cast",
+      "focus": "hud:farm.action",
       "title": "Cast a line",
-      "text": "Press Cast a line."
+      "text": "Press the green Fish button."
     },
     {
       "id": "bite-wait",

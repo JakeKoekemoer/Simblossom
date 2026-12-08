@@ -398,7 +398,8 @@
                          "id":  "farm.dock.hoe",
                          "setup":  [
                                        "closepanels",
-                                       "screen farm"
+                                       "screen farm",
+                                       "teleport plot:B2"
                                    ],
                          "expect":  {
                                         "stay":  "farm"
@@ -2625,8 +2626,8 @@
                      {
                          "row":  "D3.30",
                          "screen":  "Clutter card",
-                         "control":  "Clear",
-                         "id":  "farm.clutter.clear",
+                         "control":  "Clear (the green button)",
+                         "id":  "farm.action",
                          "setup":  [
                                        "closepanels",
                                        "screen farm"
@@ -2737,8 +2738,8 @@
                      {
                          "row":  "D3.38",
                          "screen":  "Pond card",
-                         "control":  "Cast a line",
-                         "id":  "farm.pond.cast",
+                         "control":  "Fish (the green button)",
+                         "id":  "farm.action",
                          "setup":  [
                                        "closepanels",
                                        "screen farm"

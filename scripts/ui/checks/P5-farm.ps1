@@ -10,9 +10,10 @@ Send-Debug 'look 640 400' 1500
 Shot 'P5-01-farm'
 $map = Get-Map
 Check 'farm screen is showing' ($map.Screen -eq 'farm') "screen=$($map.Screen)"
-foreach ($id in 'farm.hud.date','farm.hud.task','farm.hud.coins','farm.hud.stamina','farm.hud.map','farm.hud.satchel','farm.hud.menu','farm.hud.overview','farm.hud.zoomin','farm.hud.zoomout','farm.dock.can','farm.dock.hoe','farm.dock.seeds','farm.dock.basket','farm.action','farm.moon','farm.tag.sign.field') {
+foreach ($id in 'farm.hud.date','farm.hud.task','farm.hud.coins','farm.hud.stamina','farm.hud.map','farm.hud.satchel','farm.hud.menu','farm.hud.overview','farm.hud.zoomin','farm.hud.zoomout','farm.moon','farm.tag.sign.field') {
     Check "control $id is on screen" ($map.Controls.ContainsKey($id))
 }
+Check 'away from a plot there are no tools and no green button' (-not ($map.Controls.ContainsKey('farm.dock.hoe') -or $map.Controls.ContainsKey('farm.action')))
 Check 'coins pill shows 150' ($map.Controls['farm.hud.coins'].Label -eq '150') $map.Controls['farm.hud.coins'].Label
 Check 'stamina pill shows numbers' ($map.Controls['farm.hud.stamina'].Label -eq 'Stamina 100 / 100') $map.Controls['farm.hud.stamina'].Label
 
@@ -51,6 +52,8 @@ $map = Get-Map
 Check 'plot card opens after the walk' ($map.Panels -contains 'farm.card.plot') ($map.Panels -join ',')
 Check 'plot card says what it is' ($map.Controls['farm.card.title'].Label -like 'B2 * Overgrown') $map.Controls['farm.card.title'].Label
 Shot 'P5-04-plot-card'
+$map = Get-Map
+foreach ($id in 'farm.dock.can','farm.dock.hoe','farm.dock.seeds','farm.dock.basket','farm.action') { Check "on a plot, control $id is on screen" ($map.Controls.ContainsKey($id)) }
 
 # The farm loop: clear, plant, water.
 [void](Tap-Id 'farm.dock.hoe')

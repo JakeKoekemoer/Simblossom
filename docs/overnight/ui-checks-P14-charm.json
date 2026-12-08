@@ -10,7 +10,7 @@
         "detail":  ""
     },
     {
-        "check":  "clutter: tapping it opens its card with a Clear button",
+        "check":  "clutter: tapping it opens its card and the green button says Clear",
         "status":  "pass",
         "detail":  ""
     },

@@ -28,24 +28,24 @@ Check 'start: the farm is open' ((Get-Map).Screen -eq 'farm')
 
 # 1. The pond card, before the rod.
 Send-Debug 'walk pond' 400
-$opened = Wait-Until { Has 'farm.pond.cast' } 45
+$opened = Wait-Until { (Label-Of 'farm.action') -eq 'No rod' } 45
 Check 'pond: walking to the pond opens its card' $opened
 Check 'pond: the card names the water in words' ((Label-Of 'farm.pond.state') -match 'Still water|Rain patters|Something is moving') (Label-Of 'farm.pond.state')
 Check 'pond: the card has the almanac button' (Has 'farm.pond.almanac')
 Shot 'P14-fishing-01-pond-no-rod'
-[void](Tap-Id 'farm.pond.cast' 500)
+[void](Tap-Id 'farm.action' 500)
 Check 'pond: casting without a rod says why' ((Get-Toasts) -contains 'You need a rod') ((Get-Toasts) -join '|')
 
 # 2. With the rod (as after the Prologue).
 Send-Debug 'item rod 1' 300
 [void](Tap-Id 'farm.pond.close' 300)
 Send-Debug 'walk pond' 400
-[void](Wait-Until { Has 'farm.pond.cast' } 12)
+[void](Wait-Until { (Label-Of 'farm.action') -eq 'Fish' } 12)
 Check 'pond: with the rod the card names it' ((Label-Of 'farm.pond.state') -like '*Battered rod*') (Label-Of 'farm.pond.state')
 Shot 'P14-fishing-02-pond-with-rod'
 
 # 3. Cast, wait, bite.
-[void](Tap-Id 'farm.pond.cast' 700)
+[void](Tap-Id 'farm.action' 700)
 # The bite window is short and the probe is slow: the moment the probe sees the hint, tap the button where it is (the green action button's place).
 # SB-33: while the line is out and nothing has bitten, the tap button is shown but disabled; read the hint and the button from the same snapshot.
 $sawWaiting = $false; $waitingHint = ''; $waitingEnabled = $true; $biteEnabled = $false; $bite = $false
@@ -81,10 +81,10 @@ Check 'catch: the card gives its price in words' ((Label-Of 'farm.catch.price') 
 Shot 'P14-fishing-06-catch-card'
 [void](Tap-Id 'farm.catch.keep' 800)
 Check 'catch: Keep closes the card' (-not (Has 'farm.catch.keep'))
-Check 'catch: the pond card comes back for the next cast' (Has 'farm.pond.cast')
+Check 'catch: the pond card comes back for the next cast' ((Label-Of 'farm.action') -eq 'Fish')
 
 # A second cast, only to look at the bite (the picture is taken as soon as the hint says so; a missed bite is no failure).
-[void](Tap-Id 'farm.pond.cast' 500)
+[void](Tap-Id 'farm.action' 500)
 if (Wait-Until { (Label-Of 'farm.fishing.hint') -like '*bite*Tap*' } 20) { Shot 'P14-fishing-04-bite'; & $SbAdb shell input tap 2217 933; Start-Sleep -Milliseconds 400 }
 Check 'bite: the picture of the bite was taken' (Test-Path (Join-Path $SbRepoRoot 'docs\overnight\screens\P14-fishing-04-bite.png'))
 for ($i = 0; $i -lt 12 -and -not (Has 'farm.catch.keep'); $i++) { [void](Hold-Id 'farm.fishing.hold' 2500) }

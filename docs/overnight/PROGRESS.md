@@ -330,5 +330,13 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 25.1 | The delivery driver moves to the depot. | done | this commit | 2421/2422 | P25-driver 4/4 (DECISIONS 229) |
 | 25.2 | The neighbouring grower spends weekdays at the mill. | done | this commit | 2424/2425 | P25-driver 6/6 (DECISIONS 230) |
 
+## Phase 26 - The farm screen: soft edges, tools only when useful, one action button (owner, 8 Dec)
+
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 26.1 | Trees round the farm; the farmer stops short of them. | done | e21deb1 | | |
+| 26.2 | One green button; the tool dock only on a plot. | done | 06dfeda | | |
+| 26.3 | Bushes over the top seam, UI check scripts, docs. | done | this commit | 2452/2453 | P26-farm-hud 13/13 (DECISIONS 231-234) |
+
 ## Unfinished
 _None._

@@ -174,8 +174,8 @@ Send-Debug 'look 600 200' 1000
 Check 'debris: a stump is on the farm' (Has 'farm.world.debris:stump3')
 Shot 'P8-16-debris'
 [void](Tap-Id 'farm.world.debris:stump3' 4000)
-Check 'debris: its card promises timber' ((Label-Of 'farm.card.clear') -eq 'Clear it')
-[void](Tap-Id 'farm.card.clear' 1500)
+Check 'debris: the green button offers to clear it' ((Label-Of 'farm.action') -eq 'Clear')
+[void](Tap-Id 'farm.action' 1500)
 $toasts = @(Get-Toasts)
 Check 'debris: clearing gives timber' (@($toasts -match 'timber').Count -gt 0) ($toasts -join ' | ')
 Check 'debris: and removes the stump' (-not (Has 'farm.world.debris:stump3'))

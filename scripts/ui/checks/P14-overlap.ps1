@@ -97,7 +97,7 @@ Send-Debug 'closepanels' 300
 # 3. A card open (the rubbish pile's).
 Send-Debug 'look 60 200' 1200
 [void](Tap-Id 'farm.world.clutter:yard3' 400)
-[void](Wait-Until { Has 'farm.clutter.clear' } 25)
+[void](Wait-Until { (Label-Of 'farm.action') -eq 'Clear' } 25)
 Shot 'P15-overlap-03-card'
 Test-Overlaps 'card'
 Send-Debug 'closepanels' 300
@@ -105,10 +105,10 @@ Send-Debug 'closepanels' 300
 # 4. Fishing: the line out, the tap button and the reel.
 Send-Debug 'item rod 1' 300
 Send-Debug 'walk pond' 400
-[void](Wait-Until { Has 'farm.pond.cast' } 45)
+[void](Wait-Until { (Label-Of 'farm.action') -eq 'Fish' } 45)
 Shot 'P15-overlap-04-pond-card'
 Test-Overlaps 'pond card'
-[void](Tap-Id 'farm.pond.cast' 900)
+[void](Tap-Id 'farm.action' 900)
 Shot 'P15-overlap-05-fishing'
 Test-Overlaps 'fishing'
 Send-Debug 'back' 600

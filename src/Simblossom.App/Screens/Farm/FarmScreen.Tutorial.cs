@@ -43,7 +43,7 @@ public sealed partial class FarmScreen
     private bool ActionIsForTheStepsPlot()
     {
         string? chosen = Canvas.Scene.SelectedPlotId;
-        if (chosen is null) return false;
+        if (chosen is null) return _atHand is not null; // the pond has no plot to choose
         foreach (string focus in _session?.TutorialStep?.Foci ?? [])
         {
             if (!focus.StartsWith("world:plot-", StringComparison.Ordinal)) continue;

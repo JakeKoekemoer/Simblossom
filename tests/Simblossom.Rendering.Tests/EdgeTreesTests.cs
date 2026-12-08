@@ -50,6 +50,16 @@ public class EdgeTreesTests
     }
 
     [Fact]
+    public void AnUnbrokenRowOfBushes_CoversTheTopEdge()
+    {
+        // The map art's own trees are cut flat at y = 0, and a tree's trunk is too narrow to hide that.
+        var xs = Everything().Where(t => t.Asset == EdgeTrees.Bush && t.Y > 0 && t.Y <= Edge.Inset).Select(t => t.X).Order().ToList();
+
+        Assert.True(xs[0] <= 20 && xs[^1] >= Width - 20, $"{xs[0]}..{xs[^1]}");
+        Assert.All(xs.Zip(xs.Skip(1)), pair => Assert.True(pair.Second - pair.First <= 40, $"gap at {pair.First}"));
+    }
+
+    [Fact]
     public void TheyComeInDrawingOrder_BackToFront()
     {
         var trees = Everything();
