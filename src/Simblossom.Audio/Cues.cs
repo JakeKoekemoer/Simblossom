@@ -16,6 +16,10 @@ public sealed class CueNote
     public float DurationMs { get; init; } = 200f;
     public float Pan { get; init; }
     public float Gain { get; init; } = 1f;
+
+    /// <summary>The General MIDI instrument this note is played on from the SoundFont; -1 for the synthesiser's <see cref="Patch"/>.</summary>
+    public int Program { get; init; } = -1;
+
     public float GlideSemis { get; init; }
     public float GlideMs { get; init; }
     public float NoiseFromHz { get; init; }
@@ -35,6 +39,9 @@ public sealed class SfxCue
     public required string Name { get; init; }
     public Bus Bus { get; init; } = Bus.Sfx;
     public required CueNote[] Notes { get; init; }
+
+    /// <summary>What plays instead of <see cref="Notes"/> when the SoundFont is loaded; null to keep the synthesiser.</summary>
+    public CueNote[]? Sampled { get; init; }
 
     /// <summary>How far to dip the music while the cue plays, in dB (0 = not at all).</summary>
     public float DuckDb { get; init; }

@@ -39,11 +39,31 @@ if (args.Length >= 3 && args[0] == "render")
         Console.WriteLine($"{name,-14} {score.Title,-28} {score.LoopSeconds,6:0.0} s  {score.Events.Length,5} notes  " +
                           $"rms {20 * Math.Log10(Math.Sqrt(square / audio.Length)),6:0.0} dB  peak {20 * Math.Log10(peak),5:0.0} dB  {path}");
     }
+    if (args.Length <= 3 || "effects".Contains(args[3], StringComparison.OrdinalIgnoreCase)) Effects(font, Path.Combine(args[2], "effects.wav"));
     return 0;
 }
 
 Console.Error.WriteLine("usage: MusicLab presets <soundfont> | MusicLab render <soundfont> <folder> [name]");
 return 1;
+
+// Every sound that is played on the instruments, one after another, then the bell-flowers.
+static void Effects(SoundFont font, string path)
+{
+    var engine = new AudioEngine(Rate);
+    engine.UseSoundFont(font);
+    var audio = new List<float>();
+    var cues = Enum.GetValues<Sound>().Select(Sfx.For).Where(c => c.Sampled is not null)
+        .Append(ChimeScale.Echo(MusicProfiles.Farm, [0, 1, 2, 3, 4, 5, 6, 7])).ToList();
+    foreach (var cue in cues)
+    {
+        Console.WriteLine($"  {audio.Count / 2 / (float)Rate,5:0.0} s  {cue.Name}");
+        engine.PlayCue(cue);
+        audio.AddRange(OfflineRenderer.Render(engine, cue.TotalMs / 1000f + 1.2f));
+    }
+    using var file = File.Create(path);
+    WavWriter.WriteStereo16(file, audio.ToArray(), Rate);
+    Console.WriteLine(path);
+}
 
 static IEnumerable<(string, MusicPlace, MusicSeason)> Pieces()
 {

@@ -68,8 +68,13 @@ public sealed class AudioTuning(IReadOnlyDictionary<string, double> values)
             Bus = written.Bus,
             DuckDb = written.DuckDb,
             DuckMs = written.DuckMs * length,
-            Notes = written.Notes.Select(n => new CueNote
+            Notes = written.Notes.Select(Changed).ToArray(),
+            Sampled = written.Sampled?.Select(Changed).ToArray(),
+        };
+
+        CueNote Changed(CueNote n) => new()
             {
+                Program = n.Program,
                 Patch = n.Patch,
                 Midi = n.Midi + pitch,
                 Hz = n.Hz * MathF.Pow(2f, pitch / 12f),
@@ -84,7 +89,6 @@ public sealed class AudioTuning(IReadOnlyDictionary<string, double> values)
                 NoiseToHz = n.NoiseToHz * MathF.Pow(2f, pitch / 12f),
                 NoiseSweepMs = n.NoiseSweepMs * length,
                 Transposes = n.Transposes,
-            }).ToArray(),
-        };
+            };
     }
 }

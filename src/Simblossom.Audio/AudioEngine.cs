@@ -57,6 +57,8 @@ public sealed class AudioEngine
     private readonly MusicSequencer _sequencer;
     private readonly SynthMusicVoices _synthMusic;
     private SampledBand? _band;
+    private SampledBand? _cueBand;   // the little sounds, on the effects bus
+    private const float CueBandGain = 7f; // matches the synthesiser's effects
     private volatile bool _sampledSnapshot;
     private readonly AmbienceGenerator _ambience;
     private readonly ClipPlayer _voice = new();
@@ -168,7 +170,13 @@ public sealed class AudioEngine
     /// The instruments arrived: pieces that name them are played on them from now on, including the one playing.
     /// The band is built here, on the caller's thread, so the audio thread never allocates it.
     /// </summary>
-    public void UseSoundFont(SoundFont font) => Post(new Command { Kind = Kind.Band, Obj = new SampledBand(font, SampleRate) });
+    public void UseSoundFont(SoundFont font) =>
+        Post(new Command { Kind = Kind.Band, Obj = (new SampledBand(font, SampleRate), new SampledBand(font, SampleRate, polyphony: 24) { Gain = CueBandGain }) });
+
+    /// <summary>How many effect notes have been played from the SoundFont, and the last one's key (for the tests and the Debug probe).</summary>
+    public int SampledCueNotes { get; private set; }
+
+    public int LastSampledCueKey { get; private set; }
 
     /// <summary>True while the music is on sampled instruments, as of the last block.</summary>
     public bool PlayingSampled => _sampledSnapshot;
@@ -285,7 +293,7 @@ public sealed class AudioEngine
                 break;
 
             case Kind.Band:
-                _band = (SampledBand)c.Obj!;
+                (_band, _cueBand) = ((SampledBand, SampledBand))c.Obj!;
                 if (_sequencer.Score is { } playing) PlayOn(playing);
                 break;
 
@@ -339,6 +347,7 @@ public sealed class AudioEngine
 
             case Kind.Panic:
                 _synth.KillAll(0.02f);
+                _cueBand?.AllOff();
                 _voice.Stop(0.02f, _rate);
                 _pendingCount = 0;
                 break;
@@ -358,7 +367,7 @@ public sealed class AudioEngine
             }
         }
 
-        foreach (var note in cue.Notes)
+        foreach (var note in _cueBand is not null && cue.Sampled is not null ? cue.Sampled : cue.Notes)
         {
             if (_pendingCount >= MaxPendingNotes) { _droppedNotes++; continue; }
             _pending[_pendingCount++] = new PendingNote
@@ -421,6 +430,7 @@ public sealed class AudioEngine
 
         _synth.Render(n, _busL, _busR, _send);
         _sequencer.Voices.Render(n, _busL[(int)Bus.Music], _busR[(int)Bus.Music]);
+        _cueBand?.Render(n, _busL[(int)Bus.Sfx], _busR[(int)Bus.Sfx]);
         Array.Clear(_voiceBuf, 0, n);
         _voice.Render(n, _voiceBuf, _rate);
         _ambience.RenderBed(n, _busL[(int)Bus.Ambience], _busR[(int)Bus.Ambience]);
@@ -476,6 +486,17 @@ public sealed class AudioEngine
             if (p.Due >= until) { i++; continue; }
 
             var note = p.Note;
+            if (note.Program >= 0 && _cueBand is not null)
+            {
+                int key = Math.Clamp((int)MathF.Round(note.Midi + (note.Transposes ? p.Semitones : 0f)), 0, 127);
+                int velocity = Math.Clamp((int)MathF.Round(127f * note.Velocity * note.Gain * p.Volume), 1, 127);
+                _cueBand.Strike(note.Program, key, velocity, note.Pan, Math.Max(1, (int)(note.DurationMs * _rate / 1000f)));
+                SampledCueNotes++;
+                LastSampledCueKey = key;
+                _pending[i] = _pending[--_pendingCount];
+                _pending[_pendingCount] = default;
+                continue;
+            }
             var np = new NoteParams
             {
                 Hz = note.Hz > 0f ? note.Hz : Dsp.MidiToHz(note.Midi + (note.Transposes ? p.Semitones : 0f)),

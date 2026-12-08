@@ -249,3 +249,5 @@
 | 244 | P27 | Every part of a composed piece plays at full level in the game; the old per-tune layer levels are no longer applied. | They muted some instruments (the spring harp and shaker), so the game would not have matched the preview. |
 | 245 | P27 | `Composer` and the old written tunes stay in the code, unused by the game. | About seventy tests are built on them; removing them is a cleanup of its own. |
 | 246 | P27 | The farm's speed, key and echo numbers change all four seasonal pieces in proportion. | One set of numbers per place, as before. |
+| 247 | P27 | The soundtrack is nine pieces, not the ten that entry 236 and the plan said. | Four farm seasons and five other places; a miscount. |
+| 248 | P27 | The tonal effects are played on marimba, harp, kalimba, glockenspiel, celesta and vibraphone; plops, ticks, footsteps, doors, animals and all noise stay on the synthesiser. | A glide or a hiss is not an instrument. |

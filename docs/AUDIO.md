@@ -6,7 +6,7 @@ read, that synthesiser plays the music too, with a stand-in patch for each instr
 
 ## The soundtrack (P27)
 
-Ten pieces, each two to three minutes before it comes round, each in `src/Simblossom.Audio/Music/`.
+Nine pieces, each two to three minutes before it comes round, each in `src/Simblossom.Audio/Music/`.
 
 | Place | Piece | Key and time | Tempo | Instruments |
 |---|---|---|---|---|
@@ -39,6 +39,12 @@ To hear them on the PC (WAV files in `artifacts/music/`):
 
 The game's season picks the farm piece (`GameAudio.SetSeason`). The sound numbers in Settings (speed, key, echo) still work; the
 farm's three change all four seasons in proportion. The little sounds and chimes follow the key and mode of the piece playing.
+
+### Sound effects
+
+The effects that are notes (taps, panels, harvest, coins, errors, notices, fishing catches, cooking, stars, the bell-flowers and
+wind chime) are played on marimba, harp, kalimba, glockenspiel, celesta and vibraphone, by a second small band on the effects
+volume. Each cue keeps its synthesiser version for when there is no SoundFont. Noise, animal and water sounds are unchanged.
 
 `Composer` and the written tunes in `MusicProfiles` are the previous soundtrack. The game no longer plays them (a profile still
 gives each place its standard speed and key, its echo and its ambience); only tests use `Composer`.

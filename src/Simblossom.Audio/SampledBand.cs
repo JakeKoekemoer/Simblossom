@@ -15,22 +15,28 @@ internal sealed class SampledBand : IMusicVoices
     private readonly float[] _right = new float[AudioEngine.MaxChunk];
     private readonly Held[] _held = new Held[MaxHeld];
     private int _count;
+    private readonly int _tailSamples;
+    private int _silentFor;
+    private readonly int[] _cueChannels = new int[15]; // which instrument and side each channel is set up for
+    private int _cueChannelCount;
 
     private struct Held
     {
         public int Channel, Key, Remaining;
     }
 
-    public SampledBand(SoundFont font, int sampleRate)
+    public SampledBand(SoundFont font, int sampleRate, int polyphony = 48)
     {
+        _tailSamples = sampleRate * 4;
+        _silentFor = _tailSamples;
         _synth = new Synthesizer(font, new SynthesizerSettings(Math.Max(16000, sampleRate))
         {
-            MaximumPolyphony = 48,
+            MaximumPolyphony = polyphony,
             EnableReverbAndChorus = true,
         });
     }
 
-    /// <summary>The band's level on the music bus.</summary>
+    /// <summary>The band's level on its bus.</summary>
     public float Gain { get; set; } = 2.5f;
 
     public int ActiveVoices => _synth.ActiveVoiceCount;
@@ -56,8 +62,27 @@ internal sealed class SampledBand : IMusicVoices
         Start(score.Channels[note.Patch].Channel, note.Midi, velocity, holdSamples);
     }
 
+    /// <summary>One note of a sound effect: the instrument is given a channel the first time it is asked for.</summary>
+    public void Strike(int program, int key, int velocity, float pan, int holdSamples)
+    {
+        int side = Math.Clamp((int)MathF.Round(64f + pan * 63f), 0, 127);
+        int setup = program * 128 + side;
+        int slot = Array.IndexOf(_cueChannels, setup, 0, _cueChannelCount);
+        bool fresh = slot < 0;
+        if (fresh) slot = _cueChannelCount < _cueChannels.Length ? _cueChannelCount++ : program % _cueChannels.Length;
+        int channel = slot < 9 ? slot : slot + 1; // channel 9 is the drum kit
+        if (fresh)
+        {
+            _cueChannels[slot] = setup;
+            _synth.ProcessMidiMessage(channel, 0xC0, program, 0);
+            _synth.ProcessMidiMessage(channel, 0xB0, 10, side);
+        }
+        Start(channel, key, velocity, holdSamples);
+    }
+
     private void Start(int channel, int key, int velocity, int holdSamples)
     {
+        _silentFor = 0;
         int slot = Find(channel, key);
         if (slot >= 0)
         {
@@ -100,11 +125,20 @@ internal sealed class SampledBand : IMusicVoices
     public void AllOff()
     {
         _count = 0;
+        _cueChannelCount = 0;
+        _silentFor = _tailSamples;
         _synth.Reset();
     }
 
     public void Render(int frames, float[] left, float[] right)
     {
+        // Nothing held, nothing sounding and the echo long gone: save the work.
+        if (_count == 0 && _synth.ActiveVoiceCount == 0)
+        {
+            if (_silentFor >= _tailSamples) return;
+            _silentFor += frames;
+        }
+
         _synth.Render(_left.AsSpan(0, frames), _right.AsSpan(0, frames));
         for (int i = 0; i < frames; i++)
         {
