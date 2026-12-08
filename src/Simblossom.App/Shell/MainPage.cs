@@ -40,6 +40,7 @@ public sealed class MainPage : ContentPage
         // Backgrounds bleed to the screen edges; each screen keeps its own controls inside the safe area (D1).
         SafeAreaEdges = SafeAreaEdges.None;
 
+        long building = Perf.Start();
         var farm = new FarmScreen(game, catalog, cache);
         _host = new ScreenHost(game, settings, farm, audio);
         Controls.Ui.Audio = audio;
@@ -59,9 +60,11 @@ public sealed class MainPage : ContentPage
             audio.SetPlace(Simblossom.Audio.MusicPlace.Farm);
             LoadInstruments(log, assets);
             _host.Go(ScreenHost.Title);
+            Perf.Watch();
         };
 
         DebugCommandBus.Command += OnDebugCommand;
+        Perf.Add("startup: build the farm and first page", building);
     }
 
     private const string SoundFontPath = "audio/GeneralUser-GS.sf2";
@@ -75,10 +78,12 @@ public sealed class MainPage : ContentPage
         try
         {
             var clock = System.Diagnostics.Stopwatch.StartNew();
+            long reading = Perf.Start();
             var stream = assets.Open(SoundFontPath);
             bool loaded = stream is not null && _audio.UseSoundFont(stream);
             log.LogInformation("SoundFont loaded: {Loaded} in {Ms} ms", loaded, clock.ElapsedMilliseconds);
             UiProbe.Note($"soundfont loaded={loaded} ms={clock.ElapsedMilliseconds}");
+            Perf.Add("startup: load the SoundFont (in the background)", reading);
         }
         catch (Exception e)
         {
@@ -197,6 +202,9 @@ public sealed class MainPage : ContentPage
                 ShowGallery().ShowRow(row);
                 break;
 #if DEBUG
+            case "perfreport":
+                Perf.Write();
+                break;
             case "crash":
                 // SB-35 (Debug only): "crash" throws on the UI thread outside this handler's catch, so the app really dies and leaves a
                 // report; "crash overflow" recurses until the stack overflows (leaves only Android's exit record); "crash java" throws a Java exception.

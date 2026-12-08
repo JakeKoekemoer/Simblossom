@@ -13,6 +13,7 @@ public sealed class AndroidBitmapFactory : IBitmapFactory
 {
     public Microsoft.Maui.Graphics.IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight)
     {
+        long drawing = Debugging.Perf.Start();
         // disposeBitmap: false — the bitmap outlives the context; the cache disposes the image when it evicts it.
         using var context = new PlatformBitmapExportContext(pixelWidth, pixelHeight, 1f, 72, false, true);
 
@@ -22,6 +23,8 @@ public sealed class AndroidBitmapFactory : IBitmapFactory
         var canvas = context.Canvas;
         canvas.Antialias = true;
         SvgPainter.Draw(canvas, list, transform, source); // shapes outside the region are skipped
-        return context.Image;
+        var image = context.Image;
+        Debugging.Perf.Add("art: draw a bitmap for the cache", drawing);
+        return image;
     }
 }

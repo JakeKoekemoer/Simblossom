@@ -143,6 +143,7 @@ public sealed class GameServices
     /// <summary>Loads a slot. Returns false when it is empty or unreadable.</summary>
     public bool Load(int slot)
     {
+        long loading = Debugging.Perf.Start();
         var result = Saves.Load(slot);
         if (result.State is null)
         {
@@ -150,6 +151,7 @@ public sealed class GameServices
             return false;
         }
         Attach(new GameSession(result.State, Content), slot);
+        Debugging.Perf.Add("save: load a farm", loading);
         if (result.Message is not null) LoadMessage?.Invoke(result.Message);
         if (NeedsPractice) BeginPractice(firstRun: true); // closed in the middle of the practice: it starts again
         return true;
@@ -169,7 +171,9 @@ public sealed class GameServices
         if (Session is null || IsPractice) return;
         try
         {
+            long saving = Debugging.Perf.Start();
             Saves.Save(Slot, Session.State, DateTimeOffset.UtcNow.ToString("o"), Session.CurrentTaskText());
+            Debugging.Perf.Add("save: write the farm", saving);
             _log.LogInformation("Saved slot {Slot} ({Why})", Slot, why);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)

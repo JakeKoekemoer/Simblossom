@@ -184,6 +184,7 @@ public sealed class FarmCanvasView : GraphicsView
 
     private void FrameCore()
     {
+        long update = Debugging.Perf.Start();
         float dt = (float)Math.Min(_clock.Elapsed.TotalSeconds, 0.1);
         _clock.Restart();
 
@@ -196,7 +197,9 @@ public sealed class FarmCanvasView : GraphicsView
         }
         if (_session is not null)
         {
+            long tick = Debugging.Perf.Start();
             if (_session.Tick(TimeSpan.FromSeconds(dt))) busy = true;
+            Debugging.Perf.Add("farm: game tick", tick);
             bool sitting = _session.Farmer.Sitting;
             if (sitting && !_wasSitting) BeginSitView();
             else if (!sitting && _wasSitting) EndSitView();
@@ -224,6 +227,7 @@ public sealed class FarmCanvasView : GraphicsView
         if (AnimateEffects is not null && AnimateEffects(dt)) busy = true;
         if (_drawable.NeedsAnotherFrame) busy = true;
 
+        Debugging.Perf.Add("farm: update before a frame", update);
         Invalidate();
 
         // Once the zoom has settled, keep only this zoom level's map tiles.

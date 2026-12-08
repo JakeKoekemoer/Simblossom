@@ -148,6 +148,7 @@ public sealed class FarmDrawable : IDrawable
         finally
         {
             Times.Add(System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+            Debugging.Perf.Add("farm: draw a frame", started);
         }
     }
 
@@ -166,6 +167,7 @@ public sealed class FarmDrawable : IDrawable
         var visible = camera.VisibleWorld;
         var cull = new RectF(visible.X - CullMargin, visible.Y - CullMargin, visible.Width + CullMargin * 2, visible.Height + CullMargin * 2);
 
+        long lap = Debugging.Perf.Start();
         // 1. Base map from cached tiles. The map SVG's origin is (-760, -200) in world terms.
         var map = _tiles.MapRect;
         var mapView = new RectF(visible.X + map.X, visible.Y + map.Y, visible.Width, visible.Height);
@@ -178,6 +180,8 @@ public sealed class FarmDrawable : IDrawable
             var around = new Box(river.BridgeBox.X - 22, river.BridgeBox.Y - 22, river.BridgeBox.W + 44, river.BridgeBox.H + 34);
             _sprites.DrawRegion(canvas, camera, mended ? river.MendedAsset : river.BrokenAsset, around, map.X, map.Y);
         }
+
+        Debugging.Perf.Lap("farm draw: map tiles", ref lap);
 
         var state = session.State;
         var snapshot = session.Snapshot;
@@ -197,6 +201,8 @@ public sealed class FarmDrawable : IDrawable
             if (!field.Indoor && Layout.Fields.TryGetValue(field.Id, out var fl) && fl.Fences.TryGetValue(field.FenceLevel, out var fence) && Intersects(cull, fence.Back.Rect))
                 _sprites.DrawArt(canvas, camera, fence.Back);
         }
+
+        Debugging.Perf.Lap("farm draw: lots and fences", ref lap);
 
         // 4. Soil: a darker, wet tile under watered plots (never colour alone: the card says "Watered" too).
         _count = 0;
@@ -295,6 +301,8 @@ public sealed class FarmDrawable : IDrawable
             Add(SpriteKind.Companion, "", grandpa.X, grandpa.Y, FarmerScale, DrawOrder.Farmer(grandpa.Y));
         }
 
+        Debugging.Perf.Lap("farm draw: soil and gathering the scene", ref lap);
+
         // The trees round the farm: those at the back and sides go behind everything, those at the bottom over it.
         _edgeTrees = Layout.Edge is { } edge
             ? EdgeTrees.Around(Layout.Width, Layout.Height, edge, new RectF(visible.X - 90, visible.Y - 60, visible.Width + 180, visible.Height + 240))
@@ -318,6 +326,7 @@ public sealed class FarmDrawable : IDrawable
             else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale, s.Mirror, s.Alpha);
         }
         DrawEdgeTrees(canvas, camera, inFront: true);
+        Debugging.Perf.Lap("farm draw: sprites and trees", ref lap);
 
         // 7. Selection outline, effects, debug overlay.
         if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
@@ -331,6 +340,8 @@ public sealed class FarmDrawable : IDrawable
         }
         if (farmer.Sitting && !ReducedEffects) DrawVignette(canvas, dirtyRect);
         if (ShowNavOverlay) DrawNavOverlay(canvas, session, visible);
+
+        Debugging.Perf.Add("farm draw: effects and overlays", lap);
 
         NeedsAnotherFrame = _tiles.Unfinished || _eastTiles?.Unfinished == true;
         LastDrawTicks = System.Diagnostics.Stopwatch.GetTimestamp() - started;

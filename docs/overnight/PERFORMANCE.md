@@ -4,6 +4,10 @@ Budgets (SPEC §3.4): 60 fps target (16.6 ms a frame), never under 30 fps, PSS u
 
 Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower than Release).
 
+## How to measure (Phase 28)
+- **While playing:** `scripts/perf/Start-Profiling.ps1`, play on the emulator or a plugged-in phone, then `scripts/perf/Get-PerfReport.ps1`. The report lists what cost the most altogether, the slowest single moments and memory. Debug builds only; nothing is recorded in Release.
+- **One piece of code on the PC:** `scripts/perf/Run-Benchmarks.ps1` (BenchmarkDotNet). Add `-Filter *Audio*` or `-Quick`. Reports go to `artifacts/benchmarks/results`. PC speeds, so compare rather than trust the absolute numbers.
+
 ## P2.7 — farm map from cached tiles (11 Nov 2026)
 `Send-Debug.ps1 "mapperf"`: the base map drawn full-screen (914 × 411 dp) from 512 px tiles at each zoom step, 60 frames per step while panning across the map. "Draw" is the time our `Draw` method takes to issue the frame.
 

@@ -27,6 +27,11 @@
 
   <!-- A bundle for Google Play (scripts/Build-Aab.ps1) leaves the art and the SoundFont to a fast-follow asset pack,
        which Play downloads right after install (SPEC 3.9). An APK carries everything inside, so adb installs work. -->
+  <!-- The performance report says which kind of Debug build it measured (scripts/perf/Start-Profiling.ps1). -->
+  <PropertyGroup Condition="'$(UseInterpreter)' == 'false'">
+    <DefineConstants>$(DefineConstants);NO_INTERPRETER</DefineConstants>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(AndroidPackageFormat)' == 'aab'">
     <SimblossomAssetPack>gameassets</SimblossomAssetPack>
     <SimblossomDelivery>FastFollow</SimblossomDelivery>

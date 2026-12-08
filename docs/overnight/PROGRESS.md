@@ -352,7 +352,15 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 27.7 | Farm Spring and the preview renderer. | done | e36508d | 2533/2534 | The owner approved the preview |
 | 27.8 | The other eight pieces. | done | 9cdcf93 | 2608/2609 | Previews sent to the owner |
 | 27.9 | Tonal sound effects on samples. | done | 794db6b | 2661/2662 |  |
-| 27.E | Emulator check and docs. | done | (pending) | 2661/2662 | Emulator 15/15; Release bundle loads the SoundFont; memory over budget (BLOCKERS) |
+| 27.E | Emulator check and docs. | done | bf8bbd7 | 2661/2662 | Emulator 15/15; Release bundle loads the SoundFont; memory over budget (BLOCKERS) |
+
+## Phase 28 - Measuring performance (owner, 8 Dec)
+
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 28.1 | BenchmarkDotNet benchmarks on the PC. | done | ea30ef3 | 2670/2671 |  |
+| 28.2 | Debug builds record timings and write a report. | done | (pending) | 2671/2672 | Report checks 13/13 on the emulator |
+| 28.E | Emulator check, first results. | pending |  |  |  |
 
 ## Unfinished
 _None._

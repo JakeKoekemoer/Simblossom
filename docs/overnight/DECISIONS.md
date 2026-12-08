@@ -251,3 +251,6 @@
 | 246 | P27 | The farm's speed, key and echo numbers change all four seasonal pieces in proportion. | One set of numbers per place, as before. |
 | 247 | P27 | The soundtrack is nine pieces, not the ten that entry 236 and the plan said. | Four farm seasons and five other places; a miscount. |
 | 248 | P27 | The tonal effects are played on marimba, harp, kalimba, glockenspiel, celesta and vibraphone; plops, ticks, footsteps, doors, animals and all noise stay on the synthesiser. | A glide or a hiss is not an instrument. |
+| 249 | P28 | BenchmarkDotNet runs on the PC only (`tools/Simblossom.Benchmarks`); the phone is measured by timers inside Debug builds. | BenchmarkDotNet repeats one method thousands of times; it cannot watch a game being played. |
+| 250 | P28 | The report is one HTML page kept by the game, written when it goes to the background and fetched with `scripts/perf/Get-PerfReport.ps1`. | No new package, no network, readable afterwards. |
+| 251 | P28 | Profiling builds are Debug without the interpreter. | The interpreter makes everything several times slower and would point at the wrong things. |

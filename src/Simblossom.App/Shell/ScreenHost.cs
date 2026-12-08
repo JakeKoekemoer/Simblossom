@@ -303,7 +303,9 @@ public sealed class ScreenHost : Grid
         if (Audio is null) return;
         if (Game.Session is { } session) Audio.SetSeason(SeasonFor(session.State.Date.Season));
         // The intro chooses its own music page by page (the last page is the evening).
+        long music = Debugging.Perf.Start();
         if (CurrentScreen != "intro") Audio.SetPlace(PlaceFor(_panels.Any(p => p.ScreenId == "endofday") ? "endofday" : CurrentScreen));
+        Debugging.Perf.Add("audio: change of music", music);
         Audio.SetDialogue(_panels.Any(p => p.ScreenId == "scene") || CurrentScreen is "store" or "resident");
     }
 
@@ -539,10 +541,12 @@ public sealed class ScreenHost : Grid
             if (argument.Length == 0) argument = "farm";
         }
 
+        long opening = Debugging.Perf.Start();
         var screen = Instance(id);
         if (screen.IsPanel) OpenPanel(screen, argument);
         else ShowScreen(screen, argument);
         PlaceOpened(id, argument);
+        Debugging.Perf.Add("open screen: " + id, opening);
     }
 
     /// <summary>The farmer was sent to the road edge when the map opened (see <see cref="Go"/>), so the camera follows them when the farm comes back.</summary>
@@ -556,6 +560,7 @@ public sealed class ScreenHost : Grid
 
     public void ShowFarm()
     {
+        long opening = Debugging.Perf.Start();
         LeaveVillageBench("farm");
         CloseAllPanels();
         _screenLayer.Children.Clear();
@@ -567,6 +572,7 @@ public sealed class ScreenHost : Grid
         FarmScreen.Canvas.Wake();
         Report();
         PlaceOpened(Farm, "");
+        Debugging.Perf.Add("open screen: farm", opening);
     }
 
     /// <summary>The village bench belongs to the map screen: leaving the map stands the farmer up.</summary>
@@ -745,7 +751,16 @@ public sealed class ScreenHost : Grid
         UpdateOrientation();
         UpdateAudio();
         RefreshCoach();
+        Debugging.Perf.Where(_panels.Count > 0 ? _panels[^1].ScreenId : CurrentScreen);
         Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(350), () =>
+        {
+            // Debug builds only: named in the report so it is not mistaken for the game's own cost.
+            long probing = Debugging.Perf.Start();
+            Describe();
+            Debugging.Perf.Add("debug only: describing the screen for UI checks", probing);
+        });
+
+        void Describe()
         {
             ReportView();
             string[] panels = _panels.Select(p => p.ScreenId).ToArray();
@@ -757,6 +772,6 @@ public sealed class ScreenHost : Grid
             UiProbe.Screen(CurrentScreen, panels);
             UiProbe.Controls(_panels.Count > 0 ? _panels[^1] : _screenLayer);
             UiProbe.Controls(_coach);
-        });
+        }
     }
 }

@@ -35,6 +35,9 @@ public partial class SimblossomApp : Application
         var audio = _services.GetRequiredService<Simblossom.Audio.GameAudio>();
         window.Stopped += (_, _) => audio.Pause();
         window.Resumed += (_, _) => audio.Resume();
+        // Debug builds leave a performance report behind (scripts/perf/Get-PerfReport.ps1).
+        window.Stopped += (_, _) => { Debugging.Perf.Away(); Debugging.Perf.Write(); };
+        window.Resumed += (_, _) => Debugging.Perf.Away();
         return window;
     }
 

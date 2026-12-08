@@ -201,9 +201,12 @@ public sealed class AndroidAudioOutput : IAudioOutput
 
 #if DEBUG
                 probe.Start();
+                long block = Debugging.Perf.Start();
 #endif
                 engine.Render(buffer, 0, BlockFrames);
 #if DEBUG
+                Debugging.Perf.Add("audio: one block of sound", block);
+                Debugging.Perf.Underruns(track.UnderrunCount);
                 probe.Stop(engine, track);
 #endif
                 int written = track.Write(buffer, 0, buffer.Length, WriteMode.Blocking);

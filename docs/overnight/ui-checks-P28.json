@@ -1,0 +1,67 @@
+[
+    {
+        "check":  "report: leaving the game writes it",
+        "status":  "pass",
+        "detail":  "9784 bytes"
+    },
+    {
+        "check":  "report: it can be fetched",
+        "status":  "pass",
+        "detail":  "report-2026-12-08-210950.html"
+    },
+    {
+        "check":  "report: it has \u0027farm: draw a frame\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027farm draw: map tiles\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027farm: update before a frame\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027art: draw a bitmap for the cache\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027audio: one block of sound\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027open screen: map\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027save: write the farm\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027game: sleep until morning\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has \u0027startup: process start to first screen\u0027",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it has memory samples",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "report: it says the build has no interpreter",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

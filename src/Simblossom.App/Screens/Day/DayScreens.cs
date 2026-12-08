@@ -49,7 +49,9 @@ public sealed class EndOfDayPanel : GameScreen
     {
         Host.ClosePanel();
         // The farm screen hears DayEnded and opens the Morning summary.
+        long night = Debugging.Perf.Start();
         Game.Session?.Execute(new Sleep());
+        Debugging.Perf.Add("game: sleep until morning", night);
     }
 }
 
