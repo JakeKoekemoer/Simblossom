@@ -18,7 +18,8 @@ public sealed record GameRules(
 
 /// <summary>What the higher building levels give (Appendix B17). Which level gives it is the game's own.</summary>
 public sealed record PerkRules(
-    int KitchenGardenCompost, int HarvestSupperHearts, int StoreChatBonusPoints, int CoopSignHearts, Calendar.Weekday CoopHallMeetingDay);
+    int KitchenGardenCompost, int HarvestSupperHearts, int StoreChatBonusPoints, int CoopSignHearts, Calendar.Weekday CoopHallMeetingDay,
+    int CafeTerracePercent, int TeaRoomSunflowers, int ConservatoryJars, int ConservatoryPayPercent);
 
 public sealed record CalendarRules(int DaysPerSeason);
 

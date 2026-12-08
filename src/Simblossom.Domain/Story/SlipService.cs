@@ -169,6 +169,22 @@ public static class SlipService
                     arrived.Add(extra);
                 }
             }
+            // The café's own weekly orders. Each waits alone, so unfilled ones never fill the box; after the commercial
+            // ending they come every other week, like the rest of the village's.
+            bool cafeWeek = s.Flags.GetValueOrDefault("ending") != 1 || (s.Date.DayIndex / 7) % 2 == 0;
+            if (cafeWeek && s.Level(Buildings.Cafe) >= 4 && waiting.Count < content.Rules.SlipWaitingCap && waiting.All(w => w.Note != TeaRoomNote))
+            {
+                var flowers = CafeSlip(s, content, "sunflower", content.Rules.Perks.TeaRoomSunflowers, TeaRoomNote, WeeklyPercent);
+                waiting.Add(flowers);
+                arrived.Add(flowers);
+            }
+            if (cafeWeek && s.Level(Buildings.Cafe) >= 5 && waiting.Count < content.Rules.SlipWaitingCap && waiting.All(w => w.Note != ConservatoryNote))
+            {
+                var jam = CafeSlip(s, content, Jams[orders.NextInt(Jams.Length)], content.Rules.Perks.ConservatoryJars, ConservatoryNote,
+                    content.Rules.Perks.ConservatoryPayPercent);
+                waiting.Add(jam);
+                arrived.Add(jam);
+            }
         }
 
         Save(s, waiting);
@@ -187,6 +203,25 @@ public static class SlipService
     }
 
     private static readonly string[] Fallback = ["lettuce", "potato", "carrot"];
+
+    private static readonly string[] Jams = ["jam_strawberry", "jam_blueberry"];
+
+    public const string TeaRoomNote = "The tea room's weekly sunflowers.", ConservatoryNote = "The conservatory café's weekly jam.";
+
+    /// <summary>The Garden terrace (café Lv3): what the café asks for is bigger, rounded up. Others are unchanged.</summary>
+    private static int OrderSize(GameState s, GameContent content, string buyer, int quantity) =>
+        buyer == "cafe_owner" && s.Level(Buildings.Cafe) >= 3 ? (quantity * content.Rules.Perks.CafeTerracePercent + 99) / 100 : quantity;
+
+    /// <summary>A café order for one thing: the tea room's flowers or the conservatory's jam.</summary>
+    private static SlipInstance CafeSlip(GameState s, GameContent content, string item, int quantity, string note, int payPercent)
+    {
+        var lines = new List<SlipLineDef> { new(item, quantity, "cafe_owner") };
+        int id = Math.Max(30, s.Flags.GetValueOrDefault(NextRecurringId, 30));
+        id = Math.Max(id, Waiting(s).Select(w => w.Id).DefaultIfEmpty(0).Max() + 1);
+        s.Flags[NextRecurringId] = id + 1;
+        return new SlipInstance(id, true, lines, note, null, Reward(s, content, lines, payPercent),
+            new Dictionary<string, int> { ["cafe_owner"] = content.Friendship.Delivery });
+    }
 
     /// <summary>The notes a pooled slip carries, in turn: the clues that all the orders come from many hands but one plan.</summary>
     public static readonly IReadOnlyList<string> PooledNotes =
@@ -209,7 +244,7 @@ public static class SlipService
         {
             var pool = content.Residents[buyer].Likes.Where(i => content.Items.TryGetValue(i, out var d) && d.Kind is ItemKind.Produce or ItemKind.Gathered).ToList();
             if (pool.Count == 0) pool = [.. Fallback];
-            lines.Add(new SlipLineDef(pool[rng.NextInt(pool.Count)], (2 + rng.NextInt(7)) * scale, buyer));
+            lines.Add(new SlipLineDef(pool[rng.NextInt(pool.Count)], OrderSize(s, content, buyer, (2 + rng.NextInt(7)) * scale), buyer));
         }
 
         int id = Math.Max(30, s.Flags.GetValueOrDefault(NextRecurringId, 30));
@@ -239,7 +274,7 @@ public static class SlipService
         for (int i = 0; i < picks.Count; i++)
         {
             int qty = i == picks.Count - 1 ? left : Math.Max(1, left / 2);
-            defs.Add(new SlipLineDef(picks[i], qty, buyer));
+            defs.Add(new SlipLineDef(picks[i], OrderSize(s, content, buyer, qty), buyer));
             left -= qty;
         }
 
@@ -282,12 +317,13 @@ public static class SlipService
 
     public const string Distributor = "distributor";
 
+    private const int WeeklyPercent = 140;
+
     /// <summary>Σ(wholesale × quantity) × 1.4, and ×1.2 more with the Co-op depot at level 3 (B19). Whole coins.</summary>
-    public static int Reward(GameState s, GameContent content, IReadOnlyList<SlipLineDef> lines)
+    public static int Reward(GameState s, GameContent content, IReadOnlyList<SlipLineDef> lines, int percent = WeeklyPercent)
     {
         long sum = 0;
         foreach (var l in lines) sum += (long)content.Item(l.Item).Wholesale * l.Quantity;
-        long percent = 140;
         long depot = s.Level(Buildings.Depot) >= 3 ? 120 : 100;
         return PricingService.RoundDivide(sum * percent * depot, 100 * 100);
     }

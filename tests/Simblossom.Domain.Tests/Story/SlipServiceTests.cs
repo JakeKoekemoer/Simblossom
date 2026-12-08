@@ -346,3 +346,105 @@ public class PooledSlipTests
         Assert.All(arrived, a => Assert.Single(a.Addresses));
     }
 }
+
+/// <summary>What the café's upper levels add to the order box (Appendix B17).</summary>
+public class CafeOrderTests
+{
+    private static readonly GameContent Content = TestContent.Real;
+
+    private static GameState NewState(int cafe, int chapter = 2)
+    {
+        var state = new GameState
+        {
+            Seed = 1,
+            Rng = RngStreams.FromSeed(1),
+            Forecast = Forecast.Create(GameDate.Start, Content.Weather, Pcg32.Seeded(1, 1)),
+            Player = new PlayerState { Stamina = new Domain.Player.Stamina(100, 100) },
+            Inventory = new PlayerInventory(200, 500),
+            Wallet = new Wallet(0),
+        };
+        foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
+        state.BuildingLevels[Buildings.Cafe] = cafe;
+        state.Date = GameDate.Start;
+        while (state.Date.Weekday != Weekday.Sunday) state.Date = state.Date.Next();
+        state.Flags[StoryService.ChapterFlag] = chapter;
+        return state;
+    }
+
+    private static IReadOnlyList<SlipInstance> Sunday(GameState s) =>
+        SlipService.Night(s, Content, s.Flags[StoryService.ChapterFlag], s.Rng.Get(RngStreams.Orders));
+
+    [Theory]
+    [InlineData("cafe_owner", 150)]
+    [InlineData("school_cook", 100)]
+    public void TheGardenTerrace_MakesTheCafesOrderHalfAsBigAgain(string buyer, int percent)
+    {
+        var plain = SlipService.Roll(NewState(2), Content, buyer, Pcg32.Seeded(7, 1))!;
+        var terrace = SlipService.Roll(NewState(3), Content, buyer, Pcg32.Seeded(7, 1))!;
+
+        Assert.Equal(plain.Lines.Select(l => (l.Item, (l.Quantity * percent + 99) / 100)), terrace.Lines.Select(l => (l.Item, l.Quantity)));
+        Assert.Equal(SlipService.Reward(NewState(3), Content, terrace.Lines), terrace.RewardCoins);
+    }
+
+    [Fact]
+    public void TheGardenTerrace_AlsoGrowsTheCafesShareOfAPooledSlip()
+    {
+        var plain = SlipService.RollPooled(NewState(2, 3), Content, ["cafe_owner"], Pcg32.Seeded(7, 1))!;
+        var terrace = SlipService.RollPooled(NewState(3, 3), Content, ["cafe_owner"], Pcg32.Seeded(7, 1))!;
+
+        Assert.Equal((plain.Lines[0].Quantity * 150 + 99) / 100, terrace.Lines[0].Quantity);
+    }
+
+    [Theory]
+    [InlineData(3, 0)]
+    [InlineData(4, 1)]
+    public void TheTeaRoom_OrdersFourSunflowersAWeek(int cafe, int slips)
+    {
+        var s = NewState(cafe);
+        var arrived = Sunday(s).Where(x => x.Note == SlipService.TeaRoomNote).ToList();
+
+        Assert.Equal(slips, arrived.Count);
+        Assert.All(arrived, x =>
+        {
+            Assert.Equal([("sunflower", 4, "cafe_owner")], x.Lines.Select(l => (l.Item, l.Quantity, l.Address)));
+            Assert.Equal(PricingService.RoundDivide(Content.Item("sunflower").Wholesale * 4 * 140L, 100), x.RewardCoins);
+        });
+    }
+
+    [Theory]
+    [InlineData(1, 270)]
+    [InlineData(3, 324)] // the co-op depot's bonus still applies
+    public void TheConservatory_OrdersTwoJarsOfJam_AtOneAndAHalfTimesWholesale(int depot, int reward)
+    {
+        var s = NewState(5);
+        s.BuildingLevels[Buildings.Depot] = depot;
+
+        var jam = Assert.Single(Sunday(s), x => x.Note == SlipService.ConservatoryNote);
+
+        var line = Assert.Single(jam.Lines);
+        Assert.Contains(line.Item, new[] { "jam_strawberry", "jam_blueberry" });
+        Assert.Equal(2, line.Quantity);
+        Assert.Equal(reward, jam.RewardCoins);
+    }
+
+    [Fact]
+    public void AnUnfilledSpecialOrder_IsNotSentAgain_UntilItHasGone()
+    {
+        var s = NewState(5);
+
+        Sunday(s);
+        Sunday(s);
+
+        Assert.Single(SlipService.Waiting(s), x => x.Note == SlipService.TeaRoomNote);
+        Assert.Single(SlipService.Waiting(s), x => x.Note == SlipService.ConservatoryNote);
+    }
+
+    [Fact]
+    public void ABoxThatIsFull_TakesNoSpecialOrders()
+    {
+        var s = NewState(5);
+        for (int week = 0; week < 10; week++) Sunday(s);
+
+        Assert.True(SlipService.Waiting(s).Count <= Content.Rules.SlipWaitingCap);
+    }
+}

@@ -39,6 +39,10 @@
     "harvestSupperHearts": 1,
     "storeChatBonusPoints": 20,
     "coopSignHearts": 1,
-    "coopHallMeetingDay": "Wednesday"
+    "coopHallMeetingDay": "Wednesday",
+    "cafeTerracePercent": 150,
+    "teaRoomSunflowers": 4,
+    "conservatoryJars": 2,
+    "conservatoryPayPercent": 150
   }
 }
