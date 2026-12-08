@@ -1,5 +1,7 @@
 using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Content;
+using Simblossom.Domain.State;
+using Simblossom.Domain.Story;
 using Simblossom.Domain.Village;
 
 namespace Simblossom.Domain.Tests.Village;
@@ -179,6 +181,27 @@ public class FriendshipServiceTests
 
         Assert.Equal(weekday, date.Weekday);
         Assert.Equal(place, FriendshipService.LocationOn(Content.Resident(id), date));
+    }
+
+    [Theory]
+    [InlineData(false, Weekday.Saturday, "bus")]
+    [InlineData(true, Weekday.Saturday, "depot")]
+    [InlineData(true, Weekday.Monday, null)]
+    public void TheDriver_MovesToTheDepot_OnceTheyHaveTalkedAboutIt(bool talked, Weekday weekday, string? place)
+    {
+        var state = new GameState
+        {
+            Seed = 1,
+            Rng = Domain.Rng.RngStreams.FromSeed(1),
+            Forecast = Forecast.Create(GameDate.Start, Content.Weather, Domain.Rng.Pcg32.Seeded(1, 1)),
+            Player = new PlayerState { Stamina = new Domain.Player.Stamina(100, 100) },
+            Inventory = new Domain.Inventory.PlayerInventory(200, 500),
+            Wallet = new Domain.Economy.Wallet(0),
+        };
+        if (talked) StoryService.MarkSeen(state, "ch4_depot");
+
+        Assert.Equal(place, FriendshipService.LocationOn(
+            Content.Resident("delivery_driver"), GameDate.Start.AddDays((int)weekday), state, Content));
     }
 
     [Fact]

@@ -19,7 +19,7 @@ The owner asked for a full story that can be revised later (OWN C13). Everything
 | Café owner | Waiting for the café to reopen. Bakes when nervous. | Outside the café (before it reopens); in the café after; market square on Sundays | Lettuce, strawberries (DES) → jam | Spring 15 (DES) |
 | School cook | Feeds 60 children on a tight budget. Keeps lists. | General store on weekday mornings (Mon–Fri); market square on Saturdays | Potatoes, carrots (DES) → bread | Autumn 20 |
 | Care worker | Brings flowers to the residents every Friday. | General store on Fridays; market square on Sundays | Sunflowers (DES) → flower bundle, honey | Winter 9 |
-| Delivery driver | Used to drive for the distributor that left town. | Bus stop on Saturdays (DES); co-op depot from Chapter 4 | Anything on time (DES) → eggs, bread, apples | Summer 23 |
+| Delivery driver | Used to drive for the distributor that left town. | Bus stop on Saturdays (DES); the co-op depot, still Saturdays, once the Chapter 4 depot talk is done | Anything on time (DES) → eggs, bread, apples | Summer 23 |
 | Neighbouring grower | Has land across the river and nobody to sell to. (Chapter 3) | Market square on Saturdays and Sundays; the mill from Chapter 3 | Compost, honey, pumpkins | Autumn 4 |
 | Market regular | A weekend market visitor with opinions. | Market day results (DES), market square on market days | Blueberries, strawberries | Spring 26 |
 | Chef | Trained in the city, came home to cook what grows here. | Outside the Old Inn on Sundays once you have the notebook; in the inn every day from Lv2 | Tomatoes, wild mushrooms, honey, anything Exceptional | Winter 18 |

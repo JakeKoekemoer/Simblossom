@@ -115,8 +115,9 @@
       "birthdaySeason": "Summer",
       "birthdayDay": 23,
       "fromChapter": 2,
-      "where": "Bus stop on Saturdays",
+      "where": "Bus stop on Saturdays; the co-op depot once you've talked about it",
       "schedule": { "Saturday": "bus" },
+      "move": { "afterScene": "ch4_depot", "place": "depot" },
       "lines": {
         "ch1": [
           "Seven years I drove their vans. Then one Tuesday, no more depot.",

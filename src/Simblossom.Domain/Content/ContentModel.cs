@@ -210,6 +210,9 @@ public sealed record ThankYou(int Hearts, string Item, int Quantity, string Line
 /// <summary>Where a resident is every day once a building has reached a level.</summary>
 public sealed record ResidentHome(string Building, int Level, string Place);
 
+/// <summary>Once a scene has been seen, a resident's scheduled days are spent somewhere new.</summary>
+public sealed record ResidentMove(string AfterScene, string Place);
+
 /// <summary>One resident (content/residents.json, Appendix C1). Residents are named by role.</summary>
 public sealed record ResidentDef(
     string Id,
@@ -227,7 +230,8 @@ public sealed record ResidentDef(
     IReadOnlyList<ThankYou> ThankYous,
     string? RequiresFlag = null,
     ResidentHome? Home = null,
-    bool LikesExceptional = false);
+    bool LikesExceptional = false,
+    ResidentMove? Move = null);
 
 /// <summary>One level of a building: what it is called, what it does, what the upgrade to it costs (Appendix B17).</summary>
 public sealed record BuildingLevelDef(

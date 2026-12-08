@@ -1,0 +1,22 @@
+[
+    {
+        "check":  "before the talk: the driver is at the bus stop",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "after the talk: the driver is at the depot",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "after the talk: the way out is still on the card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "after the talk: the bus stop is empty of them",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

@@ -54,11 +54,16 @@ public static class FriendshipService
     public static bool IsAround(ResidentDef resident, Simblossom.Domain.State.GameState state, int chapter) =>
         chapter >= resident.FromChapter && (resident.RequiresFlag is null || state.Flags.GetValueOrDefault(resident.RequiresFlag) != 0);
 
-    /// <summary>The co-op hall on meeting day, else their home once it is open, otherwise the day's place from the schedule.</summary>
+    /// <summary>
+    /// The co-op hall on meeting day, else their home once it is open, otherwise the day's place from the schedule
+    /// (or the new place they have moved to, on the same days).
+    /// </summary>
     public static string? LocationOn(ResidentDef resident, GameDate date, Simblossom.Domain.State.GameState state, GameContent content) =>
         CoopService.IsMeeting(state, date, content) ? Simblossom.Domain.State.Buildings.Depot
         : resident.Home is { } home && state.Level(home.Building) >= home.Level ? home.Place
-        : LocationOn(resident, date);
+        : LocationOn(resident, date) is not { } place ? null
+        : resident.Move is { } move && Simblossom.Domain.Story.StoryService.Seen(state, move.AfterScene) ? move.Place
+        : place;
 
     /// <summary>Where a resident is on a given day, or null when they are not out and about.</summary>
     public static string? LocationOn(ResidentDef resident, GameDate date) =>
