@@ -245,6 +245,7 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 15 Character creator | `P15-creator.ps1` | 33/33 |
 | 16 Voices | `P16-voices.ps1` | 24/24 |
 | 27 Sampled instruments and the new soundtrack | `P27-music.ps1` | 15/15 |
+| 28 Performance report | `P28-perf.ps1` | 13/13 |
 
 ### Not verified overnight (please check by hand)
 - Music (27): listen on a real phone, with speaker and headphones. Previews on the PC: `scripts/audio/render-previews.ps1`.

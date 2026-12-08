@@ -8,6 +8,23 @@ Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower t
 - **While playing:** `scripts/perf/Start-Profiling.ps1`, play on the emulator or a plugged-in phone, then `scripts/perf/Get-PerfReport.ps1`. The report lists what cost the most altogether, the slowest single moments and memory. Debug builds only; nothing is recorded in Release.
 - **One piece of code on the PC:** `scripts/perf/Run-Benchmarks.ps1` (BenchmarkDotNet). Add `-Filter *Audio*` or `-Quick`. Reports go to `artifacts/benchmarks/results`. PC speeds, so compare rather than trust the absolute numbers.
 
+## P28.E - first report, before the border change (8 Dec 2026)
+`Measure-Session.ps1`, 2.9 minutes, emulator, Debug without the interpreter. Emulator numbers: compare, do not trust them as a phone's.
+
+| What | Measured |
+|---|---|
+| Farm frame (our drawing code) | 14.6 ms average, 34 ms 95th, 287 of 1421 over 16.6 ms |
+| of which "sprites and trees" | 11.4 ms average (78% of the drawing) |
+| of which map tiles | 1.7 ms average |
+| Game tick while walking | 4.1 ms average, 20 ms 95th |
+| Late frames (over 33 ms) | 1552, 52 ms average |
+| Pictures drawn for the cache | 1883, 3 ms average: more than expected, not yet explained |
+| Saving | first 455 ms, later about 35 ms |
+| Opening a screen | first time up to 0.85 s, mostly under 50 ms after |
+| Start-up | 18 s in this build; a release build has not been timed |
+| Memory | rose from 280 to 530 MB (budget 300 MB) |
+| Sound | 0.8 ms of 11.6 ms; the speaker never ran dry |
+
 ## P2.7 — farm map from cached tiles (11 Nov 2026)
 `Send-Debug.ps1 "mapperf"`: the base map drawn full-screen (914 × 411 dp) from 512 px tiles at each zoom step, 60 frames per step while panning across the map. "Draw" is the time our `Draw` method takes to issue the frame.
 

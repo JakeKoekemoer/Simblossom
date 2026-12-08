@@ -359,8 +359,17 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 28.1 | BenchmarkDotNet benchmarks on the PC. | done | ea30ef3 | 2670/2671 |  |
-| 28.2 | Debug builds record timings and write a report. | done | (pending) | 2671/2672 | Report checks 13/13 on the emulator |
-| 28.E | Emulator check, first results. | pending |  |  |  |
+| 28.2 | Debug builds record timings and write a report. | done | be59061 | 2671/2672 | Report checks 13/13 on the emulator |
+| 28.E | Emulator check, first results. | done | (pending) | 2671/2672 | Before numbers recorded; release start-up not timed |
+
+## Phase 29 - Border baked into the ground, never lose a catch (owner, 8 Dec)
+
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 29.1 | A waiting catch is kept by default. | pending |  |  |  |
+| 29.2 | Deeper southern border; the farmer stops above the trees. | pending |  |  |  |
+| 29.3 | Ground and border trees baked into tiles. | pending |  |  |  |
+| 29.E | Emulator check and timings. | pending |  |  |  |
 
 ## Unfinished
 _None._
