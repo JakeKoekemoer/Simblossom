@@ -53,6 +53,7 @@ public sealed class AudioEngine
     private readonly float _rate;
     private readonly Synth _synth;
     private readonly MusicSequencer _sequencer;
+    private readonly SynthMusicVoices _synthMusic;
     private readonly AmbienceGenerator _ambience;
     private readonly ClipPlayer _voice = new();
     private readonly float[] _voiceBuf = new float[MaxChunk];
@@ -117,7 +118,8 @@ public sealed class AudioEngine
     {
         _rate = Math.Clamp(sampleRate, 8000, 96000);
         _synth = new Synth(_rate);
-        _sequencer = new MusicSequencer(_synth, _rate);
+        _synthMusic = new SynthMusicVoices(_synth);
+        _sequencer = new MusicSequencer(_synthMusic, _rate);
         _ambience = new AmbienceGenerator(_synth, _rate);
         for (int b = 0; b < 3; b++)
         {
@@ -365,7 +367,8 @@ public sealed class AudioEngine
             var req = _waiting!;
             _hasWaiting = false;
             _waiting = null;
-            _synth.KillBus(Bus.Music, 0.02f);
+            _sequencer.Voices.AllOff();
+            if (req.Score is not null) _sequencer.Voices.Configure(req.Score);
             _sequencer.SetScore(req.Score, req.StartBar);
             _sequencer.SetStateNow(req.State);
             _sequencer.SetLayersNow(req.Layers, snap: true);
@@ -388,6 +391,7 @@ public sealed class AudioEngine
         }
 
         _synth.Render(n, _busL, _busR, _send);
+        _sequencer.Voices.Render(n, _busL[(int)Bus.Music], _busR[(int)Bus.Music]);
         Array.Clear(_voiceBuf, 0, n);
         _voice.Render(n, _voiceBuf, _rate);
         _ambience.RenderBed(n, _busL[(int)Bus.Ambience], _busR[(int)Bus.Ambience]);

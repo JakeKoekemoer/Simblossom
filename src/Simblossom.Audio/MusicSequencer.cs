@@ -7,11 +7,11 @@ namespace Simblossom.Audio;
 /// </summary>
 internal sealed class MusicSequencer
 {
-    private readonly Synth _synth;
     private readonly float _rate;
 
     private MusicScore? _score;
     private int _next;
+    private int _nextControl;
     private double _pos;                 // ticks into the loop
     private double _ticksPerSample;
     private double _samplesPerTick;
@@ -26,13 +26,16 @@ internal sealed class MusicSequencer
     private bool _hasPendingState;
     private Quantize _pendingStateQ;
 
-    public MusicSequencer(Synth synth, float sampleRate)
+    public MusicSequencer(IMusicVoices voices, float sampleRate)
     {
-        _synth = synth;
+        Voices = voices;
         _rate = sampleRate;
         for (int i = 0; i < _layerTarget.Length; i++) _layerTarget[i] = 1f;
         Array.Copy(_layerTarget, _layerGain, _layerGain.Length);
     }
+
+    /// <summary>What plays the notes. May be swapped while a piece plays; the clock carries on.</summary>
+    public IMusicVoices Voices { get; set; }
 
     public bool HasScore => _score is not null;
     public MusicScore? Score => _score;
@@ -61,6 +64,8 @@ internal sealed class MusicSequencer
         int bar = Math.Clamp(startBar, 0, Math.Max(0, score.Bars - 1));
         _pos = bar * (double)score.TicksPerBar;
         _next = FirstEventAtOrAfter(score.Events, (int)Math.Ceiling(_pos));
+        _nextControl = 0;
+        while (_nextControl < score.Controls.Length && score.Controls[_nextControl].Start < _pos) _nextControl++;
     }
 
     private static int FirstEventAtOrAfter(NoteEvent[] events, int tick)
@@ -125,6 +130,7 @@ internal sealed class MusicSequencer
             Fire(score, loop);
             _pos = end - loop;
             _next = 0;
+            _nextControl = 0;
             Fire(score, _pos);
         }
         else
@@ -137,26 +143,26 @@ internal sealed class MusicSequencer
     private void Fire(MusicScore score, double untilTick)
     {
         var events = score.Events;
+        var controls = score.Controls;
         while (_next < events.Length && events[_next].Start < untilTick)
         {
             ref readonly var ev = ref events[_next];
             _next++;
+            FireControls(controls, ev.Start + 1);
 
             if ((ev.States & _state) == 0) continue;
             float gain = _layerGain[(int)ev.Layer];
             if (gain < 0.01f) continue;
 
-            var patch = score.Patches[ev.Patch];
-            var np = new NoteParams
-            {
-                Hz = Dsp.MidiToHz(ev.Midi),
-                Velocity = ev.Velocity * (1f / 127f) * gain,
-                Pan = ev.Pan * 0.01f,
-                Gain = 1f,
-                HoldSamples = Math.Max(1, (int)(ev.Duration * _samplesPerTick)),
-            };
-            _synth.NoteOn(patch, Bus.Music, in np);
+            Voices.NoteOn(score, in ev, gain, Math.Max(1, (int)Math.Round(ev.Duration * _samplesPerTick)));
         }
+        FireControls(controls, untilTick);
+    }
+
+    private void FireControls(ControlEvent[] controls, double untilTick)
+    {
+        while (_nextControl < controls.Length && controls[_nextControl].Start < untilTick)
+            Voices.Control(in controls[_nextControl++]);
     }
 
     private void ApplyBoundaries(MusicScore score, double start, double end)

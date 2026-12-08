@@ -66,6 +66,9 @@ public readonly record struct NoteEvent(
     sbyte Pan,
     StateMask States);
 
+/// <summary>A MIDI controller change in a piece (sustain pedal, swells), heard only by sampled instruments.</summary>
+public readonly record struct ControlEvent(int Start, byte Channel, byte Controller, byte Value);
+
 /// <summary>
 /// A composed piece, ready to play: every note of every state, plus the instruments they use. Scores are built once by the
 /// <see cref="MusicComposer"/> and never changed afterwards, so the audio thread can read one while the game builds the next.
@@ -87,6 +90,9 @@ public sealed class MusicScore
 
     public required NoteEvent[] Events { get; init; }
     public required InstrumentPatch[] Patches { get; init; }
+
+    /// <summary>Controller changes, in time order.</summary>
+    public ControlEvent[] Controls { get; init; } = [];
 
     /// <summary>The key: the root note and the notes of the scale. The effects use them so they sound in key.</summary>
     public int RootMidi { get; init; } = 60;

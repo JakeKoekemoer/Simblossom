@@ -13,3 +13,9 @@ Format: what · why · fallback · how to fix.
 - **Why:** more sprites are on the farm since Phase 12 (starting clutter, decorations, the rod in hand) and more screens keep bitmaps; the tinted fish are not drawn on the farm. A Debug build on an emulator is not a phone.
 - **Fallback:** lower the bitmap cache budget in `MauiProgram.cs` from 64 MB to 48 MB.
 - **How to fix:** measure a Release build on a real phone; if it is over budget, lower the budget and check the gallery and almanac still look right.
+
+## Check-Dependencies fails on Android's SQLite support (8 Dec 2026, 27.1)
+- **What:** `scripts/Check-Dependencies.ps1` reports the banned family 'SQLite': `Xamarin.AndroidX.Sqlite` and `.Framework`.
+- **Why:** Google's Play asset delivery library depends on AndroidX WorkManager, which keeps its job list with Room on Android's built-in SQLite. The game itself uses no database.
+- **Fallback:** none needed to build or run. The check was left as it is for the owner to decide.
+- **How to fix:** either let the check allow `Xamarin.AndroidX.Sqlite*` (it comes with Google's library), or drop Play asset delivery and ship the art and SoundFont inside the app.

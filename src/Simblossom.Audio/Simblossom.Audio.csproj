@@ -8,4 +8,8 @@
     <PackageReference Include="MeltySynth" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="Simblossom.Audio.Tests" />
+  </ItemGroup>
+
 </Project>
