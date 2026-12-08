@@ -9,6 +9,8 @@ Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower t
 - **One piece of code on the PC:** `scripts/perf/Run-Benchmarks.ps1` (BenchmarkDotNet). Add `-Filter *Audio*` or `-Quick`. Reports go to `artifacts/benchmarks/results`. PC speeds, so compare rather than trust the absolute numbers.
 
 ## P29.6 - memory and processor use of a Release build, end to end (8 Dec 2026)
+The full write-up, with tags for what is measured and what is inferred, is `docs/performance/FINDINGS.md`.
+
 `scripts/perf/New-MeasureFarm.ps1` (Debug build makes the farm), install the Release APK over it, then `scripts/perf/Measure-Resources.ps1`. Taps only, so it works on Release. No crashes. Emulator, not a phone; battery was not measured, processor time stands in for it.
 
 **Start-up** (3 launches): first screen 6.5 to 8.2 s, title picture 8.9 to 11.6 s. One launch from the log: 2.6 s starting .NET and MAUI, 2.6 s more until the content is loaded, 1.7 s to the first screen.
@@ -26,17 +28,17 @@ Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower t
 | Menus and panels | 10 to 19 | sound 7 | 3 to 5 |
 | In the background | 0.4 | | 1 |
 
-**Memory:** 241 MB at the title, 291 on the farm, 375 after zooming, 410 after a night, 421 after three rounds of the screens (about 3 MB more each round), 413 in the background. Budget 300.
+**Memory:** 241 MB at the title, 291 on the farm, 375 after zooming, 410 after a night, 421 after thirty rounds of the screens (3 MB more over rounds 6 to 15 and again over 16 to 30), 413 in the background. Budget 300.
 
 | At the end of the session | MB |
 |---|---|
 | Pictures (Android's bitmap count) | 143 |
-| .NET memory, the instruments included | 120 |
+| Unclassified memory (the .NET heap is part of it) | 120 |
 | Other native memory | 63 |
 | Android's shared share, code, Java | 87 |
 
 - Of the pictures, the game's own cache is at most 64 MB (full by then). The rest is held outside it. Screens are never let go once opened, and three of them use a 2880 x 1800 painting (up to 20 MB each); how much of the rest those are was not traced.
-- .NET memory in a Debug build: 79 MB after start-up, 54 MB after a forced clean-up (`memory clean`), so about 25 MB is left over from loading the SoundFont.
+- .NET memory in a Debug build: 79 MB after start-up, 54 MB after a forced clean-up (`memory clean`), part of which is left over from loading the SoundFont.
 - **Sound off costs more than sound on.** The volume fader (`AudioEngine.Smooth`) nears zero in ever smaller steps and never arrives, so the muted mix is made of denormal numbers: 77% of samples on the PC, 0.49 ms a block against 0.19. Fixed in 29.7: muted on the Release build is now 5.5 to 6.5% (sound) and 2% (Android's audio service), as with sound on. A phone's processor may have suffered less than the emulator's.
 - Found and fixed while measuring (29.5): the ground could stay half painted on a farm nobody touched.
 

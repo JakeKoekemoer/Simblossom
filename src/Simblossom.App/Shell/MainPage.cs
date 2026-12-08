@@ -207,7 +207,10 @@ public sealed class MainPage : ContentPage
                 break;
             case "memory":
                 // "memory clean" first runs both garbage collectors, to tell what is in use from what is only waiting to be freed.
-                if (words.Length > 1 && words[1] == "clean")
+                // "memory empty" empties the picture cache first, "memory screens" forgets the kept screens first.
+                if (words.Length > 1 && words[1] == "empty") _cache.Clear();
+                if (words.Length > 1 && words[1] == "screens") _host.RebuildScreens();
+                if (words.Length > 1)
                 {
                     GC.Collect();
                     GC.WaitForPendingFinalizers();

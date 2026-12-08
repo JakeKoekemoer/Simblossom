@@ -1,0 +1,66 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 24155860 Realtime: 24155860
+
+** MEMINFO in pid 9492 [com.devcrafthouse.simblossom] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   141091   141012       48     1496   141796   166852   156690     4228
+  Dalvik Heap    13213     7540     5564       37    13744    14127     7064     7063
+ Dalvik Other     2622     2532       52       61     3128                           
+        Stack      556      552        4      156      564                           
+       Ashmem      137       52        0        0      304                           
+    Other dev       35       20        4        0      216                           
+     .so mmap    29186     2396    23152      591    47548                           
+    .jar mmap     7019        0     4496        0    20664                           
+    .apk mmap      372        0      312        0      612                           
+    .ttf mmap      652        0      468        0      836                           
+    .dex mmap      116        0        8        0      660                           
+    .oat mmap     1680        0      860        0     8588                           
+    .art mmap     5918      764     4076      225    19588                           
+   Other mmap      361        4        8        0     1208                           
+      Unknown   109918   109816        8      796   110240                           
+        TOTAL   316238   264688    39060     3362   369696   180979   163754    11291
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    12380                          33332
+         Native Heap:   141012                         141796
+                Code:    31692                          78972
+               Stack:      552                            564
+            Graphics:        0                              0
+       Private Other:   118112
+              System:    12490
+             Unknown:                                  115032
+ 
+           TOTAL PSS:   316238            TOTAL RSS:   369696       TOTAL SWAP PSS:     3362
+ 
+ Objects
+               Views:      332         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       20        AssetManagers:        0
+       Local Binders:       22        Proxy Binders:       56
+       Parcel memory:        7         Parcel count:       28
+    Death Recipients:        0             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+   Bitmap (malloced):      119                          72604
+    Other (malloced):     1904                            180
+ Other (nonmalloced):       79                             58
+ 
+ SQL
+         MEMORY_USED:      294
+  PAGECACHE_OVERFLOW:       79          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4      104            123    10    63    11  /data/user/0/com.devcrafthouse.simblossom/no_backup/androidx.work.workdb
+         4        8                    0     0     0    (attached) temp
+         4      104             56     7    30     6  /data/user/0/com.devcrafthouse.simblossom/no_backup/androidx.work.workdb (1)
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+             17            97           114  /data/user/0/com.devcrafthouse.simblossom/no_backup/androidx.work.workdb
