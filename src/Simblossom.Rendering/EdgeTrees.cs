@@ -3,8 +3,8 @@ using Simblossom.Contracts;
 
 namespace Simblossom.Rendering;
 
-/// <summary>One tree or bush past the farm's edge. <see cref="InFront"/> ones are drawn over the farm (the bottom edge).</summary>
-public readonly record struct EdgeTree(string Asset, float X, float Y, float Scale, bool InFront);
+/// <summary>One tree or bush past the farm's edge.</summary>
+public readonly record struct EdgeTree(string Asset, float X, float Y, float Scale);
 
 /// <summary>
 /// Where the trees round the farm stand, so the view never ends in a straight cut: a row on the edge itself and a
@@ -46,7 +46,7 @@ public static class EdgeTrees
         for (int i = 0; i * HedgeStep <= width + HedgeStep; i++)
         {
             float x = i * HedgeStep + Jitter(i, 4, 1) * 5, y = 10 + Jitter(i, 4, 2) * 9;
-            if (view.Contains(x, y)) trees.Add(new EdgeTree(Bush, x, y, 0.85f + Jitter(i, 4, 5) * 0.25f, false));
+            if (view.Contains(x, y)) trees.Add(new EdgeTree(Bush, x, y, 0.85f + Jitter(i, 4, 5) * 0.25f));
         }
 
         // The scatter beyond it, only over the part of the grid the view can see.
@@ -76,11 +76,11 @@ public static class EdgeTrees
     {
         if (!view.Contains(x, y)) return;
         float scale = 0.9f + (Jitter(a, b, 5) + 1) * 0.1f;
-        bool inFront = y > height - edge.SouthStop;
+        bool south = y > height - edge.SouthStop;
         string asset = (Hash(a, b, 6) % 5) switch { 0 or 1 => Oak, 2 or 3 => Pine, _ => Bush };
-        // In front of the farm, a tall tree must stand so far down that its top stays below where the farmer stops.
-        if (inFront && y - TreeHeight * scale < height - edge.SouthStop) asset = Bush;
-        trees.Add(new EdgeTree(asset, x, y, scale, inFront));
+        // In the south, a tall tree must stand so far down that its top stays below where the farmer stops.
+        if (south && y - TreeHeight * scale < height - edge.SouthStop) asset = Bush;
+        trees.Add(new EdgeTree(asset, x, y, scale));
     }
 
     /// <summary>A steady value in [-1, 1] for a place.</summary>

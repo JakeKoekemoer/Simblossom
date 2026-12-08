@@ -8,6 +8,9 @@ public interface IBitmapFactory
 {
     /// <summary>Renders the <paramref name="source"/> region of the list (document coordinates) stretched over the pixel size.</summary>
     IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight);
+
+    /// <summary>The same for a scene: the <paramref name="source"/> region of the world, with every layer that reaches into it.</summary>
+    IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight);
 }
 
 /// <summary>Cache key: the asset, the scale bucket (pixel scale in thousandths) and, for map tiles, the tile index.</summary>
@@ -85,17 +88,24 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
 
     public IImage GetOrRender(BitmapKey key, DrawList list, RectF source, int pixelWidth, int pixelHeight)
     {
-        if (_map.TryGetValue(key, out var node))
-        {
-            Touch(node);
-            Hits++;
-            return node.Value.Image;
-        }
-
-        Misses++;
+        if (TryGet(key) is { } cached) return cached;
         pixelWidth = Math.Max(1, pixelWidth);
         pixelHeight = Math.Max(1, pixelHeight);
-        var image = factory.Render(list, source, pixelWidth, pixelHeight);
+        return Add(key, factory.Render(list, source, pixelWidth, pixelHeight), pixelWidth, pixelHeight);
+    }
+
+    /// <summary>A tile of a scene.</summary>
+    public IImage GetOrRender(BitmapKey key, GroundScene scene, RectF source, int pixelWidth, int pixelHeight)
+    {
+        if (TryGet(key) is { } cached) return cached;
+        pixelWidth = Math.Max(1, pixelWidth);
+        pixelHeight = Math.Max(1, pixelHeight);
+        return Add(key, factory.Render(scene, source, pixelWidth, pixelHeight), pixelWidth, pixelHeight);
+    }
+
+    private IImage Add(BitmapKey key, IImage image, int pixelWidth, int pixelHeight)
+    {
+        Misses++;
         var entry = new Entry(key, image, (long)pixelWidth * pixelHeight * 4);
         _map[key] = _order.AddFirst(entry);
         Bytes += entry.Bytes;

@@ -26,6 +26,8 @@ public class BitmapCacheTests
         public List<(RectF Source, int W, int H)> Renders { get; } = [];
         public List<FakeImage> Images { get; } = [];
 
+        public IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight) => Render((DrawList)null!, source, pixelWidth, pixelHeight);
+
         public IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight)
         {
             Renders.Add((source, pixelWidth, pixelHeight));
@@ -252,6 +254,7 @@ public class BitmapCacheTrimTests
     private sealed class Factory : IBitmapFactory
     {
         public IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight) => new Image(pixelWidth, pixelHeight);
+        public IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight) => new Image(pixelWidth, pixelHeight);
     }
 
     private static readonly DrawList List = DrawListCompiler.Compile(

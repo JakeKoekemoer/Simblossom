@@ -367,8 +367,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 29.1 | A waiting catch is kept by default. | done | eaf8717 | 2680/2681 | Emulator check in 29.E |
-| 29.2 | Deeper southern border; the farmer stops above the trees. | done | (pending) | 2685/2686 | Look checked in 29.E |
-| 29.3 | Ground and border trees baked into tiles. | pending |  |  |  |
+| 29.2 | Deeper southern border; the farmer stops above the trees. | done | 8d4763a | 2685/2686 | Look checked in 29.E |
+| 29.3 | Ground and border trees baked into tiles. | done | (pending) | 2691/2692 | Look and timings checked in 29.E |
 | 29.E | Emulator check and timings. | pending |  |  |  |
 
 ## Unfinished

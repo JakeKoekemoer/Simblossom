@@ -40,13 +40,10 @@ public class EdgeTreesTests
     public void TheMiddleOfTheFarm_HasNoTrees() => Assert.Empty(In(900, 250, 400, 200));
 
     [Fact]
-    public void OnlyTheBottomTreesAreInFrontOfTheFarm() => Assert.All(Everything(), t => Assert.Equal(t.Y > Height - Edge.Inset, t.InFront));
-
-    [Fact]
-    public void TallTreesAlongTheBottom_NeverHideAFarmerStandingAtTheEdge()
+    public void TallTreesAlongTheBottom_NeverReachAboveWhereTheFarmerStops()
     {
-        // A tree reaches about 155 units up from its foot; the farmer's feet stop at Height - Inset.
-        Assert.All(Everything().Where(t => t.InFront && t.Asset != EdgeTrees.Bush), t => Assert.True(t.Y - 155 * t.Scale >= Height - Edge.Inset - 20, $"{t}"));
+        // A tree reaches about 155 units up from its foot; the farmer's feet stop at Height - SouthStop.
+        Assert.All(Everything().Where(t => t.Y > Height - Edge.SouthStop && t.Asset != EdgeTrees.Bush), t => Assert.True(t.Y - 155 * t.Scale >= Height - Edge.SouthStop, $"{t}"));
     }
 
     [Fact]

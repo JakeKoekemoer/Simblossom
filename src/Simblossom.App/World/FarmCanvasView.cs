@@ -28,7 +28,6 @@ public sealed class FarmCanvasView : GraphicsView
 
     private readonly FarmDrawable _drawable;
     private readonly MapTileRenderer _tiles;
-    private readonly MapTileRenderer? _eastTiles;
     private readonly IDispatcherTimer _timer;
     private readonly Stopwatch _clock = new();
     private GameSession? _session;
@@ -53,10 +52,13 @@ public sealed class FarmCanvasView : GraphicsView
     {
         float density = (float)DeviceDisplay.MainDisplayInfo.Density;
         Sprites = new SpriteStore(catalog, cache, density);
-        _tiles = new MapTileRenderer(catalog, cache, "scenes/farm_world_map_nobuildings");
+        // The maps and the trees round them are one picture, cut into tiles.
+        var map = catalog.GetDrawList("scenes/farm_world_map_nobuildings");
+        var east = layout.River is { } river ? catalog.GetDrawList(river.Map.Asset) : null;
+        _tiles = new MapTileRenderer(cache, "farm.ground",
+            GroundScene.Farm(layout.Width, layout.Height, layout.Edge, map, east, key => catalog.GetDrawList(key), Color.FromArgb("#A5BF7A")));
         Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll, FarmSouthOverscroll);
-        _eastTiles = layout.River is { } river ? new MapTileRenderer(catalog, cache, river.Map.Asset) : null;
-        _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, _eastTiles);
+        _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, new PointF(map.ViewBox.X, map.ViewBox.Y));
         Drawable = _drawable;
         BackgroundColor = Color.FromArgb("#A5BF7A");
 
@@ -238,7 +240,6 @@ public sealed class FarmCanvasView : GraphicsView
         if (!busy && bucket != _lastTilesBucket)
         {
             _tiles.ReleaseOtherScales(bucket);
-            _eastTiles?.ReleaseOtherScales(bucket);
             _lastTilesBucket = bucket;
         }
 

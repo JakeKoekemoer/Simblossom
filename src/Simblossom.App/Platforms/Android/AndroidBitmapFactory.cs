@@ -1,5 +1,6 @@
 using System.Numerics;
 using Microsoft.Maui.Graphics.Platform;
+using Simblossom.Rendering;
 using Simblossom.Rendering.Cache;
 using Simblossom.Rendering.Svg;
 
@@ -11,6 +12,18 @@ namespace Simblossom.App;
 /// </summary>
 public sealed class AndroidBitmapFactory : IBitmapFactory
 {
+    public Microsoft.Maui.Graphics.IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight)
+    {
+        long drawing = Debugging.Perf.Start();
+        using var context = new PlatformBitmapExportContext(pixelWidth, pixelHeight, 1f, 72, false, true);
+        var canvas = context.Canvas;
+        canvas.Antialias = true;
+        GroundScene.Paint(canvas, scene.Layers, scene.Background, source, pixelWidth, pixelHeight);
+        var image = context.Image;
+        Debugging.Perf.Add("art: draw a ground tile", drawing);
+        return image;
+    }
+
     public Microsoft.Maui.Graphics.IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight)
     {
         long drawing = Debugging.Perf.Start();

@@ -1,3 +1,4 @@
+using Simblossom.Rendering;
 using Simblossom.Rendering.Assets;
 using Simblossom.Rendering.Cache;
 using Simblossom.Rendering.Svg;
@@ -11,7 +12,8 @@ namespace Simblossom.App.World;
 public sealed class MapTileRenderer
 {
     private readonly BitmapCache _cache;
-    private readonly DrawList _map;
+    private readonly DrawList? _map;
+    private readonly GroundScene? _scene;
     private readonly string _key;
     private readonly RectF _mapRect;
     private readonly Dictionary<int, MapTileGrid> _grids = new();
@@ -23,6 +25,15 @@ public sealed class MapTileRenderer
         _map = catalog.GetDrawList(mapKey);
         var vb = _map.ViewBox;
         _mapRect = new RectF(vb.X, vb.Y, vb.Width, vb.Height);
+    }
+
+    /// <summary>Tiles of a whole scene, kept under <paramref name="key"/>. Its coordinates are the world's.</summary>
+    public MapTileRenderer(BitmapCache cache, string key, GroundScene scene)
+    {
+        _cache = cache;
+        _key = key;
+        _scene = scene;
+        _mapRect = scene.Area;
     }
 
     /// <summary>The map's rectangle in its own SVG coordinates.</summary>
@@ -78,7 +89,7 @@ public sealed class MapTileRenderer
                         continue;
                     }
                     var (pw, ph) = grid.PixelSize(col, row);
-                    image = _cache.GetOrRender(key, _map, source, pw, ph);
+                    image = _scene is null ? _cache.GetOrRender(key, _map!, source, pw, ph) : _cache.GetOrRender(key, _scene, source, pw, ph);
                     LastRendered++;
                 }
 

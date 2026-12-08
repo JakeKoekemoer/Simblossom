@@ -43,7 +43,6 @@ public sealed class FarmDrawable : IDrawable
     public const float ClutterScale = 0.62f;
     private const float CullMargin = 64f;
     private const int MaxSprites = 256;
-    private List<EdgeTree>? _edgeTrees;
 
     private static readonly Color Meadow = Color.FromArgb("#A5BF7A");
     private static readonly Color Ink = Color.FromArgb("#5A4334");
@@ -76,19 +75,19 @@ public sealed class FarmDrawable : IDrawable
 
     private readonly SpriteStore _sprites;
     private readonly MapTileRenderer _tiles;
-    private readonly MapTileRenderer? _eastTiles;
+    private readonly PointF _mapOrigin;
     private readonly Sprite[] _batch = new Sprite[MaxSprites];
     private int _count;
 
-    public FarmDrawable(SpriteStore sprites, MapTileRenderer tiles, Camera camera, FarmLayout layout, MapTileRenderer? eastTiles = null)
+    /// <param name="mapOrigin">Where the world's (0, 0) sits in the map art, for the overlays cut from it.</param>
+    public FarmDrawable(SpriteStore sprites, MapTileRenderer tiles, Camera camera, FarmLayout layout, PointF mapOrigin)
     {
         _sprites = sprites;
         _tiles = tiles;
         Camera = camera;
         Layout = layout;
         _tiles.RenderBudgetPerFrame = 3;
-        _eastTiles = eastTiles;
-        if (_eastTiles is not null) _eastTiles.RenderBudgetPerFrame = 3;
+        _mapOrigin = mapOrigin;
     }
 
     public Camera Camera { get; }
@@ -168,17 +167,13 @@ public sealed class FarmDrawable : IDrawable
         var cull = new RectF(visible.X - CullMargin, visible.Y - CullMargin, visible.Width + CullMargin * 2, visible.Height + CullMargin * 2);
 
         long lap = Debugging.Perf.Start();
-        // 1. Base map from cached tiles. The map SVG's origin is (-760, -200) in world terms.
-        var map = _tiles.MapRect;
-        var mapView = new RectF(visible.X + map.X, visible.Y + map.Y, visible.Width, visible.Height);
-        _tiles.Draw(canvas, mapView, camera.Zoom, camera.ZoomIndex, _sprites.Density);
-        // The east section and the footbridge share the base map's coordinates.
-        _eastTiles?.Draw(canvas, mapView, camera.Zoom, camera.ZoomIndex, _sprites.Density);
+        // 1. The ground from cached tiles: both maps and the trees round the edge.
+        _tiles.Draw(canvas, visible, camera.Zoom, camera.ZoomIndex, _sprites.Density);
         if (Layout.River is { } river && Intersects(cull, river.BridgeBox))
         {
             bool mended = session.State.Level(FarmLayout.Footbridge) >= 2;
             var around = new Box(river.BridgeBox.X - 22, river.BridgeBox.Y - 22, river.BridgeBox.W + 44, river.BridgeBox.H + 34);
-            _sprites.DrawRegion(canvas, camera, mended ? river.MendedAsset : river.BrokenAsset, around, map.X, map.Y);
+            _sprites.DrawRegion(canvas, camera, mended ? river.MendedAsset : river.BrokenAsset, around, _mapOrigin.X, _mapOrigin.Y);
         }
 
         Debugging.Perf.Lap("farm draw: map tiles", ref lap);
@@ -303,12 +298,6 @@ public sealed class FarmDrawable : IDrawable
 
         Debugging.Perf.Lap("farm draw: soil and gathering the scene", ref lap);
 
-        // The trees round the farm: those at the back and sides go behind everything, those at the bottom over it.
-        _edgeTrees = Layout.Edge is { } edge
-            ? EdgeTrees.Around(Layout.Width, Layout.Height, edge, new RectF(visible.X - 90, visible.Y - 60, visible.Width + 180, visible.Height + 240))
-            : null;
-        DrawEdgeTrees(canvas, camera, inFront: false);
-
         SortBatch();
         if (RecordOrder)
         {
@@ -325,8 +314,7 @@ public sealed class FarmDrawable : IDrawable
             else if (s.Kind == SpriteKind.Art) _sprites.DrawArt(canvas, camera, s.Art!);
             else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale, s.Mirror, s.Alpha);
         }
-        DrawEdgeTrees(canvas, camera, inFront: true);
-        Debugging.Perf.Lap("farm draw: sprites and trees", ref lap);
+        Debugging.Perf.Lap("farm draw: sprites", ref lap);
 
         // 7. Selection outline, effects, debug overlay.
         if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
@@ -343,7 +331,7 @@ public sealed class FarmDrawable : IDrawable
 
         Debugging.Perf.Add("farm draw: effects and overlays", lap);
 
-        NeedsAnotherFrame = _tiles.Unfinished || _eastTiles?.Unfinished == true;
+        NeedsAnotherFrame = _tiles.Unfinished;
         LastDrawTicks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
     }
 
@@ -359,13 +347,6 @@ public sealed class FarmDrawable : IDrawable
         { Center = new Point(0.5, 0.5), Radius = 0.85 };
         canvas.SetFillPaint(paint, area);
         canvas.FillRectangle(area);
-    }
-
-    private void DrawEdgeTrees(ICanvas canvas, Camera camera, bool inFront)
-    {
-        if (_edgeTrees is null) return;
-        foreach (var tree in _edgeTrees)
-            if (tree.InFront == inFront) _sprites.DrawSprite(canvas, camera, tree.Asset, tree.X, tree.Y, tree.Scale);
     }
 
     private static string CropKey(string cropId, int stage) => stage switch
