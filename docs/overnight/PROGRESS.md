@@ -346,8 +346,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 27.1 | Play asset pack and download screen. | done | e7d52e5 | 2477/2478 | Bundle install on the emulator: download screen, then title; second launch skips it (DECISIONS 239-240) |
 | 27.2 | Pluggable music voices. | done | fb1512f | 2482/2483 | BLOCKERS: Check-Dependencies and AndroidX SQLite |
 | 27.3 | MeltySynth on the music bus. | done | 0252b34 | 2491/2492 | Real-SoundFont tests |
-| 27.4 | The app loads the SoundFont. | done | (pending) | 2492/2493 | Emulator: loads in 1.2 s |
-| 27.5 | Score notation and humanising. | pending |  |  |  |
+| 27.4 | The app loads the SoundFont. | done | 031e5e3 | 2492/2493 | Emulator: loads in 1.2 s |
+| 27.5 | Score notation and humanising. | done | (pending) | 2523/2524 |  |
 | 27.6 | Seasonal farm music. | pending |  |  |  |
 | 27.7 | Farm Spring and the preview renderer. | pending |  |  |  |
 | 27.8 | The other nine pieces. | pending |  |  |  |
