@@ -290,9 +290,18 @@ public sealed class ScreenHost : Grid
         _ => Simblossom.Audio.MusicPlace.Farm,
     };
 
+    private static Simblossom.Audio.MusicSeason SeasonFor(Simblossom.Domain.Calendar.Season season) => season switch
+    {
+        Simblossom.Domain.Calendar.Season.Summer => Simblossom.Audio.MusicSeason.Summer,
+        Simblossom.Domain.Calendar.Season.Autumn => Simblossom.Audio.MusicSeason.Autumn,
+        Simblossom.Domain.Calendar.Season.Winter => Simblossom.Audio.MusicSeason.Winter,
+        _ => Simblossom.Audio.MusicSeason.Spring,
+    };
+
     private void UpdateAudio()
     {
         if (Audio is null) return;
+        if (Game.Session is { } session) Audio.SetSeason(SeasonFor(session.State.Date.Season));
         // The intro chooses its own music page by page (the last page is the evening).
         if (CurrentScreen != "intro") Audio.SetPlace(PlaceFor(_panels.Any(p => p.ScreenId == "endofday") ? "endofday" : CurrentScreen));
         Audio.SetDialogue(_panels.Any(p => p.ScreenId == "scene") || CurrentScreen is "store" or "resident");

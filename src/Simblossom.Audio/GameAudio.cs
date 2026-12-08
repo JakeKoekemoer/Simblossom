@@ -32,7 +32,8 @@ public sealed class GameAudio : IDisposable
     /// <summary>Music at about 62% while someone is talking (PopBlocks' behaviour).</summary>
     public const float DialogueDuck = 0.62f;
 
-    private readonly Dictionary<MusicPlace, MusicScore> _scores = [];
+    private readonly Dictionary<(MusicPlace, MusicSeason), MusicScore> _scores = [];
+    private MusicSeason _season = MusicSeason.Spring;
     private readonly Dictionary<(string Voice, string Text), float[]> _speech = [];
     private int _speechToken;
     private readonly IAudioSettings _settings;
@@ -121,15 +122,37 @@ public sealed class GameAudio : IDisposable
         }
     }
 
+    /// <summary>The piece now playing, e.g. "Village" or "Farm Autumn" (for the Debug probe and the tests).</summary>
+    public string? NowPlaying => _place switch
+    {
+        null => null,
+        MusicPlace.Farm => $"Farm {_season}",
+        { } p => p.ToString(),
+    };
+
+    /// <summary>The game's season: the farm has a piece for each, and changes it at once if it is playing.</summary>
+    public void SetSeason(MusicSeason season)
+    {
+        if (_disposed || _season == season) return;
+        _season = season;
+        if (_place == MusicPlace.Farm) Load(MusicPlace.Farm);
+    }
+
     /// <summary>The music for a place. The same place twice changes nothing; a new place fades into its own piece.</summary>
     public void SetPlace(MusicPlace place)
     {
         if (_disposed || _place == place) return;
         _place = place;
+        Load(place);
+    }
+
+    private void Load(MusicPlace place)
+    {
         try
         {
             var profile = _tuning.Music(place);
-            if (!_scores.TryGetValue(place, out var score)) _scores[place] = score = Composer.Compose(profile);
+            var key = (place, place == MusicPlace.Farm ? _season : MusicSeason.Spring);
+            if (!_scores.TryGetValue(key, out var score)) _scores[key] = score = Soundtrack.For(profile, key.Item2);
 
             Engine.LoadScore(new ScoreRequest(score, 0, StateMask.All, Composer.LayerTargets(profile), 1.2f, 1.2f));
             Engine.SetAmbience(profile.Ambience);
