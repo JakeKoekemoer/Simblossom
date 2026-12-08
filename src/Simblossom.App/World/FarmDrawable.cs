@@ -43,6 +43,7 @@ public sealed class FarmDrawable : IDrawable
     public const float ClutterScale = 0.62f;
     private const float CullMargin = 64f;
     private const int MaxSprites = 256;
+    private List<EdgeTree>? _edgeTrees;
 
     private static readonly Color Meadow = Color.FromArgb("#A5BF7A");
     private static readonly Color Ink = Color.FromArgb("#5A4334");
@@ -294,6 +295,12 @@ public sealed class FarmDrawable : IDrawable
             Add(SpriteKind.Companion, "", grandpa.X, grandpa.Y, FarmerScale, DrawOrder.Farmer(grandpa.Y));
         }
 
+        // The trees round the farm: those at the back and sides go behind everything, those at the bottom over it.
+        _edgeTrees = Layout.Edge is { } edge
+            ? EdgeTrees.Around(Layout.Width, Layout.Height, edge, new RectF(visible.X - 90, visible.Y - 60, visible.Width + 180, visible.Height + 240))
+            : null;
+        DrawEdgeTrees(canvas, camera, inFront: false);
+
         SortBatch();
         if (RecordOrder)
         {
@@ -310,6 +317,7 @@ public sealed class FarmDrawable : IDrawable
             else if (s.Kind == SpriteKind.Art) _sprites.DrawArt(canvas, camera, s.Art!);
             else _sprites.DrawSprite(canvas, camera, s.Key, s.X, s.Y, s.Scale, s.Mirror, s.Alpha);
         }
+        DrawEdgeTrees(canvas, camera, inFront: true);
 
         // 7. Selection outline, effects, debug overlay.
         if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
@@ -340,6 +348,13 @@ public sealed class FarmDrawable : IDrawable
         { Center = new Point(0.5, 0.5), Radius = 0.85 };
         canvas.SetFillPaint(paint, area);
         canvas.FillRectangle(area);
+    }
+
+    private void DrawEdgeTrees(ICanvas canvas, Camera camera, bool inFront)
+    {
+        if (_edgeTrees is null) return;
+        foreach (var tree in _edgeTrees)
+            if (tree.InFront == inFront) _sprites.DrawSprite(canvas, camera, tree.Asset, tree.X, tree.Y, tree.Scale);
     }
 
     private static string CropKey(string cropId, int stage) => stage switch

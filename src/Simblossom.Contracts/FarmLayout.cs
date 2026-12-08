@@ -84,6 +84,9 @@ public sealed record RiverLayout(
     string BrokenAsset,
     string MendedAsset);
 
+/// <summary>The edge of the farm: the farmer stops <c>Inset</c> short of it; trees <c>Spacing</c> apart stand on it and <c>Depth</c> past it.</summary>
+public sealed record EdgeLayout(float Inset, float Spacing, float Depth);
+
 public sealed record Blocker(string Label, bool IsEllipse, float X, float Y, float W, float H)
 {
     public static Blocker Ellipse(string label, float cx, float cy, float rx, float ry) => new(label, true, cx, cy, rx, ry);
@@ -110,7 +113,8 @@ public sealed record FarmLayout(
     PondLayout? Pond = null,
     BenchLayout? BenchPlace = null,
     IReadOnlyList<MapProp>? MapPropList = null,
-    RiverLayout? River = null)
+    RiverLayout? River = null,
+    EdgeLayout? Edge = null)
 {
     public const string Footbridge = "footbridge";
 

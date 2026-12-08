@@ -219,6 +219,18 @@ public class FarmWorldTests
         Assert.False(w.World.Gates.ContainsKey("north"));
     }
 
+    [Theory]
+    [InlineData(4, 350)]
+    [InlineData(2276, 350)]
+    [InlineData(700, 4)]
+    [InlineData(700, 696)]
+    public void TheFarmerStopsShortOfTheEdge(float x, float y)
+    {
+        var w = new WalkingFarm();
+
+        Assert.False(w.World.Grid.IsFreeAt(x, y));
+    }
+
     [Fact]
     public void EveryTarget_IsReachableFromTheSpawnPoint()
     {

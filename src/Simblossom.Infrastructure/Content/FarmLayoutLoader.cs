@@ -19,13 +19,16 @@ public static class FarmLayoutLoader
         using var navDoc = Open(source, NavFile);
         try
         {
-            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement), BenchPlace = ReadBench(navDoc.RootElement), MapPropList = ReadMapProps(navDoc.RootElement), River = ReadRiver(layoutDoc.RootElement, navDoc.RootElement) };
+            return Build(layoutDoc.RootElement, navDoc.RootElement) with { DebrisSpots = ReadDebris(source), ClutterSpotList = ReadClutter(source), DecorSpotList = ReadDecor(source), Pond = ReadPond(navDoc.RootElement), BenchPlace = ReadBench(navDoc.RootElement), MapPropList = ReadMapProps(navDoc.RootElement), River = ReadRiver(layoutDoc.RootElement, navDoc.RootElement), Edge = ReadEdge(layoutDoc.RootElement) };
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or IndexOutOfRangeException)
         {
             throw new ContentException([$"{LayoutFile} / {NavFile}: {e.Message}"]);
         }
     }
+
+    private static EdgeLayout? ReadEdge(JsonElement layout) =>
+        layout.TryGetProperty("edge", out var edge) ? new EdgeLayout(Opt(edge, "inset"), Opt(edge, "spacing"), Opt(edge, "depth")) : null;
 
     /// <summary>The east section and the footbridge (farm-layout.json) with the water to walk round (farm-nav.json). Optional.</summary>
     private static RiverLayout? ReadRiver(JsonElement layout, JsonElement nav)

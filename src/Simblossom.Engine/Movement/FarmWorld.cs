@@ -105,6 +105,15 @@ public sealed class FarmWorld
                 grid.ClearSegment(new Vector2(river.BridgeFrom.X, river.BridgeFrom.Y), new Vector2(river.BridgeTo.X, river.BridgeTo.Y), river.BridgeRadius);
         }
 
+        // The farmer stops short of the edge of the farm, where the trees stand.
+        if (Layout.Edge is { Inset: > 0 } edge)
+        {
+            grid.BlockRect(0, 0, Layout.Width, edge.Inset);
+            grid.BlockRect(0, Layout.Height - edge.Inset, Layout.Width, edge.Inset);
+            grid.BlockRect(0, 0, edge.Inset, Layout.Height);
+            grid.BlockRect(Layout.Width - edge.Inset, 0, edge.Inset, Layout.Height);
+        }
+
         // Doorsteps, the bench seat and the order box front are always reachable.
         foreach (var building in Layout.Buildings.Values)
         {

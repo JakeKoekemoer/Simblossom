@@ -21,7 +21,7 @@ public sealed class FarmCanvasView : GraphicsView
     /// How far past each edge of the farm the view may be dragged, in world units: enough that the message card of the walkthrough (about a third of the
     /// screen) can sit beside the pond or the cottage with the thing it points at still in the clear, even at the edge of the map.
     /// </summary>
-    private const float FarmOverscroll = 300f;
+    private const float FarmOverscroll = 160f;
 
     private readonly FarmDrawable _drawable;
     private readonly MapTileRenderer _tiles;
