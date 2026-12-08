@@ -81,6 +81,21 @@ public sealed partial class GameSession
         return CommandResult.Done;
     }
 
+    /// <summary>
+    /// 29.1: a landed fish is kept unless the player releases it, so whatever moves on keeps it first.
+    /// Returns a refusal when the command would leave the fish behind, else null.
+    /// </summary>
+    private CommandResult? KeepWaitingCatchBefore(ICommand command)
+    {
+        // Keep and Release are the choice itself. The finger leaves the reel button after the Catch card has opened.
+        if (PendingCatch is null || command is KeepCatch or ReleaseCatch or HoldReel or TapBite) return null;
+        // Nowhere to put it: it goes on waiting, and a new cast is what would lose it.
+        if (State.Inventory.Satchel.Free < 1) return command is CastLine ? CommandResult.Refused(FishInventory.SatchelFullWaiting) : null;
+        DoKeepCatch();
+        Touch();
+        return null;
+    }
+
     private static FishTierName TierName(FishTier tier) => (FishTierName)(int)tier;
 
     /// <summary>What the Catch card shows for the fish just landed (null when there is none).</summary>

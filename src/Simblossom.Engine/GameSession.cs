@@ -51,7 +51,7 @@ public sealed partial class GameSession
         CommandResult result;
         try
         {
-            result = Dispatch(command);
+            result = KeepWaitingCatchBefore(command) ?? Dispatch(command);
         }
         finally
         {

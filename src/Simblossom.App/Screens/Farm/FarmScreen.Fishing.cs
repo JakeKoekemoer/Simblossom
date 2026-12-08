@@ -137,6 +137,10 @@ public sealed partial class FarmScreen
             case FishCaught:
                 ShowCatchCard();
                 break;
+            case FishKept when _cardKind == "catch": // the player moved on without choosing, and the Engine kept it
+                CloseCards();
+                ShowToast("Fish kept");
+                break;
             case FishSlipped:
             case BiteMissed:
                 ShowPondCard();

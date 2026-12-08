@@ -254,3 +254,4 @@
 | 249 | P28 | BenchmarkDotNet runs on the PC only (`tools/Simblossom.Benchmarks`); the phone is measured by timers inside Debug builds. | BenchmarkDotNet repeats one method thousands of times; it cannot watch a game being played. |
 | 250 | P28 | The report is one HTML page kept by the game, written when it goes to the background and fetched with `scripts/perf/Get-PerfReport.ps1`. | No new package, no network, readable afterwards. |
 | 251 | P28 | Profiling builds are Debug without the interpreter. | The interpreter makes everything several times slower and would point at the wrong things. |
+| 252 | P29 | A landed fish is kept by anything that moves on (cast, walk, sleep, leaving the game); only Release lets it go. With a full satchel it waits, and casting again is refused. The Keep button behaves as before. | Owner: the default must be to keep the catch. |

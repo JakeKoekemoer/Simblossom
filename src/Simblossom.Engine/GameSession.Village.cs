@@ -45,6 +45,7 @@ public sealed partial class GameSession
         CastLine => DoCastLine(),
         KeepCatch => DoKeepCatch(),
         ReleaseCatch => DoReleaseCatch(),
+        SettleCatch => CommandResult.Done,
         SellFish c => DoSellFish(c.Index),
         MoveFish c => DoMoveFish(c.Index),
         StallPutFish c => DoStallPutFish(c.Index),

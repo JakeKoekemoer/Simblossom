@@ -61,6 +61,9 @@ public sealed record KeepCatch : ICommand;
 /// <summary>Lets the fish just landed go.</summary>
 public sealed record ReleaseCatch : ICommand;
 
+/// <summary>The game is being left: a fish still waiting on the Catch card is kept. Does nothing else.</summary>
+public sealed record SettleCatch : ICommand;
+
 /// <summary>Sells one fish from the satchel at the store counter (weekdays).</summary>
 public sealed record SellFish(int Index) : ICommand;
 

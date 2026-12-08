@@ -30,7 +30,7 @@ public partial class SimblossomApp : Application
 
         // Autosave whenever the app leaves the foreground (SPEC §3.8).
         var game = _services.GetRequiredService<GameServices>();
-        window.Stopped += (_, _) => game.Save("app stopped");
+        window.Stopped += (_, _) => { game.SettleCatch(); game.Save("app stopped"); };
         window.Deactivated += (_, _) => game.Save("app deactivated");
         var audio = _services.GetRequiredService<Simblossom.Audio.GameAudio>();
         window.Stopped += (_, _) => audio.Pause();

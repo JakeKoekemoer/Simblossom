@@ -159,10 +159,17 @@ public sealed class GameServices
 
     public void Close()
     {
+        SettleCatch();
         Save("quit"); // does nothing on the practice farm; the real farm was saved when it was made
         _real = null;
         Session = null;
         SessionChanged?.Invoke();
+    }
+
+    /// <summary>The game is being left: a fish still waiting on the Catch card is not in the save, so it is kept first.</summary>
+    public void SettleCatch()
+    {
+        if (Session?.PendingCatch is not null) Session.Execute(new Simblossom.Contracts.SettleCatch());
     }
 
     /// <summary>Writes the current farm to its slot. Never throws: a failed save is logged and the game goes on.</summary>

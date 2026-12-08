@@ -79,6 +79,7 @@ public sealed partial class FarmScreen
     private void FinishCatch(ICommand command)
     {
         // The close button keeps the fish: nothing is lost by closing the card.
+        _cardKind = null; // the player is choosing, so this needs no "Fish kept" note
         var result = Do(command);
         if (result.Reason is not null) ShowToast(result.Reason);
         CloseCards();
