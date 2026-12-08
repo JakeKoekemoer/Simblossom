@@ -11,8 +11,8 @@
     Scripts\Build-Aab.ps1 reads both from here, so the bundle name and the build always agree.
   -->
   <PropertyGroup>
-    <SimblossomVersionCode>3</SimblossomVersionCode>
-    <SimblossomVersionName>0.2.0</SimblossomVersionName>
+    <SimblossomVersionCode>4</SimblossomVersionCode>
+    <SimblossomVersionName>0.2.1</SimblossomVersionName>
   </PropertyGroup>
 
 </Project>
