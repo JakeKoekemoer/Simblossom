@@ -1,0 +1,47 @@
+[
+    {
+        "check":  "morning: the harvest supper",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "morning: the co-op sign",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "morning: the kitchen garden",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wagon: the button sends the wagon",
+        "status":  "pass",
+        "detail":  "Send the flour wagon"
+    },
+    {
+        "check":  "wagon: there is nothing to pack",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "wagon: one tap delivers",
+        "status":  "pass",
+        "detail":  "journal"
+    },
+    {
+        "check":  "market: the neighbours are in the results",
+        "status":  "pass",
+        "detail":  "Neighbours\u0027 produce: sold 4 of 8"
+    },
+    {
+        "check":  "hall: the depot card says it is meeting day",
+        "status":  "pass",
+        "detail":  "Meeting day at the co-op hall. Everyone is here."
+    },
+    {
+        "check":  "hall: the way out is still on the card",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

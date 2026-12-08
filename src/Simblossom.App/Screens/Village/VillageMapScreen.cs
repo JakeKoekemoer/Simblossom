@@ -379,7 +379,7 @@ public sealed class VillageMapScreen : GameScreen
             _cardBody.Children.Add(Ui.Text("Here today", 11.5, Fonts.NunitoExtraBold, Palette.SageDeep));
             // A few fit on the card; the whole village (a meeting day) scrolls.
             var list = new VerticalStackLayout { Spacing = 6 };
-            _cardBody.Children.Add(here.Count > 3 ? new ScrollView { Content = list, HeightRequest = 126 } : list);
+            _cardBody.Children.Add(here.Count > 3 ? new ScrollView { Content = list, HeightRequest = 104 } : list);
             foreach (var r in here)
             {
                 var resident = r;
