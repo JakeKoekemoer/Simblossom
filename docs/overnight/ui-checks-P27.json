@@ -1,0 +1,77 @@
+[
+    {
+        "check":  "music: the SoundFont loads",
+        "status":  "pass",
+        "detail":  "note soundfont loaded=True ms=945"
+    },
+    {
+        "check":  "music: the farm plays its spring piece on sampled instruments",
+        "status":  "pass",
+        "detail":  "Farm-Spring sampled=True"
+    },
+    {
+        "check":  "music: it can be heard",
+        "status":  "pass",
+        "detail":  "0.140"
+    },
+    {
+        "check":  "performance: memory on a fresh farm stays under 400 MB",
+        "status":  "pass",
+        "detail":  "360 MB"
+    },
+    {
+        "check":  "music: Village has its own piece, on samples",
+        "status":  "pass",
+        "detail":  "Village sampled=True peak=0.044"
+    },
+    {
+        "check":  "music: Market has its own piece, on samples",
+        "status":  "pass",
+        "detail":  "Market sampled=True peak=0.106"
+    },
+    {
+        "check":  "music: Finale has its own piece, on samples",
+        "status":  "pass",
+        "detail":  "Finale sampled=True peak=0.069"
+    },
+    {
+        "check":  "music: the end of day has the lullaby",
+        "status":  "pass",
+        "detail":  "Evening"
+    },
+    {
+        "check":  "music: Farm-Summer plays in its season",
+        "status":  "pass",
+        "detail":  "Farm-Summer peak=0.054"
+    },
+    {
+        "check":  "music: Farm-Autumn plays in its season",
+        "status":  "pass",
+        "detail":  "Farm-Autumn peak=0.060"
+    },
+    {
+        "check":  "music: Farm-Winter plays in its season",
+        "status":  "pass",
+        "detail":  "Farm-Winter peak=0.063"
+    },
+    {
+        "check":  "music: Farm-Spring plays in its season",
+        "status":  "pass",
+        "detail":  "Farm-Spring peak=0.063"
+    },
+    {
+        "check":  "settings: the Sound tab shows its rows",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "sounds: pressing buttons plays notes from the SoundFont",
+        "status":  "pass",
+        "detail":  "2 -\u003e 4"
+    },
+    {
+        "check":  "performance: rendering takes under half the time it has",
+        "status":  "pass",
+        "detail":  "worst average 0.65 ms of 11.61 ms"
+    }
+]

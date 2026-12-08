@@ -349,10 +349,10 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 27.4 | The app loads the SoundFont. | done | 031e5e3 | 2492/2493 | Emulator: loads in 1.2 s |
 | 27.5 | Score notation and humanising. | done | 20b0787 | 2523/2524 |  |
 | 27.6 | Seasonal farm music. | done | 18b6043 | 2527/2528 |  |
-| 27.7 | Farm Spring and the preview renderer. | done | e36508d | 2533/2534 | Awaiting the owner's verdict on the preview |
+| 27.7 | Farm Spring and the preview renderer. | done | e36508d | 2533/2534 | The owner approved the preview |
 | 27.8 | The other eight pieces. | done | 9cdcf93 | 2608/2609 | Previews sent to the owner |
-| 27.9 | Tonal sound effects on samples. | done | (pending) | 2661/2662 |  |
-| 27.E | Emulator check and docs. | pending |  |  |  |
+| 27.9 | Tonal sound effects on samples. | done | 794db6b | 2661/2662 |  |
+| 27.E | Emulator check and docs. | done | (pending) | 2661/2662 | Emulator 15/15; Release bundle loads the SoundFont; memory over budget (BLOCKERS) |
 
 ## Unfinished
 _None._

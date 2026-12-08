@@ -238,7 +238,7 @@ public sealed class MainPage : ContentPage
                 UiProbe.Note($"buzz haptics={_settings.Haptics}");
                 break;
             case "audio":
-                UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed} voices={_settings.Voices} voicevolume={_settings.VoiceVolume} spoken={_audio.LinesSpoken} lastvoice={_audio.LastVoice ?? "-"} lastline={_audio.LastLineSeconds:0.0}s speaking={_audio.Engine.VoicePlaying}");
+                UiProbe.Note($"audio running={_audio.IsRunning} place={_audio.Place} piece={_audio.NowPlaying?.Replace(' ', '-') ?? "-"} sampled={_audio.Engine.PlayingSampled} samplednotes={_audio.Engine.SampledCueNotes} music={_settings.Music} musicvolume={_settings.MusicVolume} sound={_settings.SoundEffects} soundvolume={_settings.SoundVolume} peak={_audio.Engine.PeakLevel:0.000} cues={_audio.Engine.CuesPlayed} voices={_settings.Voices} voicevolume={_settings.VoiceVolume} spoken={_audio.LinesSpoken} lastvoice={_audio.LastVoice ?? "-"} lastline={_audio.LastLineSeconds:0.0}s speaking={_audio.Engine.VoicePlaying}");
                 break;
             case "fishgallery":
                 Content = new Simblossom.App.Screens.Gallery.FishGalleryView();

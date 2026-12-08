@@ -1,9 +1,10 @@
 # Installs the game on the running emulator the way Google Play would: as an app bundle whose art and SoundFont are a
 # fast-follow asset pack. bundletool's local testing stands in for Play, so the game asks for the pack on first launch
 # and shows its download screen. It cannot test Play's real download, network failures or waiting for Wi-Fi.
-#   .\scripts\ui\Install-Bundle.ps1 [-NoBuild] [-NoLaunch]
+#   .\scripts\ui\Install-Bundle.ps1 [-Configuration Debug|Release] [-NoBuild] [-NoLaunch]
 # The app is uninstalled first (asset packs cannot be updated this way), which removes the emulator's saved farms.
 param(
+    [ValidateSet('Debug','Release')][string]$Configuration = 'Debug',
     [switch]$NoBuild,
     [switch]$NoLaunch
 )
@@ -11,13 +12,13 @@ param(
 Set-Location $SbRepoRoot
 
 if (-not $NoBuild) {
-    & dotnet build src\Simblossom.App\Simblossom.App.csproj -c Debug -p:AndroidPackageFormat=aab -nologo -v q
+    & dotnet build src\Simblossom.App\Simblossom.App.csproj -c $Configuration -p:AndroidPackageFormat=aab -nologo -v q
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 }
 
-$aab = Get-ChildItem 'src\Simblossom.App\bin\Debug\net10.0-android' -Recurse -Filter "$SbAppId-Signed.aab" |
+$aab = Get-ChildItem "src\Simblossom.App\bin\$Configuration\net10.0-android" -Recurse -Filter "$SbAppId-Signed.aab" |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if (-not $aab) { throw 'No bundle found under bin\Debug.' }
+if (-not $aab) { throw "No bundle found under bin\$Configuration." }
 
 # bundletool comes with the .NET Android SDK.
 $bundletool = Get-ChildItem "$env:ProgramFiles\dotnet\packs\Microsoft.Android.Sdk.Windows\*\tools\bundletool.jar" |

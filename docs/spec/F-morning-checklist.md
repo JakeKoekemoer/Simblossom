@@ -244,8 +244,12 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 14 Walkthrough and practice farm | `P14-walkthrough.ps1` | 62/62 |
 | 15 Character creator | `P15-creator.ps1` | 33/33 |
 | 16 Voices | `P16-voices.ps1` | 24/24 |
+| 27 Sampled instruments and the new soundtrack | `P27-music.ps1` | 15/15 |
 
 ### Not verified overnight (please check by hand)
+- Music (27): listen on a real phone, with speaker and headphones. Previews on the PC: `scripts/audio/render-previews.ps1`.
+- Play download (27): upload the `.aab` to internal app sharing and install from Play. Only the local stand-in was tested, not the real download, a lost connection or waiting for Wi-Fi.
+- Memory (27): with the SoundFont the emulator is over the 300 MB budget (`docs/BLOCKERS.md`). Measure a Release build on a phone.
 - Back up: the share sheet opens and Back returns safely. Restore: the file picker opens and cancelling is safe. Picking a real file and restoring it by tapping was not driven (the import itself is covered by tests).
 - Audio: the engine runs and obeys Settings (levels and cue counts in logcat), and the voice engine is asked, plays and stops as it should, but nobody listened to the music or the voices. WAV samples were rendered for the owner to audition (`docs/AUDIO.md`).
 - The commercial ending is covered by engine tests; the cooperative ending was played through on the emulator.
