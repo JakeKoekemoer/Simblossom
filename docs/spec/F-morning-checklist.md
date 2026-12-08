@@ -246,8 +246,10 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 16 Voices | `P16-voices.ps1` | 24/24 |
 | 27 Sampled instruments and the new soundtrack | `P27-music.ps1` | 15/15 |
 | 28 Performance report | `P28-perf.ps1` | 13/13 |
+| 29 Border in the ground, southern edge, catch kept | `P29-border-fishing.ps1` | 11/11 |
 
 ### Not verified overnight (please check by hand)
+- Border (29): on a phone, pan round every edge at several zooms; new ground should appear without a noticeable pause.
 - Music (27): listen on a real phone, with speaker and headphones. Previews on the PC: `scripts/audio/render-previews.ps1`.
 - Play download (27): upload the `.aab` to internal app sharing and install from Play. Only the local stand-in was tested, not the real download, a lost connection or waiting for Wi-Fi.
 - Memory (27): with the SoundFont the emulator is over the 300 MB budget (`docs/BLOCKERS.md`). Measure a Release build on a phone.

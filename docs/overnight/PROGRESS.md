@@ -368,8 +368,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 |---|---|---|---|---|---|
 | 29.1 | A waiting catch is kept by default. | done | eaf8717 | 2680/2681 | Emulator check in 29.E |
 | 29.2 | Deeper southern border; the farmer stops above the trees. | done | 8d4763a | 2685/2686 | Look checked in 29.E |
-| 29.3 | Ground and border trees baked into tiles. | done | (pending) | 2691/2692 | Look and timings checked in 29.E |
-| 29.E | Emulator check and timings. | pending |  |  |  |
+| 29.3 | Ground and border trees baked into tiles. | done | 50b3f58 | 2691/2692 | Look and timings checked in 29.E |
+| 29.E | Emulator check and timings. | done | (pending) | 2691/2692 | UI checks 11/11; frame 14.6 to 3.9 ms |
 
 ## Unfinished
 _None._

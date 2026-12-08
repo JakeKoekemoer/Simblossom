@@ -1,0 +1,57 @@
+[
+    {
+        "check":  "start: the farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "south: walking to the bottom at x=640 stops above the trees",
+        "status":  "pass",
+        "detail":  "farmer at 636, 660"
+    },
+    {
+        "check":  "south: walking to the bottom at x=1100 stops above the trees",
+        "status":  "pass",
+        "detail":  "farmer at 1100, 660"
+    },
+    {
+        "check":  "catch: the Catch card is up",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "catch: the Fish button is there beside it",
+        "status":  "pass",
+        "detail":  "Fish"
+    },
+    {
+        "check":  "catch: it says the fish was kept",
+        "status":  "pass",
+        "detail":  "Fish kept"
+    },
+    {
+        "check":  "catch: tapping Fish closes the card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "catch: and the line is cast again",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "catch: the fish is in the satchel",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "leaving: the waiting fish is in the satchel",
+        "status":  "pass",
+        "detail":  "card was up: True"
+    },
+    {
+        "check":  "no crash",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

@@ -25,4 +25,5 @@ Format: what · why · fallback · how to fix.
 - **Why:** the instruments' samples are held in memory, about 60 MB.
 - **Release:** the Release bundle on the same emulator is 260 MB at the title screen with the SoundFont loaded; the farm has not been measured in Release.
 - **Fallback:** none taken. The game runs; `P27-music.ps1` holds a fresh farm under 400 MB so it cannot grow unnoticed.
+- **P29:** with the border baked into the ground, the timed play session peaks at 504 MB instead of 530 MB.
 - **How to fix:** measure a Release build on a real phone first. If it matters, cut the SoundFont down to the instruments the game uses (a few MB), or lower the bitmap cache.

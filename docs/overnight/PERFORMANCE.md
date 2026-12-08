@@ -8,6 +8,22 @@ Emulator: Pixel 7 API 36 AVD, 2400 × 1080, density 2.625, Debug build (slower t
 - **While playing:** `scripts/perf/Start-Profiling.ps1`, play on the emulator or a plugged-in phone, then `scripts/perf/Get-PerfReport.ps1`. The report lists what cost the most altogether, the slowest single moments and memory. Debug builds only; nothing is recorded in Release.
 - **One piece of code on the PC:** `scripts/perf/Run-Benchmarks.ps1` (BenchmarkDotNet). Add `-Filter *Audio*` or `-Quick`. Reports go to `artifacts/benchmarks/results`. PC speeds, so compare rather than trust the absolute numbers.
 
+## P29.E - after baking the border into the ground (8 Dec 2026)
+The same `Measure-Session.ps1` play, one run before and one after, 2.8 to 2.9 minutes, emulator, Debug without the interpreter.
+
+| What | Before | After |
+|---|---|---|
+| Farm frame, average / 95th | 14.6 / 34 ms | 3.9 / 3.8 ms |
+| Farm frames over 16.6 ms | 287 of 1421 (20%) | 77 of 3343 (2%) |
+| Sprites (before: and border trees) | 11.4 ms average | 1.5 ms average |
+| Late frames (over 33 ms) | 1552 | 229 |
+| Sprite pictures drawn for the cache | 1883 | 215 |
+| Ground tiles drawn | counted with the above | 194, 17 ms average, 42 ms 95th, 92 ms worst |
+| Memory, highest | 530 MB | 504 MB (budget 300 MB) |
+
+- The slowest farm frames left (up to 273 ms) are the first ones on the farm and frames that make new ground tiles.
+- The drop in cached pictures suggests the border trees were being drawn again and again as the cache filled.
+
 ## P28.E - first report, before the border change (8 Dec 2026)
 `Measure-Session.ps1`, 2.9 minutes, emulator, Debug without the interpreter. Emulator numbers: compare, do not trust them as a phone's.
 
