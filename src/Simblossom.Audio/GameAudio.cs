@@ -1,3 +1,5 @@
+using MeltySynth;
+
 namespace Simblossom.Audio;
 
 /// <summary>What the audio needs to know about the player's choices (Settings: Music and Sound effects, each with a volume).</summary>
@@ -82,6 +84,31 @@ public sealed class GameAudio : IDisposable
         catch
         {
             _started = false;
+            return false;
+        }
+    }
+
+    /// <summary>True once the sampled instruments have been loaded.</summary>
+    public bool HasSoundFont { get; private set; }
+
+    /// <summary>
+    /// Loads the instruments (slow: call it off the UI thread). False means they could not be read, and the synthesiser
+    /// carries on. The stream is closed either way.
+    /// </summary>
+    public bool UseSoundFont(Stream soundFont)
+    {
+        try
+        {
+            using (soundFont)
+            {
+                if (_disposed) return false;
+                Engine.UseSoundFont(new SoundFont(soundFont));
+            }
+            HasSoundFont = true;
+            return true;
+        }
+        catch
+        {
             return false;
         }
     }

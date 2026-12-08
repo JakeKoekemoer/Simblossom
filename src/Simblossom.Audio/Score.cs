@@ -66,6 +66,18 @@ public readonly record struct NoteEvent(
     sbyte Pan,
     StateMask States);
 
+/// <summary>
+/// One sampled instrument of a piece: its MIDI channel (9 is the drum kit), General MIDI program and place in the mix.
+/// </summary>
+public readonly record struct GmChannel(
+    byte Channel,
+    byte Program,
+    byte Volume = 100,
+    byte Pan = 64,
+    byte Reverb = 40,
+    byte Chorus = 0,
+    byte Bank = 0);
+
 /// <summary>A MIDI controller change in a piece (sustain pedal, swells), heard only by sampled instruments.</summary>
 public readonly record struct ControlEvent(int Start, byte Channel, byte Controller, byte Value);
 
@@ -90,6 +102,12 @@ public sealed class MusicScore
 
     public required NoteEvent[] Events { get; init; }
     public required InstrumentPatch[] Patches { get; init; }
+
+    /// <summary>
+    /// The sampled instruments, in step with <see cref="Patches"/>: a note's patch number names both its SoundFont instrument and
+    /// the synthesiser patch that stands in without one. Empty for a piece written for the synthesiser only.
+    /// </summary>
+    public GmChannel[] Channels { get; init; } = [];
 
     /// <summary>Controller changes, in time order.</summary>
     public ControlEvent[] Controls { get; init; } = [];

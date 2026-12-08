@@ -1,3 +1,5 @@
+using MeltySynth;
+
 namespace Simblossom.Audio;
 
 /// <summary>What the engine needs to start (or stop) a piece of music.</summary>
@@ -30,7 +32,7 @@ public sealed class AudioEngine
     private const int MaxPendingNotes = 256;
     private const float Threshold = 0.9f;
 
-    private enum Kind : byte { LoadScore, Layers, State, BusVolume, MusicDuck, AmbienceDuck, MasterFade, PlayCue, Reverb, Ambience, Panic, PlayVoice, StopVoice, VoiceVolume }
+    private enum Kind : byte { LoadScore, Layers, State, BusVolume, MusicDuck, AmbienceDuck, MasterFade, PlayCue, Reverb, Ambience, Panic, PlayVoice, StopVoice, VoiceVolume, Band }
 
     private struct Command
     {
@@ -54,6 +56,8 @@ public sealed class AudioEngine
     private readonly Synth _synth;
     private readonly MusicSequencer _sequencer;
     private readonly SynthMusicVoices _synthMusic;
+    private SampledBand? _band;
+    private volatile bool _sampledSnapshot;
     private readonly AmbienceGenerator _ambience;
     private readonly ClipPlayer _voice = new();
     private readonly float[] _voiceBuf = new float[MaxChunk];
@@ -160,6 +164,15 @@ public sealed class AudioEngine
     /// <summary>Fades out what is playing (if anything) and starts <paramref name="request"/>'s piece, or silence if its score is null.</summary>
     public void LoadScore(ScoreRequest request) => Post(new Command { Kind = Kind.LoadScore, Obj = request });
 
+    /// <summary>
+    /// The instruments arrived: pieces that name them are played on them from now on, including the one playing.
+    /// The band is built here, on the caller's thread, so the audio thread never allocates it.
+    /// </summary>
+    public void UseSoundFont(SoundFont font) => Post(new Command { Kind = Kind.Band, Obj = new SampledBand(font, SampleRate) });
+
+    /// <summary>True while the music is on sampled instruments, as of the last block.</summary>
+    public bool PlayingSampled => _sampledSnapshot;
+
     public void SetLayerTargets(float[] targets, Quantize quantize) =>
         Post(new Command { Kind = Kind.Layers, Obj = targets, Quantize = quantize });
 
@@ -244,7 +257,9 @@ public sealed class AudioEngine
         }
         _barSnapshot = _sequencer.CurrentBar;
         _beatSnapshot = _sequencer.CurrentBeat;
-        _voiceSnapshot = _synth.ActiveCount;
+        bool sampled = ReferenceEquals(_sequencer.Voices, _band) && _sequencer.HasScore;
+        _sampledSnapshot = sampled;
+        _voiceSnapshot = _synth.ActiveCount + (sampled ? _band!.ActiveVoices : 0);
         _voicePlaying = _voice.Playing;
     }
 
@@ -267,6 +282,11 @@ public sealed class AudioEngine
                 _waiting = (ScoreRequest)c.Obj!;
                 _hasWaiting = true;
                 _crossfade.Set(0f, _sequencer.HasScore ? _waiting.FadeOutSeconds : 0f, _rate);
+                break;
+
+            case Kind.Band:
+                _band = (SampledBand)c.Obj!;
+                if (_sequencer.Score is { } playing) PlayOn(playing);
                 break;
 
             case Kind.Layers:
@@ -359,6 +379,15 @@ public sealed class AudioEngine
         }
     }
 
+    /// <summary>Hands the piece to the voices that can play it: the sampled band if there is one and the piece names instruments.</summary>
+    private void PlayOn(MusicScore score)
+    {
+        IMusicVoices voices = _band is not null && score.Channels.Length > 0 ? _band : _synthMusic;
+        _sequencer.Voices.AllOff();
+        _sequencer.Voices = voices;
+        voices.Configure(score);
+    }
+
     private void Chunk(float[] output, int at, int n)
     {
         // A change of piece: once the old one has faded out, swap, then fade the new one in.
@@ -367,8 +396,8 @@ public sealed class AudioEngine
             var req = _waiting!;
             _hasWaiting = false;
             _waiting = null;
-            _sequencer.Voices.AllOff();
-            if (req.Score is not null) _sequencer.Voices.Configure(req.Score);
+            if (req.Score is not null) PlayOn(req.Score);
+            else _sequencer.Voices.AllOff();
             _sequencer.SetScore(req.Score, req.StartBar);
             _sequencer.SetStateNow(req.State);
             _sequencer.SetLayersNow(req.Layers, snap: true);
