@@ -15,3 +15,6 @@ Claude outputs/
 
 # live test log read by the test window (scripts/Watch-Tests.ps1)
 .testrun/
+
+# built bundles and music previews (scripts/audio/render-previews.ps1)
+artifacts/

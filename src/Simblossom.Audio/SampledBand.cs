@@ -31,7 +31,7 @@ internal sealed class SampledBand : IMusicVoices
     }
 
     /// <summary>The band's level on the music bus.</summary>
-    public float Gain { get; set; } = 1f;
+    public float Gain { get; set; } = 2.5f;
 
     public int ActiveVoices => _synth.ActiveVoiceCount;
 

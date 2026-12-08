@@ -348,8 +348,8 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 27.3 | MeltySynth on the music bus. | done | 0252b34 | 2491/2492 | Real-SoundFont tests |
 | 27.4 | The app loads the SoundFont. | done | 031e5e3 | 2492/2493 | Emulator: loads in 1.2 s |
 | 27.5 | Score notation and humanising. | done | 20b0787 | 2523/2524 |  |
-| 27.6 | Seasonal farm music. | done | (pending) | 2527/2528 |  |
-| 27.7 | Farm Spring and the preview renderer. | pending |  |  |  |
+| 27.6 | Seasonal farm music. | done | 18b6043 | 2527/2528 |  |
+| 27.7 | Farm Spring and the preview renderer. | done | (pending) | 2533/2534 | Awaiting the owner's verdict on the preview |
 | 27.8 | The other nine pieces. | pending |  |  |  |
 | 27.9 | Tonal sound effects on samples. | pending |  |  |  |
 | 27.E | Emulator check and docs. | pending |  |  |  |

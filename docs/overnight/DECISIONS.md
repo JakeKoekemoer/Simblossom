@@ -243,3 +243,6 @@
 | 238 | P27 | The architecture test now allows `MeltySynth` and nothing else outside the runtime. | A deliberate spec change, not a weakened test. |
 | 239 | P27 | The Play delivery library is pinned at 2.3.0.4, not the newest. | Newer ones pull AndroidX libraries newer than MAUI 10.0.110 uses, and the build fails on duplicate classes. |
 | 240 | P27 | The Play library adds permissions the release did not have: WAKE_LOCK, ACCESS_NETWORK_STATE, RECEIVE_BOOT_COMPLETED, FOREGROUND_SERVICE, FOREGROUND_SERVICE_DATA_SYNC. Kept. Still no INTERNET, and none of them asks the player anything. (**owner review**: the Play Console may ask you to declare the data-sync foreground service) | They come with Google's library, which needs them to finish and unpack a download. |
+| 241 | P27 | Farm Spring's tin whistle is the bank's Recorder (GM 74). | GM 78 "Whistle" is a person whistling. |
+| 242 | P27 | The sampled band plays at gain 2.5 on the music bus. | At 1.0 it was about 8 dB quieter than the old synth pieces. |
+| 243 | P27 | `tools/Simblossom.MusicLab` is a desktop-only project in the solution, used to render previews to `artifacts/music/` (now ignored by git). | The music has to be judged by ear. |

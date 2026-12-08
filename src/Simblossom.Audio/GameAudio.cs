@@ -34,6 +34,9 @@ public sealed class GameAudio : IDisposable
 
     private readonly Dictionary<(MusicPlace, MusicSeason), MusicScore> _scores = [];
     private MusicSeason _season = MusicSeason.Spring;
+
+    /// <summary>The root note of the piece playing, which the little sounds are tuned to.</summary>
+    public int KeyRoot { get; private set; } = 60;
     private readonly Dictionary<(string Voice, string Text), float[]> _speech = [];
     private int _speechToken;
     private readonly IAudioSettings _settings;
@@ -153,6 +156,7 @@ public sealed class GameAudio : IDisposable
             var profile = _tuning.Music(place);
             var key = (place, place == MusicPlace.Farm ? _season : MusicSeason.Spring);
             if (!_scores.TryGetValue(key, out var score)) _scores[key] = score = Soundtrack.For(profile, key.Item2);
+            KeyRoot = score.RootMidi;
 
             Engine.LoadScore(new ScoreRequest(score, 0, StateMask.All, Composer.LayerTargets(profile), 1.2f, 1.2f));
             Engine.SetAmbience(profile.Ambience);
@@ -189,8 +193,7 @@ public sealed class GameAudio : IDisposable
         if (_disposed || !_settings.SoundEffects) return;
         try
         {
-            int root = _place is { } p ? _tuning.Music(p).RootMidi : 60;
-            Engine.PlayCue(_tuning.Cue(sound), 1f, Sfx.KeyShift(root));
+            Engine.PlayCue(_tuning.Cue(sound), 1f, Sfx.KeyShift(KeyRoot));
         }
         catch
         {
@@ -204,7 +207,7 @@ public sealed class GameAudio : IDisposable
         if (_disposed || !_settings.SoundEffects) return;
         try
         {
-            Engine.PlayCue(ChimeScale.Tap(_tuning.Music(_place ?? MusicPlace.Farm), index, duckGain, duckSeconds), 1f, 0f);
+            Engine.PlayCue(ChimeScale.Tap(InKey(), index, duckGain, duckSeconds), 1f, 0f);
         }
         catch
         {
@@ -218,12 +221,19 @@ public sealed class GameAudio : IDisposable
         if (_disposed || !_settings.SoundEffects || notes.Count == 0) return;
         try
         {
-            Engine.PlayCue(ChimeScale.Echo(_tuning.Music(_place ?? MusicPlace.Farm), notes, stepMs), volume, 0f);
+            Engine.PlayCue(ChimeScale.Echo(InKey(), notes, stepMs), volume, 0f);
         }
         catch
         {
             // silence is fine
         }
+    }
+
+    /// <summary>The place's profile in the key of the piece playing, for the chimes.</summary>
+    private MusicProfile InKey()
+    {
+        var profile = _tuning.Music(_place ?? MusicPlace.Farm);
+        return _place is null ? profile : profile with { RootMidi = KeyRoot };
     }
 
     /// <summary>How many lines have been spoken, and the last voice and how long it ran (for the Debug probe and the tests).</summary>
