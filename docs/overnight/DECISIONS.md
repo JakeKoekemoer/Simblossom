@@ -246,3 +246,6 @@
 | 241 | P27 | Farm Spring's tin whistle is the bank's Recorder (GM 74). | GM 78 "Whistle" is a person whistling. |
 | 242 | P27 | The sampled band plays at gain 2.5 on the music bus. | At 1.0 it was about 8 dB quieter than the old synth pieces. |
 | 243 | P27 | `tools/Simblossom.MusicLab` is a desktop-only project in the solution, used to render previews to `artifacts/music/` (now ignored by git). | The music has to be judged by ear. |
+| 244 | P27 | Every part of a composed piece plays at full level in the game; the old per-tune layer levels are no longer applied. | They muted some instruments (the spring harp and shaker), so the game would not have matched the preview. |
+| 245 | P27 | `Composer` and the old written tunes stay in the code, unused by the game. | About seventy tests are built on them; removing them is a cleanup of its own. |
+| 246 | P27 | The farm's speed, key and echo numbers change all four seasonal pieces in proportion. | One set of numbers per place, as before. |

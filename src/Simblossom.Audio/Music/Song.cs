@@ -46,14 +46,17 @@ internal sealed class Song
     private readonly string _id, _title;
     private readonly MusicPlace _place;
     private readonly int _bpm, _beatsPerBar, _rootMidi, _seed;
+    private readonly int[] _scale;
     private readonly List<Part> _parts = [];
     private readonly List<(Part Part, Written Note)> _notes = [];
     private readonly List<ControlEvent> _controls = [];
     private int _bars;
     private int _nextChannel;
 
-    public Song(string id, string title, MusicPlace place, int bpm, int beatsPerBar, int unitsPerBeat, int rootMidi, int seed)
+    /// <param name="scale">The seven notes of the mode above <paramref name="rootMidi"/>; major if not said.</param>
+    public Song(string id, string title, MusicPlace place, int bpm, int beatsPerBar, int unitsPerBeat, int rootMidi, int seed, int[]? scale = null)
     {
+        _scale = scale ?? [0, 2, 4, 5, 7, 9, 11];
         _id = id;
         _title = title;
         _place = place;
@@ -139,6 +142,7 @@ internal sealed class Song
             // A stable sort: at one moment, changes keep the order they were written in (pedal up before pedal down).
             Controls = _controls.Where(c => c.Start < loop).OrderBy(c => c.Start).ToArray(),
             RootMidi = _rootMidi,
+            Scale = _scale,
             ReverbRoom = 0.5f,
             ReverbWet = 0.2f,
         };
@@ -251,6 +255,31 @@ internal sealed class Section
                 for (int s = 0; s < strings.Length; s++)
                     Add(part, tick + s * 3, (next - u) * Unit, strings[s], hard - s * 2);
             }
+        }
+    }
+
+    /// <summary>A banjo roll: the thumb and two fingers going round the chord, one note to a unit.</summary>
+    public void Roll(Part part, int velocity = 58)
+    {
+        int[] fingers = Units == 8 ? [0, 1, 3, 0, 2, 3, 1, 3] : [0, 1, 3, 2, 1, 3];
+        for (int bar = 0; bar < Bars; bar++)
+        {
+            for (int u = 0; u < Units; u++)
+            {
+                int tick = bar * _song.BarTicks + u * Unit;
+                Add(part, tick, Unit, At(tick).Chord.Tones(55, 4)[fingers[u]], velocity + (u % 3 == 0 ? 8 : -4));
+            }
+        }
+    }
+
+    /// <summary>The bass of a waltz: one note on the first beat, the chord's bass and its fifth by turns.</summary>
+    public void WaltzBass(Part part, int velocity = 78)
+    {
+        for (int bar = 0; bar < Bars; bar++)
+        {
+            var chord = At(bar * _song.BarTicks).Chord;
+            int root = chord.BassFrom(31);
+            Add(part, bar * _song.BarTicks, 4 * Unit, bar % 2 == 0 ? root : chord.Nearest(root + 7), velocity);
         }
     }
 

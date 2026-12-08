@@ -121,6 +121,32 @@ public class SongTests
     }
 
     [Fact]
+    public void ABanjoRoll_FillsEveryUnit_WithChordNotesInReachOfTheBanjo()
+    {
+        var song = NewSong();
+        var banjo = song.Instrument(105, Patches.NylonGuitar, Layer.Pulse, Feel.Plucked);
+        song.Section("D | A7", s => s.Roll(banjo));
+
+        var score = song.Build();
+
+        Assert.Equal(16, score.Events.Length);
+        Assert.All(score.Events, e => Assert.InRange(e.Midi, 55, 72));
+        Assert.All(score.Events.Take(8), e => Assert.Contains(e.Midi % 12, new[] { 2, 6, 9 }));
+    }
+
+    [Fact]
+    public void AWaltzBass_PlaysOnceABar_RootThenFifth()
+    {
+        var song = new Song("w", "W", MusicPlace.Village, bpm: 110, beatsPerBar: 3, unitsPerBeat: 2, rootMidi: 62, seed: 1);
+        var bass = song.Instrument(32, Patches.UprightBass, Layer.Bass, Feel.Plucked);
+        song.Section("D | D", s => s.WaltzBass(bass));
+
+        var score = song.Build();
+
+        Assert.Equal([38, 45], score.Events.Select(e => (int)e.Midi).ToArray());
+    }
+
+    [Fact]
     public void ItPlays_WithAndWithoutTheSoundFont()
     {
         foreach (var sampled in new[] { false, true })

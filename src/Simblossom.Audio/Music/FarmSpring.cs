@@ -6,12 +6,12 @@ namespace Simblossom.Audio.Music;
 /// </summary>
 internal static class FarmSpring
 {
-    private const string ATune = """
+    internal const string ATune = """
         B4:2 D5:2 {A5}G5:3 F#5:1 | E5:2 D5:1 E5:1 B4:4 | C5:2 E5:2 G5:2 E5:2 | F#5:3 E5:1 {E5}D5:4 |
         B4:2 D5:2 G5:2 A5:2 | {C6}B5:3 A5:1 G5:2 E5:2 | C5:2 E5:2 D5:2 F#5:2 | G5:6 r:2
         """;
 
-    private const string AChords = "G | Em7 | C | D | G | Cmaj7 | Am7 D | G";
+    internal const string AChords = "G | Em7 | C | D | G | Cmaj7 | Am7 D | G";
     private const string BChords = "Em | C | G | D | Em | C | Am7 | D7sus4 D7";
     private const string CChords = "Cadd9 | G/B | Am7 | G | Cadd9 | G/B | Am7 | D7sus4 D7";
 
@@ -25,7 +25,7 @@ internal static class FarmSpring
         B5:4 G5:2 A5:2 | B5:4 G5:4 | E5:4 C6:4 | A5:6 r:2
         """;
 
-    private const string Counter = """
+    internal const string Counter = """
         p D4:8 | G4:8 | E4:8 | F#4:4 A4:4 | B4:8 | G4:4 E4:4 | E4:4 F#4:4 | G4:6 r:2
         """;
 

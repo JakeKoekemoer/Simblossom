@@ -1,62 +1,51 @@
 # Audio (short)
 
-Everything you hear is calculated: no recordings. The synthesiser, mixer, reverb and sequencer in `src/Simblossom.Audio` came from the owner's
-PopBlocks project (SPEC 3.9); what is played on it, the music and the voices, is Simblossom's own.
+The music is played on sampled instruments: MeltySynth (MIT) reading the GeneralUser GS SoundFont (see `THIRD-PARTY-NOTICES.md`).
+The sound effects, ambience and character voices are still calculated by the game's own synthesiser. If the SoundFont cannot be
+read, that synthesiser plays the music too, with a stand-in patch for each instrument.
 
-## The soundtrack (changed 12 Nov)
+## The soundtrack (P27)
 
-The first soundtrack sounded exactly like PopBlocks: every place was a warm pad, a soft bass and a pentatonic melody that wandered up and down
-a step at random over a lot of reverb, with only the key and tempo changed. It is now a countryside folk band playing written tunes.
+Ten pieces, each two to three minutes before it comes round, each in `src/Simblossom.Audio/Music/`.
 
-| Place | Piece | Key and time | Tempo | Lead, band | Feel |
-|---|---|---|---|---|---|
-| Farm | Morning Dew | G major, 4/4 | 92 | whistle; fingerpicked guitar, upright bass, shaker; a fiddle drone in the middle | easy, outdoors, with birdsong |
-| Village | Market Lane Waltz | D major, 3/4 | 112 | fiddle; accordion chords on 2 and 3, bass on 1; a guitar joins the second time round | a waltz |
-| Market | Saturday Jig | A major, 6/8 | 112 | fiddle; strummed guitar, bass and fifth, boot stomps, clave; an accordion joins | a jig |
-| Evening | Lullaby for the Field | F major, 3/4 | 58 | music box; harp arpeggios, one low bass note a bar | the quietest, no percussion |
-| Intro city | The Last Commute | A minor, 4/4 | 66 | felt piano with rests; syncopated left hand, ticking clave | lonely, sparse |
-| Finale | A Different Kind of Success | G major, 4/4 | 84 | fiddle plays the Farm's tune; strummed guitar, stomps, shaker, held accordion | the whole band |
+| Place | Piece | Key and time | Tempo | Instruments |
+|---|---|---|---|---|
+| Farm, spring | Morning Dew | G major, 4/4 | 92 | recorder (as tin whistle), fiddle, nylon guitar, double bass, harp, cello, strings, shaker |
+| Farm, summer | Long Afternoon | D major, 4/4 | 104 | fiddle, flute, steel guitar, banjo, double bass, hand drums |
+| Farm, autumn | Falling Leaves | E dorian, 3/4 | 96 | clarinet, accordion, cello, nylon guitar, double bass |
+| Farm, winter | Quiet Snow | C major, 4/4 | 72 | celesta, flute, harp, piano, soft strings |
+| Village | Market Lane Waltz | D major, 3/4 | 112 | accordion, fiddle, guitar, double bass |
+| Market | Saturday Jig | A major, 6/8 | 112 | fiddle, recorder, steel guitar, double bass, hand drum, tambourine |
+| Evening | Lullaby for the Field | F major, 3/4 | 58 | piano, cello, harp, soft strings |
+| Intro city | The Last Commute | A minor, 4/4 | 66 | piano, clarinet, soft strings |
+| Finale | A Different Kind of Success | G major, 4/4 | 84 | piano, oboe, flute, harp, strings, cello |
 
-Each tune is sixteen bars written out in `MusicProfiles` (scale degrees and lengths, so it can be read and changed): a verse, an answer, a
-contrasting middle and the return. The Finale is the Farm's tune again, so the game ends on the melody it started with.
-`Composer` turns a profile into a score: the written tune on the lead, the accompaniment for the place's style, the bass, a counter
-instrument in the bars the profile names, and hand percussion. The same profile always gives the same score.
+The four farm pieces open on the same four-note figure (autumn bends it into its mode), and the finale is the spring tune again,
+so the game ends on the melody it started with. The intro's first page is the farm in spring.
 
-New instruments (`Patches`, same synthesiser, different recipes): nylon guitar, fiddle (twelve harmonics, bow rasp, vibrato), accordion
-(three reeds a hair apart), tin whistle (a nearly pure tone with breath), upright bass, music box, harp, felt piano, shaker, clave,
-boot stomp and a little bird chirp. None of the old PopBlocks pads, bells or plucks plays in the music (a test checks this).
+### Writing and changing a piece
 
-I cannot listen to it: the checks are structural (the tunes repeat and answer, the meters and tempos differ, each style plays what it should,
-the Finale plays the Farm's tune) and acoustic (finite, never clipping, sensible levels). Please listen and tell me what to change.
-The tunes are plain text, so a note or a chord is a one-line edit.
+A piece is a `Song`: instruments, then sections one after another, each with its chords. A tune is plain text
+(`G4:2 {A4}B4:6 | r:4 D5:4`: pitch and length in units, bars checked); accompaniments are worked out from the chords
+(`Pick`, `Strum`, `Roll`, `Waltz`, `WaltzBass`, `Jig`, `Bass`, `Pad`, `Arpeggio`, `Beat`). `Song.Build` adds what a player would:
+small differences in timing and strength, accents, a swell over each phrase, vibrato, the sustain pedal. It is seeded, so a piece
+is the same every time.
 
-### Variety (13 Nov)
+To hear them on the PC (WAV files in `artifacts/music/`):
 
-The owner found the new soundtrack better but still very monotone: one instrument played the tune at one loudness over one pattern,
-and the loop came round after sixteen bars. Now every tune plays at least twice before the loop starts again (the Market's jig three
-times; only the short city piece once), and the arrangement changes every four bars. A profile's `Arrangement` is one letter per phrase:
+```powershell
+.\scripts\audio\render-previews.ps1
+```
 
-| Letter | What happens for those four bars |
-|---|---|
-| t | the plain tune with the full band |
-| q | quiet: no percussion, everyone softer |
-| c | the other instrument takes the tune and the lead rests (the fiddle for the whistle, the guitar for the fiddle, a whistle for the music box) |
-| h | harmony: the other instrument plays a third below the tune |
-| o | ornamented: grace notes on the long notes, played out a little louder |
+The game's season picks the farm piece (`GameAudio.SetSeason`). The sound numbers in Settings (speed, key, echo) still work; the
+farm's three change all four seasons in proportion. The little sounds and chimes follow the key and mode of the piece playing.
 
-| Place | Loop | Arrangement |
-|---|---|---|
-| Farm | 32 bars, 83 s | `t t t t / c h o q`: the fiddle takes the verse, whistle and fiddle in thirds, the whistle ornaments the middle, a quiet close |
-| Village | 32 bars, 51 s | `t t q t / c t h o` |
-| Market | 48 bars, 51 s | `t t q t / h t c o / t h o q` |
-| Evening | 32 bars, 99 s | `t t t t / o c t q` |
-| Intro city | 16 bars, 58 s | `t t c q` |
-| Finale | 32 bars, 91 s | `t t t t / h o c t` |
+`Composer` and the written tunes in `MusicProfiles` are the previous soundtrack. The game no longer plays them (a profile still
+gives each place its standard speed and key, its echo and its ambience); only tests use `Composer`.
 
-Two smaller things happen all the time: each four-bar phrase swells towards its third bar and falls away in the fourth, and in the
-four-beat pieces the bass walks up two notes into the next phrase. Tests check each of these (the handed-over tune is the same notes,
-the harmony is a third below and in the key, the grace notes leave the tune intact, the quiet phrase has no percussion, the phrase swells,
-the bass lands a step below where it is going).
+**Checks:** `PieceTests` hold every piece to its length, its instruments being in the SoundFont and in their ranges, every part
+being audible in the game, a clean join where it loops, a sensible level without clipping, and the chimes being in key. They cannot
+tell whether it is pleasant: that is what the previews are for.
 
 ## Character voices (rebuilt 13 Nov)
 

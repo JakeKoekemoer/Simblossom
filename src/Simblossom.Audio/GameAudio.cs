@@ -37,6 +37,8 @@ public sealed class GameAudio : IDisposable
 
     /// <summary>The root note of the piece playing, which the little sounds are tuned to.</summary>
     public int KeyRoot { get; private set; } = 60;
+
+    private int[]? _scale;
     private readonly Dictionary<(string Voice, string Text), float[]> _speech = [];
     private int _speechToken;
     private readonly IAudioSettings _settings;
@@ -149,16 +151,26 @@ public sealed class GameAudio : IDisposable
         Load(place);
     }
 
+    /// <summary>What the engine is asked to play for a place: its piece, with every part at the level it was written.</summary>
+    internal ScoreRequest Request(MusicPlace place)
+    {
+        var key = (place, place == MusicPlace.Farm ? _season : MusicSeason.Spring);
+        if (!_scores.TryGetValue(key, out var score)) _scores[key] = score = Soundtrack.For(_tuning.Music(place), key.Item2);
+        var layers = new float[MusicScore.LayerCount];
+        Array.Fill(layers, 1f);
+        return new ScoreRequest(score, 0, StateMask.All, layers, 1.2f, 1.2f);
+    }
+
     private void Load(MusicPlace place)
     {
         try
         {
             var profile = _tuning.Music(place);
-            var key = (place, place == MusicPlace.Farm ? _season : MusicSeason.Spring);
-            if (!_scores.TryGetValue(key, out var score)) _scores[key] = score = Soundtrack.For(profile, key.Item2);
-            KeyRoot = score.RootMidi;
+            var request = Request(place);
+            KeyRoot = request.Score!.RootMidi;
+            _scale = request.Score.Scale;
 
-            Engine.LoadScore(new ScoreRequest(score, 0, StateMask.All, Composer.LayerTargets(profile), 1.2f, 1.2f));
+            Engine.LoadScore(request);
             Engine.SetAmbience(profile.Ambience);
             Output.SetFocusWanted(_settings.Music);
         }
@@ -229,11 +241,11 @@ public sealed class GameAudio : IDisposable
         }
     }
 
-    /// <summary>The place's profile in the key of the piece playing, for the chimes.</summary>
-    private MusicProfile InKey()
+    /// <summary>The place's profile in the key and mode of the piece playing, for the chimes.</summary>
+    internal MusicProfile InKey()
     {
         var profile = _tuning.Music(_place ?? MusicPlace.Farm);
-        return _place is null ? profile : profile with { RootMidi = KeyRoot };
+        return _scale is null ? profile : profile with { RootMidi = KeyRoot, Scale = _scale, Minor = _scale[2] == 3 };
     }
 
     /// <summary>How many lines have been spoken, and the last voice and how long it ran (for the Debug probe and the tests).</summary>

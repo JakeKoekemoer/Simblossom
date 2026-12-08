@@ -18,9 +18,11 @@ public sealed class AudioTuning(IReadOnlyDictionary<string, double> values)
         };
         foreach (var music in MusicProfiles.All)
         {
-            all.Add(new($"audio:music.{music.Place}.tempo", $"\"{music.Name}\": speed (beats a minute)", music.TempoBpm, 40, 220, 2));
-            all.Add(new($"audio:music.{music.Place}.key", $"\"{music.Name}\": key (semitones)", 0, -12, 12, 1));
-            all.Add(new($"audio:music.{music.Place}.reverb", $"\"{music.Name}\": echo (%)", Percent(music.ReverbWet), 0, 100, 2));
+            // The farm has a tune for each season; its numbers change all four in proportion.
+            string tune = music.Place == MusicPlace.Farm ? "The farm, all seasons" : $"\"{music.Name}\"";
+            all.Add(new($"audio:music.{music.Place}.tempo", $"{tune}: speed (beats a minute)", music.TempoBpm, 40, 220, 2));
+            all.Add(new($"audio:music.{music.Place}.key", $"{tune}: key (semitones)", 0, -12, 12, 1));
+            all.Add(new($"audio:music.{music.Place}.reverb", $"{tune}: echo (%)", Percent(music.ReverbWet), 0, 100, 2));
         }
         foreach (var sound in Enum.GetValues<Sound>())
         {

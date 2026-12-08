@@ -45,6 +45,15 @@ public class SeasonTests
     }
 
     [Fact]
+    public void TheFarmsSoundNumbers_AreNamedForTheWholeYear()
+    {
+        var farm = AudioTuning.Numbers().Where(n => n.Key.StartsWith("audio:music.Farm.", StringComparison.Ordinal)).ToList();
+
+        Assert.Equal(3, farm.Count);
+        Assert.All(farm, n => Assert.StartsWith("The farm, all seasons:", n.Name));
+    }
+
+    [Fact]
     public void BeforeAnyPlaceIsChosen_NothingPlays()
     {
         var audio = Audio();

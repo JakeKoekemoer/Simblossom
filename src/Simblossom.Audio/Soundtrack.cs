@@ -15,10 +15,22 @@ public enum MusicSeason
 internal static class Soundtrack
 {
     /// <summary>The piece for a place, with the player's tuning already in <paramref name="tuned"/>.</summary>
-    public static MusicScore For(MusicProfile tuned, MusicSeason season) => (tuned.Place, season) switch
+    public static MusicScore For(MusicProfile tuned, MusicSeason season) => Tuned(Written(tuned.Place, season), tuned);
+
+    private static MusicScore Written(MusicPlace place, MusicSeason season) => place switch
     {
-        (MusicPlace.Farm, MusicSeason.Spring) => Tuned(FarmSpring.Write(), tuned),
-        _ => Composer.Compose(tuned),
+        MusicPlace.Village => VillageWaltz.Write(),
+        MusicPlace.Market => MarketJig.Write(),
+        MusicPlace.Evening => EveningLullaby.Write(),
+        MusicPlace.IntroCity => CityCommute.Write(),
+        MusicPlace.Finale => Finale.Write(),
+        _ => season switch
+        {
+            MusicSeason.Summer => FarmSummer.Write(),
+            MusicSeason.Autumn => FarmAutumn.Write(),
+            MusicSeason.Winter => FarmWinter.Write(),
+            _ => FarmSpring.Write(),
+        },
     };
 
     /// <summary>
