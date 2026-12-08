@@ -448,3 +448,86 @@ public class CafeOrderTests
         Assert.True(SlipService.Waiting(s).Count <= Content.Rules.SlipWaitingCap);
     }
 }
+
+/// <summary>The mill estate's flour wagon (Appendix B17): no packing, no cart trip.</summary>
+public class FlourWagonTests
+{
+    private static readonly GameContent Content = TestContent.Real;
+
+    private static GameState NewState(int mill)
+    {
+        var state = new GameState
+        {
+            Seed = 1,
+            Rng = RngStreams.FromSeed(1),
+            Forecast = Forecast.Create(GameDate.Start, Content.Weather, Pcg32.Seeded(1, 1)),
+            Player = new PlayerState { Stamina = new Domain.Player.Stamina(100, 100) },
+            Inventory = new PlayerInventory(200, 500),
+            Wallet = new Wallet(0),
+        };
+        foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
+        state.BuildingLevels[Buildings.Mill] = mill;
+        return state;
+    }
+
+    /// <summary>Slip #13: 8 lettuce and 6 potatoes.</summary>
+    private static GameState WithSlip(int mill, int lettuce = 8, int potatoes = 6)
+    {
+        var s = NewState(mill);
+        var update = new StoryUpdate();
+        update.Completed.Add(Content.Story.Chapters.SelectMany(c => c.Objectives).Single(o => o.Id == "c1c"));
+        SlipService.QueueStorySlips(s, Content, update);
+        SlipService.Night(s, Content, 1, s.Rng.Get(RngStreams.Orders));
+        if (lettuce > 0) InventoryService.Add(s.Inventory, "lettuce", Quality.Standard, lettuce);
+        if (potatoes > 0) InventoryService.Add(s.Inventory, "potato", Quality.Standard, potatoes);
+        return s;
+    }
+
+    [Fact]
+    public void TheWagon_DeliversWithoutAnyPacking()
+    {
+        var s = WithSlip(mill: 5);
+
+        Assert.True(SlipService.CanSend(s, Content, SlipService.Find(s, 13)!));
+        Assert.True(SlipService.Deliver(s, Content, 13, out var delivery).Ok);
+
+        Assert.Equal(180, delivery.Coins);
+        Assert.Equal(0, s.Inventory.CountEverywhere("lettuce"));
+        Assert.Empty(SlipService.Waiting(s));
+    }
+
+    [Fact]
+    public void WithoutTheMillEstate_TheCratesStillHaveToBePacked()
+    {
+        var s = WithSlip(mill: 4);
+
+        Assert.False(SlipService.CanSend(s, Content, SlipService.Find(s, 13)!));
+        Assert.StartsWith("Pack every crate first", SlipService.Deliver(s, Content, 13, out _).Reason);
+    }
+
+    [Fact]
+    public void TheWagon_SaysWhatIsStillMissing()
+    {
+        var s = WithSlip(mill: 5, lettuce: 5);
+
+        var result = SlipService.Deliver(s, Content, 13, out _);
+
+        Assert.False(result.Ok);
+        Assert.Equal("The wagon still needs 3 more lettuce.", result.Reason);
+        Assert.False(SlipService.CanSend(s, Content, SlipService.Find(s, 13)!));
+        Assert.Equal(5, s.Inventory.CountEverywhere("lettuce"));
+    }
+
+    [Fact]
+    public void TheWagon_LeavesWhatIsPackedForAnotherSlip()
+    {
+        var s = WithSlip(mill: 5);
+        var other = SlipService.Roll(s, Content, "school_cook", Pcg32.Seeded(3, 1))!;
+        s.Notes[SlipService.ListNote] += "\n" + $"{other.Id}\tR\t10\tAnother\t\tschool_cook:30\tlettuce:2:school_cook";
+        Assert.True(SlipService.TogglePack(s, Content, other.Id, "school_cook").Ok);
+
+        var result = SlipService.Deliver(s, Content, 13, out _);
+
+        Assert.Equal("The wagon still needs 2 more lettuce.", result.Reason);
+    }
+}

@@ -388,15 +388,47 @@ public static class SlipService
 
     public static int PackedCount(GameState s, SlipInstance slip) => slip.Addresses.Count(a => IsPacked(s, slip.Id, a));
 
-    /// <summary>"Set off with the cart": every crate must be packed. Takes the items, pays, adds friendship.</summary>
+    /// <summary>The mill estate's flour wagon (mill Lv5) takes a slip straight from the satchel and shed.</summary>
+    public static bool ByWagon(GameState s) => s.Level(Buildings.Mill) >= 5;
+
+    /// <summary>What the wagon is short of, leaving alone whatever is packed in crates for other slips.</summary>
+    private static List<string> WagonShort(GameState s, GameContent content, SlipInstance slip)
+    {
+        var missing = new List<string>();
+        foreach (var item in slip.Lines.GroupBy(l => l.Item))
+        {
+            int need = item.Sum(l => l.Quantity);
+            int have = Math.Max(0, s.Inventory.CountEverywhere(item.Key) - ReservedByOthers(s, item.Key, slip.Id));
+            if (have < need) missing.Add($"{need - have} more {content.Item(item.Key).Name.ToLowerInvariant()}");
+        }
+        return missing;
+    }
+
+    private static int ReservedByOthers(GameState s, string item, int slipId) =>
+        Waiting(s).Where(other => other.Id != slipId)
+            .Sum(other => other.Lines.Where(l => l.Item == item && IsPacked(s, other.Id, l.Address)).Sum(l => l.Quantity));
+
+    /// <summary>Whether the slip can go now: every crate packed, or the wagon has all it needs.</summary>
+    public static bool CanSend(GameState s, GameContent content, SlipInstance slip) =>
+        ByWagon(s) ? WagonShort(s, content, slip).Count == 0 : PackedCount(s, slip) == slip.Addresses.Count;
+
+    /// <summary>"Set off with the cart" (every crate packed) or "Send the flour wagon". Takes the items, pays, adds friendship.</summary>
     public static ActionResult Deliver(GameState s, GameContent content, int slipId, out SlipDelivery delivery)
     {
         delivery = default;
         var slip = Find(s, slipId);
         if (slip is null) return ActionResult.Refused("That slip isn't in the box any more.");
 
-        int packed = PackedCount(s, slip), total = slip.Addresses.Count;
-        if (packed < total) return ActionResult.Refused($"Pack every crate first: {packed} of {total} are ready.");
+        if (ByWagon(s))
+        {
+            var missing = WagonShort(s, content, slip);
+            if (missing.Count > 0) return ActionResult.Refused($"The wagon still needs {string.Join(" and ", missing)}.");
+        }
+        else
+        {
+            int packed = PackedCount(s, slip), total = slip.Addresses.Count;
+            if (packed < total) return ActionResult.Refused($"Pack every crate first: {packed} of {total} are ready.");
+        }
 
         foreach (var line in slip.Lines)
         {

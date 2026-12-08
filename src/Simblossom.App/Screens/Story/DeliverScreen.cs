@@ -7,7 +7,7 @@ using Simblossom.Contracts;
 
 namespace Simblossom.App.Screens.Story;
 
-/// <summary>"Deliver order slip" (Appendix D): pack a crate for each address, then set off with the cart.</summary>
+/// <summary>"Deliver order slip" (Appendix D): pack a crate for each address, then set off with the cart; with the mill estate, send the flour wagon instead.</summary>
 public sealed class DeliverScreen : GameScreen
 {
     private readonly VerticalStackLayout _crates = new() { Spacing = 8 };
@@ -52,9 +52,10 @@ public sealed class DeliverScreen : GameScreen
         }
 
         _title.Text = $"Deliver {slip.Title.ToLowerInvariant()}";
-        _counter.Text = $"{slip.PackedCount} of {slip.Addresses.Count} crates packed";
+        _counter.Text = slip.ByWagon ? "No packing needed" : $"{slip.PackedCount} of {slip.Addresses.Count} crates packed";
         _note.Text = $"{slip.NoDeadline} It pays {slip.RewardCoins} coins, and a little friendship at every address.";
-        _go.Kind = slip.AllPacked ? ButtonKind.Main : ButtonKind.NotYet;
+        _go.Text = slip.ByWagon ? "Send the flour wagon" : "Set off with the cart";
+        _go.Kind = slip.CanSend ? ButtonKind.Main : ButtonKind.NotYet;
 
         _crates.Children.Clear();
         foreach (var address in slip.Addresses)
@@ -77,7 +78,7 @@ public sealed class DeliverScreen : GameScreen
             row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
             row.Add(new AssetIcon(address.Portrait, 46) { VerticalOptions = LayoutOptions.Center }, 0);
             row.Add(new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center, Children = { name, lines } }, 1);
-            row.Add(pack, 2);
+            if (!slip.ByWagon) row.Add(pack, 2);
             _crates.Children.Add(Ui.Flat(Ui.Panel($"deliver.crate.{address.ResidentId}", row, radius: 16, padding: new Thickness(14, 8))));
         }
         Host.Report();

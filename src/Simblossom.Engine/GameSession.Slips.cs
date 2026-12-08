@@ -46,7 +46,7 @@ public sealed partial class GameSession
             }
             int packed = addresses.Count(a => a.Packed);
             rows.Add(new SlipRow(slip.Id, $"Order slip #{slip.Id}", slip.Recurring, addresses, slip.Note, slip.Clue, slip.RewardCoins,
-                packed, packed == addresses.Count, SlipService.NoDeadline));
+                packed, packed == addresses.Count, SlipService.NoDeadline, SlipService.ByWagon(State), SlipService.CanSend(State, Content, slip)));
         }
         return new SlipsSnapshot(rows, SlipService.DeliveredCount(State));
     }

@@ -278,7 +278,9 @@ public sealed record SlipRow(
     int RewardCoins,
     int PackedCount,
     bool AllPacked,
-    string NoDeadline);
+    string NoDeadline,
+    bool ByWagon = false,
+    bool CanSend = false);
 
 public sealed record SlipsSnapshot(IReadOnlyList<SlipRow> Waiting, int Delivered);
 
