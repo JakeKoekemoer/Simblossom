@@ -163,7 +163,7 @@ public sealed class CreditsScreen : GameScreen
                 Section("Design and story", "The Hedgerow Tales design, the village and its people."),
                 Section("Code", "C# and .NET MAUI. Every rule is tested; every day is the same for everyone with the same seed."),
                 Section("Type", "Fraunces and Nunito, under the SIL Open Font License."),
-                Section("Sound", "Made as the game runs, from the PopBlocks audio engine. No recordings."),
+                Section("Sound", "Music played by MeltySynth with the GeneralUser GS instruments, by S. Christian Collins. Effects and voices are made as the game runs."),
                 Section("Saves", "Everything stays on your phone. Nothing is sent anywhere."),
                 Ui.Text("Thank you for playing. There was never a deadline.", 14, Fonts.NunitoExtraBold),
             },

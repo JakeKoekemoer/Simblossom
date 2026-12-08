@@ -38,7 +38,7 @@ The session runs without a person. It never stops to ask. It commits after every
 - Buildings with levels (farmhouse 10, the rest 5), field fences, build lots, land to buy, a workshop, a kitchen, a mill, animals, bees and an orchard.
 - Seven residents with hearts, schedules and dialogue. A journal of story tasks, order slips and neighbours.
 - The full story: the Prologue, Chapters 1–5, the finale, two endings and post-game play.
-- A paper-doll character creator and wardrobe. Procedural music and sound (from PopBlocks). Accessibility settings. Local saves, plus backup and restore through the share sheet and file picker.
+- A paper-doll character creator and wardrobe. Music on sampled instruments and made-as-you-play sound (§3.9). Accessibility settings. Local saves, plus backup and restore through the share sheet and file picker.
 - Tested domain and engine code, a UI sweep of every control on the emulator, and the docs `PROGRESS.md`, `BLOCKERS.md`, `DECISIONS.md` and a ticked morning checklist.
 
 # 3. Technical detail, stack and considerations
@@ -61,7 +61,7 @@ The session runs without a person. It never stops to ask. It commits after every
 | Rules | Plain `net10.0` class libraries (Domain, Engine) |
 | Content and saves | `System.Text.Json` (source-generated `JsonSerializerContext`), JSON files |
 | DI and logging | `Microsoft.Extensions.DependencyInjection` (built into MAUI), `Microsoft.Extensions.Logging` to logcat |
-| Audio | Procedural synthesiser ported from PopBlocks (pure C#) + Android `AudioTrack` output |
+| Audio | `MeltySynth` (SoundFont synthesiser, pure C#) for music and tonal effects; the procedural synthesiser ported from PopBlocks for noise effects, ambience, voices and as the fallback; Android `AudioTrack` output |
 | Tests | xUnit (dev-only) |
 
 **Approved NuGet packages (the only ones allowed, OWN F27):**
@@ -70,6 +70,8 @@ The session runs without a person. It never stops to ask. It commits after every
 | MAUI implicit packages (`Microsoft.Maui.Controls`, `Microsoft.Maui.Graphics`, …) | App | Framework |
 | `Microsoft.Maui.Graphics` (same version as the MAUI workload) | Rendering | `ICanvas`/`PathF` types in a plain library, so rendering code is testable |
 | `Microsoft.Extensions.Logging.Debug` | App (Debug only) | MAUI template default |
+| `MeltySynth` 2.4.1 | Audio | SoundFont synthesiser for the soundtrack (owner, 8 Dec) |
+| `Xamarin.Google.Android.Play.Asset.Delivery` 2.3.0.8 | App | Google Play downloads the art and SoundFont after install (owner, 8 Dec) |
 | `Microsoft.NET.Test.Sdk` 17.12.0, `xunit` 2.9.3, `xunit.runner.visualstudio` 3.0.0 | tests only | Same versions PopBlocks uses on this machine |
 
 Use Central Package Management (`Directory.Packages.props`). Adding anything else is forbidden: if something seems to need a package, write the code, or take the fallback and log a blocker. Banned outright (V2 §10.2): Unity/Unreal/Godot/Stride/MonoGame, SkiaSharp, EF Core, SQLite, Newtonsoft.Json, CommunityToolkit, animation frameworks, analytics, ads, cloud SDKs.
@@ -133,6 +135,8 @@ Use Central Package Management (`Directory.Packages.props`). Adding anything els
 - **Amended 12 Nov (owner):** the music profiles above sounded exactly like PopBlocks, so the soundtrack was rewritten: written folk tunes for a countryside band (whistle, fiddle, accordion, guitar, upright bass, harp, music box, felt piano, shaker, clave, stomps), with a waltz, a jig and a lullaby among them. See docs/AUDIO.md. The profile keys and tempos in the line above no longer apply.
 - Dialogue ducks music to about 62% (PopBlocks behaviour). Settings: Music on/off + volume, Sound effects on/off + volume, Character voices on/off + volume (D2). Dialogue is spoken by synthesised babble (docs/AUDIO.md). Audio failures only ever mean silence.
 - Port PopBlocks' audio tests that still apply into `tests/Simblossom.Audio.Tests`.
+- **Amended 8 Dec (owner): real instruments.** The music and the tonal sound effects play through `MeltySynth` from the GeneralUser GS SoundFont (`Resources/Raw/audio/`). Ten pieces: Farm in four seasons, Village, Market, Evening, Intro city, Finale. Noise effects, ambience and voices stay procedural. With no SoundFont the procedural synthesiser plays everything. See docs/AUDIO.md.
+- **Amended 8 Dec (owner): delivery.** In the Play bundle the art and the SoundFont are one fast-follow asset pack (`gameassets`): Google Play downloads it right after install, and the game shows a download screen if it is opened first. APK builds carry everything inside. The app itself still makes no network calls and asks for no INTERNET permission.
 
 ## 3.10 Testing (OWN E20: TDD + emulator)
 - **TDD rule:** for every rule in Appendix B and every Engine behaviour, write the failing test first, see it fail (`dotnet test --filter`), write the code, see it pass, then commit. Test names describe behaviour: `Lettuce_GrowsOneStagePerWateredNight`, `DryNight_Classic_AddsDrySpell_RelaxedDoesNot`.

@@ -237,3 +237,7 @@
 | 232 | P26 | The green button reads Clear, Pick, Fish or No rod away from plots; the moon button always stays. | One word that names the action; the moon ends the day and is not a tool. |
 | 233 | P26 | The walkthrough's "Your tools" step stays where it is; the dock comes out while a step points at it. | Moving the step would have changed the order the walkthrough teaches in. |
 | 234 | P26 | Edge trees are drawn in two passes (back and sides under the scene, bottom over it), not in the sorted sprite batch. | The batch is capped at 256 sprites and the trees would crowd out the farm. |
+| 235 | P27 | Real instruments: `MeltySynth` 2.4.1 plays GeneralUser GS v2.0.3 (full bank, 30.8 MB, committed to git) for the music and the tonal effects. Noise effects, ambience and voices stay on the procedural synth, which is also the fallback. (owner) | The procedural music sounded 8-bit. |
+| 236 | P27 | Ten pieces: folk band for the Farm (one per season), Village and Market; piano and strings for Evening, Intro city and Finale. (owner) | Owner's choice of style and scope. |
+| 237 | P27 | Bundle builds put the art and the SoundFont in one fast-follow asset pack, `gameassets`; Play downloads it after install. Adds `Xamarin.Google.Android.Play.Asset.Delivery`. APK builds carry everything. (owner) | Owner's choice; the app itself still makes no network calls. |
+| 238 | P27 | The architecture test now allows `MeltySynth` and nothing else outside the runtime. | A deliberate spec change, not a weakened test. |

@@ -315,7 +315,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 23.20 | Off-season produce on the store's Buy tab (B9). | done | c1cba8d | 2334/2335 | off-season produce; P23-produce 3/3 |
 | 23.21 | Tuning, data: move every number written in C# into content; the tuning layer (limits, dials, phone-wide storage) over the loaded content, including season length (B30). | done | 1aedd33 | 2368/2369 | tuning layer, game-rules.json, season length |
 | 23.22 | Tuning, screens: the Tuning tab and "Every number" (B30). | done | 09d3b45 | 2381/2382 | Tuning tab and Every number; P23-tuning 10/10 |
-| 23.23 | `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`. | done | (pending) | 2381/2382 | 0.2.0 / code 3; all UI scripts pass; memory, settings and check-script fixes (DECISIONS 219-221) |
+| 23.23 | `Version.props` 0.2.0 / code 3 (only if nothing is unfinished); docs; the PROGRESS summary; UI checks (`scripts/ui/checks/P23-kitchen.ps1`) and screenshots `docs/overnight/screens/P23-*.png`. | done | 5082644 | 2381/2382 | 0.2.0 / code 3; all UI scripts pass; memory, settings and check-script fixes (DECISIONS 219-221) |
 
 ## Phase 24 - The building perks that were promised and not built (owner, 8 Dec)
 
@@ -337,6 +337,22 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 26.1 | Trees round the farm; the farmer stops short of them. | done | e21deb1 | | |
 | 26.2 | One green button; the tool dock only on a plot. | done | 06dfeda | | |
 | 26.3 | Bushes over the top seam, UI check scripts, docs. | done | this commit | 2452/2453 | P26-farm-hud 13/13 (DECISIONS 231-234) |
+
+## Phase 27 - Real instruments, a new soundtrack, assets from Play (owner, 8 Dec)
+
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 27.0 | Spec, MeltySynth and Play delivery packages, SoundFont. | done | (pending) | 2452/2453 | DECISIONS 235-238 |
+| 27.1 | Play asset pack and download screen. | pending |  |  |  |
+| 27.2 | Pluggable music voices. | pending |  |  |  |
+| 27.3 | MeltySynth on the music bus. | pending |  |  |  |
+| 27.4 | The app loads the SoundFont. | pending |  |  |  |
+| 27.5 | Score notation and humanising. | pending |  |  |  |
+| 27.6 | Seasonal farm music. | pending |  |  |  |
+| 27.7 | Farm Spring and the preview renderer. | pending |  |  |  |
+| 27.8 | The other nine pieces. | pending |  |  |  |
+| 27.9 | Tonal sound effects on samples. | pending |  |  |  |
+| 27.E | Emulator check and docs. | pending |  |  |  |
 
 ## Unfinished
 _None._

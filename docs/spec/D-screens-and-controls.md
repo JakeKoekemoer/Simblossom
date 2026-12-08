@@ -49,7 +49,7 @@ The approved design is the source of truth for layout, look and behaviour. Open 
 | Contract offer | Café restoration (picture left, panel right) | Letter left, terms right, "Keep it in the journal", "Talk to the neighbours". "There's no deadline on this." |
 | Finale choice | Market day results (dialog over scene) | Golden-hour backdrop, two option cards, "Not yet". |
 | Ending | Morning summary | Ending text (C8), golden-hour farm, "Roll credits", "Keep farming". |
-| Credits | Settings panel | Scrolling list: design, code, fonts (Fraunces, Nunito — SIL OFL), audio (procedural, from PopBlocks). Skippable. |
+| Credits | Settings panel | Scrolling list: design, code, fonts (Fraunces, Nunito — SIL OFL), audio (MeltySynth; GeneralUser GS by S. Christian Collins; effects from the PopBlocks engine). Skippable. |
 | Supplier board | Store counter (Buy tab) | Neighbour's goods, weekly stock left, Buy for N. |
 | Kitchen | Workshop | Tabs **Recipes** (23 dishes, silhouettes with hints, Cook; ×1 / ×5 / ×all from Lv2; Pickles offers With carrots / With turnips). The list is ordered **ready to cook first**, then missing ingredients, then not learned; a recipe not learned shows its silhouette with the name hidden ("? ? ?"). A header chip with the kitchen level ("Oven · Lv 3") opens the Kitchen row in Buildings & upgrades and **Requests** (Cook it / Send it over). B24, B25. |
 | Old Inn restoration | Café restoration | Give rows, then Reopen. B26. |

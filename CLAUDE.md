@@ -13,7 +13,7 @@ You are building Simblossom, an Android farming game in C# / .NET 10 / .NET MAUI
 6. **Layers:** no game rules in views, view models, event handlers or draw methods. Domain references nothing. The renderer never changes state.
 7. **Determinism:** no `DateTime.Now`, `Random.Shared` or real timers in Domain or Engine; integers for money.
 8. **Look and feel** comes from the approved design (`design/exports/`, `assets/`). Use the extracted art; don't redraw it. Colour is never the only cue; no clocks or countdowns.
-9. **Offline:** no network calls in the app, no INTERNET permission in Release, no analytics.
+9. **Offline:** no network calls in the app, no INTERNET permission in Release, no analytics. The one download is Google Play's own: it fetches the asset pack (art and SoundFont) after install.
 10. **Test on the emulator** at the end of every phase with adb (`scripts/ui/`). Look at the screenshots.
 
 ## Where things are

@@ -7,7 +7,7 @@
   .\scripts\Check-Dependencies.ps1
 #>
 $root = Split-Path -Parent $PSScriptRoot
-$approved = @('Microsoft.Maui.Controls', 'Microsoft.Maui.Graphics', 'Microsoft.Extensions.Logging.Debug', 'Microsoft.NET.Test.Sdk', 'xunit', 'xunit.runner.visualstudio')
+$approved = @('Microsoft.Maui.Controls', 'Microsoft.Maui.Graphics', 'Microsoft.Extensions.Logging.Debug', 'Microsoft.NET.Test.Sdk', 'xunit', 'xunit.runner.visualstudio', 'MeltySynth', 'Xamarin.Google.Android.Play.Asset.Delivery')
 $banned = 'SkiaSharp', 'Newtonsoft', 'EntityFramework', 'SQLite', 'CommunityToolkit', 'Firebase', 'Crashlytics', 'AppCenter', 'Analytics', 'AdMob', 'Ads', 'Sentry', 'Segment', 'Mixpanel', 'RestSharp', 'Refit', 'Polly', 'Grpc', 'Amazon', 'Azure', 'Unity', 'MonoGame', 'Godot'
 
 $failed = $false
