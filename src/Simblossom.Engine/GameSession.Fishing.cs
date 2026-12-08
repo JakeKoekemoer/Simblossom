@@ -43,7 +43,7 @@ public sealed partial class GameSession
     }
 
     /// <summary>The fish just landed, until it is kept or released. Null when there is none.</summary>
-    public FishInstance? PendingCatch { get; private set; }
+    public FishInstance? PendingCatch { get => State.WaitingCatch; private set => State.WaitingCatch = value; }
 
     /// <summary>Is a line out (casting, waiting, a bite or a reel)?</summary>
     public bool FishingActive => _fishing is { Active: true };
@@ -68,13 +68,9 @@ public sealed partial class GameSession
     private CommandResult DoKeepCatch()
     {
         if (PendingCatch is not { } fish) return CommandResult.Refused("There is no fish to keep.");
+        // 29.4: with nowhere to put it, it goes on waiting. Only Release lets a fish go.
+        if (FishInventory.Keep(State.Inventory, fish) is null) return CommandResult.Refused(FishInventory.SatchelFull);
         PendingCatch = null;
-        var item = FishInventory.Keep(State.Inventory, fish);
-        if (item is null)
-        {
-            Raise(new FishReleased(fish.SpeciesId, SatchelWasFull: true));
-            return CommandResult.Refused(FishInventory.SatchelFull);
-        }
         State.FishRecords.Kept(fish, Content.Fish);
         Raise(new FishKept(fish.SpeciesId, fish.LengthCm));
         RequestAutosave("fish");
@@ -90,7 +86,7 @@ public sealed partial class GameSession
         // Keep and Release are the choice itself. The finger leaves the reel button after the Catch card has opened.
         if (PendingCatch is null || command is KeepCatch or ReleaseCatch or HoldReel or TapBite) return null;
         // Nowhere to put it: it goes on waiting, and a new cast is what would lose it.
-        if (State.Inventory.Satchel.Free < 1) return command is CastLine ? CommandResult.Refused(FishInventory.SatchelFullWaiting) : null;
+        if (State.Inventory.Satchel.Free < 1) return command is CastLine ? CommandResult.Refused(FishInventory.SatchelFull) : null;
         DoKeepCatch();
         Touch();
         return null;
@@ -173,7 +169,7 @@ public sealed partial class GameSession
     {
         if (PendingCatch is not { } fish) return CommandResult.Refused("There is no fish to release.");
         PendingCatch = null;
-        Raise(new FishReleased(fish.SpeciesId, SatchelWasFull: false));
+        Raise(new FishReleased(fish.SpeciesId));
         return CommandResult.Done;
     }
 

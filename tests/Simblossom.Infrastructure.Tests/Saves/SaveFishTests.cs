@@ -33,6 +33,30 @@ public class SaveFishTests
     }
 
     [Fact]
+    public void AFishStillWaitingOnTheCatchCard_IsSaved()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        session.State.WaitingCatch = Fish("pike", 77, 355, 200);
+        saves.Repository.Save(1, session.State);
+
+        Assert.Equal(Fish("pike", 77, 355, 200), saves.Repository.Load(1).State!.WaitingCatch);
+    }
+
+    [Fact]
+    public void ASaveWithNoWaitingFish_OrAnUnknownOne_LoadsWithNone()
+    {
+        using var saves = new TempSaves();
+        var session = TempSaves.PlayedFarm();
+        Assert.Null(saves.Repository.Parse(SaveRepository.Serialize(session.State)).WaitingCatch);
+
+        session.State.WaitingCatch = Fish("perch", 20, 100, 1);
+        var root = JsonNode.Parse(SaveRepository.Serialize(session.State))!.AsObject();
+        root["fishing"]!["waiting"]!["species"] = "sturgeon";
+        Assert.Null(saves.Repository.Parse(root.ToJsonString()).WaitingCatch);
+    }
+
+    [Fact]
     public void ASaveFromBeforeFishing_StillLoads_WithNoFish()
     {
         using var saves = new TempSaves();

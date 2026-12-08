@@ -23,10 +23,7 @@ public sealed class FishItem(FishInstance fish, FishPlace place)
 /// <summary>SB-11: keeping, moving, pricing and using fish. The container's reserved count keeps the space accounting in one place.</summary>
 public static class FishInventory
 {
-    public const string SatchelFull = "Your satchel is full. The fish swims off.";
-
-    /// <summary>Casting again with a fish still waiting and nowhere to put it.</summary>
-    public const string SatchelFullWaiting = "Your satchel is full. Release this one, or make room first.";
+    public const string SatchelFull = "Your satchel is full. Release this one, or make room first.";
 
     /// <summary>Recomputes how many spaces the fish take (after loading a save or any change of place).</summary>
     public static void Recount(PlayerInventory inventory)

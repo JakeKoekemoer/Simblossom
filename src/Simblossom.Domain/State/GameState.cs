@@ -154,6 +154,9 @@ public sealed class GameState
     /// <summary>The Pond almanac and the Legendary bookkeeping (SB-13).</summary>
     public Domain.Fishing.FishingRecords FishRecords { get; } = new();
 
+    /// <summary>A landed fish not yet kept or released. Saved, so only the player letting it go can lose it.</summary>
+    public Domain.Fishing.FishInstance? WaitingCatch { get; set; }
+
     public Village.ResidentState Resident(string id)
     {
         if (!Residents.TryGetValue(id, out var r)) Residents[id] = r = new Village.ResidentState();

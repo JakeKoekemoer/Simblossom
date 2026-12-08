@@ -90,6 +90,10 @@ public static class SaveMapper
                 }),
                 CatchesSinceLegendary = s.FishRecords.CatchesSinceLegendary, LegendarySeason = s.FishRecords.LegendarySeason,
                 NewsPending = s.FishRecords.NewsPending, PrintPending = s.FishRecords.PrintPending, PrintGiven = s.FishRecords.PrintGiven,
+                Waiting = s.WaitingCatch is not { } w ? null : new FishData
+                {
+                    Species = w.SpeciesId, LengthCm = w.LengthCm, H = w.Colour.H, S = w.Colour.S, L = w.Colour.L, PatternSeed = w.PatternSeed,
+                },
             },
         };
 
@@ -183,10 +187,8 @@ public static class SaveMapper
 
         foreach (var f in inventory.Fish)
         {
-            var species = content.Fish.Find(f.Species);
-            if (species is null || !Enum.TryParse<Domain.Fishing.FishPlace>(f.Place, out var place)) continue;
-            var colour = new Domain.Fishing.FishColour(Math.Clamp(f.H, 0, 359), Math.Clamp(f.S, 0, 100), Math.Clamp(f.L, 0, 100));
-            state.Inventory.Fish.Add(new Domain.Fishing.FishItem(new Domain.Fishing.FishInstance(species.Id, Math.Clamp(f.LengthCm, species.MinCm, species.MaxCm), colour, Math.Clamp(f.PatternSeed, 0, 255), 0), place));
+            if (FromFish(f, content) is not { } fish || !Enum.TryParse<Domain.Fishing.FishPlace>(f.Place, out var place)) continue;
+            state.Inventory.Fish.Add(new Domain.Fishing.FishItem(fish, place));
         }
         Domain.Fishing.FishInventory.Recount(state.Inventory);
 
@@ -270,6 +272,7 @@ public static class SaveMapper
             state.FishRecords.NewsPending = fishing.NewsPending;
             state.FishRecords.PrintPending = fishing.PrintPending;
             state.FishRecords.PrintGiven = fishing.PrintGiven;
+            if (fishing.Waiting is { } waiting) state.WaitingCatch = FromFish(waiting, content);
         }
         if (data.Story is not null)
         {
@@ -315,6 +318,11 @@ public static class SaveMapper
         foreach (string id in data.Met)
             if (content.Residents.ContainsKey(id)) state.Resident(id).Met = true;
     }
+
+    /// <summary>A saved fish with its numbers kept in range; null for a species the game no longer has.</summary>
+    private static Domain.Fishing.FishInstance? FromFish(FishData f, GameContent content) => content.Fish.Find(f.Species) is not { } species ? null
+        : new Domain.Fishing.FishInstance(species.Id, Math.Clamp(f.LengthCm, species.MinCm, species.MaxCm),
+            new Domain.Fishing.FishColour(Math.Clamp(f.H, 0, 359), Math.Clamp(f.S, 0, 100), Math.Clamp(f.L, 0, 100)), Math.Clamp(f.PatternSeed, 0, 255), 0);
 
     private static StackData ToStack(ItemStack s) => new() { Item = s.ItemId, Quality = s.Quality.ToString(), Quantity = s.Quantity };
 

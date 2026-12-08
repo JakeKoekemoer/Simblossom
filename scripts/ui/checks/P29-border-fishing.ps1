@@ -66,7 +66,7 @@ Check 'catch: tapping Fish closes the card' (-not (Has 'farm.catch.keep'))
 Check 'catch: and the line is cast again' (Has 'farm.fishing.hold')
 Shot 'P29-catch-after-fish'
 Send-Debug 'screen satchel' 1200
-Check 'catch: the fish is in the satchel' (Has 'satchel.fish.0')
+Check 'catch: the fish is in the satchel' (Wait-Until { Has 'satchel.fish.0' } 8)
 Shot 'P29-satchel-fish'
 Send-Debug 'closepanels' 500
 
@@ -83,6 +83,29 @@ Start-Sleep -Seconds 3
 Send-Debug 'screen satchel' 1200
 Check 'leaving: the waiting fish is in the satchel' ($waiting -and (Has 'satchel.fish.1')) "card was up: $waiting"
 Send-Debug 'closepanels' 500
+
+# 5. With a full satchel only Release lets the fish go, even across a restart.
+Send-Debug 'screen farm' 800
+Send-Debug 'walk pond' 400
+[void](Wait-Until { (Label-Of 'farm.action') -eq 'Fish' } 45)
+# Two fish are in it by now, so two spaces is full. (A size of 0 is not a satchel the game will load.)
+Send-Debug 'satchelspaces 2' 400
+Send-Debug 'catch trout' 1200
+[void](Tap-Id 'farm.catch.keep' 900)
+$said = (Get-Toasts) -join '|'
+Check 'full: Keep says the satchel is full' ($said -like '*Release this one*') $said
+Check 'full: and the card stays' (Has 'farm.catch.keep')
+[void](Tap-Id 'farm.catch.close' 900)
+Check 'full: the close button keeps the card too' (Has 'farm.catch.keep')
+Shot 'P29-catch-satchel-full'
+& $SbAdb shell input keyevent HOME
+Start-Sleep -Seconds 3
+Restart-App
+[void](Tap-Id 'title.slot1.continue' 5000)
+Check 'full: after a restart the fish is still waiting' (Has 'farm.catch.keep')
+Shot 'P29-catch-after-restart'
+[void](Tap-Id 'farm.catch.release' 900)
+Check 'full: Release lets it go' (-not (Has 'farm.catch.keep'))
 
 $crash = @(& $SbAdb logcat -d -b crash)
 Check 'no crash' ($crash.Count -eq 0) ($crash | Select-Object -First 3)

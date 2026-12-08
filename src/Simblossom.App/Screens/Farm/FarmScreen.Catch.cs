@@ -82,6 +82,11 @@ public sealed partial class FarmScreen
         _cardKind = null; // the player is choosing, so this needs no "Fish kept" note
         var result = Do(command);
         if (result.Reason is not null) ShowToast(result.Reason);
+        if (!result.Ok && _session?.PendingCatch is not null) // no room: the fish is still there to choose about
+        {
+            _cardKind = "catch";
+            return;
+        }
         CloseCards();
         ShowPondCard();
     }

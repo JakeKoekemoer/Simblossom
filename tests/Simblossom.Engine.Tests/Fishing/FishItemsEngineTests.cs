@@ -36,16 +36,17 @@ public class FishItemsEngineTests
     }
 
     [Fact]
-    public void AFullSatchel_ReleasesTheFish_WithTheLineFromTheTicket()
+    public void AFullSatchel_RefusesKeep_AndTheFishWaits()
     {
         var farm = WithCatch();
         farm.State.Inventory.Satchel.Capacity = 0;
         var result = farm.Session.Execute(new KeepCatch());
 
         Assert.False(result.Ok);
-        Assert.Equal("Your satchel is full. The fish swims off.", result.Reason);
+        Assert.Equal("Your satchel is full. Release this one, or make room first.", result.Reason);
         Assert.Empty(farm.State.Inventory.Fish);
-        Assert.Contains(farm.Events, e => e is FishReleased { SatchelWasFull: true });
+        Assert.NotNull(farm.Session.PendingCatch);
+        Assert.DoesNotContain(farm.Events, e => e is FishReleased);
     }
 
     [Fact]

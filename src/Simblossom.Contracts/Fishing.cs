@@ -55,7 +55,7 @@ public sealed record FishingStopped : IGameEvent;
 
 // SB-11: fish as items. An index is a position in the snapshot's fish list.
 
-/// <summary>Keeps the fish just landed in the satchel (refused with the reason, and the fish swims off, when the satchel is full).</summary>
+/// <summary>Keeps the fish just landed in the satchel (refused with the reason, and the fish goes on waiting, when the satchel is full).</summary>
 public sealed record KeepCatch : ICommand;
 
 /// <summary>Lets the fish just landed go.</summary>
@@ -87,7 +87,7 @@ public sealed record FishRow(
     int StorePrice, int MarketPrice, string Words, bool FixedColours, string Shape, string ArtKey = "");
 
 public sealed record FishKept(string SpeciesId, int LengthCm) : IGameEvent;
-public sealed record FishReleased(string SpeciesId, bool SatchelWasFull) : IGameEvent;
+public sealed record FishReleased(string SpeciesId) : IGameEvent;
 
 // SB-13: the Catch card and the Pond almanac.
 

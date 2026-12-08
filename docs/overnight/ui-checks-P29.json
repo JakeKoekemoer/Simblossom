@@ -50,6 +50,31 @@
         "detail":  "card was up: True"
     },
     {
+        "check":  "full: Keep says the satchel is full",
+        "status":  "pass",
+        "detail":  "Your satchel is full. Release this one, or make room first.|Your satchel is full. Release this one, or make room first."
+    },
+    {
+        "check":  "full: and the card stays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "full: the close button keeps the card too",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "full: after a restart the fish is still waiting",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "full: Release lets it go",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "no crash",
         "status":  "pass",
         "detail":  ""

@@ -246,7 +246,7 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 16 Voices | `P16-voices.ps1` | 24/24 |
 | 27 Sampled instruments and the new soundtrack | `P27-music.ps1` | 15/15 |
 | 28 Performance report | `P28-perf.ps1` | 13/13 |
-| 29 Border in the ground, southern edge, catch kept | `P29-border-fishing.ps1` | 11/11 |
+| 29 Border in the ground, southern edge, catch kept | `P29-border-fishing.ps1` | 16/16 |
 
 ### Not verified overnight (please check by hand)
 - Border (29): on a phone, pan round every edge at several zooms; new ground should appear without a noticeable pause.

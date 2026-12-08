@@ -124,6 +124,20 @@ public class WaitingCatchTests
     }
 
     [Fact]
+    public void WithNoRoom_KeepIsRefused_UntilThereIsRoom()
+    {
+        var farm = WithCatch();
+        farm.Farm.State.Inventory.Satchel.Capacity = 0;
+
+        Assert.False(farm.Session.Execute(new KeepCatch()).Ok);
+        AssertStillWaiting(farm);
+
+        farm.Farm.State.Inventory.Satchel.Capacity = 12;
+        Assert.True(farm.Session.Execute(new KeepCatch()).Ok);
+        AssertKept(farm);
+    }
+
+    [Fact]
     public void WithNoRoom_OtherThingsGoOn_AndTheFishStillWaits()
     {
         var farm = WithCatch();

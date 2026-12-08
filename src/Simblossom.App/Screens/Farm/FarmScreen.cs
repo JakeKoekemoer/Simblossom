@@ -49,6 +49,7 @@ public sealed partial class FarmScreen : Grid
         Canvas.Attach(session);
         if (session is not null) session.EventRaised += OnGameEvent;
         RefreshHud();
+        if (session?.PendingCatch is not null) ShowCatchCard();
     }
 
     /// <summary>The player's numbers changed (B30): the camera's steps, the bounce and the HUD follow at once.</summary>
@@ -251,6 +252,10 @@ public sealed partial class FarmScreen : Grid
                 break;
             case "storage" when words.Length > 1 && int.TryParse(words[1], out int spaces):
                 _session.State.Inventory.Storage.Capacity = spaces;
+                _session.Touch();
+                break;
+            case "satchelspaces" when words.Length > 1 && int.TryParse(words[1], out int pockets):
+                _session.State.Inventory.Satchel.Capacity = pockets;
                 _session.Touch();
                 break;
             case "greenhouse":

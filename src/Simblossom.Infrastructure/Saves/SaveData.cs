@@ -164,6 +164,8 @@ public sealed class FishingData
     public bool NewsPending { get; set; }
     public bool PrintPending { get; set; }
     public bool PrintGiven { get; set; }
+    /// <summary>A landed fish not yet kept or released. Absent in older saves and when there is none.</summary>
+    public FishData? Waiting { get; set; }
 }
 
 public sealed class InventoryData

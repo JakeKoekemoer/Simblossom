@@ -90,6 +90,7 @@ public sealed partial class FarmScreen
                 var cast = Do(new CastLine());
                 if (cast.Reason is not null) ShowToast(cast.Reason);
                 else CloseCards();
+                if (!cast.Ok && _session?.PendingCatch is not null) ShowCatchCard();
                 break;
         }
         ReportProbeSoon();
