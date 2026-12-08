@@ -33,5 +33,9 @@
     "marketSceneMs": 27000,
     "toastMs": 2600,
     "plopMs": 340
+  },
+  "perks": {
+    "kitchenGardenCompost": 1,
+    "harvestSupperHearts": 1
   }
 }

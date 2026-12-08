@@ -58,7 +58,11 @@ public sealed partial class GameSession
     {
         RunFarmhand(report);
         RunSprinklers(report);
-        if (State.Date.Weekday == Weekday.Monday) RefillSupplier();
+        if (State.Date.Weekday == Weekday.Monday)
+        {
+            RefillSupplier();
+            RunKitchenGarden(report);
+        }
         if (State.Date.Weekday != Weekday.Monday || State.ClearedDebris.Count == 0) return;
 
         State.ClearedDebris.Clear();

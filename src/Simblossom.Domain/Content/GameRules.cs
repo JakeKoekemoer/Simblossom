@@ -13,7 +13,11 @@ public sealed record GameRules(
     NewFarmRules NewFarm,
     PracticeRules Practice,
     FeelRules Feel,
-    PresentationRules Presentation);
+    PresentationRules Presentation,
+    PerkRules Perks);
+
+/// <summary>What the higher building levels give (Appendix B17). Which level gives it is the game's own.</summary>
+public sealed record PerkRules(int KitchenGardenCompost, int HarvestSupperHearts);
 
 public sealed record CalendarRules(int DaysPerSeason);
 

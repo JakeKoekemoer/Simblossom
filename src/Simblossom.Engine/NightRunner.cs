@@ -144,6 +144,7 @@ public static class NightRunner
         if (state.Date.IsFirstDayOfSeason)
         {
             report.SeasonChanged = true;
+            session.RunSeasonChange(report);
             session.Night.SeasonChange?.Invoke(session, report);
         }
     }

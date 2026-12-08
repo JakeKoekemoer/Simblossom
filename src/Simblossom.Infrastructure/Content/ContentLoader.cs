@@ -46,6 +46,7 @@ public static class ContentLoader
         Require(rules?.Practice, "game-rules.json", "practice", problems);
         Require(rules?.Feel, "game-rules.json", "feel", problems);
         Require(rules?.Presentation, "game-rules.json", "presentation", problems);
+        Require(rules?.Perks, "game-rules.json", "perks", problems);
         var kitchen = Read(source, "kitchen.json", ContentJson.Default.KitchenRules, problems);
         Require(kitchen?.Batches, "kitchen.json", "batches", problems);
         Require(kitchen?.OpensAfter, "kitchen.json", "opensAfter", problems);
