@@ -102,7 +102,15 @@ public sealed class GameAudio : IDisposable
             using (soundFont)
             {
                 if (_disposed) return false;
-                Engine.UseSoundFont(new SoundFont(soundFont));
+                // The reader needs a stream it can move about in; a phone's asset stream only goes forwards.
+                var readable = soundFont;
+                if (!soundFont.CanSeek)
+                {
+                    readable = new MemoryStream();
+                    soundFont.CopyTo(readable);
+                    readable.Position = 0;
+                }
+                Engine.UseSoundFont(new SoundFont(readable));
             }
             HasSoundFont = true;
             return true;

@@ -185,6 +185,9 @@ public sealed class AndroidAudioOutput : IAudioOutput
 
         var buffer = new float[BlockFrames * 2];
         int failures = 0;
+#if DEBUG
+        var probe = new RenderProbe();
+#endif
 
         while (_running)
         {
@@ -196,7 +199,13 @@ public sealed class AndroidAudioOutput : IAudioOutput
                 var track = _track;
                 if (engine is null || track is null) break;
 
+#if DEBUG
+                probe.Start();
+#endif
                 engine.Render(buffer, 0, BlockFrames);
+#if DEBUG
+                probe.Stop(engine, track);
+#endif
                 int written = track.Write(buffer, 0, buffer.Length, WriteMode.Blocking);
 
                 if (written < 0)
@@ -217,6 +226,34 @@ public sealed class AndroidAudioOutput : IAudioOutput
             }
         }
     }
+
+#if DEBUG
+    /// <summary>
+    /// Debug builds only: every ten seconds or so, how long a block takes to calculate against the time it lasts, and how often
+    /// the speaker ran dry. Read by scripts/ui/checks/P27-music.ps1.
+    /// </summary>
+    private sealed class RenderProbe
+    {
+        private const int Blocks = 860; // about ten seconds
+        private readonly System.Diagnostics.Stopwatch _clock = new();
+        private double _total, _worst;
+        private int _count;
+
+        public void Start() => _clock.Restart();
+
+        public void Stop(AudioEngine engine, AudioTrack track)
+        {
+            double ms = _clock.Elapsed.TotalMilliseconds;
+            _total += ms;
+            _worst = Math.Max(_worst, ms);
+            if (++_count < Blocks) return;
+            Debugging.UiProbe.Note(FormattableString.Invariant(
+                $"audio render avg={_total / _count:0.00} worst={_worst:0.00} budget={BlockFrames * 1000.0 / SampleRate:0.00} sampled={engine.PlayingSampled} voices={engine.ActiveVoices} underruns={track.UnderrunCount}"));
+            _total = _worst = 0;
+            _count = 0;
+        }
+    }
+#endif
 
     private bool Rebuild()
     {

@@ -29,7 +29,7 @@ public sealed class MainPage : ContentPage
     private AssetGalleryView? _gallery;
     private MapPerfView? _mapPerf;
 
-    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache, GameServices game, AppSettings settings, Simblossom.Audio.GameAudio audio)
+    public MainPage(ILogger<MainPage> log, AssetCatalog catalog, BitmapCache cache, GameServices game, AppSettings settings, Simblossom.Audio.GameAudio audio, IAssetSource assets)
     {
         _catalog = catalog;
         _cache = cache;
@@ -57,11 +57,34 @@ public sealed class MainPage : ContentPage
             log.LogInformation("Audio output started: {Started}", audioStarted);
             UiProbe.Note($"audio started={audioStarted}");
             audio.SetPlace(Simblossom.Audio.MusicPlace.Farm);
+            LoadInstruments(log, assets);
             _host.Go(ScreenHost.Title);
         };
 
         DebugCommandBus.Command += OnDebugCommand;
     }
+
+    private const string SoundFontPath = "audio/GeneralUser-GS.sf2";
+
+    /// <summary>
+    /// The SoundFont is big, so it is read in the background; until then (and if it cannot be read) the music plays on the
+    /// built-in synthesiser.
+    /// </summary>
+    private void LoadInstruments(ILogger log, IAssetSource assets) => Task.Run(() =>
+    {
+        try
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            var stream = assets.Open(SoundFontPath);
+            bool loaded = stream is not null && _audio.UseSoundFont(stream);
+            log.LogInformation("SoundFont loaded: {Loaded} in {Ms} ms", loaded, clock.ElapsedMilliseconds);
+            UiProbe.Note($"soundfont loaded={loaded} ms={clock.ElapsedMilliseconds}");
+        }
+        catch (Exception e)
+        {
+            Diagnostics.Error("Loading the SoundFont", e);
+        }
+    });
 
     private void RegisterScreens()
     {
