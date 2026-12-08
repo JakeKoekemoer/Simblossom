@@ -55,6 +55,8 @@ public sealed partial class FarmScreen
     private Rect? HudRect(string id)
     {
         // The green button is for the chosen plot. When the step names a plot (the ripe one), it points at that plot first and at the button only once that plot is chosen: one highlight at a time.
+        // A lesson that points at the tools brings them out, even away from a plot.
+        if (id.StartsWith("farm.dock", StringComparison.Ordinal) && !_dock.IsVisible) UpdateActionHud();
         if (id == "farm.action" && !ActionIsForTheStepsPlot()) return null;
         var view = FindById(_hud, id);
         if (view is null || view.Width <= 0 || view.Height <= 0) return null;

@@ -163,7 +163,8 @@ public sealed partial class FarmScreen
             _toolButtons[tool] = button;
             dock.Children.Add(button);
         }
-        Place(Ui.Panel("farm.dock", dock, radius: 30, padding: new Thickness(8, 6)), _leftHanded ? 665 : 26, 340);
+        _dock = Ui.Panel("farm.dock", dock, radius: 30, padding: new Thickness(8, 6));
+        Place(_dock, _leftHanded ? 665 : 26, 340);
 
         _seedIcon = new AssetIcon("produce/lettuce", 22) { VerticalOptions = LayoutOptions.Center };
         _seedLabel = Ui.Text("", 12.5, Fonts.NunitoBold);
@@ -277,16 +278,7 @@ public sealed partial class FarmScreen
             button.Stroke = new SolidColorBrush(selected ? Palette.Ink : Palette.OptionBorder);
         }
 
-        _actionLabel.Text = hud.ToolVerb;
-        _actionIcon.Key = hud.SelectedTool switch
-        {
-            Tool.WateringCan => "ui/icons/watering_can",
-            Tool.Hoe => "ui/icons/hoe",
-            Tool.Seeds => "ui/icons/seeds",
-            _ => "ui/icons/basket",
-        };
 
-        _seedChip.IsVisible = hud.SelectedTool == Tool.Seeds;
         if (hud.SelectedSeed is not null)
         {
             _seedIcon.Key = "produce/" + hud.SelectedSeed;
@@ -298,27 +290,14 @@ public sealed partial class FarmScreen
         }
 
         UpdateBenchHud(_session.Farmer.Sitting, _session.Bench?.Full ?? false, hud.Stamina, hud.StaminaMax);
+        UpdateActionHud();
 
         if (_cardKind == "plot" && Canvas.Scene.SelectedPlotId is { } plotId) ShowPlotCard(plotId, keepArmed: true);
         RefreshDecorHints();
         RefreshTags(snapshot);
     }
 
-    // ---- the green button, the moon ----
-
-    private void UseAction()
-    {
-        _hint.IsVisible = false;
-        // The tile the player tapped, or else the one the farmer is standing on (SB-4).
-        string? plotId = Canvas.Scene.SelectedPlotId ?? _session?.PlotUnderFarmer();
-        if (plotId is null)
-        {
-            ShowToast("Walk onto a plot, or tap one, then use the tool.");
-            return;
-        }
-        if (Canvas.Scene.SelectedPlotId is null) SelectPlot(plotId);
-        Do(new UseTool(plotId));
-    }
+    // ---- the moon ----
 
     private void AskEndOfDay()
     {
@@ -357,6 +336,7 @@ public sealed partial class FarmScreen
         Canvas.Scene.SelectedPlotId = plotId;
         _digUpArmed = false;
         ShowPlotCard(plotId);
+        UpdateActionHud();
     }
 
     private void CloseCards()
@@ -369,6 +349,7 @@ public sealed partial class FarmScreen
         _cardKind = null;
         _digUpArmed = false;
         Canvas.Scene.SelectedPlotId = null;
+        UpdateActionHud();
         Canvas.Wake();
         ReportProbeSoon();
         if (wasOpen) _session?.Signal("card.closed"); // the walkthrough waits for the cottage card to be closed
@@ -513,10 +494,12 @@ public sealed partial class FarmScreen
                 break;
 
             case TargetId.Debris:
+                ReachFor(target);
                 ShowDebrisCard(target.Key);
                 break;
 
             case TargetId.Clutter:
+                ReachFor(target);
                 ShowClutterCard(target.Key);
                 break;
 
@@ -525,6 +508,7 @@ public sealed partial class FarmScreen
                 break;
 
             case TargetId.Pond:
+                ReachFor(target);
                 ShowPondCard();
                 break;
 
@@ -540,13 +524,7 @@ public sealed partial class FarmScreen
         if (spot is null || _session!.State.ClearedDebris.Contains(spotId)) return;
 
         string name = Simblossom.Domain.Construction.DebrisService.Name(spot.Kind);
-        bool picking = spot.Kind == "mushrooms";
-        ShowCard("debris", name, Simblossom.Domain.Construction.DebrisService.Promise(spot.Kind),
-            ("farm.card.clear", picking ? "Pick them" : "Clear it", ButtonKind.Main, () =>
-            {
-                Do(new ClearDebris(spotId));
-                CloseCards();
-            }));
+        ShowCard("debris", name, Simblossom.Domain.Construction.DebrisService.Promise(spot.Kind));
     }
 
     private void ShowClutterCard(string spotId)
@@ -556,12 +534,7 @@ public sealed partial class FarmScreen
         if (!_game.Content.Clutter.Kinds.TryGetValue(spot.Kind, out var kind)) return;
 
         int cost = Simblossom.Domain.Player.StaminaService.Cost(Simblossom.Domain.Player.StaminaAction.ClearClutter, _session.State.Pace, _game.Content);
-        ShowCard("clutter", $"{kind.Name} · Clear it ({cost} stamina)", kind.Text,
-            ("farm.clutter.clear", "Clear", ButtonKind.Main, () =>
-            {
-                Do(new ClearClutter(spotId));
-                CloseCards();
-            }));
+        ShowCard("clutter", $"{kind.Name} · Clear it ({cost} stamina)", kind.Text);
     }
 
     private void ShowBuildingCard(string buildingId)

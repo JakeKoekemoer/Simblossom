@@ -66,7 +66,7 @@ public sealed partial class FarmScreen
             {
                 _fishUiShown = false;
                 _reelPanel.IsVisible = _fishButtonHost.IsVisible = _fishHint.IsVisible = false;
-                if (_actionButton is not null) _actionButton.IsVisible = true;
+                UpdateActionHud();
                 ReportProbeSoon();
             }
             return;

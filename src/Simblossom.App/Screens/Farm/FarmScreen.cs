@@ -84,6 +84,7 @@ public sealed partial class FarmScreen : Grid
             Do(new StandUp());
             return;
         }
+        _atHand = null; // setting off: what was in front of the farmer is behind them
         if (target is null)
         {
             CloseCards();
@@ -92,8 +93,10 @@ public sealed partial class FarmScreen : Grid
         else
         {
             if (target.Id.Kind == TargetId.Plot) SelectPlot(target.Id.Key);
+            else if (_cardKind is "plot" or "debris" or "clutter" or "pond") CloseCards();
             _session.Execute(new WalkTo(target.Id));
         }
+        UpdateActionHud();
         Canvas.Wake();
     }
 
