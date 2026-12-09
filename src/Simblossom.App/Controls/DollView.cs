@@ -1,4 +1,5 @@
 using Simblossom.Domain.State;
+using Simblossom.Rendering;
 using Simblossom.Rendering.Assets;
 using Simblossom.Rendering.Cache;
 
@@ -134,7 +135,7 @@ public sealed class DollView : GraphicsView, IDrawable
             var vb = list.ViewBox;
             var image = Ui.Cache.GetOrRender(new BitmapKey("icon:" + key, ScaleBuckets.Bucket(pixelScale)), list,
                 new RectF(vb.X, vb.Y, vb.Width, vb.Height), (int)MathF.Ceiling(vb.Width * pixelScale), (int)MathF.Ceiling(vb.Height * pixelScale));
-            canvas.DrawImage(image, x, y, w, h);
+            ImageBlit.Draw(canvas, image, x, y, w, h);
         }
     }
 }
@@ -182,7 +183,7 @@ public sealed class DollThumb : GraphicsView, IDrawable
                 var vb = list.ViewBox;
                 var image = Ui.Cache.GetOrRender(new BitmapKey("icon:" + key, ScaleBuckets.Bucket(pixelScale)), list,
                     new RectF(vb.X, vb.Y, vb.Width, vb.Height), (int)MathF.Ceiling(vb.Width * pixelScale), (int)MathF.Ceiling(vb.Height * pixelScale));
-                canvas.DrawImage(image, x, y, w, h);
+                ImageBlit.Draw(canvas, image, x, y, w, h);
             }
         }
         canvas.RestoreState();

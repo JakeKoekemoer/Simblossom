@@ -44,12 +44,13 @@ public sealed class SpriteStore(AssetCatalog catalog, BitmapCache cache, float d
             canvas.SaveState();
             canvas.Translate(anchor.X, 0);
             canvas.Scale(-1, 1);
-            canvas.DrawImage(image, vb.X * s, anchor.Y + vb.Y * s, w, h);
+            canvas.DrawImage(image, vb.X * s, anchor.Y + vb.Y * s, w, h);   // scaled and see-through draws keep the normal call: their state lives in the canvas
             canvas.RestoreState();
         }
         else
         {
-            canvas.DrawImage(image, anchor.X + vb.X * s, anchor.Y + vb.Y * s, w, h);
+            if (alpha < 1f) canvas.DrawImage(image, anchor.X + vb.X * s, anchor.Y + vb.Y * s, w, h);
+            else ImageBlit.Draw(canvas, image, anchor.X + vb.X * s, anchor.Y + vb.Y * s, w, h);
         }
         if (alpha < 1f) canvas.Alpha = 1f;
     }
@@ -63,7 +64,8 @@ public sealed class SpriteStore(AssetCatalog catalog, BitmapCache cache, float d
         var image = Get(art.Asset, list, scale * camera.Zoom * density);
         var topLeft = camera.WorldToScreen(new System.Numerics.Vector2(art.Rect.X, art.Rect.Y));
         if (alpha < 1f) canvas.Alpha = alpha;
-        canvas.DrawImage(image, topLeft.X, topLeft.Y, art.Rect.W * camera.Zoom, art.Rect.H * camera.Zoom);
+        if (alpha < 1f) canvas.DrawImage(image, topLeft.X, topLeft.Y, art.Rect.W * camera.Zoom, art.Rect.H * camera.Zoom);
+        else ImageBlit.Draw(canvas, image, topLeft.X, topLeft.Y, art.Rect.W * camera.Zoom, art.Rect.H * camera.Zoom);
         if (alpha < 1f) canvas.Alpha = 1f;
     }
 
@@ -83,7 +85,7 @@ public sealed class SpriteStore(AssetCatalog catalog, BitmapCache cache, float d
                 (int)MathF.Ceiling(world.W * pixelScale), (int)MathF.Ceiling(world.H * pixelScale));
         }
         var topLeft = camera.WorldToScreen(new System.Numerics.Vector2(world.X, world.Y));
-        canvas.DrawImage(image, topLeft.X, topLeft.Y, world.W * camera.Zoom, world.H * camera.Zoom);
+        ImageBlit.Draw(canvas, image, topLeft.X, topLeft.Y, world.W * camera.Zoom, world.H * camera.Zoom);
     }
 
     /// <summary>Draws an icon or picture fitted into a screen rectangle (HUD drawing on a canvas).</summary>
@@ -94,7 +96,7 @@ public sealed class SpriteStore(AssetCatalog catalog, BitmapCache cache, float d
         float fit = Math.Min(box.Width / vb.Width, box.Height / vb.Height);
         var image = Get(key, list, fit * density);
         float w = vb.Width * fit, h = vb.Height * fit;
-        canvas.DrawImage(image, box.X + (box.Width - w) / 2, box.Y + (box.Height - h) / 2, w, h);
+        ImageBlit.Draw(canvas, image, box.X + (box.Width - w) / 2, box.Y + (box.Height - h) / 2, w, h);
     }
 
     private Microsoft.Maui.Graphics.IImage Get(string key, Rendering.Svg.DrawList list, float pixelScale)

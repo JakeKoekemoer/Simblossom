@@ -25,7 +25,7 @@
         "detail":  "view 2400x1080 near 2360,891"
     },
     {
-        "check":  "tap 16 units beside the action button is guarded",
+        "check":  "tap just beside the action button is guarded",
         "status":  "pass",
         "detail":  "tap 2360,891"
     },

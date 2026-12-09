@@ -137,7 +137,7 @@ public sealed class MapTileRenderer
 
     // A hair of overlap hides the seams that rounding would otherwise leave between tiles.
     private static void DrawTile(ICanvas canvas, IImage image, RectF source, RectF view, float zoom) =>
-        canvas.DrawImage(image, (source.X - view.X) * zoom, (source.Y - view.Y) * zoom, source.Width * zoom + 0.5f, source.Height * zoom + 0.5f);
+        ImageBlit.Draw(canvas, image, (source.X - view.X) * zoom, (source.Y - view.Y) * zoom, source.Width * zoom + 0.5f, source.Height * zoom + 0.5f);
 
     private MapTileGrid Grid(int bucket, float pixelScale)
     {

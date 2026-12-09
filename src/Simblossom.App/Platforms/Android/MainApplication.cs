@@ -11,6 +11,7 @@ public class MainApplication : MauiApplication
     {
         Diagnostics.Install();
         Diagnostics.Crumb("MainApplication ctor");
+        AndroidImageBlitter.Install();
     }
 
     protected override MauiApp CreateMauiApp()
