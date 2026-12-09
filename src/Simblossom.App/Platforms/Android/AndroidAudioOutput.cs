@@ -184,6 +184,11 @@ public sealed class AndroidAudioOutput : IAudioOutput
         }
 
         var buffer = new float[BlockFrames * 2];
+        // P30.7: one direct buffer, filled from the managed block and written as it is, so no Java array is made (and copied twice) per block.
+        int blockBytes = buffer.Length * sizeof(float);
+        using var direct = Java.Nio.ByteBuffer.AllocateDirect(blockBytes)!;
+        direct.Order(Java.Nio.ByteOrder.NativeOrder());
+        IntPtr directAddress = Android.Runtime.JNIEnv.GetDirectBufferAddress(direct.Handle);
         int failures = 0;
 #if DEBUG
         var probe = new RenderProbe();
@@ -209,7 +214,17 @@ public sealed class AndroidAudioOutput : IAudioOutput
                 Debugging.Perf.Underruns(track.UnderrunCount);
                 probe.Stop(engine, track);
 #endif
-                int written = track.Write(buffer, 0, buffer.Length, WriteMode.Blocking);
+                int written;
+                if (directAddress != IntPtr.Zero)
+                {
+                    System.Runtime.InteropServices.Marshal.Copy(buffer, 0, directAddress, buffer.Length);
+                    direct.Rewind();
+                    written = track.Write(direct, blockBytes, WriteMode.Blocking);
+                }
+                else
+                {
+                    written = track.Write(buffer, 0, buffer.Length, WriteMode.Blocking);   // no direct address: the old way
+                }
 
                 if (written < 0)
                 {
