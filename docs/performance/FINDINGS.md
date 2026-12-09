@@ -323,3 +323,14 @@ Data: `docs/performance/data/p30-final`. Changes since sections 3 to 6: crop bar
 - **Better:** walking is about half, the game thread dropped from 17-22% to 3%, memory peak fell by 77 MB, the sound thread idles lower.
 - **Not fixed:** start-up; memory is still over the 300 MB budget at its peak (344 MB); dragging the view is as costly as before and now sits entirely in Android's RenderThread, which suggests drawing cost per frame, not game logic **[I]**.
 - **Not measured:** zoom (above), the Debug per-area session report (`Measure-Session.ps1`; the Release figures above cover the same stretches), a real phone.
+
+### Start-up: profiled AOT against full AOT (P30.35) **[M]**
+
+Same emulator, Release APK, `am start -W` TotalTime, force-stopped between launches, three launches each, 9 December 2026.
+
+| Build | Launches (ms) | Mean | APK size |
+|---|---|---|---|
+| Profiled AOT (`AndroidEnableProfiledAot=true`, the project setting) | 6068, 5759, 5822 | 5.88 s | 69,084,420 bytes |
+| Full AOT (`-p:AndroidEnableProfiledAot=false`) | 6581, 5777, 4655 | 5.67 s | 84,878,397 bytes |
+
+Full AOT is about 0.2 s faster on average, inside the launch-to-launch spread (4.7 to 6.6 s), for 15.8 MB more package. **Not worth switching on this evidence [I].** Three launches each is a small sample, and the project setting was not changed. The start-up crumbs (`MainApplication ctor`, `CreateMauiApp`, `MainActivity.OnCreate`, `App ctor`, `App.CreateWindow`) were already in the code, so a logcat run splits the 2.6 s gap; that analysis is still **[?]**.
