@@ -242,6 +242,7 @@ public sealed class FarmCanvasView : GraphicsView
         if (!busy && bucket != _lastTilesBucket)
         {
             _tiles.ReleaseOtherScales(bucket);
+            MemoryRelief.AfterRelease(Sprites.Cache);
             _lastTilesBucket = bucket;
         }
 

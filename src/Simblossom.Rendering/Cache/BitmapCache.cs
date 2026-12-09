@@ -75,6 +75,26 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
 
     public int Evictions { get; private set; }
 
+    /// <summary>Pictures released in bulk (a trim, a change of zoom, a clear) are worth a collection once this many bytes are waiting.</summary>
+    public const long CollectThresholdBytes = 8L * 1024 * 1024;
+
+    /// <summary>
+    /// Bytes released by <see cref="TrimTo"/>, <see cref="RemoveWhere"/> and <see cref="Clear"/> since a collection was last advised. Everyday eviction
+    /// while scrolling is left out: that would ask for a collection every few seconds.
+    /// </summary>
+    public long ReleasedSinceCollect { get; private set; }
+
+    /// <summary>
+    /// True once, when at least <see cref="CollectThresholdBytes"/> has been released in bulk since it was last true. A disposed picture lets go of
+    /// .NET's handle only: Android frees the pixels at its own next collection (FINDINGS 2b), which the app can ask for at a quiet moment.
+    /// </summary>
+    public bool TakeCollectAdvice()
+    {
+        if (ReleasedSinceCollect < CollectThresholdBytes) return false;
+        ReleasedSinceCollect = 0;
+        return true;
+    }
+
     public bool Contains(BitmapKey key) => _map.ContainsKey(key);
 
     /// <summary>The cached image, or null. Counts as a use.</summary>
@@ -148,7 +168,7 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
             var next = node.Next;
             if (match(node.Value.Key))
             {
-                Remove(node);
+                ReleaseInBulk(node);
                 removed++;
             }
             node = next;
@@ -161,13 +181,14 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
     {
         while (Bytes > Math.Max(0, bytes) && _order.Count > 0)
         {
-            Remove(_order.Last!);
+            ReleaseInBulk(_order.Last!);
             Evictions++;
         }
     }
 
     public void Clear()
     {
+        ReleasedSinceCollect += Bytes;
         foreach (var entry in _order) entry.Image.Dispose();
         _order.Clear();
         _map.Clear();
@@ -189,6 +210,13 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
             Remove(_order.Last!);
             Evictions++;
         }
+    }
+
+    /// <summary>A removal that is not everyday eviction: counted towards <see cref="TakeCollectAdvice"/>.</summary>
+    private void ReleaseInBulk(LinkedListNode<Entry> node)
+    {
+        ReleasedSinceCollect += node.Value.Bytes;
+        Remove(node);
     }
 
     private void Remove(LinkedListNode<Entry> node)

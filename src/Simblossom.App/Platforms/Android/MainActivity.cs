@@ -47,6 +47,7 @@ public class MainActivity : MauiAppCompatActivity
             {
                 Diagnostics.Crumb($"OnTrimMemory {level}: bitmap cache {cache.Bytes / (1024 * 1024)} MB -> {keep / (1024 * 1024)} MB");
                 cache.TrimTo(keep);
+                MemoryRelief.AfterRelease(cache);
             }
         }
         catch (Exception e)
@@ -60,7 +61,11 @@ public class MainActivity : MauiAppCompatActivity
         base.OnLowMemory();
         try
         {
-            Microsoft.Maui.IPlatformApplication.Current?.Services.GetService<Simblossom.Rendering.Cache.BitmapCache>()?.TrimTo(Simblossom.Rendering.Cache.TrimPolicy.KeepOnLowMemory);
+            if (Microsoft.Maui.IPlatformApplication.Current?.Services.GetService<Simblossom.Rendering.Cache.BitmapCache>() is { } cache)
+            {
+                cache.TrimTo(Simblossom.Rendering.Cache.TrimPolicy.KeepOnLowMemory);
+                MemoryRelief.AfterRelease(cache);
+            }
             Diagnostics.Crumb("OnLowMemory: bitmap cache emptied");
         }
         catch (Exception e)
