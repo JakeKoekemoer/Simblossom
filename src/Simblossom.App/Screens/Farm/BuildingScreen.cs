@@ -60,7 +60,21 @@ public sealed class BuildingScreen : GameScreen
         Host.Report();
     }
 
-    public override void OnRevealed() => Rebuild();
+    /// <summary>
+    /// A panel closed over this view (build, clear lot, buy land). The markers are rebuilt, and so is the open card: it was built once for
+    /// the old state, so an empty lot that was just built on still said "Build here" (31.1).
+    /// </summary>
+    public override void OnRevealed()
+    {
+        var shown = _selected is null ? null : _markers.FirstOrDefault(m => m.Id == _selected);
+        Rebuild();
+        if (shown is null) return;
+        var now = _markers.FirstOrDefault(m => m.Id == shown.Id);
+        if (!BuildingViewPresenter.CardIsStale(shown, now)) return;
+        if (now is null) CloseCard();
+        else ShowCard(now);
+        Host.Report();
+    }
 
     public override bool OnBack()
     {
@@ -288,6 +302,10 @@ public sealed class BuildingScreen : GameScreen
                 var box = building.HitBox;
                 sprites.DrawFitted(canvas, sprites.BuildingKey(building.Id, session.State.Level(building.Id)), new RectF(box.X * sx, box.Y * sy, box.W * sx, box.H * sy));
             }
+
+            // 31.1: farmland and the buildings standing on lots (the base map is the "no buildings" one, so nothing built showed here).
+            foreach (var art in BuildingViewPresenter.LotPictures(layout, session.State.Notes, session.State.Fields.ContainsKey))
+                sprites.DrawFitted(canvas, art.Asset, new RectF(art.Rect.X * sx, art.Rect.Y * sy, art.Rect.W * sx, art.Rect.H * sy));
 
             canvas.StrokeDashPattern = Dash;
             canvas.StrokeLineJoin = LineJoin.Round;

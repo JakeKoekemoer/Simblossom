@@ -71,6 +71,31 @@ public static class BuildingViewPresenter
         return markers;
     }
 
+    /// <summary>The picture of a build-menu item standing on a lot, placed so its anchor sits on the lot centre (null when the item has no art).</summary>
+    public static PlacedArt? BuiltItemArt(FarmLayout layout, LotLayout lot, string itemKey)
+    {
+        var item = layout.BuildMenu.FirstOrDefault(b => b.Key == itemKey);
+        return item?.Asset is null ? null : new PlacedArt(item.Asset, new Box(lot.Centre.X - item.AnchorX, lot.Centre.Y - item.AnchorY, item.W, item.H));
+    }
+
+    /// <summary>
+    /// 31.1: what is drawn on each lot: farmland where a field was built, otherwise the building noted on it ("lot.&lt;key&gt;" in the notes).
+    /// The farm and the building view both ask here, so a built lot looks the same in both.
+    /// </summary>
+    public static IReadOnlyList<PlacedArt> LotPictures(FarmLayout layout, IReadOnlyDictionary<string, string> notes, Func<string, bool> lotHasField)
+    {
+        var pictures = new List<PlacedArt>();
+        foreach (var lot in layout.Lots)
+        {
+            if (lotHasField(lot.Key)) pictures.Add(lot.Farmland);
+            else if (notes.TryGetValue("lot." + lot.Key, out string? item) && BuiltItemArt(layout, lot, item) is { } art) pictures.Add(art);
+        }
+        return pictures;
+    }
+
+    /// <summary>True when the open card no longer matches its place: the place is gone, or it has become another kind (an empty lot that was built on).</summary>
+    public static bool CardIsStale(BuildingMarker shown, BuildingMarker? now) => now is null || now.Kind != shown.Kind;
+
     /// <summary>The argument that opens the building view on a place: "lot:river", "sign:field", "footbridge".</summary>
     public static string Argument(TargetId target) => target.Kind == TargetId.Footbridge ? "footbridge" : $"{target.Kind}:{target.Key}";
 

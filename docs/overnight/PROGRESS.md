@@ -376,5 +376,11 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 29.7 | Fix: switched-off sound cost more than sound on. | done | afb8bbe | 2695/2696 | Muted release build: audio thread 8-9% to 6%, audio service 7-8% to 2% |
 | 29.8 | Performance findings written up for another developer. | done | (pending) | 2695/2696 | docs/performance/FINDINGS.md |
 
+## Phase 31 - Owner play-test feedback: fixes (owner, 9 Dec)
+
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 31.1 | Building view: card refreshes, built lots drawn on the map; farm lot card refreshes. | done | (see git log) | 2907/2908 | UI check in 31.E |
+
 ## Unfinished
 _None._

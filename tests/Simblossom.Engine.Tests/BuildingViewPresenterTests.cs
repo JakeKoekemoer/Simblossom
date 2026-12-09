@@ -84,6 +84,59 @@ public class BuildingViewPresenterTests
         Assert.DoesNotContain(BuildingViewPresenter.Markers(Layout, Facts(practice: true, chapter: 3, bridge: 1), true), m => m.Kind == MarkerKind.Footbridge);
     }
 
+    // ---- 31.1: what stands on the lots, drawn on the building map and on the farm from the same answer ----
+
+    private static LotLayout FirstParcel => Layout.Lots.First(l => l.IsParcel && !Layout.AcrossRiver(l));
+
+    [Fact]
+    public void ABuiltLot_ShowsTheBuildingsArt_AnchoredOnTheLotCentre()
+    {
+        var lot = FirstParcel;
+        var notes = new Dictionary<string, string> { ["lot." + lot.Key] = "hutch" };
+
+        var art = Assert.Single(BuildingViewPresenter.LotPictures(Layout, notes, _ => false));
+
+        var item = Layout.BuildMenu.First(b => b.Key == "hutch");
+        Assert.Equal(item.Asset, art.Asset);
+        Assert.Equal(new Box(lot.Centre.X - item.AnchorX, lot.Centre.Y - item.AnchorY, item.W, item.H), art.Rect);
+    }
+
+    [Fact]
+    public void AFieldOnALot_ShowsFarmland_AndNotABuilding()
+    {
+        var lot = FirstParcel;
+        var notes = new Dictionary<string, string> { ["lot." + lot.Key] = "hutch" };
+
+        var art = Assert.Single(BuildingViewPresenter.LotPictures(Layout, notes, k => k == lot.Key));
+
+        Assert.Equal(lot.Farmland, art);
+    }
+
+    [Fact]
+    public void AnEmptyLot_ShowsNothing() =>
+        Assert.Empty(BuildingViewPresenter.LotPictures(Layout, new Dictionary<string, string>(), _ => false));
+
+    [Fact]
+    public void AnItemWithNoArt_ShowsNothing()
+    {
+        var lot = FirstParcel;
+        var notes = new Dictionary<string, string> { ["lot." + lot.Key] = "no-such-item" };
+        Assert.Empty(BuildingViewPresenter.LotPictures(Layout, notes, _ => false));
+        Assert.Null(BuildingViewPresenter.BuiltItemArt(Layout, lot, "no-such-item"));
+    }
+
+    [Fact]
+    public void ABuiltLot_ChangesTheCardTheViewShows()
+    {
+        // The card is rebuilt from the marker kind: an empty lot offers Build, a built one the building. A kind change must reach the card.
+        var lot = FirstParcel;
+        var before = BuildingViewPresenter.Markers(Layout, Facts(owned: _ => true), false).Single(m => m.Id == "buildview.lot." + lot.Key);
+        var after = BuildingViewPresenter.Markers(Layout, Facts(owned: _ => true, built: k => k == lot.Key), false).Single(m => m.Id == "buildview.lot." + lot.Key);
+        Assert.True(BuildingViewPresenter.CardIsStale(before, after));
+        Assert.False(BuildingViewPresenter.CardIsStale(before, before));
+        Assert.True(BuildingViewPresenter.CardIsStale(before, null));
+    }
+
     [Theory]
     [InlineData("lot", "river", "lot:river")]
     [InlineData("sign", "field", "sign:field")]

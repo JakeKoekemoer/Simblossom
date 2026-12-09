@@ -638,7 +638,7 @@ public sealed class ScreenHost : Grid
         else Audio?.Play(Simblossom.Audio.Sound.PanelClose);
         _panels.RemoveAt(_panels.Count - 1);
         _panelLayer.Children.Remove(top);
-        if (CurrentScreen == Farm) FarmScreen.Canvas.Wake();
+        if (CurrentScreen == Farm) { FarmScreen.Canvas.Wake(); FarmScreen.OnPanelClosed(); }
         // Whatever is in front now may have changed underneath it: a panel below, else the full screen.
         if (_panels.Count > 0) _panels[^1].OnRevealed();
         else if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen screen) screen.OnRevealed();

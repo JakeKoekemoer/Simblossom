@@ -39,4 +39,26 @@ Shot 'P30-13-buildview-fence'
 [void](Tap-Id 'buildview.back' 1500)
 Check 'back: returns to the farm' (Screen-Is 'farm') (Get-Map).Screen
 
+# P31.1: the card follows the state, and a built lot shows on the map after the view is left and opened again.
+Send-Debug 'coins 5000' 600
+[void](Tap-Id 'farm.hud.build' 1800)
+$sale = @((Get-Map).Controls.Keys | Where-Object { $_ -like 'buildview.lot.*' })[0]
+[void](Tap-Id $sale 1200)
+if (Has 'buildview.card.buy') {
+    [void](Tap-Id 'buildview.card.buy' 1500)
+    Check 'buying land: the card closes' (-not (Has 'buildview.card')) ''
+    [void](Tap-Id $sale 1200)
+}
+Check 'an owned empty lot offers Build here' (Has 'buildview.card.build') ''
+[void](Tap-Id 'buildview.card.build' 1500)
+Check 'build panel opens over the view' ((Screen-Is 'build') -or (Has 'build.buy.hutch')) (Get-Map).Screen
+if (Has 'build.buy.hutch') { [void](Tap-Id 'build.buy.hutch' 1500) }
+Check 'after building: the card is the built lot card, not Build here' ((Has 'buildview.card.clearlot') -and -not (Has 'buildview.card.build')) ''
+Shot 'P31-01-buildview-built-card'
+[void](Tap-Id 'buildview.back' 1500)
+[void](Tap-Id 'farm.hud.build' 1800)
+Check 'reopened view still marks the lot as built' ((Label-Of $sale) -ne '') ''
+Shot 'P31-02-buildview-built-on-map'
+[void](Tap-Id 'buildview.back' 1500)
+
 Finish-Checks 'P30buildview'

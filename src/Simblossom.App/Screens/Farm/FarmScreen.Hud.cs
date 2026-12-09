@@ -25,6 +25,7 @@ public sealed partial class FarmScreen
     private readonly Dictionary<Tool, Border> _toolButtons = [];
     private int _toastToken;
     private string? _cardKind;
+    private string? _lotCardKey;   // the lot whose card is open, so it can be refreshed when the build panel closes (31.1)
     private bool _digUpArmed;
 
     private bool _hudBuiltOnce, _leftHanded;
@@ -323,6 +324,17 @@ public sealed partial class FarmScreen
         UpdateActionHud();
     }
 
+    /// <summary>
+    /// 31.1: a panel closed over the farm. The lot card was built for the old state, so after "Clear lot" or a build it still named
+    /// the old building: show what stands there now, or close the card when the lot is empty.
+    /// </summary>
+    public void OnPanelClosed()
+    {
+        if (_cardKind != "lot" || _lotCardKey is not { } lot || _session is null) return;
+        if (_session.BuiltOn(lot) is { } standing) ShowBuiltLotCard(lot, standing);
+        else CloseCards();
+    }
+
     private void CloseCards()
     {
         bool wasOpen = _card.IsVisible || _sheet.IsVisible;
@@ -569,6 +581,7 @@ public sealed partial class FarmScreen
     /// <summary>What is standing on a lot: its card says what it does and offers its job and "Clear lot".</summary>
     private void ShowBuiltLotCard(string lotKey, string built)
     {
+        _lotCardKey = lotKey;
         var item = _game.Layout.BuildMenu.FirstOrDefault(b => b.Key == built);
         string name = item?.Name ?? built;
         var clear = ("farm.card.clearlot", "Clear lot", ButtonKind.Option, (Action)(() => Go($"build:{lotKey}")));

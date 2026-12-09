@@ -680,8 +680,7 @@ public sealed class FarmDrawable : IDrawable
     {
         var cacheKey = (lot.Key, itemKey);
         if (_builtArt.TryGetValue(cacheKey, out var cached)) return cached;
-        var item = Layout.BuildMenu.FirstOrDefault(b => b.Key == itemKey);
-        var art = item?.Asset is null ? null : new PlacedArt(item.Asset, new Box(lot.Centre.X - item.AnchorX, lot.Centre.Y - item.AnchorY, item.W, item.H));
+        var art = BuildingViewPresenter.BuiltItemArt(Layout, lot, itemKey);   // 31.1: the building view draws from the same answer
         _builtArt[cacheKey] = art;
         return art;
     }
