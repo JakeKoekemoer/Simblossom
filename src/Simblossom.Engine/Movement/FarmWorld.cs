@@ -15,7 +15,7 @@ public sealed record PlacedBlocker(string Id, Blocker Shape);
 public sealed class FarmWorld
 {
     /// <summary>How far outside the outermost plot centres the fence runs, in grid steps.</summary>
-    public const float FenceMargin = 0.78f;
+    public const float FenceMargin = FarmLayout.FenceMargin;
     public const float FenceHalfThickness = 5f;
     /// <summary>A gate gap is three cells wide (Appendix B6).</summary>
     public const int GateCells = 3;

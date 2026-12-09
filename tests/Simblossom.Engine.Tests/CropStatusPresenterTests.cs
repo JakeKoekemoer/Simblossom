@@ -72,24 +72,59 @@ public class CropStatusPresenterTests
     }
 }
 
+/// <summary>31.4: the bars show only while the farmer is inside the field's fence, not merely near it.</summary>
 public class CropBarsTests
 {
-    private static readonly FieldLayout Field = new("f", "Field", new Pt(0, 0), new Pt(100, 100),
-        [new PlotSpot("A", 100, 100), new PlotSpot("B", 200, 100), new PlotSpot("C", 100, 160), new PlotSpot("D", 200, 160)], new Dictionary<int, FenceLevelArt>());
+    private const float OriginX = 500, OriginY = 300;
+
+    // A 2 x 2 field on the iso grid: plots at (u, v) = (0,0) (1,0) (0,1) (1,1).
+    private static readonly FieldLayout Field = new("f", "Field", new Pt(0, 0), new Pt(500, 320),
+        [Plot("A", 0, 0), Plot("B", 1, 0), Plot("C", 0, 1), Plot("D", 1, 1)], new Dictionary<int, FenceLevelArt>());
+
+    private static (float X, float Y) At(float u, float v) =>
+        (OriginX + (u - v) * FarmLayout.GridStepX, OriginY + (u + v) * FarmLayout.GridStepY);
+
+    private static PlotSpot Plot(string id, float u, float v) { var (x, y) = At(u, v); return new PlotSpot(id, x, y); }
 
     [Theory]
-    [InlineData(150, 130, true)]    // inside the field
-    [InlineData(100, 100, true)]    // on a plot
-    [InlineData(60, 130, true)]     // within 90 of the edge
-    [InlineData(300, 130, false)]   // well outside (edge is at 200, radius 90 => 290)
-    [InlineData(150, 400, false)]
-    [InlineData(150, 240, true)]    // 80 below the bottom edge
-    public void BarsShow_WhenTheFarmerIsInOrNearTheField(float x, float y, bool shown) =>
-        Assert.Equal(shown, CropBars.Show(x, y, Field, CropBars.Radius));
+    [InlineData(0.5f, 0.5f, true)]      // the middle
+    [InlineData(0f, 0f, true)]          // on a plot
+    [InlineData(1.7f, 0.5f, true)]      // inside the fence, just
+    [InlineData(1.85f, 0.5f, false)]    // just outside the fence
+    [InlineData(-0.7f, 0.5f, true)]
+    [InlineData(-0.85f, 0.5f, false)]
+    [InlineData(0.5f, 1.85f, false)]
+    [InlineData(0.5f, -0.85f, false)]
+    [InlineData(5f, 5f, false)]
+    public void BarsShow_OnlyInsideTheFence(float u, float v, bool shown)
+    {
+        var (x, y) = At(u, v);
+        Assert.Equal(shown, CropBars.InField(x, y, Field));
+    }
+
+    [Fact]
+    public void TheCornerOfTheBoundingBox_IsOutsideTheDiamond()
+    {
+        // Inside the field's bounding box, outside its diamond: near the box's top-right corner.
+        var (rx, _) = At(1.78f, -0.78f);
+        var (_, ty) = At(-0.78f, -0.78f);
+        Assert.False(CropBars.InField(rx - 4, ty + 4, Field));
+    }
+
+    [Fact]
+    public void WalkingJustPastTheFence_HidesTheBars()
+    {
+        var (x, y) = At(0.5f, 2.2f);   // a little way south of the field
+        Assert.False(CropBars.InField(x, y, Field));
+    }
 
     [Fact]
     public void AFieldWithNoPlots_NeverShows() =>
-        Assert.False(CropBars.Show(0, 0, Field with { Plots = [] }, CropBars.Radius));
+        Assert.False(CropBars.InField(0, 0, Field with { Plots = [] }));
+
+    [Fact]
+    public void TheMargin_IsTheSameOneTheFenceIsDrawnWith() =>
+        Assert.Equal(FarmLayout.FenceMargin, Simblossom.Engine.Movement.FarmWorld.FenceMargin);
 }
 
 public class CropFractionsTests

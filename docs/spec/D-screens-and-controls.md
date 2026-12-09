@@ -444,7 +444,7 @@ Land for sale also shows the dashed outline on the farm itself.
 
 ## Crop overview (`crops`, P30.20, DES)
 
-Opened by the round seed-packet button on the farm (`farm.hud.crops`, left of Build). Back: `cropoverview.back`. Summary line `cropoverview.summary` ("3 crops · 1 ready · 2 need water"). Groups per field and the greenhouse (`cropoverview.group`), each crop a row `cropoverview.row.PLOT` with its words (`.words`), a growth bar, a water bar (each with an icon) and a ★ Ready marker; tap opens the plot details. With nothing planted: `cropoverview.none`. The same bars show over crops on the farm while the farmer is in or near the field; Settings, Display, "Show crop bars" (`settings.cropbars`) turns them off.
+Opened by the round seed-packet button on the farm (`farm.hud.crops`, left of Build). Back: `cropoverview.back`. Summary line `cropoverview.summary` ("3 crops · 1 ready · 2 need water"). Groups per field and the greenhouse (`cropoverview.group`), each crop a row `cropoverview.row.PLOT` with its words (`.words`), a growth bar, a water bar (each with an icon) and a ★ Ready marker; tap opens the plot details. With nothing planted: `cropoverview.none`. The same two bars show on the farm as thin upright bars standing in the world beside each plant (growth on the left, water on the right, each with a small icon once zoomed in), only while the farmer is inside that field's fence (31.4); Settings, Display, "Show crop bars" (`settings.cropbars`) turns them off.
 
 ## Day report (`dayreport`, P30.27, DES)
 

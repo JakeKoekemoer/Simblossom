@@ -142,6 +142,9 @@ public sealed record FarmLayout(
     /// <summary>The step between neighbouring plots along a row and along a column of the iso grid.</summary>
     public const float GridStepX = 36.8f, GridStepY = 18.4f;
 
+    /// <summary>How far past the outer plots (in grid steps) a field's fence stands. The fence is drawn, walked round and, since 31.4, the crop bars are shown by it.</summary>
+    public const float FenceMargin = 0.78f;
+
     /// <summary>Land on the far bank: no way there until the footbridge is mended.</summary>
     public bool AcrossRiver(LotLayout lot) => River is not null && lot.Centre.X > River.BridgeBox.Centre.X;
 

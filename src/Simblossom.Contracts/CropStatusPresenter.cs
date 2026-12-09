@@ -50,25 +50,34 @@ public static class CropStatusPresenter
     }
 }
 
-/// <summary>P30.19: the bars over the crops show only while the farmer is in a field or near it, so a farm in the distance stays clean.</summary>
+/// <summary>
+/// 31.4: the bars over the crops show only while the farmer is inside a field's fence (they used to show within 90 units of it, which the
+/// play-testers found distracting). "Inside" is the fence's own diamond, so it agrees with what the player can see.
+/// </summary>
 public static class CropBars
 {
-    /// <summary>How far outside a field's edge the farmer can be and still see its bars, in world units.</summary>
-    public const float Radius = 90f;
-
-    public static bool Show(float farmerX, float farmerY, FieldLayout field, float radius)
+    /// <summary>True when the point is inside the fence round the field: the plots' extent on the iso grid plus <see cref="FarmLayout.FenceMargin"/>.</summary>
+    public static bool InField(float x, float y, FieldLayout field)
     {
         var plots = field.Plots;
         if (plots.Count == 0) return false;
-        float minX = float.MaxValue, minY = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue;
-        for (int i = 0; i < plots.Count; i++)
+
+        // Plots sit on an iso grid: u runs right-down, v runs left-down (the same maths the fence is built from).
+        float ox = plots[0].X, oy = plots[0].Y;
+        float uMin = 0, uMax = 0, vMin = 0, vMax = 0;
+        for (int i = 1; i < plots.Count; i++)
         {
-            var p = plots[i];
-            if (p.X < minX) minX = p.X;
-            if (p.X > maxX) maxX = p.X;
-            if (p.Y < minY) minY = p.Y;
-            if (p.Y > maxY) maxY = p.Y;
+            float dx = (plots[i].X - ox) / FarmLayout.GridStepX, dy = (plots[i].Y - oy) / FarmLayout.GridStepY;
+            float pu = (dx + dy) / 2, pv = (dy - dx) / 2;
+            if (pu < uMin) uMin = pu;
+            if (pu > uMax) uMax = pu;
+            if (pv < vMin) vMin = pv;
+            if (pv > vMax) vMax = pv;
         }
-        return farmerX >= minX - radius && farmerX <= maxX + radius && farmerY >= minY - radius && farmerY <= maxY + radius;
+
+        float fx = (x - ox) / FarmLayout.GridStepX, fy = (y - oy) / FarmLayout.GridStepY;
+        float u = (fx + fy) / 2, v = (fy - fx) / 2;
+        const float m = FarmLayout.FenceMargin;
+        return u >= uMin - m && u <= uMax + m && v >= vMin - m && v <= vMax + m;
     }
 }

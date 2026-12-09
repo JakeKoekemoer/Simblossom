@@ -348,7 +348,7 @@ public sealed class FarmDrawable : IDrawable
     ])
     { Center = new Point(0.5, 0.5), Radius = 0.85 };
 
-    /// <summary>The bars over the crops (P30.19). Off in Settings ("Show crop bars"); only for fields the farmer is in or within <see cref="CropBars.Radius"/> of.</summary>
+    /// <summary>The bars beside the crops (P30.19, reworked in 31.4). Off in Settings ("Show crop bars"); only for the field the farmer is standing in (<see cref="CropBars.InField"/>).</summary>
     public bool ShowCropBars { get; set; } = true;
 
     private static readonly Color BarBack = Color.FromRgba(251, 245, 232, 225);
@@ -357,16 +357,21 @@ public sealed class FarmDrawable : IDrawable
     private static readonly Color WaterFill = Color.FromRgba(79, 141, 184, 255);
     private readonly HashSet<string> _barFields = new(StringComparer.Ordinal);
 
+    // The bars stand in the world right beside the plant, so they scale and move with the farm: no more floating over the crops.
+    private const float BarOffsetX = 15f, BarBottom = 3f, BarHeight = 28f, BarWidth = 5f, BarGap = 3f;
+
     private void DrawCropBars(ICanvas canvas, GameSession session, GameSnapshot snapshot, float farmerX, float farmerY)
     {
         _barFields.Clear();
         foreach (var field in Layout.Fields.Values)
-            if (CropBars.Show(farmerX, farmerY, field, CropBars.Radius)) _barFields.Add(field.Id);
+            if (CropBars.InField(farmerX, farmerY, field)) _barFields.Add(field.Id);
         if (_barFields.Count == 0) return;
 
         int waterFull = session.Content.Farming.Water.Full;
         float zoom = Camera.Zoom;
-        float barW = 40f * zoom, barH = MathF.Max(5f, 6f * zoom), icon = barH + 3f * zoom, gap = 2f * zoom;
+        float w = MathF.Max(3f, BarWidth * zoom), h = BarHeight * zoom, gap = BarGap * zoom;
+        float icon = 9f;
+        bool icons = zoom >= 0.8f;   // too small to read below this; the bars keep their places (growth left, water right) and the card says it in words
         var plots = snapshot.Plots;
         for (int i = 0; i < plots.Count; i++)
         {
@@ -374,28 +379,36 @@ public sealed class FarmDrawable : IDrawable
             if (!_barFields.Contains(plot.FieldId) || !CropStatusPresenter.Fractions(plot, waterFull, out float growth, out float water)) continue;
             var spot = Layout.FindPlot(plot.Id);
             if (spot is null) continue;
-            var at = Camera.WorldToScreen(new Vector2(spot.X, spot.Y - 40f));
-            float x = at.X - (barW + icon) / 2f + icon, y = at.Y;
+            var foot = Camera.WorldToScreen(new Vector2(spot.X + BarOffsetX, spot.Y + BarBottom));
+            float y = foot.Y - h;
             bool ready = plot.Status == PlotStatus.Ready;
-            DrawBar(canvas, "ui/icons/seeds", x, y, barW, barH, icon, growth, ready ? ReadyFill : GrowthFill, ready);
-            DrawBar(canvas, "ui/icons/water", x, y + barH + gap, barW, barH, icon, water, WaterFill, false);
+            DrawBar(canvas, foot.X, y, w, h, growth, ready ? ReadyFill : GrowthFill, ready);
+            DrawBar(canvas, foot.X + w + gap, y, w, h, water, WaterFill, false);
+            if (icons)
+            {
+                _sprites.DrawFitted(canvas, "ui/icons/seeds", new RectF(foot.X + w / 2f - icon / 2f, y - icon - 1f, icon, icon));
+                _sprites.DrawFitted(canvas, "ui/icons/water", new RectF(foot.X + w + gap + w / 2f - icon / 2f, y - icon - 1f, icon, icon));
+            }
         }
     }
 
-    private void DrawBar(ICanvas canvas, string iconKey, float x, float y, float w, float h, float iconSize, float fraction, Color fill, bool strong)
+    /// <summary>A thin upright bar filling from the bottom.</summary>
+    private void DrawBar(ICanvas canvas, float x, float y, float w, float h, float fraction, Color fill, bool strong)
     {
-        _sprites.DrawFitted(canvas, iconKey, new RectF(x - iconSize - 1f, y + h / 2f - iconSize / 2f, iconSize, iconSize));
+        float r = w / 2f;
         canvas.FillColor = BarBack;
-        canvas.FillRoundedRectangle(x, y, w, h, h / 2f);
+        canvas.FillRoundedRectangle(x, y, w, h, r);
         if (fraction > 0.01f)
         {
+            float fh = MathF.Max(w, h * fraction);
             canvas.FillColor = fill;
-            canvas.FillRoundedRectangle(x, y, MathF.Max(h, w * fraction), h, h / 2f);
+            canvas.FillRoundedRectangle(x, y + h - fh, w, fh, r);
         }
         canvas.StrokeColor = Ink;
         canvas.StrokeSize = strong ? 1.6f : 0.9f;
-        canvas.DrawRoundedRectangle(x, y, w, h, h / 2f);
+        canvas.DrawRoundedRectangle(x, y, w, h, r);
     }
+
 
     /// <summary>SB-25: a very soft darkening of the edges while sitting (none with Reduced effects). Never a golden-hour tint (A.1 #11).</summary>
     private static void DrawVignette(ICanvas canvas, RectF area)
