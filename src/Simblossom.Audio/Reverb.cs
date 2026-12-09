@@ -60,6 +60,15 @@ public sealed class Reverb
         _wet = Math.Clamp(wet, 0f, 1f);
     }
 
+    /// <summary>Forgets everything it is ringing with, so it can be put to sleep and woken with no stale tail.</summary>
+    public void Clear()
+    {
+        foreach (var c in _cl) { Array.Clear(c.Buffer); c.Store = 0f; }
+        foreach (var c in _cr) { Array.Clear(c.Buffer); c.Store = 0f; }
+        foreach (var a in _al) Array.Clear(a.Buffer);
+        foreach (var a in _ar) Array.Clear(a.Buffer);
+    }
+
     /// <summary>Adds the reverb of <paramref name="send"/> (mono) to the left and right buffers.</summary>
     public void Process(float[] send, float[] left, float[] right, int frames)
     {

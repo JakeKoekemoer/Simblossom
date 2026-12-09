@@ -69,6 +69,9 @@ public sealed class AudioEngine
     private readonly float[][] _busL = new float[3][];
     private readonly float[][] _busR = new float[3][];
     private readonly float[][] _send = new float[3][];
+    /// <summary>Frames each bus's reverb send has been exactly silent for (P30.8): past the longest ring the reverb is cleared and skipped.</summary>
+    private readonly int[] _sendSilentFrames = new int[3];
+    private int ReverbSleepFrames => (int)(4.5f * _rate);
 
     // Command queue: many producers (one at a time, under a short lock), one consumer (the audio thread, no lock).
     private readonly Command[] _queue = new Command[QueueSize];
@@ -120,6 +123,12 @@ public sealed class AudioEngine
             if (MathF.Abs(Target - Value) < 1e-5f) Value = Target;
             return Value;
         }
+    }
+
+    private static bool SendIsSilent(float[] send, int n)
+    {
+        for (int i = 0; i < n; i++) if (send[i] != 0f) return false;
+        return true;
     }
 
     public AudioEngine(int sampleRate = 44100)
@@ -435,10 +444,24 @@ public sealed class AudioEngine
         _cueBand?.Render(n, _busL[(int)Bus.Sfx], _busR[(int)Bus.Sfx]);
         Array.Clear(_voiceBuf, 0, n);
         _voice.Render(n, _voiceBuf, _rate);
-        _ambience.RenderBed(n, _busL[(int)Bus.Ambience], _busR[(int)Bus.Ambience]);
+        // P30.8: a bed that is switched off (fader at exactly 0, not still moving) is not worth calculating.
+        if (_user[2].Value != 0f || _user[2].Target != 0f)
+            _ambience.RenderBed(n, _busL[(int)Bus.Ambience], _busR[(int)Bus.Ambience]);
 
         for (int b = 0; b < 3; b++)
+        {
+            if (SendIsSilent(_send[b], n))
+            {
+                if (_sendSilentFrames[b] > ReverbSleepFrames) continue;      // asleep: nothing rings any more
+                _sendSilentFrames[b] += n;
+                if (_sendSilentFrames[b] > ReverbSleepFrames) { _reverbs[b].Clear(); continue; }
+            }
+            else
+            {
+                _sendSilentFrames[b] = 0;
+            }
             _reverbs[b].Process(_send[b], _busL[b], _busR[b], n);
+        }
 
         // Mix the buses to the master, with every level moving smoothly.
         var musicL = _busL[0]; var musicR = _busR[0];
