@@ -1,5 +1,5 @@
 {
- "groups": ["Chances and rarity","Market crowd","Prices and rewards","Costs","Sizes and capacities","Difficulty and effort","Timing","Story requirements","Friendship","Calendar","Unlock gates","Limits and caps","Starting kit","Game feel","Presentation","Music and sounds","Practice farm"],
+ "groups": ["Chances and rarity","Market crowd","Prices and rewards","Costs","Sizes and capacities","Difficulty and effort","Timing","Story requirements","Friendship","Calendar","Unlock gates","Limits and caps","Starting kit","Game feel","Presentation","Music and sounds","Practice farm","Mines and forest"],
  "dials": [{"id":"fish","name":"Rare fish"},{"id":"rain","name":"Rainy days"},{"id":"buyers","name":"Market buyers"},{"id":"prices","name":"Selling prices"},{"id":"costs","name":"Buying and building costs"},{"id":"growth","name":"Growth speed"},{"id":"stamina","name":"Stamina use"},{"id":"storage","name":"Storage space"},{"id":"friendship","name":"Friendship gain"},{"id":"rewards","name":"Quest rewards"}],
  "balance": [{"file":"fish.json","at":"tierWeights","keys":["Common","Uncommon","Rare","VeryRare","Legendary"],"total":1000},{"file":"weather.json","at":"seasons.*","keys":["sunny","cloudy","rain"],"total":100}],
  "partial": ["farm-layout.json"],
@@ -34,6 +34,10 @@
   {"file":"game-rules.json","path":"practice.ripeLettuce","group":"Practice farm","name":"Ripe lettuce waiting","min":3,"max":6},
   {"file":"game-rules.json","path":"practice.growingTurnips","group":"Practice farm","name":"Turnips growing","min":2,"max":4},
   {"file":"game-rules.json","path":"practice.clearedSoil","group":"Practice farm","name":"Cleared plots","min":3,"max":6},
+  {"file":"game-rules.json","path":"gathering[].perDay","group":"Mines and forest","name":"{0}: gathers a day","min":1,"max":200},
+  {"file":"game-rules.json","path":"gathering[].stamina","group":"Mines and forest","name":"{0}: stamina a gather","min":0,"max":100,"dial":"stamina"},
+  {"file":"game-rules.json","path":"gathering[].yield","group":"Mines and forest","name":"{0}: items a gather","min":1,"max":20},
+  {"file":"game-rules.json","path":"gathering[].opensChapter","group":"Mines and forest","name":"{0}: opens in chapter","min":1,"max":8},
   {"file":"game-rules.json","path":"feel.walkSpeed","group":"Game feel","name":"Walking speed","min":60,"max":600},
   {"file":"game-rules.json","path":"feel.companionSpeed","group":"Game feel","name":"Grandpa's walking speed","min":60,"max":700},
   {"file":"game-rules.json","path":"presentation.marketSceneMs","group":"Game feel","name":"Market scene length (ms)","min":3000,"max":90000},

@@ -20,6 +20,7 @@ public static class ContentValidator
         ValidateStamina(content.Stamina, errors);
         ValidatePricing(content.Pricing, errors);
         ValidateInventory(content.Inventory, errors);
+        ValidateGathering(content, errors);
         ValidateMarket(content.Market, errors);
         ValidateResidents(content, errors);
         ValidateBuildings(content, errors);
@@ -365,6 +366,16 @@ public static class ContentValidator
         if (!(p.LowPricePercent < p.FairPricePercent && p.FairPricePercent < p.HighPricePercent)) errors.Add($"{file}: pricing price settings must rise: low < fair < high.");
         if (p.StandardPercent <= 0 || p.LowPricePercent <= 0) errors.Add($"{file}: pricing percents must be above 0.");
         if (p.AnnexBonusPercent < 0) errors.Add($"{file}: pricing.annexBonusPercent cannot be negative.");
+    }
+
+    private static void ValidateGathering(GameContent content, List<string> errors)
+    {
+        foreach (var place in content.Rules.GatherPlaces)
+        {
+            if (!content.Items.ContainsKey(place.Item)) errors.Add($"game-rules.json: gathering place '{place.Id}' gives an unknown item '{place.Item}'.");
+            if (place.PerDay < 1 || place.Stamina < 0 || place.Yield < 1 || place.OpensChapter < 1)
+                errors.Add($"game-rules.json: gathering place '{place.Id}' needs at least 1 a day, 1 per gather and a chapter from 1.");
+        }
     }
 
     private static void ValidateInventory(InventoryRules inv, List<string> errors)

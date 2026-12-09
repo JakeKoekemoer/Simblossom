@@ -14,7 +14,15 @@ public sealed record GameRules(
     PracticeRules Practice,
     FeelRules Feel,
     PresentationRules Presentation,
-    PerkRules Perks);
+    PerkRules Perks,
+    IReadOnlyList<GatherPlace>? Gathering = null)
+{
+    /// <summary>The forest, the old quarry and the iron mine (P30.32).</summary>
+    public IReadOnlyList<GatherPlace> GatherPlaces => Gathering ?? [];
+}
+
+/// <summary>A place that gives a material for stamina, a limited amount a day. <paramref name="Yield"/> items come with each gather.</summary>
+public sealed record GatherPlace(string Id, string Name, string Item, int PerDay, int Stamina, int OpensChapter, int Yield = 1);
 
 /// <summary>What the higher building levels give (Appendix B17). Which level gives it is the game's own.</summary>
 public sealed record PerkRules(

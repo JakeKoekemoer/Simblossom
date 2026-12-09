@@ -528,3 +528,15 @@ Not editable: map positions, art and story wording.
 ## B31. Daily records and reports (P30.26, DES)
 
 Every night, just before the date moves (inside step 8 of B2, so the night's own sales and jobs are in), the game writes one **day record** and empties today's **ledger**: coins at the end of the day, coins earned and spent with each **source** (Store, Market, Stand, Orders, Story, Animals, Kitchen, Inn, Build, Land, Seeds, Other), crops harvested and sold by crop, and the plots by state (growing, ready, needing water, empty). The last two years of the longest seasons are kept (448 days); older ones drop off. A change to the coin balance that names no source is written under Other, so the totals always add up. The records are saved as an optional `records` section (the schema stays 2); an older save has none and starts its journal empty. The ledger of the day in progress is saved too.
+
+## B32. Forest, old quarry and iron mine (P30.32, DES)
+
+Three places give a material for **stamina**, a **limited amount a day**. Each gather takes the place's stamina (relaxed pace pays half, rounded up; a nearly empty tank still goes ahead and takes what is left, as B12) and gives `yield` (1) of the item. The stock is full again each morning (step 8 of B2). Which gathers have been taken today is kept in the story flags (`gathered.<place>`), so it is saved with them.
+
+| Place | Gives | Gathers a day | Stamina each | Opens |
+|---|---|---|---|---|
+| The forest | Timber | 12 | 5 | Chapter 1 (the real farm) |
+| The old quarry | Stone | 8 | 7 | Chapter 2 |
+| The iron mine | Iron | 3 | 10 | Chapter 3 |
+
+Refusals, in words: not open yet ("… opens in chapter N."), nothing left today ("It fills up again by morning."), worn out (the B12 message), satchel and stores full (B15). Nothing can be gathered on the practice farm. The store still sells timber, stone and iron; gathering is the slower, free way. The numbers are in `game-rules.json` (`gathering`) and in the tuning screen under "Mines and forest" (the stamina cost follows the Stamina use dial).

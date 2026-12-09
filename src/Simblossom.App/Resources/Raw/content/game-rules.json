@@ -20,6 +20,11 @@
     "lettuceSeeds": 12,
     "turnipSeeds": 6
   },
+  "gathering": [
+    { "id": "forest",    "name": "The forest",     "item": "timber", "perDay": 12, "stamina": 5,  "opensChapter": 1, "yield": 1 },
+    { "id": "quarry",    "name": "The old quarry", "item": "stone",  "perDay": 8,  "stamina": 7,  "opensChapter": 2, "yield": 1 },
+    { "id": "iron_mine", "name": "The iron mine",  "item": "iron",   "perDay": 3,  "stamina": 10, "opensChapter": 3, "yield": 1 }
+  ],
   "practice": {
     "ripeLettuce": 3,
     "growingTurnips": 2,

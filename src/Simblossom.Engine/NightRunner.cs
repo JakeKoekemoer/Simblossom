@@ -141,6 +141,7 @@ public static class NightRunner
         var state = session.State;
         DayRecorder.Close(session);
         state.Date = state.Date.Next();
+        Simblossom.Domain.Gathering.GatheringService.Refill(state);
         report.WokeOn = state.Date;
         if (state.Date.IsFirstDayOfSeason)
         {

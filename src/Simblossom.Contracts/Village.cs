@@ -312,3 +312,9 @@ public sealed record EndingSeen : ICommand;
 /// <summary>The farmer took two steps (the app plays a very soft footstep).</summary>
 
 public sealed record Footstep : IGameEvent;
+
+/// <summary>Gather once at the forest, the old quarry or the iron mine (P30.32). Costs stamina; each place gives a limited amount a day.</summary>
+public sealed record Gather(string PlaceId) : ICommand;
+
+/// <summary>One place to gather, as the panel shows it: what is left today and what a gather costs.</summary>
+public sealed record GatherRow(string Id, string Name, string ItemId, string ItemName, int Left, int PerDay, int Cost, bool Open, string? Closed);

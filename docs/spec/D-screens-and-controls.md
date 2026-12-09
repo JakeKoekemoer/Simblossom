@@ -168,8 +168,9 @@ Reached from: Farm, Market day results, Menu
 | Control | Does | Goes to |
 |---|---|---|
 | × / tap outside | Closes storage | Farm |
-| Any item (either side) | Moves the whole stack to the other side; the capacity bars update | stays here |
-| Store all produce | Empties your satchel’s produce into the shed | stays here |
+| Crop store / Goods shed tabs (`storage.tab.crops`, `storage.tab.goods`) | Show one store at a time: crops, fruit and flowers, or goods, materials and gathered items | stays here |
+| Any stack (either side; `storage.satchel.*`, `storage.crops.*`, `storage.shed.*`) | Moves the stack to the other side as far as it fits; the words and bars update | stays here |
+| Store all produce | Crops go to the crop store, gathered goods (eggs, timber) to the goods shed | stays here |
 | Upgrade shed | Opens buildings & upgrades | Buildings & upgrades |
 
 ### Wardrobe — _Farm, 9 controls_

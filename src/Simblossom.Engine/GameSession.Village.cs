@@ -42,6 +42,7 @@ public sealed partial class GameSession
         FeedCompostBay => DoFeedBay(),
         ClearDebris c => DoClearDebris(c.SpotId),
         ClearClutter c => DoClearClutter(c.SpotId),
+        Gather c => DoGather(c.PlaceId),
         CastLine => DoCastLine(),
         KeepCatch => DoKeepCatch(),
         ReleaseCatch => DoReleaseCatch(),
