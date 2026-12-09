@@ -24,7 +24,7 @@ Every claim carries one of these tags:
 | 2c | Loading the SoundFont allocates three times its size | 97 MB for a 31 MB file **[M, on a PC]** | Open |
 | 3 | Dragging and walking are the biggest processor users | 52 to 63% of one core **[M]** | Open |
 | 4 | Sound costs processor time even when nothing can be heard | 6% of a core plus 2% in Android's audio service **[M]** | Open |
-| 5 | Zooming stutters | 95th percentile frame 133 ms **[M]** | Open |
+| 5 | Zooming stutters | 95th percentile frame 133 ms **[M]** | Changed, not yet measured: see §6 |
 | 6 | Going to the background empties the whole picture cache, against the code's own comment | **[M] [C]** | Open |
 | 7 | Switched-off sound cost more than sound on | audio service 7 to 8% instead of 2% **[M]** | Fixed, `afb8bbe` |
 | 8 | The ground could stay half painted on an untouched farm | visible bug **[M]** | Fixed, `ba97652` |
@@ -279,7 +279,7 @@ A 2.8-minute scripted session (`data/debug-session-report.html`). Debug is slowe
 ### Zooming and first views **[M] [I]**
 
 Each zoom step has its own 512-pixel ground tiles (`MapTileGrid.cs:21`), at most three drawn per frame (`FarmDrawable.cs:89`), on the main thread. A tile averages 17 ms in a Debug build, so a frame that draws three misses 16.6 ms several times over. This is the likely cause of the zoom stutter **[I]**.
-**Next step:** draw tiles off the main thread, or show the previous zoom's tiles scaled until the new ones are ready.
+**Changed (P29.9):** a frame now renders at most one new tile (was three), and until a new zoom step is complete the last finished step's cached tiles are drawn under it, scaled (`MapTileRenderer.DrawStandIns`, tests in `MapTileRendererTests`). Not yet measured on the emulator. **Still open:** drawing tiles off the main thread.
 
 ## 7. Not measured
 

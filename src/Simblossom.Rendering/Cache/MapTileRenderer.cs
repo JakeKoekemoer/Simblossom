@@ -1,9 +1,8 @@
-using Simblossom.Rendering;
+using Microsoft.Maui.Graphics;
 using Simblossom.Rendering.Assets;
-using Simblossom.Rendering.Cache;
 using Simblossom.Rendering.Svg;
 
-namespace Simblossom.App.World;
+namespace Simblossom.Rendering.Cache;
 
 /// <summary>
 /// Draws a big map (the farm, the village) from 512 px tiles kept in the bitmap cache (SPEC §3.4).
@@ -47,33 +46,41 @@ public sealed class MapTileRenderer
 
     public int LastDrawn { get; private set; }
 
+    /// <summary>Tiles of the last finished zoom step drawn under missing ones during the last <see cref="Draw"/>.</summary>
+    public int LastFallbackDrawn { get; private set; }
+
     /// <summary>The most new tiles one frame may render; the rest follow on later frames. 0 = no limit.</summary>
     public int RenderBudgetPerFrame { get; set; }
 
     /// <summary>True when the last frame skipped tiles because of the budget: draw again to finish.</summary>
     public bool Unfinished { get; private set; }
 
+    /// <summary>The bucket of the last frame that drew every tile in view: what stands in for missing tiles at a new zoom step.</summary>
+    private int _lastFinishedBucket = -1;
+
+    /// <summary>This frame's tiles, kept until the stand-ins are under them (reused, so a frame allocates nothing).</summary>
+    private readonly List<(IImage Image, RectF Source)> _ready = [];
+
     /// <summary>
     /// Draws the part of the map inside <paramref name="view"/> (map coordinates) with one map unit shown as
     /// <paramref name="zoom"/> canvas units. The view's top-left lands on the canvas origin.
+    /// Tiles the budget leaves for later frames are covered by the last finished zoom step's tiles, scaled, if the cache still has them.
     /// </summary>
     public void Draw(ICanvas canvas, RectF view, float zoom, int zoomStepIndex, float density)
     {
         bool half = HalfResolutionSteps.Contains(zoomStepIndex);
         float pixelScale = ScaleBuckets.PixelScale(zoomStepIndex, density, half);
         int bucket = ScaleBuckets.Bucket(pixelScale);
-        if (!_grids.TryGetValue(bucket, out var grid))
-        {
-            grid = new MapTileGrid(_mapRect, pixelScale);
-            _grids[bucket] = grid;
-        }
+        var grid = Grid(bucket, pixelScale);
 
         LastRendered = 0;
         LastDrawn = 0;
+        LastFallbackDrawn = 0;
         Unfinished = false;
         var range = grid.VisibleRange(view);
         if (range.IsEmpty) return;
 
+        _ready.Clear();
         for (int row = range.FirstRow; row <= range.LastRow; row++)
         {
             for (int col = range.FirstColumn; col <= range.LastColumn; col++)
@@ -92,13 +99,51 @@ public sealed class MapTileRenderer
                     image = _scene is null ? _cache.GetOrRender(key, _map!, source, pw, ph) : _cache.GetOrRender(key, _scene, source, pw, ph);
                     LastRendered++;
                 }
-
-                // A hair of overlap hides the seams that rounding would otherwise leave between tiles.
-                canvas.DrawImage(image, (source.X - view.X) * zoom, (source.Y - view.Y) * zoom,
-                    source.Width * zoom + 0.5f, source.Height * zoom + 0.5f);
-                LastDrawn++;
+                _ready.Add((image, source));
             }
         }
+
+        if (Unfinished && _lastFinishedBucket >= 0 && _lastFinishedBucket != bucket && _grids.TryGetValue(_lastFinishedBucket, out var finished))
+            DrawStandIns(canvas, finished, _lastFinishedBucket, view, zoom);
+
+        foreach (var (image, source) in _ready)
+        {
+            DrawTile(canvas, image, source, view, zoom);
+            LastDrawn++;
+        }
+        _ready.Clear();
+
+        if (!Unfinished) _lastFinishedBucket = bucket;
+    }
+
+    /// <summary>The finished step's tiles that are still cached, under the whole view. Never renders: a tile it lacks shows the meadow.</summary>
+    private void DrawStandIns(ICanvas canvas, MapTileGrid grid, int bucket, RectF view, float zoom)
+    {
+        var range = grid.VisibleRange(view);
+        if (range.IsEmpty) return;
+        for (int row = range.FirstRow; row <= range.LastRow; row++)
+        {
+            for (int col = range.FirstColumn; col <= range.LastColumn; col++)
+            {
+                if (_cache.TryGet(new BitmapKey(_key, bucket, grid.Index(col, row))) is not { } image) continue;
+                DrawTile(canvas, image, grid.SourceRect(col, row), view, zoom);
+                LastFallbackDrawn++;
+            }
+        }
+    }
+
+    // A hair of overlap hides the seams that rounding would otherwise leave between tiles.
+    private static void DrawTile(ICanvas canvas, IImage image, RectF source, RectF view, float zoom) =>
+        canvas.DrawImage(image, (source.X - view.X) * zoom, (source.Y - view.Y) * zoom, source.Width * zoom + 0.5f, source.Height * zoom + 0.5f);
+
+    private MapTileGrid Grid(int bucket, float pixelScale)
+    {
+        if (!_grids.TryGetValue(bucket, out var grid))
+        {
+            grid = new MapTileGrid(_mapRect, pixelScale);
+            _grids[bucket] = grid;
+        }
+        return grid;
     }
 
     /// <summary>Drops this map's tiles for every scale except the given bucket (call after the zoom settles).</summary>

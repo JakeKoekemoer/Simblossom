@@ -5,6 +5,7 @@ using Simblossom.Domain.State;
 using Simblossom.Engine;
 using Simblossom.Engine.Movement;
 using Simblossom.Rendering;
+using Simblossom.Rendering.Cache;
 
 namespace Simblossom.App.World;
 
@@ -86,7 +87,8 @@ public sealed class FarmDrawable : IDrawable
         _tiles = tiles;
         Camera = camera;
         Layout = layout;
-        _tiles.RenderBudgetPerFrame = 3;
+        // One new ground tile a frame (about 17 ms each in a Debug build): the last finished zoom step stands in for the rest.
+        _tiles.RenderBudgetPerFrame = 1;
         _mapOrigin = mapOrigin;
     }
 

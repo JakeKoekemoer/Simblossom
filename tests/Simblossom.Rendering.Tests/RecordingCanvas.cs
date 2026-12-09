@@ -75,8 +75,14 @@ public sealed class RecordingCanvas : ICanvas
     public void DrawLine(float x1, float y1, float x2, float y2) => Stroke("DrawLine", $"{F(x1)},{F(y1)},{F(x2)},{F(y2)}");
     public void DrawArc(float x, float y, float width, float height, float startAngle, float endAngle, bool clockwise, bool closed) => Stroke("DrawArc", "");
     public void FillArc(float x, float y, float width, float height, float startAngle, float endAngle, bool clockwise) => Fill("FillArc", "");
-    public void DrawImage(IImage image, float x, float y, float width, float height) =>
+    public void DrawImage(IImage image, float x, float y, float width, float height)
+    {
+        Images.Add(image);
         Calls.Add(new Call("DrawImage", $"{F(x)},{F(y)},{F(width)},{F(height)}", null, _s.Transform, 0, default, default, null, null, default));
+    }
+
+    /// <summary>The images drawn, in order (one per DrawImage call).</summary>
+    public List<IImage> Images { get; } = [];
 
     public void DrawString(string value, float x, float y, HorizontalAlignment horizontalAlignment) { }
     public void DrawString(string value, float x, float y, float width, float height, HorizontalAlignment horizontalAlignment,
