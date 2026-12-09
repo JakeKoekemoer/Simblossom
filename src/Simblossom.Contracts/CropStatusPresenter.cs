@@ -11,14 +11,25 @@ public sealed record CropStatus(CropState State, float Growth, float Water, stri
 
 public static class CropStatusPresenter
 {
+    /// <summary>
+    /// The two fractions without any allocation, for the farm draw, which asks for every crop every frame. False when nothing grows in the plot.
+    /// </summary>
+    public static bool Fractions(PlotSnapshot plot, int waterFull, out float growth, out float water)
+    {
+        growth = water = 0f;
+        if (plot.CropId is null || plot.Status is PlotStatus.Empty or PlotStatus.Overgrown) return false;
+        growth = plot.GrowthDays <= 0 ? 0f : Math.Clamp(plot.Progress / (float)plot.GrowthDays, 0f, 1f);
+        water = waterFull <= 0 ? 0f : Math.Clamp(plot.Water / (float)waterFull, 0f, 1f);
+        return true;
+    }
+
     /// <summary>The bars for a plot, or null when nothing grows in it (empty soil, an overgrown plot).</summary>
     /// <param name="waterFull">What a full plot holds (the content's water "full"), so the bar is a fraction of it.</param>
     public static CropStatus? Present(PlotSnapshot plot, int waterFull)
     {
         if (plot.CropId is null || plot.Status is PlotStatus.Empty or PlotStatus.Overgrown) return null;
 
-        float growth = plot.GrowthDays <= 0 ? 0f : Math.Clamp(plot.Progress / (float)plot.GrowthDays, 0f, 1f);
-        float water = waterFull <= 0 ? 0f : Math.Clamp(plot.Water / (float)waterFull, 0f, 1f);
+        Fractions(plot, waterFull, out float growth, out float water);
 
         var state = plot.Status switch
         {

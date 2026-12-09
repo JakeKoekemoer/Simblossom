@@ -15,6 +15,9 @@ public class SettingsPresenterTests
     // 0.2.0 adds the Tuning tab (B30).
     private static readonly string[] TuningIds = ["everynumber", "resettuning"];
 
+    // P30.19 adds the crop bars switch.
+    private static readonly string[] NewIds = ["cropbars"];
+
     [Fact]
     public void EveryOldRowIsOnExactlyOneTab()
     {
@@ -22,7 +25,8 @@ public class SettingsPresenterTests
         Assert.Equal(all.Count, all.Distinct().Count());
         foreach (var id in OldIds) Assert.Contains(id, all);
         foreach (var id in TuningIds) Assert.Contains(id, all);
-        Assert.Equal(OldIds.Length + TuningIds.Length, all.Count);
+        foreach (var id in NewIds) Assert.Contains(id, all);
+        Assert.Equal(OldIds.Length + TuningIds.Length + NewIds.Length, all.Count);
     }
 
     [Fact]

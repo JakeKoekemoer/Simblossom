@@ -117,7 +117,7 @@
     {
         "check":  "memory: visiting the workshop again and again stays under 450 MB",
         "status":  "pass",
-        "detail":  "366 MB"
+        "detail":  "419 MB"
     },
     {
         "check":  "workshop: the night finished the can (its job is gone)",

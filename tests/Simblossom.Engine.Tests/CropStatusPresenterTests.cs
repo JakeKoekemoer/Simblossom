@@ -91,3 +91,26 @@ public class CropBarsTests
     public void AFieldWithNoPlots_NeverShows() =>
         Assert.False(CropBars.Show(0, 0, Field with { Plots = [] }, CropBars.Radius));
 }
+
+public class CropFractionsTests
+{
+    private static PlotSnapshot Plot(PlotStatus status, string? crop, int progress, int growth, int water) =>
+        new("A1", "field", false, status, crop, "Crop", 1, "Growing", true, "Watered", water, 0, "", false, false, "", 2, progress, growth);
+
+    [Fact]
+    public void Fractions_MatchThePresenter_AndAllocateNothing()
+    {
+        var plot = Plot(PlotStatus.Growing, "lettuce", 3, 4, 1);
+        Assert.True(CropStatusPresenter.Fractions(plot, 4, out float g, out float w));
+        var s = CropStatusPresenter.Present(plot, 4)!;
+        Assert.Equal(s.Growth, g);
+        Assert.Equal(s.Water, w);
+
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 1000; i++) CropStatusPresenter.Fractions(plot, 4, out _, out _);
+        Assert.Equal(0, GC.GetAllocatedBytesForCurrentThread() - before);
+    }
+
+    [Fact]
+    public void NoCrop_IsFalse() => Assert.False(CropStatusPresenter.Fractions(Plot(PlotStatus.Empty, null, 0, 0, 0), 4, out _, out _));
+}

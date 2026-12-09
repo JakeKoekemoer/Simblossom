@@ -40,6 +40,9 @@ public sealed class AppSettings : Simblossom.Audio.IAudioSettings
 
     /// <summary>SB-6: the tags on the farm (field signs, lots for sale, build spots) show only their icon, without words.</summary>
     /// <summary>Building-view labels also say what they mean (off: icons only, the default). Was "icons instead of words" with the opposite default.</summary>
+    /// <summary>Growth and water bars over the crops of the field the farmer is near (P30.19).</summary>
+    public bool CropBars { get => Get(nameof(CropBars), true); set => Set(nameof(CropBars), value); }
+
     public bool ShowLabelWords { get => Get(nameof(ShowLabelWords), false); set => Set(nameof(ShowLabelWords), value); }
 
     /// <summary>Vibration: a short buzz when the farm looks better. Off stops it completely (the Settings switch).</summary>
