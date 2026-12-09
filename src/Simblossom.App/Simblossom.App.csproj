@@ -23,6 +23,10 @@
 
     <!-- Release builds produce a directly installable .apk. -->
     <AndroidPackageFormat Condition="'$(Configuration)' == 'Release'">apk</AndroidPackageFormat>
+
+    <!-- The SoundFont is stored uncompressed in the package: Android can then say how long it is before it is read (AssetManager.OpenFd), so it is
+         read into one array of exactly that size (P30.6). Costs about 3 MB of package. -->
+    <AndroidStoreUncompressedFileExtensions>.sf2;$(AndroidStoreUncompressedFileExtensions)</AndroidStoreUncompressedFileExtensions>
   </PropertyGroup>
 
   <!-- A bundle for Google Play (scripts/Build-Aab.ps1) leaves the art and the SoundFont to a fast-follow asset pack,
