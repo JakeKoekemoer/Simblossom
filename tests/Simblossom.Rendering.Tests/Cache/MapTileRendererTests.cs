@@ -14,7 +14,8 @@ public class MapTileRendererTests
     {
         public float Width => w;
         public float Height => h;
-        public void Dispose() { }
+        public bool Disposed { get; private set; }
+        public void Dispose() => Disposed = true;
         public IImage Downsize(float maxWidthOrHeight, bool disposeOriginal = false) => this;
         public IImage Downsize(float maxWidth, float maxHeight, bool disposeOriginal = false) => this;
         public IImage Resize(float width, float height, ResizeMode resizeMode = ResizeMode.Fit, bool disposeOriginal = false) => this;
@@ -47,10 +48,10 @@ public class MapTileRendererTests
     private static readonly RectF View = new(0, 0, 1024, 512);
     private const int Step100 = 3, Step125 = 4, Step80 = 2;
 
-    private static (MapTileRenderer Tiles, Factory Factory) Make()
+    private static (MapTileRenderer Tiles, Factory Factory) Make(long budget = 1L << 30)
     {
         var factory = new Factory();
-        var cache = new BitmapCache(factory, 1L << 30);
+        var cache = new BitmapCache(factory, budget);
         var scene = GroundScene.Farm(2048, 1024, null, Map, null, _ => Map, Colors.Green);
         return (new MapTileRenderer(cache, "farm.ground", scene), factory);
     }
@@ -143,5 +144,37 @@ public class MapTileRendererTests
 
         Assert.Equal(2, tiles.LastFallbackDrawn);
         Assert.Equal(finished, canvas.Images.Take(2));
+    }
+
+    [Fact]
+    public void ATileIsNeverDrawnAfterItHasBeenDisposed_EvenWhenALowBudgetEvictsItMidFrame()
+    {
+        // Two 512 x 512 tiles are 2 MB; the budget holds one and a half. Rendering the second evicts (and disposes) the first.
+        var (tiles, _) = Make(budget: 1_500_000);
+        var canvas = new RecordingCanvas();
+        var drawnDisposed = new List<IImage>();
+        canvas.OnDrawImage = image => { if (((Picture)image).Disposed) drawnDisposed.Add(image); };
+
+        tiles.Draw(canvas, View, ScaleBuckets.ZoomSteps[Step100], Step100, 1f);
+
+        Assert.Empty(drawnDisposed);
+        Assert.Equal(2, canvas.Images.Count);
+    }
+
+    [Fact]
+    public void StandIns_AreDrawnBeforeAnyNewTile_AndNeverAfterOneIsDisposed()
+    {
+        var (tiles, factory) = Make();
+        Finish(tiles, Step100);
+        tiles.RenderBudgetPerFrame = 1;
+        var canvas = new RecordingCanvas();
+        var drawnDisposed = new List<IImage>();
+        canvas.OnDrawImage = image => { if (((Picture)image).Disposed) drawnDisposed.Add(image); };
+
+        tiles.Draw(canvas, View, ScaleBuckets.ZoomSteps[Step125], Step125, 1f);
+
+        Assert.Empty(drawnDisposed);
+        Assert.Equal(2, tiles.LastFallbackDrawn);
+        Assert.Equal(factory.Made[^1], canvas.Images[^1]); // the new tile goes over the stand-ins
     }
 }

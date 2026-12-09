@@ -58,13 +58,11 @@ public sealed class MapTileRenderer
     /// <summary>The bucket of the last frame that drew every tile in view: what stands in for missing tiles at a new zoom step.</summary>
     private int _lastFinishedBucket = -1;
 
-    /// <summary>This frame's tiles, kept until the stand-ins are under them (reused, so a frame allocates nothing).</summary>
-    private readonly List<(IImage Image, RectF Source)> _ready = [];
-
     /// <summary>
     /// Draws the part of the map inside <paramref name="view"/> (map coordinates) with one map unit shown as
     /// <paramref name="zoom"/> canvas units. The view's top-left lands on the canvas origin.
     /// Tiles the budget leaves for later frames are covered by the last finished zoom step's tiles, scaled, if the cache still has them.
+    /// Each tile is drawn the moment it is fetched: a later render in the same frame may evict (and dispose) it from a small cache.
     /// </summary>
     public void Draw(ICanvas canvas, RectF view, float zoom, int zoomStepIndex, float density)
     {
@@ -80,7 +78,12 @@ public sealed class MapTileRenderer
         var range = grid.VisibleRange(view);
         if (range.IsEmpty) return;
 
-        _ready.Clear();
+        // Stand-ins go under the new tiles, so they are drawn first: count what is missing before anything is rendered.
+        if (RenderBudgetPerFrame > 0 && _lastFinishedBucket >= 0 && _lastFinishedBucket != bucket
+            && _grids.TryGetValue(_lastFinishedBucket, out var finished)
+            && CountMissing(grid, bucket, range) > RenderBudgetPerFrame)
+            DrawStandIns(canvas, finished, _lastFinishedBucket, view, zoom);
+
         for (int row = range.FirstRow; row <= range.LastRow; row++)
         {
             for (int col = range.FirstColumn; col <= range.LastColumn; col++)
@@ -99,21 +102,21 @@ public sealed class MapTileRenderer
                     image = _scene is null ? _cache.GetOrRender(key, _map!, source, pw, ph) : _cache.GetOrRender(key, _scene, source, pw, ph);
                     LastRendered++;
                 }
-                _ready.Add((image, source));
+                DrawTile(canvas, image, source, view, zoom);
+                LastDrawn++;
             }
         }
 
-        if (Unfinished && _lastFinishedBucket >= 0 && _lastFinishedBucket != bucket && _grids.TryGetValue(_lastFinishedBucket, out var finished))
-            DrawStandIns(canvas, finished, _lastFinishedBucket, view, zoom);
-
-        foreach (var (image, source) in _ready)
-        {
-            DrawTile(canvas, image, source, view, zoom);
-            LastDrawn++;
-        }
-        _ready.Clear();
-
         if (!Unfinished) _lastFinishedBucket = bucket;
+    }
+
+    private int CountMissing(MapTileGrid grid, int bucket, TileRange range)
+    {
+        int missing = 0;
+        for (int row = range.FirstRow; row <= range.LastRow; row++)
+            for (int col = range.FirstColumn; col <= range.LastColumn; col++)
+                if (!_cache.Contains(new BitmapKey(_key, bucket, grid.Index(col, row)))) missing++;
+        return missing;
     }
 
     /// <summary>The finished step's tiles that are still cached, under the whole view. Never renders: a tile it lacks shows the meadow.</summary>

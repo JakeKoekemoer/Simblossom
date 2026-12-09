@@ -77,9 +77,13 @@ public sealed class RecordingCanvas : ICanvas
     public void FillArc(float x, float y, float width, float height, float startAngle, float endAngle, bool clockwise) => Fill("FillArc", "");
     public void DrawImage(IImage image, float x, float y, float width, float height)
     {
+        OnDrawImage?.Invoke(image);
         Images.Add(image);
         Calls.Add(new Call("DrawImage", $"{F(x)},{F(y)},{F(width)},{F(height)}", null, _s.Transform, 0, default, default, null, null, default));
     }
+
+    /// <summary>Called as each image is drawn, before it is recorded: lets a test look at the image at that moment.</summary>
+    public Action<IImage>? OnDrawImage { get; set; }
 
     /// <summary>The images drawn, in order (one per DrawImage call).</summary>
     public List<IImage> Images { get; } = [];
