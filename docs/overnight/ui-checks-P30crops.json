@@ -17,7 +17,7 @@
     {
         "check":  "overview: the planted bed has a row",
         "status":  "pass",
-        "detail":  "1 crops · 0 ready · 1 need water"
+        "detail":  "1 crop · 0 ready · 1 need water"
     },
     {
         "check":  "overview: the row says what it is in words",

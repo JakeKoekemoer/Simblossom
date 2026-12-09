@@ -151,6 +151,9 @@ public abstract class GameScreen : Grid
     /// Called when a panel that was opened on top of this screen has closed and this screen is in front again, so it can show what changed
     /// underneath (the greenhouse beds after planting from their details panel).
     /// </summary>
+    /// <summary>The screen was replaced by another full screen (P30.23). Let go of anything heavy; it is shown again with <see cref="OnShown"/>.</summary>
+    public virtual void OnHidden() { }
+
     public virtual void OnRevealed()
     {
     }
@@ -215,6 +218,10 @@ public sealed class ScreenHost : Grid
     private readonly Grid _panelLayer = new() { SafeAreaEdges = SafeAreaEdges.None, InputTransparent = true, CascadeInputTransparent = false };
     private readonly List<GameScreen> _panels = [];
     private readonly Stack<string> _history = new();
+
+    /// <summary>P30.23: the two most recently used full screens stay built besides the one open and the back stack.</summary>
+    private readonly Simblossom.Contracts.ScreenKeeper _keeper = new(keep: 2);
+
     private readonly CoachOverlay _coach;
     private readonly Border _toast;
     private readonly Label _toastLabel;
@@ -573,8 +580,12 @@ public sealed class ScreenHost : Grid
         CloseAllPanels();
         _screenLayer.Children.Clear();
         _history.Clear();
+        if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen leaving) leaving.OnHidden();
         FarmScreen.IsVisible = true;
         CurrentScreen = Farm;
+        _instances.Remove(Title);   // the title screen is not wanted again until the player quits to it
+        _keeper.Forget(Title);
+        TrimScreens();
         if (_farmerLeft && Game.Session is { } session) FarmScreen.Canvas.JumpTo(new System.Numerics.Vector2(session.Farmer.X, session.Farmer.Y));
         _farmerLeft = false;
         FarmScreen.Canvas.Wake();
@@ -595,10 +606,13 @@ public sealed class ScreenHost : Grid
         Audio?.StopSpeaking(); // whoever was talking on the screen we are leaving falls silent
         CloseAllPanels();
         if (CurrentScreen.Length > 0 && CurrentScreen != screen.ScreenId) _history.Push(CurrentScreen);
+        if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen previous && previous != screen) previous.OnHidden();
         _screenLayer.Children.Clear();
         _screenLayer.Children.Add(screen);
         FarmScreen.IsVisible = false; // kept alive, not drawn
         CurrentScreen = screen.ScreenId;
+        _keeper.Used(screen.ScreenId);
+        TrimScreens();
         screen.OnShown(argument.Length == 0 ? null : argument);
         FadeIn(screen);
         Report();
@@ -677,6 +691,7 @@ public sealed class ScreenHost : Grid
     public void RebuildScreens()
     {
         _instances.Clear();
+        _keeper.Clear();
     }
 
     /// <summary>A short message in a dark pill: at the bottom, or (the character creator, as designed) near the top so it never covers the buttons along the bottom.</summary>
@@ -694,6 +709,16 @@ public sealed class ScreenHost : Grid
         {
             if (token == _toastToken) _toast.IsVisible = false;
         });
+    }
+
+    /// <summary>Drops the built screens the keeper no longer wants. Only full screens are tracked; panels are small and stay.</summary>
+    private void TrimScreens()
+    {
+        foreach (string id in _keeper.Evictable(CurrentScreen, _history))
+        {
+            if (_instances.Remove(id, out var gone)) gone.OnHidden();
+            _keeper.Forget(id);
+        }
     }
 
     private GameScreen Instance(string id)
