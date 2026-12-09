@@ -161,7 +161,7 @@ Reached from: Farm
 | Upgrade at workshop (Tools) | Opens the workshop | Workshop |
 
 ### Tool shed storage — _Farm, 4 controls_
-Move produce between your satchel and the shed.
+Move items between your satchel, the crop store and the goods shed. Items stack (20 to a satchel space, 50 to a store space; fish never stack), and every store shows its fullness in words (Empty, Plenty of room, Room to spare, Filling up, Nearly full, Full) as well as a bar and "used / spaces".
 
 Reached from: Farm, Market day results, Menu
 

@@ -1,0 +1,67 @@
+[
+    {
+        "check":  "storage: opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "storage: the satchel counts spaces, not items",
+        "status":  "pass",
+        "detail":  "2 / 2"
+    },
+    {
+        "check":  "storage: a full satchel says so in words",
+        "status":  "pass",
+        "detail":  "Full"
+    },
+    {
+        "check":  "storage: the crop store took the lettuce",
+        "status":  "pass",
+        "detail":  "1 / 16"
+    },
+    {
+        "check":  "storage: the crop store says how full it is",
+        "status":  "pass",
+        "detail":  "Plenty of room"
+    },
+    {
+        "check":  "storage: the lettuce stack is on the Crops tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "storage: the Goods tab shows the timber stack",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "storage: the Goods tab counts its own spaces",
+        "status":  "pass",
+        "detail":  "2 / 24"
+    },
+    {
+        "check":  "storage: the Goods tab says how full it is",
+        "status":  "pass",
+        "detail":  "Plenty of room"
+    },
+    {
+        "check":  "storage: Store all sends crops to the crop store",
+        "status":  "pass",
+        "detail":  "1 / 16 / 0 / 2"
+    },
+    {
+        "check":  "storage: an empty satchel is described",
+        "status":  "pass",
+        "detail":  "Empty"
+    },
+    {
+        "check":  "storage: tapping a crop stack moves what fits to the satchel",
+        "status":  "pass",
+        "detail":  "1 / 16 / 2 / 2"
+    },
+    {
+        "check":  "storage: x closes it",
+        "status":  "pass",
+        "detail":  ""
+    }
+]

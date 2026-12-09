@@ -435,9 +435,12 @@ public sealed class SatchelPanel : GameScreen
 /// <summary>Move produce between the satchel and the shed (Appendix D "Tool shed storage").</summary>
 public sealed class StoragePanel : GameScreen
 {
-    private readonly Label _subtitle, _satchelCount, _shedCount;
-    private readonly FlexLayout _satchel = Flex(), _shed = Flex();
-    private readonly Grid _satchelBar = new(), _shedBar = new();
+    private readonly Label _subtitle, _satchelCount, _shedCount, _cropCount, _satchelWords, _shedWords, _cropWords;
+    private readonly FlexLayout _satchel = Flex(), _shed = Flex(), _crops = Flex();
+    private readonly Grid _satchelBar = new(), _shedBar = new(), _cropBar = new();
+    private readonly UiButton _cropsTab, _goodsTab;
+    private readonly View _cropsPane, _goodsPane;
+    private bool _showCrops = true;
 
     public StoragePanel(ScreenHost host) : base("storage", host, isPanel: true)
     {
@@ -446,6 +449,11 @@ public sealed class StoragePanel : GameScreen
         _satchelCount.AutomationId = "storage.satchel.count";
         _shedCount = Ui.Text("", 12, Fonts.NunitoExtraBold);
         _shedCount.AutomationId = "storage.shed.count";
+        _cropCount = Ui.Text("", 12, Fonts.NunitoExtraBold);
+        _cropCount.AutomationId = "storage.crops.count";
+        _satchelWords = Words("storage.satchel.words");
+        _shedWords = Words("storage.shed.words");
+        _cropWords = Words("storage.crops.words");
 
         var header = new Grid { ColumnSpacing = 8 };
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
@@ -461,8 +469,15 @@ public sealed class StoragePanel : GameScreen
         var columns = new Grid { ColumnSpacing = 14 };
         columns.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         columns.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-        columns.Add(Column("In your satchel", _satchelCount, _satchelBar, _satchel), 0);
-        columns.Add(Column("In the shed", _shedCount, _shedBar, _shed), 1);
+        columns.Add(Column("In your satchel", _satchelCount, _satchelWords, _satchelBar, _satchel), 0);
+
+        _cropsTab = Ui.Button("storage.tab.crops", "Crop store", () => ShowTab(true), fontSize: 12);
+        _goodsTab = Ui.Button("storage.tab.goods", "Goods shed", () => ShowTab(false), fontSize: 12);
+        _cropsTab.MinimumHeightRequest = _goodsTab.MinimumHeightRequest = 32;
+        _cropsPane = Column("Crops, fruit and flowers", _cropCount, _cropWords, _cropBar, _crops);
+        _goodsPane = Column("Goods and materials", _shedCount, _shedWords, _shedBar, _shed);
+        var tabs = new HorizontalStackLayout { Spacing = 6, Children = { _cropsTab, _goodsTab } };
+        columns.Add(new VerticalStackLayout { Spacing = 6, Children = { tabs, _cropsPane, _goodsPane } }, 1);
 
         var footer = new Grid { ColumnSpacing = 8 };
         footer.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
@@ -477,7 +492,22 @@ public sealed class StoragePanel : GameScreen
 
     private static FlexLayout Flex() => new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start };
 
-    private static View Column(string title, Label count, Grid bar, FlexLayout items)
+    private static Label Words(string id)
+    {
+        var label = Ui.Text("", 11.5, Fonts.NunitoSemiBold, Palette.MutedText);
+        label.AutomationId = id;
+        label.VerticalOptions = LayoutOptions.Center;
+        return label;
+    }
+
+    private void ShowTab(bool crops)
+    {
+        _showCrops = crops;
+        Refresh();
+        Host.Report();
+    }
+
+    private static View Column(string title, Label count, Label words, Grid bar, FlexLayout items)
     {
         var head = new Grid { ColumnSpacing = 8 };
         head.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
@@ -489,8 +519,8 @@ public sealed class StoragePanel : GameScreen
         head.Add(bar, 2);
         return new VerticalStackLayout
         {
-            Spacing = 6,
-            Children = { head, new ScrollView { Content = items, HeightRequest = 200, VerticalScrollBarVisibility = ScrollBarVisibility.Never } },
+            Spacing = 4,
+            Children = { head, words, new ScrollView { Content = items, HeightRequest = 160, VerticalScrollBarVisibility = ScrollBarVisibility.Never } },
         };
     }
 
@@ -501,14 +531,27 @@ public sealed class StoragePanel : GameScreen
         var session = Game.Session;
         if (session is null) return;
         var inv = session.Snapshot.Inventory;
-        _subtitle.Text = $"Lv {session.State.Level(Buildings.Shed)} · tap an item to move the whole stack across";
+        _subtitle.Text = $"Lv {session.State.Level(Buildings.Shed)} · tap a stack to move it across";
         _satchelCount.Text = $"{inv.SatchelUsed} / {inv.SatchelCapacity}";
         _shedCount.Text = $"{inv.StorageUsed} / {inv.StorageCapacity}";
+        _cropCount.Text = $"{inv.CropsUsed} / {inv.CropsCapacity}";
+        _satchelWords.Text = FullnessPresenter.Words(inv.SatchelUsed, inv.SatchelCapacity);
+        _shedWords.Text = FullnessPresenter.Words(inv.StorageUsed, inv.StorageCapacity);
+        _cropWords.Text = FullnessPresenter.Words(inv.CropsUsed, inv.CropsCapacity);
+        SemanticProperties.SetDescription(_satchelCount, FullnessPresenter.Description("Satchel", inv.SatchelUsed, inv.SatchelCapacity));
+        SemanticProperties.SetDescription(_shedCount, FullnessPresenter.Description("Goods shed", inv.StorageUsed, inv.StorageCapacity));
+        SemanticProperties.SetDescription(_cropCount, FullnessPresenter.Description("Crop store", inv.CropsUsed, inv.CropsCapacity));
+        _cropsTab.Kind = _showCrops ? ButtonKind.Suggested : ButtonKind.Option;
+        _goodsTab.Kind = _showCrops ? ButtonKind.Option : ButtonKind.Suggested;
+        _cropsPane.IsVisible = _showCrops;
+        _goodsPane.IsVisible = !_showCrops;
+        SetBar(_cropBar, inv.CropsUsed / (double)Math.Max(1, inv.CropsCapacity));
         SetBar(_satchelBar, inv.SatchelUsed / (double)Math.Max(1, inv.SatchelCapacity));
         SetBar(_shedBar, inv.StorageUsed / (double)Math.Max(1, inv.StorageCapacity));
 
         Fill(_satchel, inv.Satchel, fromSatchel: true);
         Fill(_shed, inv.Storage, fromSatchel: false);
+        Fill(_crops, inv.CropStacks, fromSatchel: false, "crops");
         AddFish(_satchel, inv.FishList.Where(f => f.Where == FishWhere.Satchel));
         AddFish(_shed, inv.FishList.Where(f => f.Where == FishWhere.Storage));
     }
@@ -519,14 +562,14 @@ public sealed class StoragePanel : GameScreen
         host.Children.Add(Ui.Bar(fraction, Palette.Sage, 120, 8));
     }
 
-    private void Fill(FlexLayout layout, IReadOnlyList<StackSnapshot> stacks, bool fromSatchel)
+    private void Fill(FlexLayout layout, IReadOnlyList<StackSnapshot> stacks, bool fromSatchel, string? side = null)
     {
         layout.Children.Clear();
         foreach (var stack in stacks)
         {
             var captured = stack;
-            string side = fromSatchel ? "satchel" : "shed";
-            layout.Children.Add(ItemArt.StackTile($"storage.{side}.{stack.ItemId}.{stack.Quality}".ToLowerInvariant(), stack, false, () =>
+            string where = side ?? (fromSatchel ? "satchel" : "shed");
+            layout.Children.Add(ItemArt.StackTile($"storage.{where}.{stack.ItemId}.{stack.Quality}".ToLowerInvariant(), stack, false, () =>
             {
                 var result = Game.Session!.Execute(new MoveStack(fromSatchel, captured.ItemId, captured.Quality));
                 if (result.Reason is not null) Host.Toast(result.Reason);
