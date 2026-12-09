@@ -1,0 +1,47 @@
+[
+    {
+        "check":  "farm: the Crops button is there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overview: the screen opens",
+        "status":  "pass",
+        "detail":  "crops"
+    },
+    {
+        "check":  "overview: with nothing planted it says so",
+        "status":  "pass",
+        "detail":  "No crops yet"
+    },
+    {
+        "check":  "overview: the planted bed has a row",
+        "status":  "pass",
+        "detail":  "1 crops · 0 ready · 1 need water"
+    },
+    {
+        "check":  "overview: the row says what it is in words",
+        "status":  "pass",
+        "detail":  "Just planted · needs water"
+    },
+    {
+        "check":  "overview: a row opens the plot details",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "overview: and closing them returns to the overview",
+        "status":  "pass",
+        "detail":  "crops"
+    },
+    {
+        "check":  "settings: Show crop bars says Off",
+        "status":  "pass",
+        "detail":  "Off"
+    },
+    {
+        "check":  "settings: Show crop bars says On",
+        "status":  "pass",
+        "detail":  "On"
+    }
+]

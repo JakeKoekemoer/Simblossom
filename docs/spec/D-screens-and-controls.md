@@ -440,3 +440,7 @@ The farm seen from above, full screen, opened by the round **Build** button on t
 | Card | `buildview.card`, `.title`, `.detail`, `.close` | Opens on tap: buy land (`buildview.card.buy`), build here (`.build`, opens `build:KEY`), clear a built lot (`.clearlot`), mend the bridge (`.mend`), or the five fence levels (`buildview.sheet.level1..5`). |
 
 Land for sale also shows the dashed outline on the farm itself.
+
+## Crop overview (`crops`, P30.20, DES)
+
+Opened by the round seed-packet button on the farm (`farm.hud.crops`, left of Build). Back: `cropoverview.back`. Summary line `cropoverview.summary` ("3 crops · 1 ready · 2 need water"). Groups per field and the greenhouse (`cropoverview.group`), each crop a row `cropoverview.row.PLOT` with its words (`.words`), a growth bar, a water bar (each with an icon) and a ★ Ready marker; tap opens the plot details. With nothing planted: `cropoverview.none`. The same bars show over crops on the farm while the farmer is in or near the field; Settings, Display, "Show crop bars" (`settings.cropbars`) turns them off.

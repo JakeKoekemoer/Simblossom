@@ -33,6 +33,7 @@ public static class TapGuard
         new("coins", new TagRect(578, 16, 144, 72), ControlMargin),
         new("menu", new TagRect(735, 12, 148, 44), ControlMargin),
         new("build", new TagRect(841, 58, 40, 40), ControlMargin),
+        new("crops", new TagRect(789, 60, 40, 40), ControlMargin),
         new("zoom", new TagRect(841, 104, 40, 196), ControlMargin),
     ];
 

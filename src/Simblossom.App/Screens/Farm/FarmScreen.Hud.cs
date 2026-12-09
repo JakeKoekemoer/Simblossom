@@ -123,6 +123,8 @@ public sealed partial class FarmScreen
         // Right edge: overview map, zoom in, zoom out.
         // P30.16: the Build button opens the building view (lots, field upgrades, the footbridge), which replaced the floating tags.
         Place(Ui.RoundButton("farm.hud.build", "ui/icons/storage", () => { _hint.IsVisible = false; Navigate?.Invoke("buildview"); }, size: 40, fill: Palette.Butter), 841, 58);
+        // P30.20: the Crop overview, every crop on the farm in one list.
+        Place(Ui.RoundButton("farm.hud.crops", "ui/icons/seeds", () => { _hint.IsVisible = false; Navigate?.Invoke("crops"); }, size: 40, fill: Palette.Butter), 789, 60);
         Place(Ui.RoundButton("farm.hud.overview", "ui/icons/map", ToggleOverview, size: 40, fill: Palette.Butter), 841, 104);
         Place(Ui.RoundButton("farm.hud.zoomin", null, () => { Canvas.ZoomIn(); ReportProbeSoon(); }, size: 40, glyph: "+"), 841, 152);
         Place(Ui.RoundButton("farm.hud.zoomout", null, () => { Canvas.ZoomOut(); ReportProbeSoon(); }, size: 40, glyph: "−"), 841, 198);
