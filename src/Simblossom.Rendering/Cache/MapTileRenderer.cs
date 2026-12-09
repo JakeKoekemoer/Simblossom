@@ -52,6 +52,14 @@ public sealed class MapTileRenderer
     /// <summary>The most new tiles one frame may render; the rest follow on later frames. 0 = no limit.</summary>
     public int RenderBudgetPerFrame { get; set; }
 
+    /// <summary>Paints missing tiles off the UI thread (P30.21). Null: paint in the frame, within <see cref="RenderBudgetPerFrame"/>.</summary>
+    public ITileScheduler? Scheduler { get; set; }
+
+    /// <summary>Tiles being painted by the worker.</summary>
+    public int Pending => _pending.Count;
+
+    private readonly HashSet<BitmapKey> _pending = new();
+
     /// <summary>True when the last frame skipped tiles because of the budget: draw again to finish.</summary>
     public bool Unfinished { get; private set; }
 
@@ -91,6 +99,11 @@ public sealed class MapTileRenderer
                 var key = new BitmapKey(_key, bucket, grid.Index(col, row));
                 var source = grid.SourceRect(col, row);
                 var image = _cache.TryGet(key);
+                if (image is null && Scheduler is { IsAsync: true } scheduler)
+                {
+                    Queue(scheduler, key, grid, col, row, source);
+                    continue;
+                }
                 if (image is null)
                 {
                     if (RenderBudgetPerFrame > 0 && LastRendered >= RenderBudgetPerFrame)
@@ -107,7 +120,27 @@ public sealed class MapTileRenderer
             }
         }
 
+        if (_pending.Count > 0) Unfinished = true;
         if (!Unfinished) _lastFinishedBucket = bucket;
+    }
+
+    private void Queue(ITileScheduler scheduler, BitmapKey key, MapTileGrid grid, int col, int row, RectF source)
+    {
+        if (!_pending.Add(key)) return;
+        var (pw, ph) = grid.PixelSize(col, row);
+        var scene = _scene;
+        var list = _map;
+        scheduler.Run(() =>
+        {
+            IImage? image = null;
+            try { image = scene is null ? _cache.Paint(list!, source, pw, ph) : _cache.Paint(scene, source, pw, ph); }
+            catch (Exception) { /* the tile stays missing; it is asked for again on the next frame */ }
+            scheduler.Post(() =>
+            {
+                _pending.Remove(key);
+                if (image is not null) _cache.Put(key, image, pw, ph);
+            });
+        });
     }
 
     private int CountMissing(MapTileGrid grid, int bucket, TileRange range)

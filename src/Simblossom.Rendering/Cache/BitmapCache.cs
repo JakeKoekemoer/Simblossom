@@ -106,6 +106,21 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
         return node.Value.Image;
     }
 
+    /// <summary>Paints a tile without touching the cache, so it can run on a worker thread. Add it with <see cref="Put"/> on the UI thread.</summary>
+    public IImage Paint(GroundScene scene, RectF source, int pixelWidth, int pixelHeight) =>
+        factory.Render(scene, source, Math.Max(1, pixelWidth), Math.Max(1, pixelHeight));
+
+    public IImage Paint(DrawList list, RectF source, int pixelWidth, int pixelHeight) =>
+        factory.Render(list, source, Math.Max(1, pixelWidth), Math.Max(1, pixelHeight));
+
+    /// <summary>Adds a painted image. False, and the image is disposed, when the key is already cached (a duplicate that arrived late).</summary>
+    public bool Put(BitmapKey key, IImage image, int pixelWidth, int pixelHeight)
+    {
+        if (_map.ContainsKey(key)) { image.Dispose(); return false; }
+        Add(key, image, Math.Max(1, pixelWidth), Math.Max(1, pixelHeight));
+        return true;
+    }
+
     public IImage GetOrRender(BitmapKey key, DrawList list, RectF source, int pixelWidth, int pixelHeight)
     {
         if (TryGet(key) is { } cached) return cached;

@@ -57,6 +57,7 @@ public sealed class FarmCanvasView : GraphicsView
         var east = layout.River is { } river ? catalog.GetDrawList(river.Map.Asset) : null;
         _tiles = new MapTileRenderer(cache, "farm.ground",
             GroundScene.Farm(layout.Width, layout.Height, layout.Edge, map, east, key => catalog.GetDrawList(key), Color.FromArgb("#A5BF7A")));
+        _tiles.Scheduler = new TileWorker();   // P30.21: missing ground tiles are painted off the UI thread
         Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll, FarmSouthOverscroll);
         _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, new PointF(map.ViewBox.X, map.ViewBox.Y));
         Drawable = _drawable;

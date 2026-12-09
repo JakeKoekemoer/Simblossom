@@ -20,7 +20,7 @@ public sealed class AndroidBitmapFactory : IBitmapFactory
         canvas.Antialias = true;
         GroundScene.Paint(canvas, scene.Layers, scene.Background, source, pixelWidth, pixelHeight);
         var image = context.Image;
-        Debugging.Perf.Add("art: draw a ground tile", drawing);
+        if (Microsoft.Maui.ApplicationModel.MainThread.IsMainThread) Debugging.Perf.Add("art: draw a ground tile", drawing);
         return image;
     }
 
@@ -37,7 +37,7 @@ public sealed class AndroidBitmapFactory : IBitmapFactory
         canvas.Antialias = true;
         SvgPainter.Draw(canvas, list, transform, source); // shapes outside the region are skipped
         var image = context.Image;
-        Debugging.Perf.Add("art: draw a bitmap for the cache", drawing);
+        if (Microsoft.Maui.ApplicationModel.MainThread.IsMainThread) Debugging.Perf.Add("art: draw a bitmap for the cache", drawing);
         return image;
     }
 }
