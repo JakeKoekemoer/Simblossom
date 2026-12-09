@@ -151,11 +151,18 @@ public sealed record FarmLayout(
         return null;
     }
 
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<FarmLayout, Dictionary<string, PlotSpot>> PlotIndexes = new();
+
+    /// <summary>The plot with this id (P30.11: a dictionary lookup, built once per layout, because the farm draw asks for every plot every frame).</summary>
     public PlotSpot? FindPlot(string plotId)
     {
-        foreach (var field in Fields.Values)
-            foreach (var p in field.Plots)
-                if (p.Id == plotId) return p;
-        return null;
+        var index = PlotIndexes.GetValue(this, static layout =>
+        {
+            var map = new Dictionary<string, PlotSpot>(StringComparer.Ordinal);
+            foreach (var field in layout.Fields.Values)
+                foreach (var p in field.Plots) map.TryAdd(p.Id, p);
+            return map;
+        });
+        return index.GetValueOrDefault(plotId);
     }
 }

@@ -8,7 +8,7 @@ public static class ClutterField
 {
     public static bool IsPresent(ClutterSpot spot, GameState state) =>
         !state.ClearedClutter.Contains(spot.Id)
-        && (spot.Lot is null || state.Flags.GetValueOrDefault($"lot.owned.{spot.Lot}") != 0);
+        && (spot.Lot is null || state.Flags.GetValueOrDefault(Simblossom.Engine.LotKeys.Owned(spot.Lot)) != 0);
 
     public static IEnumerable<ClutterSpot> Present(FarmLayout layout, GameState state) => layout.ClutterSpots.Where(s => IsPresent(s, state));
 

@@ -128,8 +128,6 @@ public sealed class FarmDrawable : IDrawable
     /// <summary>Puffs, sparkles and the plop of new crops.</summary>
     public FarmEffects? Effects { get; set; }
 
-    /// <summary>Things built on lots, drawn with the sorted sprites: (asset key, anchor x, anchor y, scale).</summary>
-    public Func<IReadOnlyList<(string Key, float X, float Y, float Scale)>>? BuiltObjects { get; set; }
 
     /// <summary>True when the last frame left work for the next one (tiles or sprites still to render).</summary>
     public bool NeedsAnotherFrame { get; private set; }
@@ -191,8 +189,8 @@ public sealed class FarmDrawable : IDrawable
         {
             if (!Intersects(cull, lot.Box)) continue;
             if (state.Fields.ContainsKey(lot.Key)) _sprites.DrawArt(canvas, camera, lot.Farmland);
-            else if (state.Notes.ContainsKey($"lot.{lot.Key}") && BuiltArt(lot, state.Notes[$"lot.{lot.Key}"]) is not null) { /* P15.5: drawn with the sorted sprites below, so a building behind it cannot cut it off */ }
-            else if (state.Flags.GetValueOrDefault($"lot.built.{lot.Key}") == 0) DrawLotOutline(canvas, lot, forSale: lot.IsParcel && state.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0);
+            else if (state.Notes.TryGetValue(LotKeys(lot).Note, out string? noted) && BuiltArt(lot, noted) is not null) { /* P15.5: drawn with the sorted sprites below, so a building behind it cannot cut it off */ }
+            else if (state.Flags.GetValueOrDefault(LotKeys(lot).Built) == 0) DrawLotOutline(canvas, lot, forSale: lot.IsParcel && state.Flags.GetValueOrDefault(LotKeys(lot).Owned) == 0);
         }
 
         // 3. Fence back halves.
@@ -216,7 +214,7 @@ public sealed class FarmDrawable : IDrawable
 
             if (plot.Status == PlotStatus.Overgrown) Add(SpriteKind.Crop, "farm/plot_overgrown", spot.X, spot.Y, CropScale, spot.Y);
             else if (plot.CropId is not null) Add(SpriteKind.Crop, CropKey(plot.CropId, plot.Stage), spot.X, spot.Y, CropScale * (Effects?.PlopScale(plot.Id) ?? 1f), spot.Y);
-            else if (plot.Sprinkler is not null) Add(SpriteKind.Crop, "props/" + plot.Sprinkler, spot.X, spot.Y + 4, SprinklerScale, spot.Y);
+            else if (plot.Sprinkler is not null) Add(SpriteKind.Crop, Key("props/", plot.Sprinkler), spot.X, spot.Y + 4, SprinklerScale, spot.Y);
         }
 
         // 5. Buildings at their level, the bench, things built on lots, and the farmer: sorted by ground y.
@@ -228,7 +226,7 @@ public sealed class FarmDrawable : IDrawable
         foreach (var lot in Layout.Lots)
         {
             if (state.Fields.ContainsKey(lot.Key) || !Intersects(cull, lot.Box)) continue;
-            if (state.Notes.TryGetValue($"lot.{lot.Key}", out string? builtKey) && BuiltArt(lot, builtKey) is { } builtArt)
+            if (state.Notes.TryGetValue(LotKeys(lot).Note, out string? builtKey) && BuiltArt(lot, builtKey) is { } builtArt)
                 AddArt(builtArt, DrawOrder.LotObject(lot));
         }
         // The front half of a fence is part of the sorted scene too: over the crops and the farmer inside, under whatever stands in front of it.
@@ -239,7 +237,7 @@ public sealed class FarmDrawable : IDrawable
         }
         foreach (var prop in Layout.MapProps)
         {
-            if (Intersects(cull, prop.Rect)) AddArt(new PlacedArt(prop.Asset, prop.Rect), DrawOrder.FromMap(prop));
+            if (Intersects(cull, prop.Rect)) AddArt(MapPropArt(prop), DrawOrder.FromMap(prop));
         }
         if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, BenchArt(state.Level(Buildings.Bench)), Layout.Bench.X, Layout.Bench.Y, state.Level(Buildings.Bench) == 1 ? StumpScale : BenchScale, Layout.Bench.Y);
         foreach (var spot in Layout.Debris)
@@ -255,15 +253,12 @@ public sealed class FarmDrawable : IDrawable
                 Add(SpriteKind.Prop, def.Asset, spot.X, spot.Y, def.Scale, spot.Wall ? DrawOrder.WallDecor(Layout) : DrawOrder.Prop(spot.Y));
             }
         }
-        foreach (var spot in Simblossom.Engine.ClutterField.Present(Layout, state))
+        var clutter = Layout.ClutterSpots;
+        for (int ci = 0; ci < clutter.Count; ci++)
         {
-            if (!cull.Contains(spot.X, spot.Y)) continue;
-            Add(SpriteKind.Prop, "props/clutter_" + spot.Kind, spot.X, spot.Y, ClutterScale, spot.Y);
-        }
-        if (BuiltObjects is not null)
-        {
-            foreach (var (key, x, y, scale) in BuiltObjects())
-                if (cull.Contains(x, y)) Add(SpriteKind.Built, key, x, y, scale, y);
+            var spot = clutter[ci];
+            if (!cull.Contains(spot.X, spot.Y) || !Simblossom.Engine.ClutterField.IsPresent(spot, state)) continue;
+            Add(SpriteKind.Prop, Key("props/clutter_", spot.Kind), spot.X, spot.Y, ClutterScale, spot.Y);
         }
 
         // SB-26: the bell-flowers at the cottage bench's feet, drawn only while sitting there.
@@ -278,7 +273,7 @@ public sealed class FarmDrawable : IDrawable
         if (session.Bench is { VisitorId: { } visitorId } visiting && Layout.BenchPlace is { } visitPlace)
         {
             var pose = VisitorMotion.Pose(visitorId, visitPlace, Layout.Bench, new Pt(visiting.AnchorX, visiting.AnchorY), visiting.VisitorAge, visiting.VisitorReacting, ReducedEffects);
-            Add(SpriteKind.Prop, string.Concat("props/visitor_", visitorId, pose.Frame == 0 ? "_a" : "_b"), pose.X, pose.Y, VisitorScale, pose.Y + 0.4f);
+            Add(SpriteKind.Prop, Key("props/visitor_", visitorId, pose.Frame == 0 ? "_a" : "_b"), pose.X, pose.Y, VisitorScale, pose.Y + 0.4f);
             ref var sprite = ref _batch[_count - 1];
             sprite.Alpha = pose.Alpha;
             sprite.Mirror = pose.FacingLeft;
@@ -286,7 +281,7 @@ public sealed class FarmDrawable : IDrawable
         if (LeavingVisitor is { } leaving)
         {
             float fly = leaving.Id is "robin" or "butterfly" ? leaving.Age * 70f : 0f;
-            Add(SpriteKind.Prop, string.Concat("props/visitor_", leaving.Id, "_b"), leaving.X, leaving.Y - fly, VisitorScale, leaving.Y + 0.4f);
+            Add(SpriteKind.Prop, Key("props/visitor_", leaving.Id, "_b"), leaving.X, leaving.Y - fly, VisitorScale, leaving.Y + 0.4f);
             ref var sprite = ref _batch[_count - 1];
             sprite.Alpha = Math.Clamp(1f - leaving.Age / LeaveSeconds, 0f, 1f);
             sprite.Mirror = leaving.FacingLeft;
@@ -341,28 +336,40 @@ public sealed class FarmDrawable : IDrawable
         LastDrawTicks = System.Diagnostics.Stopwatch.GetTimestamp() - started;
     }
 
+    private static readonly RadialGradientPaint VignettePaint = new(
+    [
+        new PaintGradientStop(0f, Color.FromRgba(40, 36, 28, 0)),
+        new PaintGradientStop(0.62f, Color.FromRgba(40, 36, 28, 0)),
+        new PaintGradientStop(1f, Color.FromRgba(40, 36, 28, 46)),
+    ])
+    { Center = new Point(0.5, 0.5), Radius = 0.85 };
+
     /// <summary>SB-25: a very soft darkening of the edges while sitting (none with Reduced effects). Never a golden-hour tint (A.1 #11).</summary>
     private static void DrawVignette(ICanvas canvas, RectF area)
     {
-        var paint = new RadialGradientPaint(
-        [
-            new PaintGradientStop(0f, Color.FromRgba(40, 36, 28, 0)),
-            new PaintGradientStop(0.62f, Color.FromRgba(40, 36, 28, 0)),
-            new PaintGradientStop(1f, Color.FromRgba(40, 36, 28, 46)),
-        ])
-        { Center = new Point(0.5, 0.5), Radius = 0.85 };
-        canvas.SetFillPaint(paint, area);
+        canvas.SetFillPaint(VignettePaint, area);
         canvas.FillRectangle(area);
     }
 
-    private static string CropKey(string cropId, int stage) => stage switch
+    private readonly Dictionary<(string, string, string), string> _keys = new();
+
+    /// <summary>A sprite key built from three parts, made once (P30.11: these were new strings for every plot, visitor and clutter spot every frame).</summary>
+    private string Key(string a, string b, string c = "")
     {
-        0 => string.Concat("crops/", cropId, "_stage0"),
-        1 => string.Concat("crops/", cropId, "_stage1"),
-        2 => string.Concat("crops/", cropId, "_stage2"),
-        3 => string.Concat("crops/", cropId, "_stage3"),
-        _ => string.Concat("crops/", cropId, "_stage4"),
-    };
+        if (!_keys.TryGetValue((a, b, c), out var key)) _keys[(a, b, c)] = key = string.Concat(a, b, c);
+        return key;
+    }
+
+    private readonly Dictionary<string, (string Note, string Built, string Owned)> _lotKeys = new(StringComparer.Ordinal);
+
+    private (string Note, string Built, string Owned) LotKeys(LotLayout lot)
+    {
+        if (!_lotKeys.TryGetValue(lot.Key, out var keys))
+            _lotKeys[lot.Key] = keys = ("lot." + lot.Key, "lot.built." + lot.Key, "lot.owned." + lot.Key);
+        return keys;
+    }
+
+    private string CropKey(string cropId, int stage) => Key("crops/", cropId, stage switch { 0 => "_stage0", 1 => "_stage1", 2 => "_stage2", 3 => "_stage3", _ => "_stage4" });
 
     private void AddArt(PlacedArt art, float sortY)
     {
@@ -560,9 +567,11 @@ public sealed class FarmDrawable : IDrawable
         canvas.StrokeColor = Page;
         canvas.StrokeSize = (StrongOutlines ? 2.5f : 1.6f) * MathF.Max(1f, Camera.Zoom);
         canvas.StrokeDashPattern = DashPattern;
-        foreach (var spot in Simblossom.Engine.DecorField.Present(Layout, state))
+        var decor = Layout.DecorSpots;
+        for (int di = 0; di < decor.Count; di++)
         {
-            if (state.PlacedDecor.ContainsKey(spot.Id) || !cull.Contains(spot.X, spot.Y)) continue;
+            var spot = decor[di];
+            if (state.PlacedDecor.ContainsKey(spot.Id) || !cull.Contains(spot.X, spot.Y) || !Simblossom.Engine.DecorField.Exists(spot, state)) continue;
             var c = Camera.WorldToScreen(new Vector2(spot.X, spot.Y));
             float rx = 13 * Camera.Zoom, ry = 8 * Camera.Zoom;
             canvas.DrawEllipse(c.X - rx, c.Y - ry, rx * 2, ry * 2);
@@ -603,12 +612,20 @@ public sealed class FarmDrawable : IDrawable
         canvas.RestoreState();
     }
 
-    private readonly Dictionary<string, PlacedArt?> _builtArt = new(StringComparer.Ordinal);
+    private readonly Dictionary<MapProp, PlacedArt> _propArt = new(ReferenceEqualityComparer.Instance); // by reference: a record would hash every field on every lookup
+
+    private PlacedArt MapPropArt(MapProp prop)
+    {
+        if (!_propArt.TryGetValue(prop, out var art)) _propArt[prop] = art = new PlacedArt(prop.Asset, prop.Rect);
+        return art;
+    }
+
+    private readonly Dictionary<(string, string), PlacedArt?> _builtArt = new();
 
     /// <summary>The picture of a build-menu item standing on a lot, placed so its anchor sits on the lot centre.</summary>
     private PlacedArt? BuiltArt(LotLayout lot, string itemKey)
     {
-        string cacheKey = $"{lot.Key}:{itemKey}";
+        var cacheKey = (lot.Key, itemKey);
         if (_builtArt.TryGetValue(cacheKey, out var cached)) return cached;
         var item = Layout.BuildMenu.FirstOrDefault(b => b.Key == itemKey);
         var art = item?.Asset is null ? null : new PlacedArt(item.Asset, new Box(lot.Centre.X - item.AnchorX, lot.Centre.Y - item.AnchorY, item.W, item.H));

@@ -7,7 +7,7 @@ namespace Simblossom.Engine;
 public static class DecorField
 {
     public static bool Exists(DecorSpot spot, GameState state) =>
-        spot.Lot is null || state.Flags.GetValueOrDefault($"lot.owned.{spot.Lot}") != 0;
+        spot.Lot is null || state.Flags.GetValueOrDefault(Simblossom.Engine.LotKeys.Owned(spot.Lot)) != 0;
 
     public static IEnumerable<DecorSpot> Present(FarmLayout layout, GameState state) => layout.DecorSpots.Where(s => Exists(s, state));
 
