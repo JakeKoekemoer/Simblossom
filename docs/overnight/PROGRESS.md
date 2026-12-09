@@ -381,6 +381,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | Step | What | Status | Commit | Tests | Notes |
 |---|---|---|---|---|---|
 | 31.1 | Building view: card refreshes, built lots drawn on the map; farm lot card refreshes. | done | (see git log) | 2907/2908 | UI check in 31.E |
+| 31.2 | Shop button in the shopkeeper chat; the dialogue stays as it was after the shop closes. | done | (see git log) | 2913/2914 | UI check in 31.E |
 
 ## Unfinished
 _None._

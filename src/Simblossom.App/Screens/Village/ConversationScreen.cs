@@ -88,6 +88,13 @@ public sealed class ConversationScreen : GameScreen
         Refresh();
     }
 
+    /// <summary>The shop (or any screen opened from here) was closed: the conversation is as it was, with the same line and nothing said again (31.2).</summary>
+    public override void OnReturned()
+    {
+        if (Game.Session is null) return;
+        Refresh();
+    }
+
     public override bool OnBack()
     {
         if (!_giftPicker.IsVisible) return false;
@@ -112,8 +119,7 @@ public sealed class ConversationScreen : GameScreen
 
     private void Leave()
     {
-        if (_isStore) Host.Go("map");
-        else Host.Back();
+        Host.Back();   // 31.2: back to wherever the player came from, without putting this screen on the history again
     }
 
     private void Refresh()
@@ -172,6 +178,8 @@ public sealed class ConversationScreen : GameScreen
         }
         else
         {
+            if (ResidentActions.ShopFor(_residentId) is { } shop)
+                _choices.Children.Add(Ui.Button("talk.shop", ResidentActions.ShopLabel, () => Host.Go(shop), ButtonKind.Main));
             _choices.Children.Add(Ui.Button("talk.leave", "Leave", Leave));
         }
         Host.Report();

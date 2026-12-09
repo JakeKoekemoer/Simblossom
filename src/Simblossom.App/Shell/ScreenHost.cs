@@ -158,6 +158,12 @@ public abstract class GameScreen : Grid
     {
     }
 
+    /// <summary>
+    /// Back brought this full screen into view again (31.2). The default shows it afresh, as it always did; a screen that must stay as the player
+    /// left it (a conversation, after the shop it opened is closed) overrides this.
+    /// </summary>
+    public virtual void OnReturned() => OnShown(null);
+
     /// <summary>The Android back button. Return true when the screen handled it itself.</summary>
     public virtual bool OnBack() => false;
 
@@ -681,7 +687,7 @@ public sealed class ScreenHost : Grid
             _screenLayer.Children.Clear();
             _screenLayer.Children.Add(screen);
             CurrentScreen = previous;
-            screen.OnShown(null);
+            screen.OnReturned();
             Report();
         }
         return true;

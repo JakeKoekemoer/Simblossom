@@ -107,6 +107,20 @@ Shot 'P7-09-resident-chat'
 [void](Tap-Id 'talk.leave' 1200)
 Check 'resident: Leave goes back' (-not (Screen-Is 'resident'))
 
+# 31.2: chatting with the shopkeeper offers the shop; closing the shop leaves the conversation as it was.
+Send-Debug 'screen resident:shopkeeper' 1200
+Clear-Scenes
+Check 'resident: the shopkeeper chat offers the Shop' (Has 'talk.shop')
+[void](Tap-Id 'talk.chat' 900)
+$line = Label-Of 'talk.line'
+[void](Tap-Id 'talk.shop' 1200)
+Check 'resident: Shop opens the counter' (Screen-Is 'counter')
+[void](Tap-Id 'counter.back' 1200)
+Check 'resident: closing the shop keeps the dialogue open' (Screen-Is 'resident')
+Check 'resident: and the line is still the same' ((Label-Of 'talk.line') -eq $line) (Label-Of 'talk.line')
+Shot 'P31-03-shopkeeper-chat-after-shop'
+[void](Tap-Id 'talk.leave' 1200)
+
 # ---- Market stall (Saturday) ----
 Send-Debug 'screen farm' 1500
 Send-Debug 'date 6' 400

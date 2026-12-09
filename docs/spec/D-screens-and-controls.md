@@ -43,7 +43,7 @@ The approved design is the source of truth for layout, look and behaviour. Open 
 |---|---|---|
 | Intro storybook | Morning summary (backdrop + cream panel) | 5 pages (C2). Next ›, Skip, tap to advance. |
 | Letter / note card | Order slip paper (Journal) | Title, text, "OK". Used for the lease letter, notes left on the step, clue cards. |
-| Resident chat | General store | Portrait, hearts, line, choices on the right (Chat, Give a gift ›, story choices, Leave). Gift opens a satchel picker. |
+| Resident chat | General store | Portrait, hearts, line, choices on the right (Chat, Give a gift ›, story choices, Leave; "Shop ›" (`talk.shop`) for the shopkeeper). Gift opens a satchel picker. Closing a screen opened from here (the shop) returns to the same conversation, nothing said again. |
 | Bench rest overlay | Toast + panel | "Resting…", stamina bar filling, "Get up". |
 | Order box | Journal → Order slips | Opens the journal on the newest slip. |
 | Contract offer | Café restoration (picture left, panel right) | Letter left, terms right, "Keep it in the journal", "Talk to the neighbours". "There's no deadline on this." |
