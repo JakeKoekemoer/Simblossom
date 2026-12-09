@@ -93,7 +93,7 @@ public sealed partial class GameSession
             case "stand": State.Flags[AnimalService.StandBuilt] = direction > 0 ? 1 : 0; break;
             case "shed":
                 State.StorageSheds = Math.Max(0, State.StorageSheds + direction);
-                State.Inventory.Storage.Capacity = InventoryService.StorageCapacity(State.Level(Buildings.Shed), State.StorageSheds, State.HarvestCrates, Content);
+                InventoryService.Resize(State.Inventory, State.Level(Buildings.Shed), State.StorageSheds, State.HarvestCrates, Content);
                 break;
             case "polytunnel":
                 Count("count.polytunnel");

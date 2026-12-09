@@ -244,12 +244,7 @@ public static class AnimalService
         if (room <= 0) return ActionResult.Refused("The stand is full: it holds 8 items.");
         quantity = Math.Min(quantity, room);
 
-        int have = s.Inventory.Satchel.Count(itemId, quality) + s.Inventory.Storage.Count(itemId, quality);
-        if (have < quantity) return ActionResult.Refused("You don't have that many.");
-
-        int fromSatchel = Math.Min(quantity, s.Inventory.Satchel.Count(itemId, quality));
-        if (fromSatchel > 0) s.Inventory.Satchel.Remove(itemId, quality, fromSatchel);
-        if (quantity > fromSatchel) s.Inventory.Storage.Remove(itemId, quality, quantity - fromSatchel);
+        if (!s.Inventory.RemoveAnywhere(itemId, quality, quantity)) return ActionResult.Refused("You don't have that many.");
 
         int at = stand.FindIndex(x => x.ItemId == itemId && x.Quality == quality);
         if (at >= 0) stand[at] = stand[at] with { Quantity = stand[at].Quantity + quantity };
@@ -268,7 +263,7 @@ public static class AnimalService
 
         foreach (var x in stand)
         {
-            int left = x.Quantity - s.Inventory.Storage.AddUpTo(x.ItemId, x.Quality, x.Quantity);
+            int left = x.Quantity - s.Inventory.StoreFor(x.ItemId).AddUpTo(x.ItemId, x.Quality, x.Quantity);
             if (left > 0) s.Inventory.Satchel.AddUpTo(x.ItemId, x.Quality, left);
         }
         SetStand(s, []);

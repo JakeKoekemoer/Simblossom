@@ -17,7 +17,7 @@ public sealed partial class GameSession
         Content = content;
         InventoryService.Configure(State.Inventory, content);
         State.Inventory.Satchel.Capacity = InventoryService.SatchelCapacity(State.Tools.SatchelLevel, content);
-        State.Inventory.Storage.Capacity = InventoryService.StorageCapacity(State.Level(Buildings.Shed), State.StorageSheds, State.HarvestCrates, content);
+        InventoryService.Resize(State.Inventory, State.Level(Buildings.Shed), State.StorageSheds, State.HarvestCrates, content);
         var stamina = State.Player.Stamina;
         stamina.Max = StaminaService.Max(State.Level(Buildings.Farmhouse), content);
         stamina.Current = Math.Min(stamina.Current, stamina.Max);

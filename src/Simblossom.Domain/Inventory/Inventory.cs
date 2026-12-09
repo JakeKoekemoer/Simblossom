@@ -107,15 +107,27 @@ public sealed class Container
 /// <summary>Everything the player carries and stores. Seeds use no space and are counted separately.</summary>
 public sealed class PlayerInventory
 {
-    public PlayerInventory(int satchelCapacity, int storageCapacity)
+    public PlayerInventory(int satchelCapacity, int storageCapacity, int cropCapacity = 0)
     {
         Satchel = new Container(satchelCapacity);
         Storage = new Container(storageCapacity);
+        Crops = new Container(cropCapacity);
     }
 
     public Container Satchel { get; }
 
     public Container Storage { get; }
+
+    /// <summary>The crop store (P30.30): crops, fruit and flowers. The shed keeps goods, materials and crafted items.</summary>
+    public Container Crops { get; }
+
+    /// <summary>Ids of the items that belong in the crop store. Filled by <see cref="InventoryService.Configure"/>.</summary>
+    public HashSet<string> CropItems { get; } = new(StringComparer.Ordinal);
+
+    public bool IsCrop(string itemId) => CropItems.Contains(itemId);
+
+    /// <summary>Where an item is kept besides the satchel.</summary>
+    public Container StoreFor(string itemId) => IsCrop(itemId) ? Crops : Storage;
 
     /// <summary>Seed packets by crop id.</summary>
     public Dictionary<string, int> Seeds { get; } = new(StringComparer.Ordinal);
@@ -126,7 +138,22 @@ public sealed class PlayerInventory
     public int SeedCount(string cropId) => Seeds.GetValueOrDefault(cropId);
 
     /// <summary>How many of an item there are in the satchel and the shed together, any quality.</summary>
-    public int CountEverywhere(string itemId) => Satchel.Count(itemId) + Storage.Count(itemId);
+    public int CountEverywhere(string itemId) => Satchel.Count(itemId) + Storage.Count(itemId) + Crops.Count(itemId);
+
+    /// <summary>How many of an item at one quality there are in the satchel, the shed and the crop store together.</summary>
+    public int CountAt(string itemId, Quality quality) => Satchel.Count(itemId, quality) + Storage.Count(itemId, quality) + Crops.Count(itemId, quality);
+
+    /// <summary>Takes exactly this many of one quality from the satchel first, then the shed, then the crop store. False, and nothing taken, when there are not enough.</summary>
+    public bool RemoveAnywhere(string itemId, Quality quality, int quantity)
+    {
+        if (CountAt(itemId, quality) < quantity) return false;
+        foreach (var container in new[] { Satchel, Storage, Crops })
+        {
+            int n = Math.Min(quantity, container.Count(itemId, quality));
+            if (n > 0 && container.Remove(itemId, quality, n)) quantity -= n;
+        }
+        return true;
+    }
 }
 
 /// <summary>Where the items of an add ended up.</summary>
@@ -140,31 +167,51 @@ public static class InventoryService
 {
     public const string BothFull = "Your satchel and the shed are both full. Make some room first.";
     public const string ShedFull = "The shed is full.";
+    public const string CropStoreFull = "The crop store is full.";
     public const string SatchelFull = "Your satchel is full.";
     public const string NoSeeds = "You have none of those seeds.";
 
     /// <summary>How many more of one item and quality the satchel and the shed can take between them.</summary>
     public static int Room(PlayerInventory inventory, string itemId, Quality quality) =>
-        inventory.Satchel.Room(itemId, quality) + inventory.Storage.Room(itemId, quality);
+        inventory.Satchel.Room(itemId, quality) + inventory.StoreFor(itemId).Room(itemId, quality);
 
     /// <summary>
     /// A lower bound, in items, of what fits when the item is not known yet: every free space of each container, full stacks only.
     /// Used by the places that check before they know what they will add.
     /// </summary>
     public static int AnyRoom(PlayerInventory inventory) =>
-        inventory.Satchel.Free * inventory.Satchel.StackSize + inventory.Storage.Free * inventory.Storage.StackSize;
+        inventory.Satchel.Free * inventory.Satchel.StackSize
+        + (inventory.CropItems.Count == 0
+            ? inventory.Storage.Free * inventory.Storage.StackSize
+            : Math.Min(inventory.Storage.Free * inventory.Storage.StackSize, inventory.Crops.Free * inventory.Crops.StackSize));
 
     /// <summary>Sets how many items share a space in each container (P30.29). Called when an inventory is made, loaded or re-tuned.</summary>
     public static void Configure(PlayerInventory inventory, GameContent content)
     {
         inventory.Satchel.StackSize = Math.Max(1, content.Inventory.SatchelStack);
         inventory.Storage.StackSize = Math.Max(1, content.Inventory.StorageStack);
+        inventory.Crops.StackSize = Math.Max(1, content.Inventory.CropStack);
+        inventory.CropItems.Clear();
+        foreach (var item in content.Items.Values) if (item.Kind == ItemKind.Produce) inventory.CropItems.Add(item.Id);
     }
 
     public static int SatchelCapacity(int satchelLevel, GameContent content)
     {
         var sizes = content.Inventory.SatchelSpaces;
         return sizes[Math.Clamp(satchelLevel, 1, sizes.Count) - 1];
+    }
+
+    public static int CropCapacity(int shedLevel, GameContent content)
+    {
+        var sizes = content.Inventory.CropSpaces ?? content.Inventory.StorageSpaces;
+        return sizes[Math.Clamp(shedLevel, 1, sizes.Count) - 1];
+    }
+
+    /// <summary>Sets the shed and the crop store sizes from the shed level, storage sheds and harvest crates.</summary>
+    public static void Resize(PlayerInventory inventory, int shedLevel, int storageSheds, int harvestCrates, GameContent content)
+    {
+        inventory.Storage.Capacity = StorageCapacity(shedLevel, storageSheds, harvestCrates, content);
+        inventory.Crops.Capacity = CropCapacity(shedLevel, content);
     }
 
     public static int StorageCapacity(int shedLevel, int storageSheds, int harvestCrates, GameContent content)
@@ -186,10 +233,12 @@ public static class InventoryService
         if (Room(inventory, itemId, quality) < quantity) return AddOutcome.Refused(BothFull);
 
         int toSatchel = inventory.Satchel.AddUpTo(itemId, quality, quantity);
-        int toStorage = inventory.Storage.AddUpTo(itemId, quality, quantity - toSatchel);
+        var store = inventory.StoreFor(itemId);
+        int toStorage = store.AddUpTo(itemId, quality, quantity - toSatchel);
+        string where = store == inventory.Crops ? "the crop store" : "the shed";
 
         return toStorage > 0
-            ? new AddOutcome(ActionResult.DoneWithNote($"Satchel full · {toStorage} sent to the shed"), toSatchel, toStorage)
+            ? new AddOutcome(ActionResult.DoneWithNote($"Satchel full · {toStorage} sent to {where}"), toSatchel, toStorage)
             : new AddOutcome(ActionResult.Done, toSatchel, 0);
     }
 
@@ -199,7 +248,7 @@ public static class InventoryService
         if (quantity <= 0) return new AddOutcome(ActionResult.Done, 0, 0);
         if (Room(inventory, itemId, quality) < quantity) return AddOutcome.Refused(BothFull);
 
-        int toStorage = inventory.Storage.AddUpTo(itemId, quality, quantity);
+        int toStorage = inventory.StoreFor(itemId).AddUpTo(itemId, quality, quantity);
         int toSatchel = inventory.Satchel.AddUpTo(itemId, quality, quantity - toStorage);
         return new AddOutcome(ActionResult.Done, toSatchel, toStorage);
     }
@@ -210,14 +259,18 @@ public static class InventoryService
     /// </summary>
     public static ActionResult MoveStack(PlayerInventory inventory, bool fromSatchel, string itemId, Quality quality)
     {
-        var from = fromSatchel ? inventory.Satchel : inventory.Storage;
-        var to = fromSatchel ? inventory.Storage : inventory.Satchel;
+        var store = inventory.StoreFor(itemId);
+        // From the storage side the stack may sit in either store (an older save, or a crop that spilled over).
+        var other = store == inventory.Crops ? inventory.Storage : inventory.Crops;
+        var side = store.Count(itemId, quality) > 0 || other.Count(itemId, quality) == 0 ? store : other;
+        var from = fromSatchel ? inventory.Satchel : side;
+        var to = fromSatchel ? store : inventory.Satchel;
 
         int have = from.Count(itemId, quality);
         if (have == 0) return ActionResult.Refused("That stack isn't there any more.");
 
         int moved = to.AddUpTo(itemId, quality, have);
-        if (moved == 0) return ActionResult.Refused(fromSatchel ? ShedFull : SatchelFull);
+        if (moved == 0) return ActionResult.Refused(fromSatchel ? (store == inventory.Crops ? CropStoreFull : ShedFull) : SatchelFull);
 
         from.Remove(itemId, quality, moved);
         return moved < have
@@ -225,14 +278,14 @@ public static class InventoryService
             : ActionResult.Done;
     }
 
-    /// <summary>"Store all produce": every crop and gathered item in the satchel goes to the shed, as far as there is room.</summary>
+    /// <summary>"Store all produce": every crop goes to the crop store and every gathered item to the shed, as far as there is room.</summary>
     public static (int Moved, int Left) StoreAllProduce(PlayerInventory inventory, GameContent content)
     {
         int moved = 0, left = 0;
         foreach (var stack in inventory.Satchel.Stacks.ToArray())
         {
             if (!content.Items.TryGetValue(stack.ItemId, out var item) || item.Kind is not (ItemKind.Produce or ItemKind.Gathered)) continue;
-            int n = inventory.Storage.AddUpTo(stack.ItemId, stack.Quality, stack.Quantity);
+            int n = inventory.StoreFor(stack.ItemId).AddUpTo(stack.ItemId, stack.Quality, stack.Quantity);
             if (n > 0) inventory.Satchel.Remove(stack.ItemId, stack.Quality, n);
             moved += n;
             left += stack.Quantity - n;
@@ -253,7 +306,7 @@ public static class InventoryService
 
         var taken = new List<ItemStack>();
         int need = quantity;
-        foreach (var container in new[] { inventory.Satchel, inventory.Storage })
+        foreach (var container in new[] { inventory.Satchel, inventory.Storage, inventory.Crops })
         {
             foreach (Quality quality in Enum.GetValues<Quality>())
             {

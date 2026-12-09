@@ -156,7 +156,7 @@ public sealed class StandPanel : GameScreen
 
         _carried.Children.Clear();
         var inv = session.Snapshot.Inventory;
-        var stacks = inv.Satchel.Concat(inv.Storage).Where(s => s.SellValue > 0)
+        var stacks = inv.Satchel.Concat(inv.Storage).Concat(inv.CropStacks).Where(s => s.SellValue > 0)
             .GroupBy(s => (s.ItemId, s.Quality)).Select(g => g.First() with { Quantity = g.Sum(x => x.Quantity) }).ToList();
         foreach (var stack in stacks)
         {

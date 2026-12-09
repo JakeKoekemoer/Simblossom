@@ -259,6 +259,7 @@ public class GameSessionPlotTests
         farm.Plot("A1").Crop!.Progress = 4;
         farm.State.Inventory.Satchel.Capacity = 0;
         farm.State.Inventory.Storage.Capacity = 0;
+        farm.State.Inventory.Crops.Capacity = 0;
         int staminaBefore = farm.State.Player.Stamina.Current;
 
         var result = farm.Do(new HarvestPlot("A1"));
@@ -281,7 +282,7 @@ public class GameSessionPlotTests
 
         Assert.True(result.Ok);
         Assert.StartsWith("Satchel full · ", result.Note);
-        Assert.True(farm.State.Inventory.Storage.Count("lettuce") >= 2);
+        Assert.True(farm.State.Inventory.Crops.Count("lettuce") >= 2);
     }
 
     [Fact]
@@ -475,7 +476,7 @@ public class GameSessionStoreTests
         Assert.True(stored.Ok);
         Assert.Equal("5 stored in the shed", stored.Note);
         Assert.Equal(0, farm.State.Inventory.Satchel.Used);
-        Assert.Equal(3, farm.State.Inventory.Storage.Used);
+        Assert.Equal((2, 1), (farm.State.Inventory.Storage.Used, farm.State.Inventory.Crops.Used));
         Assert.False(farm.Do(new StoreAllProduce()).Ok); // nothing left to store
     }
 

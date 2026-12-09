@@ -176,6 +176,9 @@ public sealed class InventoryData
     public int SatchelCapacity { get; set; }
     public List<StackData> Storage { get; set; } = [];
     public int StorageCapacity { get; set; }
+    /// <summary>Optional: saves from before the crop store (P30.30) have none; their crops are moved out of the shed on load.</summary>
+    public List<StackData>? Crops { get; set; }
+    public int CropCapacity { get; set; }
     public Dictionary<string, int> Seeds { get; set; } = [];
     public ToolsData Tools { get; set; } = new();
     /// <summary>Optional: saves from before fishing have none.</summary>

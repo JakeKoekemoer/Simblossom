@@ -55,7 +55,8 @@ public static class NewGame
             },
             Inventory = new PlayerInventory(
                 InventoryService.SatchelCapacity(1, content),
-                InventoryService.StorageCapacity(1, 0, 0, content)),
+                InventoryService.StorageCapacity(1, 0, 0, content),
+                InventoryService.CropCapacity(1, content)),
             Wallet = new Wallet(content.Rules.NewFarm.Coins),
         };
         InventoryService.Configure(state.Inventory, content);

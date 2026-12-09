@@ -208,7 +208,7 @@ public static class CraftingService
         {
             case "crates":
                 state.HarvestCrates++;
-                state.Inventory.Storage.Capacity = InventoryService.StorageCapacity(state.Level(Buildings.Shed), state.StorageSheds, state.HarvestCrates, content);
+                InventoryService.Resize(state.Inventory, state.Level(Buildings.Shed), state.StorageSheds, state.HarvestCrates, content);
                 return "Harvest crates built: +20 storage.";
             case "compostbay":
                 state.Flags[BayFlag] = 1;

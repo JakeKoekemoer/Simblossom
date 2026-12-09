@@ -125,6 +125,8 @@ internal static class InventoryTestExtensions
     {
         inventory.Satchel.StackSize = satchel;
         inventory.Storage.StackSize = storage;
+        inventory.Crops.StackSize = storage;
+        inventory.Crops.Capacity = 1;
         return inventory;
     }
 }

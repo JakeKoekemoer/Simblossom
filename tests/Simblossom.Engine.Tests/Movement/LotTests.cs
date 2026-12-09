@@ -112,7 +112,7 @@ public class LotTests
         var w = Rich();
         w.Farm.State.Inventory.Storage.Capacity = 24;
         w.Farm.Do(new BuildOnLot("north", "shed"));
-        InventoryService.AddToStorageFirst(w.Farm.State.Inventory, "lettuce", Quality.Standard, 1300);
+        InventoryService.AddToStorageFirst(w.Farm.State.Inventory, "timber", Quality.Standard, 1300);
 
         var result = w.Farm.Do(new ClearLot("north"));
 

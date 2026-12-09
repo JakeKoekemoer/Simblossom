@@ -225,6 +225,7 @@ The bench also exists on the village map (market square bench) for the same purp
 - Stacks **(DES, P30.29)**: a space holds one stack of one item at one quality, up to **20 in the satchel and 50 in storage**. Fish never stack (one space each). Seeds and tools use no space.
 - Satchel: 20 spaces (400 items of one kind at most). Upgrades at the Workshop: Lv2 28 spaces (Wicker 6, Coins 200), Lv3 36 (Wicker 10, Iron 2, Coins 500).
 - Storage (tool shed) capacity by level **(DES)**: 24 / 40 / 64 / 96 / 150 spaces. +24 per Storage shed built on a lot (DES). +6 per Harvest crates crafted (DES). (Same room in items as before for a mixed load, about twice as much for a single crop.)
+- Crop store **(DES, P30.30)**: crops, fruit and flowers have a store of their own, 16 / 24 / 36 / 52 / 80 spaces by shed level, 50 to a space. The shed keeps goods, materials and crafted items. Overflow from the satchel goes to the store the item belongs to ("Satchel full · 3 sent to the crop store"). "Store all produce" sends crops to the crop store and gathered items (eggs, honey) to the shed. Unsold stall goods return to their own store. An older save has its crops moved out of the shed on load; what does not fit stays in the shed.
 - Harvest when the satchel is full: items go to storage automatically ("Satchel full · 3 sent to the shed"). If both are full: harvest is refused with a message and the crop stays ready (never lost).
 - Moving stacks (DES): tap a stack moves the whole stack to the other side; "Store all produce".
 

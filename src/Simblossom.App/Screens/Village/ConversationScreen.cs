@@ -153,7 +153,7 @@ public sealed class ConversationScreen : GameScreen
 
         if (_isStore)
         {
-            var sellable = session.Snapshot.Inventory.Satchel.Concat(session.Snapshot.Inventory.Storage)
+            var sellable = session.Snapshot.Inventory.Satchel.Concat(session.Snapshot.Inventory.Storage).Concat(session.Snapshot.Inventory.CropStacks)
                 .Where(s => s.SellValue > 0).OrderByDescending(s => s.SellValue).FirstOrDefault();
             if (sellable is not null && !_soldHere)
             {
@@ -217,7 +217,7 @@ public sealed class ConversationScreen : GameScreen
         var def = session.Content.Resident(_residentId);
 
         _giftGrid.Children.Clear();
-        var stacks = session.Snapshot.Inventory.Satchel.Concat(session.Snapshot.Inventory.Storage)
+        var stacks = session.Snapshot.Inventory.Satchel.Concat(session.Snapshot.Inventory.Storage).Concat(session.Snapshot.Inventory.CropStacks)
             .Where(s => s.Kind is "Produce" or "Gathered" or "Crafted" or "Goods")
             .GroupBy(s => (s.ItemId, s.Quality))
             .Select(g => g.First() with { Quantity = g.Sum(x => x.Quantity) })

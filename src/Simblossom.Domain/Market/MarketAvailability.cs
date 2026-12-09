@@ -22,6 +22,7 @@ public static class MarketAvailability
 
         foreach (var stack in state.Inventory.Satchel.Stacks) reachable.Add(stack.ItemId);
         foreach (var stack in state.Inventory.Storage.Stacks) reachable.Add(stack.ItemId);
+        foreach (var stack in state.Inventory.Crops.Stacks) reachable.Add(stack.ItemId);
         foreach (var stack in state.StallStacks) reachable.Add(stack.ItemId);
         foreach (var (crop, count) in state.Inventory.Seeds)
             if (count > 0) reachable.Add(crop);

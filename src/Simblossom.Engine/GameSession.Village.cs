@@ -168,13 +168,7 @@ public sealed partial class GameSession
     /// <summary>Takes items from the satchel first, then the shed. All or nothing.</summary>
     private bool TakeAnywhere(string itemId, Quality quality, int quantity)
     {
-        var inv = State.Inventory;
-        int have = inv.Satchel.Count(itemId, quality) + inv.Storage.Count(itemId, quality);
-        if (have < quantity) return false;
-        int fromSatchel = Math.Min(quantity, inv.Satchel.Count(itemId, quality));
-        if (fromSatchel > 0) inv.Satchel.Remove(itemId, quality, fromSatchel);
-        if (quantity - fromSatchel > 0) inv.Storage.Remove(itemId, quality, quantity - fromSatchel);
-        return true;
+        return State.Inventory.RemoveAnywhere(itemId, quality, quantity);
     }
 
     // ---- the stall ----
@@ -215,7 +209,7 @@ public sealed partial class GameSession
     /// <summary>Unsold goods go back to the shed, overflowing to the satchel. Never lost.</summary>
     private void ReturnToStore(StallStack stack)
     {
-        int left = stack.Quantity - State.Inventory.Storage.AddUpTo(stack.ItemId, stack.Quality, stack.Quantity);
+        int left = stack.Quantity - State.Inventory.StoreFor(stack.ItemId).AddUpTo(stack.ItemId, stack.Quality, stack.Quantity);
         if (left > 0) left -= State.Inventory.Satchel.AddUpTo(stack.ItemId, stack.Quality, left);
         if (left > 0)
         {

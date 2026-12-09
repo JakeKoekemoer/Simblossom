@@ -18,7 +18,7 @@ public class VillageTests
     }
 
     private static void Stock(Farm farm, string item, int n, DomainQuality q = DomainQuality.Standard) =>
-        Assert.Equal(n, farm.State.Inventory.Storage.AddUpTo(item, q, n));
+        Assert.Equal(n, farm.State.Inventory.StoreFor(item).AddUpTo(item, q, n));
 
     [Fact]
     public void Chat_GivesFriendship_OnceADay_AndSaysTheLine()
@@ -54,7 +54,7 @@ public class VillageTests
         Assert.True(first.Ok);
         Assert.False(second.Ok);
         Assert.Equal(FriendshipService.AlreadyGifted, second.Reason);
-        Assert.Equal(1, farm.State.Inventory.Storage.Count("lettuce"));
+        Assert.Equal(1, farm.State.Inventory.Crops.Count("lettuce"));
         Assert.Equal(40, farm.State.Resident("shopkeeper").Points);
     }
 
@@ -132,12 +132,12 @@ public class VillageTests
         var full = farm.Do(new StallPut("tomato", QualityLevel.Standard, 3));
         Assert.False(full.Ok);
         Assert.Equal("The stall is full. Take something off first.", full.Reason);
-        Assert.Equal(3, farm.State.Inventory.Storage.Count("tomato"));
-        Assert.Equal(0, farm.State.Inventory.Storage.Count("lettuce"));
+        Assert.Equal(3, farm.State.Inventory.Crops.Count("tomato"));
+        Assert.Equal(0, farm.State.Inventory.Crops.Count("lettuce"));
         Assert.Equal(6, farm.State.StallStacks.Single(s => s.ItemId == "lettuce").Quantity);
 
         Assert.True(farm.Do(new StallTake("lettuce", QualityLevel.Standard)).Ok);
-        Assert.Equal(6, farm.State.Inventory.Storage.Count("lettuce"));
+        Assert.Equal(6, farm.State.Inventory.Crops.Count("lettuce"));
         Assert.Equal(3, farm.State.StallStacks.Count);
     }
 
@@ -151,7 +151,7 @@ public class VillageTests
         Assert.True(farm.Do(new StallPut("lettuce", QualityLevel.Standard, 4)).Ok);
 
         Assert.Equal(0, farm.State.Inventory.Satchel.Count("lettuce"));
-        Assert.Equal(1, farm.State.Inventory.Storage.Count("lettuce"));
+        Assert.Equal(1, farm.State.Inventory.Crops.Count("lettuce"));
         Assert.False(farm.Do(new StallPut("lettuce", QualityLevel.Standard, 5)).Ok);
     }
 
@@ -201,7 +201,7 @@ public class VillageTests
         Assert.Equal(report.Takings, report.Sales.Sum(s => s.Price));
         Assert.Equal(report.Rows.Sum(r => r.Offered - r.Sold), report.WentBack);
         Assert.Empty(farm.State.StallStacks);
-        Assert.Equal(30 - report.Rows[0].Sold, farm.State.Inventory.Storage.Count("strawberry"));
+        Assert.Equal(30 - report.Rows[0].Sold, farm.State.Inventory.Crops.Count("strawberry"));
         Assert.Equal(report.Takings, farm.Session.EarnedToday);
 
         var again = farm.Do(new OpenStall());

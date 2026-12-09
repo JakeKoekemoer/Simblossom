@@ -192,7 +192,7 @@ public sealed class StoreCounterScreen : GameScreen
     private void RefreshSell(GameSession session)
     {
         var inv = session.Snapshot.Inventory;
-        var stacks = inv.Satchel.Concat(inv.Storage).Where(s => s.SellValue > 0).ToList();
+        var stacks = inv.Satchel.Concat(inv.Storage).Concat(inv.CropStacks).Where(s => s.SellValue > 0).ToList();
         var fishes = inv.FishList.Where(f => f.Where == Simblossom.Contracts.FishWhere.Satchel).ToList();
         bool weekday = session.State.Date.IsStoreBuyingDay;
         _hint.Text = StoreCounterPresenter.SellHint(weekday);

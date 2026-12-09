@@ -154,7 +154,8 @@ public static class SnapshotBuilder
             seeds,
             new ToolLevelsSnapshot(state.Tools.CanLevel, state.Tools.HoeLevel, state.Tools.BasketLevel, state.Tools.SatchelLevel, state.Tools.RodLevel),
             state.Inventory.CountEverywhere("compost"),
-            FishRows(state, content, charmPerMille));
+            FishRows(state, content, charmPerMille),
+            Stacks(state.Inventory.Crops), state.Inventory.Crops.Used, state.Inventory.Crops.Capacity);
     }
 
     /// <summary>The player's fish in the order they were kept, each with what the store and the stall would pay.</summary>

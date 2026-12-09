@@ -128,7 +128,7 @@ public static class ConstructionService
                 Village.InnService.ApplyLevel(state, content);
                 break;
             case Buildings.Shed:
-                state.Inventory.Storage.Capacity = InventoryService.StorageCapacity(state.Level(Buildings.Shed), state.StorageSheds, state.HarvestCrates, content);
+                InventoryService.Resize(state.Inventory, state.Level(Buildings.Shed), state.StorageSheds, state.HarvestCrates, content);
                 break;
         }
     }

@@ -78,9 +78,15 @@ public sealed record InventorySnapshot(
     IReadOnlyList<SeedSnapshot> Seeds,
     ToolLevelsSnapshot Tools,
     int CompostCount,
-    IReadOnlyList<FishRow>? Fish = null)
+    IReadOnlyList<FishRow>? Fish = null,
+    IReadOnlyList<StackSnapshot>? Crops = null,
+    int CropsUsed = 0,
+    int CropsCapacity = 0)
 {
     public IReadOnlyList<FishRow> FishList => Fish ?? [];
+
+    /// <summary>What the crop store holds (P30.30).</summary>
+    public IReadOnlyList<StackSnapshot> CropStacks => Crops ?? [];
 }
 
 public sealed record ToolLevelsSnapshot(int WateringCan, int Hoe, int Basket, int Satchel, int Rod = 0);

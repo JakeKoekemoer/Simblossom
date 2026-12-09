@@ -183,7 +183,7 @@ public sealed class MarketStallScreen : GameScreen
 
         _pickerGrid.Children.Clear();
         var inv = session.Snapshot.Inventory;
-        var stacks = inv.Satchel.Concat(inv.Storage)
+        var stacks = inv.Satchel.Concat(inv.Storage).Concat(inv.CropStacks)
             .Where(s => s.Kind is "Produce" or "Gathered" or "Crafted")
             .GroupBy(s => (s.ItemId, s.Quality))
             .Select(g => g.First() with { Quantity = g.Sum(x => x.Quantity) })

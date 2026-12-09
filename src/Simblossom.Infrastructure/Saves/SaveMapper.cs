@@ -108,6 +108,8 @@ public static class SaveMapper
                 SatchelCapacity = s.Inventory.Satchel.Capacity,
                 Storage = s.Inventory.Storage.Stacks.Select(ToStack).ToList(),
                 StorageCapacity = s.Inventory.Storage.Capacity,
+                Crops = s.Inventory.Crops.Stacks.Select(ToStack).ToList(),
+                CropCapacity = s.Inventory.Crops.Capacity,
                 Seeds = Sorted(s.Inventory.Seeds),
                 Fish = s.Inventory.Fish.Select(f => new FishData
                 {
@@ -338,7 +340,32 @@ public static class SaveMapper
 
         // SB-9: a farm saved before the rod existed that has already left the cottage scene finds it now.
         if (state.Tools.RodLevel == 0 && Domain.Story.StoryService.Seen(state, "p1_cottage")) state.Tools.RodLevel = 1;
+        RestoreCrops(state, data.Inventory, content);
         return state;
+    }
+
+    /// <summary>
+    /// Puts the crop store back. A save from before it existed has none: its crops leave the shed for the crop store, as far as it
+    /// has room (P30.30); what does not fit stays in the shed, so nothing is lost.
+    /// </summary>
+    private static void RestoreCrops(GameState state, InventoryData inventory, GameContent content)
+    {
+        var inv = state.Inventory;
+        inv.Crops.Capacity = inventory.Crops is null
+            ? InventoryService.CropCapacity(state.Level(Domain.State.Buildings.Shed), content)
+            : inventory.CropCapacity;
+        if (inventory.Crops is not null)
+        {
+            inv.Crops.Restore(inventory.Crops.Select(s => FromStack(s, content)));
+            return;
+        }
+
+        foreach (var stack in inv.Storage.Stacks.ToArray())
+        {
+            if (!inv.IsCrop(stack.ItemId)) continue;
+            int n = inv.Crops.AddUpTo(stack.ItemId, stack.Quality, stack.Quantity);
+            if (n > 0) inv.Storage.Remove(stack.ItemId, stack.Quality, n);
+        }
     }
 
     private static ResidentsData ToResidents(GameState s)
