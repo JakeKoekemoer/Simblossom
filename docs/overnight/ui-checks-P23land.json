@@ -1,6 +1,6 @@
 [
     {
-        "check":  "farm: no for-sale tag across the river yet",
+        "check":  "building view: no for-sale marker across the river yet",
         "status":  "pass",
         "detail":  ""
     },
@@ -10,29 +10,34 @@
         "detail":  ""
     },
     {
-        "check":  "farm: from chapter 2 the bridge is labelled",
-        "status":  "pass",
-        "detail":  "Broken footbridge"
-    },
-    {
-        "check":  "farm: its card offers to mend it",
-        "status":  "pass",
-        "detail":  "Stone 20/20 · Timber 30/30 · 800 coins"
-    },
-    {
-        "check":  "farm: two nights later the bridge is mended",
+        "check":  "building view: from chapter 2 the bridge is marked",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "farm: with the bridge mended the land is for sale",
+        "check":  "building view: its card offers to mend it",
         "status":  "pass",
-        "detail":  "For sale · 2,500"
+        "detail":  "Stone 20/20 · Timber 30/30 · 800 coins"
     },
     {
-        "check":  "land: River meadow is bought",
+        "check":  "building view: two nights later the bridge is mended",
         "status":  "pass",
-        "detail":  "+ Build"
+        "detail":  ""
+    },
+    {
+        "check":  "building view: with the bridge mended the land is for sale",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "building view: the river meadow card says its price",
+        "status":  "pass",
+        "detail":  "Room for 12 plots · 2,500 coins"
+    },
+    {
+        "check":  "land: River meadow is bought (it now offers Build)",
+        "status":  "pass",
+        "detail":  ""
     },
     {
         "check":  "land: the hillside waits for stars",

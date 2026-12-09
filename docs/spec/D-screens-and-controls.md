@@ -398,7 +398,7 @@ Reached from: Menu
 ### D3 additions for the farm charm (SB-18 to SB-22)
 | Screen | Built like | Contents and controls |
 |---|---|---|
-| Settings, Icons instead of words | Settings switch | `settings.iconlabels`: the tags on the farm show only icons. |
+| Settings, Show words on labels | Settings switch | `settings.iconlabels`: off (the default) the building view's markers show only icons; on, they add their words (P30.16). |
 | Farm HUD, charm pill | The stamina pill, tappable | `farm.hud.charm`: label and percent in words ("Untidy -9%"). Opens the Charm sheet. |
 | Charm sheet | Field sheet | `charm.sheet` heading, seven breakdown rows `charm.sheet.row.*`, `charm.sheet.next`, buttons `charm.sheet.where` (sparkles and overview dots for about 10 seconds), `charm.sheet.decorations`, `charm.sheet.close`. |
 | Clutter card | Debris card | "Rubbish pile · Clear it (2 stamina)". No button of its own: the green button (`farm.action`) clears it, as it does rocks, stumps and mushrooms. |
@@ -426,3 +426,17 @@ Reached from: Menu
 | Decor card, Garden bench | Decor card | `farm.decor.sit`: Sit on the Garden bench. |
 | Village map | Map tags | `village.bench`: the market square bench. While sitting: `village.bench.bar`, `village.bench.getup`, `village.bench.thought`, `village.bench.visitor` (the robin). |
 | Journal, Visitors tab | Journal tab | `journal.visitors.tab`, `journal.visitors.heading`, `journal.visitors.summary` ("2 of 4 visitors met"), four slots `journal.visitors.slot.<id>` (the animal and the season it was first met in, or a dashed outline and "Sit quietly on a bench and see who comes."). |
+
+## Building view (`buildview`, P30.15, DES)
+
+The farm seen from above, full screen, opened by the round **Build** button on the farm (`farm.hud.build`, right edge under the Menu button) or by tapping an unbuilt lot, a field sign or the broken footbridge on the farm (argument `lot:KEY`, `sign:FIELD`, `footbridge`). It replaces the floating tags on the farm, which are gone. Nothing in it needs the farmer to walk.
+
+| Control | Id | What it does |
+|---|---|---|
+| Back | `buildview.back` | Closes the open card first, then leaves the view. |
+| Coins | `buildview.coins` | The player's coins. |
+| Picture | `buildview.map` | The base map, buildings small, dashed outline round each lot. |
+| Markers | `buildview.sign.FIELD`, `buildview.lot.KEY`, `buildview.footbridge` | One per place (rules from the old tags: river land hidden until the bridge is mended; no lots on the practice farm; the footbridge from Chapter 2 while broken). Icon only by default; words when `settings.iconlabels` is on. A screen reader always gets the words. |
+| Card | `buildview.card`, `.title`, `.detail`, `.close` | Opens on tap: buy land (`buildview.card.buy`), build here (`.build`, opens `build:KEY`), clear a built lot (`.clearlot`), mend the bridge (`.mend`), or the five fence levels (`buildview.sheet.level1..5`). |
+
+Land for sale also shows the dashed outline on the farm itself.

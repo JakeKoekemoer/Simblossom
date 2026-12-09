@@ -452,13 +452,13 @@
                          "row":  "32",
                          "screen":  "Farm",
                          "control":  "Field signs",
-                         "id":  "farm.tag.sign.field",
+                         "id":  "farm.hud.build",
                          "setup":  [
                                        "closepanels",
                                        "screen farm"
                                    ],
                          "expect":  {
-                                        "coveredBy":  "scripts/ui/checks/P5-farm.ps1"
+                                        "coveredBy":  "scripts/ui/checks/P30-buildview.ps1"
                                     },
                          "order":  0
                      },
@@ -480,13 +480,13 @@
                          "row":  "34",
                          "screen":  "Farm",
                          "control":  "Build here lots",
-                         "id":  "farm.tag.lot.road",
+                         "id":  "farm.hud.build",
                          "setup":  [
                                        "closepanels",
                                        "screen farm"
                                    ],
                          "expect":  {
-                                        "panel":  "farm.card.lot"
+                                        "coveredBy":  "scripts/ui/checks/P30-buildview.ps1"
                                     },
                          "order":  0
                      },
@@ -536,13 +536,13 @@
                          "row":  "38",
                          "screen":  "Farm",
                          "control":  "For sale signs",
-                         "id":  "farm.tag.lot.east",
+                         "id":  "farm.hud.build",
                          "setup":  [
                                        "closepanels",
                                        "screen farm"
                                    ],
                          "expect":  {
-                                        "coveredBy":  "scripts/ui/checks/P5-farm.ps1"
+                                        "coveredBy":  "scripts/ui/checks/P30-buildview.ps1"
                                     },
                          "order":  0
                      },

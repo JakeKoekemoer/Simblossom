@@ -1,16 +1,18 @@
-# SB-6 UI checks: the "Icons instead of words" setting. The tags on the farm (field signs, lots for sale, build spots) show only their
-# icon when it is on, and read as before when it is off.
+# SB-6 / P30.16 UI checks: "Show words on labels". The building view's markers (field signs, lots, the bridge) show only their icon by
+# default, and add their words when the setting is on.
 #   .\scripts\ui\checks\P14-icons.ps1
 . "$PSScriptRoot\Common.ps1"
 
 function Has([string]$Id) { (Get-Map).Controls.ContainsKey($Id) }
 function Label-Of([string]$Id) { $c = (Get-Map).Controls[$Id]; if ($c) { $c.Label } else { '' } }
-function Tag-Widths {
+function Marker-Widths {
     $m = Get-Map
     $w = @{}
-    foreach ($c in $m.Controls.Values) { if ($c.Id -like 'farm.tag.*') { $w[$c.Id] = $c.W } }
+    foreach ($c in $m.Controls.Values) { if ($c.Id -like 'buildview.sign.*' -or $c.Id -like 'buildview.lot.*') { $w[$c.Id] = $c.W } }
     $w
 }
+function Open-Build { [void](Tap-Id 'farm.hud.build' 1800) }
+function Close-Build { [void](Tap-Id 'buildview.back' 1500) }
 
 Restart-App
 Send-Debug 'deleteslots' 1500
@@ -18,21 +20,21 @@ Send-Debug 'newfarm 2026 1' 5000
 Send-Debug 'date 2' 400
 Check 'start: the farm is open' ((Get-Map).Screen -eq 'farm')
 
-$words = Tag-Widths
-Check 'words: at least one tag is on screen' ($words.Count -gt 0) (($words.Keys | Sort-Object) -join ', ')
-Shot 'P14-icons-01-words'
+Open-Build
+$icons = Marker-Widths
+Check 'default: markers are on screen' ($icons.Count -gt 0) (($icons.Keys | Sort-Object) -join ', ')
+Shot 'P14-icons-01-icons-default'
+Close-Build
 
 Send-Debug 'setting iconlabels on' 2000
-$icons = Tag-Widths
-Check 'icons: the same tags are still there' ((($icons.Keys | Sort-Object) -join ',') -eq (($words.Keys | Sort-Object) -join ','))
-$allSmaller = $true
-foreach ($id in $icons.Keys) { if ($words.ContainsKey($id) -and $icons[$id] -ge 0.7 * $words[$id]) { $allSmaller = $false } }
-Check 'icons: every tag is much narrower without its words' $allSmaller (($icons.Keys | ForEach-Object { "$_ $($words[$_]) -> $($icons[$_])" }) -join '; ')
-Shot 'P14-icons-02-icons'
-
-# A tag is still tappable and still does its job: tapping the first one sends the farmer there.
-$first = ($icons.Keys | Sort-Object | Select-Object -First 1)
-Check 'icons: a tag can still be tapped' (Tap-Id $first 1500)
+Open-Build
+$words = Marker-Widths
+Check 'words: the same markers are still there' ((($icons.Keys | Sort-Object) -join ',') -eq (($words.Keys | Sort-Object) -join ','))
+$allBigger = $true
+foreach ($id in $words.Keys) { if ($icons.ContainsKey($id) -and $words[$id] -lt 1.4 * $icons[$id]) { $allBigger = $false } }
+Check 'words: every marker is wider with its words' $allBigger (($words.Keys | ForEach-Object { "$_ $($icons[$_]) -> $($words[$_])" }) -join '; ')
+Shot 'P14-icons-02-words'
+Close-Build
 
 Send-Debug 'screen settings:display' 1500
 Check 'settings: the switch is there and says On' ((Label-Of 'settings.iconlabels') -eq 'On') (Label-Of 'settings.iconlabels')
@@ -41,10 +43,11 @@ Send-Debug 'setting iconlabels off' 1500
 Send-Debug 'screen settings:display' 1500
 Check 'settings: switching it off says Off' ((Label-Of 'settings.iconlabels') -eq 'Off') (Label-Of 'settings.iconlabels')
 Send-Debug 'screen farm' 1500
-$back = Tag-Widths
+Open-Build
+$back = Marker-Widths
 $restored = $true
-foreach ($id in $words.Keys) { if (-not $back.ContainsKey($id) -or [math]::Abs($back[$id] - $words[$id]) -gt 6) { $restored = $false } }
-Check 'words again: the tags are back to their first widths' $restored (($back.Keys | ForEach-Object { "$_ $($back[$_])" }) -join '; ')
-Shot 'P14-icons-04-words-again'
+foreach ($id in $icons.Keys) { if (-not $back.ContainsKey($id) -or [math]::Abs($back[$id] - $icons[$id]) -gt 6) { $restored = $false } }
+Check 'icons again: the markers are back to their first widths' $restored (($back.Keys | ForEach-Object { "$_ $($back[$_])" }) -join '; ')
+Close-Build
 
 Finish-Checks 'P14-icons'

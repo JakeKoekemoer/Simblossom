@@ -86,7 +86,7 @@ Debug build on `emulator-5554` (Pixel 7, API 36), run with `scripts/ui/Invoke-Ui
 | 31 | Farm | Dig up / Clear with the hoe on a crop | pass (covered) | `scripts/ui/checks/P6-shell.ps1` |
 | 32 | Farm | Field signs | pass (covered) | `scripts/ui/checks/P5-farm.ps1` |
 | 33 | Farm | Field upgrades | pass (covered) | `scripts/ui/checks/P8-build.ps1` |
-| 34 | Farm | Build here lots | pass (tapped) | `docs/overnight/screens/sweep-34-farm.tag.lot.road.png` |
+| 34 | Farm | Build here lots | pass (tapped) | `docs/overnight/screens/sweep-34-farm.hud.build.png` |
 | 35 | Farm | Build menu option | pass (covered) | `scripts/ui/checks/P8-build.ps1` |
 | 36 | Farm | Build menu Build for N | pass (covered) | `scripts/ui/checks/P8-build.ps1` |
 | 37 | Farm | Something you built | pass (covered) | `scripts/ui/checks/P8-build.ps1` |

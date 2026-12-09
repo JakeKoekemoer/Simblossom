@@ -56,7 +56,7 @@ Check 'the green button uses the tile under the farmer, not a toast asking to ta
 
 # 4. Walk off the field: nothing under the farmer, nothing selected.
 [void](Tap-Id 'farm.card.close' 600)
-$away = $m.Controls.Values | Where-Object { $_.Id -like 'farm.tag.*' -or $_.Id -like 'farm.world.building:*' } | Select-Object -First 1
+$away = $m.Controls.Values | Where-Object { $_.Id -like 'farm.world.building:*' } | Select-Object -First 1
 if ($away) { [void](Tap-Id $away.Id 300) }
 Start-Sleep -Seconds 6
 Check 'walk off the field to a building: the building opens, not a plot' (-not ((Label-Of 'farm.card.title') -match '^[A-Z][0-9] ')) (Label-Of 'farm.card.title')

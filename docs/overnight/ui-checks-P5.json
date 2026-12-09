@@ -60,7 +60,7 @@
         "detail":  ""
     },
     {
-        "check":  "control farm.tag.sign.field is on screen",
+        "check":  "control farm.hud.build is on screen",
         "status":  "pass",
         "detail":  ""
     },
@@ -102,7 +102,7 @@
     {
         "check":  "dragging moves the view",
         "status":  "pass",
-        "detail":  "plot x 1030 -\u003e 648"
+        "detail":  "plot x 1030 -\u003e 660"
     },
     {
         "check":  "plot card opens after the walk",
@@ -215,9 +215,9 @@
         "detail":  ""
     },
     {
-        "check":  "the field sign opens the upgrades sheet",
+        "check":  "the field marker opens the fence levels",
         "status":  "pass",
-        "detail":  "farm.sheet"
+        "detail":  "buildview"
     },
     {
         "check":  "level 2 offers Upgrade for 240",
@@ -232,7 +232,7 @@
     {
         "check":  "the fence is upgraded and coins go down",
         "status":  "pass",
-        "detail":  "760 / Home field · Lv 2 ↑"
+        "detail":  "760 / Built"
     },
     {
         "check":  "the tool shed card offers Open storage and Upgrades",
@@ -245,7 +245,7 @@
         "detail":  ""
     },
     {
-        "check":  "an empty lot offers Build here",
+        "check":  "an empty lot opens the building view with Build here",
         "status":  "pass",
         "detail":  ""
     },

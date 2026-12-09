@@ -5,24 +5,19 @@
         "detail":  ""
     },
     {
-        "check":  "words: at least one tag is on screen",
+        "check":  "default: markers are on screen",
         "status":  "pass",
-        "detail":  "farm.tag.lot.east, farm.tag.lot.road"
+        "detail":  "buildview.lot.east, buildview.lot.north, buildview.lot.road, buildview.lot.south, buildview.lot.west, buildview.sign.field"
     },
     {
-        "check":  "icons: the same tags are still there",
+        "check":  "words: the same markers are still there",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "icons: every tag is much narrower without its words",
+        "check":  "words: every marker is wider with its words",
         "status":  "pass",
-        "detail":  "farm.tag.lot.east 295 -\u003e 90; farm.tag.lot.road 205 -\u003e 90"
-    },
-    {
-        "check":  "icons: a tag can still be tapped",
-        "status":  "pass",
-        "detail":  ""
+        "detail":  "buildview.lot.west 90 -\u003e 295; buildview.lot.east 91 -\u003e 296; buildview.lot.north 91 -\u003e 206; buildview.sign.field 119 -\u003e 364; buildview.lot.south 90 -\u003e 321; buildview.lot.road 91 -\u003e 206"
     },
     {
         "check":  "settings: the switch is there and says On",
@@ -35,8 +30,8 @@
         "detail":  "Off"
     },
     {
-        "check":  "words again: the tags are back to their first widths",
+        "check":  "icons again: the markers are back to their first widths",
         "status":  "pass",
-        "detail":  "farm.tag.lot.east 295; farm.tag.lot.south 321; farm.tag.sign.field 364; farm.tag.lot.road 205"
+        "detail":  "buildview.lot.west 90; buildview.lot.east 91; buildview.lot.north 91; buildview.sign.field 119; buildview.lot.south 90; buildview.lot.road 91"
     }
 ]

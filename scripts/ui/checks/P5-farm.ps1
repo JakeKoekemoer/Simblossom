@@ -10,7 +10,7 @@ Send-Debug 'look 640 400' 1500
 Shot 'P5-01-farm'
 $map = Get-Map
 Check 'farm screen is showing' ($map.Screen -eq 'farm') "screen=$($map.Screen)"
-foreach ($id in 'farm.hud.date','farm.hud.task','farm.hud.coins','farm.hud.stamina','farm.hud.map','farm.hud.satchel','farm.hud.menu','farm.hud.overview','farm.hud.zoomin','farm.hud.zoomout','farm.moon','farm.tag.sign.field') {
+foreach ($id in 'farm.hud.date','farm.hud.task','farm.hud.coins','farm.hud.stamina','farm.hud.map','farm.hud.satchel','farm.hud.menu','farm.hud.overview','farm.hud.zoomin','farm.hud.zoomout','farm.moon','farm.hud.build') {
     Check "control $id is on screen" ($map.Controls.ContainsKey($id))
 }
 Check 'away from a plot there are no tools and no green button' (-not ($map.Controls.ContainsKey('farm.dock.hoe') -or $map.Controls.ContainsKey('farm.action')))
@@ -120,26 +120,27 @@ Check 'resting refills stamina and the farmer keeps sitting until Get up (SB-25)
 $map = Get-Map
 Check 'Get up stands the farmer up' (-not ($map.Panels -contains 'farm.rest')) ($map.Panels -join ',')
 
-# Field sign: the upgrades sheet; an upgrade builds the next fence.
+# Field sign (P30.15): the building view; an upgrade builds the next fence.
 Send-Debug 'coins 1000' 400
 Send-Debug 'look 640 400' 800
-[void](Tap-Id 'farm.tag.sign.field' 200)
-Start-Sleep -Seconds 8
+[void](Tap-Id 'farm.hud.build' 1800)
+[void](Tap-Id 'buildview.sign.field' 1200)
 $map = Get-Map
-Check 'the field sign opens the upgrades sheet' ($map.Panels -contains 'farm.sheet') ($map.Panels -join ',')
+Check 'the field marker opens the fence levels' ($map.Controls.ContainsKey('buildview.sheet.level2')) ($map.Screen)
 Shot 'P5-11-field-sheet'
-Check 'level 2 offers Upgrade for 240' ($map.Controls['farm.sheet.level2'].Label -eq 'Upgrade for 240') $map.Controls['farm.sheet.level2'].Label
+Check 'level 2 offers Upgrade for 240' ($map.Controls['buildview.sheet.level2'].Label -eq 'Upgrade for 240') $map.Controls['buildview.sheet.level2'].Label
 & $SbAdb logcat -c
-[void](Tap-Id 'farm.sheet.level3' 800)
+[void](Tap-Id 'buildview.sheet.level3' 800)
 Check 'a level out of order says why' (@(Get-Toasts | Where-Object { $_ -like 'Build level 2 first*' }).Count -gt 0)
-[void](Tap-Id 'farm.sheet.level2' 1200)
+[void](Tap-Id 'buildview.sheet.level2' 1200)
 $map = Get-Map
-Check 'the fence is upgraded and coins go down' ($map.Controls['farm.hud.coins'].Label -eq '760' -and $map.Controls['farm.tag.sign.field'].Label -like 'Home field * Lv 2*') "$($map.Controls['farm.hud.coins'].Label) / $($map.Controls['farm.tag.sign.field'].Label)"
-[void](Tap-Id 'farm.sheet.close')
+Check 'the fence is upgraded and coins go down' ($map.Controls['buildview.coins'].Label -eq '760' -and $map.Controls['buildview.sheet.level2'].Label -eq 'Built') "$($map.Controls['buildview.coins'].Label) / $($map.Controls['buildview.sheet.level2'].Label)"
+[void](Tap-Id 'buildview.card.close' 600)
+[void](Tap-Id 'buildview.back' 1500)
 Send-Debug 'look 640 400' 1500
 Shot 'P5-12-rail-fence'
 
-# Buildings, lots and land for sale open their cards.
+# Buildings open their cards on the farm; lots and land for sale open the building view on that place.
 Send-Debug 'walk building:shed' 9000
 $map = Get-Map
 Check 'the tool shed card offers Open storage and Upgrades' ($map.Controls.ContainsKey('farm.card.storage') -and $map.Controls.ContainsKey('farm.card.upgrades')) ($map.Panels -join ',')
@@ -147,11 +148,13 @@ Shot 'P5-13-shed-card'
 Send-Debug 'walk building:cottage' 9000
 Check 'the cottage card offers Go to bed' ((Get-Map).Controls.ContainsKey('farm.card.bed'))
 Send-Debug 'walk lot:road' 9000
-Check 'an empty lot offers Build here' ((Get-Map).Controls.ContainsKey('farm.card.build'))
+Check 'an empty lot opens the building view with Build here' ((Get-Map).Controls.ContainsKey('buildview.card.build'))
 Shot 'P5-14-lot-card'
+[void](Tap-Id 'buildview.card.close' 600)
+[void](Tap-Id 'buildview.back' 1500)
 Send-Debug 'walk lot:east' 9000
 $map = Get-Map
-Check 'land for sale shows its size and price' ($map.Controls['farm.card.detail'].Label -like 'Room for 12 plots * 600 coins') $map.Controls['farm.card.detail'].Label
+Check 'land for sale shows its size and price' ($map.Controls['buildview.card.detail'].Label -like 'Room for 12 plots * 600 coins') $map.Controls['buildview.card.detail'].Label
 Shot 'P5-15-forsale-card'
 
 Finish-Checks 'P5'

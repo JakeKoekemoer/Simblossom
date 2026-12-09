@@ -1,0 +1,52 @@
+[
+    {
+        "check":  "farm: no floating tags any more",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "farm: the Build button is there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "build button: the building view opens",
+        "status":  "pass",
+        "detail":  "buildview"
+    },
+    {
+        "check":  "building view: the home field has a marker",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "building view: land for sale has a marker",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "building view: markers show icons only by default",
+        "status":  "pass",
+        "detail":  "↑"
+    },
+    {
+        "check":  "building view: a lot opens its card",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "building view: land for sale says its price",
+        "status":  "pass",
+        "detail":  "Room for 9 plots · 900 coins"
+    },
+    {
+        "check":  "building view: the field marker opens the fence levels",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "back: returns to the farm",
+        "status":  "pass",
+        "detail":  "farm"
+    }
+]

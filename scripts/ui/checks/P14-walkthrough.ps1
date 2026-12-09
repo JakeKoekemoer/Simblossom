@@ -91,7 +91,7 @@ Check 'begin: it shows the walkthrough even though Tips are off' ((Label-Of 'tut
 Check 'begin: the task chip says this is practice' ((Label-Of 'farm.hud.task') -like 'Practice farm*') (Label-Of 'farm.hud.task')
 Check 'begin: no arrival letter, no story scene' (-not (Panel-Open 'scene'))
 $m = Get-Map
-Check 'begin: no lots for sale and no debris clutter the practice farm' (@($m.Controls.Keys | Where-Object { $_ -like 'farm.tag.lot.*' -or $_ -like 'farm.world.lot:*' -or $_ -like 'farm.world.debris:*' }).Count -eq 0)
+Check 'begin: no lots for sale and no debris clutter the practice farm' (@($m.Controls.Keys | Where-Object { $_ -like 'farm.world.lot:*' -or $_ -like 'farm.world.debris:*' }).Count -eq 0)
 Check 'welcome: it says which step it is' ((Label-Of 'tutorial.step') -eq 'STEP 1 OF 62') (Label-Of 'tutorial.step')
 Check 'welcome: it can be skipped, and has a Next button' ((Has 'tutorial.skip') -and (Has 'tutorial.next'))
 Shot 'P14-01-welcome'
@@ -411,8 +411,10 @@ Read-Scene
 Start-Sleep -Milliseconds 1200
 Check 'real: the real farm has the story task, not the practice one' ((Label-Of 'farm.hud.task') -like '*Open up the cottage*') (Label-Of 'farm.hud.task')
 Check 'real: the walkthrough is over, and does not run again' (-not (Has 'tutorial.card'))
+[void](Tap-Id 'farm.hud.build' 1800)
 $m = Get-Map
-Check 'real: the real farm has its lots for sale back' (@($m.Controls.Keys | Where-Object { $_ -like 'farm.tag.lot.*' }).Count -gt 0)
+Check 'real: the real farm has its lots for sale back (in the building view)' (@($m.Controls.Keys | Where-Object { $_ -like 'buildview.lot.*' }).Count -gt 0)
+[void](Tap-Id 'buildview.back' 1500)
 Shot 'P14-11-real-farm'
 Send-Debug 'setting tips on' 800
 Send-Debug 'screen farm' 1200
