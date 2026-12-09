@@ -43,6 +43,7 @@ public sealed class GameAudio : IDisposable
     private int _speechToken;
     private readonly IAudioSettings _settings;
     private bool _started, _dialogue, _disposed;
+    private bool _idle;     // nothing can be heard: the output is idle and nothing is posted to the engine (P30.9)
     private MusicPlace? _place;
 
     public GameAudio(IAudioOutput output, IAudioSettings settings, AudioEngine? engine = null)
@@ -163,6 +164,7 @@ public sealed class GameAudio : IDisposable
 
     private void Load(MusicPlace place)
     {
+        if (_idle) return;   // woken later with the latest place (ApplySettings)
         try
         {
             var profile = _tuning.Music(place);
@@ -202,7 +204,7 @@ public sealed class GameAudio : IDisposable
     /// <summary>One of the small sounds, in the key of the music that is playing.</summary>
     public void Play(Sound sound)
     {
-        if (_disposed || !_settings.SoundEffects) return;
+        if (_disposed || _idle || !_settings.SoundEffects) return;
         try
         {
             Engine.PlayCue(_tuning.Cue(sound), 1f, Sfx.KeyShift(KeyRoot));
@@ -216,7 +218,7 @@ public sealed class GameAudio : IDisposable
     /// <summary>SB-26: a struck bell-flower or chime tube, in the key of the music playing. Sound effects off: silence.</summary>
     public void PlayChime(int index, float duckGain = 0.5f, float duckSeconds = 1.5f)
     {
-        if (_disposed || !_settings.SoundEffects) return;
+        if (_disposed || _idle || !_settings.SoundEffects) return;
         try
         {
             Engine.PlayCue(ChimeScale.Tap(InKey(), index, duckGain, duckSeconds), 1f, 0f);
@@ -267,7 +269,7 @@ public sealed class GameAudio : IDisposable
 
     public void Speak(VoiceProfile voice, string text, float gain = 1f, bool inBackground = true)
     {
-        if (_disposed || !_settings.Voices || _settings.VoiceVolume <= 0 || string.IsNullOrWhiteSpace(text)) return;
+        if (_disposed || _idle || !_settings.Voices || _settings.VoiceVolume <= 0 || string.IsNullOrWhiteSpace(text)) return;
         int token = Interlocked.Increment(ref _speechToken);
         LinesSpoken++;
         LastVoice = voice.Id;
@@ -321,6 +323,10 @@ public sealed class GameAudio : IDisposable
         }
     }
 
+    /// <summary>True when music, effects and voices are each off or at volume 0, so nothing can be heard whatever the game plays.</summary>
+    public bool AllSilent =>
+        !(_settings.Music && _settings.MusicVolume > 0) && !(_settings.SoundEffects && _settings.SoundVolume > 0) && !(_settings.Voices && _settings.VoiceVolume > 0);
+
     /// <summary>Applies the player's volumes and switches now (Settings changed).</summary>
     public void ApplySettings()
     {
@@ -335,6 +341,13 @@ public sealed class GameAudio : IDisposable
             if (!_settings.Voices) StopSpeaking();
             // Holding the phone's audio focus pauses other apps' music, so it is only held while the game's music can be heard.
             Output.SetFocusWanted(_settings.Music && _settings.MusicVolume > 0);
+
+            // P30.9: with nothing audible the output is idle. Waking it loads the latest place again, because loads were skipped meanwhile.
+            bool idleNow = AllSilent;
+            bool woke = _idle && !idleNow;
+            _idle = idleNow;
+            Output.SetIdle(idleNow);
+            if (woke && _place is { } place) Load(place);
         }
         catch
         {

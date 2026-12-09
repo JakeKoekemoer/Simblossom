@@ -41,6 +41,12 @@ public interface IAudioOutput : IDisposable
     /// </summary>
     void SetFocusWanted(bool wanted);
 
+    /// <summary>
+    /// Nothing can be heard (music, effects and voices are all off or at 0), so there is nothing to carry to the speaker: the output stops
+    /// pulling blocks and, on Android, pauses the track. The engine stops rendering with it. Any time a sound is switched on again it is called with false.
+    /// </summary>
+    void SetIdle(bool idle);
+
     event Action<AudioInterruption>? Interruption;
 }
 
@@ -65,6 +71,10 @@ public sealed class NullAudioOutput : IAudioOutput
     public void Resume() => IsRunning = CanStart;
     public void Dispose() => IsRunning = false;
     public void SetFocusWanted(bool wanted) => FocusWanted = wanted;
+
+    /// <summary>For tests: what the game last asked for through <see cref="SetIdle"/>.</summary>
+    public bool Idle { get; private set; }
+    public void SetIdle(bool idle) => Idle = idle;
 
     /// <summary>For tests: act as if the phone interrupted us.</summary>
     public void Raise(AudioInterruption what) => Interruption?.Invoke(what);

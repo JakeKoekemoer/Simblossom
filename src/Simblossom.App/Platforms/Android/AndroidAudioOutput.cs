@@ -35,11 +35,12 @@ public sealed class AndroidAudioOutput : IAudioOutput
     private NoisyReceiver? _noisy;
     private volatile bool _running;     // the output thread should keep going
     private volatile bool _paused;      // ...but is waiting (app in the background)
+    private volatile bool _idle;        // ...or nothing can be heard (every sound off), so the track is paused too (P30.9)
     private bool _wantFocus;            // the game's music can be heard, so take the audio from other apps (see SetFocusWanted)
     private bool _hasFocus;             // a focus request is outstanding and must be abandoned
     private bool _disposed;
 
-    public bool IsRunning => _running && !_paused && _track is not null;
+    public bool IsRunning => _running && !_paused && !_idle && _track is not null;
 
     public event Action<AudioInterruption>? Interruption;
 
@@ -106,14 +107,43 @@ public sealed class AndroidAudioOutput : IAudioOutput
             {
                 if (_track is null || _disposed || !_paused) return;
                 RequestFocus();
-                _track.Play();
                 _paused = false;
+                if (_idle) return;   // still nothing to hear: SetIdle(false) starts the track
+                _track.Play();
                 _go.Set();
             }
         }
         catch (Exception ex)
         {
             Diagnostics.Error("Audio output resume", ex);
+        }
+    }
+
+    public void SetIdle(bool idle)
+    {
+        try
+        {
+            lock (_gate)
+            {
+                if (_idle == idle) return;
+                _idle = idle;
+                if (_track is null || _disposed || _paused) return;   // Resume acts on it
+                if (idle)
+                {
+                    _go.Reset();
+                    _track.Pause();
+                    _track.Flush();
+                }
+                else
+                {
+                    _track.Play();
+                    _go.Set();
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Diagnostics.Error("Audio output idle", ex);
         }
     }
 
@@ -198,7 +228,7 @@ public sealed class AndroidAudioOutput : IAudioOutput
         {
             try
             {
-                if (_paused) { _go.Wait(100); continue; }
+                if (_paused || _idle) { _go.Wait(100); continue; }
 
                 var engine = _engine;
                 var track = _track;
