@@ -94,25 +94,25 @@ public class LotTests
     }
 
     [Fact]
-    public void AStorageShed_AddsSixtySpaces_UntilCleared()
+    public void AStorageShed_AddsTwentyFourSpaces_UntilCleared()
     {
         var w = Rich();
-        w.Farm.State.Inventory.Storage.Capacity = 60;
+        w.Farm.State.Inventory.Storage.Capacity = 24;
 
         w.Farm.Do(new BuildOnLot("north", "shed"));
-        Assert.Equal(120, w.Farm.State.Inventory.Storage.Capacity);
+        Assert.Equal(48, w.Farm.State.Inventory.Storage.Capacity);
 
         w.Farm.Do(new ClearLot("north"));
-        Assert.Equal(60, w.Farm.State.Inventory.Storage.Capacity);
+        Assert.Equal(24, w.Farm.State.Inventory.Storage.Capacity);
     }
 
     [Fact]
     public void ClearingAShed_IsRefused_WhileTheExtraRoomIsInUse()
     {
         var w = Rich();
-        w.Farm.State.Inventory.Storage.Capacity = 60;
+        w.Farm.State.Inventory.Storage.Capacity = 24;
         w.Farm.Do(new BuildOnLot("north", "shed"));
-        InventoryService.AddToStorageFirst(w.Farm.State.Inventory, "lettuce", Quality.Standard, 100);
+        InventoryService.AddToStorageFirst(w.Farm.State.Inventory, "lettuce", Quality.Standard, 1300);
 
         var result = w.Farm.Do(new ClearLot("north"));
 

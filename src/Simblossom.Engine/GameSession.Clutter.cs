@@ -26,7 +26,7 @@ public sealed partial class GameSession
         if (!tired.Ok) return From(tired);
 
         var gain = ClutterService.Clear(kind, State.Rng.Get(RngStreams.Events));
-        int room = State.Inventory.Satchel.Free + State.Inventory.Storage.Free;
+        int room = InventoryService.AnyRoom(State.Inventory);
         if (room < gain.Items.Sum(g => g.Quantity)) return CommandResult.Refused(InventoryService.BothFull);
 
         foreach (var (item, quantity) in gain.Items)

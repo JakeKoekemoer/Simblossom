@@ -1,10 +1,14 @@
 {
   "_comment": "Appendix B9, B11, B13, B15, B16. Produce items come from crops.json and are not repeated here. wholesale 0 = the store does not buy it. buyPrice 0 = the store does not sell it.",
   "inventory": {
-    "satchelSpaces": [40, 60, 80],
-    "storageSpaces": [60, 120, 200, 320, 500],
-    "storageShedBonus": 60,
-    "harvestCratesBonus": 20
+    "satchelSpaces": [20, 28, 36],
+    "storageSpaces": [24, 40, 64, 96, 150],
+    "storageShedBonus": 24,
+    "harvestCratesBonus": 6,
+    "satchelStack": 20,
+    "storageStack": 50,
+    "cropSpaces": [16, 24, 36, 52, 80],
+    "cropStack": 50
   },
   "items": [
     { "id": "egg",            "name": "Egg",             "kind": "Gathered", "wholesale": 9,   "market": 10,  "category": "Vegetables" },

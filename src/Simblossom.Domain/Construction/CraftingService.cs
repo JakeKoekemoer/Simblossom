@@ -107,7 +107,7 @@ public static class CraftingService
             return ConstructionService.MissingWords(missing, content) + (inTheShed ? " The hearth cooks from your satchel only." : "");
         }
 
-        if (recipe.Item is not null && nights == 0 && state.Inventory.Satchel.Free + state.Inventory.Storage.Free < recipe.Quantity)
+        if (recipe.Item is not null && nights == 0 && InventoryService.AnyRoom(state.Inventory) < recipe.Quantity)
             return InventoryService.BothFull;
         return null;
     }

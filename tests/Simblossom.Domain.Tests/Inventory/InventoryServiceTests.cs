@@ -12,23 +12,23 @@ public class InventoryServiceTests
     private static PlayerInventory New(int satchel = 40, int storage = 60) => new(satchel, storage);
 
     [Theory]
-    [InlineData(1, 40)]
-    [InlineData(2, 60)]
-    [InlineData(3, 80)]
+    [InlineData(1, 20)]
+    [InlineData(2, 28)]
+    [InlineData(3, 36)]
     public void SatchelSizes(int level, int expected)
     {
         Assert.Equal(expected, InventoryService.SatchelCapacity(level, Content));
     }
 
     [Theory]
-    [InlineData(1, 0, 0, 60)]
-    [InlineData(2, 0, 0, 120)]
-    [InlineData(3, 0, 0, 200)]
-    [InlineData(4, 0, 0, 320)]
-    [InlineData(5, 0, 0, 500)]
-    [InlineData(1, 1, 0, 120)]  // +60 per storage shed built on a lot
-    [InlineData(1, 0, 2, 100)]  // +20 per harvest crates
-    [InlineData(2, 2, 1, 260)]
+    [InlineData(1, 0, 0, 24)]
+    [InlineData(2, 0, 0, 40)]
+    [InlineData(3, 0, 0, 64)]
+    [InlineData(4, 0, 0, 96)]
+    [InlineData(5, 0, 0, 150)]
+    [InlineData(1, 1, 0, 48)]  // +24 per storage shed built on a lot
+    [InlineData(1, 0, 2, 36)]  // +6 per harvest crates
+    [InlineData(2, 2, 1, 94)]
     public void StorageSizes(int shedLevel, int sheds, int crates, int expected)
     {
         Assert.Equal(expected, InventoryService.StorageCapacity(shedLevel, sheds, crates, Content));

@@ -66,8 +66,8 @@ public class NewGameTests
         Assert.Equal(6, s.Inventory.SeedCount("turnip"));
         Assert.Equal((1, 1, 1), (s.Tools.CanLevel, s.Tools.HoeLevel, s.Tools.BasketLevel));
         Assert.Equal((100, 100), (s.Player.Stamina.Current, s.Player.Stamina.Max));
-        Assert.Equal(40, s.Inventory.Satchel.Capacity);
-        Assert.Equal(60, s.Inventory.Storage.Capacity);
+        Assert.Equal(20, s.Inventory.Satchel.Capacity);
+        Assert.Equal(24, s.Inventory.Storage.Capacity);
         Assert.Equal(Pace.Relaxed, s.Pace);
         // SB-34: the Farm helper sets the bench to its top level; a real new farm starts at 1 (BenchLevelTests).
         Assert.All(Buildings.All.Where(b => b != Buildings.Bench), b => Assert.Equal(1, s.Level(b)));
@@ -475,7 +475,7 @@ public class GameSessionStoreTests
         Assert.True(stored.Ok);
         Assert.Equal("5 stored in the shed", stored.Note);
         Assert.Equal(0, farm.State.Inventory.Satchel.Used);
-        Assert.Equal(9, farm.State.Inventory.Storage.Used);
+        Assert.Equal(3, farm.State.Inventory.Storage.Used);
         Assert.False(farm.Do(new StoreAllProduce()).Ok); // nothing left to store
     }
 
@@ -607,7 +607,7 @@ public class SnapshotTests
 
         var inv = farm.Session.Snapshot.Inventory;
 
-        Assert.Equal((6, 40, 0, 60), (inv.SatchelUsed, inv.SatchelCapacity, inv.StorageUsed, inv.StorageCapacity));
+        Assert.Equal((2, 20, 0, 24), (inv.SatchelUsed, inv.SatchelCapacity, inv.StorageUsed, inv.StorageCapacity));
         // A new farm has 16 overgrown plots: charm -16, so produce sells at 0.968 of its list price (SB-20).
         Assert.Equal(new StackSnapshot("strawberry", "Strawberry", QualityLevel.Fresh, 4, 116, "Produce"), inv.Satchel[0]);
         Assert.Equal(0, inv.Satchel[1].SellValue);

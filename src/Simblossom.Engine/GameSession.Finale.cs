@@ -40,7 +40,7 @@ public sealed partial class GameSession
         var item = Content.Item(itemId);
         int cost = item.Wholesale * quantity;
         if (State.Wallet.Coins < cost) return CommandResult.Refused($"You need {cost - State.Wallet.Coins} more coins.");
-        if (State.Inventory.Satchel.Free + State.Inventory.Storage.Free < quantity) return CommandResult.Refused(InventoryService.BothFull);
+        if (InventoryService.AnyRoom(State.Inventory) < quantity) return CommandResult.Refused(InventoryService.BothFull);
 
         State.Wallet.Coins -= cost;
         var added = InventoryService.Add(State.Inventory, itemId, Quality.Standard, quantity);

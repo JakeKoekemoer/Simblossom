@@ -150,7 +150,7 @@ public static class AnimalService
         return ActionResult.DoneWithNote($"Picked {Words(apples, "apple")}.");
     }
 
-    private static bool Fits(GameState s, int n) => n <= 0 || s.Inventory.Satchel.Free + s.Inventory.Storage.Free >= n;
+    private static bool Fits(GameState s, int n) => n <= 0 || InventoryService.AnyRoom(s.Inventory) >= n;
 
     private static void Give(GameState s, string item, int n)
     {

@@ -58,6 +58,7 @@ public static class NewGame
                 InventoryService.StorageCapacity(1, 0, 0, content)),
             Wallet = new Wallet(content.Rules.NewFarm.Coins),
         };
+        InventoryService.Configure(state.Inventory, content);
 
         // Every building starts at level 1 (shack, leaky shed, polytunnel, hutch, trestle table, struggling store…).
         foreach (string building in Buildings.All) state.BuildingLevels[building] = 1;

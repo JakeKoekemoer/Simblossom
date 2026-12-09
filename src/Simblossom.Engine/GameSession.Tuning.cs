@@ -15,6 +15,7 @@ public sealed partial class GameSession
     public void Retune(GameContent content, FarmLayout? layout = null)
     {
         Content = content;
+        InventoryService.Configure(State.Inventory, content);
         State.Inventory.Satchel.Capacity = InventoryService.SatchelCapacity(State.Tools.SatchelLevel, content);
         State.Inventory.Storage.Capacity = InventoryService.StorageCapacity(State.Level(Buildings.Shed), State.StorageSheds, State.HarvestCrates, content);
         var stamina = State.Player.Stamina;

@@ -41,7 +41,7 @@ public class CraftingServiceTests
     }
 
     [Fact]
-    public void Crates_AreInstant_AndAddTwentyStorage()
+    public void Crates_AreInstant_AndAddSixSpacesOfStorage()
     {
         var s = NewState();
         Give(s, "timber", 8);
@@ -50,7 +50,7 @@ public class CraftingServiceTests
 
         Assert.True(result.Ok);
         Assert.Equal(1, s.HarvestCrates);
-        Assert.Equal(InventoryService.StorageCapacity(1, 0, 0, Content) + 20, s.Inventory.Storage.Capacity);
+        Assert.Equal(InventoryService.StorageCapacity(1, 0, 0, Content) + 6, s.Inventory.Storage.Capacity);
         Assert.Equal(0, s.Inventory.CountEverywhere("timber"));
     }
 
@@ -117,7 +117,7 @@ public class CraftingServiceTests
         CraftingService.Start(s, Content, "satchel2", 1);
         CraftingService.Night(s, Content);
 
-        Assert.Equal(60, s.Inventory.Satchel.Capacity);
+        Assert.Equal(28, s.Inventory.Satchel.Capacity);
     }
 
     [Fact]

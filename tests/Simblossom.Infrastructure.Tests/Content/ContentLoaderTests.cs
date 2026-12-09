@@ -120,9 +120,9 @@ public class ContentLoaderTests
     [Fact]
     public void InventorySizes_AreTheDesigns()
     {
-        Assert.Equal([40, 60, 80], Real.Inventory.SatchelSpaces);
-        Assert.Equal([60, 120, 200, 320, 500], Real.Inventory.StorageSpaces);
-        Assert.Equal((60, 20), (Real.Inventory.StorageShedBonus, Real.Inventory.HarvestCratesBonus));
+        Assert.Equal([20, 28, 36], Real.Inventory.SatchelSpaces);
+        Assert.Equal([24, 40, 64, 96, 150], Real.Inventory.StorageSpaces);
+        Assert.Equal((24, 6), (Real.Inventory.StorageShedBonus, Real.Inventory.HarvestCratesBonus));
     }
 
     [Fact]

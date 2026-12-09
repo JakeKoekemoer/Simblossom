@@ -205,7 +205,7 @@ public static class TransactionService
         }
 
         if (total > wallet.Coins) return ActionResult.Refused($"You need {total - wallet.Coins} more coins.");
-        if (spaces > inventory.Satchel.Free + inventory.Storage.Free) return ActionResult.Refused(InventoryService.BothFull);
+        if (spaces > InventoryService.AnyRoom(inventory)) return ActionResult.Refused(InventoryService.BothFull);
 
         string? note = null;
         foreach (var line in basket)

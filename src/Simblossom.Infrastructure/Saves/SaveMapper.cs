@@ -230,6 +230,7 @@ public static class SaveMapper
             Inventory = new PlayerInventory(inventory.SatchelCapacity, inventory.StorageCapacity),
             Wallet = new Wallet(economy.Coins),
         };
+        InventoryService.Configure(state.Inventory, content);
 
         state.Inventory.Satchel.Restore(inventory.Satchel.Select(s => FromStack(s, content)));
         state.Inventory.Storage.Restore(inventory.Storage.Select(s => FromStack(s, content)));

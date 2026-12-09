@@ -174,7 +174,7 @@ public class ConstructionServiceTests
         ConstructionService.Night(s, Content);
         ConstructionService.Night(s, Content);
 
-        Assert.Equal(120, s.Inventory.Storage.Capacity);
+        Assert.Equal(40, s.Inventory.Storage.Capacity);
     }
 
     [Fact]

@@ -203,7 +203,7 @@ public sealed partial class GameSession
         if (index < 0) return CommandResult.Refused("That isn't on the stall.");
 
         var stack = State.StallStacks[index];
-        if (State.Inventory.Storage.Free + State.Inventory.Satchel.Free < stack.Quantity)
+        if (InventoryService.Room(State.Inventory, stack.ItemId, stack.Quality) < stack.Quantity)
             return CommandResult.Refused("No room in the shed or the satchel for that.");
 
         State.StallStacks.RemoveAt(index);

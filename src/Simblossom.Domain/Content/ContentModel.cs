@@ -304,7 +304,11 @@ public sealed record InventoryRules(
     IReadOnlyList<int> SatchelSpaces,
     IReadOnlyList<int> StorageSpaces,
     int StorageShedBonus,
-    int HarvestCratesBonus);
+    int HarvestCratesBonus,
+    int SatchelStack = 20,
+    int StorageStack = 50,
+    IReadOnlyList<int>? CropSpaces = null,
+    int CropStack = 50);
 
 /// <summary>Everything the rules read. Built once at start by the ContentLoader and never changed.</summary>
 public sealed record GameContent

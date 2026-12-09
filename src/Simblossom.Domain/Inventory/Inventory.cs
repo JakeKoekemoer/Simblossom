@@ -11,14 +11,21 @@ public sealed class Container
 {
     private readonly List<ItemStack> _stacks = [];
 
-    public Container(int capacity) => Capacity = capacity;
+    public Container(int capacity, int stackSize = 1)
+    {
+        Capacity = capacity;
+        StackSize = Math.Max(1, stackSize);
+    }
 
-    /// <summary>Spaces: every single item uses one (Appendix B15).</summary>
+    /// <summary>Spaces (Appendix B15). A space holds one stack of one item and quality, up to <see cref="StackSize"/> of them (P30.29).</summary>
     public int Capacity { get; set; }
+
+    /// <summary>How many of one item and quality share a space. 1 for a plain container.</summary>
+    public int StackSize { get; set; }
 
     public IReadOnlyList<ItemStack> Stacks => _stacks;
 
-    /// <summary>Spaces taken by fish, which are not stacks (SB-11). Kept by FishInventory.</summary>
+    /// <summary>Spaces taken by fish, which never stack (SB-11): one each. Kept by FishInventory.</summary>
     public int Reserved { get; set; }
 
     public int Used
@@ -26,12 +33,24 @@ public sealed class Container
         get
         {
             int used = Reserved;
-            foreach (var s in _stacks) used += s.Quantity;
+            foreach (var s in _stacks) used += SpacesFor(s.Quantity);
             return used;
         }
     }
 
     public int Free => Math.Max(0, Capacity - Used);
+
+    private int SpacesFor(int quantity) => (quantity + StackSize - 1) / StackSize;
+
+    /// <summary>How many more of this item and quality fit: what the partly full stack can still take, plus every free space.</summary>
+    public int Room(string itemId, Quality quality)
+    {
+        int room = Free * StackSize;
+        foreach (var s in _stacks)
+            if (s.ItemId == itemId && s.Quality == quality)
+                room += SpacesFor(s.Quantity) * StackSize - s.Quantity;
+        return room;
+    }
 
     public int Count(string itemId)
     {
@@ -49,7 +68,7 @@ public sealed class Container
     /// <summary>Adds as many as fit and returns how many went in.</summary>
     public int AddUpTo(string itemId, Quality quality, int quantity)
     {
-        int n = Math.Min(quantity, Free);
+        int n = Math.Min(quantity, Room(itemId, quality));
         if (n <= 0) return 0;
         for (int i = 0; i < _stacks.Count; i++)
         {
@@ -124,6 +143,24 @@ public static class InventoryService
     public const string SatchelFull = "Your satchel is full.";
     public const string NoSeeds = "You have none of those seeds.";
 
+    /// <summary>How many more of one item and quality the satchel and the shed can take between them.</summary>
+    public static int Room(PlayerInventory inventory, string itemId, Quality quality) =>
+        inventory.Satchel.Room(itemId, quality) + inventory.Storage.Room(itemId, quality);
+
+    /// <summary>
+    /// A lower bound, in items, of what fits when the item is not known yet: every free space of each container, full stacks only.
+    /// Used by the places that check before they know what they will add.
+    /// </summary>
+    public static int AnyRoom(PlayerInventory inventory) =>
+        inventory.Satchel.Free * inventory.Satchel.StackSize + inventory.Storage.Free * inventory.Storage.StackSize;
+
+    /// <summary>Sets how many items share a space in each container (P30.29). Called when an inventory is made, loaded or re-tuned.</summary>
+    public static void Configure(PlayerInventory inventory, GameContent content)
+    {
+        inventory.Satchel.StackSize = Math.Max(1, content.Inventory.SatchelStack);
+        inventory.Storage.StackSize = Math.Max(1, content.Inventory.StorageStack);
+    }
+
     public static int SatchelCapacity(int satchelLevel, GameContent content)
     {
         var sizes = content.Inventory.SatchelSpaces;
@@ -146,7 +183,7 @@ public static class InventoryService
     public static AddOutcome Add(PlayerInventory inventory, string itemId, Quality quality, int quantity)
     {
         if (quantity <= 0) return new AddOutcome(ActionResult.Done, 0, 0);
-        if (inventory.Satchel.Free + inventory.Storage.Free < quantity) return AddOutcome.Refused(BothFull);
+        if (Room(inventory, itemId, quality) < quantity) return AddOutcome.Refused(BothFull);
 
         int toSatchel = inventory.Satchel.AddUpTo(itemId, quality, quantity);
         int toStorage = inventory.Storage.AddUpTo(itemId, quality, quantity - toSatchel);
@@ -160,7 +197,7 @@ public static class InventoryService
     public static AddOutcome AddToStorageFirst(PlayerInventory inventory, string itemId, Quality quality, int quantity)
     {
         if (quantity <= 0) return new AddOutcome(ActionResult.Done, 0, 0);
-        if (inventory.Satchel.Free + inventory.Storage.Free < quantity) return AddOutcome.Refused(BothFull);
+        if (Room(inventory, itemId, quality) < quantity) return AddOutcome.Refused(BothFull);
 
         int toStorage = inventory.Storage.AddUpTo(itemId, quality, quantity);
         int toSatchel = inventory.Satchel.AddUpTo(itemId, quality, quantity - toStorage);

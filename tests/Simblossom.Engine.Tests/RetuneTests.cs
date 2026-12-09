@@ -33,12 +33,12 @@ public class RetuneTests
     public void LoweringASize_NeverThrowsAnythingAway()
     {
         var farm = new Farm();
-        farm.State.Inventory.Storage.AddUpTo("timber", Quality.Standard, 50);
+        farm.State.Inventory.Storage.AddUpTo("timber", Quality.Standard, 120);
 
-        farm.Session.Retune(With(storage: 10, stamina: 40));
+        farm.Session.Retune(With(storage: 1, stamina: 40));
 
-        Assert.Equal(50, farm.State.Inventory.Storage.Used);
-        Assert.Equal(10, farm.State.Inventory.Storage.Capacity);
+        Assert.Equal(120, farm.State.Inventory.Storage.Count("timber"));
+        Assert.Equal(1, farm.State.Inventory.Storage.Capacity);
         Assert.Equal(40, farm.State.Player.Stamina.Current);
     }
 
