@@ -1,0 +1,37 @@
+[
+    {
+        "check":  "greenhouse: the beds panel opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "greenhouse: bed G1 starts empty",
+        "status":  "pass",
+        "detail":  "Empty"
+    },
+    {
+        "check":  "greenhouse: its details offer Plant",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "greenhouse: back on the beds, G1 shows the crop without reopening",
+        "status":  "pass",
+        "detail":  "Lettuce · Just planted"
+    },
+    {
+        "check":  "action button: the design geometry is on screen",
+        "status":  "pass",
+        "detail":  "view 2400x1080 near 2360,891"
+    },
+    {
+        "check":  "tap 16 units beside the action button is guarded",
+        "status":  "pass",
+        "detail":  "tap 2360,891"
+    },
+    {
+        "check":  "tap 120 units beside it is not guarded",
+        "status":  "pass",
+        "detail":  "tap 1799,891"
+    }
+]

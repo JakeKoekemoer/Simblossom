@@ -234,6 +234,7 @@ public sealed class GreenhousePanel : GameScreen
             var label = Ui.Text(bed.Id, 12, Fonts.NunitoExtraBold);
             var words = Ui.Text(status, 10.5, Fonts.NunitoSemiBold, Palette.MutedText);
             words.LineBreakMode = LineBreakMode.TailTruncation;
+            words.AutomationId = $"greenhouse.bed.{bed.Id}.status"; // so the UI checks can read what each bed says
             words.MaxLines = 2;
             var art = new AssetIcon(bed.CropId is null ? "tiles/tilled_soil" : "produce/" + bed.CropId, 40) { HorizontalOptions = LayoutOptions.Center };
             var tile = new Border

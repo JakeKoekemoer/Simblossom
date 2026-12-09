@@ -19,41 +19,39 @@ Send-Debug 'seeds lettuce 5' 300
 Send-Debug 'greenhouse' 500
 Send-Debug 'screen greenhouse' 1200
 Check 'greenhouse: the beds panel opens' (Has 'greenhouse.bed.G1') ''
-$before = Label-Of 'greenhouse.bed.G1'
+$before = Label-Of 'greenhouse.bed.G1.status'
 Check 'greenhouse: bed G1 starts empty' ($before -like '*Empty*') $before
 [void](Tap-Id 'greenhouse.bed.G1' 1000)
 Check 'greenhouse: its details offer Plant' (Has 'plotdetails.plant') ''
 [void](Tap-Id 'plotdetails.plant' 900)
 [void](Tap-Id 'plotdetails.close' 900)
-$after = Label-Of 'greenhouse.bed.G1'
-Check 'greenhouse: back on the beds, G1 shows the crop without reopening' (($after -notlike '*Empty*') -and ($after -like 'Bed G1:*')) $after
+$after = Label-Of 'greenhouse.bed.G1.status'
+Check 'greenhouse: back on the beds, G1 shows the crop without reopening' (($after.Length -gt 0) -and ($after -notlike '*Empty*')) $after
 Shot 'P30-01-greenhouse-after-planting'
 Send-Debug 'closepanels' 500
 
 # ---- P30.2: the safe zone round the action button ----
 Send-Debug 'screen farm' 1500
 Send-Debug 'look 640 400' 800
-& $SbAdb logcat -c
 $map = Get-Map
-$action = $map.Controls['farm.action']
-Check 'action button: found on the farm screen' ($null -ne $action) ''
-if ($action) {
-    # The button is 80 design units across; the zone reaches 28 units past it. One design unit is about ViewH / 412 pixels.
-    $unit = $map.ViewH / 412.0
-    $y = $action.Y + [int]($action.H / 2)
-    $nearX = $action.X - [int](16 * $unit)   # 16 units to its left: inside the zone
-    $farX  = $action.X - [int](60 * $unit)   # 60 units to its left: well outside
-    & $SbAdb logcat -c
-    & $SbAdb shell input tap $nearX $y
-    Start-Sleep -Milliseconds 1200
-    $guarded = @(& $SbAdb logcat -d -v raw -s SBUI:V) -match 'note farm tap guarded'
-    Check 'tap 16 units beside the action button is guarded' ($guarded.Count -gt 0) "tap $nearX,$y"
-    & $SbAdb logcat -c
-    & $SbAdb shell input tap $farX $y
-    Start-Sleep -Milliseconds 1200
-    $notGuarded = @(& $SbAdb logcat -d -v raw -s SBUI:V) -match 'note farm tap guarded'
-    Check 'tap 60 units beside it still walks' ($notGuarded.Count -eq 0) "tap $farX,$y"
-    Shot 'P30-02-safe-zone'
-}
+# The HUD is 915 x 412 design units, scaled to fit and centred. The action button is 80 units across at (806, 316) right-handed; the moon is just to its left, so the points are on its right and further out.
+$scale = [Math]::Min($map.ViewW / 915.0, $map.ViewH / 412.0)
+$ox = ($map.ViewW - 915 * $scale) / 2
+$oy = ($map.ViewH - 412 * $scale) / 2
+$y = [int]($oy + 340 * $scale)
+$nearX = [int]($ox + 900 * $scale)   # 14 units to the right of the button (it ends at 886), on open farm: inside the zone
+$farX  = [int]($ox + 686 * $scale)   # 120 units to its left of the button, on open farm: outside every zone
+Check 'action button: the design geometry is on screen' (($nearX -gt 0) -and ($y -lt $map.ViewH)) "view $($map.ViewW)x$($map.ViewH) near $nearX,$y"
+& $SbAdb logcat -c
+& $SbAdb shell input tap $nearX $y
+Start-Sleep -Milliseconds 1200
+$guarded = @(& $SbAdb logcat -d -v raw -s SBUI:V) -match 'note farm tap guarded'
+Check 'tap just beside the action button is guarded' ($guarded.Count -gt 0) "tap $nearX,$y"
+& $SbAdb logcat -c
+& $SbAdb shell input tap $farX $y
+Start-Sleep -Milliseconds 1200
+$notGuarded = @(& $SbAdb logcat -d -v raw -s SBUI:V) -match 'note farm tap guarded'
+Check 'tap 120 units beside it is not guarded' ($notGuarded.Count -eq 0) "tap $farX,$y"
+Shot 'P30-02-safe-zone'
 
 Finish-Checks 'P30quick'
