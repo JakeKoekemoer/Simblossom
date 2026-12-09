@@ -55,3 +55,18 @@ public sealed partial class GameSession
     private static List<ReportLine> Lines(IReadOnlyDictionary<CoinFlow, int> flows) =>
         flows.Where(p => p.Value > 0).OrderByDescending(p => p.Value).ThenBy(p => p.Key).Select(p => new ReportLine(p.Key.ToString(), p.Value)).ToList();
 }
+
+public sealed partial class GameSession
+{
+    /// <summary>P30.28: the journal of finished days as chart points, oldest first.</summary>
+    public IReadOnlyList<DayPoint> BuildRecordPoints()
+    {
+        var points = new List<DayPoint>(State.Records.Days.Count);
+        foreach (var d in State.Records.Days.OrderBy(d => d.DayIndex))
+        {
+            var date = Domain.Calendar.GameDate.FromDayIndex(d.DayIndex);
+            points.Add(new DayPoint(d.DayIndex, date.Season.ToString(), date.Day, d.CoinsAtEnd, d.Earned, d.Spent, d.Harvested.Values.Sum(), d.Sold.Values.Sum()));
+        }
+        return points;
+    }
+}

@@ -22,6 +22,12 @@ public sealed class JournalScreen : GameScreen
     private readonly Grid _book = new() { ColumnSpacing = 4, RowSpacing = 4 };
     private readonly Label _bookCount;
     private readonly View _leftView, _pageView, _bookView;
+    private readonly View _recordsView;
+    private readonly RecordsChart _coinsChart = new() { AutomationId = "journal.records.coins", HeightRequest = 190 };
+    private readonly RecordsChart _harvestChart = new() { AutomationId = "journal.records.harvest", HeightRequest = 190 };
+    private readonly Label _recordsEmpty, _coinsWords, _harvestWords;
+    private RecordsWindow _window = RecordsWindow.Last14;
+    private readonly Dictionary<RecordsWindow, UiButton> _windowButtons = [];
 
     public JournalScreen(ScreenHost host) : base("journal", host, isPanel: false)
     {
@@ -29,15 +35,16 @@ public sealed class JournalScreen : GameScreen
         Place(Ui.RoundButton("journal.close", null, () => Host.ShowFarm(), size: 44, glyph: "×"), 851, 12);
 
         var tabs = new HorizontalStackLayout { Spacing = 6 };
-        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Requests", "Cookbook", "Pond", "Visitors" })
+        foreach (string tab in new[] { "Story", "Order slips", "Neighbours", "Requests", "Cookbook", "Pond", "Visitors", "Records" })
         {
             string captured = tab;
-            var button = Ui.Button(tab == "Pond" ? "journal.pond.tab" : tab == "Visitors" ? "journal.visitors.tab" : $"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 13);
+            var button = Ui.Button(tab == "Pond" ? "journal.pond.tab" : tab == "Visitors" ? "journal.visitors.tab" : $"journal.tab.{tab.ToLowerInvariant().Replace(' ', '_')}", tab, () => SetTab(captured), fontSize: 12.5);
             button.MinimumHeightRequest = 38;
+            button.Padding = new Thickness(11, 2);
             _tabs[tab] = button;
             tabs.Children.Add(button);
         }
-        Place(tabs, 190, 14);
+        Place(new ScrollView { Orientation = ScrollOrientation.Horizontal, HorizontalScrollBarVisibility = ScrollBarVisibility.Never, Content = tabs }, 138, 14, 706, 46);
 
         _leftView = new ScrollView { Content = _left, VerticalScrollBarVisibility = ScrollBarVisibility.Never };
         _pageView = Ui.Panel("journal.page", new ScrollView { Content = _page, VerticalScrollBarVisibility = ScrollBarVisibility.Never }, padding: new Thickness(20, 14));
@@ -56,6 +63,30 @@ public sealed class JournalScreen : GameScreen
         inside.Add(_book, 0, 1);
         _bookView = Ui.Panel("journal.cookbook", inside, padding: new Thickness(10, 8));
         Place(_bookView, 20, 62, 876, 342);
+
+        // P30.28: Records, two charts side by side and a choice of how far back to look.
+        var windows = new HorizontalStackLayout { Spacing = 6 };
+        foreach (var (w, label, id) in new[] { (RecordsWindow.Last14, "Last 14 days", "last14"), (RecordsWindow.Season, "This season", "season"), (RecordsWindow.All, "All days", "all") })
+        {
+            var captured = w;
+            var button = Ui.Button($"journal.records.{id}", label, () => { _window = captured; Refresh(); }, fontSize: 12);
+            button.MinimumHeightRequest = 34;
+            _windowButtons[w] = button;
+            windows.Children.Add(button);
+        }
+        _coinsWords = Ui.Text("", 11, Fonts.NunitoSemiBold, Palette.MutedText);
+        _coinsWords.AutomationId = "journal.records.coins.words";
+        _harvestWords = Ui.Text("", 11, Fonts.NunitoSemiBold, Palette.MutedText);
+        _harvestWords.AutomationId = "journal.records.harvest.words";
+        _recordsEmpty = Ui.Text("", 12, Fonts.NunitoSemiBold, Palette.MutedText);
+        _recordsEmpty.AutomationId = "journal.records.empty";
+        var charts = new Grid { ColumnSpacing = 14 };
+        charts.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        charts.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        charts.Add(new VerticalStackLayout { Spacing = 2, Children = { Ui.Text("COINS AT THE END OF EACH DAY", 11, Fonts.NunitoExtraBold, Palette.MutedText), _coinsChart, _coinsWords } }, 0);
+        charts.Add(new VerticalStackLayout { Spacing = 2, Children = { Ui.Text("CROPS PICKED EACH DAY", 11, Fonts.NunitoExtraBold, Palette.MutedText), _harvestChart, _harvestWords } }, 1);
+        _recordsView = Ui.Panel("journal.records", new VerticalStackLayout { Spacing = 8, Children = { windows, _recordsEmpty, charts } }, padding: new Thickness(14, 10));
+        Place(_recordsView, 20, 62, 876, 342);
     }
 
     public override void OnShown(string? argument)
@@ -67,6 +98,7 @@ public sealed class JournalScreen : GameScreen
         else if (argument == "visitors") _tab = "Visitors";
         else if (argument == "requests") _tab = "Requests";
         else if (argument == "cookbook") _tab = "Cookbook";
+        else if (argument == "records") _tab = "Records";
         var session = Game.Session;
         if (session is not null)
         {
@@ -91,7 +123,8 @@ public sealed class JournalScreen : GameScreen
 
         _left.Children.Clear();
         _page.Children.Clear();
-        _leftView.IsVisible = _pageView.IsVisible = _tab != "Cookbook";
+        _leftView.IsVisible = _pageView.IsVisible = _tab is not ("Cookbook" or "Records");
+        _recordsView.IsVisible = _tab == "Records";
         _bookView.IsVisible = _tab == "Cookbook";
         switch (_tab)
         {
@@ -101,9 +134,22 @@ public sealed class JournalScreen : GameScreen
             case "Cookbook": CookbookTab(session); break;
             case "Pond": PondTab(session); break;
             case "Visitors": VisitorsTab(session); break;
+            case "Records": RecordsTab(session); break;
             default: NeighboursTab(session); break;
         }
         Host.Report();
+    }
+
+    private void RecordsTab(GameSession session)
+    {
+        foreach (var (w, button) in _windowButtons) button.Kind = w == _window ? ButtonKind.Suggested : ButtonKind.Option;
+        var view = RecordsPresenter.Build(session.BuildRecordPoints(), _window);
+        _recordsEmpty.IsVisible = view.IsEmpty;
+        _recordsEmpty.Text = view.EmptyMessage;
+        _coinsChart.Show(view.Coins, view.SeasonMarks, view.IsEmpty, "", view.StartLabel, view.EndLabel);
+        _harvestChart.Show(view.Harvest, view.SeasonMarks, view.IsEmpty, "", view.StartLabel, view.EndLabel);
+        _coinsWords.Text = view.IsEmpty ? "" : view.Coins.Description;
+        _harvestWords.Text = view.IsEmpty ? "" : view.Harvest.Description;
     }
 
     private IEnumerable<KeyValuePair<string, UiButton>> _tabButtons() => _tabs;

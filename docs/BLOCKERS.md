@@ -28,3 +28,5 @@ Format: what · why · fallback · how to fix.
 - **P29:** with the border baked into the ground, the timed play session peaks at 504 MB instead of 530 MB.
 - **P29.6:** the Release build measures 291 MB on the farm and 421 MB after a full session. Pictures (143 MB) now weigh more than the instruments (33 MB kept); see `docs/performance/FINDINGS.md`.
 - **How to fix:** measure a Release build on a real phone first. If it matters, cut the SoundFont down to the instruments the game uses (a few MB), or lower the bitmap cache.
+
+- (P30, emulator) The test emulator's data partition is 90% full (6 GB, other apps and system data), so installs failed with INSUFFICIENT_STORAGE once the game was not already installed. Worked round by lowering the emulator's own low-storage threshold: `adb shell settings put global sys_storage_threshold_max_bytes 52428800` and `sys_storage_threshold_percentage 1` (both were unset; `settings delete global <name>` puts them back). Nothing was uninstalled or wiped.

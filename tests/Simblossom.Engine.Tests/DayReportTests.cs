@@ -75,3 +75,20 @@ public class DayReportTests
         Assert.Empty(farm.Session.BuildDayReport(DayReportKind.Today).EarnedBy);
     }
 }
+
+public class RecordPointsTests
+{
+    [Fact]
+    public void ThePointsFollowTheJournal_OldestFirst_WithSeasonAndTotals()
+    {
+        var farm = new Farm();
+        farm.Do(new Sleep());
+        farm.Do(new Sleep());
+        var points = farm.Session.BuildRecordPoints();
+        Assert.Equal(2, points.Count);
+        Assert.True(points[0].DayIndex < points[1].DayIndex);
+        Assert.Equal("Spring", points[0].Season);
+        Assert.Equal(1, points[0].DayOfSeason);
+        Assert.Equal(farm.State.Wallet.Coins, points[1].Coins);
+    }
+}

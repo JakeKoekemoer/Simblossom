@@ -1,0 +1,32 @@
+[
+    {
+        "check":  "records: the tab opens",
+        "status":  "pass",
+        "detail":  "journal"
+    },
+    {
+        "check":  "records: with no days it says so",
+        "status":  "pass",
+        "detail":  "Nothing recorded yet. Each night you sleep adds a day here."
+    },
+    {
+        "check":  "records: the coins chart describes itself in words",
+        "status":  "pass",
+        "detail":  "Coins at the end of each day, 6 days: from 150 to 150, highest 150."
+    },
+    {
+        "check":  "records: the harvest chart describes itself in words",
+        "status":  "pass",
+        "detail":  "Crops picked each day, 6 days: 0 in all, most in a day 0."
+    },
+    {
+        "check":  "records: All days still draws",
+        "status":  "pass",
+        "detail":  "Coins at the end of each day, 6 days: from 150 to 150, highest 150."
+    },
+    {
+        "check":  "records: the other tabs still open",
+        "status":  "pass",
+        "detail":  ""
+    }
+]
