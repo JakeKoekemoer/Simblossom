@@ -28,6 +28,7 @@ public class CollectAdviceTests
     {
         public IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight) => new Picture();
         public IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight) => new Picture();
+        public IImage Decode(Stream stream, int maxWidth, int maxHeight) => new Picture();
     }
 
     private static readonly DrawList List = DrawListCompiler.Compile(

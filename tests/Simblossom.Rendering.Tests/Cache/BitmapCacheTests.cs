@@ -27,6 +27,7 @@ public class BitmapCacheTests
         public List<FakeImage> Images { get; } = [];
 
         public IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight) => Render((DrawList)null!, source, pixelWidth, pixelHeight);
+        public IImage Decode(Stream stream, int maxWidth, int maxHeight) => Render((DrawList)null!, default, maxWidth, maxHeight);
 
         public IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight)
         {
@@ -254,6 +255,7 @@ public class BitmapCacheTrimTests
     private sealed class Factory : IBitmapFactory
     {
         public IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight) => new Image(pixelWidth, pixelHeight);
+        public IImage Decode(Stream stream, int maxWidth, int maxHeight) => new Image(maxWidth, maxHeight);
         public IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight) => new Image(pixelWidth, pixelHeight);
     }
 

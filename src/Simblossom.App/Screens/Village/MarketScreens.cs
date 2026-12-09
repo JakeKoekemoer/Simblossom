@@ -275,12 +275,7 @@ public sealed class MarketSceneScreen : GameScreen
 
     public MarketSceneScreen(ScreenHost host) : base("marketscene", host, isPanel: false)
     {
-        var backdrop = new Image
-        {
-            Source = ImageSource.FromStream(() => Ui.Catalog?.OpenRaster("scenes/market_square") ?? Stream.Null),
-            Aspect = Aspect.AspectFill,
-            InputTransparent = true,
-        };
+        var backdrop = new PaintingView("scenes/market_square");
         Children.Insert(1, backdrop);
 
         Place(_stage, 0, 0, DesignWidth, DesignHeight);
@@ -411,13 +406,7 @@ public sealed class MarketResultsScreen : GameScreen
 
     public MarketResultsScreen(ScreenHost host) : base("marketresults", host, isPanel: false)
     {
-        var backdrop = new Image
-        {
-            Source = ImageSource.FromStream(() => Ui.Catalog?.OpenRaster("scenes/market_square") ?? Stream.Null),
-            Aspect = Aspect.AspectFill,
-            Opacity = 0.55,
-            InputTransparent = true,
-        };
+        var backdrop = new PaintingView("scenes/market_square") { Opacity = 0.55 };
         Children.Insert(1, backdrop);
 
         _title = Ui.Heading("Market closed", 24);

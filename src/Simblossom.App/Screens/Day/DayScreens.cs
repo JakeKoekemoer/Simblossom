@@ -63,12 +63,7 @@ public sealed class MorningSummaryScreen : GameScreen
 
     public MorningSummaryScreen(ScreenHost host) : base("morning", host, isPanel: false)
     {
-        var backdrop = new Image
-        {
-            Source = ImageSource.FromStream(() => Ui.Catalog?.OpenRaster("scenes/golden_hour") ?? Stream.Null),
-            Aspect = Aspect.AspectFill,
-            InputTransparent = true,
-        };
+        var backdrop = new PaintingView("scenes/golden_hour");
         Children.Insert(1, backdrop);
 
         _date = Ui.Text("", 13, Fonts.NunitoBold, Palette.MutedText);

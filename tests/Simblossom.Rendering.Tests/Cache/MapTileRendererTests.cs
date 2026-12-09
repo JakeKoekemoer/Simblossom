@@ -32,6 +32,7 @@ public class MapTileRendererTests
         public IImage Render(DrawList list, RectF source, int pixelWidth, int pixelHeight) => Make(pixelWidth, pixelHeight);
 
         public IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight) => Make(pixelWidth, pixelHeight);
+        public IImage Decode(Stream stream, int maxWidth, int maxHeight) => Make(maxWidth, maxHeight);
 
         private Picture Make(int w, int h)
         {

@@ -67,13 +67,7 @@ public sealed class FinaleScreen : GameScreen
 {
     public FinaleScreen(ScreenHost host) : base("finale", host, isPanel: false)
     {
-        Children.Insert(1, new Image
-        {
-            Source = ImageSource.FromStream(() => Ui.Catalog?.OpenRaster("scenes/golden_hour") ?? Stream.Null),
-            Aspect = Aspect.AspectFill,
-            Opacity = 0.9,
-            InputTransparent = true,
-        });
+        Children.Insert(1, new PaintingView("scenes/golden_hour") { Opacity = 0.9 });
 
         Place(Ui.Pill("finale.heading", Ui.Heading("A different kind of success", 20), height: 46), 232, 16);
         Place(Card("finale.commercial", "Accept the exclusive contract", "Focus on one large commercial farm. Steady guaranteed income every week.", "Choose the contract", "commercial", ButtonKind.Option), 40, 82, 400, 230);
@@ -115,12 +109,7 @@ public sealed class EndingScreen : GameScreen
 
     public EndingScreen(ScreenHost host) : base("ending", host, isPanel: false)
     {
-        Children.Insert(1, new Image
-        {
-            Source = ImageSource.FromStream(() => Ui.Catalog?.OpenRaster("scenes/golden_hour") ?? Stream.Null),
-            Aspect = Aspect.AspectFill,
-            InputTransparent = true,
-        });
+        Children.Insert(1, new PaintingView("scenes/golden_hour"));
         _text.AutomationId = "ending.text";
 
         var content = new VerticalStackLayout

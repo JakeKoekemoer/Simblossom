@@ -27,6 +27,7 @@ public class TileWorkerTests
         public List<Picture> Made { get; } = [];
         public IImage Render(DrawList list, RectF source, int w, int h) => Make(w, h);
         public IImage Render(GroundScene scene, RectF source, int w, int h) => Make(w, h);
+        public IImage Decode(Stream stream, int maxWidth, int maxHeight) => Make(maxWidth, maxHeight);
         private Picture Make(int w, int h) { var p = new Picture(w, h); Made.Add(p); return p; }
     }
 

@@ -286,3 +286,34 @@ public static class Ui
         return grid;
     }
 }
+
+/// <summary>
+/// P30.24: a full-screen painting (the WebP scenes). Decoded once at no more than 1.5 screens of pixels, drawn to fill (cropping the overflow,
+/// like <c>Aspect.AspectFill</c>), and shared through the bitmap cache by every screen that shows it, so a painting used on three screens is
+/// one bitmap, and it is the first thing Android's trim callbacks can give back.
+/// </summary>
+public sealed class PaintingView : GraphicsView, IDrawable
+{
+    private readonly string _key;
+
+    public PaintingView(string key)
+    {
+        _key = key;
+        InputTransparent = true;
+        Drawable = this;
+    }
+
+    public void Draw(ICanvas canvas, RectF dirtyRect)
+    {
+        if (Ui.Catalog is not { } catalog || Ui.Cache is not { } cache || dirtyRect.Width <= 0 || dirtyRect.Height <= 0) return;
+        int maxW = (int)MathF.Ceiling(dirtyRect.Width * Ui.Density), maxH = (int)MathF.Ceiling(dirtyRect.Height * Ui.Density);
+        // Screens of the same size share one entry: round up to 64 px so a nudge in layout does not decode again.
+        maxW = (maxW + 63) / 64 * 64;
+        maxH = (maxH + 63) / 64 * 64;
+        var image = cache.GetDecoded(_key, () => catalog.OpenRaster(_key), maxW, maxH);
+        if (image is null) return;
+        float fill = Math.Max(dirtyRect.Width / image.Width, dirtyRect.Height / image.Height);
+        float w = image.Width * fill, h = image.Height * fill;
+        canvas.DrawImage(image, (dirtyRect.Width - w) / 2, (dirtyRect.Height - h) / 2, w, h);
+    }
+}

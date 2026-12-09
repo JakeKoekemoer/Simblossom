@@ -11,6 +11,9 @@ public interface IBitmapFactory
 
     /// <summary>The same for a scene: the <paramref name="source"/> region of the world, with every layer that reaches into it.</summary>
     IImage Render(GroundScene scene, RectF source, int pixelWidth, int pixelHeight);
+
+    /// <summary>Decodes a picture file (the WebP paintings), no larger than the given size, keeping its proportions.</summary>
+    IImage Decode(Stream stream, int maxWidth, int maxHeight);
 }
 
 /// <summary>Cache key: the asset, the scale bucket (pixel scale in thousandths) and, for map tiles, the tile index.</summary>
@@ -104,6 +107,20 @@ public sealed class BitmapCache(IBitmapFactory factory, long budgetBytes = Bitma
         Touch(node);
         Hits++;
         return node.Value.Image;
+    }
+
+    /// <summary>
+    /// A picture file decoded once at no more than the given size and kept in the cache under <paramref name="assetKey"/>, so every screen that shows
+    /// it shares one copy (P30.24). Null when <paramref name="open"/> has no stream.
+    /// </summary>
+    public IImage? GetDecoded(string assetKey, Func<Stream?> open, int maxWidth, int maxHeight)
+    {
+        var key = new BitmapKey("raster:" + assetKey, maxWidth, maxHeight);
+        if (TryGet(key) is { } cached) return cached;
+        using var stream = open();
+        if (stream is null) return null;
+        var image = factory.Decode(stream, maxWidth, maxHeight);
+        return Add(key, image, (int)image.Width, (int)image.Height);
     }
 
     /// <summary>Paints a tile without touching the cache, so it can run on a worker thread. Add it with <see cref="Put"/> on the UI thread.</summary>

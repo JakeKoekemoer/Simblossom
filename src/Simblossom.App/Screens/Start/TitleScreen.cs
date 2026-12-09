@@ -15,12 +15,7 @@ public sealed class TitleScreen : GameScreen
     public TitleScreen(ScreenHost host) : base("title", host, isPanel: false)
     {
         // The farm scene fills the screen behind everything.
-        var backdrop = new Image
-        {
-            Source = ImageSource.FromStream(() => Ui.Catalog?.OpenRaster("scenes/farm_scene") ?? Stream.Null),
-            Aspect = Aspect.AspectFill,
-            InputTransparent = true,
-        };
+        var backdrop = new PaintingView("scenes/farm_scene");
         Children.Insert(1, backdrop);
 
         _logo = Place(new Image { Source = "brand_logo.png", Aspect = Aspect.AspectFit, InputTransparent = true }, 30, 18, 304, 72);
