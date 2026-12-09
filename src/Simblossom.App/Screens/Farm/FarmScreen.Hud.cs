@@ -15,8 +15,6 @@ public sealed partial class FarmScreen
 
     private readonly FarmEffects _effects = new();
     private AbsoluteLayout _hud = null!;
-    private AbsoluteLayout _tags = null!;
-    private readonly Dictionary<string, Border> _tagViews = new(StringComparer.Ordinal);
 
     private Label _dateLabel = null!, _weatherLabel = null!, _taskLabel = null!, _coinsLabel = null!, _staminaLabel = null!, _actionLabel = null!, _seedLabel = null!;
     private AssetIcon _weatherIcon = null!, _tomorrowIcon = null!, _actionIcon = null!, _seedIcon = null!;
@@ -29,31 +27,20 @@ public sealed partial class FarmScreen
     private string? _cardKind;
     private bool _digUpArmed;
 
-    private bool _hudBuiltOnce, _leftHanded, _iconLabels;
+    private bool _hudBuiltOnce, _leftHanded;
     private GraphicsView? _overviewMap;
 
     /// <summary>Settings changed: effects, outlines and the handed layout apply at once; text size rebuilds the HUD.</summary>
-    public void ApplySettings(bool reducedEffects, bool strongOutlines, bool leftHanded, bool rebuild, bool iconLabels = false)
+    public void ApplySettings(bool reducedEffects, bool strongOutlines, bool leftHanded, bool rebuild)
     {
         _effects.Reduced = reducedEffects;
         if (_session is not null) _session.FishingReducedEffects = reducedEffects;
         Canvas.Scene.ReducedEffects = reducedEffects;
         Canvas.Scene.StrongOutlines = strongOutlines;
-        bool iconsChanged = iconLabels != _iconLabels;
-        _iconLabels = iconLabels;
-        if (iconsChanged && !rebuild && leftHanded == _leftHanded)
-        {
-            // SB-6: only the tags change, so they are drawn again and the rest of the HUD stays.
-            foreach (var pill in _tagViews.Values) _tags.Children.Remove(pill);
-            _tagViews.Clear();
-            RefreshHud();
-        }
         if (rebuild || leftHanded != _leftHanded)
         {
             _leftHanded = leftHanded;
             Children.Remove(_hud);
-            Children.Remove(_tags);
-            _tagViews.Clear();
             _toolButtons.Clear();
             _cardKind = null;
             BuildHud();
@@ -82,16 +69,11 @@ public sealed partial class FarmScreen
                 if (VisitorBusy) busy = true;
                 return busy;
             };
-            Canvas.CameraChanged += PositionTags;
             Canvas.CameraChanged += () =>
             {
                 if (_overviewPanel is { IsVisible: true }) _overviewMap?.Invalidate();
             };
         }
-
-        // World tags (field signs, for-sale and build tags) follow the camera; they sit in screen units.
-        _tags = new AbsoluteLayout { InputTransparent = true, CascadeInputTransparent = false, SafeAreaEdges = SafeAreaEdges.None };
-        Children.Add(_tags);
 
         // The HUD is laid out in the design's 915 × 412 units and scaled uniformly to the screen (D1).
         _hud = new AbsoluteLayout
@@ -139,6 +121,8 @@ public sealed partial class FarmScreen
         Place(Ui.RoundButton("farm.hud.menu", null, () => Navigate?.Invoke("menu"), glyph: "≡"), 839, 12);
 
         // Right edge: overview map, zoom in, zoom out.
+        // P30.16: the Build button opens the building view (lots, field upgrades, the footbridge), which replaced the floating tags.
+        Place(Ui.RoundButton("farm.hud.build", "ui/icons/storage", () => { _hint.IsVisible = false; Navigate?.Invoke("buildview"); }, size: 40, fill: Palette.Butter), 841, 58);
         Place(Ui.RoundButton("farm.hud.overview", "ui/icons/map", ToggleOverview, size: 40, fill: Palette.Butter), 841, 104);
         Place(Ui.RoundButton("farm.hud.zoomin", null, () => { Canvas.ZoomIn(); ReportProbeSoon(); }, size: 40, glyph: "+"), 841, 152);
         Place(Ui.RoundButton("farm.hud.zoomout", null, () => { Canvas.ZoomOut(); ReportProbeSoon(); }, size: 40, glyph: "−"), 841, 198);
@@ -293,7 +277,6 @@ public sealed partial class FarmScreen
 
         if (_cardKind == "plot" && Canvas.Scene.SelectedPlotId is { } plotId) ShowPlotCard(plotId, keepArmed: true);
         RefreshDecorHints();
-        RefreshTags(snapshot);
     }
 
     // ---- the moon ----
@@ -477,11 +460,12 @@ public sealed partial class FarmScreen
                 break;
 
             case TargetId.Lot:
-                ShowLotCard(target.Key);
+                if (_session.BuiltOn(target.Key) is { } standing) ShowBuiltLotCard(target.Key, standing);
+                else Navigate?.Invoke("buildview:" + BuildingViewPresenter.Argument(target));
                 break;
 
             case TargetId.Sign:
-                ShowFieldSheet(target.Key);
+                Navigate?.Invoke("buildview:" + BuildingViewPresenter.Argument(target));
                 break;
 
             case TargetId.Bench:
@@ -512,7 +496,7 @@ public sealed partial class FarmScreen
                 break;
 
             case TargetId.Footbridge:
-                ShowFootbridgeCard();
+                Navigate?.Invoke("buildview:" + BuildingViewPresenter.Argument(target));
                 break;
         }
     }
@@ -572,57 +556,13 @@ public sealed partial class FarmScreen
         }
     }
 
-    /// <summary>The broken footbridge: what mending it needs, and the button that books it (B27).</summary>
-    private void ShowFootbridgeCard()
+    /// <summary>Whether a tap on this opens the building view instead of walking there (P30.16).</summary>
+    private bool OpensBuildingView(TargetId id) => id.Kind switch
     {
-        var row = _session!.BuildUpgrades().Rows.First(r => r.Id == TargetId.Footbridge);
-        if (row.NextName is null) return;
-        string needs = string.Join(" · ", row.Materials.Select(m => $"{m.Name} {m.Have}/{m.Need}").Append($"{row.Coins} coins"));
-        string words = row.Status.Length > 0 ? row.Status : row.Locked ?? (row.CanAfford ? "Mend it" : "Not enough yet");
-        ShowCard("footbridge", row.LevelName, needs,
-            ("farm.card.mend", words, row.CanAfford ? ButtonKind.Main : ButtonKind.NotYet, () =>
-            {
-                var result = Do(new UpgradeBuilding(TargetId.Footbridge));
-                if (result.Ok) CloseCards();
-                if ((result.Ok ? result.Note : result.Reason) is { } note) ShowToast(note);
-            }));
-    }
-
-    private void ShowLotCard(string lotKey)
-    {
-        var lot = _game.Layout.Lot(lotKey);
-        if (lot is null) return;
-        int plots = _game.Layout.Fields.TryGetValue(lotKey, out var field) ? field.Plots.Count : 0;
-        bool forSale = lot.IsParcel && _session!.State.Flags.GetValueOrDefault($"lot.owned.{lotKey}") == 0;
-
-        string? built = _session!.BuiltOn(lotKey);
-        if (built is not null)
-        {
-            ShowBuiltLotCard(lotKey, built);
-            return;
-        }
-
-        if (forSale)
-        {
-            int coins = _session!.State.Wallet.Coins;
-            string? blocked = _session.LandBlocker(lotKey);
-            bool open = blocked is null;
-            bool starsShort = !open && lot.Stars > Simblossom.Domain.Village.InnService.Stars(_session.State) && _session.Chapter >= 2;
-            string reason = starsShort ? $"Needs {lot.Stars} ★" : !open ? "Not for sale yet" : coins >= lot.Price ? $"Buy for {lot.Price}" : $"Need {lot.Price - coins} more";
-            string detail = starsShort ? blocked! : $"Room for {plots} plots · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)} coins";
-            ShowCard("lot", lot.Name, detail,
-                ("farm.card.buy", reason, open && coins >= lot.Price ? ButtonKind.Main : ButtonKind.NotYet, () =>
-                {
-                    var result = Do(new BuyLand(lotKey));
-                    if (result.Ok) CloseCards();
-                }));
-        }
-        else
-        {
-            ShowCard("lot", lot.Name, $"An empty lot with room for {plots} plots or one building.",
-                ("farm.card.build", "Build here ›", ButtonKind.Main, () => Go($"build:{lotKey}")));
-        }
-    }
+        TargetId.Sign or TargetId.Footbridge => true,
+        TargetId.Lot => _session is { } s && !s.State.Fields.ContainsKey(id.Key) && s.BuiltOn(id.Key) is null,
+        _ => false,
+    };
 
     /// <summary>What is standing on a lot: its card says what it does and offers its job and "Clear lot".</summary>
     private void ShowBuiltLotCard(string lotKey, string built)
@@ -656,66 +596,6 @@ public sealed partial class FarmScreen
                 ShowCard("lot", name, item?.Effect ?? "", clear);
                 break;
         }
-    }
-
-    /// <summary>Field upgrades: the five fence levels, each with its bonus and price (Appendix B6).</summary>
-    private void ShowFieldSheet(string fieldId)
-    {
-        var field = _session?.Snapshot.Fields.FirstOrDefault(f => f.Id == fieldId);
-        if (field is null) return;
-        _cardKind = "sheet";
-        _card.IsVisible = false;
-
-        var rows = new VerticalStackLayout { Spacing = 4 };
-        var header = new Grid();
-        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-        header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-        var heading = Ui.Heading($"{field.Name} · fence", 16);
-        heading.AutomationId = "farm.sheet.title";
-        header.Add(heading, 0);
-        var close = Ui.RoundButton("farm.sheet.close", null, CloseCards, size: 32, glyph: "×");
-        close.Shadow = null!;
-        header.Add(close, 1);
-        rows.Children.Add(header);
-        rows.Children.Add(Ui.Text($"{field.PlotCount} plots · price = plots × coins per plot", 11, Fonts.NunitoSemiBold, Palette.MutedText));
-
-        foreach (var level in field.Levels)
-        {
-            var row = new Grid { ColumnSpacing = 8, HeightRequest = 36 };
-            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-            row.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-            var name = Ui.Text($"Lv {level.Level} · {level.Name}", 12.5, Fonts.NunitoExtraBold);
-            var bonus = Ui.Text(level.Bonus, 10.5, Fonts.NunitoSemiBold, Palette.MutedText);
-            bonus.LineBreakMode = LineBreakMode.TailTruncation;
-            row.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { name, bonus } }, 0);
-
-            UiButton button;
-            if (level.Built)
-                button = Ui.Button($"farm.sheet.level{level.Level}", "Built", () => ShowToast($"{level.Name} is already built."), ButtonKind.NotYet, fontSize: 11.5);
-            else if (level.IsNext)
-                button = Ui.Button($"farm.sheet.level{level.Level}", $"Upgrade for {level.Cost}", () =>
-                {
-                    var result = Do(new UpgradeFence(fieldId));
-                    if (result.Ok)
-                    {
-                        var c = _game.Layout.Fields[fieldId].Centre;
-                        _effects.Add(EffectKind.DirtPuff, c.X - 60, c.Y + 20);
-                        _effects.Add(EffectKind.DirtPuff, c.X + 60, c.Y + 20);
-                        ShowFieldSheet(fieldId);
-                    }
-                }, ButtonKind.Main, fontSize: 11.5);
-            else
-                button = Ui.Button($"farm.sheet.level{level.Level}", $"{level.Cost} · needs Lv {level.Level - 1}", () => ShowToast($"Build level {level.Level - 1} first."), ButtonKind.NotYet, fontSize: 11.5);
-            button.MinimumHeightRequest = 30;
-            button.Padding = new Thickness(10, 2);
-            button.VerticalOptions = LayoutOptions.Center;
-            row.Add(button, 1);
-            rows.Children.Add(row);
-        }
-
-        _sheet.Content = rows;
-        _sheet.IsVisible = true;
-        ReportProbeSoon();
     }
 
     // ---- the overview map ----
@@ -805,114 +685,6 @@ public sealed partial class FarmScreen
             canvas.StrokeSize = 1.5f;
             canvas.DrawRectangle(Math.Max(0, view.X * sx), Math.Max(0, view.Y * sy),
                 Math.Min(rect.Width, view.Right * sx) - Math.Max(0, view.X * sx), Math.Min(rect.Height, view.Bottom * sy) - Math.Max(0, view.Y * sy));
-        }
-    }
-
-    // ---- world tags ----
-
-    private void RefreshTags(GameSnapshot snapshot)
-    {
-        var wanted = new Dictionary<string, (WorldTagView Tag, string Icon, Pt At, TargetId Target)>(StringComparer.Ordinal);
-        foreach (var field in snapshot.Fields)
-        {
-            if (_game.Layout.Fields.TryGetValue(field.Id, out var fl))
-                wanted[$"farm.tag.sign.{field.Id}"] = (WorldTagPresenter.Present(field.SignText, _iconLabels, field.CanUpgrade), "ui/icons/hoe", fl.Sign, new TargetId(TargetId.Sign, field.Id));
-        }
-        // The practice farm has no lots for sale.
-        bool bridge = _session?.State.Level(FarmLayout.Footbridge) >= 2;
-        foreach (var lot in _game.Layout.Lots.Where(l => _session?.IsPractice != true && (bridge || !_game.Layout.AcrossRiver(l))))
-        {
-            if (_session!.State.Fields.ContainsKey(lot.Key) || _session.State.Flags.GetValueOrDefault($"lot.built.{lot.Key}") != 0) continue;
-            bool forSale = lot.IsParcel && _session.State.Flags.GetValueOrDefault($"lot.owned.{lot.Key}") == 0;
-            wanted[$"farm.tag.lot.{lot.Key}"] = forSale
-                ? (WorldTagPresenter.Present($"For sale · {lot.Price.ToString("N0", CultureInfo.InvariantCulture)}", _iconLabels), "ui/icons/coins", lot.Sign ?? lot.Centre, new TargetId(TargetId.Lot, lot.Key))
-                : (WorldTagPresenter.Present("+ Build", _iconLabels), "ui/icons/storage", lot.Centre, new TargetId(TargetId.Lot, lot.Key));
-        }
-
-        // From Chapter 2 the broken footbridge says what it is.
-        if (_game.Layout.River is { } river && !bridge && _session is { IsPractice: false, Chapter: >= 2 })
-            wanted["farm.tag.footbridge"] = (WorldTagPresenter.Present("Broken footbridge", _iconLabels), "ui/icons/hoe",
-                new Pt(river.BridgeBox.Centre.X, river.BridgeBox.Y - 6), new TargetId(TargetId.Footbridge));
-
-        foreach (string id in _tagViews.Keys.Where(k => !wanted.ContainsKey(k)).ToList())
-        {
-            _tags.Children.Remove(_tagViews[id]);
-            _tagViews.Remove(id);
-        }
-
-        foreach (var (id, tag) in wanted)
-        {
-            if (_tagViews.TryGetValue(id, out var existing))
-            {
-                var existingLabel = (Label)((HorizontalStackLayout)existing.Content!).Children[1];
-                existingLabel.Text = tag.Tag.Visible;
-                existingLabel.IsVisible = tag.Tag.ShowsText;
-                SemanticProperties.SetDescription(existing, tag.Tag.Words);
-                existing.BindingContext = tag.At;
-                continue;
-            }
-            var target = tag.Target;
-            var label = Ui.Text(tag.Tag.Visible, 11.5, Fonts.NunitoExtraBold);
-            label.IsVisible = tag.Tag.ShowsText;
-            var pill = Ui.Pill(id, Row(5, new AssetIcon(tag.Icon, 15) { VerticalOptions = LayoutOptions.Center }, label), height: TagHeight, onTap: () =>
-            {
-                if (_session is null) return;
-                _hint.IsVisible = false;
-                _session.Execute(new WalkTo(target));
-                Canvas.Wake();
-            });
-            pill.Padding = new Thickness(8, 0);
-            SemanticProperties.SetDescription(pill, tag.Tag.Words);
-            pill.BindingContext = tag.At;
-            AbsoluteLayout.SetLayoutBounds(pill, new Rect(0, 0, AbsoluteLayout.AutoSize, TagHeight));
-            _tagViews[id] = pill;
-            _tags.Children.Add(pill);
-        }
-        PositionTags();
-    }
-
-    private const double TagHeight = 32;
-
-    /// <summary>The HUD's busy areas in the design's 915 x 412 units (the hand-dependent ones follow the Left-handed setting).</summary>
-    private IEnumerable<Rect> HudObstacles()
-    {
-        yield return new Rect(20, 8, 365, 90);
-        yield return new Rect(410, 8, 480, 90);
-#if DEBUG
-        yield return new Rect(830, 98, 60, 196); // the right column, with the Debug button under zoom out
-#else
-        yield return new Rect(830, 98, 60, 150);
-#endif
-        yield return _leftHanded ? new Rect(655, 292, 240, 108) : new Rect(20, 292, 235, 108);
-        yield return _leftHanded ? new Rect(20, 308, 190, 95) : new Rect(745, 308, 150, 95);
-    }
-
-    private void PositionTags()
-    {
-        var pills = _tagViews.Values.Where(p => p.BindingContext is Pt).ToList();
-        var wanted = new List<TagRect>();
-        foreach (var pill in pills)
-        {
-            var at = (Pt)pill.BindingContext!;
-            var screen = Canvas.Camera.WorldToScreen(new Vector2(at.X, at.Y));
-            double w = pill.Width > 0 ? pill.Width : 90;
-            wanted.Add(new TagRect(screen.X - w / 2, screen.Y - TagHeight / 2, w, TagHeight));
-        }
-
-        double scale = _hud.Scale > 0 ? _hud.Scale : 1;
-        double ox = Width / 2 - DesignWidth * scale / 2, oy = Height / 2 - DesignHeight * scale / 2;
-        var obstacles = HudObstacles().Select(r => new TagRect(ox + r.X * scale, oy + r.Y * scale, r.Width * scale, r.Height * scale)).ToList();
-        var view = new TagRect(0, 0, Math.Max(Width, 1), Math.Max(Height, 1));
-        var placed = TagLayout.Resolve(wanted, obstacles, view);
-
-        for (int i = 0; i < pills.Count; i++)
-        {
-            var at = (Pt)pills[i].BindingContext!;
-            var screen = Canvas.Camera.WorldToScreen(new Vector2(at.X, at.Y));
-            pills[i].TranslationX = placed[i].X;
-            pills[i].TranslationY = placed[i].Y;
-            // Off the screen altogether: hidden (judged by the tag's true place, not its nudged one).
-            pills[i].IsVisible = screen.X > -60 && screen.Y > -30 && screen.X < Width + 60 && screen.Y < Height + 30;
         }
     }
 

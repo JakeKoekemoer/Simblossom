@@ -92,6 +92,13 @@ public sealed partial class FarmScreen : Grid
             UiProbe.Note("farm tap guarded");
             return;
         }
+        // P30.16: land for sale, empty lots, field signs and the footbridge open the building view on that place. Nobody has to walk there to build, buy or upgrade.
+        if (target is { } place && OpensBuildingView(place.Id))
+        {
+            CloseCards();
+            Navigate?.Invoke("buildview:" + BuildingViewPresenter.Argument(place.Id));
+            return;
+        }
         _atHand = null; // setting off: what was in front of the farmer is behind them
         if (target is null)
         {

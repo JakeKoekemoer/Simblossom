@@ -118,6 +118,7 @@ public sealed class MainPage : ContentPage
         _host.Register("workshop", () => new CraftScreen(_host, "workshop"));
         _host.Register("kitchen", () => new KitchenScreen(_host));
         _host.Register("build", () => new BuildPanel(_host));
+        _host.Register("buildview", () => new BuildingScreen(_host));
         _host.Register("stand", () => new StandPanel(_host));
         _host.Register("greenhouse", () => new GreenhousePanel(_host));
         _host.Register("cafe", () => new CafeScreen(_host));
@@ -293,7 +294,7 @@ public sealed class MainPage : ContentPage
             case "lefthanded": _settings.LeftHanded = on; break;
             case "strongoutlines": _settings.StrongOutlines = on; break;
             case "tips": _settings.Tips = on; break;
-            case "iconlabels": _settings.IconLabels = on; break;
+            case "iconlabels": _settings.ShowLabelWords = on; break;
         }
         _host.Report();
     }

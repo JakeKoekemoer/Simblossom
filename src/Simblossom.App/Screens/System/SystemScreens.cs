@@ -246,7 +246,7 @@ public sealed class SettingsScreen : GameScreen
                 "voicevolume" => Volume(row, s.VoiceVolume, v => s.VoiceVolume = v),
                 "largetext" => Switch(row, s.LargeText, v => s.LargeText = v),
                 "reducedeffects" => Switch(row, s.ReducedEffects, v => s.ReducedEffects = v),
-                "iconlabels" => Switch(row, s.IconLabels, v => s.IconLabels = v),
+                "iconlabels" => Switch(row, s.ShowLabelWords, v => s.ShowLabelWords = v),
                 "strongoutlines" => Switch(row, s.StrongOutlines, v => s.StrongOutlines = v),
                 "haptics" => Switch(row, s.Haptics, v => s.Haptics = v),
                 "lefthanded" => Switch(row, s.LeftHanded, v => s.LeftHanded = v),
@@ -438,7 +438,7 @@ public static class SettingsApplier
         bool rebuild = Ui.TextScale != (settings.LargeText ? 1.25 : 1.0) || Ui.StrongOutlines != settings.StrongOutlines;
         Ui.TextScale = settings.LargeText ? 1.25 : 1.0;
         Ui.StrongOutlines = settings.StrongOutlines;
-        host.FarmScreen.ApplySettings(settings.ReducedEffects, settings.StrongOutlines, settings.LeftHanded, rebuild, settings.IconLabels);
+        host.FarmScreen.ApplySettings(settings.ReducedEffects, settings.StrongOutlines, settings.LeftHanded, rebuild);
         if (rebuild) host.RebuildScreens();
     }
 }

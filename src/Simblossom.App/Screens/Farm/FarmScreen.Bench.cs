@@ -245,7 +245,6 @@ public sealed partial class FarmScreen
                 var captured = view;
                 captured.Animate("benchfade", d => captured.Opacity = d, 1, 0, 16, ms, Easing.Linear, (_, _) => { if (_benchHudOn) captured.IsVisible = false; });
             }
-            _tags.IsVisible = false;
         }
         else
         {
@@ -259,7 +258,6 @@ public sealed partial class FarmScreen
                 captured.Animate("benchfade", d => captured.Opacity = d, 0, 1, 16, ms, Easing.Linear);
             }
             _benchHidden.Clear();
-            _tags.IsVisible = true;
         }
     }
 }

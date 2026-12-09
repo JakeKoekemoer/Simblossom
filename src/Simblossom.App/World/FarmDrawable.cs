@@ -635,7 +635,7 @@ public sealed class FarmDrawable : IDrawable
 
     private void DrawLotOutline(ICanvas canvas, LotLayout lot, bool forSale)
     {
-        if (forSale) return; // land for sale shows its overlay tag instead; the meadow itself is the base map
+
         var path = new PathF();
         for (int i = 0; i < lot.Polygon.Count; i++)
         {

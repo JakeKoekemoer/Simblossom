@@ -59,7 +59,7 @@ public static class SettingsPresenter
         [
             new("largetext", "Large text", "Bigger dialogue and labels", SettingsRowKind.Switch),
             new("reducedeffects", "Reduced effects", "Less motion and sparkle", SettingsRowKind.Switch),
-            new("iconlabels", "Icons instead of words", "Farm tags show only icons", SettingsRowKind.Switch),
+            new("iconlabels", "Show words on labels", "Building view labels say what they mean, not only show an icon", SettingsRowKind.Switch),
             new("strongoutlines", "Strong outlines", "Easier to spot tappable things", SettingsRowKind.Switch),
         ],
         ControlsTab =>

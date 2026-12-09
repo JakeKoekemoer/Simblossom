@@ -84,6 +84,14 @@ public class TapGuardTests
     }
 
     [Fact]
+    public void TheBuildButton_IsGuarded()
+    {
+        Assert.Contains(TapGuard.Zones(false), z => z.Name == "build");
+        // 915 x 412 design units shown 1:1: just left of the button at (841, 58) is inside its margin.
+        Assert.True(TapGuard.IsGuarded(836, 78, 915, 412, false));
+    }
+
+    [Fact]
     public void Zones_NameTheActionButtonFirst_WithTheBiggestMargin()
     {
         var zones = TapGuard.Zones(false);

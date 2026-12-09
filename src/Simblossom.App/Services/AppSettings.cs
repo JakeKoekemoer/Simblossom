@@ -39,7 +39,8 @@ public sealed class AppSettings : Simblossom.Audio.IAudioSettings
     public bool ReducedEffects { get => Get(nameof(ReducedEffects), false); set => Set(nameof(ReducedEffects), value); }
 
     /// <summary>SB-6: the tags on the farm (field signs, lots for sale, build spots) show only their icon, without words.</summary>
-    public bool IconLabels { get => Get(nameof(IconLabels), false); set => Set(nameof(IconLabels), value); }
+    /// <summary>Building-view labels also say what they mean (off: icons only, the default). Was "icons instead of words" with the opposite default.</summary>
+    public bool ShowLabelWords { get => Get(nameof(ShowLabelWords), false); set => Set(nameof(ShowLabelWords), value); }
 
     /// <summary>Vibration: a short buzz when the farm looks better. Off stops it completely (the Settings switch).</summary>
     public bool Haptics { get => Get(nameof(Haptics), true); set => Set(nameof(Haptics), value); }
