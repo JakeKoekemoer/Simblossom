@@ -110,6 +110,8 @@ public sealed partial class FarmScreen : Grid
 
     private void OnGameEvent(IGameEvent e)
     {
+        // P30.10: a footstep changes nothing the HUD shows. It used to rebuild the whole HUD, 4 to 8 times a second while walking.
+        if (e is Footstep) { Canvas.Wake(); return; }
         OnBenchEvent(e);
         OnFishingEvent(e);
         switch (e)

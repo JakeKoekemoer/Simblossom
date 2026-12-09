@@ -224,8 +224,7 @@ public sealed partial class FarmScreen
         _benchGetUp.IsVisible = sitting;
         if (!sitting) return;
         _restLabel.Text = BenchPresenter.RestWords(full);
-        _restBarHost.Children.Clear();
-        _restBarHost.Children.Add(Ui.Bar(stamina / (double)staminaMax, Palette.Sage, 70, 8));
+        Ui.UpdateBar(_restBarHost, staminaMax == 0 ? 0 : stamina / (double)staminaMax, Palette.Sage, 70, 8);
     }
 
     private void ApplyBenchFade(bool sitting)

@@ -268,8 +268,7 @@ public sealed partial class FarmScreen
         _coinsLabel.Text = hud.Coins.ToString("N0", CultureInfo.InvariantCulture);
         _staminaLabel.Text = StaminaPresenter.Words(hud.Stamina, hud.StaminaMax, hud.RestedCharges);
         _charmLabel.Text = CharmPresenter.PillText(hud.Charm);
-        _staminaBarHost.Children.Clear();
-        _staminaBarHost.Children.Add(Ui.Bar(hud.StaminaMax == 0 ? 0 : hud.Stamina / (double)hud.StaminaMax, Palette.Sage, 36, 7));
+        Ui.UpdateBar(_staminaBarHost, hud.StaminaMax == 0 ? 0 : hud.Stamina / (double)hud.StaminaMax, Palette.Sage, 36, 7);
 
         foreach (var (tool, button) in _toolButtons)
         {
@@ -289,7 +288,7 @@ public sealed partial class FarmScreen
             _seedLabel.Text = "No seeds";
         }
 
-        UpdateBenchHud(_session.Farmer.Sitting, _session.Bench?.Full ?? false, hud.Stamina, hud.StaminaMax);
+        UpdateBenchHud(_session.Farmer.Sitting, _session.Farmer.Sitting && (_session.Bench?.Full ?? false), hud.Stamina, hud.StaminaMax);
         UpdateActionHud();
 
         if (_cardKind == "plot" && Canvas.Scene.SelectedPlotId is { } plotId) ShowPlotCard(plotId, keepArmed: true);

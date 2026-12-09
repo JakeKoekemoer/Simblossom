@@ -258,6 +258,19 @@ public static class Ui
 
     public static Shadow SoftShadow() => new() { Brush = new SolidColorBrush(Palette.DarkInk), Opacity = 0.18f, Radius = 10, Offset = new Point(0, 3) };
 
+    /// <summary>Puts a bar in <paramref name="host"/> the first time and afterwards only moves its fill (P30.10: no new views on every change).</summary>
+    public static void UpdateBar(Grid host, double fraction, Color fill, double width = 80, double height = 8)
+    {
+        if (host.Children.Count == 1 && host.Children[0] is Grid existing && existing.Children.Count == 2 && existing.Children[1] is BoxView fillView)
+        {
+            double w = Math.Max(0, Math.Min(1, fraction)) * width;
+            if (fillView.WidthRequest != w) fillView.WidthRequest = w;
+            return;
+        }
+        host.Children.Clear();
+        host.Children.Add(Bar(fraction, fill, width, height));
+    }
+
     /// <summary>A horizontal bar that fills from the left, with its value always given in words beside it.</summary>
     public static Grid Bar(double fraction, Color fill, double width = 80, double height = 8)
     {
