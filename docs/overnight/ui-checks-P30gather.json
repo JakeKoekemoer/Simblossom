@@ -1,0 +1,47 @@
+[
+    {
+        "check":  "gather: the map shows the three places",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "gather: the forest panel opens",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "gather: it says what is left in words",
+        "status":  "pass",
+        "detail":  "12 of 12 left today"
+    },
+    {
+        "check":  "gather: it says what a gather costs",
+        "status":  "pass",
+        "detail":  "Costs 3 stamina"
+    },
+    {
+        "check":  "gather: one gather uses one of the day",
+        "status":  "pass",
+        "detail":  "11 of 12 left today"
+    },
+    {
+        "check":  "gather: x closes it",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "gather: the quarry says when it opens",
+        "status":  "pass",
+        "detail":  "Opens in chapter 2."
+    },
+    {
+        "check":  "gather: the iron mine opens in chapter 3",
+        "status":  "pass",
+        "detail":  "3 of 3 left today"
+    },
+    {
+        "check":  "gather: when it is empty it says so",
+        "status":  "pass",
+        "detail":  "Nothing left today. It fills up again by morning."
+    }
+]

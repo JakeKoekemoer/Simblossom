@@ -35,6 +35,15 @@ public sealed class VillageMapScreen : GameScreen
     private readonly Border _card;
     private readonly VerticalStackLayout _cardBody = new() { Spacing = 6 };
     private readonly Dictionary<string, Border> _tags = [];
+    private readonly Dictionary<string, (Border Tag, string Name)> _gatherTags = [];
+
+    /// <summary>Id, name and centre of each gathering place on the map, in map units.</summary>
+    private static readonly (string Id, string Name, double X, double Y)[] GatherSpots =
+    [
+        ("forest", "The forest", 575, 42),
+        ("quarry", "Old quarry", 655, 372),
+        ("iron_mine", "Iron mine", 850, 262),
+    ];
     private string _here = "farm";
     private bool _walking;
     private int _walkToken;
@@ -63,6 +72,16 @@ public sealed class VillageMapScreen : GameScreen
                 area.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(() => Visit(info)) });
                 Place(area, box[0], box[1], box[2], box[3]);
             }
+        }
+
+        // P30.33: three places to gather, in the empty parts of the map.
+        foreach (var (id, name, x, y) in GatherSpots)
+        {
+            string gatherId = id;
+            var tag = Ui.Pill($"map.gather.{id}", Row(6, new AssetIcon(Screens.Village.GatherPanel.ArtFor(id), 22), Ui.Text(name, 12, Fonts.NunitoExtraBold)), onTap: () => Host.Go($"gather:{gatherId}"), height: 30);
+            SemanticProperties.SetDescription(tag, $"{name}. Gather materials.");
+            _gatherTags[id] = (tag, name);
+            Place(tag, x - 50, y - 15);
         }
 
         foreach (var place in Places)
@@ -258,6 +277,8 @@ public sealed class VillageMapScreen : GameScreen
         if (session is null) return;
         var date = session.State.Date;
         _title.Text = $"Village · {date.Weekday.ToString()[..3]}, Day {date.Day}";
+        foreach (var row in session.GatherPlaces())
+            if (_gatherTags.TryGetValue(row.Id, out var gatherTag)) SemanticProperties.SetDescription(gatherTag.Tag, GatherPresenter.TagDescription(row));
         _card.IsVisible = false;
         // P20: a token walk that was still going when the map was closed must not finish later and move the token (or open a card) on this visit.
         _walkToken++;
