@@ -1,0 +1,47 @@
+[
+    {
+        "check":  "end of day: it offers the report",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "today: the report opens",
+        "status":  "pass",
+        "detail":  "dayreport"
+    },
+    {
+        "check":  "today: titled for today",
+        "status":  "pass",
+        "detail":  "Today so far"
+    },
+    {
+        "check":  "today: it says what was spent and earned in words",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "today: the growing crop is listed with its words",
+        "status":  "pass",
+        "detail":  "Just planted · needs water"
+    },
+    {
+        "check":  "today: back returns to the farm",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "morning: a row offers View report",
+        "status":  "pass",
+        "detail":  "morning.row0.go"
+    },
+    {
+        "check":  "morning: the report opens",
+        "status":  "pass",
+        "detail":  "dayreport"
+    },
+    {
+        "check":  "morning: titled Yesterday",
+        "status":  "pass",
+        "detail":  "Yesterday"
+    }
+]

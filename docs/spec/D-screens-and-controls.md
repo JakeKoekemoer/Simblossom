@@ -444,3 +444,7 @@ Land for sale also shows the dashed outline on the farm itself.
 ## Crop overview (`crops`, P30.20, DES)
 
 Opened by the round seed-packet button on the farm (`farm.hud.crops`, left of Build). Back: `cropoverview.back`. Summary line `cropoverview.summary` ("3 crops · 1 ready · 2 need water"). Groups per field and the greenhouse (`cropoverview.group`), each crop a row `cropoverview.row.PLOT` with its words (`.words`), a growth bar, a water bar (each with an icon) and a ★ Ready marker; tap opens the plot details. With nothing planted: `cropoverview.none`. The same bars show over crops on the farm while the farmer is in or near the field; Settings, Display, "Show crop bars" (`settings.cropbars`) turns them off.
+
+## Day report (`dayreport`, P30.27, DES)
+
+Opened from "See today's report" on the End of day panel (`endofday.report`, argument `today`) and from the "View report" button on the Morning summary's farm rows (argument `morning`, which shows the day that just ended). Back: `dayreport.back`; title `dayreport.title`, date `dayreport.subtitle`. Left, **Money**: Earned and Spent (`dayreport.earned`, `dayreport.spent`) each followed by its sources (`dayreport.in.Store`, `dayreport.out.Seeds`, …), then **Crops picked and sold** (`dayreport.crop.ID`, "picked 4 · sold 3"). Right, **Growing now**: every crop with the Crop overview's row (`dayreport.row.PLOT`, growth bar, water bar, words, tap opens the plot). A morning with no record (the very first day) says so (`dayreport.norecord`).

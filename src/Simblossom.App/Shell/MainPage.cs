@@ -120,6 +120,7 @@ public sealed class MainPage : ContentPage
         _host.Register("build", () => new BuildPanel(_host));
         _host.Register("buildview", () => new BuildingScreen(_host));
         _host.Register("crops", () => new CropOverviewScreen(_host));
+        _host.Register("dayreport", () => new DayReportScreen(_host));
         _host.Register("stand", () => new StandPanel(_host));
         _host.Register("greenhouse", () => new GreenhousePanel(_host));
         _host.Register("cafe", () => new CafeScreen(_host));

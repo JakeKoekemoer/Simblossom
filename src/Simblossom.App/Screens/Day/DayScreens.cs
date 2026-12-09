@@ -27,11 +27,12 @@ public sealed class EndOfDayPanel : GameScreen
                 Ui.Heading("Call it a day?", 22),
                 Ui.Text("Your farm saves when you sleep. Crops grow overnight and nothing is lost while you rest.", 13, Fonts.NunitoSemiBold, Palette.MutedText),
                 Row(8, Ui.Pill("endofday.weather", Row(6, _weatherIcon, _weather), height: 30), Ui.Pill("endofday.earned", Row(6, new AssetIcon("ui/icons/coins", 18), _earned), height: 30)),
+                Ui.Button("endofday.report", "See today's report", () => Host.Go("dayreport:today"), ButtonKind.Option),
                 _sleep,
                 Ui.Button("endofday.keepworking", "Keep working", () => Host.ClosePanel()),
             },
         };
-        Place(Ui.Panel("endofday.panel", content, padding: new Thickness(22, 16)), 248, 78, 420, 256);
+        Place(Ui.Panel("endofday.panel", content, padding: new Thickness(22, 16)), 248, 56, 420, 300);
     }
 
     public override void OnShown(string? argument)
@@ -111,7 +112,7 @@ public sealed class MorningSummaryScreen : GameScreen
 
             (string? label, string? target) = row.Shortcut switch
             {
-                "farm" => ("View the farm", "farm"),
+                "farm" => ("View report", "dayreport:morning"),
                 "field" => ("Field upgrades", "farm"),
                 "calendar" => ("Calendar", "calendar"),
                 "market" => ("Go to market", "marketstall"),
