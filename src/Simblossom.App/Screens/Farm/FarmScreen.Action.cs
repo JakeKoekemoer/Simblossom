@@ -12,6 +12,8 @@ public sealed partial class FarmScreen
     private Border _dock = null!;
     private TargetId? _atHand;
     private float _atHandX, _atHandY;
+    /// <summary>How far the farmer may shuffle before what was reached is no longer at hand (31.5: was 2; the walk now ends further out and a tiny drift must not drop the button).</summary>
+    private const float AtHandDrift = 6f;
 
     /// <summary>The farmer reached a rock, a bit of rubbish or the pond: the green button is now for that.</summary>
     private void ReachFor(TargetId target)
@@ -27,7 +29,7 @@ public sealed partial class FarmScreen
     {
         var session = _session!;
         // Whatever was reached stays at hand until the farmer moves or it is gone.
-        if (_atHand is not null && (Math.Abs(session.Farmer.X - _atHandX) > 2 || Math.Abs(session.Farmer.Y - _atHandY) > 2)) _atHand = null;
+        if (_atHand is not null && (Math.Abs(session.Farmer.X - _atHandX) > AtHandDrift || Math.Abs(session.Farmer.Y - _atHandY) > AtHandDrift)) _atHand = null;
 
         if (Canvas.Scene.SelectedPlotId is { } chosen) return (AtHandKind.Plot, chosen, null);
         string key = _atHand?.Key ?? "";

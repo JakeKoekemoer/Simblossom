@@ -21,6 +21,11 @@ public sealed class FarmWorld
     public const int GateCells = 3;
     /// <summary>The farmer counts as "next to" a target within this distance of its approach point.</summary>
     public const float ArriveDistance = 6f;
+    /// <summary>
+    /// 31.5: clutter and debris are used from within this distance of the thing itself, not only from its doorstep, so a big finger and a short
+    /// walk are enough (play-test feedback). About a farmer-and-a-half of room round it.
+    /// </summary>
+    public const float ClutterReach = 28f;
 
     private readonly List<PlacedBlocker> _placed = [];
 
@@ -229,6 +234,26 @@ public sealed class FarmWorld
                 return Layout.River is { } river ? new Vector2(river.BridgeFrom.X - 6, river.BridgeFrom.Y + 4) : null;
             case TargetId.Pond:
                 return Layout.Pond is { } pond ? new Vector2(pond.FishingSpot.X, pond.FishingSpot.Y) : null;
+            default:
+                return null;
+        }
+    }
+
+    /// <summary>The middle of a clutter or debris spot, or null for anything else (those are used from within <see cref="ClutterReach"/> of it).</summary>
+    public Vector2? ReachCentre(TargetId target, GameState state)
+    {
+        switch (target.Kind)
+        {
+            case TargetId.Clutter:
+            {
+                var spot = Layout.ClutterSpots.FirstOrDefault(c => c.Id == target.Key);
+                return spot is null || !ClutterField.IsPresent(spot, state) ? null : new Vector2(spot.X, spot.Y);
+            }
+            case TargetId.Debris:
+            {
+                var spot = Layout.Debris.FirstOrDefault(d => d.Id == target.Key);
+                return spot is null || state.ClearedDebris.Contains(spot.Id) ? null : new Vector2(spot.X, spot.Y);
+            }
             default:
                 return null;
         }

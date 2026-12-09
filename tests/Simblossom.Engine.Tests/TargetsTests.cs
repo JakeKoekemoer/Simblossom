@@ -155,7 +155,7 @@ public class TargetBuilderTests
     {
         var w = new WalkingFarm();
 
-        Assert.Null(w.Session.TargetAt(1300, 200));
+        Assert.Null(w.Session.TargetAt(1300, 260));   // 31.5: moved off the rock beside it, whose tap target is bigger now
     }
 
     [Fact]

@@ -384,6 +384,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 31.2 | Shop button in the shopkeeper chat; the dialogue stays as it was after the shop closes. | done | (see git log) | 2913/2914 | UI check in 31.E |
 | 31.3 | Sell works like buying: a list, a basket, a total, Sell for N; shed stock greyed out. | done | (see git log) | 2940/2941 | UI check in 31.E |
 | 31.4 | Crop bars: vertical, in world space beside each plant, only while the farmer is inside the field. | done | (see git log) | 2947/2948 | Look checked in 31.E |
+| 31.5 | Clutter and debris: used from 28 units away, bigger tap targets, walk stops on reaching. | done | (see git log) | 2954/2955 | UI check in 31.E |
 
 ## Unfinished
 _None._

@@ -93,6 +93,7 @@ public sealed partial class GameSession
     public bool IsNear(TargetId target)
     {
         if (World is null) return true;
+        if (World.ReachCentre(target, State) is { } centre && Vector2.Distance(centre, Position) <= FarmWorld.ClutterReach) return true;   // 31.5
         var stand = World.StandPoint(target, State);
         return stand is not null && Vector2.Distance(stand.Value, Position) <= FarmWorld.ArriveDistance;
     }
@@ -295,7 +296,8 @@ public sealed partial class GameSession
         State.Player.X = position.X;
         State.Player.Y = position.Y;
 
-        if (_pathIndex >= _path.Count) Arrive();
+        // 31.5: walking to clutter or debris ends as soon as the farmer is in reach of it, not at its doorstep.
+        if (_pathIndex >= _path.Count || (World?.ReachCentre(_walkTarget, State) is { } centre && Vector2.Distance(centre, position) <= FarmWorld.ClutterReach)) Arrive();
         return IsWalking || State.Player.Sitting;
     }
 
