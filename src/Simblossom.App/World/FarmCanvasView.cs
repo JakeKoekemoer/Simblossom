@@ -28,7 +28,7 @@ public sealed class FarmCanvasView : GraphicsView
 
     private readonly FarmDrawable _drawable;
     private readonly MapTileRenderer _tiles;
-    private readonly IDispatcherTimer _timer;
+    private readonly IFrameClock _timer;
     private readonly Stopwatch _clock = new();
     private GameSession? _session;
 
@@ -79,9 +79,8 @@ public sealed class FarmCanvasView : GraphicsView
             Invalidate();
         };
 
-        _timer = Dispatcher.CreateTimer();
-        _timer.Interval = TimeSpan.FromMilliseconds(16);
-        _timer.Tick += (_, _) => Frame();
+        _timer = FrameClocks.Create(Dispatcher);   // P30.13: the display's own beat on Android
+        _timer.Tick += Frame;
     }
 
     public Camera Camera { get; }
