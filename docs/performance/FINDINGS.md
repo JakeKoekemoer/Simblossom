@@ -300,3 +300,26 @@ Each zoom step has its own 512-pixel ground tiles (`MapTileGrid.cs:21`), at most
 | History of measurements | `docs/overnight/PERFORMANCE.md` |
 | Budgets | `docs/spec/SPEC.md` §3.4: 60 fps, never under 30, under 300 MB |
 | Related commits | `50b3f58` ground tiles, `ba97652` painting fix, `eaa1167` first end-to-end run, `afb8bbe` muted sound fix |
+
+## 9. After the P30 work (9 December 2026, Release APK, same emulator and method) **[M]**
+
+Data: `docs/performance/data/p30-final`. Changes since sections 3 to 6: crop bars, building view, ground tiles painted on a worker thread with the still dressing baked in, fewer kept screens, shared paintings, trimmed memory, Choreographer frame loop, stacking and a crop store, records and reports, gathering.
+
+| Measure | Before | After |
+|---|---|---|
+| First screen (`TotalTime`-style, 3 starts) | 6.5 to 9.2 s | 6.5 to 7.9 s (no real change) |
+| Tap Continue to the farm on screen | 2.3 to 3.3 s | 2.0 to 2.7 s |
+| Memory, title | 241 MB | 216 MB |
+| Memory, farm idle | not listed | 261 MB |
+| Memory, most screens open | 421 MB | 344 MB peak (341 / 344 / 314 over three screen stretches) |
+| Memory after returning to the farm | not listed | 314 MB |
+| Walking, app CPU (one core) | 51.5% | 26% (RenderThread 17%, game thread 3%) |
+| Dragging the view | 63.3% | 62.6% (RenderThread 54%, game thread 3%) |
+| Fishing | 28.9% | 24.6% |
+| Sound thread, idle | about 6% | 3.7 to 4.3% |
+| Zoom | 4.9 frames/s, 95th percentile 133 ms | 0 frames/s in this stretch: the taps did not register as a zoom. **Not re-measured [?]** |
+| Crashes | | 0 |
+
+- **Better:** walking is about half, the game thread dropped from 17-22% to 3%, memory peak fell by 77 MB, the sound thread idles lower.
+- **Not fixed:** start-up; memory is still over the 300 MB budget at its peak (344 MB); dragging the view is as costly as before and now sits entirely in Android's RenderThread, which suggests drawing cost per frame, not game logic **[I]**.
+- **Not measured:** zoom (above), the Debug per-area session report (`Measure-Session.ps1`; the Release figures above cover the same stretches), a real phone.

@@ -1,0 +1,494 @@
+{
+    "name":  "p30-final",
+    "starts":  [
+                   {
+                       "firstFrameSeconds":  6.767,
+                       "titleSeconds":  11.9
+                   },
+                   {
+                       "firstFrameSeconds":  7.859,
+                       "titleSeconds":  null
+                   },
+                   {
+                       "firstFrameSeconds":  6.521,
+                       "titleSeconds":  10.1
+                   }
+               ],
+    "stretches":  [
+                      {
+                          "id":  "title",
+                          "what":  "Title screen, untouched",
+                          "seconds":  20.3,
+                          "appCpu":  3.7,
+                          "threads":  [
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  3.6
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  0.6,
+                                           "audioserver":  2.2
+                                       },
+                          "framesPerSecond":  0,
+                          "frame95ms":  4950,
+                          "memory":  {
+                                         "TOTAL PSS":  216.4,
+                                         "Java Heap":  5.8,
+                                         "Native Heap":  43.3,
+                                         "Code":  12.6,
+                                         "Stack":  0.6,
+                                         "Graphics":  0,
+                                         "Private Other":  90.8,
+                                         "System":  63.2,
+                                         "Views":  270
+                                     }
+                      },
+                      {
+                          "id":  "farm-idle",
+                          "what":  "Farm, untouched",
+                          "seconds":  20.3,
+                          "appCpu":  4.2,
+                          "threads":  [
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  4.3
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  0.6,
+                                           "audioserver":  2.4
+                                       },
+                          "framesPerSecond":  0,
+                          "frame95ms":  4950,
+                          "memory":  {
+                                         "TOTAL PSS":  261,
+                                         "Java Heap":  10.5,
+                                         "Native Heap":  74.8,
+                                         "Code":  15.2,
+                                         "Stack":  0.4,
+                                         "Graphics":  0,
+                                         "Private Other":  98.4,
+                                         "System":  61.7,
+                                         "Views":  273
+                                     }
+                      },
+                      {
+                          "id":  "fishing",
+                          "what":  "Line out in the pond",
+                          "seconds":  21.4,
+                          "appCpu":  24.6,
+                          "threads":  [
+                                          {
+                                              "thread":  "RenderThread",
+                                              "percent":  16.4
+                                          },
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  4.6
+                                          },
+                                          {
+                                              "thread":  "main (screen) thread",
+                                              "percent":  3.2
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  3.4,
+                                           "audioserver":  2.1
+                                       },
+                          "framesPerSecond":  7.9,
+                          "frame95ms":  105,
+                          "memory":  {
+                                         "TOTAL PSS":  270.5,
+                                         "Java Heap":  8.9,
+                                         "Native Heap":  81.7,
+                                         "Code":  18.5,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  100.7,
+                                         "System":  60.1,
+                                         "Views":  291
+                                     }
+                      },
+                      {
+                          "id":  "walking",
+                          "what":  "Walking about the farm",
+                          "seconds":  31.1,
+                          "appCpu":  26,
+                          "threads":  [
+                                          {
+                                              "thread":  "RenderThread",
+                                              "percent":  16.9
+                                          },
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  4.8
+                                          },
+                                          {
+                                              "thread":  "main (screen) thread",
+                                              "percent":  3.2
+                                          },
+                                          {
+                                              "thread":  "tile-painter",
+                                              "percent":  0.5
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  3.3,
+                                           "audioserver":  2.1
+                                       },
+                          "framesPerSecond":  7.8,
+                          "frame95ms":  85,
+                          "memory":  {
+                                         "TOTAL PSS":  306,
+                                         "Java Heap":  9.1,
+                                         "Native Heap":  117.4,
+                                         "Code":  16.3,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  105,
+                                         "System":  57.6,
+                                         "Views":  395
+                                     }
+                      },
+                      {
+                          "id":  "panning",
+                          "what":  "Dragging the view about",
+                          "seconds":  25.7,
+                          "appCpu":  62.6,
+                          "threads":  [
+                                          {
+                                              "thread":  "RenderThread",
+                                              "percent":  54.4
+                                          },
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  4.1
+                                          },
+                                          {
+                                              "thread":  "main (screen) thread",
+                                              "percent":  3
+                                          },
+                                          {
+                                              "thread":  "binder:10728",
+                                              "percent":  0.5
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  11.3,
+                                           "audioserver":  1.9
+                                       },
+                          "framesPerSecond":  25.8,
+                          "frame95ms":  85,
+                          "memory":  {
+                                         "TOTAL PSS":  304.5,
+                                         "Java Heap":  8.6,
+                                         "Native Heap":  117.4,
+                                         "Code":  15.7,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  105,
+                                         "System":  57.3,
+                                         "Views":  395
+                                     }
+                      },
+                      {
+                          "id":  "zooming",
+                          "what":  "Zooming out and in",
+                          "seconds":  25.5,
+                          "appCpu":  3.7,
+                          "threads":  [
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  3.7
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  0.6,
+                                           "audioserver":  2.3
+                                       },
+                          "framesPerSecond":  0,
+                          "frame95ms":  4950,
+                          "memory":  {
+                                         "TOTAL PSS":  303.6,
+                                         "Java Heap":  8,
+                                         "Native Heap":  117.4,
+                                         "Code":  15.3,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  104.3,
+                                         "System":  58.1,
+                                         "Views":  395
+                                     }
+                      },
+                      {
+                          "id":  "satchel",
+                          "what":  "Satchel open",
+                          "seconds":  12.3,
+                          "appCpu":  3.9,
+                          "threads":  [
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  4
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  0.6,
+                                           "audioserver":  2.2
+                                       },
+                          "framesPerSecond":  0,
+                          "frame95ms":  4950,
+                          "memory":  {
+                                         "TOTAL PSS":  303.5,
+                                         "Java Heap":  8,
+                                         "Native Heap":  117.4,
+                                         "Code":  15.2,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  104.3,
+                                         "System":  58.1,
+                                         "Views":  395
+                                     }
+                      },
+                      {
+                          "id":  "village",
+                          "what":  "Village map open",
+                          "seconds":  12.3,
+                          "appCpu":  4.3,
+                          "threads":  [
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  4.3
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  0.6,
+                                           "audioserver":  2.3
+                                       },
+                          "framesPerSecond":  0,
+                          "frame95ms":  4950,
+                          "memory":  {
+                                         "TOTAL PSS":  300.3,
+                                         "Java Heap":  8.2,
+                                         "Native Heap":  113.6,
+                                         "Code":  15.6,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  104.4,
+                                         "System":  58.1,
+                                         "Views":  431
+                                     }
+                      },
+                      {
+                          "id":  "night",
+                          "what":  "Going to bed and the morning after",
+                          "seconds":  15,
+                          "appCpu":  13.4,
+                          "threads":  [
+                                          {
+                                              "thread":  "RenderThread",
+                                              "percent":  7.3
+                                          },
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  4.5
+                                          },
+                                          {
+                                              "thread":  "main (screen) thread",
+                                              "percent":  1.3
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  1.7,
+                                           "audioserver":  2.1
+                                       },
+                          "framesPerSecond":  3.4,
+                          "frame95ms":  81,
+                          "memory":  {
+                                         "TOTAL PSS":  301.8,
+                                         "Java Heap":  8.6,
+                                         "Native Heap":  114.4,
+                                         "Code":  15.6,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  105,
+                                         "System":  57.7,
+                                         "Views":  462
+                                     }
+                      },
+                      {
+                          "id":  "screens-1",
+                          "what":  "Screens opened and closed, 5 rounds",
+                          "seconds":  21.7,
+                          "appCpu":  22.3,
+                          "threads":  [
+                                          {
+                                              "thread":  "main (screen) thread",
+                                              "percent":  8.1
+                                          },
+                                          {
+                                              "thread":  "RenderThread",
+                                              "percent":  7.4
+                                          },
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  5.3
+                                          },
+                                          {
+                                              "thread":  "tile-painter",
+                                              "percent":  1.3
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  2.4,
+                                           "audioserver":  2.2
+                                       },
+                          "framesPerSecond":  4.8,
+                          "frame95ms":  133,
+                          "memory":  {
+                                         "TOTAL PSS":  341,
+                                         "Java Heap":  9.6,
+                                         "Native Heap":  140.5,
+                                         "Code":  15.7,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  72.6,
+                                         "System":  102.2,
+                                         "Views":  658
+                                     }
+                      },
+                      {
+                          "id":  "screens-2",
+                          "what":  "The same, rounds 6 to 15",
+                          "seconds":  42.6,
+                          "appCpu":  18.9,
+                          "threads":  [
+                                          {
+                                              "thread":  "RenderThread",
+                                              "percent":  7.8
+                                          },
+                                          {
+                                              "thread":  "main (screen) thread",
+                                              "percent":  5.7
+                                          },
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  5.3
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  2.4,
+                                           "audioserver":  2.2
+                                       },
+                          "framesPerSecond":  5,
+                          "frame95ms":  81,
+                          "memory":  {
+                                         "TOTAL PSS":  344.2,
+                                         "Java Heap":  9.3,
+                                         "Native Heap":  140.7,
+                                         "Code":  15.7,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  74.8,
+                                         "System":  103.3,
+                                         "Views":  658
+                                     }
+                      },
+                      {
+                          "id":  "screens-3",
+                          "what":  "The same, rounds 16 to 30",
+                          "seconds":  63.6,
+                          "appCpu":  18.5,
+                          "threads":  [
+                                          {
+                                              "thread":  "RenderThread",
+                                              "percent":  7.2
+                                          },
+                                          {
+                                              "thread":  "main (screen) thread",
+                                              "percent":  5.8
+                                          },
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  5.3
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  2.4,
+                                           "audioserver":  2.2
+                                       },
+                          "framesPerSecond":  4.9,
+                          "frame95ms":  81,
+                          "memory":  {
+                                         "TOTAL PSS":  314.4,
+                                         "Java Heap":  8.2,
+                                         "Native Heap":  140.2,
+                                         "Code":  15.9,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  70.8,
+                                         "System":  78.7,
+                                         "Views":  534
+                                     }
+                      },
+                      {
+                          "id":  "farm-after",
+                          "what":  "Farm, untouched, after all that",
+                          "seconds":  20.3,
+                          "appCpu":  3.8,
+                          "threads":  [
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  3.8
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  0.5,
+                                           "audioserver":  2.3
+                                       },
+                          "framesPerSecond":  0,
+                          "frame95ms":  4950,
+                          "memory":  {
+                                         "TOTAL PSS":  314.3,
+                                         "Java Heap":  8.1,
+                                         "Native Heap":  140.2,
+                                         "Code":  15.9,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  70.7,
+                                         "System":  78.7,
+                                         "Views":  534
+                                     }
+                      },
+                      {
+                          "id":  "background",
+                          "what":  "Another app in front",
+                          "seconds":  30.3,
+                          "appCpu":  0.5,
+                          "threads":  [
+                                          {
+                                              "thread":  "Simblossom.Audi",
+                                              "percent":  0.5
+                                          }
+                                      ],
+                          "services":  {
+                                           "surfaceflinger":  0.7,
+                                           "audioserver":  0.1
+                                       },
+                          "framesPerSecond":  0,
+                          "frame95ms":  4950,
+                          "memory":  {
+                                         "TOTAL PSS":  269.3,
+                                         "Java Heap":  7.9,
+                                         "Native Heap":  95.7,
+                                         "Code":  11.3,
+                                         "Stack":  0.5,
+                                         "Graphics":  0,
+                                         "Private Other":  65.1,
+                                         "System":  88.8,
+                                         "Views":  534
+                                     }
+                      }
+                  ],
+    "crashes":  0
+}

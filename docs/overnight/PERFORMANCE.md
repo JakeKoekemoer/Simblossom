@@ -119,3 +119,6 @@ The same `Measure-Session.ps1` play, one run before and one after, 2.8 to 2.9 mi
 | 5 | 1.25 | 420 | 17 ms | 38 ms | 48 ms | 363 MB |
 
 The median frame is still 16 to 17 ms. The bitmap cache budget in the app is still 64 MB; the tinted fish are only drawn on cards, slots and the almanac, never on the farm, and a colour bucket costs one bitmap (at most 384 x 3 per asset and scale). Memory is 25 to 60 MB above the Phase 12 run at the higher zoom steps (two more runs gave 284 to 378 MB, so the emulator's run-to-run spread is about 40 MB); the growth since Phase 12 comes from the farm's new props (clutter, decorations) and cannot be pinned on the fish art with this script. Recorded in docs/BLOCKERS.md with a fallback.
+
+## P30 final measurement (9 Dec 2026, emulator, Release APK)
+Walking 26% of a core (was 51.5), dragging 62.6% (63.3), memory peak 344 MB (421), title 216 MB (241), farm open 2.0 to 2.7 s, first screen 6.5 to 7.9 s. Full table and caveats: `docs/performance/FINDINGS.md` §9. P30.25's folded measurement is the "walking" and "memory" rows there.
