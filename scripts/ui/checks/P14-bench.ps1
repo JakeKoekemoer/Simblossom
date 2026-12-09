@@ -108,9 +108,9 @@ Check 'rested: standing up keeps it' ((Label-Of 'farm.hud.stamina') -like '*Rest
 # 8. The Garden bench has the same scene (no bell-flowers).
 Send-Debug 'decor door2 garden_bench' 500
 Send-Debug 'walk decor:door2' 400
-$card = Wait-Until { Has 'farm.decor.sit' } 20
+$card = Wait-Until { Action-Offered 'farm.decor.sit' 'Sit' } 20
 Check 'garden bench: its card offers Sit' $card
-[void](Tap-Id 'farm.decor.sit' 1500)
+[void](Use-Action 'farm.decor.sit' 1500)
 Check 'garden bench: the farmer sits' ((Sitting) -and (Has 'farm.bench.getup'))
 Check 'garden bench: there are no bell-flowers here' (-not (Has 'farm.bench.flower.0'))
 Shot 'P14-bench-08-garden-bench'

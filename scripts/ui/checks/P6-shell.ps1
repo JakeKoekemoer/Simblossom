@@ -172,7 +172,7 @@ Send-Debug 'look 640 400' 800
 [void](Tap-Id 'farm.action' 900)
 [void](Tap-Id 'farm.dock.seeds')
 [void](Tap-Id 'farm.action' 900)
-[void](Tap-Id 'farm.plotcard.details' 900)
+[void](Use-Action 'farm.plotcard.details' 900)
 Check 'plot details: Details opens the panel' (Panel-Open 'plotdetails')
 Check 'plot details: names the crop' ((Label-Of 'plotdetails.title') -eq 'Turnip') (Label-Of 'plotdetails.title')
 [void](Tap-Id 'plotdetails.water' 800)

@@ -25,6 +25,7 @@ public sealed partial class FarmScreen
     private readonly Dictionary<Tool, Border> _toolButtons = [];
     private int _toastToken;
     private string? _cardKind;
+    private string? _cardTitle;
     private string? _lotCardKey;   // the lot whose card is open, so it can be refreshed when the build panel closes (31.1)
     private bool _digUpArmed;
 
@@ -344,6 +345,9 @@ public sealed partial class FarmScreen
         _overviewPanel.IsVisible = false;
         _cardKind = null;
         _digUpArmed = false;
+        _cardTitle = null;
+        _chosenAction = null;
+        SetCardActions([]);
         Canvas.Scene.SelectedPlotId = null;
         UpdateActionHud();
         Canvas.Wake();
@@ -419,7 +423,12 @@ public sealed partial class FarmScreen
     {
         var ids = _cardIds ?? ("farm.card.title", "farm.card.detail", "farm.card.close");
         _cardIds = null;
+        // 31.7: the card's buttons live on the round action button now. Only the end-of-day question keeps its own, because it asks and answers in place.
+        bool inline = kind == "endofday";
+        if (kind != _cardKind || title != _cardTitle) _chosenAction = null;
         _cardKind = kind;
+        _cardTitle = title;
+        SetCardActions(inline ? [] : buttons);
         _sheet.IsVisible = false;
 
         var grid = new Grid { ColumnSpacing = 8, VerticalOptions = LayoutOptions.Center };
@@ -433,7 +442,7 @@ public sealed partial class FarmScreen
         grid.Add(new VerticalStackLayout { Spacing = 0, VerticalOptions = LayoutOptions.Center, Children = { titleLabel, detailLabel } }, 0);
 
         int column = 1;
-        foreach (var (id, text, buttonKind, onTap) in buttons)
+        foreach (var (id, text, buttonKind, onTap) in inline ? buttons : [])
         {
             grid.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
             var button = Ui.Button(id, text, onTap, buttonKind, fontSize: 12.5);
@@ -450,6 +459,7 @@ public sealed partial class FarmScreen
 
         _card.Content = grid;
         _card.IsVisible = true;
+        UpdateActionHud();
         ReportProbeSoon();
     }
 

@@ -87,7 +87,7 @@ public sealed partial class FarmScreen : Grid
         }
         // P30.2: a tap that lands just beside a HUD control (above all the green action button) is a miss of it, not a place to walk to.
         var tapped = Canvas.Camera.WorldToScreen(world);
-        if (TapGuard.IsGuarded(tapped.X, tapped.Y, Width, Height, _leftHanded))
+        if (TapGuard.IsGuarded(tapped.X, tapped.Y, Width, Height, _leftHanded, _satelliteCount))
         {
             UiProbe.Note("farm tap guarded");
             return;

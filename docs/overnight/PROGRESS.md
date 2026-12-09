@@ -386,6 +386,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 31.4 | Crop bars: vertical, in world space beside each plant, only while the farmer is inside the field. | done | (see git log) | 2947/2948 | Look checked in 31.E |
 | 31.5 | Clutter and debris: used from 28 units away, bigger tap targets, walk stops on reaching. | done | (see git log) | 2954/2955 | UI check in 31.E |
 | 31.6 | Tidy sheet: Show/Hide the clutter rings clutter and empty decor spots on the farm. | done | (see git log) | 2959/2960 | Look checked in 31.E |
+| 31.7 | Action button replaces the cards' text buttons: the card tasks (Sleep, Cook, Upgrades, Eggs, Details, Sit, Move, Put away and the rest) are the big button's current task, the others small icons round it. | done | (see git log) | 2983/2984 | Look checked in 31.E |
 
 ## Unfinished
 _None._

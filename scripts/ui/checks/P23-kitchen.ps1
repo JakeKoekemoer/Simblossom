@@ -13,10 +13,10 @@ Send-Debug 'screen farm' 1500
 
 # ---- Cooking from the cottage on day one (B24) ----
 Send-Debug 'walk building:cottage' 9000
-Check 'kitchen: the cottage card offers Cook on day one' (Has 'farm.card.kitchen') ''
+Check 'kitchen: the cottage card offers Cook on day one' (Action-Offered 'farm.card.kitchen' 'Cook') ''
 Shot 'P23-01-cottage-card'
 Send-Debug 'item lettuce 2' 500
-[void](Tap-Id 'farm.card.kitchen' 1800)
+[void](Use-Action 'farm.card.kitchen' 1800)
 Check 'kitchen: Cook opens the Kitchen' (Screen-Is 'kitchen') ''
 Check 'kitchen: the first hearth says so' ((Label-Of 'kitchen.level') -like 'Hearth*Lv 1*') (Label-Of 'kitchen.level')
 Check 'kitchen: what can be cooked is picked first' ((Label-Of 'kitchen.dish') -eq 'Lettuce salad') (Label-Of 'kitchen.dish')

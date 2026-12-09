@@ -31,7 +31,7 @@ Send-Debug 'walk pond' 400
 $opened = Wait-Until { (Label-Of 'farm.action') -eq 'No rod' } 45
 Check 'pond: walking to the pond opens its card' $opened
 Check 'pond: the card names the water in words' ((Label-Of 'farm.pond.state') -match 'Still water|Rain patters|Something is moving') (Label-Of 'farm.pond.state')
-Check 'pond: the card has the almanac button' (Has 'farm.pond.almanac')
+Check 'pond: the card has the almanac button' (Action-Offered 'farm.pond.almanac' 'Almanac')
 Shot 'P14-fishing-01-pond-no-rod'
 [void](Tap-Id 'farm.action' 500)
 Check 'pond: casting without a rod says why' ((Get-Toasts) -contains 'You need a rod') ((Get-Toasts) -join '|')

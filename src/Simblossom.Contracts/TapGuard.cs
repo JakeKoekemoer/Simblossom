@@ -42,7 +42,7 @@ public static class TapGuard
     /// to be a miss of it. The HUD is scaled uniformly to fit and centred, so the zones follow the controls on any screen shape, and reach into the
     /// bars beside it.
     /// </summary>
-    public static bool IsGuarded(double x, double y, double screenWidth, double screenHeight, bool leftHanded)
+    public static bool IsGuarded(double x, double y, double screenWidth, double screenHeight, bool leftHanded, int satellites = 0)
     {
         if (screenWidth <= 0 || screenHeight <= 0) return false;
         double scale = Math.Min(screenWidth / DesignWidth, screenHeight / DesignHeight);
@@ -53,6 +53,10 @@ public static class TapGuard
             var r = zone.Inflated;
             if (dx >= r.X && dx <= r.Right && dy >= r.Y && dy <= r.Bottom) return true;
         }
+        // 31.7: the small icons round the action button answer taps in a 48-unit square, so the farm beside them starts no walk either.
+        double grow = (ActionButtonPresenter.SatelliteTap - ActionButtonPresenter.SatelliteSize) / 2 + ControlMargin;
+        foreach (var s in ActionButtonPresenter.SatelliteRects(satellites, leftHanded))
+            if (dx >= s.X - grow && dx <= s.Right + grow && dy >= s.Y - grow && dy <= s.Bottom + grow) return true;
         return false;
     }
 }

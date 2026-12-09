@@ -30,10 +30,10 @@ Send-Debug 'screen farm' 2500
 Read-Scenes
 foreach ($id in 'A1','A2','A3','B1','B2','B3','C1','C2','C3') { Send-Debug "till $id" 200 }
 Send-Debug 'walk plot:B2' 6000
-Check 'plot card: offers the spare sprinkler' (Has 'farm.plotcard.sprinkler') (Label-Of 'farm.plotcard.sprinkler')
+Check 'plot card: offers the spare sprinkler' (Action-Offered 'farm.plotcard.sprinkler' 'Sprinkler') (Label-Of 'farm.action')
 Shot 'P23-41-offer'
-[void](Tap-Id 'farm.plotcard.sprinkler' 1500)
-Check 'plot card: placed, it can be picked up' (Has 'farm.plotcard.pickup') ''
+[void](Use-Action 'farm.plotcard.sprinkler' 1500)
+Check 'plot card: placed, it can be picked up' (Action-Offered 'farm.plotcard.pickup' 'Pick up') ''
 # The footbridge note would cover the farm tomorrow; it has been seen.
 Send-Debug 'level footbridge 2' 300
 [void](Tap-Id 'farm.card.close' 600)

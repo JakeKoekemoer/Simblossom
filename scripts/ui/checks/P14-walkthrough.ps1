@@ -182,9 +182,9 @@ Check 'water: choosing the can moves on to watering' (Wait-Step 'Water it' 5) (L
 [void](Tap-Id 'farm.action' 1500)
 
 # ---- The growth card: the plot you just watered, and what its Growth bar means ----
-Check 'details: watering moves on to the plot card, with the ring on Details' ((Wait-Step 'How is it growing?' 8) -and (Ring-Around 'farm.plotcard.details')) (Label-Of 'tutorial.title')
+Check 'details: watering moves on to the plot card, with the ring on Details' ((Wait-Step 'How is it growing?' 8) -and (Ring-Around 'farm.action')) (Label-Of 'tutorial.title')
 Shot 'P14-details'
-[void](Tap-Id 'farm.plotcard.details' 1500)
+[void](Use-Action 'farm.plotcard.details' 1500)
 Check 'growth: Details opens the plot card and the growth step shows over it' ((Panel-Open 'plotdetails') -and (Wait-Step 'The growth bar' 6)) (Label-Of 'tutorial.title')
 Check 'growth: the ring is round the Growth bar' (Ring-Around 'plotdetails.bar.growth')
 Check 'growth: the message does not hide the Growth bar words' (Not-Covered 'plotdetails.bar.growth')
@@ -211,9 +211,9 @@ Shot 'P14-satchel'
 # ---- 0.2.0: Grandpa's lettuce salad ----
 Check 'cook: closing the satchel points at the cottage' ((Wait-Step 'Something to eat' 8) -and (Ring-Around 'farm.world.building:cottage')) (Label-Of 'tutorial.title')
 [void](Tap-Id 'farm.world.building:cottage' 800)
-Check 'cook: the cottage card offers Cook, with the ring on it' ((Wait-Step 'Into the kitchen' 20) -and (Ring-Around 'farm.card.kitchen')) (Label-Of 'tutorial.title')
+Check 'cook: the cottage card offers Cook, with the ring on it' ((Wait-Step 'Into the kitchen' 20) -and (Ring-Around 'farm.action')) (Label-Of 'tutorial.title')
 Shot 'P23-60-cook-card'
-[void](Tap-Id 'farm.card.kitchen' 2000)
+[void](Use-Action 'farm.card.kitchen' 2000)
 Check 'cook: the kitchen opens with the salad lesson' (Title-Is 'A lettuce salad') (Label-Of 'tutorial.title')
 Shot 'P23-61-cook-salad'
 [void](Tap-Id 'kitchen.cook1' 1500)
@@ -316,9 +316,9 @@ Check 'upgrade: back on the farm the card is open again, pointing at the cottage
 Start-Sleep -Milliseconds 2500
 [void](Tap-Id 'farm.world.building:cottage' 800)
 $deadline = (Get-Date).AddSeconds(25)
-while ((Get-Date) -lt $deadline -and -not (Has 'farm.card.upgrades')) { Start-Sleep -Milliseconds 700 }
-Check 'upgrade: with the cottage card open the one ring moves to Upgrades' ((Wait-Step 'Open Upgrades' 8) -and (Ring-Around 'farm.card.upgrades')) (Label-Of 'tutorial.title')
-[void](Tap-Id 'farm.card.upgrades' 1500)
+while ((Get-Date) -lt $deadline -and -not (Action-Offered 'farm.card.upgrades' 'Upgrades')) { Start-Sleep -Milliseconds 700 }
+Check 'upgrade: with the cottage card open the one ring moves to Upgrades' ((Wait-Step 'Open Upgrades' 8) -and (Ring-Around 'farm.action')) (Label-Of 'tutorial.title')
+[void](Use-Action 'farm.card.upgrades' 1500)
 Check 'upgrade: the upgrades screen starts with the message minimised, and the ring on the Bench row' ((Screen-Is 'upgrades') -and (Has 'tutorial.expand') -and (Title-Is 'Pick the bench') -and (Ring-Around 'upgrades.building.bench')) (Label-Of 'tutorial.expand')
 Check 'clear (P20): the card is not over the ring: upgrade: the upgrades screen starts with the message minimis' (Card-Clear)
 [void](Tap-Id 'upgrades.building.bench' 1000)

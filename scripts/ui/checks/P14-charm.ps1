@@ -52,11 +52,11 @@ Shot 'P14-charm-05-decor-sheet'
 [void](Tap-Id 'farm.decor.place.bird_bath' 1500)
 Check 'decor: placing it closes the sheet' (-not (Has 'farm.decor.sheet'))
 [void](Tap-Id $spot 400)
-$card = Wait-Until { Has 'farm.decor.putaway' } 12
-Check 'decor: tapping it shows the card with Move and Put away' ($card -and (Has 'farm.decor.move')) (Label-Of 'farm.card.title')
+$card = Wait-Until { Action-Offered 'farm.decor.putaway' 'Put away' } 12
+Check 'decor: tapping it shows the card with Move and Put away' ($card -and (Action-Offered 'farm.decor.move' 'Move')) (Label-Of 'farm.card.title')
 Shot 'P14-charm-06-decor-card'
-[void](Tap-Id 'farm.decor.putaway' 1200)
-Check 'decor: Put away takes it back' (-not (Has 'farm.decor.putaway'))
+[void](Use-Action 'farm.decor.putaway' 1200)
+Check 'decor: Put away takes it back' (-not (Action-Offered 'farm.decor.putaway' 'Put away'))
 
 # 5. SB-20 price modifier: on a new farm (Neglected) the store pays less and says why.
 Send-Debug 'item lettuce 7' 600

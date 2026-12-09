@@ -79,6 +79,23 @@ function Tap-Id([string]$Id, [int]$WaitMs = 600) {
     return $true
 }
 
+
+# 31.7: a card's buttons are tasks of the round action button now. A task is "offered" when it is the big button's own (matched by its label)
+# or one of the small icons round it (farm.action.alt.<card button id>).
+function Action-Offered([string]$Id, [string]$MainLabel = '') {
+    $map = Get-Map
+    if ($map.Controls.ContainsKey("farm.action.alt.$Id")) { return $true }
+    $a = $map.Controls['farm.action']
+    return [bool]($MainLabel -and $a -and $a.Label -eq $MainLabel)
+}
+
+# Make that task the big button's (tap its small icon), then press the big button.
+function Use-Action([string]$Id, [int]$WaitMs = 800) {
+    $map = Get-Map
+    if ($map.Controls.ContainsKey("farm.action.alt.$Id")) { [void](Tap-Id "farm.action.alt.$Id" 500) }
+    return (Tap-Id 'farm.action' $WaitMs)
+}
+
 # All toast texts since the log was last cleared.
 function Get-Toasts { (& "$UiDir\Get-UiMap.ps1").Toasts }
 

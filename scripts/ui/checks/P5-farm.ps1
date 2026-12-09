@@ -77,8 +77,8 @@ Shot 'P5-06-watered'
 Check 'watering again is refused in words' (@(Get-Toasts | Where-Object { $_ -like '*already soaked*' }).Count -gt 0)
 
 # Dig up asks first (button turns gold), then digs.
-[void](Tap-Id 'farm.plotcard.digup')
-Check 'Dig up asks first' ((Get-Map).Controls['farm.plotcard.digup'].Label -eq 'Tap again to dig up') (Get-Map).Controls['farm.plotcard.digup'].Label
+[void](Use-Action 'farm.plotcard.digup')
+Check 'Dig up asks first' ((Get-Map).Controls['farm.action'].Label -eq 'Sure?') (Get-Map).Controls['farm.action'].Label
 Shot 'P5-07-digup-confirm'
 [void](Tap-Id 'farm.card.close')
 Check 'x closes the card' (-not ((Get-Map).Panels -contains 'farm.card.plot'))
@@ -143,10 +143,10 @@ Shot 'P5-12-rail-fence'
 # Buildings open their cards on the farm; lots and land for sale open the building view on that place.
 Send-Debug 'walk building:shed' 9000
 $map = Get-Map
-Check 'the tool shed card offers Open storage and Upgrades' ($map.Controls.ContainsKey('farm.card.storage') -and $map.Controls.ContainsKey('farm.card.upgrades')) ($map.Panels -join ',')
+Check 'the tool shed card puts Storage and Upgrades on the action button' ((Action-Offered 'farm.card.storage' 'Storage') -and (Action-Offered 'farm.card.upgrades' 'Upgrades')) ($map.Panels -join ',')
 Shot 'P5-13-shed-card'
 Send-Debug 'walk building:cottage' 9000
-Check 'the cottage card offers Go to bed' ((Get-Map).Controls.ContainsKey('farm.card.bed'))
+Check 'the cottage card puts Sleep on the action button' (Action-Offered 'farm.card.bed' 'Sleep')
 Send-Debug 'walk lot:road' 9000
 Check 'an empty lot opens the building view with Build here' ((Get-Map).Controls.ContainsKey('buildview.card.build'))
 Shot 'P5-14-lot-card'
