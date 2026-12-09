@@ -2581,7 +2581,7 @@
                      {
                          "row":  "D3.27",
                          "screen":  "Charm sheet",
-                         "control":  "Where\u0027s the clutter?",
+                         "control":  "Show the clutter",
                          "id":  "charm.sheet.where",
                          "setup":  [
                                        "closepanels",
