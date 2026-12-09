@@ -41,8 +41,8 @@ public class MainActivity : MauiAppCompatActivity
         {
             var cache = Microsoft.Maui.IPlatformApplication.Current?.Services.GetService<Simblossom.Rendering.Cache.BitmapCache>();
             if (cache is null) return;
-            // Running low or worse: empty it. Merely in the background: keep a quarter of the budget.
-            long keep = level >= Android.Content.TrimMemory.RunningLow ? 0 : level >= Android.Content.TrimMemory.UiHidden ? cache.BudgetBytes / 4 : cache.Bytes;
+            // P30.4: each level has its own share (TrimPolicy): a quarter once hidden, half when low in front, nothing when critical or in the background.
+            long keep = Simblossom.Rendering.Cache.TrimPolicy.KeepBytes((int)level, cache.BudgetBytes, cache.Bytes);
             if (keep < cache.Bytes)
             {
                 Diagnostics.Crumb($"OnTrimMemory {level}: bitmap cache {cache.Bytes / (1024 * 1024)} MB -> {keep / (1024 * 1024)} MB");
@@ -60,7 +60,7 @@ public class MainActivity : MauiAppCompatActivity
         base.OnLowMemory();
         try
         {
-            Microsoft.Maui.IPlatformApplication.Current?.Services.GetService<Simblossom.Rendering.Cache.BitmapCache>()?.TrimTo(0);
+            Microsoft.Maui.IPlatformApplication.Current?.Services.GetService<Simblossom.Rendering.Cache.BitmapCache>()?.TrimTo(Simblossom.Rendering.Cache.TrimPolicy.KeepOnLowMemory);
             Diagnostics.Crumb("OnLowMemory: bitmap cache emptied");
         }
         catch (Exception e)
