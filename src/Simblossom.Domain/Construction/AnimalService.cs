@@ -205,7 +205,7 @@ public static class AnimalService
             lines.Add($"The farm stand sold {Words(sold, "item")} for {earned} coins.");
         }
 
-        s.Wallet.Coins += coins;
+        s.Wallet.Earn(coins, Records.CoinFlow.Stand);
         return coins;
     }
 

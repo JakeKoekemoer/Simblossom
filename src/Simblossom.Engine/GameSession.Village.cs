@@ -152,7 +152,7 @@ public sealed partial class GameSession
     {
         if (item == "coins")
         {
-            State.Wallet.Coins += quantity;
+            State.Wallet.Earn(quantity, Domain.Records.CoinFlow.Story);
             Raise(new CoinsChanged(State.Wallet.Coins));
         }
         else if (item.StartsWith("seed:", StringComparison.Ordinal))
@@ -288,9 +288,10 @@ public sealed partial class GameSession
             ? NeighbourStall.Run(Content, SupplierGoods, State.Rng.Get(RngStreams.Market))
             : default;
         int takings = outcome.Takings + neighbours.Commission;
+        foreach (var line in outcome.Lines) State.Wallet.Ledger.Sold(line.ItemId, line.Sold);
 
         State.Flags[MarketOpenedFlag] = State.Date.DayIndex;
-        State.Wallet.Coins += takings;
+        State.Wallet.Earn(takings, Domain.Records.CoinFlow.Market);
         AddEarnings(takings);
 
         // Unsold goods go back; sold ones are gone.

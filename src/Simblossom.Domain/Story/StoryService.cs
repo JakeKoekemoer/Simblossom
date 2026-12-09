@@ -305,7 +305,7 @@ public static class StoryService
                 case "flag": s.Flags[e.Name ?? ""] = e.Value; break;
                 case "bump": Stats.Bump(s, e.Name ?? "", Math.Max(1, e.Value)); break;
                 case "coins":
-                    s.Wallet.Coins += e.Amount;
+                    s.Wallet.Earn(e.Amount, Records.CoinFlow.Story);
                     notes.Add($"+{e.Amount} coins");
                     break;
                 case "item":

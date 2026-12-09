@@ -176,7 +176,7 @@ public static class CraftingService
     {
 
         var needs = NeedsFor(state, content, recipe, choice).Needs;
-        state.Wallet.Coins -= recipe.Coins;
+        state.Wallet.Spend(recipe.Coins, Records.CoinFlow.Build);
         var taken = new List<ItemStack>();
         foreach (var (item, need) in needs)
         {

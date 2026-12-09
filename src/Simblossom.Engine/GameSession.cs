@@ -315,6 +315,7 @@ public sealed partial class GameSession
 
         StaminaService.Spend(State.Player.Stamina, StaminaService.Cost(StaminaAction.Harvest, State.Pace, Content), Content);
         Raise(new Harvested(plotId, offer.ItemId, (QualityLevel)offer.Quality, offer.Quantity));
+        State.Wallet.Ledger.Harvested(offer.ItemId, offer.Quantity);
         Stats.Bump(State, Stats.Harvest);
         Stats.Bump(State, Stats.HarvestOf(offer.ItemId), offer.Quantity);
         RaiseStamina();

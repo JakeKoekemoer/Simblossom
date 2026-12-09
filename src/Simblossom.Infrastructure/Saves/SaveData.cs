@@ -23,6 +23,8 @@ public sealed class SaveData
     public ResidentsData? Residents { get; set; }
     /// <summary>Optional: the Pond almanac (saves from before it have none).</summary>
     public FishingData? Fishing { get; set; }
+    /// <summary>Optional (P30.26): the day journal and today's ledger. Older saves have none.</summary>
+    public RecordsData? Records { get; set; }
     public Dictionary<string, string> Settings { get; set; } = [];
 }
 
@@ -246,4 +248,34 @@ public sealed class JobData
     public string Recipe { get; set; } = "";
     public int NightsLeft { get; set; }
     public string Quality { get; set; } = "Standard";
+}
+
+public sealed class RecordsData
+{
+    public List<DayRecordData> Days { get; set; } = [];
+    public LedgerData Today { get; set; } = new();
+}
+
+public sealed class LedgerData
+{
+    public Dictionary<string, int> In { get; set; } = [];
+    public Dictionary<string, int> Out { get; set; } = [];
+    public Dictionary<string, int> Harvested { get; set; } = [];
+    public Dictionary<string, int> Sold { get; set; } = [];
+}
+
+public sealed class DayRecordData
+{
+    public int Day { get; set; }
+    public int Coins { get; set; }
+    public int Earned { get; set; }
+    public int Spent { get; set; }
+    public Dictionary<string, int> In { get; set; } = [];
+    public Dictionary<string, int> Out { get; set; } = [];
+    public Dictionary<string, int> Harvested { get; set; } = [];
+    public Dictionary<string, int> Sold { get; set; } = [];
+    public int Growing { get; set; }
+    public int Ready { get; set; }
+    public int NeedWater { get; set; }
+    public int Empty { get; set; }
 }

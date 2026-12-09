@@ -210,7 +210,7 @@ public static class InnBoardService
         int coins = Reward(s, content, request);
         foreach (var line in request.Lines) Take(s, content.Recipe(line.Dish).Item!, line.Quantity, Allowed(request.Condition));
 
-        s.Wallet.Coins += coins;
+        s.Wallet.Earn(coins, Records.CoinFlow.Inn);
         int stars = StarsFor(content, request);
         s.Flags[InnService.StarsFlag] = InnService.Stars(s) + stars;
         var chef = s.Resident(InnService.ChefId);

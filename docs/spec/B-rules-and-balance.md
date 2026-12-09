@@ -522,3 +522,7 @@ Not editable: map positions, art and story wording.
 - Changed values are marked in words. **Reset** one row, one group or everything.
 - Numbers now written in C# (honey and orchard timing, iron from rocks, season length and the like) move into content data first, so they can be tuned like the rest.
 - With standard values the game behaves exactly as B1–B29 say; tests and the determinism check run on standard values.
+
+## B31. Daily records and reports (P30.26, DES)
+
+Every night, just before the date moves (inside step 8 of B2, so the night's own sales and jobs are in), the game writes one **day record** and empties today's **ledger**: coins at the end of the day, coins earned and spent with each **source** (Store, Market, Stand, Orders, Story, Animals, Kitchen, Inn, Build, Land, Seeds, Other), crops harvested and sold by crop, and the plots by state (growing, ready, needing water, empty). The last two years of the longest seasons are kept (448 days); older ones drop off. A change to the coin balance that names no source is written under Other, so the totals always add up. The records are saved as an optional `records` section (the schema stays 2); an older save has none and starts its journal empty. The ledger of the day in progress is saved too.

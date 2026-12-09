@@ -48,7 +48,7 @@ public static class RestorationService
         int give = Math.Min(need.Have, need.Needed - need.Given);
         if (give <= 0) return ActionResult.Refused(item == CoinsItem ? "You have no coins to give right now." : $"You have no {need.Name.ToLowerInvariant()} to give.");
 
-        if (item == CoinsItem) s.Wallet.Coins -= give;
+        if (item == CoinsItem) s.Wallet.Spend(give, Records.CoinFlow.Build);
         else InventoryService.Take(s.Inventory, item, give);
         s.Flags[Flag(building, item)] = need.Given + give;
 

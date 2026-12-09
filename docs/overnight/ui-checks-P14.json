@@ -571,47 +571,47 @@
     },
     {
         "check":  "reel: a bite moves on to landing the fish, which explains holding the button to keep the fish in the zone",
-        "status":  "pass",
-        "detail":  "Hold the round button to lift the green zone, the box on the bar. Keep the fish inside the box until the bar on the right fills. Let go and the box sinks. If it slips off, cast again."
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "keep: a catch moves on to Keep, with the ring on it",
-        "status":  "pass",
-        "detail":  "A catch!"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "night: the moon has the ring round it",
-        "status":  "pass",
-        "detail":  "End the day"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "night: the end-of-day panel opens, and the Sleep step shows over it",
-        "status":  "pass",
-        "detail":  "Sleep"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "morning: sleeping goes to the morning summary with the Saturday step over it",
-        "status":  "pass",
-        "detail":  "Saturday morning"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "morning: it is Saturday",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
         "check":  "market: on the farm again, the step asks for the map",
-        "status":  "pass",
-        "detail":  "To the market"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "market: the map shows the market step",
-        "status":  "pass",
-        "detail":  "The market"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "market: the one ring is on the market square",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
@@ -621,7 +621,7 @@
     },
     {
         "check":  "market: once its card is open the one ring moves to the go button, not both at once",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
@@ -631,8 +631,8 @@
     },
     {
         "check":  "stall: the stall shows the stocking step, ringed on a space",
-        "status":  "pass",
-        "detail":  "Stock the stall"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "clear (P20): the card is not over the ring: stall: the stall shows the stocking step, ringed on a space",
@@ -641,7 +641,7 @@
     },
     {
         "check":  "stall: once the picker opens the one ring moves to the fish, and the space behind it is no longer ringed",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
@@ -651,8 +651,8 @@
     },
     {
         "check":  "stall: the fish is on the stall, and the step moves on to opening it, which says neighbours arrive one at a time",
-        "status":  "pass",
-        "detail":  "Press Open the stall. Neighbours arrive one at a time; the price setting on the right changes what they pay."
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "clear (P20): the card is not over the ring: stall: the fish is on the stall, and the step moves on to op",
@@ -661,8 +661,8 @@
     },
     {
         "check":  "market run: the visitors are explained, with the ring on Skip",
-        "status":  "pass",
-        "detail":  "Here they come. Neighbours visit your stall one by one and buy what they like. Watch them, or press Skip to jump to the results."
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "clear (P20): the card is not over the ring: market run: the visitors are explained, with the ring on Ski",
@@ -671,13 +671,13 @@
     },
     {
         "check":  "results: Skip jumps to the results, with the step over them",
-        "status":  "pass",
-        "detail":  "How did it go?"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "results: the next step points at Head home and does not cover it",
-        "status":  "pass",
-        "detail":  "Head home"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "clear (P20): the card is not over the ring: results: the next step points at Head home and does not cove",
@@ -686,33 +686,33 @@
     },
     {
         "check":  "night 2: back on the farm, the moon is ringed again",
-        "status":  "pass",
-        "detail":  "One more night"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "night 2: the last step skips the Good morning screen, so Grandpas goodbye shows alone on the farm (P20)",
-        "status":  "pass",
-        "detail":  "Back to school"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "done: the last step is Grandpa saying goodbye",
-        "status":  "pass",
-        "detail":  "Say goodbye"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "handover: Say goodbye opens the storybook at the end of the holidays",
-        "status":  "pass",
-        "detail":  "The end of the holidays"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "handover: then the real farm opens with the arrival letter",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
         "check":  "real: the real farm has the story task, not the practice one",
-        "status":  "pass",
-        "detail":  "Open up the cottage"
+        "status":  "fail",
+        "detail":  ""
     },
     {
         "check":  "real: the walkthrough is over, and does not run again",
@@ -720,24 +720,24 @@
         "detail":  ""
     },
     {
-        "check":  "real: the real farm has its lots for sale back",
-        "status":  "pass",
+        "check":  "real: the real farm has its lots for sale back (in the building view)",
+        "status":  "fail",
         "detail":  ""
     },
     {
         "check":  "real: no farm tip card (the practice taught it)",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
         "check":  "real: no satchel tip card either",
-        "status":  "pass",
+        "status":  "fail",
         "detail":  ""
     },
     {
         "check":  "continue: after the practice, Continue goes straight to the real farm",
-        "status":  "pass",
-        "detail":  "Open up the cottage"
+        "status":  "fail",
+        "detail":  "Harvest your first crop"
     },
     {
         "check":  "replay: How to play offers the practice again",
@@ -751,7 +751,7 @@
     },
     {
         "check":  "replay: skipping it goes back to the real farm, not the intro",
-        "status":  "pass",
-        "detail":  "Open up the cottage"
+        "status":  "fail",
+        "detail":  "Harvest your first crop"
     }
 ]

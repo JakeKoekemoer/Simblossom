@@ -112,6 +112,9 @@ public sealed class GameState
     public required PlayerInventory Inventory { get; init; }
     public required Wallet Wallet { get; init; }
 
+    /// <summary>Finished days: coins, money in and out by source, crops harvested and sold (P30.26).</summary>
+    public Records.RecordsJournal Records { get; } = new();
+
     /// <summary>Fields by id. The home field ("field") exists from the start; others appear when farm land is built.</summary>
     public Dictionary<string, FieldState> Fields { get; } = new(StringComparer.Ordinal);
 

@@ -91,7 +91,7 @@ public static class ConstructionService
         var missing = Missing(next, state.Wallet, state.Inventory);
         if (missing.Count > 0) return ActionResult.Refused(MissingWords(missing, content));
 
-        state.Wallet.Coins -= next.Coins;
+        state.Wallet.Spend(next.Coins, Records.CoinFlow.Build);
         foreach (var (item, need) in next.Needs) InventoryService.Take(state.Inventory, item, need);
 
         int nights = Nights(state);

@@ -139,6 +139,7 @@ public static class NightRunner
     internal static void AdvanceDate(GameSession session, NightReport report)
     {
         var state = session.State;
+        DayRecorder.Close(session);
         state.Date = state.Date.Next();
         report.WokeOn = state.Date;
         if (state.Date.IsFirstDayOfSeason)

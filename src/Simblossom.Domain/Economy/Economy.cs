@@ -15,7 +15,39 @@ public enum PriceSetting
 /// <summary>The player's coins. Whole numbers only.</summary>
 public sealed class Wallet(int coins)
 {
-    public int Coins { get; set; } = coins;
+    private int _coins = coins;
+
+    /// <summary>
+    /// The balance. Changing it directly still lands in the day ledger, under Other; <see cref="Earn"/> and <see cref="Spend"/> say where it came from.
+    /// </summary>
+    public int Coins
+    {
+        get => _coins;
+        set
+        {
+            int change = value - _coins;
+            _coins = value;
+            if (change > 0) Ledger.Earn(Records.CoinFlow.Other, change);
+            else if (change < 0) Ledger.Spend(Records.CoinFlow.Other, -change);
+        }
+    }
+
+    /// <summary>Today so far (P30.26). The night moves it into the journal and clears it.</summary>
+    public Records.DayLedger Ledger { get; } = new();
+
+    public void Earn(int amount, Records.CoinFlow source)
+    {
+        if (amount <= 0) return;
+        _coins += amount;
+        Ledger.Earn(source, amount);
+    }
+
+    public void Spend(int amount, Records.CoinFlow source)
+    {
+        if (amount <= 0) return;
+        _coins -= amount;
+        Ledger.Spend(source, amount);
+    }
 }
 
 /// <summary>
@@ -161,13 +193,14 @@ public static class TransactionService
     {
         if (basket.Count == 0 || basket.All(l => l.Quantity <= 0)) return ActionResult.Refused(EmptyBasket);
 
-        int total = 0, spaces = 0;
+        int total = 0, spaces = 0, seedCost = 0;
         foreach (var line in basket)
         {
             if (line.Quantity <= 0) continue;
             int? price = StoreCatalog.UnitPrice(line, season, storeLevel, content, priceOverrides);
             if (price is null) return ActionResult.Refused("The store doesn't have that today.");
             total += price.Value * line.Quantity;
+            if (line.IsSeed) seedCost += price.Value * line.Quantity;
             if (!line.IsSeed) spaces += line.Quantity;
         }
 
@@ -181,7 +214,8 @@ public static class TransactionService
             if (line.IsSeed) InventoryService.AddSeeds(inventory, line.Id, line.Quantity);
             else note = InventoryService.Add(inventory, line.Id, Quality.Standard, line.Quantity).Result.Note ?? note;
         }
-        wallet.Coins -= total;
+        wallet.Spend(seedCost, Records.CoinFlow.Seeds);
+        wallet.Spend(total - seedCost, Records.CoinFlow.Store);
         return note is null ? ActionResult.Done : ActionResult.DoneWithNote(note);
     }
 
@@ -201,7 +235,8 @@ public static class TransactionService
 
         int coins = SaleValue(new ItemStack(itemId, quality, quantity), storeLevel, content, charmPerMille);
         inventory.Satchel.Remove(itemId, quality, quantity);
-        wallet.Coins += coins;
+        wallet.Earn(coins, Records.CoinFlow.Store);
+        wallet.Ledger.Sold(itemId, quantity);
         return new SaleOutcome(ActionResult.Done, coins, quantity);
     }
 
@@ -215,7 +250,7 @@ public static class TransactionService
 
         int coins = Fishing.FishInventory.StorePrice(species, fish.Fish.LengthCm, charmPerMille);
         Fishing.FishInventory.Remove(inventory, fish);
-        wallet.Coins += coins;
+        wallet.Earn(coins, Records.CoinFlow.Store);
         return new SaleOutcome(ActionResult.Done, coins, 1);
     }
 
@@ -223,7 +258,7 @@ public static class TransactionService
     public static ActionResult Pay(Wallet wallet, int cost)
     {
         if (cost > wallet.Coins) return ActionResult.Refused($"You need {cost - wallet.Coins} more coins.");
-        wallet.Coins -= Math.Max(0, cost);
+        wallet.Spend(Math.Max(0, cost), Records.CoinFlow.Build);
         return ActionResult.Done;
     }
 }

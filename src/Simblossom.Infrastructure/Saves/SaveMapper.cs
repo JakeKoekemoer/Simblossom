@@ -15,6 +15,59 @@ public sealed class SaveFormatException(string message) : Exception(message);
 /// <summary>Turns game state into save data and back, checking everything on the way in.</summary>
 public static class SaveMapper
 {
+    private static Dictionary<string, int> Named(IReadOnlyDictionary<Domain.Records.CoinFlow, int> flows) =>
+        flows.OrderBy(p => p.Key).ToDictionary(p => p.Key.ToString(), p => p.Value);
+
+    private static Dictionary<Domain.Records.CoinFlow, int> Flows(Dictionary<string, int> named)
+    {
+        var flows = new Dictionary<Domain.Records.CoinFlow, int>();
+        foreach (var (name, amount) in named)
+            if (Enum.TryParse<Domain.Records.CoinFlow>(name, out var flow) && amount > 0) flows[flow] = amount;
+        return flows;
+    }
+
+    private static RecordsData ToRecords(GameState s)
+    {
+        var ledger = s.Wallet.Ledger;
+        return new RecordsData
+        {
+            Days = s.Records.Days.Select(d => new DayRecordData
+            {
+                Day = d.DayIndex, Coins = d.CoinsAtEnd, Earned = d.Earned, Spent = d.Spent,
+                In = Named(d.EarnedBySource), Out = Named(d.SpentBySource),
+                Harvested = Sorted(d.Harvested), Sold = Sorted(d.Sold),
+                Growing = d.Growing, Ready = d.Ready, NeedWater = d.NeedWater, Empty = d.Empty,
+            }).ToList(),
+            Today = new LedgerData
+            {
+                In = Named(ledger.EarnedBySource), Out = Named(ledger.SpentBySource),
+                Harvested = Sorted(ledger.HarvestedCrops), Sold = Sorted(ledger.SoldCrops),
+            },
+        };
+    }
+
+    private static void FromRecords(RecordsData? data, GameState state)
+    {
+        if (data is null) return;
+        foreach (var d in data.Days)
+        {
+            state.Records.Add(new Domain.Records.DayRecord
+            {
+                DayIndex = d.Day, CoinsAtEnd = d.Coins, Earned = Math.Max(0, d.Earned), Spent = Math.Max(0, d.Spent),
+                EarnedBySource = Flows(d.In), SpentBySource = Flows(d.Out),
+                Harvested = new Dictionary<string, int>(d.Harvested, StringComparer.Ordinal),
+                Sold = new Dictionary<string, int>(d.Sold, StringComparer.Ordinal),
+                Growing = d.Growing, Ready = d.Ready, NeedWater = d.NeedWater, Empty = d.Empty,
+            });
+        }
+        var ledger = state.Wallet.Ledger;
+        ledger.Clear();
+        foreach (var (flow, amount) in Flows(data.Today.In)) ledger.Earn(flow, amount);
+        foreach (var (flow, amount) in Flows(data.Today.Out)) ledger.Spend(flow, amount);
+        foreach (var (crop, qty) in data.Today.Harvested) ledger.Harvested(crop, qty);
+        foreach (var (item, qty) in data.Today.Sold) ledger.Sold(item, qty);
+    }
+
     public static SaveData ToSave(GameState s)
     {
         var data = new SaveData
@@ -81,6 +134,7 @@ public static class SaveMapper
             },
             Story = new StoryData { Flags = Sorted(s.Flags), Notes = new SortedDictionary<string, string>(s.Notes, StringComparer.Ordinal).ToDictionary(p => p.Key, p => p.Value) },
             Residents = ToResidents(s),
+            Records = ToRecords(s),
             Fishing = new FishingData
             {
                 Species = s.FishRecords.Species.OrderBy(p => p.Key, StringComparer.Ordinal).ToDictionary(p => p.Key, p => new SpeciesRecordData
@@ -256,6 +310,7 @@ public static class SaveMapper
             state.StallPrice = Enum.TryParse<Domain.Economy.PriceSetting>(data.Village.StallPrice, out var price) ? price : Domain.Economy.PriceSetting.Fair;
         }
         if (data.Residents is not null) FromResidents(data.Residents, state, content);
+        FromRecords(data.Records, state);
         if (data.Fishing is { } fishing)
         {
             foreach (var (id, r) in fishing.Species)

@@ -437,7 +437,7 @@ public static class SlipService
         }
 
         foreach (var line in slip.Lines) InventoryService.Take(s.Inventory, line.Item, line.Quantity);
-        s.Wallet.Coins += slip.RewardCoins;
+        s.Wallet.Earn(slip.RewardCoins, Records.CoinFlow.Orders);
 
         var residents = new List<string>();
         foreach (string address in slip.Addresses)

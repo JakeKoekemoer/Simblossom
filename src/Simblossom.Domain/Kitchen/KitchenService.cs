@@ -82,7 +82,7 @@ public static class KitchenService
     {
         if (state.Flags.GetValueOrDefault(CookbookFlag) != 0 || Dishes(content).Any(r => TimesCooked(state, r.Item!) == 0)) return false;
         state.Flags[CookbookFlag] = 1;
-        state.Wallet.Coins += content.Kitchen.CookbookReward;
+        state.Wallet.Earn(content.Kitchen.CookbookReward, Records.CoinFlow.Kitchen);
         return true;
     }
 

@@ -28,7 +28,7 @@ public sealed partial class GameSession
         if (LandBlocker(lotKey) is { } why) return CommandResult.Refused(why);
         if (State.Wallet.Coins < lot.Price) return CommandResult.Refused($"You need {lot.Price - State.Wallet.Coins} more coins.");
 
-        State.Wallet.Coins -= lot.Price;
+        State.Wallet.Spend(lot.Price, Domain.Records.CoinFlow.Land);
         State.Flags[$"lot.owned.{lotKey}"] = 1;
         World!.Rebuild(State); // the clutter that came with the land now blocks and counts
         Raise(new CoinsChanged(State.Wallet.Coins));
@@ -59,7 +59,7 @@ public sealed partial class GameSession
         if (itemKey == "stand" && State.Flags.GetValueOrDefault(AnimalService.StandBuilt) != 0) return CommandResult.Refused("One farm stand is plenty.");
         if (State.Wallet.Coins < item.Cost) return CommandResult.Refused($"You need {item.Cost - State.Wallet.Coins} more coins.");
 
-        State.Wallet.Coins -= item.Cost;
+        State.Wallet.Spend(item.Cost, Domain.Records.CoinFlow.Build);
         if (itemKey == "farmland")
         {
             var fieldLayout = layout.Fields[lotKey];
@@ -114,7 +114,7 @@ public sealed partial class GameSession
             return CommandResult.Refused("The shed holds too much to take down. Make some room in storage first.");
 
         int refund = item.Cost / 2;
-        State.Wallet.Coins += refund;
+        State.Wallet.Earn(refund, Domain.Records.CoinFlow.Build);
         ApplyBuilt(built, -1);
         State.Notes.Remove(LotNote(lotKey));
         State.Flags.Remove($"lot.built.{lotKey}");
