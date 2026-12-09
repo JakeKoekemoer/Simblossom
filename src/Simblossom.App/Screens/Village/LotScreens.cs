@@ -216,6 +216,9 @@ public sealed class GreenhousePanel : GameScreen
         Refresh();
     }
 
+    /// <summary>Planting, watering or harvesting happens in the bed's details panel on top of this one: show the result when it closes.</summary>
+    public override void OnRevealed() => Refresh();
+
     private void Refresh()
     {
         var session = Game.Session;

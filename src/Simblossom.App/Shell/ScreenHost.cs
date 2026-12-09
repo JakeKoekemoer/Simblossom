@@ -147,6 +147,14 @@ public abstract class GameScreen : Grid
     {
     }
 
+    /// <summary>
+    /// Called when a panel that was opened on top of this screen has closed and this screen is in front again, so it can show what changed
+    /// underneath (the greenhouse beds after planting from their details panel).
+    /// </summary>
+    public virtual void OnRevealed()
+    {
+    }
+
     /// <summary>The Android back button. Return true when the screen handled it itself.</summary>
     public virtual bool OnBack() => false;
 
@@ -617,6 +625,9 @@ public sealed class ScreenHost : Grid
         _panels.RemoveAt(_panels.Count - 1);
         _panelLayer.Children.Remove(top);
         if (CurrentScreen == Farm) FarmScreen.Canvas.Wake();
+        // Whatever is in front now may have changed underneath it: a panel below, else the full screen.
+        if (_panels.Count > 0) _panels[^1].OnRevealed();
+        else if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen screen) screen.OnRevealed();
         Report();
     }
 
