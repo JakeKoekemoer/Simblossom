@@ -13,7 +13,7 @@ public sealed class StoreCounterScreen : GameScreen
     private readonly FlexLayout _shelf = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start, AlignContent = Microsoft.Maui.Layouts.FlexAlignContent.Start };
     private readonly VerticalStackLayout _basketLines = new() { Spacing = 4 };
     private readonly Label _coins, _total, _hint;
-    private readonly UiButton _buy, _buyTab, _sellTab;
+    private readonly UiButton _buy, _buyTab, _sellTab, _stall;
     private readonly Dictionary<string, int> _basket = new(StringComparer.Ordinal);
     private bool _selling;
     private bool _produce; // the Buy tab's second side: out-of-season produce
@@ -40,6 +40,9 @@ public sealed class StoreCounterScreen : GameScreen
         _total = Ui.Text("Total 0", 14, Fonts.NunitoExtraBold);
         _total.AutomationId = "counter.total";
         _buy = Ui.Button("counter.buy", "Buy", BuyBasket, ButtonKind.NotYet);
+        _stall = Ui.Button("counter.stall", "Open the stall", () => Host.Go("marketstall"), ButtonKind.Option, fontSize: 12);
+        _stall.MinimumHeightRequest = 34;
+        _stall.IsVisible = false;
 
         var basket = new VerticalStackLayout
         {
@@ -47,10 +50,11 @@ public sealed class StoreCounterScreen : GameScreen
             Children =
             {
                 Ui.Heading("Basket", 18),
-                new ScrollView { Content = _basketLines, HeightRequest = 150, VerticalScrollBarVisibility = ScrollBarVisibility.Never },
+                new ScrollView { Content = _basketLines, HeightRequest = 104, VerticalScrollBarVisibility = ScrollBarVisibility.Never },
                 _hint,
                 _total,
                 _buy,
+                _stall,
             },
         };
         Place(Ui.Panel("counter.basket", basket, padding: new Thickness(16, 12)), 600, 64, 296, 330);
@@ -60,6 +64,8 @@ public sealed class StoreCounterScreen : GameScreen
     {
         _basket.Clear();
         _produce = false;
+        _sell.Clear();
+        _sellFish.Clear();
         _selling = argument == "sell";
         Refresh();
     }
@@ -68,6 +74,8 @@ public sealed class StoreCounterScreen : GameScreen
     {
         _selling = selling;
         _basket.Clear();
+        _sell.Clear();
+        _sellFish.Clear();
         Refresh();
         Host.Report();
         if (!selling) Game.Session?.Signal("counter.tab.buy"); // the walkthrough may be waiting for the Buy tab
@@ -94,6 +102,8 @@ public sealed class StoreCounterScreen : GameScreen
 
     private void RefreshBuy(GameSession session)
     {
+        _buy.AutomationId = "counter.buy";
+        _stall.IsVisible = false;
         var supplies = session.BuildShelf();
         var produce = session.BuildProduceShelf();
         var shelf = _produce ? produce : supplies;
@@ -189,48 +199,173 @@ public sealed class StoreCounterScreen : GameScreen
         _buy.OnTap = () => BuyBasket();
     }
 
+    // ---- 31.3: the Sell tab works like the Buy tab: choose from the list, see the total, then confirm ----
+
+    private readonly Dictionary<string, int> _sell = new(StringComparer.Ordinal);   // SellRow.Id -> quantity chosen
+    private readonly HashSet<int> _sellFish = [];                                   // fish indexes chosen
+
     private void RefreshSell(GameSession session)
     {
         var inv = session.Snapshot.Inventory;
-        var stacks = inv.Satchel.Concat(inv.Storage).Concat(inv.CropStacks).Where(s => s.SellValue > 0).ToList();
-        var fishes = inv.FishList.Where(f => f.Where == Simblossom.Contracts.FishWhere.Satchel).ToList();
         bool weekday = session.State.Date.IsStoreBuyingDay;
+        var rows = StoreCounterPresenter.SellRows(inv, weekday);
+        var fishRows = StoreCounterPresenter.SellFishRows(inv, weekday);
+
+        // What was chosen may have changed under the list (a sale, a move to the shed): keep only what is still there.
+        foreach (string id in _sell.Keys.ToList())
+        {
+            var row = rows.FirstOrDefault(r => r.Id == id);
+            if (row is null || !row.Enabled) _sell.Remove(id);
+            else _sell[id] = Math.Min(_sell[id], row.Quantity);
+        }
+        _sellFish.RemoveWhere(i => !fishRows.Any(f => f.Fish.Index == i && f.Enabled));
+
         _hint.Text = StoreCounterPresenter.SellHint(weekday);
         if (Simblossom.Contracts.CharmPricing.Hint(session.Snapshot.Hud.Charm) is { } charmHint) _hint.Text += "\n" + charmHint;
-        _total.Text = stacks.Count == 0 && fishes.Count == 0 ? "Nothing to sell" : "Sell a whole stack, or a fish";
-        _buy.Text = "Open the stall";
-        _buy.Kind = StoreCounterPresenter.StallIsMainAction(weekday) ? ButtonKind.Main : ButtonKind.Option; // at the weekend the stall is the way forward
-        _buy.OnTap = () => Host.Go("marketstall");
+        if (rows.Any(r => !r.Enabled && r.Where != SellSource.Satchel) || fishRows.Any(f => !f.Enabled && f.Fish.Where != FishWhere.Satchel))
+            _hint.Text += "\nGreyed-out things are in the shed. Bring them to your satchel to sell them.";
 
-        foreach (var stack in stacks)
+        foreach (var row in rows)
         {
-            var captured = stack;
-            var tile = ItemArt.StackTile($"counter.sell.{stack.ItemId}.{stack.Quality}".ToLowerInvariant(), stack, false, () => { });
-            var sell = Ui.Button($"counter.sellall.{stack.ItemId}.{stack.Quality}".ToLowerInvariant(), $"Sell all · +{stack.SellValue}", () =>
+            var captured = row;
+            int chosen = _sell.GetValueOrDefault(row.Id);
+            var stack = new StackSnapshot(row.ItemId, row.Name, row.Quality, row.Quantity, row.SellValue, row.Kind);
+            var tile = ItemArt.StackTile($"counter.sell.{row.Id}", stack, chosen > 0, () => AddToSale(captured), dimmed: !row.Enabled, note: row.Where == SellSource.Satchel ? null : "In the shed");
+            if (chosen > 0) tile.Content = Badge((View)tile.Content!, chosen);
+            View cell = tile;
+            if (row.Enabled)
             {
-                var result = session.Execute(new SellStack(captured.ItemId, captured.Quality));
-                if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
-                Refresh();
-            }, weekday ? ButtonKind.Option : ButtonKind.NotYet, fontSize: 11.5);
-            sell.MinimumHeightRequest = 34;
-            sell.Padding = new Thickness(6, 2);
-            _shelf.Children.Add(new VerticalStackLayout { Spacing = 2, Margin = new Thickness(0, 0, 4, 6), WidthRequest = 100, Children = { tile, sell } });
+                var all = Ui.Button($"counter.sellall.{row.Id}", "All", () => { _sell[captured.Id] = StoreCounterPresenter.AllQuantity(captured.Quantity); Refresh(); session.Signal("counter.sellchosen"); },
+                    ButtonKind.Option, fontSize: 11.5);
+                all.MinimumHeightRequest = 30;
+                all.Padding = new Thickness(6, 2);
+                cell = new VerticalStackLayout { Spacing = 2, WidthRequest = 76, Children = { tile, all } };
+            }
+            _shelf.Children.Add(cell);
         }
-        foreach (var fish in fishes)
+        foreach (var fishRow in fishRows)
         {
-            var captured = fish;
-            var tile = ItemArt.FishTile($"counter.fish.{fish.Index}", fish, false, () => { });
-            var sell = Ui.Button($"counter.sellfish.{fish.Index}", $"Sell · +{fish.StorePrice}", () =>
-            {
-                var result = session.Execute(new SellFish(captured.Index));
-                if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
-                Refresh();
-            }, weekday ? ButtonKind.Option : ButtonKind.NotYet, fontSize: 11.5);
-            sell.MinimumHeightRequest = 34;
-            sell.Padding = new Thickness(6, 2);
-            _shelf.Children.Add(new VerticalStackLayout { Spacing = 2, Margin = new Thickness(0, 0, 4, 6), WidthRequest = 100, Children = { tile, sell } });
+            var captured = fishRow;
+            bool chosen = _sellFish.Contains(fishRow.Fish.Index);
+            var tile = ItemArt.FishTile($"counter.fish.{fishRow.Fish.Index}", fishRow.Fish, chosen, () => ToggleFish(captured), dimmed: !fishRow.Enabled, note: fishRow.Enabled ? null : "In the shed");
+            _shelf.Children.Add(tile);
         }
-        if (stacks.Count == 0 && fishes.Count == 0) _shelf.Children.Add(Ui.Text("You aren't carrying anything the store buys. The shed's produce counts too once it's in the satchel or the shed.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));
+        if (rows.Count == 0 && fishRows.Count == 0)
+            _shelf.Children.Add(Ui.Text("You aren't carrying anything the store buys. Produce in the satchel or shed shows up here.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));
+
+        // The basket: one line for each thing chosen.
+        foreach (var row in rows.Where(r => _sell.GetValueOrDefault(r.Id) > 0))
+        {
+            var captured = row;
+            int qty = _sell[row.Id];
+            int price = session.SellTotal(new SellItems([new SellEntry(row.ItemId, row.Quality, qty)]));
+            _basketLines.Children.Add(BasketLine($"{row.Name} ×{qty}", price, $"counter.minus.{row.Id}", () =>
+            {
+                _sell[captured.Id] = Math.Max(0, _sell[captured.Id] - 1);
+                Refresh();
+            }));
+        }
+        foreach (var fishRow in fishRows.Where(f => _sellFish.Contains(f.Fish.Index)))
+        {
+            var captured = fishRow;
+            _basketLines.Children.Add(BasketLine($"{fishRow.Fish.Name} {fishRow.Fish.LengthCm} cm", fishRow.Fish.StorePrice, $"counter.minus.fish.{fishRow.Fish.Index}", () =>
+            {
+                _sellFish.Remove(captured.Fish.Index);
+                Refresh();
+            }));
+        }
+
+        var command = SellCommand(rows, fishRows);
+        int total = command.Basket.Count == 0 && (command.FishIndexes?.Count ?? 0) == 0 ? 0 : session.SellTotal(command);
+        _total.Text = $"Total {total}";
+        bool ready = total > 0 && weekday;
+        _buy.Text = total > 0 ? $"Sell for {total}" : "Sell";
+        _buy.Kind = ready ? ButtonKind.Main : ButtonKind.NotYet;
+        _buy.AutomationId = ready ? "counter.sell.confirm" : "counter.sell.empty";   // the tutorial lights the confirm button only once something is chosen
+        _buy.OnTap = () => SellChosen(rows, fishRows, weekday);
+        _stall.IsVisible = true;
+        _stall.Kind = StoreCounterPresenter.StallIsMainAction(weekday) ? ButtonKind.Main : ButtonKind.Option;   // at the weekend the stall is the way forward
+        if (total == 0 && (rows.Count > 0 || fishRows.Count > 0)) _hint.Text = "Tap what you want to sell, or All for the whole stack.\n" + _hint.Text;
+    }
+
+    private SellItems SellCommand(IReadOnlyList<SellRow> rows, IReadOnlyList<SellFishRow> fishRows) =>
+        new(rows.Where(r => r.Enabled && _sell.GetValueOrDefault(r.Id) > 0).Select(r => new SellEntry(r.ItemId, r.Quality, _sell[r.Id])).ToList(),
+            fishRows.Where(f => f.Enabled && _sellFish.Contains(f.Fish.Index)).Select(f => f.Fish.Index).ToList());
+
+    private void AddToSale(SellRow row)
+    {
+        if (!row.Enabled)
+        {
+            Host.Toast(row.Reason ?? StoreCounterPresenter.ShedReason);
+            return;
+        }
+        _sell[row.Id] = StoreCounterPresenter.NextQuantity(row.Quantity, _sell.GetValueOrDefault(row.Id));
+        Refresh();
+        Game.Session?.Signal("counter.sellchosen");
+    }
+
+    private void ToggleFish(SellFishRow row)
+    {
+        if (!row.Enabled)
+        {
+            Host.Toast(row.Reason ?? StoreCounterPresenter.ShedReason);
+            return;
+        }
+        if (!_sellFish.Remove(row.Fish.Index)) _sellFish.Add(row.Fish.Index);
+        Refresh();
+    }
+
+    private void SellChosen(IReadOnlyList<SellRow> rows, IReadOnlyList<SellFishRow> fishRows, bool weekday)
+    {
+        var session = Game.Session;
+        if (session is null) return;
+        if (!weekday) { Host.Toast(StoreCounterPresenter.WeekendRefusal); return; }
+        var command = SellCommand(rows, fishRows);
+        if (command.Basket.Count == 0 && (command.FishIndexes?.Count ?? 0) == 0) { Host.Toast("Choose something to sell first."); return; }
+        var result = session.Execute(command);
+        if (!result.Ok)
+        {
+            Host.Toast(result.Reason ?? "That didn't go through.");
+            return;
+        }
+        if (result.Note is not null) Host.Toast(result.Note);
+        _sell.Clear();
+        _sellFish.Clear();
+        Refresh();
+    }
+
+    private Grid BasketLine(string text, int price, string minusId, Action onMinus)
+    {
+        var line = new Grid { ColumnSpacing = 6 };
+        line.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        line.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        line.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        var label = Ui.Text(text, 12.5, Fonts.NunitoBold);
+        label.VerticalOptions = LayoutOptions.Center;
+        line.Add(label, 0);
+        var cost = Ui.Text($"{price}", 12.5, Fonts.NunitoExtraBold);
+        cost.VerticalOptions = LayoutOptions.Center;
+        line.Add(cost, 1);
+        line.Add(Ui.RoundButton(minusId, null, onMinus, size: 34, glyph: "−"), 2);
+        return line;
+    }
+
+    /// <summary>A small count badge over a tile's content, like the one on the shelf tiles in the Buy tab.</summary>
+    private static View Badge(View content, int count)
+    {
+        var grid = new Grid();
+        grid.Children.Add(content);
+        grid.Children.Add(new Border
+        {
+            BackgroundColor = Palette.SageDeep,
+            Padding = new Thickness(6, 0),
+            HorizontalOptions = LayoutOptions.End,
+            VerticalOptions = LayoutOptions.Start,
+            StrokeShape = new RoundRectangle { CornerRadius = 9 },
+            StrokeThickness = 0,
+            Content = Ui.Text($"{count}", 11, Fonts.NunitoExtraBold, Palette.Page),
+        });
+        return grid;
     }
 
     private static Border ShelfTile(string id, string name, string price, string icon, int inBasket, Action onTap)

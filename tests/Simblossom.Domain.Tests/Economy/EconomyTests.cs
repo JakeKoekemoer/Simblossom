@@ -301,6 +301,116 @@ public class TransactionServiceTests
         Assert.Equal(5 * 40 * 10, wallet.Coins);
     }
 
+    // ---- 31.3: selling from a list, like buying ----
+
+    [Fact]
+    public void SellItems_PaysOnlyForTheQuantityChosen_AndLeavesTheRest()
+    {
+        var wallet = new Wallet(0);
+        var inv = Inventory();
+        InventoryService.Add(inv, "strawberry", Quality.Fresh, 4);
+
+        var sale = TransactionService.SellItems(wallet, inv, [new SellLine("strawberry", Quality.Fresh, 3)], Monday, 1, Content);
+
+        Assert.True(sale.Result.Ok);
+        Assert.Equal((90, 3), (sale.Coins, sale.Quantity)); // 30 each
+        Assert.Equal(90, wallet.Coins);
+        Assert.Equal(1, inv.Satchel.Count("strawberry"));
+    }
+
+    [Fact]
+    public void SellItems_OnTheWeekend_IsRefused_AndNothingMoves()
+    {
+        var wallet = new Wallet(0);
+        var inv = Inventory();
+        InventoryService.Add(inv, "strawberry", Quality.Fresh, 4);
+
+        var sale = TransactionService.SellItems(wallet, inv, [new SellLine("strawberry", Quality.Fresh, 2)], Saturday, 1, Content);
+
+        Assert.False(sale.Result.Ok);
+        Assert.Equal(TransactionService.WeekendSelling, sale.Result.Reason);
+        Assert.Equal(0, wallet.Coins);
+        Assert.Equal(4, inv.Satchel.Count("strawberry"));
+    }
+
+    [Fact]
+    public void SellItems_NeverTouchesTheShed()
+    {
+        var wallet = new Wallet(0);
+        var inv = Inventory();
+        inv.Storage.AddUpTo("potato", Quality.Standard, 5);
+
+        var sale = TransactionService.SellItems(wallet, inv, [new SellLine("potato", Quality.Standard, 2)], Monday, 1, Content);
+
+        Assert.False(sale.Result.Ok);
+        Assert.Contains("satchel", sale.Result.Reason);
+        Assert.Equal(5, inv.Storage.Count("potato"));
+        Assert.Equal(0, wallet.Coins);
+    }
+
+    [Fact]
+    public void SellItems_AskingForMoreThanTheSatchelHolds_IsRefused()
+    {
+        var wallet = new Wallet(0);
+        var inv = Inventory();
+        InventoryService.Add(inv, "potato", Quality.Standard, 2);
+
+        var sale = TransactionService.SellItems(wallet, inv, [new SellLine("potato", Quality.Standard, 3)], Monday, 1, Content);
+
+        Assert.False(sale.Result.Ok);
+        Assert.Equal(2, inv.Satchel.Count("potato"));
+    }
+
+    [Fact]
+    public void SellItems_IsAllOrNothing_AcrossLines()
+    {
+        var wallet = new Wallet(0);
+        var inv = Inventory();
+        InventoryService.Add(inv, "potato", Quality.Standard, 5);
+
+        var sale = TransactionService.SellItems(wallet, inv,
+            [new SellLine("potato", Quality.Standard, 2), new SellLine("strawberry", Quality.Fresh, 1)], Monday, 1, Content);
+
+        Assert.False(sale.Result.Ok);
+        Assert.Equal(5, inv.Satchel.Count("potato"));   // the good line was not sold either
+        Assert.Equal(0, wallet.Coins);
+    }
+
+    [Fact]
+    public void SellItems_RoundsOncePerLine_AsSellStackDoes()
+    {
+        var wallet = new Wallet(0);
+        var inv = Inventory();
+        InventoryService.Add(inv, "lettuce", Quality.Standard, 7);
+
+        var total = TransactionService.SaleTotal([new SellLine("lettuce", Quality.Standard, 7)], 1, Content, 920);
+        var sale = TransactionService.SellItems(wallet, inv, [new SellLine("lettuce", Quality.Standard, 7)], Monday, 1, Content, 920);
+
+        Assert.Equal(total, sale.Coins);
+        Assert.Equal(PricingService.WholesaleTotal(Content.Item("lettuce"), Quality.Standard, 1, 7, 920, Content), sale.Coins);
+    }
+
+    [Fact]
+    public void SellItems_WithNothingChosen_IsRefused()
+    {
+        var sale = TransactionService.SellItems(new Wallet(0), Inventory(), [], Monday, 1, Content);
+        Assert.False(sale.Result.Ok);
+    }
+
+    [Fact]
+    public void SellItems_TwoLinesOfTheSameStack_AreCountedTogether()
+    {
+        var wallet = new Wallet(0);
+        var inv = Inventory();
+        InventoryService.Add(inv, "potato", Quality.Standard, 3);
+
+        var sale = TransactionService.SellItems(wallet, inv,
+            [new SellLine("potato", Quality.Standard, 2), new SellLine("potato", Quality.Standard, 2)], Monday, 1, Content);
+
+        Assert.False(sale.Result.Ok);   // 4 asked, 3 held
+        Assert.Equal(3, inv.Satchel.Count("potato"));
+    }
+
     [Fact]
     public void SellStack_OnlySellsThatQuality()
     {

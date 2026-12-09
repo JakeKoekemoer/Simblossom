@@ -128,9 +128,10 @@ Check 'satchel: the kept fish are tiles on the Produce tab' (Has 'satchel.fish.0
 Shot 'P14-fishing-13-satchel-fish'
 Send-Debug 'closepanels' 500
 Send-Debug 'screen counter:sell' 900
-Check 'counter: each fish has a Sell row' (Has 'counter.sellfish.0')
+Check 'counter: each fish is a tile to choose' (Has 'counter.fish.0')
 Shot 'P14-fishing-14-counter-fish'
-[void](Tap-Id 'counter.sellfish.0' 900)
+[void](Tap-Id 'counter.fish.0' 700)
+[void](Tap-Id 'counter.sell.confirm' 900)
 Check 'counter: selling a fish says what it fetched' (((Get-Toasts) -join '|') -like '*Sold*coins*') ((Get-Toasts) -join '|')
 
 # 8. The rod recipes at the workshop.

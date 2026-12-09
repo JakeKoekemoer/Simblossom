@@ -63,9 +63,13 @@ Check 'store: Give a gift opens the picker with what you carry' (Has 'talk.gift.
 Shot 'P7-05-gift-picker'
 [void](Tap-Id 'talk.gift.lettuce.standard' 1000)
 Check 'store: a gift is given once a week' ((Label-Of 'talk.gift') -like 'Gift given*') (Label-Of 'talk.gift')
-Check 'store: Sell offers the best stack on a weekday' (Has 'store.sell') (Label-Of 'store.sell')
-[void](Tap-Id 'store.sell' 1000)
-Check 'store: selling removes the choice' (-not (Has 'store.sell'))
+Check 'store: Sell opens a list, it does not sell at once (31.3)' (Has 'store.sell') (Label-Of 'store.sell')
+$coinsBeforeList = Coins-Now
+[void](Tap-Id 'store.sell' 1200)
+Check 'store: Sell opens the counter on the Sell tab' ((Screen-Is 'counter') -and ((@((Get-Map).Controls.Keys) -like 'counter.sellall.*').Count -ge 1))
+Check 'store: nothing was sold by opening the list' ((Coins-Now) -eq $coinsBeforeList)
+[void](Tap-Id 'counter.back' 1000)
+Check 'store: closing the counter returns to the shopkeeper' (Screen-Is 'store')
 
 # ---- Store counter ----
 [void](Tap-Id 'store.seeds' 1200)
@@ -84,13 +88,17 @@ Check 'counter: Buy pays and empties the basket' ((Coins-Now) -lt $before -and (
 [void](Tap-Id 'counter.buy' 700)
 Check 'counter: buying an empty basket says why' (@((Get-Toasts) -match 'empty').Count -gt 0)
 [void](Tap-Id 'counter.tab.sell' 900)
-Check 'counter: the Sell tab lists stacks with Sell all' ((@((Get-Map).Controls.Keys) -like 'counter.sellall.*').Count -ge 1)
+Check 'counter: the Sell tab lists stacks with an All chip' ((@((Get-Map).Controls.Keys) -like 'counter.sellall.*').Count -ge 1)
 Shot 'P7-08-counter-sell'
 $map = Get-Map
 $sellKey = @($map.Controls.Keys) -like 'counter.sellall.*' | Select-Object -First 1
 $before = Coins-Now
-if ($sellKey) { [void](Tap-Id $sellKey 1000) }
-Check 'counter: Sell all adds coins' ((Coins-Now) -gt $before) "$before -> $(Coins-Now)"
+if ($sellKey) { [void](Tap-Id $sellKey 900) }
+Check 'counter: All puts the stack in the basket and shows the total' ((Label-Of 'counter.total') -match 'Total [1-9]') (Label-Of 'counter.total')
+Check 'counter: choosing alone sells nothing' ((Coins-Now) -eq $before) "$before -> $(Coins-Now)"
+Shot 'P31-04-counter-sell-basket'
+[void](Tap-Id 'counter.sell.confirm' 1000)
+Check 'counter: Sell for N adds coins' ((Coins-Now) -gt $before) "$before -> $(Coins-Now)"
 [void](Tap-Id 'counter.back' 1000)
 Check 'counter: back returns to the shopkeeper' (Screen-Is 'store')
 [void](Tap-Id 'store.leave' 1000)

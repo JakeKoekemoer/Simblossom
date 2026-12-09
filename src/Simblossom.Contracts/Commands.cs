@@ -105,6 +105,12 @@ public sealed record BasketEntry(string Id, bool IsSeed, int Quantity);
 public sealed record BuyItems(IReadOnlyList<BasketEntry> Basket) : ICommand;
 public sealed record SellStack(string ItemId, QualityLevel Quality) : ICommand;
 
+/// <summary>31.3: one line of the sell list: how many of a stack in the satchel to sell.</summary>
+public sealed record SellEntry(string ItemId, QualityLevel Quality, int Quantity);
+
+/// <summary>31.3: "Sell for N": the chosen lines and the chosen fish (indexes into the fish list), all or nothing.</summary>
+public sealed record SellItems(IReadOnlyList<SellEntry> Basket, IReadOnlyList<int>? FishIndexes = null) : ICommand;
+
 // Fields
 /// <summary>Builds the next fence level round a field (one level at a time).</summary>
 public sealed record UpgradeFence(string FieldId) : ICommand;

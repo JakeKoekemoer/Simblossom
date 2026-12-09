@@ -101,6 +101,7 @@ public sealed partial class GameSession
         StoreAllProduce => DoStoreAll(),
         BuyItems c => DoBuy(c.Basket),
         SellStack c => DoSell(c.ItemId, (Quality)c.Quality),
+        SellItems c => DoSellItems(c),
         SetPace c => DoSetPace((Pace)c.Pace),
         _ => DispatchMore(command),
     };

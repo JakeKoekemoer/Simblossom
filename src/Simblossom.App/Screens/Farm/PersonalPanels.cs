@@ -38,7 +38,7 @@ public static class ItemArt
     };
 
     /// <summary>A fish tile (SB-11): the fish in its own colours, its name and length; its price in words sits underneath.</summary>
-    public static Border FishTile(string id, FishRow fish, bool selected, Action onTap, double width = 76)
+    public static Border FishTile(string id, FishRow fish, bool selected, Action onTap, double width = 76, bool dimmed = false, string? note = null)
     {
         var name = Ui.Text(fish.Name, 9.5, Fonts.NunitoBold, Palette.MutedText);
         name.HorizontalTextAlignment = TextAlignment.Center;
@@ -60,13 +60,26 @@ public static class ItemArt
             StrokeShape = new RoundRectangle { CornerRadius = 12 },
             Content = new VerticalStackLayout { Spacing = 0, Children = { new Grid { HeightRequest = 40, Children = { art } }, length, name } },
         };
+        Dim(tile, dimmed, note, (VerticalStackLayout)tile.Content);
         SemanticProperties.SetDescription(tile, fish.Words);
         tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(onTap) });
         return tile;
     }
 
+    /// <summary>
+    /// 31.3: a greyed-out tile: paler, with its reason in words under the name (colour is never the only cue). It stays tappable, so tapping can say why.
+    /// </summary>
+    private static void Dim(Border tile, bool dimmed, string? note, VerticalStackLayout content)
+    {
+        if (note is not null) content.Children.Add(Ui.Text(note, 9, Fonts.NunitoBold, Palette.MutedText));
+        if (!dimmed) return;
+        tile.BackgroundColor = Palette.PageShade;
+        tile.Opacity = 0.6;
+        tile.HeightRequest = 98;
+    }
+
     /// <summary>A stack tile: the picture, the count, and the quality as an icon with its word underneath.</summary>
-    public static Border StackTile(string id, StackSnapshot stack, bool selected, Action onTap, double width = 76)
+    public static Border StackTile(string id, StackSnapshot stack, bool selected, Action onTap, double width = 76, bool dimmed = false, string? note = null)
     {
         var count = Ui.Text($"×{stack.Quantity}", 12, Fonts.NunitoExtraBold);
         count.HorizontalTextAlignment = TextAlignment.Center;
@@ -92,6 +105,7 @@ public static class ItemArt
             StrokeShape = new RoundRectangle { CornerRadius = 12 },
             Content = new VerticalStackLayout { Spacing = 0, Children = { art, count, name } },
         };
+        Dim(tile, dimmed, note, (VerticalStackLayout)tile.Content);
         SemanticProperties.SetDescription(tile, $"{stack.Name}, {stack.Quality}, {stack.Quantity}");
         tile.GestureRecognizers.Add(new TapGestureRecognizer { Command = new Command(onTap) });
         return tile;

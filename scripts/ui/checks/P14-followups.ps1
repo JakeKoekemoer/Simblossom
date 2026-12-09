@@ -15,10 +15,10 @@ Send-Debug 'date 6' 400
 Send-Debug 'catch minnow' 900
 [void](Tap-Id 'farm.catch.keep' 700)
 Send-Debug 'screen counter:sell' 1200
-Check 'weekend: the counter shows the fish with a Sell button' (Has 'counter.sellfish.0')
+Check 'weekend: the counter shows the fish as a greyed tile' (Has 'counter.fish.0')
 Check 'weekend: the hint says the market stall will take them' ((Label-Of 'counter.hint') -like '*weekdays*Today the market stall will take them*') (Label-Of 'counter.hint')
 Shot 'P14-followups-01-counter-weekend'
-[void](Tap-Id 'counter.sellfish.0' 900)
+[void](Tap-Id 'counter.fish.0' 900)
 Check 'weekend: tapping Sell says fish and produce sell at the market stall' (((Get-Toasts) -join '|') -like '*fish on weekdays*market stall*') ((Get-Toasts) -join '|')
 Shot 'P14-followups-02-weekend-refusal'
 
@@ -27,7 +27,8 @@ Send-Debug 'date 2' 400
 Send-Debug 'screen farm' 600
 Send-Debug 'screen counter:sell' 1200
 Check 'weekday: the hint is the wholesale line' ((Label-Of 'counter.hint') -like '*wholesale price*') (Label-Of 'counter.hint')
-[void](Tap-Id 'counter.sellfish.0' 900)
+[void](Tap-Id 'counter.fish.0' 700)
+[void](Tap-Id 'counter.sell.confirm' 900)
 Check 'weekday: selling the fish says what it fetched' (((Get-Toasts) -join '|') -like '*Sold*coins*') ((Get-Toasts) -join '|')
 
 Finish-Checks 'P14-followups'

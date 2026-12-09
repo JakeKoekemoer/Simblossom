@@ -170,6 +170,9 @@ public static class StoreCatalog
     }
 }
 
+/// <summary>One line of a sale: how many of a stack the player chose to sell (31.3).</summary>
+public readonly record struct SellLine(string ItemId, Quality Quality, int Quantity);
+
 public readonly record struct SaleOutcome(ActionResult Result, int Coins, int Quantity);
 
 /// <summary>Buying and selling at the store counter. Money is whole numbers; a refusal always says why.</summary>
@@ -239,6 +242,51 @@ public static class TransactionService
         wallet.Ledger.Sold(itemId, quantity);
         return new SaleOutcome(ActionResult.Done, coins, quantity);
     }
+
+    /// <summary>What "Sell for N" would pay for a list of lines: each line priced as a whole and rounded once (31.3).</summary>
+    public static int SaleTotal(IReadOnlyList<SellLine> lines, int storeLevel, GameContent content, int charmPerMille = 1000)
+    {
+        int total = 0;
+        foreach (var line in Merge(lines))
+            if (line.Quantity > 0 && content.Items.ContainsKey(line.ItemId))
+                total += SaleValue(new ItemStack(line.ItemId, line.Quality, line.Quantity), storeLevel, content, charmPerMille);
+        return total;
+    }
+
+    /// <summary>
+    /// 31.3: "Sell for N": the lines the player chose from the list, all or nothing, like <see cref="Buy"/>. Only what is in the satchel can be sold
+    /// (the shed's stock has to come out first), weekdays only, and no line may ask for more than the satchel holds.
+    /// </summary>
+    public static SaleOutcome SellItems(Wallet wallet, PlayerInventory inventory, IReadOnlyList<SellLine> lines, GameDate date,
+        int storeLevel, GameContent content, int charmPerMille = 1000)
+    {
+        var merged = Merge(lines).Where(l => l.Quantity > 0).ToList();
+        if (merged.Count == 0) return new SaleOutcome(ActionResult.Refused("Choose something to sell first."), 0, 0);
+        if (!date.IsStoreBuyingDay) return new SaleOutcome(ActionResult.Refused(WeekendSelling), 0, 0);
+
+        foreach (var line in merged)
+        {
+            if (!content.Items.TryGetValue(line.ItemId, out var item) || !item.CanBeSold) return new SaleOutcome(ActionResult.Refused(NotForSale), 0, 0);
+            if (inventory.Satchel.Count(line.ItemId, line.Quality) < line.Quantity)
+                return new SaleOutcome(ActionResult.Refused(inventory.Storage.Count(line.ItemId, line.Quality) + inventory.Crops.Count(line.ItemId, line.Quality) > 0
+                    ? "Bring that out of the shed into your satchel first." : "You don't have that many in your satchel."), 0, 0);
+        }
+
+        int coins = 0, quantity = 0;
+        foreach (var line in merged)
+        {
+            coins += SaleValue(new ItemStack(line.ItemId, line.Quality, line.Quantity), storeLevel, content, charmPerMille);
+            quantity += line.Quantity;
+            inventory.Satchel.Remove(line.ItemId, line.Quality, line.Quantity);
+            wallet.Ledger.Sold(line.ItemId, line.Quantity);
+        }
+        wallet.Earn(coins, Records.CoinFlow.Store);
+        return new SaleOutcome(ActionResult.Done, coins, quantity);
+    }
+
+    /// <summary>Two lines for the same stack count as one, so the satchel check cannot be passed twice.</summary>
+    private static IEnumerable<SellLine> Merge(IReadOnlyList<SellLine> lines) =>
+        lines.GroupBy(l => (l.ItemId, l.Quality)).Select(g => new SellLine(g.Key.ItemId, g.Key.Quality, g.Sum(l => l.Quantity)));
 
     /// <summary>Sells one fish from the satchel at the store counter (SB-11). Weekdays only, like produce.</summary>
     public static SaleOutcome SellFish(Wallet wallet, PlayerInventory inventory, Fishing.FishItem fish, GameDate date, GameContent content, int charmPerMille = 1000)

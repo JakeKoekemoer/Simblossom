@@ -20,7 +20,6 @@ public sealed class ConversationScreen : GameScreen
     private readonly Border _giftPicker;
     private readonly FlexLayout _giftGrid = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start, Padding = new Thickness(2, 4) };
     private string _residentId = "shopkeeper";
-    private bool _soldHere;
 
     public ConversationScreen(ScreenHost host, bool isStore) : base(isStore ? "store" : "resident", host, isPanel: false)
     {
@@ -78,7 +77,6 @@ public sealed class ConversationScreen : GameScreen
     {
         _residentId = _isStore ? "shopkeeper" : argument ?? _residentId;
         _giftPicker.IsVisible = false;
-        _soldHere = false;
         var session = Game.Session;
         if (session is null) return;
 
@@ -159,14 +157,12 @@ public sealed class ConversationScreen : GameScreen
 
         if (_isStore)
         {
-            var sellable = session.Snapshot.Inventory.Satchel.Concat(session.Snapshot.Inventory.Storage).Concat(session.Snapshot.Inventory.CropStacks)
-                .Where(s => s.SellValue > 0).OrderByDescending(s => s.SellValue).FirstOrDefault();
-            if (sellable is not null && !_soldHere)
+            var inventory = session.Snapshot.Inventory;
+            if (StoreCounterPresenter.SellRows(inventory, true).Count > 0 || inventory.FishList.Count > 0)
             {
-                var stack = sellable;
+                // 31.3: selling is a list first, like buying; this opens it on the Sell tab
                 bool weekday = session.State.Date.IsStoreBuyingDay;
-                _choices.Children.Add(Ui.Button("store.sell", $"Sell {stack.Quantity} {stack.Name.ToLowerInvariant()} · +{stack.SellValue}", () => Sell(stack),
-                    weekday ? ButtonKind.Option : ButtonKind.NotYet, fontSize: 13.5));
+                _choices.Children.Add(Ui.Button("store.sell", "Sell your produce ›", () => Host.Go("counter:sell"), weekday ? ButtonKind.Option : ButtonKind.NotYet, fontSize: 13.5));
             }
             if (!session.IsPractice && Simblossom.Domain.Story.StoryService.Chapter(session.State) == 1 && !Simblossom.Domain.Story.StoryService.IsDone(session.State, "c1g"))
             {
@@ -192,20 +188,6 @@ public sealed class ConversationScreen : GameScreen
         var result = session.Execute(new ChatWith(_residentId));
         if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
         Say(session.ChatLine(_residentId));
-        Refresh();
-    }
-
-    private void Sell(StackSnapshot stack)
-    {
-        var session = Game.Session;
-        if (session is null) return;
-        var result = session.Execute(new SellStack(stack.ItemId, stack.Quality));
-        if (!result.Ok && result.Reason is not null) Host.Toast(result.Reason);
-        else
-        {
-            _soldHere = true;
-            Say("Good produce. I'll have it on the shelf by noon.");
-        }
         Refresh();
     }
 

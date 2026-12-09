@@ -284,7 +284,9 @@ Check 'sell: with the Sell tab open the one ring moves to a Sell all button' ((R
 Check 'clear (P20): the card is not over the ring: sell: with the Sell tab open the one ring moves to a Sell al' (Card-Clear)
 Shot 'P14-sell'
 $coinsBefore = (Label-Of 'counter.coins')
-[void](Tap-Prefix 'counter.sellall.' 1500)
+[void](Tap-Prefix 'counter.sellall.' 900)
+Check 'sell: once the stack is chosen the one ring moves to the Sell button' ((Wait-Step 'Sell your crops' 4) -and (Ring-Around 'counter.sell.confirm') -and -not (Ring-Around 'counter.sellall.'))
+[void](Tap-Id 'counter.sell.confirm' 1500)
 Check 'sell: selling a stack moves on to going back to Buy' (Wait-Step 'Back to Buy' 6) (Label-Of 'tutorial.title')
 Check 'sell: the store paid for it on a weekday' ((Label-Of 'counter.coins') -ne $coinsBefore) "$coinsBefore -> $(Label-Of 'counter.coins')"
 Check 'buy: the ring is on the Buy tab' (Ring-Around 'counter.tab.buy')

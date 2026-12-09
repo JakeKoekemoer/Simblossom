@@ -336,9 +336,9 @@
       "wait": "sold",
       "screen": "counter",
       "position": "bottom",
-      "focus": "hud:counter.tab.sell,hud:counter.sellall.*",
+      "focus": "hud:counter.tab.sell,hud:counter.sellall.*,hud:counter.sell.confirm",
       "title": "Sell your crops",
-      "text": "Open the Sell tab and press Sell all beside your lettuce. The store buys on weekdays; the market is for weekends.",
+      "text": "Open the Sell tab, press All beside your lettuce, then press the Sell button to see the coins. The store buys on weekdays; the market is for weekends.",
       "reply": "Coins! Can I keep one?"
     },
     {
