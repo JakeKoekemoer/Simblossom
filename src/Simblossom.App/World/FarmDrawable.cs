@@ -47,6 +47,7 @@ public sealed class FarmDrawable : IDrawable
 
     private static readonly Color Meadow = Color.FromArgb("#A5BF7A");
     private static readonly Color Ink = Color.FromArgb("#5A4334");
+    private static readonly Color Berry = Color.FromArgb("#C4553F");   // the palette's Berry
     private static readonly Color Page = Color.FromArgb("#FBF5E8");
     private static readonly float[] DashPattern = [3f, 2.2f];
     private static readonly Color WetSoil = Color.FromRgba(46, 30, 20, 92);
@@ -114,6 +115,12 @@ public sealed class FarmDrawable : IDrawable
 
     /// <summary>SB-19: faint dashed circles on empty decor spots, only while there is something to place or move.</summary>
     public bool ShowEmptyDecorSpots { get; set; }
+
+    /// <summary>31.6: the Tidy sheet's "Show the clutter" is on: every bit of clutter and every empty decor spot is ringed until it is switched off.</summary>
+    public bool HighlightClutter { get; set; }
+
+    private GameSnapshot? _marksFor;
+    private IReadOnlyList<Simblossom.Engine.TidyMark> _marks = [];
 
     public bool StrongOutlines { get; set; }
 
@@ -323,6 +330,7 @@ public sealed class FarmDrawable : IDrawable
         // 7. Selection outline, effects, debug overlay.
         if (SelectedPlotId is not null && Layout.FindPlot(SelectedPlotId) is { } selected) DrawPlotOutline(canvas, selected);
         if (ShowEmptyDecorSpots) DrawEmptyDecorSpots(canvas, state, cull);
+        if (HighlightClutter) DrawTidyMarks(canvas, session, snapshot, cull);
         if (session.FishingActive && Layout.Pond is { } pond) DrawFishing(canvas, session, pond);
         Effects?.Draw(canvas, camera);
         if (ShimmerAlpha > 0.001f)
@@ -627,6 +635,47 @@ public sealed class FarmDrawable : IDrawable
     }
 
     // ---- outlines ----
+
+    /// <summary>
+    /// 31.6: clutter gets a bold ring with a cross; an empty decor spot a thin ring with a plus, so the two read apart without colour. The marks are
+    /// found again only when the game state has changed (the snapshot is cached until then), so a frame allocates nothing.
+    /// </summary>
+    private void DrawTidyMarks(ICanvas canvas, GameSession session, GameSnapshot snapshot, RectF cull)
+    {
+        if (!ReferenceEquals(_marksFor, snapshot))
+        {
+            _marks = Simblossom.Engine.TidyMarks.Of(Layout, session.State);
+            _marksFor = snapshot;
+        }
+        float zoom = Camera.Zoom;
+        canvas.StrokeLineJoin = LineJoin.Round;
+        canvas.StrokeLineCap = LineCap.Round;
+        for (int i = 0; i < _marks.Count; i++)
+        {
+            var mark = _marks[i];
+            if (!cull.Contains(mark.X, mark.Y)) continue;
+            bool clutter = mark.Kind == Simblossom.Engine.TidyMarkKind.Clutter;
+            var c = Camera.WorldToScreen(new Vector2(mark.X, mark.Y - (clutter ? 8f : 0f)));
+            float rx = (clutter ? 20f : 14f) * zoom, ry = (clutter ? 15f : 9f) * zoom;
+            canvas.StrokeColor = Page;
+            canvas.StrokeSize = (clutter ? 5f : 4f) * MathF.Max(1f, zoom);
+            canvas.DrawEllipse(c.X - rx, c.Y - ry, rx * 2, ry * 2);
+            canvas.StrokeColor = clutter ? Berry : Ink;
+            canvas.StrokeSize = (clutter ? 2.6f : 1.6f) * MathF.Max(1f, zoom);
+            canvas.DrawEllipse(c.X - rx, c.Y - ry, rx * 2, ry * 2);
+            float k = MathF.Max(3f, 4f * zoom);
+            if (clutter)
+            {
+                canvas.DrawLine(c.X - k, c.Y - k * 0.7f, c.X + k, c.Y + k * 0.7f);
+                canvas.DrawLine(c.X - k, c.Y + k * 0.7f, c.X + k, c.Y - k * 0.7f);
+            }
+            else
+            {
+                canvas.DrawLine(c.X - k, c.Y, c.X + k, c.Y);
+                canvas.DrawLine(c.X, c.Y - k * 0.7f, c.X, c.Y + k * 0.7f);
+            }
+        }
+    }
 
     private void DrawEmptyDecorSpots(ICanvas canvas, GameState state, RectF cull)
     {

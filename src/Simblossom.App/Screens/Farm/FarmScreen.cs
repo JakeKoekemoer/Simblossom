@@ -160,6 +160,7 @@ public sealed partial class FarmScreen : Grid
                 break;
             case DayEnded ended:
                 CloseCards();
+                if (_showClutterDots) SetClutterHighlight(false);
                 // The sprinklers run as the day begins.
                 foreach (var head in Simblossom.Domain.Farming.SprinklerService.Placed(_session!.State)) PuffAt(head.PlotId, EffectKind.Spray);
                 if (NavigateHandles("morning")) Navigate?.Invoke("morning");

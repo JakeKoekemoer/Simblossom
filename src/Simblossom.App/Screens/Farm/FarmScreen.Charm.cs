@@ -10,6 +10,16 @@ public sealed partial class FarmScreen
     private Label _clutterLegend = null!;
     private bool _showClutterDots;
 
+    /// <summary>31.6: rings every bit of clutter and every empty decor spot on the farm until it is switched off (the sheet, the day ending or Hide does that).</summary>
+    private void SetClutterHighlight(bool on)
+    {
+        _showClutterDots = on;
+        _clutterLegend.IsVisible = on;
+        Canvas.Scene.HighlightClutter = on;
+        _overviewMap?.Invalidate();
+        Canvas.Wake();
+    }
+
     /// <summary>Opens the Charm sheet (the HUD pill, and the Morning summary's shortcut).</summary>
     public void ShowCharmSheet()
     {
@@ -56,13 +66,12 @@ public sealed partial class FarmScreen
         rows.Children.Add(next);
 
         var buttons = new HorizontalStackLayout { Spacing = 8, Margin = new Thickness(0, 2, 0, 0) };
-        var where = Ui.Button("charm.sheet.where", _showClutterDots ? "Hide the clutter" : "Where's the clutter?", () =>
+        var where = Ui.Button("charm.sheet.where", _showClutterDots ? "Hide the clutter" : "Show the clutter", () =>
         {
-            _showClutterDots = !_showClutterDots;
-            _clutterLegend.IsVisible = _showClutterDots;
-            _overviewMap?.Invalidate();
-            if (_showClutterDots) MarkClutterFor10Seconds();
-            ShowCharmSheet();
+            SetClutterHighlight(!_showClutterDots);
+            // Showing it closes the sheet so the farm is in view; hiding it keeps the sheet, which now offers "Show the clutter" again.
+            if (_showClutterDots) CloseCards();
+            else ShowCharmSheet();
         }, ButtonKind.Option, fontSize: 11.5);
         where.MinimumHeightRequest = 36;
         where.Padding = new Thickness(10, 2);
@@ -80,22 +89,5 @@ public sealed partial class FarmScreen
         _sheet.Content = rows;
         _sheet.IsVisible = true;
         ReportProbeSoon();
-    }
-
-    /// <summary>Sparkles over every piece of clutter left and every empty decor spot, repeated for about ten seconds.</summary>
-    private void MarkClutterFor10Seconds()
-    {
-        for (int i = 0; i < 5; i++)
-        {
-            Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(i * 2000), () =>
-            {
-                if (_session is null || !_showClutterDots) return;
-                foreach (var spot in Simblossom.Engine.ClutterField.Present(_game.Layout, _session.State))
-                    _effects.Add(EffectKind.WaterSparkle, spot.X, spot.Y - 14);
-                foreach (var spot in Simblossom.Engine.DecorField.Present(_game.Layout, _session.State).Where(s => !_session.State.PlacedDecor.ContainsKey(s.Id)))
-                    _effects.Add(EffectKind.WaterSparkle, spot.X, spot.Y - 6);
-                Canvas.Wake();
-            });
-        }
     }
 }

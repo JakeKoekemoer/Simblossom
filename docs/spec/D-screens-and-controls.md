@@ -401,7 +401,7 @@ Reached from: Menu
 |---|---|---|
 | Settings, Show words on labels | Settings switch | `settings.iconlabels`: off (the default) the building view's markers show only icons; on, they add their words (P30.16). |
 | Farm HUD, charm pill | The stamina pill, tappable | `farm.hud.charm`: label and percent in words ("Untidy -9%"). Opens the Charm sheet. |
-| Charm sheet | Field sheet | `charm.sheet` heading, seven breakdown rows `charm.sheet.row.*`, `charm.sheet.next`, buttons `charm.sheet.where` (sparkles and overview dots for about 10 seconds), `charm.sheet.decorations`, `charm.sheet.close`. |
+| Charm sheet | Field sheet | `charm.sheet` heading, seven breakdown rows `charm.sheet.row.*`, `charm.sheet.next`, buttons `charm.sheet.where` ("Show the clutter" closes the sheet and rings every bit of clutter, a bold ring with a cross, and every empty decor spot, a thin ring with a plus, on the farm until "Hide the clutter" or the day ends; the overview map shows the same as dots, 31.6), `charm.sheet.decorations`, `charm.sheet.close`. |
 | Clutter card | Debris card | "Rubbish pile · Clear it (2 stamina)". No button of its own: the green button (`farm.action`) clears it, as it does rocks, stumps and mushrooms. |
 | Decor sheet and card | Field sheet and card | `farm.decor.sheet`, `farm.decor.place.<id>`, `farm.decor.close`; the card has `farm.decor.move` and `farm.decor.putaway`. Empty decor spots show a faint dashed circle only while something can be placed or moved. |
 | Sell lists and market results | Store counter, market stall | One hint line: "Prices -9% · your farm looks Untidy. Tidy up to earn more." (none when Plain); market results add "Shoppers liked the look of your farm." when charm is above zero. |

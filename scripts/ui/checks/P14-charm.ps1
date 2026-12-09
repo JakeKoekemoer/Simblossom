@@ -76,6 +76,11 @@ Check 'sheet: it lists the seven breakdown rows' ((Has 'charm.sheet.row.clutter'
 Check 'sheet: it says how far the next label is' ((Label-Of 'charm.sheet.next') -like '*more to*') (Label-Of 'charm.sheet.next')
 Shot 'P14-charm-08-sheet-neglected'
 [void](Tap-Id 'charm.sheet.where' 900)
+# 31.6: Show the clutter closes the sheet so the farm is in view, and every bit of clutter stays ringed until Hide.
+Check 'clutter: Show the clutter closes the sheet so the farm can be seen' (-not (Has 'charm.sheet'))
+Shot 'P31-05-clutter-ringed'
+[void](Tap-Id 'farm.hud.charm' 900)
+Check 'clutter: while it is on the same button says Hide the clutter' ((Label-Of 'charm.sheet.where') -like 'Hide*') (Label-Of 'charm.sheet.where')
 [void](Tap-Id 'charm.sheet.close' 600)
 [void](Tap-Id 'farm.hud.overview' 900)
 Check 'overview: the legend names the dots in words' ((Label-Of 'farm.overview.legend') -like '*clutter*decor*') (Label-Of 'farm.overview.legend')

@@ -385,6 +385,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 31.3 | Sell works like buying: a list, a basket, a total, Sell for N; shed stock greyed out. | done | (see git log) | 2940/2941 | UI check in 31.E |
 | 31.4 | Crop bars: vertical, in world space beside each plant, only while the farmer is inside the field. | done | (see git log) | 2947/2948 | Look checked in 31.E |
 | 31.5 | Clutter and debris: used from 28 units away, bigger tap targets, walk stops on reaching. | done | (see git log) | 2954/2955 | UI check in 31.E |
+| 31.6 | Tidy sheet: Show/Hide the clutter rings clutter and empty decor spots on the farm. | done | (see git log) | 2959/2960 | Look checked in 31.E |
 
 ## Unfinished
 _None._
