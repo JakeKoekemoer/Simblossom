@@ -2527,7 +2527,7 @@
   {
    "key": "props/map_skep",
    "file": "assets/props/map_skep.svg",
-   "blob": null,
+   "blob": "f3ccd7fbe4c26769544ef765ecf4a152",
    "present": true,
    "derived_from": "scenes/farm_world_map_nobuildings",
    "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
@@ -2535,7 +2535,7 @@
   {
    "key": "props/map_shedbarrel",
    "file": "assets/props/map_shedbarrel.svg",
-   "blob": null,
+   "blob": "8edacd1e7450a68a20e7fc29f741405a",
    "present": true,
    "derived_from": "scenes/farm_world_map_nobuildings",
    "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
@@ -2543,7 +2543,7 @@
   {
    "key": "props/map_coopboard",
    "file": "assets/props/map_coopboard.svg",
-   "blob": null,
+   "blob": "6c257bd0129e55196367ff7e2cc4c37a",
    "present": true,
    "derived_from": "scenes/farm_world_map_nobuildings",
    "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
@@ -2551,7 +2551,7 @@
   {
    "key": "props/map_cottagecrates",
    "file": "assets/props/map_cottagecrates.svg",
-   "blob": null,
+   "blob": "270d3171d0309b46fcdc53d06a958520",
    "present": true,
    "derived_from": "scenes/farm_world_map_nobuildings",
    "note": "P15.5/P15.6: lifted out of the base map so it can be drawn in front of the building it stands beside (farm-nav.json mapProps)."
@@ -2559,7 +2559,7 @@
   {
    "key": "scenes/farm_world_map_nobuildings",
    "file": "assets/scenes/farm_world_map_nobuildings.svg",
-   "blob": null,
+   "blob": "e75b460305591ea9bba304bc72d64d2d",
    "present": true,
    "derived_from": "scenes/farm_world_map",
    "note": "Runtime base map. Baked-in farmer group and the cottage, tool shed, greenhouse and coop shapes removed (shapes fully inside each building hit box). Small leftovers behind the cottage are covered by the building sprite."
@@ -2567,77 +2567,77 @@
   {
    "key": "ui/icons/creator_tab_skin",
    "file": "assets/ui/icons/creator_tab_skin.svg",
-   "blob": "7a44ccc551a3b40bc156b59c74f7c325",
+   "blob": "e29e99a65ed76c1d7678524e17c3e360",
    "present": true,
    "sha256": "fc58872abb43facb76293b1d3131e132b102761bc218ecdeb4176a25d545d6e9"
   },
   {
    "key": "ui/icons/creator_tab_hair",
    "file": "assets/ui/icons/creator_tab_hair.svg",
-   "blob": "ef3372c29c4542bd8ed0baf3d606e694",
+   "blob": "a03988c818974fd6ec7014070e7904e3",
    "present": true,
    "sha256": "1855c6bac8b0ecc395f03984420ac314292b2acea28381382317b420fd5cbb6e"
   },
   {
    "key": "ui/icons/creator_tab_top",
    "file": "assets/ui/icons/creator_tab_top.svg",
-   "blob": "358ae2c20f2e57208df99733fec8c000",
+   "blob": "bbcc28be214f3ff699010c62697d9b32",
    "present": true,
    "sha256": "8d78bad58f581c9efbec08a5bfb6cb8b8b025bc83d1ecbc0f9e9e7718985283d"
   },
   {
    "key": "ui/icons/creator_tab_bottoms",
    "file": "assets/ui/icons/creator_tab_bottoms.svg",
-   "blob": "501b68373d7639902f22ffcf95845b49",
+   "blob": "fc0ab5b17545f4eb780d9ade23cbf4f6",
    "present": true,
    "sha256": "4d6399e74cfd5d5ab35632698c031eb39fde385e279bfd68dab2972b73897586"
   },
   {
    "key": "ui/icons/creator_tab_shoes",
    "file": "assets/ui/icons/creator_tab_shoes.svg",
-   "blob": "ffe721081c83acd515bec3ea8c73cdbb",
+   "blob": "35d7eaea87ac370599347775dfd57c22",
    "present": true,
    "sha256": "56c830b94bc744a14aaadad840ec1d6685c6f18bae601f764305068325a48438"
   },
   {
    "key": "ui/icons/creator_tab_hat",
    "file": "assets/ui/icons/creator_tab_hat.svg",
-   "blob": "01438d0cbb9761591b0f103ed968cdd0",
+   "blob": "8ec8c8a2d0f00bef3890ad4aacbcb230",
    "present": true,
    "sha256": "a867c047c5017e0b369232f11631f2b97b504280889b59ec2a7577eb1173255e"
   },
   {
    "key": "ui/icons/creator_tab_item",
    "file": "assets/ui/icons/creator_tab_item.svg",
-   "blob": "a7662d51ca7434528ca96c509c02befe",
+   "blob": "64c2e46a080ab6483f83faa35f068390",
    "present": true,
    "sha256": "9e6b6a18d21c567aa53a8f45b3abaf2987f0d69377b4daf52fbf6dc3f24ca3ab"
   },
   {
    "key": "ui/icons/creator_gender_woman",
    "file": "assets/ui/icons/creator_gender_woman.svg",
-   "blob": "85b3ee707fb8746c172cd876e49f73df",
+   "blob": "1034ff1682ab195a7be93bfc7c5f1e10",
    "present": true,
    "sha256": "b8ba9a11c5462c7a4430c5cf58a23d325379f4b6b410d5b188a32125d7c026fc"
   },
   {
    "key": "ui/icons/creator_gender_man",
    "file": "assets/ui/icons/creator_gender_man.svg",
-   "blob": "cb3eb26c5f65f11c5e6e6e21ed112393",
+   "blob": "339d1bf83ddecf69ec6f1f7482dfd258",
    "present": true,
    "sha256": "5a7f7892ef2b3b86ef9f877c2066da10f62611e272783e4edf4f771894772b4b"
   },
   {
    "key": "ui/icons/creator_gender_nb",
    "file": "assets/ui/icons/creator_gender_nb.svg",
-   "blob": "8fe09150383ca37cddff5fc09970615a",
+   "blob": "56cf8b4d3040250c15226e5d4144ea21",
    "present": true,
    "sha256": "cd057f90ba91eb215bbd183f946644dff4916be11d85364597a6f7cc1a4380de"
   },
   {
    "key": "props/clutter_rubbish",
    "file": "assets/props/clutter_rubbish.svg",
-   "blob": "200e7d3e9b0d691894c9bb497c227950",
+   "blob": "9966abb3b92fb282390345f49eac1e4a",
    "present": true,
    "sha256": "06c7dc06d05298684405ced88bfc0cec9dbcd3151cef5e4bb39c6ce25dcba48b",
    "source": "authored for SB-18 (14 Nov 2026)"
@@ -2645,7 +2645,7 @@
   {
    "key": "props/clutter_crate",
    "file": "assets/props/clutter_crate.svg",
-   "blob": "412a90bcd22fc0c8399672fe427bfa59",
+   "blob": "ecae92b085587a9c82e233e1e9a8099f",
    "present": true,
    "sha256": "8b95b806b9632878b51fe676db49dde11e8d460594665a05135691167d8012b6",
    "source": "authored for SB-18 (14 Nov 2026)"
@@ -2653,7 +2653,7 @@
   {
    "key": "props/clutter_tyre",
    "file": "assets/props/clutter_tyre.svg",
-   "blob": "3caa8a097a519c9cc081aaabae3fba51",
+   "blob": "85d8752ab045e50f0b586dfb9bc71f4c",
    "present": true,
    "sha256": "e4a259d06bc6e4991b1f1267e4b2b0d92060784fe8a795ff692bf6b6cb9eb993",
    "source": "authored for SB-18 (14 Nov 2026)"
@@ -2661,7 +2661,7 @@
   {
    "key": "props/clutter_bathtub",
    "file": "assets/props/clutter_bathtub.svg",
-   "blob": "4e4ef0441a9608dc2a077e0a7b992d84",
+   "blob": "a4167cfb0801f3b338f45967bc8d181f",
    "present": true,
    "sha256": "01a26463ab53bb6497a74ec4cd0bceddd3d025f61dd95bd1614727dedc80ff21",
    "source": "authored for SB-18 (14 Nov 2026)"
@@ -2669,7 +2669,7 @@
   {
    "key": "props/clutter_branch",
    "file": "assets/props/clutter_branch.svg",
-   "blob": "f1a75430ceecf2f677fe9f81b27d0a94",
+   "blob": "7e9e577992708bd15f195ae39def9e4a",
    "present": true,
    "sha256": "1ae6600e94b0af73120152858d239171946e25b55c7c3dc55b9ebc058fef35d3",
    "source": "authored for SB-18 (14 Nov 2026)"
@@ -2677,7 +2677,7 @@
   {
    "key": "props/clutter_bramble",
    "file": "assets/props/clutter_bramble.svg",
-   "blob": "31b3945899917a3070dfc9c35899110f",
+   "blob": "69a65ecf32a6e0e70fd53468b7627427",
    "present": true,
    "sha256": "4a212f0fba9292c53d3094e7e88ae33374fc3ca4975c69dd6007d2e104ad4c9f",
    "source": "authored for SB-18 (14 Nov 2026)"
@@ -2685,7 +2685,7 @@
   {
    "key": "props/decor_planter_box",
    "file": "assets/props/decor_planter_box.svg",
-   "blob": "33a8ba14e63b43e3d9f81e7e794a28a3",
+   "blob": "0046ebfbde3e8f9bd68a83e9d116aa34",
    "present": true,
    "sha256": "d2516377172db9ccae25137e00881f8e6d45dd372e3ec218624c270f95d496af",
    "source": "authored for SB-19 (14 Nov 2026)"
@@ -2693,7 +2693,7 @@
   {
    "key": "props/decor_bird_bath",
    "file": "assets/props/decor_bird_bath.svg",
-   "blob": "bab2c8d01fe79a4d142962d8b5135a64",
+   "blob": "50cff227aab1e9c4fdf430152a0217a2",
    "present": true,
    "sha256": "10a3511571377977fc0121b1c648b17a32f46c123edbae1d598dcea70f82e905",
    "source": "authored for SB-19 (14 Nov 2026)"
@@ -2701,7 +2701,7 @@
   {
    "key": "props/decor_bunting",
    "file": "assets/props/decor_bunting.svg",
-   "blob": "e97a362a98cd7d55a2b287cf29a10b2c",
+   "blob": "bdc5b30d33915c82aa38297a3a777052",
    "present": true,
    "sha256": "e46156f0bc1a78634fc3740a9f06201301a92bfeea097e45ef939c36e888f4bb",
    "source": "authored for SB-19 (14 Nov 2026)"
@@ -2709,7 +2709,7 @@
   {
    "key": "props/decor_stepping_stones",
    "file": "assets/props/decor_stepping_stones.svg",
-   "blob": "2fa6ddc1d15469f7d6a0b4007bcb2bb1",
+   "blob": "8b924f242fd4f84ef8ffccec796c09c2",
    "present": true,
    "sha256": "c5c47a73075343dd4a8bedd1d96b0dd5d2ebb716325743eee5ccaa6a2fae4fc9",
    "source": "authored for SB-19 (14 Nov 2026)"
@@ -2717,7 +2717,7 @@
   {
    "key": "props/decor_wind_chime",
    "file": "assets/props/decor_wind_chime.svg",
-   "blob": "d2961712e4e8dfa68c7bc0b403b8f752",
+   "blob": "4676104a13c154e4beb0898c2fa19321",
    "present": true,
    "sha256": "a2e054e91b4256c7bdba858fa0662a24c6494f0c5d0a7f933b9f7ccae08a547f",
    "source": "authored for SB-19 (14 Nov 2026)"
@@ -2725,7 +2725,7 @@
   {
    "key": "props/decor_framed_print",
    "file": "assets/props/decor_framed_print.svg",
-   "blob": "f85650c18ff22c9006b27009c48cfc9e",
+   "blob": "64dd082ec25c31459eb098fdae8b997b",
    "present": true,
    "sha256": "559dff4925a64d1d8aa3d0a28f8f08e7377c1b5009c7b12bea48fa97e495ebe0",
    "source": "authored for SB-19 (14 Nov 2026)"
@@ -2733,7 +2733,7 @@
   {
    "key": "farmer/item_rod",
    "file": "assets/farmer/item_rod.svg",
-   "blob": "fbe3b6895ae2dc220e4b29c4117d9bdc",
+   "blob": "f9b9b5e175cdf36a88fc5452e69a1e8e",
    "present": true,
    "sha256": "e157b1226d157c3fb442c568cdf05f788bf0d655861797f83ff83db2d68ebe88",
    "source": "SB-9 authored for the fishing rod (14 Nov 2026)"
@@ -2741,7 +2741,7 @@
   {
    "key": "ui/icons/rod",
    "file": "assets/ui/icons/rod.svg",
-   "blob": "70b52609354270d9a9389d27f9372540",
+   "blob": "b409c10dd32c0aa6ef08956948e5d433",
    "present": true,
    "sha256": "705e889ec5fc0e6779c359ae19443c96018687be1a3c88eaf4b708b812e00c15",
    "source": "SB-9 authored for the fishing rod (14 Nov 2026)"
@@ -2749,7 +2749,7 @@
   {
    "key": "fish/body_slim",
    "file": "assets/fish/body_slim.svg",
-   "blob": "52b9619e0c4d27bdce617b9e11cf0f75",
+   "blob": "798bd32b88e460b2d5901ce44d67fa4a",
    "present": true,
    "sha256": "2eacbc01a91bd8d86d6a2e9fb9c27b22627c6ef5f854ea762159ef991c83d9c5",
    "source": "SB-12 authored for the pond fish (14 Nov 2026)"
@@ -2757,7 +2757,7 @@
   {
    "key": "fish/body_round",
    "file": "assets/fish/body_round.svg",
-   "blob": "d744a6355e50f816157b408839f5ca73",
+   "blob": "a9b639b0f52da9279f4602bd43c2fe2e",
    "present": true,
    "sha256": "445f86e0338db6dec35b203835d86d0c4eca8c09138f40e7a4d779c501bd89f5",
    "source": "SB-12 authored for the pond fish (14 Nov 2026)"
@@ -2765,7 +2765,7 @@
   {
    "key": "fish/body_long",
    "file": "assets/fish/body_long.svg",
-   "blob": "6170a63933e9a5d3445c097ab52d90c2",
+   "blob": "efa3b74197ba302fa3a35b1306b3b205",
    "present": true,
    "sha256": "a2a506590efb88fb1a685dcded165147a285d4802d7ba332903d0f8a0f23bb5a",
    "source": "SB-12 authored for the pond fish (14 Nov 2026)"
@@ -2773,7 +2773,7 @@
   {
    "key": "fish/body_big",
    "file": "assets/fish/body_big.svg",
-   "blob": "b6b46efd50e78db19bfafd9411515783",
+   "blob": "ea92d4ff8418b1dddb43d0bf58867020",
    "present": true,
    "sha256": "f4100f6477cbad8d2692fc178aa1f5cdf93b8b47006cd2ef64cced0f757fb82d",
    "source": "SB-12 authored for the pond fish (14 Nov 2026)"
@@ -2781,7 +2781,7 @@
   {
    "key": "fish/blossom_carp",
    "file": "assets/fish/blossom_carp.svg",
-   "blob": "7d9db80c669ae359d1c2789d247eff8d",
+   "blob": "a80bff4142add3b5390806ef6078b6fb",
    "present": true,
    "sha256": "ab924992bdfbb15f23f9bc02e6a594d6f455425b7cce1849e5aac69e6ca8df6d",
    "source": "SB-12 authored for the pond fish (14 Nov 2026)"
@@ -2789,7 +2789,7 @@
   {
    "key": "props/bell_flower_still",
    "file": "assets/props/bell_flower_still.svg",
-   "blob": "e49d5dd7c658407f030691a61c7a41c0",
+   "blob": "fe1b63dfc7387ce7eeedc96639c99e99",
    "present": true,
    "sha256": "9b23aa812050c76e2b5b9d5fddf4a3e63ade12d4e3b02ab23266616070c45771",
    "source": "SB-26 authored bell-flower, three frames"
@@ -2797,7 +2797,7 @@
   {
    "key": "props/bell_flower_left",
    "file": "assets/props/bell_flower_left.svg",
-   "blob": "fbe96e10773b1b2a88e1ee44cd1844ad",
+   "blob": "897c9145ab42184b9c967d3375dc8587",
    "present": true,
    "sha256": "900527a481abc83f25b84c50ee6a5ceaf642d5b86d3b4c98428fbd5b45ff4937",
    "source": "SB-26 authored bell-flower, three frames"
@@ -2805,7 +2805,7 @@
   {
    "key": "props/bell_flower_right",
    "file": "assets/props/bell_flower_right.svg",
-   "blob": "f05efb37d5dfa53af69f9e2bf6bff4ae",
+   "blob": "5557133cdb7e1f2c6ea1fc5f24bd6038",
    "present": true,
    "sha256": "2c09efcfb26a067f9b380a95a8baa61c9fa4921cbb9798a60a535a052d79fdd3",
    "source": "SB-26 authored bell-flower, three frames"
@@ -2813,7 +2813,7 @@
   {
    "key": "props/visitor_robin_a",
    "file": "assets/props/visitor_robin_a.svg",
-   "blob": "47b8a9d7b1bbfc92abea5ee939d35cbb",
+   "blob": "0cef8c3af7d34664ad706d71bf8aa440",
    "present": true,
    "sha256": "a2f6066a329c291f069d5e8a15a559bc9aa6e69bcf5186d41b6ec13fd6c49e57",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2821,7 +2821,7 @@
   {
    "key": "props/visitor_robin_b",
    "file": "assets/props/visitor_robin_b.svg",
-   "blob": "b7b1e4f297d6c1a4d01d8d8e9f988931",
+   "blob": "63f63451cb742433b5390f0fdeeabf08",
    "present": true,
    "sha256": "7dcb4dd5fe1d32ee5a2627c0f8c6923ad852180bed574725c6b5553638212d92",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2829,7 +2829,7 @@
   {
    "key": "props/visitor_butterfly_a",
    "file": "assets/props/visitor_butterfly_a.svg",
-   "blob": "d4a1c1d476b264098810a66532a44bad",
+   "blob": "df69983e2c0204cb6ee0740976f88b64",
    "present": true,
    "sha256": "ae8d8c638a2248b67454f9c44a235d0060810d6f6c155786897180204559f6b3",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2837,7 +2837,7 @@
   {
    "key": "props/visitor_butterfly_b",
    "file": "assets/props/visitor_butterfly_b.svg",
-   "blob": "2e96323c5dc6f4207afede71d8032a44",
+   "blob": "dcfd649ca8868ce5203da6daeb20b719",
    "present": true,
    "sha256": "29190be4ad415c09d21c815de092cbcfd4fd3d9d228f5da3ebb5a55dad5b0089",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2845,7 +2845,7 @@
   {
    "key": "props/visitor_hedgehog_a",
    "file": "assets/props/visitor_hedgehog_a.svg",
-   "blob": "30b25368eb4ab5856dbd6928856414d8",
+   "blob": "ae4ee8e72f0a746c2d5ae1639142da31",
    "present": true,
    "sha256": "6503bfaec8e0265edcd1ba0b81a49c22961d9b68653d7afb25f717ac7a9de702",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2853,7 +2853,7 @@
   {
    "key": "props/visitor_hedgehog_b",
    "file": "assets/props/visitor_hedgehog_b.svg",
-   "blob": "9446945f9c4e79d14cffba1f22f1d91b",
+   "blob": "cae5027046a2b4400281d290d1c38912",
    "present": true,
    "sha256": "59336ca734bbb065d0ae6a607ecc8008200ae86914e05e34398171edc3614b79",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2861,7 +2861,7 @@
   {
    "key": "props/visitor_cat_a",
    "file": "assets/props/visitor_cat_a.svg",
-   "blob": "c7af8696fabcd13d610da0244ab49a49",
+   "blob": "f3ea22c1ccada3c48f3af1dd7e2de003",
    "present": true,
    "sha256": "e60e1fca0f3f095b1128e52c945f9f9fbadfc3010aad00eca6c4f155020a1ebf",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2869,7 +2869,7 @@
   {
    "key": "props/visitor_cat_b",
    "file": "assets/props/visitor_cat_b.svg",
-   "blob": "a8b0292d5b7c4f3217cbb29361b45551",
+   "blob": "25017697983a8d3b35f1b4bb26859daf",
    "present": true,
    "sha256": "978bb984c5b2df79acab5521c44015904721863b6744490a6a171e74344dd9c8",
    "source": "SB-28 authored bench visitors, two frames each (scripts/art/gen-visitors.js)"
@@ -2877,7 +2877,7 @@
   {
    "key": "props/bench_plank",
    "file": "assets/props/bench_plank.svg",
-   "blob": "371f776909df6b9b9bb51a0c0ffae643",
+   "blob": "a2acc79694a8d77a13d624864b7c2b64",
    "present": true,
    "sha256": "0c48d0b095758752425696e29fa2f874bf498b8e305a5b1f7e2d613c686a1374",
    "source": "SB-34 plank bench: the bench art without its backrest"
@@ -2885,7 +2885,7 @@
   {
    "key": "farmer/top_vest",
    "file": "assets/farmer/top_vest.svg",
-   "blob": "f8e8ed683efaf921ccdc3a75609b1d39",
+   "blob": "d511bedfe13a72aaf283193a30c2a524",
    "present": true,
    "sha256": "26edb50d8c50017c69adb6ff7f5b48607df386523eff4b424d7796f2cd3837df",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2893,7 +2893,7 @@
   {
    "key": "farmer/top_polo",
    "file": "assets/farmer/top_polo.svg",
-   "blob": "8f74c5d64f277e7de99dea1d6086b893",
+   "blob": "c7b31547e666ba856517846dee73b594",
    "present": true,
    "sha256": "614b52cc7e4dd3d52ec076177bb20e0f6c39370cc225e97a49aac1e9dbb48ae2",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2901,7 +2901,7 @@
   {
    "key": "farmer/top_dots",
    "file": "assets/farmer/top_dots.svg",
-   "blob": "d09635044368b4d76e00d278d7eaa620",
+   "blob": "df3ba1cbeca8428fb61b419c8862393f",
    "present": true,
    "sha256": "1e181a5a1e7f5771ed7f86e1cbf816ee3cc7bb26acce479f4cb762cbb853f8b6",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2909,7 +2909,7 @@
   {
    "key": "farmer/top_bib",
    "file": "assets/farmer/top_bib.svg",
-   "blob": "a89cceaf8b872f39201afc1f22e99929",
+   "blob": "5df5c0abab25453ca0a7f171b0c09f15",
    "present": true,
    "sha256": "d434e33b0dac38c2644f3ea1ca4d529cd930ef0d8d76c837c368b4da397c3c95",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2917,7 +2917,7 @@
   {
    "key": "farmer/legs_cargo",
    "file": "assets/farmer/legs_cargo.svg",
-   "blob": "3aaa210b98750e2e10e6f73bdf6e6226",
+   "blob": "576a2fa46bde6c47b8e379b99ae187c7",
    "present": true,
    "sha256": "15301b147a2508a04b9ca6a9e06fe065bc7f692421014aefad817baa363936e9",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2925,7 +2925,7 @@
   {
    "key": "farmer/legs_rolled",
    "file": "assets/farmer/legs_rolled.svg",
-   "blob": "9ab6df31b31e37e0b6b38df3c64cad8a",
+   "blob": "7435ae7f2ca1cadd7b3f71a9319403e6",
    "present": true,
    "sha256": "26f8734cf88961e41016e146b3f3c64f706a8bcbcfeae0027ac1ce7b5b0c6ff9",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2933,7 +2933,7 @@
   {
    "key": "farmer/legs_wide",
    "file": "assets/farmer/legs_wide.svg",
-   "blob": "736caceb3e8374140a7fa232b6e97e37",
+   "blob": "624a2de2497b37e267626fbd996a217a",
    "present": true,
    "sha256": "398b9e9844ec70853def8da218c7b253b72e5c3c1dae97323ec416ca6ece128f",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2941,7 +2941,7 @@
   {
    "key": "farmer/shoes_sandals",
    "file": "assets/farmer/shoes_sandals.svg",
-   "blob": "30401657a88c0cd26fdeb560c95ea225",
+   "blob": "d23d13ef0546a1e37e9f12194be835c9",
    "present": true,
    "sha256": "f097f4f677a330580ca072e8a782eb3b83ab7dc384e06453f0ba3765f467cf60",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2949,7 +2949,7 @@
   {
    "key": "farmer/shoes_trainers",
    "file": "assets/farmer/shoes_trainers.svg",
-   "blob": "92a4edc3f6ec832d4657615a94606705",
+   "blob": "cce461d2dedbb2dbf0784f00cbf65aa1",
    "present": true,
    "sha256": "9bc08b253d5bffb35bf79c0abc031aac32ed9ed2d377095f2e8496b1d77176fb",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2957,7 +2957,7 @@
   {
    "key": "farmer/hat_beret",
    "file": "assets/farmer/hat_beret.svg",
-   "blob": "4b843d6f1660ea860104f1a69c2ad74e",
+   "blob": "cc21a2893f9c79b42d23039f1c6fa78b",
    "present": true,
    "sha256": "4eaf0e182eddfc5aca4e6b703961efabd00953d49d5ab68a87f13ead86cd6027",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2965,7 +2965,7 @@
   {
    "key": "farmer/hat_bucket",
    "file": "assets/farmer/hat_bucket.svg",
-   "blob": "b3c9b038cb4daa7a7e02d7f27f139de0",
+   "blob": "c8e6414c33984e8704201c600af4346c",
    "present": true,
    "sha256": "29e9d477861d3b3644944819d56e1d390d1adb53d1c50eac3b1a575f857fd485",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2973,7 +2973,7 @@
   {
    "key": "farmer/hat_flowers",
    "file": "assets/farmer/hat_flowers.svg",
-   "blob": "8c2e77779e570278ec3e72c6aa299d70",
+   "blob": "efee457899c95e648e0029d42478618a",
    "present": true,
    "sha256": "e5248f2a0e3a2ee9252a2e77bcf9826da7926502482344a25cab9bdea3c2ced0",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2981,7 +2981,7 @@
   {
    "key": "farmer/item_flowers",
    "file": "assets/farmer/item_flowers.svg",
-   "blob": "fc12d2153c716098764f9e79a230d741",
+   "blob": "75f180800d8fde2c7fb40000436637c1",
    "present": true,
    "sha256": "01ef7dc15ce2ac914ec495a844344d66830b25df3fb4f7070b0c485d5d1ee636",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2989,7 +2989,7 @@
   {
    "key": "farmer/item_lantern",
    "file": "assets/farmer/item_lantern.svg",
-   "blob": "71c00c006ab7f9fb9e5af5c59d309884",
+   "blob": "b9475fb5ce83b645ff171732bea4849c",
    "present": true,
    "sha256": "8e86e4d2dcd2061f71b92edc02a8507b0a4ae0b355d226ef3ed2450276fea8f0",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -2997,7 +2997,7 @@
   {
    "key": "farmer/item_trowel",
    "file": "assets/farmer/item_trowel.svg",
-   "blob": "577f57177ca6e8d45b7a6f6ff62874e3",
+   "blob": "fa356112a6b1059d53fe9280f7443bfa",
    "present": true,
    "sha256": "c1b2d97a38471a546475d6684a4a7299c8a10f0a3556750db8f7be9b12679a52",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -3005,7 +3005,7 @@
   {
    "key": "farmer/item_seeds",
    "file": "assets/farmer/item_seeds.svg",
-   "blob": "4ede40195531e1d7849a5fe120e3c3e7",
+   "blob": "556a79e0dd99e357be3ea930c17abf5f",
    "present": true,
    "sha256": "32ed83958eb34b8b7a9685f3b815089bf9ebca969d9459273a2a58e94c44657c",
    "source": "Phase 17 authored farmer piece (scripts/art/gen-farmer-pieces.js)"
@@ -3013,7 +3013,7 @@
   {
    "key": "farmer/hairf_short_grey",
    "file": "assets/farmer/hairf_short_grey.svg",
-   "blob": "85af857226366e79bc3d04a6c8dac77c",
+   "blob": "18388f4de3d04533d37632fd741052e1",
    "present": true,
    "sha256": "c7c5af24e6b5e3c36f5f0c8a7f7f40919159aa80018e15b36b4138bb25d0f201",
    "source": "Phase 19 authored piece for Grandpa (scripts/art/gen-farmer-pieces.js)"
@@ -3021,7 +3021,7 @@
   {
    "key": "farmer/moustache",
    "file": "assets/farmer/moustache.svg",
-   "blob": "4845c28d7f861f7035effc916a887fe3",
+   "blob": "c24d0f6607179a2d15c285edcd764cf8",
    "present": true,
    "sha256": "67290ce451df85a5524441a0265b792aca0be4949251347dfc7dfd765a033d85",
    "source": "Phase 19 authored piece for Grandpa (scripts/art/gen-farmer-pieces.js)"
@@ -3029,7 +3029,7 @@
   {
    "key": "farmer/item_stick",
    "file": "assets/farmer/item_stick.svg",
-   "blob": "fd6ae20bd1d2c01ac60aa295295ea78a",
+   "blob": "2a550cf40409d89bf08ab9113c5b0525",
    "present": true,
    "sha256": "6f4ee91f65a54c5c509dd540eab96a71f01153e4471eeaab735e03b70cfc8bc4",
    "source": "Phase 19 authored piece for Grandpa (scripts/art/gen-farmer-pieces.js)"
@@ -3037,7 +3037,7 @@
   {
    "key": "portraits/grandpa",
    "file": "assets/portraits/grandpa.svg",
-   "blob": "0bf448ec4caf05f6c9dbe9b5d4ed005b",
+   "blob": "ad03516c255e6b589fa24e76a7d4b70e",
    "present": true,
    "sha256": "8e1cbb32058eccdb404f13a847f3d71a439f1a8ffb810238b51716d755917d0f",
    "source": "Phase 19 authored portrait (scripts/art/gen-farmer-pieces.js)"
@@ -3245,7 +3245,7 @@
   {
    "key": "props/sprinkler",
    "file": "assets/props/sprinkler.svg",
-   "blob": null,
+   "blob": "68e3522dca8042b902ff68d62c10643b",
    "present": true,
    "sha256": "70bbaaf41e24516d928664bb54a17a19d944f5f3b48a6d54b453aafdf99329a3",
    "source": "design update 0.2.0 (7 Dec 2026)"
@@ -3253,7 +3253,7 @@
   {
    "key": "props/sprinkler_quality",
    "file": "assets/props/sprinkler_quality.svg",
-   "blob": null,
+   "blob": "bb67f66292c939b295ed020bc7013478",
    "present": true,
    "sha256": "579267ecf37b190073be4f9f819ea1d83b7c24dcab5416ae6280deec6eb776f8",
    "source": "design update 0.2.0 (7 Dec 2026)"
@@ -3309,7 +3309,7 @@
   {
    "key": "scenes/village_inn_closed",
    "file": "assets/scenes/village_inn_closed.svg",
-   "blob": null,
+   "blob": "6ec82824515510dbb378c17691d42379",
    "present": true,
    "sha256": "3e99fb9508b51709e858857d91af6b930b33f1a57351a5f4b58526f1224c747a",
    "source": "design update 0.2.0 (7 Dec 2026)"
@@ -3317,7 +3317,7 @@
   {
    "key": "scenes/village_inn_open",
    "file": "assets/scenes/village_inn_open.svg",
-   "blob": null,
+   "blob": "281c945dca9048d382434757b959a8f5",
    "present": true,
    "sha256": "429b2edbfe8953346318d3d60d8f35ca4bb670bfff325b04e37f3ba445828f6b",
    "source": "design update 0.2.0 (7 Dec 2026)"
@@ -3733,7 +3733,7 @@
   {
    "key": "portraits/foreman",
    "file": "assets/portraits/foreman.svg",
-   "blob": "83cd3a30cc280bd4bc71e197253f459b",
+   "blob": "64d27215a74db183972c39f78758c1ce",
    "present": true,
    "sha256": "9afa8f18a9084fc92e20043d2663c62a28cddcefa185c9d3980b025320b2577a",
    "source": "authored for 32.2 (10 Dec 2026), a recolour of the shopkeeper with a hard hat and moustache"
@@ -3741,7 +3741,7 @@
   {
    "key": "props/ore",
    "file": "assets/props/ore.svg",
-   "blob": "6063a0b60a44a08df64a9071a07ed138",
+   "blob": "4ee7ad26f275c14b984a4bc1f7364f80",
    "present": true,
    "sha256": "a473eed0695642f7abf04020ba23977fd36be4878a9289aab88c2f1a17997c0b",
    "source": "authored for 32.5 (10 Dec 2026), the rock in slate with rust-coloured ore crystals"
@@ -3749,7 +3749,7 @@
   {
    "key": "ui/icons/axe",
    "file": "assets/ui/icons/axe.svg",
-   "blob": "8e3ecdd93372aaa2af0534e9d8a8e7c0",
+   "blob": "7950a752585f28da31cf443fc1a46fd4",
    "present": true,
    "sha256": "ea768c3d870a5903e668849ca1e8b32e2d7ceba691775f88bc8cbeb47327ceda",
    "source": "authored for 32.5 (10 Dec 2026), in the style of the hoe icon"
@@ -3757,7 +3757,7 @@
   {
    "key": "ui/icons/pickaxe",
    "file": "assets/ui/icons/pickaxe.svg",
-   "blob": "b16dc9ed3a5bd808ccbfa5999e6e6f30",
+   "blob": "c6e1912816a919c1322e80ddf22b4ca1",
    "present": true,
    "sha256": "96110fb6be249ea62415018f3dd6a85b64a752265e04638fd3a7fd7d6d292d66",
    "source": "authored for 32.5 (10 Dec 2026), in the style of the hoe icon"

@@ -66,3 +66,9 @@ Screen boards in the same project cover every new or changed screen (D2, D3). Th
 **Layout data:** `design/layout/farm-layout-east.json` (world width 2280, east map, footbridge hit box, the four lots with their plots, farmland, price and sign points, and their fields with fence placement). It adds to `farm-layout.json`; Phase 23 merges it into the game's content copy. Plot ids start `M` (River meadow), `F` (Ford field), `H` (Hillside), `L` (Long acre). Sizes are 3 × 4, 4 × 4, 4 × 4 and 4 × 5 (columns × rows).
 
 No kitchen header picture was drawn (it was optional).
+
+## E-design. The design project brought up to date; mine designs (10 Dec 2026)
+
+- The design project ("SimBlossom — UI & Assets", page "New assets") now shows every manifest asset: board **Added to the library** (wardrobe pieces, tool and creator icons, fish shapes, clutter, decor, visitors, props, scenes), and **Residents & portraits** now includes the Chef, Grandpa and the Foreman. Fence and lot pieces are shown assembled on the 0.2.0 board. The `blob` of each added asset in the manifest is its id in that project.
+- Board **Mines · one ore each** holds proposals awaiting the owner's approval: Old quarry (stone), Copper mine, Iron mine and Gold mine, each with a sign, seam, worked-out seam, ore icon and cart. Each ore has its own shape (slabs, knobbly nuggets, square blocks, pointed crystals).
+- Files: `design/mines/*.svg`, made by `node scripts/art/gen-mines.js`. **The game does not load them**: they are not in `assets/` or the manifest until approved. Copper and gold are not in the game's rules.
