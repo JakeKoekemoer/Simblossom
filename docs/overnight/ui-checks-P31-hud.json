@@ -1,0 +1,62 @@
+[
+    {
+        "check":  "cottage card: title and close, no text buttons",
+        "status":  "pass",
+        "detail":  "farm.card.building"
+    },
+    {
+        "check":  "cottage card: Sleep is the big button",
+        "status":  "pass",
+        "detail":  "Sleep"
+    },
+    {
+        "check":  "cottage card: Upgrades is a small icon",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "the small icon is at least 44 design units across (a finger)",
+        "status":  "pass",
+        "detail":  "127 of 115.339805825243"
+    },
+    {
+        "check":  "tapping a small icon makes it the big button",
+        "status":  "pass",
+        "detail":  "Upgrades"
+    },
+    {
+        "check":  "and does nothing yet",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "the big button then opens it",
+        "status":  "pass",
+        "detail":  "upgrades"
+    },
+    {
+        "check":  "end of day: the moon asks, with its own Keep working",
+        "status":  "pass",
+        "detail":  "farm"
+    },
+    {
+        "check":  "plot: Details is offered as a small icon",
+        "status":  "pass",
+        "detail":  "farm.world.plot:C3,farm.hud.debug,farm.world.decor:wall,farm.hud.overview,farm.dock.basket,farm.world.clutter:yard2,farm.card.close,farm.world.decor:path2,farm.world.plot:D2,farm.hud.date,farm.hud.satchel,farm.world.plot:B3,farm.hud.map,farm.world.decor:door2,farm.world.decor:field4,farm.dock.seedchip,farm.hud.charm,farm.world.sign:field,farm.hud.task,farm.canvas,farm.world.plot:A4,farm.card.title,farm.hud.build,farm.world.plot:D3,farm.world.debris:stump3,farm.world.decor:door1,farm.world.decor:pond1,farm.hud.crops,farm.world.bench,farm.world.plot:B2,farm.world.plot:A1,farm.world.plot:B1,farm.world.lot:north,farm.action.alt.farm.plotcard.details,farm.world.building:shed,farm.world.debris:rock1,farm.action.alt.farm.plotcard.digup,farm.world.clutter:yard12,farm.world.plot:B4,farm.world.plot:C1,farm.hud.zoomin,farm.world.pond,farm.dock.can,farm.world.lot:south,farm.plotcard.details.icon,farm.hud.menu,farm.dock.hoe,farm.card.detail,farm.world.plot:A2,farm.world.decor:field1,farm.dock,farm.world.decor:field2,farm.world.lot:west,farm.world.plot:C4,farm.world.clutter:yard10,farm.dock.seeds,farm.world.plot:D1,farm.moon,farm.world.decor:path1,farm.action,farm.world.plot:C2,farm.plotcard.digup.icon,farm.world.plot:D4,farm.world.debris:stump2,farm.hud.coins,farm.world.debris:stump1,farm.world.lot:road,farm.hud.stamina,farm.world.building:greenhouse,farm.world.plot:A3,farm.world.lot:east,farm.hud.zoomout,farm.world.decor:field3,farm.card,farm.world.building:cottage"
+    },
+    {
+        "check":  "dig up: the first press asks in words (Sure?)",
+        "status":  "pass",
+        "detail":  "Sure?"
+    },
+    {
+        "check":  "closing the card takes the small icons away",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: the button says Clear once the farmer is in reach",
+        "status":  "pass",
+        "detail":  "Clear"
+    }
+]

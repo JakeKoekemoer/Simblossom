@@ -48,5 +48,35 @@
         "check":  "back: returns to the farm",
         "status":  "pass",
         "detail":  "farm"
+    },
+    {
+        "check":  "an owned empty lot (east) offers Build here",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "build panel opens over the view",
+        "status":  "pass",
+        "detail":  "buildview"
+    },
+    {
+        "check":  "an owned empty lot (north) offers Build here",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "build panel opens over the view",
+        "status":  "pass",
+        "detail":  "buildview"
+    },
+    {
+        "check":  "after building: the card is the built lot card, not Build here",
+        "status":  "pass",
+        "detail":  "buildview.lot.north"
+    },
+    {
+        "check":  "reopened view: the built lot opens its built card",
+        "status":  "pass",
+        "detail":  "buildview.lot.north"
     }
 ]

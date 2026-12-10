@@ -85,12 +85,22 @@
         "detail":  "Gift given this week"
     },
     {
-        "check":  "store: Sell offers the best stack on a weekday",
+        "check":  "store: Sell opens a list, it does not sell at once (31.3)",
         "status":  "pass",
-        "detail":  "Sell 5 lettuce · +44"
+        "detail":  "Sell your produce ›"
     },
     {
-        "check":  "store: selling removes the choice",
+        "check":  "store: Sell opens the counter on the Sell tab",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "store: nothing was sold by opening the list (the basket starts empty)",
+        "status":  "pass",
+        "detail":  "Total 0"
+    },
+    {
+        "check":  "store: closing the counter returns to the shopkeeper",
         "status":  "pass",
         "detail":  ""
     },
@@ -117,7 +127,7 @@
     {
         "check":  "counter: Buy pays and empties the basket",
         "status":  "pass",
-        "detail":  "1284 -\u003e 1274"
+        "detail":  "1240 -\u003e 1230"
     },
     {
         "check":  "counter: buying an empty basket says why",
@@ -125,14 +135,24 @@
         "detail":  ""
     },
     {
-        "check":  "counter: the Sell tab lists stacks with Sell all",
+        "check":  "counter: the Sell tab lists stacks with an All chip",
         "status":  "pass",
         "detail":  ""
     },
     {
-        "check":  "counter: Sell all adds coins",
+        "check":  "counter: All puts the stack in the basket and shows the total",
         "status":  "pass",
-        "detail":  "1274 -\u003e 1300"
+        "detail":  "Total 44"
+    },
+    {
+        "check":  "counter: choosing alone sells nothing",
+        "status":  "pass",
+        "detail":  "1230 -\u003e 1230"
+    },
+    {
+        "check":  "counter: Sell for N adds coins",
+        "status":  "pass",
+        "detail":  "1230 -\u003e 1274"
     },
     {
         "check":  "counter: back returns to the shopkeeper",
@@ -163,6 +183,26 @@
         "check":  "resident: Leave goes back",
         "status":  "pass",
         "detail":  ""
+    },
+    {
+        "check":  "resident: the shopkeeper chat offers the Shop",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "resident: Shop opens the counter",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "resident: closing the shop keeps the dialogue open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "resident: and the line is still the same",
+        "status":  "pass",
+        "detail":  "Rain\u0027s coming, my knee says. My knee\u0027s usually right."
     },
     {
         "check":  "stall: the market stall opens",

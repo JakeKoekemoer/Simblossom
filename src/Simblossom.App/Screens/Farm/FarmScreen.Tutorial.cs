@@ -54,6 +54,7 @@ public sealed partial class FarmScreen
 
     private Rect? HudRect(string id)
     {
+        bool plotTask = id == "farm.action"; // the step names the green button itself (the plot's task), not a card task that lives on it
         // 31.7: a card button is now a task of the round button: the big one when it is the current task, else its small icon.
         if (_cardActions.Any(c => c.Id == id))
         {
@@ -63,7 +64,7 @@ public sealed partial class FarmScreen
         // The green button is for the chosen plot. When the step names a plot (the ripe one), it points at that plot first and at the button only once that plot is chosen: one highlight at a time.
         // A lesson that points at the tools brings them out, even away from a plot.
         if (id.StartsWith("farm.dock", StringComparison.Ordinal) && !_dock.IsVisible) UpdateActionHud();
-        if (id == "farm.action" && !ActionIsForTheStepsPlot()) return null;
+        if (plotTask && !ActionIsForTheStepsPlot()) return null;
         var view = FindById(_hud, id);
         if (view is null || view.Width <= 0 || view.Height <= 0) return null;
 

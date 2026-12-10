@@ -57,7 +57,7 @@
     {
         "check":  "prices: the Sell tab says prices are down and why",
         "status":  "pass",
-        "detail":  "The store pays the wholesale price. The market pays more on weekends. Prices −19% · your farm looks Neglected. Tidy up to earn more."
+        "detail":  "Tap what you want to sell, or All for the whole stack. The store pays the wholesale price. The market pays more on weekends. Prices −19% · your farm looks Neglected. Tidy up to earn more."
     },
     {
         "check":  "pill: the charm pill is on the HUD",
@@ -78,6 +78,16 @@
         "check":  "sheet: it says how far the next label is",
         "status":  "pass",
         "detail":  "35 more to Untidy"
+    },
+    {
+        "check":  "clutter: Show the clutter closes the sheet so the farm can be seen",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "clutter: while it is on the same button says Hide the clutter",
+        "status":  "pass",
+        "detail":  "Hide the clutter"
     },
     {
         "check":  "overview: the legend names the dots in words",

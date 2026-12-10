@@ -13,7 +13,7 @@ public sealed class StoreCounterScreen : GameScreen
     private readonly FlexLayout _shelf = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start, AlignContent = Microsoft.Maui.Layouts.FlexAlignContent.Start };
     private readonly VerticalStackLayout _basketLines = new() { Spacing = 4 };
     private readonly Label _coins, _total, _hint;
-    private readonly UiButton _buy, _buyTab, _sellTab, _stall;
+    private readonly UiButton _buy, _sellConfirm, _sellEmpty, _buyTab, _sellTab, _stall;
     private readonly Dictionary<string, int> _basket = new(StringComparer.Ordinal);
     private bool _selling;
     private bool _produce; // the Buy tab's second side: out-of-season produce
@@ -40,6 +40,10 @@ public sealed class StoreCounterScreen : GameScreen
         _total = Ui.Text("Total 0", 14, Fonts.NunitoExtraBold);
         _total.AutomationId = "counter.total";
         _buy = Ui.Button("counter.buy", "Buy", BuyBasket, ButtonKind.NotYet);
+        // MAUI lets an AutomationId be set once, so the sell button has a view for each of its two ids (the tutorial lights "confirm" only once something is chosen).
+        _sellConfirm = Ui.Button("counter.sell.confirm", "Sell", () => { }, ButtonKind.Main);
+        _sellEmpty = Ui.Button("counter.sell.empty", "Sell", () => { }, ButtonKind.NotYet);
+        _sellConfirm.IsVisible = _sellEmpty.IsVisible = false;
         _stall = Ui.Button("counter.stall", "Open the stall", () => Host.Go("marketstall"), ButtonKind.Option, fontSize: 12);
         _stall.MinimumHeightRequest = 34;
         _stall.IsVisible = false;
@@ -54,6 +58,8 @@ public sealed class StoreCounterScreen : GameScreen
                 _hint,
                 _total,
                 _buy,
+                _sellConfirm,
+                _sellEmpty,
                 _stall,
             },
         };
@@ -102,7 +108,8 @@ public sealed class StoreCounterScreen : GameScreen
 
     private void RefreshBuy(GameSession session)
     {
-        _buy.AutomationId = "counter.buy";
+        _buy.IsVisible = true;
+        _sellConfirm.IsVisible = _sellEmpty.IsVisible = false;
         _stall.IsVisible = false;
         var supplies = session.BuildShelf();
         var produce = session.BuildProduceShelf();
@@ -279,10 +286,12 @@ public sealed class StoreCounterScreen : GameScreen
         int total = command.Basket.Count == 0 && (command.FishIndexes?.Count ?? 0) == 0 ? 0 : session.SellTotal(command);
         _total.Text = $"Total {total}";
         bool ready = total > 0 && weekday;
-        _buy.Text = total > 0 ? $"Sell for {total}" : "Sell";
-        _buy.Kind = ready ? ButtonKind.Main : ButtonKind.NotYet;
-        _buy.AutomationId = ready ? "counter.sell.confirm" : "counter.sell.empty";   // the tutorial lights the confirm button only once something is chosen
-        _buy.OnTap = () => SellChosen(rows, fishRows, weekday);
+        _buy.IsVisible = false;
+        var sellButton = ready ? _sellConfirm : _sellEmpty;
+        _sellConfirm.IsVisible = ready;
+        _sellEmpty.IsVisible = !ready;
+        sellButton.Text = total > 0 ? $"Sell for {total}" : "Sell";
+        sellButton.OnTap = () => SellChosen(rows, fishRows, weekday);
         _stall.IsVisible = true;
         _stall.Kind = StoreCounterPresenter.StallIsMainAction(weekday) ? ButtonKind.Main : ButtonKind.Option;   // at the weekend the stall is the way forward
         if (total == 0 && (rows.Count > 0 || fishRows.Count > 0)) _hint.Text = "Tap what you want to sell, or All for the whole stack.\n" + _hint.Text;

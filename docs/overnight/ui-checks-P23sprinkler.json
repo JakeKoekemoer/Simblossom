@@ -12,7 +12,7 @@
     {
         "check":  "plot card: offers the spare sprinkler",
         "status":  "pass",
-        "detail":  "Sprinkler (1)"
+        "detail":  "Clear"
     },
     {
         "check":  "plot card: placed, it can be picked up",

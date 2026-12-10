@@ -60,8 +60,8 @@
         "detail":  "Fish"
     },
     {
-        "check":  "pond: walking away takes the button with it",
+        "check":  "pond: walking away takes Fish with it (the open card may still offer the almanac, 31.7)",
         "status":  "pass",
-        "detail":  ""
+        "detail":  "Almanac"
     }
 ]

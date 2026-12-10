@@ -5,28 +5,28 @@
         "detail":  ""
     },
     {
-        "check":  "weekend: the counter shows the fish with a Sell button",
+        "check":  "weekend: the counter shows the fish as a greyed tile",
         "status":  "pass",
         "detail":  ""
     },
     {
         "check":  "weekend: the hint says the market stall will take them",
         "status":  "pass",
-        "detail":  "The store buys produce and fish on weekdays. Today the market stall will take them. Prices −20% · your farm looks Neglected. Tidy up to earn more."
+        "detail":  "Tap what you want to sell, or All for the whole stack. The store buys produce and fish on weekdays. Today the market stall will take them. Prices −20% · your farm looks Neglected. Tidy up to earn more."
     },
     {
         "check":  "weekend: tapping Sell says fish and produce sell at the market stall",
         "status":  "pass",
-        "detail":  "The store buys produce and fish on weekdays. At the weekend, sell them at the market stall.|The store buys produce and fish on weekdays. At the weekend, sell them at the market stall."
+        "detail":  "The store buys produce and fish on weekdays. At the weekend, sell them at the market stall."
     },
     {
         "check":  "weekday: the hint is the wholesale line",
         "status":  "pass",
-        "detail":  "The store pays the wholesale price. The market pays more on weekends. Prices −20% · your farm looks Neglected. Tidy up to earn more."
+        "detail":  "Tap what you want to sell, or All for the whole stack. The store pays the wholesale price. The market pays more on weekends. Prices −20% · your farm looks Neglected. Tidy up to earn more."
     },
     {
         "check":  "weekday: selling the fish says what it fetched",
         "status":  "pass",
-        "detail":  "Sold · +4 coins"
+        "detail":  "Sold 1 · +4 coins|Sold 1 · +4 coins"
     }
 ]

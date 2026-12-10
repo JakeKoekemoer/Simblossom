@@ -64,10 +64,9 @@ Shot 'P7-05-gift-picker'
 [void](Tap-Id 'talk.gift.lettuce.standard' 1000)
 Check 'store: a gift is given once a week' ((Label-Of 'talk.gift') -like 'Gift given*') (Label-Of 'talk.gift')
 Check 'store: Sell opens a list, it does not sell at once (31.3)' (Has 'store.sell') (Label-Of 'store.sell')
-$coinsBeforeList = Coins-Now
 [void](Tap-Id 'store.sell' 1200)
 Check 'store: Sell opens the counter on the Sell tab' ((Screen-Is 'counter') -and ((@((Get-Map).Controls.Keys) -like 'counter.sellall.*').Count -ge 1))
-Check 'store: nothing was sold by opening the list' ((Coins-Now) -eq $coinsBeforeList)
+Check 'store: nothing was sold by opening the list (the basket starts empty)' ((Label-Of 'counter.total') -eq 'Total 0') (Label-Of 'counter.total')
 [void](Tap-Id 'counter.back' 1000)
 Check 'store: closing the counter returns to the shopkeeper' (Screen-Is 'store')
 

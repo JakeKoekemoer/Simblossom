@@ -145,14 +145,14 @@
         "detail":  ""
     },
     {
-        "check":  "counter: each fish has a Sell row",
+        "check":  "counter: each fish is a tile to choose",
         "status":  "pass",
         "detail":  ""
     },
     {
         "check":  "counter: selling a fish says what it fetched",
         "status":  "pass",
-        "detail":  "Sold · +8 coins"
+        "detail":  "Sold 1 · +8 coins|Sold 1 · +8 coins"
     },
     {
         "check":  "workshop: the Mended rod recipe is on the Tools tab",

@@ -102,7 +102,7 @@
     {
         "check":  "dragging moves the view",
         "status":  "pass",
-        "detail":  "plot x 1030 -\u003e 654"
+        "detail":  "plot x 1030 -\u003e 653"
     },
     {
         "check":  "plot card opens after the walk",
@@ -172,7 +172,7 @@
     {
         "check":  "Dig up asks first",
         "status":  "pass",
-        "detail":  "Tap again to dig up"
+        "detail":  "Sure?"
     },
     {
         "check":  "x closes the card",
@@ -235,12 +235,12 @@
         "detail":  "760 / Built"
     },
     {
-        "check":  "the tool shed card offers Open storage and Upgrades",
+        "check":  "the tool shed card puts Storage and Upgrades on the action button",
         "status":  "pass",
         "detail":  "farm.card.building"
     },
     {
-        "check":  "the cottage card offers Go to bed",
+        "check":  "the cottage card puts Sleep on the action button",
         "status":  "pass",
         "detail":  ""
     },

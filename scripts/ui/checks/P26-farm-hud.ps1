@@ -66,5 +66,5 @@ Send-Debug 'item rod 1' 600
 Check 'pond: with a rod it says Fish' ((Label-Of 'farm.action') -eq 'Fish') (Label-Of 'farm.action')
 Shot 'P26-08-pond'
 Walk-Away
-Check 'pond: walking away takes the button with it' (-not (Has 'farm.action'))
+Check 'pond: walking away takes Fish with it (the open card may still offer the almanac, 31.7)' ((Label-Of 'farm.action') -ne 'Fish') (Label-Of 'farm.action')
 Finish-Checks 'P26'

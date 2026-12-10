@@ -430,6 +430,11 @@
         "detail":  ""
     },
     {
+        "check":  "sell: once the stack is chosen the one ring moves to the Sell button",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "sell: selling a stack moves on to going back to Buy",
         "status":  "pass",
         "detail":  "Back to Buy"
@@ -437,7 +442,7 @@
     {
         "check":  "sell: the store paid for it on a weekday",
         "status":  "pass",
-        "detail":  "150 -\u003e 195"
+        "detail":  "150 -\u003e 177"
     },
     {
         "check":  "buy: the ring is on the Buy tab",
