@@ -44,8 +44,8 @@ public class AssetCatalogTests
         // Phase 19 added Grandpa for the practice farm: short grey hair, a moustache, a walking stick and portraits/grandpa (scripts/art/gen-farmer-pieces.js).
         // 0.2.0 added 86 (Appendix E6): 23 dish icons, star and recipe card, 2 sprinklers, the Chef, 5 inn levels, 2 village overlays,
         // the east map, 2 footbridges, 4 lot overlays, 4 farmland overlays and 40 fence halves.
-        Assert.Equal(501, Real.Entries.Count);   // + the Foreman's portrait (32.2)
-        Assert.Equal(498, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
+        Assert.Equal(518, Real.Entries.Count);   // + the Foreman's portrait (32.2), + 17 pieces of the approved quarry and iron mine (10 Dec 2026)
+        Assert.Equal(515, Real.Entries.Count(e => e.Kind == AssetKind.Svg));
         Assert.Equal(3, Real.Entries.Count(e => e.Kind == AssetKind.Raster));
     }
 

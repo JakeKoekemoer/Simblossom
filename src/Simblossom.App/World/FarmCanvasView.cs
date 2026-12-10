@@ -68,12 +68,13 @@ public sealed class FarmCanvasView : GraphicsView
         }
         else
         {
-            // A play space draws its ground and cliff in code (SpaceArt), baked into tiles like the farm's.
+            // A play space draws its ground in code (SpaceArt) and lays its backdrop over it, or draws its cliff in code too; all baked into tiles like the farm's.
             background = SpaceArt.BackgroundOf(space.Ground);
             var ground = DrawListCompiler.Compile(SvgParser.Parse(SpaceArt.GroundSvg(space)));
-            var cliff = space.Cliff is null ? null : DrawListCompiler.Compile(SvgParser.Parse(SpaceArt.CliffSvg(space)));
+            var over = space.Backdrop is { } backdrop ? catalog.GetDrawList(backdrop)
+                : space.Cliff is null ? null : DrawListCompiler.Compile(SvgParser.Parse(SpaceArt.CliffSvg(space)));
             _tiles = new MapTileRenderer(cache, "space." + space.Id,
-                GroundScene.Space(layout.Width, layout.Height, layout.Edge, ground, cliff, key => catalog.GetDrawList(key), Color.FromArgb(background)));
+                GroundScene.Space(layout.Width, layout.Height, layout.Edge, ground, over, key => catalog.GetDrawList(key), Color.FromArgb(background)));
             origin = default;
         }
         _tiles.Scheduler = new TileWorker();   // P30.21: missing ground tiles are painted off the UI thread

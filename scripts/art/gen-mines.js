@@ -1,6 +1,6 @@
 // Design proposals for the mines (10 Dec 2026): one crescent rock face per mine, one ore per mine, in the game's own style
-// (flat fills, warm ink outline #5A4334, a darker side on everything that has one). Writes design/mines/*.svg; nothing here is
-// loaded by the game. Existing props (trees, bushes, weeds) are inlined from assets/ so the scenes match what ships.
+// (flat fills, warm ink outline #5A4334, a darker side on everything that has one). Writes design/mines/*.svg (the pictures on
+// the design project) and, from the same drawings, the approved stone and iron art the game loads (assets/); copper and gold are design only. Existing props (trees, bushes, weeds) are inlined from assets/ so the scenes match what ships.
 //   node scripts/art/gen-mines.js
 const fs = require('fs');
 const path = require('path');
@@ -223,10 +223,11 @@ function fence(x0, y0, x1, y1, posts) {
   return s;
 }
 
-function scene(key) {
+// With game = true the scene is only the backdrop laid over the ground: what the farmer can walk round is drawn as sprites instead.
+function scene(key, game = false) {
   seed = 97 + Object.keys(MINES).indexOf(key) * 131;
   const m = MINES[key];
-  let s = '<rect width="960" height="640" fill="#A9C07A"/>';
+  let s = game ? '' : '<rect width="960" height="640" fill="#A9C07A"/>';
   for (let i = 0; i < 90; i++) {
     const x = n(rnd() * 940), y = n(30 + rnd() * 590);
     s += line(`M${x} ${y} l-3 -7 M${x + 4} ${y} v-9 M${x + 8} ${y} l3 -7`, '#93AC66', 2);
@@ -245,17 +246,24 @@ function scene(key) {
   if (key === 'stone') s += derrick(m, 678, 268);
   else s += at(660, 272, 1.18, entrance(m, key, 0, 0)) + rails(672, 280, 800, 450) + cart(m, key, 764, 410);
   // the working things
-  s += barrel(232, 354) + crate(286, 346);
-  if (key === 'stone') s += cart(m, key, 758, 420);
+  if (!game) s += barrel(232, 354) + crate(286, 346);
+  if (!game && key === 'stone') s += cart(m, key, 758, 420);
   // the rocks the farmer breaks (the tappable nodes), the same ore
-  s += node(m, key, 372, 320) + node(m, key, 520, 300) + node(m, key, 318, 446) + node(m, key, 626, 466);
+  if (!game) s += node(m, key, 372, 320) + node(m, key, 520, 300) + node(m, key, 318, 446) + node(m, key, 626, 466);
   // front of the clearing
   s += pebble(m, 470, 372, 9) + pebble(m, 540, 520, 7) + pebble(m, 244, 408, 8) + pebble(m, 700, 372, 6);
-  s += sign(m, key, 196, 486) + fence(96, 478, 164, 520, 3) + fence(222, 538, 340, 590, 4);
-  s += fence(792, 510, 872, 470, 3);
-  s += bush(112, 590, 0.75) + bush(796, 578, 0.8) + flowers(190, 570) + flowers(716, 552) + flowers(852, 540) + flowers(80, 500);
+  if (!game) {
+    s += sign(m, key, 196, 486) + fence(96, 478, 164, 520, 3) + fence(222, 538, 340, 590, 4);
+    s += fence(792, 510, 872, 470, 3);
+    s += bush(112, 590, 0.75) + bush(796, 578, 0.8);
+  } else {
+    // the grass past either end of the crescent is closed off: scrub says so
+    s += bush(24, 436, 1) + bush(62, 430, 0.9) + bush(898, 432, 0.95) + bush(936, 438, 1);
+  }
+  s += flowers(190, 570) + flowers(716, 552) + flowers(852, 540) + flowers(80, 500);
   s += prop('weeds', 380, 590, 0.7) + prop('weeds', 676, 600, 0.7);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640">${s}</svg>`;
+  const box = game ? 'viewBox="-40 -60 1040 720" width="1040" height="720"' : 'viewBox="0 0 960 640" width="960" height="640"';
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${box}>${s}</svg>`;
 }
 
 const sprite = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-w / 2} ${-h + 14} ${w} ${h}" width="${w * 2}" height="${h * 2}">${body}</svg>`;
@@ -271,3 +279,24 @@ for (const key of Object.keys(MINES)) {
   write(`sign_${key}`, sprite(100, 136, sign(m, key, 0, 0)));
 }
 console.log(`wrote ${fs.readdirSync(out).length} files to design/mines`);
+
+// ---- the pictures the game loads (the owner approved the stone and iron mines, 10 Dec 2026) ----
+let written = 0;
+const asset = (key, svg) => { fs.writeFileSync(path.join(root, 'assets', key + '.svg'), svg + '\n'); written++; };
+// a sprite's box around its ground anchor (0, 0)
+const framed = (x, y, w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}" width="${w}" height="${h}">${body}</svg>`;
+for (const [key, place] of [['stone', 'quarry'], ['iron', 'iron']]) {
+  const m = MINES[key];
+  asset(`scenes/mine_${place}_backdrop`, scene(key, true));
+  asset(`props/seam_${key}`, framed(-56, -74, 112, 90, node(m, key, 0, 0)));
+  asset(`props/seam_${key}_spent`, framed(-56, -74, 112, 90, node(m, key, 0, 0, true)));
+  asset(`props/mine_cart_${key}`, framed(-66, -102, 132, 126, cart(m, key, 0, 0)));
+  asset(`props/mine_sign_${key}`, framed(-50, -120, 100, 132, sign(m, key, 0, 0)));
+  asset(`ui/icons/${key}`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">${nugget(m, key, 16, 32, 11)}${nugget(m, key, 33, 31, 11)}${nugget(m, key, 24, 20, 12)}</svg>`);
+}
+asset('props/mine_barrel', framed(-28, -60, 70, 74, barrel(0, 0)));
+asset('props/mine_crate', framed(-34, -58, 84, 74, crate(0, 0)));
+asset('props/mine_fence_a', framed(-46, -70, 92, 96, fence(-34, -21, 34, 21, 3)));
+asset('props/mine_fence_b', framed(-72, -74, 144, 104, fence(-59, -26, 59, 26, 4)));
+asset('props/mine_fence_c', framed(-52, -70, 104, 96, fence(-40, 20, 40, -20, 3)));
+console.log(`wrote ${written} game assets`);

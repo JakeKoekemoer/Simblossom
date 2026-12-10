@@ -372,19 +372,23 @@ public sealed class FarmDrawable : IDrawable
     // The bars stand in the world right beside the plant, so they scale and move with the farm: no more floating over the crops.
     private const float BarOffsetX = 15f, BarBottom = 3f, BarHeight = 28f, BarWidth = 5f, BarGap = 3f;
 
-    /// <summary>The trees, rocks and ore of a play space, sorted with everything else. When the day's stock is gone they stand spent: a stump for a tree, a smaller rock.</summary>
+    /// <summary>The things to gather in a play space and what stands round them, sorted with everything else. When the day's stock is gone the nodes stand spent (<see cref="NodePictures"/>).</summary>
     private void AddNodes(GameSession session, PlaySpace space, RectF cull)
     {
         bool spent = session.NodeStock(space.Id) <= 0;
         foreach (var node in space.Resources)
         {
             if (!cull.Contains(node.X, node.Y)) continue;
-            bool tree = node.Kind == ResourceNode.Tree;
-            Add(SpriteKind.Prop, spent && tree ? "props/stump" : node.Art, node.X, node.Y, tree ? (spent ? StumpScale : TreeScale) : (spent ? NodeSpentScale : NodeScale), node.Y);
+            var (art, scale) = NodePictures.For(node, spent);
+            Add(SpriteKind.Prop, art, node.X, node.Y, scale, node.Y);
+        }
+        var scenery = space.Scenery;
+        for (int i = 0; i < scenery.Count; i++)
+        {
+            var piece = scenery[i];
+            if (cull.Contains(piece.X, piece.Y)) Add(SpriteKind.Prop, piece.Art, piece.X, piece.Y, piece.Scale, piece.Y);
         }
     }
-
-    public const float TreeScale = 0.9f, NodeScale = 0.85f, NodeSpentScale = 0.55f;
 
     private void DrawCropBars(ICanvas canvas, GameSession session, GameSnapshot snapshot, float farmerX, float farmerY)
     {

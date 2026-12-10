@@ -400,6 +400,7 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 32.5 | The walking screen: the farm's canvas on a forest, quarry or mine ground; half-crescent cliff; the round action button says Chop, Mine or Leave. | done | (see git log) | 3053/3054 | Ground and cliff drawn in code; ore and two icons authored |
 | 32.6 | Village map: Enter on the place cards; gather tags and the map bench removed; saved inside a place opens inside it. | done | (see git log) | 3053/3054 | Needs the owner's yes on the bench (DECISIONS 301) |
 | 32.E | Emulator check of Phase 32: `P32-spaces` 36/36, `P14-walkthrough` 152/152, `P6-shell`. Found and fixed Leave recursing through Back. | done | (see git log) | 3053/3054 | docs/overnight/ui-checks-P32.json |
+| Mines | The approved quarry and iron mine art in the game; stone and iron icons; mines open zoomed out. | done | (see git log) | 3071/3072 | `P32-spaces` 36/36; copper and gold stay designs |
 
 ## Unfinished
 _None._

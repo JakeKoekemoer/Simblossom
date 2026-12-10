@@ -16,7 +16,8 @@ public static class ItemArt
         return itemId switch
         {
             "timber" => "props/stump",
-            "stone" or "iron" => "props/rock",
+            "stone" => "ui/icons/stone",
+            "iron" => "ui/icons/iron",
             "mushrooms" => "props/mushrooms",
             "compost" or "crop_scrap" => "props/compost_bays",
             "wicker" => "ui/icons/basket",

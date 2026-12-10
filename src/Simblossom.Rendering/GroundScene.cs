@@ -68,12 +68,12 @@ public sealed class GroundScene
     }
 
     /// <summary>
-    /// 32.5: a play space: the ground drawing, the cliff when it has one, and the trees round the edge. No map pictures: the ground is drawn in code (<see cref="SpaceArt"/>).
+    /// 32.5: a play space: the ground drawing, what lies over it (a backdrop picture, or the code-drawn cliff) and the trees round the edge. The ground is drawn in code (<see cref="SpaceArt"/>).
     /// </summary>
-    public static GroundScene Space(float width, float height, EdgeLayout? edge, DrawList ground, DrawList? cliff, Func<string, DrawList> art, Color background)
+    public static GroundScene Space(float width, float height, EdgeLayout? edge, DrawList ground, DrawList? over, Func<string, DrawList> art, Color background)
     {
         var layers = new List<SceneLayer> { new(ground, 0, 0, 1) };
-        if (cliff is not null) layers.Add(new SceneLayer(cliff, 0, 0, 1));
+        if (over is not null) layers.Add(new SceneLayer(over, 0, 0, 1));
         if (edge is not null)
         {
             const float Reach = 1000;

@@ -3761,6 +3761,142 @@
    "present": true,
    "sha256": "96110fb6be249ea62415018f3dd6a85b64a752265e04638fd3a7fd7d6d292d66",
    "source": "authored for 32.5 (10 Dec 2026), in the style of the hoe icon"
+  },
+  {
+   "key": "scenes/mine_quarry_backdrop",
+   "file": "assets/scenes/mine_quarry_backdrop.svg",
+   "blob": "a155ef94840943c50bc21ef9c6135745",
+   "present": true,
+   "sha256": "ea3dc7cca5eba7b2cf71b9ecf2cb53e33fd2465f9c2b550764cfd408ec98d8a9",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "scenes/mine_iron_backdrop",
+   "file": "assets/scenes/mine_iron_backdrop.svg",
+   "blob": "ee7d8dca1c6be6dd5c947aea8bf19a00",
+   "present": true,
+   "sha256": "a0898858408ae341b5681731b10b52795dec79c25739bdfdeb6929e50aceee8f",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/seam_stone",
+   "file": "assets/props/seam_stone.svg",
+   "blob": "d8aa6531af30242244071541948f0a73",
+   "present": true,
+   "sha256": "8ade6d10f4ef34ed44cb63f5220c55971a39f7cf42fdda1d0ee9c81062ccd883",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/seam_stone_spent",
+   "file": "assets/props/seam_stone_spent.svg",
+   "blob": "d6d88f6ed4239e681c83edf44b8603d2",
+   "present": true,
+   "sha256": "395b2b9691e20a55eba835cf13b927f903e918dd006a6ec89dadfc29dfe660b7",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/seam_iron",
+   "file": "assets/props/seam_iron.svg",
+   "blob": "1fd645e14aeee7f5f84b07a22d618708",
+   "present": true,
+   "sha256": "7f09207417b63ced2b7da1e45105eedee0446a1c28c16fa49dc2478cf45e3669",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/seam_iron_spent",
+   "file": "assets/props/seam_iron_spent.svg",
+   "blob": "acf8d7d35f839021cd5c2e7be1dc3afc",
+   "present": true,
+   "sha256": "aa3ea39c4ae7141441d9111b397a342bc8a27fb22109eb65b4f37a7e73ae5184",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_cart_stone",
+   "file": "assets/props/mine_cart_stone.svg",
+   "blob": "55ae84a62868a6d10a4e78385c7036bc",
+   "present": true,
+   "sha256": "ab4cb0b42ab46ed6bc851eafc3ae8cceaf9ba535adc7b0e3ede296cb0563dd3b",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_cart_iron",
+   "file": "assets/props/mine_cart_iron.svg",
+   "blob": "d75e367fe2f16a9f8782e23867aea230",
+   "present": true,
+   "sha256": "093a8401c75015cd8c360946dee1a5ceec293a7d4c0c8e1393f4c4000e8cf9da",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_sign_stone",
+   "file": "assets/props/mine_sign_stone.svg",
+   "blob": "6a0321e315d1c30545dc7dc5e8690d2e",
+   "present": true,
+   "sha256": "34b06ba75022b5724e63b0f960aa1be61bda9e5ef39803d834a35970378a6abc",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_sign_iron",
+   "file": "assets/props/mine_sign_iron.svg",
+   "blob": "4efcc48d62a252a8a92f981018fcdaf2",
+   "present": true,
+   "sha256": "759ccb91e5de6b82fe729448fb9d1a8c21ff37ca0cf7f557122a06820ac957bb",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_barrel",
+   "file": "assets/props/mine_barrel.svg",
+   "blob": "41202a994e93aead96419029474ed4f3",
+   "present": true,
+   "sha256": "555cc010e8973118cf724ea4390cc6c4a03ab90d0c73da1beb33cb6b9c2ffc2f",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_crate",
+   "file": "assets/props/mine_crate.svg",
+   "blob": "f550b145836e66ca213aa9110362f5f4",
+   "present": true,
+   "sha256": "40dfd0f683493a380d20cd1209bf4e6ff7c07f076492a3b9d0d4eb9ce584ff02",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_fence_a",
+   "file": "assets/props/mine_fence_a.svg",
+   "blob": "c6d2a2182d96fa29db0b65f9a2e74c22",
+   "present": true,
+   "sha256": "589d7e809dca3695fb3f7981f3e51ae9dd575839963ccd40dca0699f55c28067",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_fence_b",
+   "file": "assets/props/mine_fence_b.svg",
+   "blob": "dc1132c6c1a866adc1479477b183e922",
+   "present": true,
+   "sha256": "a240e08365533a6a14e177bf2cd6437a49a5150372cd0b1bc5594300f7a1e6eb",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "props/mine_fence_c",
+   "file": "assets/props/mine_fence_c.svg",
+   "blob": "136cf53b7cc7ce6c01245b3692481dfa",
+   "present": true,
+   "sha256": "87a041a5202eb67fda77082b7bb87b935b04e6386ce3bdf3eb89b50f9b9c327f",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "ui/icons/stone",
+   "file": "assets/ui/icons/stone.svg",
+   "blob": "814002278545fe0013c2b977abfcf405",
+   "present": true,
+   "sha256": "dd5e54cb38fe6521e3b9889598a6660b0835c9a948a822c5e022ca98f72c15cf",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
+  },
+  {
+   "key": "ui/icons/iron",
+   "file": "assets/ui/icons/iron.svg",
+   "blob": "63eefafda63172ba9358d0ed4bb9ccb4",
+   "present": true,
+   "sha256": "fc36cc9bea89fc6791acda2538c0f334f2eb19d899c29080656b1ba607c60f1e",
+   "source": "approved mine design (10 Dec 2026), scripts/art/gen-mines.js"
   }
  ]
 }

@@ -102,7 +102,7 @@ public sealed class SpaceScreen : GameScreen
         var catalog = Ui.Catalog!;
         var cache = Ui.Cache!;
         _canvas = new FarmCanvasView(catalog, cache, space.Layout, space) { AutomationId = "space.canvas" };
-        _canvas.Camera.SetZoomIndex(Math.Min(2, space.Layout.ZoomSteps.Count - 1));
+        _canvas.Camera.SetZoomIndex(space.StartZoom);
         _canvas.Scene.Effects = _effects;
         _canvas.Scene.ShowCropBars = false;
         _canvas.WorldTapped += OnWorldTapped;

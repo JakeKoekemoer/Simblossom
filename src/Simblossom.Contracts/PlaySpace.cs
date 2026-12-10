@@ -1,7 +1,7 @@
 namespace Simblossom.Contracts;
 
 /// <summary>Something to gather in a play space: a tree, a rock or an ore vein, standing at a spot. The place it belongs to gives the stock and the tool.</summary>
-public sealed record ResourceNode(string Id, string Kind, float X, float Y, string Art)
+public sealed record ResourceNode(string Id, string Kind, float X, float Y, string Art, string? SpentArt = null)
 {
     public const string Tree = "tree", Rock = "rock", Ore = "ore";
 
@@ -10,6 +10,22 @@ public sealed record ResourceNode(string Id, string Kind, float X, float Y, stri
 
     /// <summary>How far in front (south) of a node the farmer stands to use it.</summary>
     public const float StandOffset = 16;
+}
+
+/// <summary>Something that stands in a play space and is only looked at: a cart, a sign, a fence. (X, Y) is where it meets the ground; the walking blockers are the space's own.</summary>
+public sealed record SceneryPiece(string Art, float X, float Y, float Scale = 1);
+
+/// <summary>Which picture a node shows, and how big. A tree leaves a stump. A seam with its own worked-out picture is drawn as authored; a plain rock only shrinks.</summary>
+public static class NodePictures
+{
+    public const float TreeScale = 0.9f, StumpScale = 0.8f, RockScale = 0.85f, SpentRockScale = 0.55f;
+
+    public static (string Art, float Scale) For(ResourceNode node, bool spent)
+    {
+        if (node.Kind == ResourceNode.Tree) return spent ? ("props/stump", StumpScale) : (node.Art, TreeScale);
+        if (node.SpentArt is { } worked) return (spent ? worked : node.Art, 1);
+        return (node.Art, spent ? SpentRockScale : RockScale);
+    }
 }
 
 /// <summary>
@@ -53,9 +69,14 @@ public sealed record CliffArc(float CentreX, float CentreY, float RadiusX, float
 /// <summary>
 /// A place to walk besides the farm (32.3): the forest, the old quarry, the iron mine. Each is a <see cref="FarmLayout"/> with no fields or buildings,
 /// so the same walking, targets and camera work in it, plus the things to gather and, for the mines, the cliff. <see cref="Id"/> is the gathering place's id.
+/// <see cref="Backdrop"/> is a picture in world units laid over the ground (the mines' clearing and rock face); without one the cliff is drawn in code.
+/// <see cref="StartZoom"/> is the zoom step the place opens at.
 /// </summary>
-public sealed record PlaySpace(string Id, string Name, FarmLayout Layout, IReadOnlyList<ResourceNode> Resources, CliffArc? Cliff, string Ground)
+public sealed record PlaySpace(string Id, string Name, FarmLayout Layout, IReadOnlyList<ResourceNode> Resources, CliffArc? Cliff, string Ground,
+    string? Backdrop = null, IReadOnlyList<SceneryPiece>? SceneryList = null, int StartZoom = 2)
 {
+    public IReadOnlyList<SceneryPiece> Scenery => SceneryList ?? [];
+
     public ResourceNode? Node(string id) => Resources.FirstOrDefault(r => r.Id == id);
 }
 

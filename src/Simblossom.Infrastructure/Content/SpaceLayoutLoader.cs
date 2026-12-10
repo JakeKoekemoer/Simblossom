@@ -51,7 +51,7 @@ public static class SpaceLayoutLoader
         {
             string kind = Str(r, "kind");
             if (kind is not (ResourceNode.Tree or ResourceNode.Rock or ResourceNode.Ore)) throw new InvalidOperationException($"resource '{Str(r, "id")}' has kind '{kind}'; use tree, rock or ore.");
-            resources.Add(new ResourceNode(Str(r, "id"), kind, Num(r, "x"), Num(r, "y"), Str(r, "art")));
+            resources.Add(new ResourceNode(Str(r, "id"), kind, Num(r, "x"), Num(r, "y"), Str(r, "art"), r.TryGetProperty("spentArt", out var spent) ? spent.GetString() : null));
         }
         if (resources.Select(r => r.Id).Distinct().Count() != resources.Count) throw new InvalidOperationException("two resources share an id.");
 
@@ -79,7 +79,15 @@ public static class SpaceLayoutLoader
             Bench: new Pt(0, 0), OrderBox: new Pt(0, 0),
             Edge: edge, ResourceList: resources);
 
-        return new PlaySpace(id, Str(s, "name"), layout, resources, cliff, Str(s, "ground"));
+        var scenery = new List<SceneryPiece>();
+        if (s.TryGetProperty("scenery", out var pieces))
+            foreach (var p in pieces.EnumerateArray())
+                scenery.Add(new SceneryPiece(Str(p, "art"), Num(p, "x"), Num(p, "y"), p.TryGetProperty("scale", out var scale) ? (float)scale.GetDouble() : 1));
+        string? backdrop = s.TryGetProperty("backdrop", out var picture) ? picture.GetString() : null;
+
+        int startZoom = s.TryGetProperty("startZoom", out var z) ? z.GetInt32() : 2;
+        return new PlaySpace(id, Str(s, "name"), layout, resources, cliff, Str(s, "ground"), backdrop, scenery,
+            Math.Clamp(startZoom, 0, layout.ZoomSteps.Count - 1));
     }
 
     private static string Str(JsonElement e, string name) => e.GetProperty(name).GetString() ?? "";

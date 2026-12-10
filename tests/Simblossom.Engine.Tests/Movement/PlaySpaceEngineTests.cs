@@ -73,14 +73,14 @@ public class PlaySpaceEngineTests
         w.Session.PlaceFarmer(321, 345);
         w.Farm.Do(new LeaveSpace());
         w.Farm.Do(new EnterSpace("quarry"));
-        w.Session.PlaceFarmer(111, 222);
+        w.Session.PlaceFarmer(411, 352);
         w.Farm.Do(new LeaveSpace());
 
         w.Farm.Do(new EnterSpace("forest"));
         Assert.Equal((321f, 345f), (w.State.Player.X, w.State.Player.Y));
         w.Farm.Do(new LeaveSpace());
         w.Farm.Do(new EnterSpace("quarry"));
-        Assert.Equal((111f, 222f), (w.State.Player.X, w.State.Player.Y));
+        Assert.Equal((411f, 352f), (w.State.Player.X, w.State.Player.Y));
     }
 
     [Fact]
@@ -163,6 +163,37 @@ public class PlaySpaceEngineTests
         Assert.Equal("quarry", loaded.CurrentSpace?.Id);
         Assert.Equal((250f, 300f), (w.State.Player.X, w.State.Player.Y));
         Assert.Same(loaded.CurrentSpace!.Layout, loaded.World!.Layout);
+    }
+
+    // A place's layout can change between versions: a remembered spot may now be in the rock, or behind it.
+    [Theory]
+    [InlineData(480, 200)]   // in the rock face
+    [InlineData(40, 60)]     // behind it, where there is no way back
+    public void ARememberedSpotThatCanNoLongerBeStoodOn_StartsAtTheSpawn(float x, float y)
+    {
+        var w = new Walk();
+        w.State.Player.Places["quarry"] = new SavedPlace(x, y);
+
+        w.Farm.Do(new EnterSpace("quarry"));
+
+        var spawn = SpaceLayoutTests.Spaces.Single(s => s.Id == "quarry").Layout.Spawn;
+        Assert.Equal((spawn.X, spawn.Y), (w.State.Player.X, w.State.Player.Y));
+    }
+
+    [Fact]
+    public void ASaveStandingWhereTheRockNowIs_ComesBackAtTheSpawn()
+    {
+        var w = new Walk();
+        w.Farm.Do(new EnterSpace("quarry"));
+        w.Session.PlaceFarmer(480, 200);
+
+        var loaded = new GameSession(w.State, Farm.Content);
+        loaded.AttachWorld(WalkingFarm.Layout);
+        loaded.AttachSpaces(SpaceLayoutTests.Spaces);
+
+        var spawn = SpaceLayoutTests.Spaces.Single(s => s.Id == "quarry").Layout.Spawn;
+        Assert.Equal("quarry", loaded.CurrentSpace?.Id);
+        Assert.Equal((spawn.X, spawn.Y), (w.State.Player.X, w.State.Player.Y));
     }
 
     [Fact]

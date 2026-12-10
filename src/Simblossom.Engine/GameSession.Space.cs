@@ -49,6 +49,9 @@ public sealed partial class GameSession
         {
             _space = current;
             _spaceWorld = WorldOf(current);
+            var stand = StandingIn(current, _spaceWorld, new Vector2(State.Player.X, State.Player.Y));
+            State.Player.X = stand.X;
+            State.Player.Y = stand.Y;
         }
         else
         {
@@ -66,6 +69,13 @@ public sealed partial class GameSession
         if (!_spaceWorlds.TryGetValue(space.Id, out var world))
             _spaceWorlds[space.Id] = world = new FarmWorld(space.Layout, State);
         return world;
+    }
+
+    /// <summary>A remembered spot, or the spawn when it can no longer be stood on or walked back from (a place's layout changed since it was saved).</summary>
+    private static Vector2 StandingIn(PlaySpace space, FarmWorld world, Vector2 remembered)
+    {
+        var spawn = new Vector2(space.Layout.Spawn.X, space.Layout.Spawn.Y);
+        return world.Grid.IsFreeAt(remembered.X, remembered.Y) && world.FindPath(spawn, remembered) is not null ? remembered : spawn;
     }
 
     /// <summary>What is left to gather today in a space (its gathering place's stock), for the HUD and for drawing spent nodes.</summary>
@@ -88,6 +98,7 @@ public sealed partial class GameSession
         _spaceWorld = WorldOf(space);
         State.Player.Space = space.Id;
         var at = State.Player.Places.TryGetValue(space.Id, out var last) ? new Vector2(last.X, last.Y) : new Vector2(space.Layout.Spawn.X, space.Layout.Spawn.Y);
+        at = StandingIn(space, _spaceWorld, at);
         PlaceFarmer(at.X, at.Y);
         Raise(new SpaceChanged(space.Id));
         RequestAutosave("space");
