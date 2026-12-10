@@ -20,12 +20,15 @@ public sealed partial class GameSession
 
     private partial CommandResult DispatchMore(ICommand command) => command switch
     {
-        Sleep => DoSleep(),
+        Sleep => _space is not null ? CommandResult.Refused("Head home to sleep.") : DoSleep(),
         WalkTo c => DoWalkTo(c.Target),
         WalkToPoint c => DoWalkToPoint(c.X, c.Y),
         Sit c => DoSit(c.Spot),
         StandUp => DoStandUp(),
         LeaveFarm => DoLeaveFarm(),
+        EnterSpace c => DoEnterSpace(c.SpaceId),
+        LeaveSpace => DoLeaveSpace(),
+        GatherNode c => DoGatherNode(c.NodeId),
         TapChime c => DoTapChime(c.Index),
         TapVisitor => DoTapVisitor(),
         UpgradeFence c => DoUpgradeFence(c.FieldId),

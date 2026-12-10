@@ -1,0 +1,182 @@
+[
+    {
+        "check":  "start: a new farm is open",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: the forest, the quarry and the mine have name tags",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: the old instant-gather tags are gone",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map: the village bench is gone",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quarry: its card opens",
+        "status":  "pass",
+        "detail":  "The old quarry"
+    },
+    {
+        "check":  "quarry: it says what is left today",
+        "status":  "pass",
+        "detail":  "8 of 8 left today · Costs 4 stamina"
+    },
+    {
+        "check":  "quarry: it says a pickaxe is needed",
+        "status":  "pass",
+        "detail":  "You need a pickaxe. The Foreman at the old quarry sells them."
+    },
+    {
+        "check":  "quarry: the Foreman is here from the first day",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "quarry: the card has Enter",
+        "status":  "pass",
+        "detail":  "Enter"
+    },
+    {
+        "check":  "foreman: the chat opens",
+        "status":  "pass",
+        "detail":  "resident"
+    },
+    {
+        "check":  "foreman: it offers Tools",
+        "status":  "pass",
+        "detail":  "Tools ›"
+    },
+    {
+        "check":  "foreman: Tools opens the tool shop",
+        "status":  "pass",
+        "detail":  "toolshop"
+    },
+    {
+        "check":  "foreman: the axe and the pickaxe are listed with prices",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "foreman: buying the axe marks it owned",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "foreman: coins went down",
+        "status":  "pass",
+        "detail":  "480"
+    },
+    {
+        "check":  "foreman: both tools are owned",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "foreman: back returns to the chat, with the same line",
+        "status":  "pass",
+        "detail":  "Hello again."
+    },
+    {
+        "check":  "forest: Enter opens the walking screen",
+        "status":  "pass",
+        "detail":  "space"
+    },
+    {
+        "check":  "forest: the name and the stock show",
+        "status":  "pass",
+        "detail":  "12 of 12 timber left today"
+    },
+    {
+        "check":  "forest: away from a tree the round button says Leave",
+        "status":  "pass",
+        "detail":  "Leave"
+    },
+    {
+        "check":  "forest: telling the farmer to chop walks to the tree and takes one",
+        "status":  "pass",
+        "detail":  "11 of 12 timber left today"
+    },
+    {
+        "check":  "forest: standing at the tree the button says Chop",
+        "status":  "pass",
+        "detail":  "Chop"
+    },
+    {
+        "check":  "forest: the round button chops again",
+        "status":  "pass",
+        "detail":  "10 of 12 timber left today"
+    },
+    {
+        "check":  "forest: the satchel opens over the forest",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "forest: Leave goes back to the village map",
+        "status":  "pass",
+        "detail":  "map"
+    },
+    {
+        "check":  "forest: coming back to the map shows less stock",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "forest: the card shows what is left after the day so far",
+        "status":  "pass",
+        "detail":  "10 of 12 left today · Costs 3 stamina"
+    },
+    {
+        "check":  "forest: entering again opens the same place",
+        "status":  "pass",
+        "detail":  "10 of 12 timber left today"
+    },
+    {
+        "check":  "forest: when the day is used up it says so",
+        "status":  "pass",
+        "detail":  "No timber left today. It comes back by morning."
+    },
+    {
+        "check":  "quarry: Enter opens the quarry",
+        "status":  "pass",
+        "detail":  "space"
+    },
+    {
+        "check":  "quarry: a tap on a rock walks there and mines it",
+        "status":  "pass",
+        "detail":  "7 of 8 stone left today"
+    },
+    {
+        "check":  "quarry: beside a rock the button says Mine",
+        "status":  "pass",
+        "detail":  "Mine"
+    },
+    {
+        "check":  "mine: Enter opens the iron mine",
+        "status":  "pass",
+        "detail":  "space"
+    },
+    {
+        "check":  "mine: a tap on ore mines it",
+        "status":  "pass",
+        "detail":  "2 of 3 iron left today"
+    },
+    {
+        "check":  "save: a game saved in the quarry opens in the quarry",
+        "status":  "pass",
+        "detail":  "space"
+    },
+    {
+        "check":  "back: after Leave the map is showing",
+        "status":  "pass",
+        "detail":  "map"
+    }
+]

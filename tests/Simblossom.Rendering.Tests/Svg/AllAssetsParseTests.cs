@@ -9,7 +9,7 @@ public class AllAssetsParseTests
     public void TheAssetFolder_HasTheExpectedNumberOfSvgs()
     {
         // 342 design SVGs + the derived base map (Appendix E1) + 10 creator icons + 6 clutter props (SB-18) + 6 decoration props (SB-19) + 4 props lifted out of the base map (P15.6) + 16 authored farmer pieces (Phase 17).
-        Assert.Equal(494, RepoPaths.AllSvgFiles().Count());   // + 3 pieces for Grandpa and his portrait (Phase 19) + 86 for 0.2.0 (Appendix E6)
+        Assert.Equal(498, RepoPaths.AllSvgFiles().Count());   // + 3 pieces for Grandpa and his portrait (Phase 19) + 86 for 0.2.0 (Appendix E6) + the Foreman (32.2) + the ore, the axe and the pickaxe icons (32.5)
     }
 
     [Fact]

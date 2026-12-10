@@ -28,6 +28,8 @@ public class GatheringServiceTests
         };
         foreach (string b in Buildings.All) state.BuildingLevels[b] = 1;
         state.Flags[StoryService.ChapterFlag] = chapter;
+        state.Tools.AxeLevel = 1;        // 32.1: the places need a tool; these tests are about the stock, the stamina and the days
+        state.Tools.PickaxeLevel = 1;
         InventoryService.Configure(state.Inventory, Content);
         return state;
     }

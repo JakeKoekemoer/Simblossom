@@ -9,6 +9,17 @@ public class ResidentActionsTests
     public void TheShopkeeper_HasTheCounter() =>
         Assert.Equal("counter", ResidentActions.ShopFor("shopkeeper"));
 
+    [Fact]
+    public void TheForeman_HasTheToolShop() =>
+        Assert.Equal("toolshop", ResidentActions.ShopFor("foreman"));
+
+    [Fact]
+    public void EachShop_HasItsOwnLabel()
+    {
+        Assert.Equal("Shop ›", ResidentActions.ShopLabelFor("shopkeeper"));
+        Assert.Equal("Tools ›", ResidentActions.ShopLabelFor("foreman"));
+    }
+
     [Theory]
     [InlineData("cafe_owner")]
     [InlineData("grandpa")]

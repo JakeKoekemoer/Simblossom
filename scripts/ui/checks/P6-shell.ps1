@@ -132,12 +132,12 @@ Send-Debug 'item egg 3' 300
 Send-Debug 'item timber 4' 300
 [void](Tap-Id 'farm.hud.satchel' 900)
 Check 'satchel: opens' (Panel-Open 'satchel')
-Check 'satchel: shows the spaces used' ((Label-Of 'satchel.spaces') -eq '13 / 40 spaces') (Label-Of 'satchel.spaces')
+Check 'satchel: shows the spaces used' ((Label-Of 'satchel.spaces') -eq '3 / 20 spaces') (Label-Of 'satchel.spaces')
 [void](Tap-Id 'satchel.item.lettuce.standard' 700)
 Shot 'P6-13-satchel'
 Check 'satchel: selecting an item shows its details' ((Label-Of 'satchel.selected') -like 'Lettuce*6') (Label-Of 'satchel.selected')
 [void](Tap-Id 'satchel.store' 800)
-Check 'satchel: Store moves the stack to the shed' ((Label-Of 'satchel.spaces') -eq '7 / 40 spaces') (Label-Of 'satchel.spaces')
+Check 'satchel: Store moves the stack to the shed' ((Label-Of 'satchel.spaces') -eq '2 / 20 spaces') (Label-Of 'satchel.spaces')
 [void](Tap-Id 'satchel.tab.seeds' 700)
 [void](Tap-Id 'satchel.seed.turnip' 700)
 Shot 'P6-14-satchel-seeds'
@@ -155,11 +155,11 @@ Check 'satchel: Plant on farm returns with the Seeds tool and that seed' ($map.S
 [void](Tap-Id 'menu.storage' 1000)
 Check 'storage: opens from the menu' (Panel-Open 'storage')
 Shot 'P6-15-storage'
-Check 'storage: the shed holds the stored lettuce' ((Label-Of 'storage.shed.count') -eq '6 / 60') (Label-Of 'storage.shed.count')
-[void](Tap-Id 'storage.shed.lettuce.standard' 800)
-Check 'storage: tapping a shed stack moves it back' ((Label-Of 'storage.shed.count') -eq '0 / 60') (Label-Of 'storage.shed.count')
+Check 'storage: the shed holds the stored lettuce' ((Label-Of 'storage.crops.count') -eq '1 / 16') (Label-Of 'storage.crops.count')
+[void](Tap-Id 'storage.crops.lettuce.standard' 800)
+Check 'storage: tapping a shed stack moves it back' ((Label-Of 'storage.crops.count') -eq '0 / 16') (Label-Of 'storage.crops.count')
 [void](Tap-Id 'storage.storeall' 800)
-Check 'storage: Store all produce empties the satchel produce' ((Label-Of 'storage.shed.count') -eq '9 / 60' -and (Label-Of 'storage.satchel.count') -eq '4 / 40') "$(Label-Of 'storage.shed.count') / $(Label-Of 'storage.satchel.count')"
+Check 'storage: Store all produce empties the satchel produce' ((Label-Of 'storage.crops.count') -eq '1 / 16' -and (Label-Of 'storage.satchel.count') -eq '1 / 20') "$(Label-Of 'storage.crops.count') / $(Label-Of 'storage.satchel.count')"
 [void](Tap-Id 'storage.close' 700)
 Check 'storage: x closes it' (-not (Panel-Open 'storage'))
 

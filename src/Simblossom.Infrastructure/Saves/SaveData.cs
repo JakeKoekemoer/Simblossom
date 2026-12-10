@@ -77,6 +77,16 @@ public sealed class PlayerData
     public int RestedCharges { get; set; }
     public float X { get; set; }
     public float Y { get; set; }
+    /// <summary>32.3: the play space the farmer is in, null on the farm. Optional: older saves have none.</summary>
+    public string? Space { get; set; }
+    /// <summary>32.3: where the farmer last stood in each place they left, by place id. Optional.</summary>
+    public Dictionary<string, PlaceData>? Places { get; set; }
+}
+
+public sealed class PlaceData
+{
+    public float X { get; set; }
+    public float Y { get; set; }
 }
 
 public sealed class CropData
@@ -132,6 +142,9 @@ public sealed class ToolsData
     public int Satchel { get; set; } = 1;
     /// <summary>The fishing rod level, 0 when not found yet (SB-9). Optional: older saves have none.</summary>
     public int Rod { get; set; }
+    /// <summary>The axe and the pickaxe (32.1), 0 when not bought. Optional: older saves have none.</summary>
+    public int Axe { get; set; }
+    public int Pickaxe { get; set; }
     public string Selected { get; set; } = "Hoe";
     public string? SelectedSeed { get; set; }
 }

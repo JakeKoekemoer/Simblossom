@@ -37,6 +37,9 @@ public sealed record FarmerLook(
     public const int ColourCount = 10;
 }
 
+/// <summary>A spot the farmer stood on in one place, in that place's units (32.3).</summary>
+public readonly record struct SavedPlace(float X, float Y);
+
 public sealed class PlayerState
 {
     public string Name { get; set; } = "Farmer";
@@ -49,6 +52,12 @@ public sealed class PlayerState
     public float X { get; set; }
     public float Y { get; set; }
     public bool Sitting { get; set; }
+
+    /// <summary>32.3: the play space the farmer is in ("forest", "quarry", "iron_mine"), or null on the farm. X and Y are then in that space's own units.</summary>
+    public string? Space { get; set; }
+
+    /// <summary>32.3: where the farmer last stood in each place they have left, by place id; "farm" is where they walked off the farm. A place with no entry starts at its own spawn.</summary>
+    public Dictionary<string, SavedPlace> Places { get; } = new(StringComparer.Ordinal);
 }
 
 public sealed class ToolState
@@ -59,6 +68,9 @@ public sealed class ToolState
     public int SatchelLevel { get; set; } = 1;
     /// <summary>The fishing rod: 0 until it is found in the Prologue, then 1 to 3 (SB-9). Used from the green button at the pond, never from the tool dock.</summary>
     public int RodLevel { get; set; }
+    /// <summary>The axe and the pickaxe (32.1): 0 until bought from the Foreman, then 1. Timber needs the axe; stone and iron need the pickaxe.</summary>
+    public int AxeLevel { get; set; }
+    public int PickaxeLevel { get; set; }
     public ToolKind Selected { get; set; } = ToolKind.Hoe;
     public string? SelectedSeed { get; set; }
 }

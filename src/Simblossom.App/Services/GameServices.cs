@@ -30,7 +30,9 @@ public sealed class GameServices
         _tuningStore = new TuningStore(FileSystem.AppDataDirectory);
         var sounds = Simblossom.Audio.AudioTuning.Numbers()
             .Select(n => new TunableNumber(n.Key, "Music and sounds", n.Name, n.Standard, n.Min, n.Max, n.Step)).ToList();
-        Tuner = new Tuner(new PackageContentSource(assets), _tuningStore.Load(), sounds);
+        var source = new PackageContentSource(assets);
+        Tuner = new Tuner(source, _tuningStore.Load(), sounds);
+        Spaces = Simblossom.Infrastructure.Content.SpaceLayoutLoader.Load(source);
         Domain.Calendar.GameDate.SetSeasonLength(Content.Rules.Calendar.DaysPerSeason);
         Saves = new SaveRepository(FileSystem.AppDataDirectory, Content, SaveMigrations.All);
         log.LogInformation("Content loaded: {Crops} crops, {Items} items, {Fields} fields", Content.Crops.Count, Content.Items.Count, Layout.Fields.Count);
@@ -44,6 +46,9 @@ public sealed class GameServices
     public GameContent Content => Tuner.Content;
 
     public FarmLayout Layout => Tuner.Layout;
+
+    /// <summary>The places to walk besides the farm: the forest, the old quarry and the iron mine (32.3).</summary>
+    public IReadOnlyList<PlaySpace> Spaces { get; }
 
     /// <summary>Raised after the player's numbers changed and the farm has taken them up.</summary>
     public event Action? TuningChanged;
@@ -192,6 +197,7 @@ public sealed class GameServices
     private void Attach(GameSession session, int slot)
     {
         session.AttachWorld(Layout);
+        session.AttachSpaces(Spaces);
         session.Retune(Content); // a farm saved under other numbers takes today's sizes
         session.AutosaveRequested += Save;
         Session = session;

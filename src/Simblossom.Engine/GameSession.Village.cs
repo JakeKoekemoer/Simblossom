@@ -43,6 +43,7 @@ public sealed partial class GameSession
         ClearDebris c => DoClearDebris(c.SpotId),
         ClearClutter c => DoClearClutter(c.SpotId),
         Gather c => DoGather(c.PlaceId),
+        BuyTool c => DoBuyTool(c.ToolId),
         CastLine => DoCastLine(),
         KeepCatch => DoKeepCatch(),
         ReleaseCatch => DoReleaseCatch(),
@@ -423,6 +424,9 @@ public sealed partial class GameSession
         "depot" => "The depot",
         "workshop" => "The workshop",
         "inn" => "Old Inn",
+        "forest" => "The forest",
+        "quarry" => "The old quarry",
+        "iron_mine" => "The iron mine",
         _ => "On the farm",
     };
 }

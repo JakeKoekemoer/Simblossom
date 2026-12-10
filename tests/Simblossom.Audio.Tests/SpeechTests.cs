@@ -346,7 +346,7 @@ public class SpeechTests
     [Fact]
     public void TheNeighbours_AllSoundDifferent()
     {
-        var neighbours = new[] { Voices.Shopkeeper, Voices.CafeOwner, Voices.SchoolCook, Voices.CareWorker, Voices.DeliveryDriver, Voices.NeighbouringGrower, Voices.MarketRegular, Voices.Chef };
+        var neighbours = new[] { Voices.Shopkeeper, Voices.CafeOwner, Voices.SchoolCook, Voices.CareWorker, Voices.DeliveryDriver, Voices.NeighbouringGrower, Voices.MarketRegular, Voices.Chef, Voices.Foreman };
         var clips = neighbours.Select(v => Say(Sentence, v)).ToList();
 
         for (int i = 0; i < clips.Count; i++)
@@ -354,6 +354,6 @@ public class SpeechTests
                 Assert.False(clips[i].SequenceEqual(clips[j]));
 
         // And they differ in at least pitch or speed: no two share both.
-        Assert.Equal(8, neighbours.Select(v => (Math.Round(v.PitchHz / 15), Math.Round(v.Rate * 10 / 2))).Distinct().Count());
+        Assert.Equal(9, neighbours.Select(v => (Math.Round(v.PitchHz / 15), Math.Round(v.Rate * 10 / 2))).Distinct().Count());
     }
 }

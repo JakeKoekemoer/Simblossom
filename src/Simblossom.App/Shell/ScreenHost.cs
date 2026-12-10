@@ -303,7 +303,7 @@ public sealed class ScreenHost : Grid
     /// <summary>Which music a screen has: the farm and its personal screens, the village, the market, the evening, the finale.</summary>
     public static Simblossom.Audio.MusicPlace PlaceFor(string screen) => screen switch
     {
-        "map" or "store" or "counter" or "resident" or "cafe" or "innrestore" or "inn" or "contract" or "deliver" => Simblossom.Audio.MusicPlace.Village,
+        "map" or "store" or "counter" or "toolshop" or "resident" or "cafe" or "innrestore" or "inn" or "contract" or "deliver" => Simblossom.Audio.MusicPlace.Village,
         "marketstall" or "marketscene" or "marketresults" => Simblossom.Audio.MusicPlace.Market,
         "endofday" or "morning" => Simblossom.Audio.MusicPlace.Evening,
         "intro" => Simblossom.Audio.MusicPlace.IntroCity,
@@ -576,13 +576,19 @@ public sealed class ScreenHost : Grid
     /// <summary>The places of the real game that the practice farm does not have: tapping a way there says so. The kitchen, the village map, the store, its counter, the upgrades and the market are there to learn on.</summary>
     private static readonly HashSet<string> PracticeBlocked = new(StringComparer.Ordinal)
     {
-        "resident", "workshop", "build", "stand", "greenhouse", "cafe", "innrestore", "inn", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
+        "resident", "space", "workshop", "build", "stand", "greenhouse", "cafe", "innrestore", "inn", "journal", "deliver", "contract", "finale", "ending", "wardrobe",
     };
 
     public void ShowFarm()
     {
+        // A game saved in the forest, the quarry or the mine opens there, not on the farm (32.6).
+        if (Game.Session?.CurrentSpace is { } inSpace)
+        {
+            CloseAllPanels();
+            Go("space:" + inSpace.Id);
+            return;
+        }
         long opening = Debugging.Perf.Start();
-        LeaveVillageBench("farm");
         CloseAllPanels();
         _screenLayer.Children.Clear();
         _history.Clear();
@@ -600,15 +606,8 @@ public sealed class ScreenHost : Grid
         Debugging.Perf.Add("open screen: farm", opening);
     }
 
-    /// <summary>The village bench belongs to the map screen: leaving the map stands the farmer up.</summary>
-    private void LeaveVillageBench(string toScreen)
-    {
-        if (toScreen != "map" && Game.Session is { Bench.BenchId: Simblossom.Engine.GameSession.VillageBench } session) session.Execute(new Simblossom.Contracts.StandUp());
-    }
-
     private void ShowScreen(GameScreen screen, string argument)
     {
-        LeaveVillageBench(screen.ScreenId);
         Audio?.StopSpeaking(); // whoever was talking on the screen we are leaving falls silent
         CloseAllPanels();
         if (CurrentScreen.Length > 0 && CurrentScreen != screen.ScreenId) _history.Push(CurrentScreen);
@@ -691,6 +690,16 @@ public sealed class ScreenHost : Grid
             Report();
         }
         return true;
+    }
+
+    /// <summary>True when the screen is somewhere behind this one in the Back history.</summary>
+    public bool CameFrom(string screen) => _history.Contains(screen);
+
+    /// <summary>Opens a screen as the new bottom of the Back history (Back from it goes to the farm), for a screen that is a place of its own.</summary>
+    public void GoFresh(string target)
+    {
+        Go(target);
+        _history.Clear();
     }
 
     /// <summary>Forgets cached screens so they are rebuilt (after Large text or Strong outlines change).</summary>

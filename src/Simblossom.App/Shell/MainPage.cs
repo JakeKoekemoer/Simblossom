@@ -111,6 +111,7 @@ public sealed class MainPage : ContentPage
         _host.Register("store", () => new ConversationScreen(_host, isStore: true));
         _host.Register("resident", () => new ConversationScreen(_host, isStore: false));
         _host.Register("counter", () => new StoreCounterScreen(_host));
+        _host.Register("toolshop", () => new ToolShopScreen(_host));
         _host.Register("marketstall", () => new MarketStallScreen(_host));
         _host.Register("marketscene", () => new MarketSceneScreen(_host));
         _host.Register("marketresults", () => new MarketResultsScreen(_host));
@@ -120,7 +121,7 @@ public sealed class MainPage : ContentPage
         _host.Register("build", () => new BuildPanel(_host));
         _host.Register("buildview", () => new BuildingScreen(_host));
         _host.Register("crops", () => new CropOverviewScreen(_host));
-        _host.Register("gather", () => new GatherPanel(_host));
+        _host.Register("space", () => new SpaceScreen(_host));
         _host.Register("dayreport", () => new DayReportScreen(_host));
         _host.Register("stand", () => new StandPanel(_host));
         _host.Register("greenhouse", () => new GreenhousePanel(_host));
@@ -275,6 +276,13 @@ public sealed class MainPage : ContentPage
             case "asset":
                 ShowGallery().ShowSingle(words.Length > 1 ? words[1] : null);
                 break;
+            case "node" when words.Length > 1 && _game.Session is { } nodeSession:
+            {
+                // node <id>: the same command a tap on a tree, rock or vein sends (32.4)
+                var gathered = nodeSession.Execute(new Simblossom.Contracts.GatherNode(words[1]));
+                UiProbe.Note($"node {words[1]} ok={gathered.Ok} {gathered.Reason}");
+                break;
+            }
             case "probe" when _host.CurrentScreen != ScreenHost.Farm || _host.Panels.Count > 0:
                 _host.Report();
                 break;

@@ -99,11 +99,10 @@ public class BenchLevelTests
     }
 
     [Fact]
-    public void AGardenBenchAndTheVillageBench_StayAtTheTopLevel()
+    public void AGardenBench_StaysAtTheTopLevel()
     {
         var w = new WalkingFarm();
         w.Farm.State.BuildingLevels[Buildings.Bench] = 1;
-        Assert.Equal(15, w.Session.RestPerSecondFor("village"));
         Assert.Equal(15, w.Session.RestPerSecondFor("garden:spot1"));
         Assert.Equal(8, w.Session.RestPerSecondFor("cottage"));
     }

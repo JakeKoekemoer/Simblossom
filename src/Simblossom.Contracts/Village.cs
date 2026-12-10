@@ -318,3 +318,9 @@ public sealed record Gather(string PlaceId) : ICommand;
 
 /// <summary>One place to gather, as the panel shows it: what is left today and what a gather costs.</summary>
 public sealed record GatherRow(string Id, string Name, string ItemId, string ItemName, int Left, int PerDay, int Cost, bool Open, string? Closed);
+
+/// <summary>Buy the axe or the pickaxe from the Foreman (32.1). Once each; the price is in the game rules.</summary>
+public sealed record BuyTool(string ToolId) : ICommand;
+
+/// <summary>One thing on the Foreman's board: what it is for, what it costs, whether you have it, and whether you can buy it now.</summary>
+public sealed record ToolShopRow(string Id, string Name, string Text, int Price, bool Owned, bool CanBuy, string? Reason);

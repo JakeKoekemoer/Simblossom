@@ -75,6 +75,9 @@ public sealed class FarmWorld
         foreach (var spot in Layout.Debris)
             if (!state.ClearedDebris.Contains(spot.Id)) grid.BlockEllipse(spot.X, spot.Y, 10, 6);
 
+        // 32.3: the trees, rocks and ore of a play space are in the way; each is used from the ground in front of it.
+        foreach (var node in Layout.Resources) grid.BlockEllipse(node.X, node.Y, ResourceNode.BlockRadiusX, ResourceNode.BlockRadiusY);
+
         foreach (var spot in ClutterField.Present(Layout, state))
             grid.BlockEllipse(spot.X, spot.Y, 10, 6);
 
@@ -232,6 +235,11 @@ public sealed class FarmWorld
             case TargetId.Footbridge:
                 // The near end of the deck.
                 return Layout.River is { } river ? new Vector2(river.BridgeFrom.X - 6, river.BridgeFrom.Y + 4) : null;
+            case TargetId.Resource:
+            {
+                var node = Layout.Resources.FirstOrDefault(r => r.Id == target.Key);
+                return node is null ? null : new Vector2(node.X, node.Y + ResourceNode.StandOffset);
+            }
             case TargetId.Pond:
                 return Layout.Pond is { } pond ? new Vector2(pond.FishingSpot.X, pond.FishingSpot.Y) : null;
             default:

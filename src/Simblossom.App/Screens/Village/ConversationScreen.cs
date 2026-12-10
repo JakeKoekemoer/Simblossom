@@ -175,7 +175,7 @@ public sealed class ConversationScreen : GameScreen
         else
         {
             if (ResidentActions.ShopFor(_residentId) is { } shop)
-                _choices.Children.Add(Ui.Button("talk.shop", ResidentActions.ShopLabel, () => Host.Go(shop), ButtonKind.Main));
+                _choices.Children.Add(Ui.Button("talk.shop", ResidentActions.ShopLabelFor(_residentId), () => Host.Go(shop), ButtonKind.Main));
             _choices.Children.Add(Ui.Button("talk.leave", "Leave", Leave));
         }
         Host.Report();

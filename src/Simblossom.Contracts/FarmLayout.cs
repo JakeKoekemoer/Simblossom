@@ -122,9 +122,13 @@ public sealed record FarmLayout(
     BenchLayout? BenchPlace = null,
     IReadOnlyList<MapProp>? MapPropList = null,
     RiverLayout? River = null,
-    EdgeLayout? Edge = null)
+    EdgeLayout? Edge = null,
+    IReadOnlyList<ResourceNode>? ResourceList = null)
 {
     public const string Footbridge = "footbridge";
+
+    /// <summary>Trees, rocks and ore to gather: only in a play space (32.3). The farm has none.</summary>
+    public IReadOnlyList<ResourceNode> Resources => ResourceList ?? [];
 
     public IReadOnlyList<MapProp> MapProps => MapPropList ?? [];
 

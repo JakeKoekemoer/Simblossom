@@ -67,6 +67,24 @@ public sealed class GroundScene
         return new GroundScene(meadow, layers, area);
     }
 
+    /// <summary>
+    /// 32.5: a play space: the ground drawing, the cliff when it has one, and the trees round the edge. No map pictures: the ground is drawn in code (<see cref="SpaceArt"/>).
+    /// </summary>
+    public static GroundScene Space(float width, float height, EdgeLayout? edge, DrawList ground, DrawList? cliff, Func<string, DrawList> art, Color background)
+    {
+        var layers = new List<SceneLayer> { new(ground, 0, 0, 1) };
+        if (cliff is not null) layers.Add(new SceneLayer(cliff, 0, 0, 1));
+        if (edge is not null)
+        {
+            const float Reach = 1000;
+            foreach (var tree in EdgeTrees.Around(width, height, edge, new RectF(-Reach, -Reach, width + 2 * Reach, height + 2 * Reach)))
+                layers.Add(new SceneLayer(art(tree.Asset), tree.X, tree.Y, tree.Scale));
+        }
+        var area = new RectF(0, 0, width, height);
+        foreach (var layer in layers) area = area.Union(layer.Area);
+        return new GroundScene(background, layers, area);
+    }
+
     /// <summary>Paints the part of a scene inside <paramref name="source"/> onto a bitmap of the given size.</summary>
     public static void Paint(ICanvas canvas, IReadOnlyList<SceneLayer> layers, Color background, RectF source, int pixelWidth, int pixelHeight)
     {

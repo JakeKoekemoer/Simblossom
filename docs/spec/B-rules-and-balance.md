@@ -540,3 +540,28 @@ Three places give a material for **stamina**, a **limited amount a day**. Each g
 | The iron mine | Iron | 3 | 10 | Chapter 3 |
 
 Refusals, in words: not open yet ("… opens in chapter N."), nothing left today ("It fills up again by morning."), worn out (the B12 message), satchel and stores full (B15). Nothing can be gathered on the practice farm. The store still sells timber, stone and iron; gathering is the slower, free way. The numbers are in `game-rules.json` (`gathering`) and in the tuning screen under "Mines and forest" (the stamina cost follows the Stamina use dial).
+
+### B32.1 Tools (32.1, DES)
+
+Gathering needs a **tool**, bought once from the **Foreman** (see B32.2) with coins:
+
+| Tool | Price | Needed for |
+|---|---|---|
+| Axe | 120 coins | The forest (timber) |
+| Pickaxe | 200 coins | The old quarry (stone) and the iron mine (iron) |
+
+The refusal comes after "not open yet": "You need an axe to work at the forest. The Foreman at the quarry sells them." Buying with too few coins says the price and the balance ("The axe costs 120 coins. You have 40."); a tool already owned says so. The prices are `toolShop[].price` in `game-rules.json` and in the tuning screen under "Mines and forest" (the Costs dial). There is one level of each tool for now (`ToolState.AxeLevel` / `PickaxeLevel`, 0 or 1); a save from before them loads with neither. The practice farm sells nothing.
+
+### B32.2 The Foreman (32.2, DES)
+
+The **Foreman** keeps the tool shed at the old quarry. He is a resident like the other nine (a chat a day for friendship, likes stone, iron and timber, a birthday on Autumn 9, two thank-you gifts at 3 and 5 hearts), with two differences: he is **around from the first day**, with no chapter or story flag in the way (`fromChapter` 0), and he is **at the quarry every day** of the week (`schedule`). His chat has a **Tools ›** button that opens the tool shop (list the axe and the pickaxe with their prices and why one cannot be bought yet, then Buy; B32.1). He has a portrait, a speaking voice (deep and slow) and lines for every chapter.
+
+### B32.3 Places to walk (32.3 to 32.6, DES)
+
+The forest, the old quarry and the iron mine are no longer buttons on the map: each is a **place to walk**, like the farm. Its card on the village map has **Enter** (a closed place says when it opens and offers OK; the practice farm refuses). The card shows what is left today, what a swing costs, and what tool is needed.
+
+- **Four places keep their own position.** The farm and each of the three places remember where the farmer last stood; going in puts them there, and a place never visited starts at its entrance. A game saved in a place opens in that place. The positions are an optional section of the save (`player.space`, `player.places`); an older save starts on the farm.
+- **Walking is tap-to-walk, as on the farm**: tap open ground to walk there, tap a tree, rock or vein to walk to it and take one. The round action button at the bottom right does the sensible thing: **Chop** beside a tree, **Mine** beside a rock or ore, **Leave** anywhere else. Nobody sits or sleeps there.
+- **The rules are the ones of B32 and B32.1**: a swing is one gather from the place (the axe for the forest, the pickaxe for the quarry and the mine; stamina; the day's stock; room in the satchel). The trees, rocks and ore are **where the farmer stands to swing**, not a second stock: when the day's stock is gone, every tree stands as a stump and every rock or vein as a small one, and the screen says "No timber left today. It comes back by morning."
+- **Shapes** (`spaces.json`, 960 × 560 units, one entry per place, so more can be added): the **forest** has five trees and a border of trees round it; the **quarry** and the **mine** have a **half-crescent cliff** across the back, drawn and walked from the same numbers (the cliff's ends meet the edge of the map, so nothing can be reached behind it), with five rocks or four veins of ore in front.
+- The old bench on the village map (rest without moving) is gone.

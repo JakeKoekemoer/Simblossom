@@ -3729,6 +3729,38 @@
    "present": true,
    "sha256": "ed0f9231626cf3c8814717d347eaabcf9bd83acbf7067cdef5e739e3150b681e",
    "source": "design update 0.2.0 (7 Dec 2026)"
+  },
+  {
+   "key": "portraits/foreman",
+   "file": "assets/portraits/foreman.svg",
+   "blob": "83cd3a30cc280bd4bc71e197253f459b",
+   "present": true,
+   "sha256": "9afa8f18a9084fc92e20043d2663c62a28cddcefa185c9d3980b025320b2577a",
+   "source": "authored for 32.2 (10 Dec 2026), a recolour of the shopkeeper with a hard hat and moustache"
+  },
+  {
+   "key": "props/ore",
+   "file": "assets/props/ore.svg",
+   "blob": "6063a0b60a44a08df64a9071a07ed138",
+   "present": true,
+   "sha256": "a473eed0695642f7abf04020ba23977fd36be4878a9289aab88c2f1a17997c0b",
+   "source": "authored for 32.5 (10 Dec 2026), the rock in slate with rust-coloured ore crystals"
+  },
+  {
+   "key": "ui/icons/axe",
+   "file": "assets/ui/icons/axe.svg",
+   "blob": "8e3ecdd93372aaa2af0534e9d8a8e7c0",
+   "present": true,
+   "sha256": "ea768c3d870a5903e668849ca1e8b32e2d7ceba691775f88bc8cbeb47327ceda",
+   "source": "authored for 32.5 (10 Dec 2026), in the style of the hoe icon"
+  },
+  {
+   "key": "ui/icons/pickaxe",
+   "file": "assets/ui/icons/pickaxe.svg",
+   "blob": "b16dc9ed3a5bd808ccbfa5999e6e6f30",
+   "present": true,
+   "sha256": "96110fb6be249ea62415018f3dd6a85b64a752265e04638fd3a7fd7d6d292d66",
+   "source": "authored for 32.5 (10 Dec 2026), in the style of the hoe icon"
   }
  ]
 }

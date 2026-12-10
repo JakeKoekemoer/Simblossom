@@ -6,6 +6,7 @@ using Simblossom.Engine;
 using Simblossom.Rendering;
 using Simblossom.Rendering.Assets;
 using Simblossom.Rendering.Cache;
+using Simblossom.Rendering.Svg;
 
 namespace Simblossom.App.World;
 
@@ -48,22 +49,40 @@ public sealed class FarmCanvasView : GraphicsView
     private Vector2 _sitFrom, _sitTo;
     private float _sitEase = -1;
 
-    public FarmCanvasView(AssetCatalog catalog, BitmapCache cache, FarmLayout layout)
+    /// <summary>The farm (<paramref name="space"/> null) or one of the play spaces (32.5): the same view, camera, touch and frame loop on another ground.</summary>
+    public FarmCanvasView(AssetCatalog catalog, BitmapCache cache, FarmLayout layout, PlaySpace? space = null)
     {
         float density = (float)DeviceDisplay.MainDisplayInfo.Density;
         Sprites = new SpriteStore(catalog, cache, density);
         // The maps and the trees round them are one picture, cut into tiles.
-        var map = catalog.GetDrawList("scenes/farm_world_map_nobuildings");
-        var east = layout.River is { } river ? catalog.GetDrawList(river.Map.Asset) : null;
-        _tiles = new MapTileRenderer(cache, "farm.ground",
-            GroundScene.Farm(layout.Width, layout.Height, layout.Edge, map, east, key => catalog.GetDrawList(key), Color.FromArgb("#A5BF7A")));
+        PointF origin;
+        string background;
+        if (space is null)
+        {
+            var map = catalog.GetDrawList("scenes/farm_world_map_nobuildings");
+            var east = layout.River is { } river ? catalog.GetDrawList(river.Map.Asset) : null;
+            background = "#A5BF7A";
+            _tiles = new MapTileRenderer(cache, "farm.ground",
+                GroundScene.Farm(layout.Width, layout.Height, layout.Edge, map, east, key => catalog.GetDrawList(key), Color.FromArgb(background)));
+            origin = new PointF(map.ViewBox.X, map.ViewBox.Y);
+        }
+        else
+        {
+            // A play space draws its ground and cliff in code (SpaceArt), baked into tiles like the farm's.
+            background = SpaceArt.BackgroundOf(space.Ground);
+            var ground = DrawListCompiler.Compile(SvgParser.Parse(SpaceArt.GroundSvg(space)));
+            var cliff = space.Cliff is null ? null : DrawListCompiler.Compile(SvgParser.Parse(SpaceArt.CliffSvg(space)));
+            _tiles = new MapTileRenderer(cache, "space." + space.Id,
+                GroundScene.Space(layout.Width, layout.Height, layout.Edge, ground, cliff, key => catalog.GetDrawList(key), Color.FromArgb(background)));
+            origin = default;
+        }
         _tiles.Scheduler = new TileWorker();   // P30.21: missing ground tiles are painted off the UI thread
         Camera = new Camera(layout.Width, layout.Height, layout.ZoomSteps, FarmOverscroll, FarmSouthOverscroll);
-        _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, new PointF(map.ViewBox.X, map.ViewBox.Y));
+        _drawable = new FarmDrawable(Sprites, _tiles, Camera, layout, origin) { Space = space };
         Drawable = _drawable;
         // Without this the ground stays partly unpainted on a farm nobody touches. Posted, so it is not asked for mid-draw.
         _drawable.AnotherFrameWanted = () => Dispatcher.Dispatch(Wake);
-        BackgroundColor = Color.FromArgb("#A5BF7A");
+        BackgroundColor = Color.FromArgb(background);
 
         StartInteraction += OnStart;
         DragInteraction += OnDrag;
@@ -115,8 +134,17 @@ public sealed class FarmCanvasView : GraphicsView
     }
 
     /// <summary>Redraws, and keeps the timer running while anything is animating.</summary>
+    /// <summary>True while this view is not on screen: it neither draws nor ticks the game (two views over one session would walk the farmer twice as fast).</summary>
+    public bool Suspended { get; set; }
+
+    private bool Hidden => Suspended || Parent is VisualElement { IsVisible: false };
+
+    /// <summary>Frees the ground tiles, for when a play space is left (32.5); they are painted again on the next visit.</summary>
+    public int ReleaseGround() => _tiles.ReleaseAll();
+
     public void Wake()
     {
+        if (Hidden) return;
         Invalidate();
         if (!_timer.IsRunning)
         {
@@ -191,6 +219,11 @@ public sealed class FarmCanvasView : GraphicsView
 
     private void FrameCore()
     {
+        if (Hidden)
+        {
+            _timer.Stop();
+            return;
+        }
         long update = Debugging.Perf.Start();
         float dt = (float)Math.Min(_clock.Elapsed.TotalSeconds, 0.1);
         _clock.Restart();
@@ -259,8 +292,7 @@ public sealed class FarmCanvasView : GraphicsView
         var layout = _session.World?.Layout;
         var look = layout?.BenchPlace?.LookAt;
         _following = false;
-        // The market square bench is on the village map, which has no farm camera.
-        if (look is null || layout is null || _session.Bench is not { } bench || bench.BenchId == GameSession.VillageBench) return;
+        if (look is null || layout is null || _session.Bench is not { } bench) return;
         _sitFrom = Camera.Centre;
         // Every bench looks the way the cottage bench does: the look-at point is an offset from the seat in use.
         _sitTo = new Vector2(look.Value.X + bench.AnchorX - layout.Bench.X, look.Value.Y + bench.AnchorY - layout.Bench.Y);

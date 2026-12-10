@@ -89,7 +89,7 @@ public sealed record InventorySnapshot(
     public IReadOnlyList<StackSnapshot> CropStacks => Crops ?? [];
 }
 
-public sealed record ToolLevelsSnapshot(int WateringCan, int Hoe, int Basket, int Satchel, int Rod = 0);
+public sealed record ToolLevelsSnapshot(int WateringCan, int Hoe, int Basket, int Satchel, int Rod = 0, int Axe = 0, int Pickaxe = 0);
 
 public sealed record SeedSnapshot(string CropId, string Name, int Count);
 

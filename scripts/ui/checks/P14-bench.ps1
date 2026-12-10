@@ -1,5 +1,5 @@
 # SB-25 to SB-30 bench moments UI checks: the sitting view, the rest bar and Get up, a thought, the chimes and their echo, each small visitor,
-# the rested buff, the Garden bench, the village bench and the Journal's Visitors page.
+# the rested buff, the Garden bench and the Journal's Visitors page.
 #   .\scripts\ui\checks\P14-bench.ps1
 . "$PSScriptRoot\Common.ps1"
 
@@ -116,20 +116,9 @@ Check 'garden bench: there are no bell-flowers here' (-not (Has 'farm.bench.flow
 Shot 'P14-bench-08-garden-bench'
 [void](Tap-Id 'farm.bench.getup' 900)
 
-# 9. The village square bench: the overlay without the camera move, a thought, the robin.
+# 9. (The village square bench was taken out in Phase 32.)
 Send-Debug 'screen map' 1200
-Check 'village: the bench is on the map' (Has 'village.bench')
-[void](Tap-Id 'village.bench' 600)
-$seen = ''
-$vt = Wait-Until { $seen = Label-Of 'village.bench.thought'; $seen.Length -gt 10 } 10
-Check 'village: a thought about the square' $vt $seen
-Check 'village: Get up and the rest bar show' ((Has 'village.bench.getup') -and (Has 'village.bench.bar'))
-Send-Debug 'visitor robin' 1200
-Check 'village: the robin comes' (Has 'village.bench.visitor')
-Shot 'P14-bench-09-village-bench'
-[void](Tap-Id 'village.bench.visitor' 500)
-[void](Tap-Id 'village.bench.getup' 900)
-Check 'village: Get up clears the overlay' ((Has 'village.bench') -and (-not (Has 'village.bench.getup')))
+Check 'village: the bench is gone from the map' (-not (Has 'village.bench'))
 
 # 10. The Journal's Visitors page.
 Send-Debug 'screen journal:visitors' 1200

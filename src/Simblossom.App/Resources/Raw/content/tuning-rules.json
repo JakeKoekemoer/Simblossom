@@ -38,6 +38,7 @@
   {"file":"game-rules.json","path":"gathering[].stamina","group":"Mines and forest","name":"{0}: stamina a gather","min":0,"max":100,"dial":"stamina"},
   {"file":"game-rules.json","path":"gathering[].yield","group":"Mines and forest","name":"{0}: items a gather","min":1,"max":20},
   {"file":"game-rules.json","path":"gathering[].opensChapter","group":"Mines and forest","name":"{0}: opens in chapter","min":1,"max":8},
+  {"file":"game-rules.json","path":"toolShop[].price","group":"Mines and forest","name":"{0}: price","min":10,"max":2000,"dial":"costs"},
   {"file":"game-rules.json","path":"feel.walkSpeed","group":"Game feel","name":"Walking speed","min":60,"max":600},
   {"file":"game-rules.json","path":"feel.companionSpeed","group":"Game feel","name":"Grandpa's walking speed","min":60,"max":700},
   {"file":"game-rules.json","path":"presentation.marketSceneMs","group":"Game feel","name":"Market scene length (ms)","min":3000,"max":90000},

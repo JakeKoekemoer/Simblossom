@@ -231,6 +231,55 @@
         { "hearts": 3, "item": "compost", "quantity": 5, "recipe": "cornbread", "line": "My cornbread, written out properly. And compost, because good food starts lower down than people think." },
         { "hearts": 5, "item": "iron", "quantity": 10, "alsoItem": "coins", "alsoQuantity": 400, "line": "Iron for whatever you build next, and this for the first season's tomatoes." }
       ]
+    },
+    {
+      "id": "foreman",
+      "name": "Foreman",
+      "about": "Keeps the old quarry's tool shed. Sells the axe and the pickaxe.",
+      "portrait": "portraits/foreman",
+      "likes": ["stone", "iron", "timber"],
+      "birthdaySeason": "Autumn",
+      "birthdayDay": 9,
+      "fromChapter": 0,
+      "where": "The old quarry, every day",
+      "schedule": { "Sunday": "quarry", "Monday": "quarry", "Tuesday": "quarry", "Wednesday": "quarry", "Thursday": "quarry", "Friday": "quarry", "Saturday": "quarry" },
+      "lines": {
+        "ch1": [
+          "Axe for the trees, pickaxe for the rock. Nobody ever got far with their bare hands.",
+          "The forest's open to anyone who can swing a blade. Mind your back.",
+          "I've sold tools to this valley for thirty years. Never once had one brought back."
+        ],
+        "ch2": [
+          "Stone's plentiful if you've the arm for it. The quarry won't run out before you do.",
+          "Strike low, strike steady. The rock tells you where it wants to break.",
+          "Your hands are getting honest. That's the first sign of a good worker."
+        ],
+        "ch3": [
+          "The iron's deep and shy. Three good swings a day is plenty; it comes back by morning.",
+          "Rest your shoulders when they ask. They only ask once, politely.",
+          "A good pickaxe outlasts its owner. Look after it anyway."
+        ],
+        "ch4": [
+          "Building season. Everyone wants timber and nobody wants to cut it.",
+          "I stacked this stone myself. You can tell by how it's still standing.",
+          "Stamina's a sensible thing to save. The rock isn't going anywhere."
+        ],
+        "ch5": [
+          "Quiet today. Just the wind and a bit of dust. I like it.",
+          "People say I'm gruff. I say I'm on time.",
+          "That shed of yours will outlast the winter. Mostly thanks to my timber."
+        ],
+        "ch6": [
+          "Same quarry, same tools, better company lately.",
+          "Whatever you decided, the shed's open. Come and take a swing.",
+          "Thirty-one years, and the stone still surprises me."
+        ]
+      },
+      "birthdayLine": "A present? For the foreman? Well. The shed's door is always open to you.",
+      "thankYous": [
+        { "hearts": 3, "item": "timber", "quantity": 10, "line": "Ten lengths of timber, cut this morning. Don't thank me, build something." },
+        { "hearts": 5, "item": "stone", "quantity": 20, "line": "Twenty good stones from the back of the quarry. Make a wall that outlasts us both." }
+      ]
     }
   ]
 }

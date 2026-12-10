@@ -10,7 +10,7 @@ namespace Simblossom.Engine;
 public readonly record struct FarmerPose(float X, float Y, bool FacingLeft, bool Walking, bool Sitting, bool HoldingRod = false);
 
 public sealed partial class GameSession
-{
+{
     private List<Vector2>? _path;
     private int _pathIndex;
     private TargetId _walkTarget;
@@ -23,7 +23,7 @@ public sealed partial class GameSession
     public BenchView? Bench => _bench?.View;
 
     /// <summary>The farm as a place to walk. Null in rule tests that need no walking: commands then act at once.</summary>
-    public FarmWorld? World { get; private set; }
+    public FarmWorld? World => _spaceWorld ?? _farmWorld;
 
     public bool IsWalking => _path is not null;
 
@@ -34,12 +34,13 @@ public sealed partial class GameSession
 
     public void AttachWorld(FarmLayout layout)
     {
-        World = new FarmWorld(layout, State);
+        _farmWorld = new FarmWorld(layout, State);
         _charm = null; // the debris on the meadow now counts
         _charmLabelIndex = -1;
     }
 
     private List<WorldTarget>? _targets;
+    private PlaySpace? _targetsSpace;
     private long _targetsVersion = -1;
 
     /// <summary>Tappable targets added by later systems (debris, sparkles, built objects).</summary>
@@ -51,9 +52,10 @@ public sealed partial class GameSession
         get
         {
             if (World is null) return [];
-            if (_targets is null || _targetsVersion != _version)
+            if (_targets is null || _targetsVersion != _version || !ReferenceEquals(_targetsSpace, _space))
             {
-                _targets = TargetBuilder.Build(World.Layout, State, ExtraTargets?.Invoke());
+                _targetsSpace = _space;
+                _targets = _space is null ? TargetBuilder.Build(World.Layout, State, ExtraTargets?.Invoke()) : TargetBuilder.BuildSpace(_space);
                 _targetsVersion = _version;
             }
             return _targets;
@@ -160,18 +162,9 @@ public sealed partial class GameSession
         return StartWalkTo(new Vector2(x, y), new TargetId(TargetId.Ground), null);
     }
 
-    /// <summary>The market square bench on the village map: no walking, no camera, only the overlay (SB-30).</summary>
-    public const string VillageBench = "village";
-
     private CommandResult DoSit(string spot)
     {
-        if (spot == VillageBench)
-        {
-            if (State.Player.Sitting) return CommandResult.Refused("You're already sitting.");
-            BeginSit(NewBenchSession(VillageBench, "village", default));
-            return CommandResult.Done;
-        }
-
+        if (_space is not null) return CommandResult.Refused("There is nowhere to sit here.");
         // A Garden bench is a decoration standing on a decor spot; the cottage bench is the one with no spot.
         DecorSpot? garden = null;
         if (spot.Length > 0)

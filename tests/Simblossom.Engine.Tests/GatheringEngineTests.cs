@@ -15,6 +15,8 @@ public class GatheringEngineTests
     {
         var farm = new Farm();
         farm.State.Flags[StoryService.ChapterFlag] = chapter;
+        farm.State.Tools.AxeLevel = 1;        // 32.1: the places need a tool; these tests are about the stock and the days
+        farm.State.Tools.PickaxeLevel = 1;
         return farm;
     }
 
@@ -85,5 +87,69 @@ public class GatheringEngineTests
         var farm = Real();
         farm.Do(new Gather("forest"));
         Assert.Equal(1, farm.State.Flags[GatheringService.FlagPrefix + "forest"]);
+    }
+
+    // ---- 32.1: the axe and the pickaxe ----
+
+    private static Farm NoTools(int coins = 500)
+    {
+        var farm = new Farm();
+        farm.State.Flags[StoryService.ChapterFlag] = 3;
+        farm.State.Wallet.Coins = coins;
+        return farm;
+    }
+
+    [Fact]
+    public void WithoutAnAxe_TheForestRefuses_InWords()
+    {
+        var farm = NoTools();
+        var result = farm.Do(new Gather("forest"));
+        Assert.False(result.Ok);
+        Assert.Contains("axe", result.Reason);
+        Assert.Equal(0, farm.State.Inventory.CountEverywhere("timber"));
+    }
+
+    [Fact]
+    public void BuyTool_TakesTheCoins_AndTheSnapshotShowsTheTool()
+    {
+        var farm = NoTools(500);
+        int price = ToolService.Find(Farm.Content, "pickaxe")!.Price;
+
+        var result = farm.Do(new BuyTool("pickaxe"));
+
+        Assert.True(result.Ok);
+        Assert.Equal(500 - price, farm.State.Wallet.Coins);
+        Assert.Equal(1, farm.Session.Snapshot.Inventory.Tools.Pickaxe);
+        Assert.Equal(0, farm.Session.Snapshot.Inventory.Tools.Axe);
+        Assert.True(farm.Do(new Gather("quarry")).Ok);
+    }
+
+    [Fact]
+    public void BuyTool_WithTooFewCoins_ChangesNothing()
+    {
+        var farm = NoTools(10);
+        Assert.False(farm.Do(new BuyTool("axe")).Ok);
+        Assert.Equal(10, farm.State.Wallet.Coins);
+        Assert.Equal(0, farm.Session.Snapshot.Inventory.Tools.Axe);
+    }
+
+    [Fact]
+    public void OnThePracticeFarm_NoToolCanBeBought()
+    {
+        var player = NewGame.Create(Farm.Content, new NewGameOptions(1, "Rowan", Pronouns: "she", Look: new FarmerLook(Face: "man"))).Player;
+        var farm = new Farm(PracticeFarm.Create(Farm.Content, player));
+        Assert.False(farm.Do(new BuyTool("axe")).Ok);
+    }
+
+    [Fact]
+    public void TheToolRows_SayWhatEachCosts_AndWhatYouHave()
+    {
+        var farm = NoTools(500);
+        farm.Do(new BuyTool("axe"));
+        var rows = farm.Session.ToolShopRows().ToDictionary(r => r.Id);
+        Assert.True(rows["axe"].Owned);
+        Assert.False(rows["pickaxe"].Owned);
+        Assert.Equal(ToolService.Find(Farm.Content, "pickaxe")!.Price, rows["pickaxe"].Price);
+        Assert.True(rows["pickaxe"].CanBuy);
     }
 }

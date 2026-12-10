@@ -32,6 +32,11 @@ public static class GatheringService
     public static string? Refusal(GameState state, GameContent content, GatherPlace place)
     {
         if (!IsOpen(state, place)) return $"{place.Name} opens in chapter {place.OpensChapter}.";
+        if (place.Tool is { } toolId && !ToolService.Has(state, toolId))
+        {
+            string tool = (ToolService.Find(content, toolId)?.Name ?? toolId).ToLowerInvariant();
+            return $"You need {("aeiou".Contains(tool[0]) ? "an" : "a")} {tool} to work at {Lower(place.Name)}. The Foreman at the quarry sells them.";
+        }
         if (Left(state, place) <= 0) return $"There is nothing left today at {Lower(place.Name)}. It fills up again by morning.";
         var tired = StaminaService.Check(state.Player.Stamina, content);
         if (!tired.Ok) return tired.Reason;

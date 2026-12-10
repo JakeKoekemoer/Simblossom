@@ -23,7 +23,7 @@ public sealed record VoiceProfile(
     float Expression,
     float Softness = 0.5f);
 
-/// <summary>The voices of Simblossom: seven neighbours and the farmer. The narrator and letters are not spoken.</summary>
+/// <summary>The voices of Simblossom: nine neighbours and the farmer. The narrator and letters are not spoken.</summary>
 public static class Voices
 {
     /// <summary>Warm, low and unhurried: the shopkeeper who has heard everything first.</summary>
@@ -50,6 +50,9 @@ public static class Voices
     /// <summary>Warm and low, taking their time over the good words.</summary>
     public static readonly VoiceProfile Chef = new("chef", 108, 6.0f, 0.70f, 0.10f, 0.92f, 7, 1.3f, 0.4f);
 
+    /// <summary>Deep, gravelly and unhurried: someone who has been telling people which end of the pick to hold for thirty years.</summary>
+    public static readonly VoiceProfile Foreman = new("foreman", 95, 4.5f, 0.40f, 0.20f, 0.76f, 5, 0.9f, 0.4f);
+
     /// <summary>The player's voice when the farmer is a woman.</summary>
     public static readonly VoiceProfile FarmerWoman = new("farmer_woman", 225, 5.0f, 0.50f, 0.10f, 1.00f, 5, 1.0f, 0.5f);
 
@@ -60,7 +63,7 @@ public static class Voices
     public static readonly VoiceProfile FarmerNonBinary = new("farmer_nb", 180, 5.0f, 0.50f, 0.10f, 1.00f, 5, 1.0f, 0.5f);
 
     public static IReadOnlyList<VoiceProfile> All { get; } =
-        [Shopkeeper, CafeOwner, SchoolCook, CareWorker, DeliveryDriver, NeighbouringGrower, MarketRegular, Chef, FarmerWoman, FarmerMan, FarmerNonBinary];
+        [Shopkeeper, CafeOwner, SchoolCook, CareWorker, DeliveryDriver, NeighbouringGrower, MarketRegular, Chef, Foreman, FarmerWoman, FarmerMan, FarmerNonBinary];
 
     /// <summary>The voice of a resident by id ("shopkeeper"…), or of the farmer ("farmer" with the look's face), or null for narration and letters.</summary>
     public static VoiceProfile? For(string speaker, string farmerFace = "woman") => speaker switch

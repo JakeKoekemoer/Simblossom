@@ -106,11 +106,11 @@ public class VillageTests
 
         var village = farm.Session.BuildVillage();
 
-        Assert.Equal(["cafe_owner", "school_cook", "shopkeeper"], village.Residents.Select(r => r.Id));
+        Assert.Equal(["cafe_owner", "foreman", "school_cook", "shopkeeper"], village.Residents.Select(r => r.Id));   // 32.2: the Foreman is here from the first day
         Assert.Equal("General store", village.Residents.Single(r => r.Id == "shopkeeper").Where);
 
         farm.State.Flags[GameSession.ChapterFlag] = 3;
-        Assert.Equal(7, farm.Session.BuildVillage().Residents.Count);
+        Assert.Equal(8, farm.Session.BuildVillage().Residents.Count);
     }
 
     [Fact]

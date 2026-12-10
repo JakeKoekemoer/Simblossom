@@ -100,6 +100,8 @@ public static class SaveMapper
                 RestedCharges = s.Player.Stamina.RestedCharges,
                 X = MathF.Round(s.Player.X, 2),
                 Y = MathF.Round(s.Player.Y, 2),
+                Space = s.Player.Space,
+                Places = s.Player.Places.Count == 0 ? null : s.Player.Places.ToDictionary(p => p.Key, p => new PlaceData { X = MathF.Round(p.Value.X, 2), Y = MathF.Round(p.Value.Y, 2) }, StringComparer.Ordinal),
             },
             Farm = new FarmData { StorageSheds = s.StorageSheds, HarvestCrates = s.HarvestCrates },
             Inventory = new InventoryData
@@ -118,7 +120,7 @@ public static class SaveMapper
                 }).ToList(),
                 Tools = new ToolsData
                 {
-                    Can = s.Tools.CanLevel, Hoe = s.Tools.HoeLevel, Basket = s.Tools.BasketLevel, Satchel = s.Tools.SatchelLevel, Rod = s.Tools.RodLevel,
+                    Can = s.Tools.CanLevel, Hoe = s.Tools.HoeLevel, Basket = s.Tools.BasketLevel, Satchel = s.Tools.SatchelLevel, Rod = s.Tools.RodLevel, Axe = s.Tools.AxeLevel, Pickaxe = s.Tools.PickaxeLevel,
                     Selected = s.Tools.Selected.ToString(), SelectedSeed = s.Tools.SelectedSeed,
                 },
             },
@@ -228,11 +230,14 @@ public static class SaveMapper
                 Stamina = new Stamina(player.Stamina, player.StaminaMax) { RestedCharges = Math.Clamp(player.RestedCharges, 0, 9) },
                 X = player.X,
                 Y = player.Y,
+                Space = string.IsNullOrWhiteSpace(player.Space) ? null : player.Space,
             },
             Inventory = new PlayerInventory(inventory.SatchelCapacity, inventory.StorageCapacity),
             Wallet = new Wallet(economy.Coins),
         };
         InventoryService.Configure(state.Inventory, content);
+        if (player.Places is { } places)
+            foreach (var (place, at) in places) state.Player.Places[place] = new SavedPlace(at.X, at.Y);
 
         state.Inventory.Satchel.Restore(inventory.Satchel.Select(s => FromStack(s, content)));
         state.Inventory.Storage.Restore(inventory.Storage.Select(s => FromStack(s, content)));
@@ -254,6 +259,8 @@ public static class SaveMapper
         state.Tools.BasketLevel = inventory.Tools.Basket;
         state.Tools.SatchelLevel = inventory.Tools.Satchel;
         state.Tools.RodLevel = Math.Clamp(inventory.Tools.Rod, 0, 3);
+        state.Tools.AxeLevel = Math.Clamp(inventory.Tools.Axe, 0, 1);
+        state.Tools.PickaxeLevel = Math.Clamp(inventory.Tools.Pickaxe, 0, 1);
         state.Tools.Selected = ParseEnum<ToolKind>(inventory.Tools.Selected, "inventory.tools.selected");
         state.Tools.SelectedSeed = inventory.Tools.SelectedSeed is { } seed && content.Crops.ContainsKey(seed) ? seed : null;
 

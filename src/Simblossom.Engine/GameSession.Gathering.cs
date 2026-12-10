@@ -23,6 +23,15 @@ public sealed partial class GameSession
         return rows;
     }
 
+    /// <summary>What a place still needs the farmer to have (the axe, the pickaxe), or null when they have it or it needs nothing. For the village map's card (32.6).</summary>
+    public string? GatherToolHint(string placeId)
+    {
+        if (GatheringService.Find(Content, placeId) is not { Tool: { } toolId }) return null;
+        if (ToolService.Has(State, toolId)) return null;
+        string tool = (ToolService.Find(Content, toolId)?.Name ?? toolId).ToLowerInvariant();
+        return $"You need {("aeiou".Contains(tool[0]) ? "an" : "a")} {tool}. The Foreman at the old quarry sells them.";
+    }
+
     private CommandResult DoGather(string placeId)
     {
         var place = GatheringService.Find(Content, placeId);
@@ -35,6 +44,26 @@ public sealed partial class GameSession
         LearnFromGathering(place.Item);
         RaiseStamina();
         RequestAutosave("gather");
+        return new CommandResult(true, Note: result.Note);
+    }
+
+    /// <summary>The Foreman's board (32.1).</summary>
+    public IReadOnlyList<ToolShopRow> ToolShopRows() =>
+        Content.Rules.ToolShopItems.Select(t =>
+        {
+            bool owned = ToolService.Has(State, t.Id);
+            string? why = IsPractice ? PracticeGatherRefusal : ToolService.Refusal(State, Content, t.Id);
+            return new ToolShopRow(t.Id, t.Name, t.Text, t.Price, owned, why is null, owned ? null : why);
+        }).ToList();
+
+    private CommandResult DoBuyTool(string toolId)
+    {
+        if (IsPractice) return CommandResult.Refused(PracticeGatherRefusal);
+        var result = ToolService.Buy(State, Content, toolId);
+        if (!result.Ok) return From(result);
+        Raise(new CoinsChanged(State.Wallet.Coins));
+        RequestAutosave("tool");
+        Touch();
         return new CommandResult(true, Note: result.Note);
     }
 }

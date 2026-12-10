@@ -96,55 +96,17 @@ public class BenchParityTests
         Assert.Null(w.Session.World.StandPoint(new TargetId(TargetId.Bench, "nonsense"), w.Farm.State));
     }
 
-    // ---- the village bench ----
+    // ---- the village bench is gone (32.6) ----
 
     [Fact]
-    public void TheVillageBench_NeedsNoWalking_AndHasItsOwnScene()
+    public void TheVillageBench_IsGone_SoThereIsNoRestingWithoutWalking()
     {
         var farm = new Farm();
         farm.State.Player.Stamina.Current = 30;
-        Assert.True(farm.Do(new Sit(GameSession.VillageBench)).Ok);
-        Assert.Equal("village", farm.Session.Bench!.BenchId);
-        Assert.False(farm.Do(new Sit(GameSession.VillageBench)).Ok);
 
-        for (float t = 0; t < 3f; t += 0.25f) farm.Session.Tick(TimeSpan.FromSeconds(0.25));
-        var thought = farm.Events.OfType<ThoughtShown>().Single();
-        Assert.StartsWith("village-", thought.Id);
+        var result = farm.Do(new Sit("village"));
 
-        Assert.True(farm.Do(new StandUp()).Ok);
+        Assert.False(result.Ok);
         Assert.Null(farm.Session.Bench);
-    }
-
-    [Fact]
-    public void TheVillageBench_HasNoChimes_AndOnlyTheRobinComes()
-    {
-        var farm = new Farm();
-        farm.Do(new Sit(GameSession.VillageBench));
-        Assert.False(farm.Do(new TapChime(0)).Ok);
-
-        var seen = new HashSet<string>();
-        farm.State.BuildingLevels["cottage"] = 4;
-        foreach (var day in new[] { 0, 28, 56, 84 })
-        {
-            farm.State.Date = GameDate.Start.AddDays(day);
-            for (int i = 0; i < 150; i++)
-            {
-                farm.Events.Clear();
-                farm.Do(new StandUp());
-                farm.Do(new Sit(GameSession.VillageBench));
-                for (float t = 0; t < 4.25f; t += 0.25f) farm.Session.Tick(TimeSpan.FromSeconds(0.25));
-                foreach (var a in farm.Events.OfType<VisitorArrived>()) seen.Add(a.Id);
-            }
-        }
-        Assert.Equal(["robin"], seen);
-    }
-
-    [Fact]
-    public void TheVillageBench_GivesTheRestedBuffToo()
-    {
-        var farm = new Farm();
-        farm.Do(new Sit(GameSession.VillageBench));
-        for (float t = 0; t < 10.25f; t += 0.25f) farm.Session.Tick(TimeSpan.FromSeconds(0.25));
-        Assert.Equal(3, farm.State.Player.Stamina.RestedCharges);
     }
 }

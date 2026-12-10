@@ -21,9 +21,13 @@
     "turnipSeeds": 6
   },
   "gathering": [
-    { "id": "forest",    "name": "The forest",     "item": "timber", "perDay": 12, "stamina": 5,  "opensChapter": 1, "yield": 1 },
-    { "id": "quarry",    "name": "The old quarry", "item": "stone",  "perDay": 8,  "stamina": 7,  "opensChapter": 2, "yield": 1 },
-    { "id": "iron_mine", "name": "The iron mine",  "item": "iron",   "perDay": 3,  "stamina": 10, "opensChapter": 3, "yield": 1 }
+    { "id": "forest",    "name": "The forest",     "item": "timber", "perDay": 12, "stamina": 5,  "opensChapter": 1, "yield": 1, "tool": "axe" },
+    { "id": "quarry",    "name": "The old quarry", "item": "stone",  "perDay": 8,  "stamina": 7,  "opensChapter": 2, "yield": 1, "tool": "pickaxe" },
+    { "id": "iron_mine", "name": "The iron mine",  "item": "iron",   "perDay": 3,  "stamina": 10, "opensChapter": 3, "yield": 1, "tool": "pickaxe" }
+  ],
+  "toolShop": [
+    { "id": "axe",     "name": "Axe",     "price": 120, "text": "For felling trees in the forest. Timber for building." },
+    { "id": "pickaxe", "name": "Pickaxe", "price": 200, "text": "For the old quarry and the iron mine. Stone and iron ore." }
   ],
   "practice": {
     "ripeLettuce": 3,

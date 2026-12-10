@@ -135,6 +135,17 @@ public static class TargetBuilder
         return points;
     }
 
+    /// <summary>32.4: what can be tapped in a play space: its trees, rocks and ore (the tap box stands on the node's base).</summary>
+    public static List<WorldTarget> BuildSpace(PlaySpace space)
+    {
+        var targets = new List<WorldTarget>(space.Resources.Count);
+        foreach (var node in space.Resources.OrderBy(n => n.Y))
+            targets.Add(WorldTarget.Rect(new TargetId(TargetId.Resource, node.Id), Around(node.X, node.Y - 22, ResourceNode.TapWidth, ResourceNode.TapHeight), NodeLabel(node.Kind)));
+        return targets;
+    }
+
+    public static string NodeLabel(string kind) => kind switch { ResourceNode.Tree => "Tree", ResourceNode.Rock => "Rock", ResourceNode.Ore => "Iron ore", _ => "Resource" };
+
     private static Box Around(float cx, float cy, float w, float h) => new(cx - w / 2, cy - h / 2, w, h);
 
     private static string PlotLabel(Plot plot) => plot.State switch

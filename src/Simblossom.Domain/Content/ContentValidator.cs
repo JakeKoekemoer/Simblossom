@@ -370,11 +370,15 @@ public static class ContentValidator
 
     private static void ValidateGathering(GameContent content, List<string> errors)
     {
+        foreach (var tool in content.Rules.ToolShopItems)
+            if (tool.Price < 1 || string.IsNullOrWhiteSpace(tool.Name)) errors.Add($"game-rules.json: tool '{tool.Id}' needs a name and a price of at least 1.");
         foreach (var place in content.Rules.GatherPlaces)
         {
             if (!content.Items.ContainsKey(place.Item)) errors.Add($"game-rules.json: gathering place '{place.Id}' gives an unknown item '{place.Item}'.");
             if (place.PerDay < 1 || place.Stamina < 0 || place.Yield < 1 || place.OpensChapter < 1)
                 errors.Add($"game-rules.json: gathering place '{place.Id}' needs at least 1 a day, 1 per gather and a chapter from 1.");
+            if (place.Tool is not null && content.Rules.ToolShopItems.All(t => t.Id != place.Tool))
+                errors.Add($"game-rules.json: gathering place '{place.Id}' needs tool '{place.Tool}', which the tool shop does not sell.");
         }
     }
 
@@ -404,7 +408,7 @@ public static class ContentValidator
         }
     }
 
-    private static readonly string[] Places = ["store", "cafe", "market", "bus", "mill", "depot", "workshop", "farm", "inn"];
+    private static readonly string[] Places = ["store", "cafe", "market", "bus", "mill", "depot", "workshop", "farm", "inn", "forest", "quarry", "iron_mine"];
 
     private static void ValidateResidents(GameContent content, List<string> errors)
     {

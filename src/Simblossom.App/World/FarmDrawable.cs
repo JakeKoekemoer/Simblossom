@@ -97,6 +97,9 @@ public sealed class FarmDrawable : IDrawable
 
     public FarmLayout Layout { get; }
 
+    /// <summary>32.5: set when this drawable shows a play space (forest, quarry, mine): its trees, rocks and ore are drawn, and the farm's bench is not.</summary>
+    public PlaySpace? Space { get; init; }
+
     public GameSession? Session { get; set; }
 
     /// <summary>The plot with the dashed selection outline, or null.</summary>
@@ -246,7 +249,8 @@ public sealed class FarmDrawable : IDrawable
         {
             if (Intersects(cull, prop.Rect)) AddArt(MapPropArt(prop), DrawOrder.FromMap(prop));
         }
-        if (cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, BenchArt(state.Level(Buildings.Bench)), Layout.Bench.X, Layout.Bench.Y, state.Level(Buildings.Bench) == 1 ? StumpScale : BenchScale, Layout.Bench.Y);
+        if (Space is { } space) AddNodes(session, space, cull);
+        if (Space is null && cull.Contains(Layout.Bench.X, Layout.Bench.Y)) Add(SpriteKind.Prop, BenchArt(state.Level(Buildings.Bench)), Layout.Bench.X, Layout.Bench.Y, state.Level(Buildings.Bench) == 1 ? StumpScale : BenchScale, Layout.Bench.Y);
         foreach (var spot in Layout.Debris)
         {
             if (state.ClearedDebris.Contains(spot.Id) || !cull.Contains(spot.X, spot.Y)) continue;
@@ -367,6 +371,20 @@ public sealed class FarmDrawable : IDrawable
 
     // The bars stand in the world right beside the plant, so they scale and move with the farm: no more floating over the crops.
     private const float BarOffsetX = 15f, BarBottom = 3f, BarHeight = 28f, BarWidth = 5f, BarGap = 3f;
+
+    /// <summary>The trees, rocks and ore of a play space, sorted with everything else. When the day's stock is gone they stand spent: a stump for a tree, a smaller rock.</summary>
+    private void AddNodes(GameSession session, PlaySpace space, RectF cull)
+    {
+        bool spent = session.NodeStock(space.Id) <= 0;
+        foreach (var node in space.Resources)
+        {
+            if (!cull.Contains(node.X, node.Y)) continue;
+            bool tree = node.Kind == ResourceNode.Tree;
+            Add(SpriteKind.Prop, spent && tree ? "props/stump" : node.Art, node.X, node.Y, tree ? (spent ? StumpScale : TreeScale) : (spent ? NodeSpentScale : NodeScale), node.Y);
+        }
+    }
+
+    public const float TreeScale = 0.9f, NodeScale = 0.85f, NodeSpentScale = 0.55f;
 
     private void DrawCropBars(ICanvas canvas, GameSession session, GameSnapshot snapshot, float farmerX, float farmerY)
     {

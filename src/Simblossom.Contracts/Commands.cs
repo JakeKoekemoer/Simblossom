@@ -26,6 +26,7 @@ public readonly record struct TargetId(string Kind, string Key = "")
     public const string OrderBox = "orderbox";
     public const string Footbridge = "footbridge";
     public const string Ground = "ground";
+    public const string Resource = "resource";
 
     public static TargetId ForPlot(string plotId) => new(Plot, plotId);
 
@@ -83,7 +84,7 @@ public sealed record WalkToPoint(float X, float Y) : ICommand;
 public sealed record PlaceSprinkler(string PlotId, string Kind) : ICommand;
 
 public sealed record PickUpSprinkler(string PlotId) : ICommand;
-/// <summary>Sit on a bench. The cottage bench by default; the id of a decor spot holding a Garden bench (SB-30); or "village" for the market square bench.</summary>
+/// <summary>Sit on a bench. The cottage bench by default; the id of a decor spot holding a Garden bench (SB-30);. (32.6: the market square bench on the village map is gone; benches are in places you walk.)</summary>
 public sealed record Sit(string Spot = "") : ICommand;
 public sealed record StandUp : ICommand;
 

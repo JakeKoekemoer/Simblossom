@@ -387,6 +387,19 @@ Status key: `done` · `partial` (see notes) · `unfinished` (fallback in `docs/B
 | 31.5 | Clutter and debris: used from 28 units away, bigger tap targets, walk stops on reaching. | done | (see git log) | 2954/2955 | UI check in 31.E |
 | 31.6 | Tidy sheet: Show/Hide the clutter rings clutter and empty decor spots on the farm. | done | (see git log) | 2959/2960 | Look checked in 31.E |
 | 31.7 | Action button replaces the cards' text buttons: the card tasks (Sleep, Cook, Upgrades, Eggs, Details, Sit, Move, Put away and the rest) are the big button's current task, the others small icons round it. | done | (see git log) | 2983/2984 | Look checked in 31.E |
+| 31.E | Emulator check of Phase 31: every fix and the action button looked at on the emulator; older scripts brought up to date; tutorial ring fixed for card tasks. | done | (see git log) | 3053/3054 | `P31-hud` 12/12, `P30-buildview` 16/16, `P7` 59/59, `P14-charm` 21/21, `P5` 51/51, `P6`, `P26`, `P14-*`, `P23-*` re-run. Found and fixed a crash in the Sell tab (DECISIONS 304) |
+
+## Phase 32 - Walkable forest, quarry and iron mine (owner, 9 Dec)
+
+| Step | What | Status | Commit | Tests | Notes |
+|---|---|---|---|---|---|
+| 32.1 | Axe and pickaxe: bought once, needed for timber and for stone and iron. | done | (see git log) | 3053/3054 | Saves: optional, old saves load with neither |
+| 32.2 | The Foreman (resident, voice, portrait) and his tool shop from the chat. | done | (see git log) | 3053/3054 | Portrait authored (BLOCKERS) |
+| 32.3 | Play spaces: state, saved positions, Enter and Leave, one walking world each. | done | (see git log) | 3053/3054 | `spaces.json`; old saves start on the farm |
+| 32.4 | Trees, rocks and ore: tap to walk and swing; spent when the day's stock is gone. | done | (see git log) | 3053/3054 | The stock is the place's (DECISIONS 299) |
+| 32.5 | The walking screen: the farm's canvas on a forest, quarry or mine ground; half-crescent cliff; the round action button says Chop, Mine or Leave. | done | (see git log) | 3053/3054 | Ground and cliff drawn in code; ore and two icons authored |
+| 32.6 | Village map: Enter on the place cards; gather tags and the map bench removed; saved inside a place opens inside it. | done | (see git log) | 3053/3054 | Needs the owner's yes on the bench (DECISIONS 301) |
+| 32.E | Emulator check of Phase 32: `P32-spaces` 36/36, `P14-walkthrough` 152/152, `P6-shell`. Found and fixed Leave recursing through Back. | done | (see git log) | 3053/3054 | docs/overnight/ui-checks-P32.json |
 
 ## Unfinished
 _None._

@@ -1,0 +1,54 @@
+{
+  "_note": "32.3: the places to walk besides the farm. Each id is a gathering place of game-rules.json. Units are world units like the farm's (cellSize 8). A cliff is a half-crescent band (degrees: 0 east, 90 south) that blocks walking and is drawn from the same numbers; its ends meet the edge of the map so nothing can be reached behind it. Add a space by adding an entry here and a gathering place; nothing else needs to change.",
+  "spaces": [
+    {
+      "id": "forest",
+      "name": "The forest",
+      "ground": "forest",
+      "width": 960, "height": 560, "cellSize": 8,
+      "zoomSteps": [0.65, 0.8, 1, 1.25],
+      "spawn": { "x": 480, "y": 470 },
+      "edge": { "inset": 24, "spacing": 56, "depth": 200, "southInset": 36, "southDepth": 300 },
+      "resources": [
+        { "id": "tree1", "kind": "tree", "x": 250, "y": 300, "art": "props/oak" },
+        { "id": "tree2", "kind": "tree", "x": 430, "y": 220, "art": "props/pine" },
+        { "id": "tree3", "kind": "tree", "x": 650, "y": 290, "art": "props/oak" },
+        { "id": "tree4", "kind": "tree", "x": 790, "y": 410, "art": "props/pine" },
+        { "id": "tree5", "kind": "tree", "x": 330, "y": 420, "art": "props/oak" }
+      ]
+    },
+    {
+      "id": "quarry",
+      "name": "The old quarry",
+      "ground": "quarry",
+      "width": 960, "height": 560, "cellSize": 8,
+      "zoomSteps": [0.65, 0.8, 1, 1.25],
+      "spawn": { "x": 480, "y": 480 },
+      "edge": { "inset": 24, "spacing": 56, "depth": 120, "southInset": 36, "southDepth": 200 },
+      "cliff": { "cx": 480, "cy": 360, "rx": 456, "ry": 250, "thickness": 70, "start": 180, "end": 360 },
+      "resources": [
+        { "id": "rock1", "kind": "rock", "x": 300, "y": 280, "art": "props/rock" },
+        { "id": "rock2", "kind": "rock", "x": 470, "y": 240, "art": "props/rock" },
+        { "id": "rock3", "kind": "rock", "x": 640, "y": 270, "art": "props/rock" },
+        { "id": "rock4", "kind": "rock", "x": 560, "y": 350, "art": "props/rock" },
+        { "id": "rock5", "kind": "rock", "x": 380, "y": 360, "art": "props/rock" }
+      ]
+    },
+    {
+      "id": "iron_mine",
+      "name": "The iron mine",
+      "ground": "iron_mine",
+      "width": 960, "height": 560, "cellSize": 8,
+      "zoomSteps": [0.65, 0.8, 1, 1.25],
+      "spawn": { "x": 480, "y": 500 },
+      "edge": { "inset": 24, "spacing": 56, "depth": 120, "southInset": 36, "southDepth": 200 },
+      "cliff": { "cx": 480, "cy": 400, "rx": 456, "ry": 320, "thickness": 96, "start": 180, "end": 360 },
+      "resources": [
+        { "id": "ore1", "kind": "ore", "x": 280, "y": 320, "art": "props/ore" },
+        { "id": "ore2", "kind": "ore", "x": 470, "y": 270, "art": "props/ore" },
+        { "id": "ore3", "kind": "ore", "x": 670, "y": 310, "art": "props/ore" },
+        { "id": "ore4", "kind": "ore", "x": 400, "y": 410, "art": "props/ore" }
+      ]
+    }
+  ]
+}
