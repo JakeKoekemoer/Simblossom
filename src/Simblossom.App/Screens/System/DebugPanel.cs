@@ -29,7 +29,7 @@ public sealed class DebugPanel : GameScreen
     private readonly Label _summary = Ui.Text("", 12, Fonts.NunitoSemiBold, Palette.MutedText);
     private readonly Label _status = Ui.Text("", 12, Fonts.NunitoBold, Palette.Text);
     private readonly Label _detail = Ui.Text("", 11.5, Fonts.NunitoSemiBold, Palette.MutedText);
-    private readonly VerticalStackLayout _rail = new() { Spacing = 4 };
+    private readonly VerticalStackLayout _rail = new() { Spacing = 3 };
     private readonly VerticalStackLayout _body = new() { Spacing = 8, Padding = new Thickness(0, 0, 8, 8) };
     private readonly ScrollView _scroll;
     private readonly List<Section> _sections;
@@ -51,6 +51,7 @@ public sealed class DebugPanel : GameScreen
         [
             new("money", "Money", true, BuildMoney),
             new("items", "Items & seeds", true, BuildItems),
+            new("fields", "Fields & crops", true, BuildFields),
             new("friends", "Friendship", true, BuildFriendship),
             new("time", "Time & story", true, BuildTime),
             new("buildings", "Buildings", true, BuildBuildings),
@@ -98,7 +99,7 @@ public sealed class DebugPanel : GameScreen
         {
             bool on = s == section;
             // The chosen section is green and marked with ▸, so colour is not the only cue.
-            var tab = new UiButton($"debug.tab.{s.Id}", on ? "▸ " + s.Name : s.Name, on ? ButtonKind.Main : ButtonKind.Option, () => Show(s), fontSize: 12, minHeight: 29);
+            var tab = new UiButton($"debug.tab.{s.Id}", on ? "▸ " + s.Name : s.Name, on ? ButtonKind.Main : ButtonKind.Option, () => Show(s), fontSize: 12, minHeight: 26);
             _rail.Children.Add(tab);
         }
 
@@ -395,6 +396,49 @@ public sealed class DebugPanel : GameScreen
                 Act("build.setlevel", "Set level", s => s.DebugBuildingLevel(Picked("build.pick"), Chosen("build.level") + 1), kind: ButtonKind.Main)));
             body.Children.Add(Note(string.Join(" · ", building.Levels.Select(l => $"{l.Level} {l.Name}"))));
         }
+    }
+
+    private void BuildFields(VerticalStackLayout body)
+    {
+        var s0 = Session!;
+        var plots = s0.State.AllPlots().Select(p => p.Plot).ToList();
+        int full = Content.Farming.Water.Full;
+        body.Children.Add(Note($"{plots.Count} plots: {plots.Count(p => p.Crop is not null)} planted, {plots.Count(p => p.IsReady(Content))} ready, " +
+            $"{plots.Count(p => p.Water >= full)} watered, {plots.Count(p => p.State == Simblossom.Domain.Farming.PlotState.Overgrown)} overgrown."));
+
+        body.Children.Add(Sub("Water"));
+        body.Children.Add(Line("Every plot",
+            Act("fields.water", "Water all", s => s.DebugWaterAll(true), kind: ButtonKind.Main),
+            Act("fields.dry", "Dry all", s => s.DebugWaterAll(false))));
+        // A real switch: Off / On, the chosen one raised, and it says so in words.
+        Segmented? keep = null;
+        keep = new Segmented("debug.fields.keepwatered", [new("debug.fields.keepwatered.off", "Off", null, "Keep watered off"), new("debug.fields.keepwatered.on", "On", null, "Keep watered on")], 130, 28, i =>
+        {
+            if (Session is not { } s) return;
+            s.DebugKeepWatered = i == 1;
+            keep!.Select(i);
+            Report(i == 1 ? "Keep watered is on: every plot is watered through each night." : "Keep watered is off.");
+        }, fontSize: 12);
+        keep.Select(s0.DebugKeepWatered ? 1 : 0);
+        body.Children.Add(Line("Keep watered", keep, Note(s0.DebugKeepWatered ? "on until the app restarts" : "waters every plot through each night")));
+
+        body.Children.Add(Sub("Growth"));
+        body.Children.Add(Line("Grow", Box("fields.nights", "1", 56), Note("nights"),
+            Act("fields.grownights", "Grow", s => Number("fields.nights") is { } n ? s.DebugGrowNights(n) : null),
+            Act("grow", "Ready to pick", s => s.DebugGrowAll(), kind: ButtonKind.Main),
+            Act("fields.seedlings", "Back to seedlings", s => s.DebugSeedlingsAll())));
+
+        body.Children.Add(Sub("Planting and weeds"));
+        body.Children.Add(Line("Plant", Pick("fields.crop", DebugCatalog.Seeds(Content), 220),
+            Act("fields.plant", "Plant every empty plot", s => s.DebugPlantAll(Picked("fields.crop")), kind: ButtonKind.Main)));
+        body.Children.Add(Line("Clear",
+            Act("fields.digup", "Dig up all crops", s => s.DebugClearCrops()),
+            Act("fields.weed", "Clear all weeds", s => s.DebugClearWeeds()),
+            Act("fields.overgrow", "Weeds back", s => s.DebugOvergrowAll())));
+
+        body.Children.Add(Sub("Soil and fences"));
+        body.Children.Add(Line("Fertility", Box("fields.fertility", "100", 56), Note("0 to 100"),
+            Act("fields.setfertility", "Set on every plot", s => Number("fields.fertility") is { } n ? s.DebugFertilityAll(n) : null)));
         var fields = DebugCatalog.Fields(s0.State);
         if (fields.Count > 0)
         {
@@ -402,7 +446,6 @@ public sealed class DebugPanel : GameScreen
             body.Children.Add(Line("Fence", Pick("build.field", fields, 200), Choose("build.fence", [.. Enumerable.Range(1, fences).Select(l => l.ToString())], 40 * fences, 0),
                 Act("build.setfence", "Set fence", s => s.DebugFence(Picked("build.field"), Chosen("build.fence") + 1))));
         }
-        body.Children.Add(Line("Crops", Act("grow", "Grow all crops", s => s.DebugGrowAll())));
     }
 
     private void BuildAnimals(VerticalStackLayout body)

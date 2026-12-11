@@ -62,7 +62,13 @@ public sealed partial class GameSession
         State.Flags[EarnedYesterdayFlag] = EarnedToday;
         State.Flags.Remove(EarnedTodayFlag);
         if (State.Player.Sitting) StandNow(); // the bench scene ends (and a visitor leaves) before the night
+#if DEBUG
+        DebugNightWatering();
+#endif
         var report = NightRunner.Run(this);
+#if DEBUG
+        DebugNightWatering();
+#endif
         var summary = NightRunner.BuildSummary(this, report);
         LastNight = report;
         LastMorningSummary = summary;

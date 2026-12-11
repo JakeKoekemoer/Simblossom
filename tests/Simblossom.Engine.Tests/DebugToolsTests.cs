@@ -202,6 +202,68 @@ public sealed class DebugToolsTests
         Assert.Equal(planted.Count == 0 ? "Nothing is planted." : $"{planted.Count} crop", planted.Count == 0 ? result : result[..$"{planted.Count} crop".Length]);
     }
 
+    private List<Simblossom.Domain.Farming.Plot> Plots => [.. State.AllPlots().Select(p => p.Plot)];
+
+    [Fact]
+    public void Every_plot_is_watered_or_dried()
+    {
+        Assert.Equal($"Watered all {Plots.Count} plots.", Session.DebugWaterAll(true));
+        Assert.All(Plots, p => Assert.Equal(Farm.Content.Farming.Water.Full, p.Water));
+        Assert.Equal($"Dried all {Plots.Count} plots.", Session.DebugWaterAll(false));
+        Assert.All(Plots, p => Assert.Equal(0, p.Water));
+    }
+
+    [Fact]
+    public void Weeds_are_cleared_and_brought_back()
+    {
+        Session.DebugClearCrops();
+        Session.DebugOvergrowAll();
+        Assert.All(Plots, p => Assert.Equal(Simblossom.Domain.Farming.PlotState.Overgrown, p.State));
+        Session.DebugClearWeeds();
+        Assert.All(Plots, p => Assert.Equal(Simblossom.Domain.Farming.PlotState.Empty, p.State));
+    }
+
+    [Fact]
+    public void Every_empty_plot_is_planted_then_grown_a_night_at_a_time_then_dug_up()
+    {
+        var crop = Farm.Content.Crops.Values.First(c => c.GrowthDays > 2);
+        Session.DebugClearCrops();
+        Session.DebugClearWeeds();
+        Assert.Equal($"Planted {crop.Name.ToLowerInvariant()} on {Plots.Count} plots.", Session.DebugPlantAll(crop.Id));
+        Assert.All(Plots, p => Assert.Equal(crop.Id, p.Crop!.CropId));
+        Assert.All(Plots, p => Assert.Equal(Simblossom.Domain.Farming.PlotState.Planted, p.State));
+
+        Session.DebugGrowNights(1);
+        Assert.All(Plots, p => Assert.Equal(1, p.Crop!.Progress));
+        Session.DebugGrowNights(999);
+        Assert.All(Plots, p => Assert.True(p.IsReady(Farm.Content)));
+        Session.DebugSeedlingsAll();
+        Assert.All(Plots, p => Assert.Equal(0, p.Crop!.Progress));
+
+        Session.DebugClearCrops();
+        Assert.All(Plots, p => Assert.Null(p.Crop));
+        Assert.All(Plots, p => Assert.Equal(Simblossom.Domain.Farming.PlotState.Empty, p.State));
+    }
+
+    [Fact]
+    public void Soil_fertility_is_set_on_every_plot()
+    {
+        Session.DebugFertilityAll(250);
+        Assert.All(Plots, p => Assert.Equal(100, p.Fertility));
+        Session.DebugFertilityAll(40);
+        Assert.All(Plots, p => Assert.Equal(40, p.Fertility));
+    }
+
+    [Fact]
+    public void Keep_watered_waters_every_plot_through_the_night()
+    {
+        Session.DebugWaterAll(false);
+        Session.DebugKeepWatered = true;
+        Session.Execute(new Simblossom.Contracts.Sleep());
+        Assert.All(Plots, p => Assert.Equal(Farm.Content.Farming.Water.Full, p.Water));
+        Session.DebugKeepWatered = false;
+    }
+
     [Fact]
     public void The_catalog_lists_come_from_the_content()
     {

@@ -286,6 +286,110 @@ public sealed partial class GameSession
         return Done(grown == 0 ? "Nothing is planted." : $"{grown} crop{(grown == 1 ? " is" : "s are")} ready to pick.");
     }
 
+    // Every plot on the farm (fields, polytunnels and greenhouse beds)
+
+    private List<Domain.Farming.Plot> EveryPlot() => [.. State.AllPlots().Select(p => p.Plot)];
+
+    private static string Plots(int n) => n == 1 ? "1 plot" : $"{n} plots";
+
+    /// <summary>Debug builds only: while on, every plot is watered before each night runs and again in the morning. Not saved.</summary>
+    public bool DebugKeepWatered { get; set; }
+
+    private void WaterEveryPlot(int water)
+    {
+        foreach (var plot in EveryPlot()) plot.Water = water;
+    }
+
+    /// <summary>Called by the night: waters every plot when <see cref="DebugKeepWatered"/> is on.</summary>
+    private void DebugNightWatering()
+    {
+        if (DebugKeepWatered) WaterEveryPlot(Content.Farming.Water.Full);
+    }
+
+    public string DebugWaterAll(bool water)
+    {
+        WaterEveryPlot(water ? Content.Farming.Water.Full : 0);
+        return Done(water ? $"Watered all {Plots(EveryPlot().Count)}." : $"Dried all {Plots(EveryPlot().Count)}.");
+    }
+
+    public string DebugClearWeeds()
+    {
+        int n = 0;
+        foreach (var plot in EveryPlot().Where(p => p.State == Domain.Farming.PlotState.Overgrown))
+        {
+            plot.State = Domain.Farming.PlotState.Empty;
+            n++;
+        }
+        return Done(n == 0 ? "No plot is overgrown." : $"Cleared the weeds off {Plots(n)}.");
+    }
+
+    public string DebugOvergrowAll()
+    {
+        int n = 0;
+        foreach (var plot in EveryPlot().Where(p => p.State == Domain.Farming.PlotState.Empty && !p.Indoor))
+        {
+            plot.State = Domain.Farming.PlotState.Overgrown;
+            n++;
+        }
+        return Done(n == 0 ? "No empty outdoor plot to overgrow." : $"Weeds came back on {Plots(n)}.");
+    }
+
+    public string DebugPlantAll(string cropId)
+    {
+        var crop = Content.Crop(cropId);
+        int n = 0;
+        foreach (var plot in EveryPlot().Where(p => p.State == Domain.Farming.PlotState.Empty))
+        {
+            plot.Crop = new Domain.Farming.CropInstance { CropId = crop.Id };
+            plot.State = Domain.Farming.PlotState.Planted;
+            n++;
+        }
+        return Done(n == 0 ? "No empty plot to plant: clear weeds or dig up crops first." : $"Planted {crop.Name.ToLowerInvariant()} on {Plots(n)}.");
+    }
+
+    public string DebugGrowNights(int nights)
+    {
+        int n = 0;
+        foreach (var plot in EveryPlot().Where(p => p.Crop is not null))
+        {
+            int days = Content.Crop(plot.Crop!.CropId).GrowthDays;
+            plot.Crop.Progress = Math.Clamp(plot.Crop.Progress + Math.Max(0, nights), 0, days);
+            n++;
+        }
+        return Done(n == 0 ? "Nothing is planted." : $"{Plots(n)} grew {Math.Max(0, nights)} night{(nights == 1 ? "" : "s")}.");
+    }
+
+    public string DebugSeedlingsAll()
+    {
+        int n = 0;
+        foreach (var plot in EveryPlot().Where(p => p.Crop is not null))
+        {
+            plot.Crop!.Progress = 0;
+            plot.Crop.RolledYield = null;
+            n++;
+        }
+        return Done(n == 0 ? "Nothing is planted." : $"{Plots(n)} are seedlings again.");
+    }
+
+    public string DebugClearCrops()
+    {
+        int n = 0;
+        foreach (var plot in EveryPlot().Where(p => p.Crop is not null || p.State == Domain.Farming.PlotState.Planted))
+        {
+            plot.Crop = null;
+            plot.State = Domain.Farming.PlotState.Empty;
+            n++;
+        }
+        return Done(n == 0 ? "Nothing is planted." : $"Dug up the crops on {Plots(n)}.");
+    }
+
+    public string DebugFertilityAll(int fertility)
+    {
+        int value = Math.Clamp(fertility, 0, 100);
+        foreach (var plot in EveryPlot()) plot.Fertility = value;
+        return Done($"Soil fertility is {value} on all {Plots(EveryPlot().Count)}.");
+    }
+
     // Animals and gathering
 
     public string DebugHensArrived(bool arrived)
