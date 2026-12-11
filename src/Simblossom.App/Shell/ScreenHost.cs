@@ -517,6 +517,9 @@ public sealed class ScreenHost : Grid
 
     public bool Knows(string id) => id == Farm || _factories.ContainsKey(id);
 
+    /// <summary>Every registered screen and panel id, sorted (the Debug menu's screen list).</summary>
+    public IReadOnlyList<string> ScreenIds => [Farm, .. _factories.Keys.Order(StringComparer.Ordinal)];
+
     /// <summary>Opens a screen or a panel by id; "id:argument" passes an argument. Unknown ids say so in a toast.</summary>
     public void Go(string target)
     {

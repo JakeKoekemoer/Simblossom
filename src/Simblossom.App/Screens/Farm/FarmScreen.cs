@@ -176,6 +176,15 @@ public sealed partial class FarmScreen : Grid
         if (_game.Layout.FindPlot(plotId) is { } spot) _effects.Add(kind, spot.X, spot.Y);
     }
 
+#if DEBUG
+    /// <summary>After the Debug menu changed the farm: the HUD and the canvas show it.</summary>
+    public void RefreshAfterDebug()
+    {
+        RefreshHud();
+        Canvas.Wake();
+    }
+#endif
+
     /// <summary>Debug set-up commands for the farm (Debug builds only reach here).</summary>
     public void OnDebugCommand(string[] words)
     {
