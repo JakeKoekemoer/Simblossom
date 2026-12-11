@@ -67,8 +67,8 @@ public sealed class DebugPanel : GameScreen
         header.Add(new VerticalStackLayout { Spacing = 0, Children = { Ui.Heading("Debug menu", 19), _summary } }, 0);
         header.Add(CloseButton("debug.close"), 1);
 
-        _scroll = new ScrollView { Content = _body, HeightRequest = 262 };
-        var middle = new Grid { ColumnSpacing = 12 };
+        _scroll = new ScrollView { AutomationId = "debug.body", Content = _body, HeightRequest = 250 };
+        var middle = new Grid { ColumnSpacing = 12, HeightRequest = 250 };
         middle.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(162)));
         middle.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
         middle.Add(_rail, 0);
@@ -98,8 +98,12 @@ public sealed class DebugPanel : GameScreen
         foreach (var s in _sections)
         {
             bool on = s == section;
-            // The chosen section is green and marked with ▸, so colour is not the only cue.
-            var tab = new UiButton($"debug.tab.{s.Id}", on ? "▸ " + s.Name : s.Name, on ? ButtonKind.Main : ButtonKind.Option, () => Show(s), fontSize: 12, minHeight: 26);
+            // The chosen section is dark and marked with ▸, so colour is not the only cue.
+            var words = Ui.Text(on ? "▸ " + s.Name : s.Name, 12, Fonts.NunitoExtraBold, on ? Palette.Page : Palette.Text);
+            words.HorizontalTextAlignment = TextAlignment.Center;
+            words.VerticalTextAlignment = TextAlignment.Center;
+            var tab = Ui.Pill($"debug.tab.{s.Id}", words, dark: on, onTap: () => { Ui.Audio?.Play(Simblossom.Audio.Sound.Tap); Show(s); }, height: 25);
+            tab.Shadow = null!;
             _rail.Children.Add(tab);
         }
 

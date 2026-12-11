@@ -1,0 +1,192 @@
+[
+    {
+        "check":  "debug: the bug button opens the Debug menu",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "debug: the sections are down the left",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "debug: the summary line shows the gold",
+        "status":  "pass",
+        "detail":  "150 gold · Spring 1, Year 1 (day 0) · Chapter 1 · Stamina 100 of 100"
+    },
+    {
+        "check":  "money: +500 still says \"Added 500 coins.\"",
+        "status":  "pass",
+        "detail":  "Added 500 coins."
+    },
+    {
+        "check":  "money: and the detail says what changed",
+        "status":  "pass",
+        "detail":  "Gold 150 → 650 (+500)."
+    },
+    {
+        "check":  "money: the action shows in a toast",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "money: Add takes the number typed",
+        "status":  "pass",
+        "detail":  "Gold 650 → 3,150 (+2,500)."
+    },
+    {
+        "check":  "money: Set to sets it",
+        "status":  "pass",
+        "detail":  "Gold 3,150 → 777."
+    },
+    {
+        "check":  "money: Remove never goes below nothing",
+        "status":  "pass",
+        "detail":  "Gold 777 → 0 (−777)."
+    },
+    {
+        "check":  "items: the seed list and its box are there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "items: Add seeds says how many there are now",
+        "status":  "pass",
+        "detail":  "Blueberry bush 0 → 10."
+    },
+    {
+        "check":  "items: crops come in qualities",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "items: an exceptional crop is added",
+        "status":  "pass",
+        "detail":  "Blueberry (exceptional) 0 → 10."
+    },
+    {
+        "check":  "items: materials have no quality to pick",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "items: a material is added",
+        "status":  "pass",
+        "detail":  "Crop scraps 0 → 10."
+    },
+    {
+        "check":  "items: satchel spaces are set",
+        "status":  "pass",
+        "detail":  "Satchel spaces 20 → 40."
+    },
+    {
+        "check":  "fields: every empty plot is planted",
+        "status":  "pass",
+        "detail":  "Planted blueberry on 16 plots."
+    },
+    {
+        "check":  "fields: every plot is watered",
+        "status":  "pass",
+        "detail":  "Watered all 16 plots."
+    },
+    {
+        "check":  "fields: and dried again",
+        "status":  "pass",
+        "detail":  "Dried all 16 plots."
+    },
+    {
+        "check":  "fields: Keep watered switches on",
+        "status":  "pass",
+        "detail":  "Keep watered is on: every plot is watered through each night."
+    },
+    {
+        "check":  "fields: crops grow a night",
+        "status":  "pass",
+        "detail":  "16 plots grew 1 night."
+    },
+    {
+        "check":  "fields: Ready to pick grows every crop",
+        "status":  "pass",
+        "detail":  "16 crops are ready to pick."
+    },
+    {
+        "check":  "fields: Keep watered switches off",
+        "status":  "pass",
+        "detail":  "Keep watered is off."
+    },
+    {
+        "check":  "friendship: hearts are set",
+        "status":  "pass",
+        "detail":  "Café owner: 0 → 400 points, 4 of 5 hearts."
+    },
+    {
+        "check":  "friendship: points can go down",
+        "status":  "pass",
+        "detail":  "Café owner: 400 → 250 points, 2 of 5 hearts."
+    },
+    {
+        "check":  "friendship: the resident list closes and the menu stays",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "time: the chapter is set",
+        "status":  "pass",
+        "detail":  "Chapter 1 → 3."
+    },
+    {
+        "check":  "time: a flag is set",
+        "status":  "pass",
+        "detail":  "Flag qa.check 0 → 1."
+    },
+    {
+        "check":  "time: and read back",
+        "status":  "pass",
+        "detail":  "Flag qa.check is 1."
+    },
+    {
+        "check":  "time: the date is set",
+        "status":  "pass",
+        "detail":  "Date Spring 1 → Tuesday, Summer 3, Year 1."
+    },
+    {
+        "check":  "buildings: a level is set and named",
+        "status":  "pass",
+        "detail":  "Bench Lv 1 → Lv 2 (Plank bench)."
+    },
+    {
+        "check":  "animals: the hens arrive",
+        "status":  "pass",
+        "detail":  "The hens have arrived: 1 in the coop."
+    },
+    {
+        "check":  "gathering: every place is refilled",
+        "status":  "pass",
+        "detail":  "Every gathering place is full again."
+    },
+    {
+        "check":  "player: Full stamina says so",
+        "status":  "pass",
+        "detail":  "Stamina 100 → 100."
+    },
+    {
+        "check":  "player: a tool level is set",
+        "status":  "pass",
+        "detail":  "Watering can Lv 1 → Lv 2."
+    },
+    {
+        "check":  "screens: the screen list and Open are there",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "screens: Probe report says so",
+        "status":  "pass",
+        "detail":  "Probe written to logcat."
+    },
+    {
+        "check":  "debug: the menu closes",
+        "status":  "pass",
+        "detail":  ""
+    }
+]
