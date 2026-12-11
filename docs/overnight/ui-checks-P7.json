@@ -205,6 +205,36 @@
         "detail":  "Rain\u0027s coming, my knee says. My knee\u0027s usually right."
     },
     {
+        "check":  "map card chat: the store card offers a chat with the shopkeeper",
+        "status":  "pass",
+        "detail":  "Chat"
+    },
+    {
+        "check":  "map card chat: Chat opens the conversation",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map card chat: closing the chat returns to the map",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
+        "check":  "map card chat: the same card is still open",
+        "status":  "pass",
+        "detail":  "General store"
+    },
+    {
+        "check":  "map card chat: and that chat now says Chatted",
+        "status":  "pass",
+        "detail":  "Chatted"
+    },
+    {
+        "check":  "map card chat: the card still closes with x",
+        "status":  "pass",
+        "detail":  ""
+    },
+    {
         "check":  "stall: the market stall opens",
         "status":  "pass",
         "detail":  ""
