@@ -128,6 +128,24 @@ Check 'resident: and the line is still the same' ((Label-Of 'talk.line') -eq $li
 Shot 'P31-03-shopkeeper-chat-after-shop'
 [void](Tap-Id 'talk.leave' 1200)
 
+# Owner play-test: closing a chat opened from a map card brings the map back with that card still open, so the next person can be talked to.
+Send-Debug 'screen farm' 1500
+Send-Debug 'date 3' 400
+Send-Debug 'screen map' 1500
+[void](Tap-Id 'map.tag.store' 3500)
+Check 'map card chat: the store card offers a chat with the shopkeeper' ((Label-Of 'map.card.chat.shopkeeper') -eq 'Chat') (Label-Of 'map.card.chat.shopkeeper')
+[void](Tap-Id 'map.card.chat.shopkeeper' 1200)
+Clear-Scenes
+Check 'map card chat: Chat opens the conversation' (Screen-Is 'resident')
+[void](Tap-Id 'talk.chat' 900)
+[void](Tap-Id 'resident.close' 1200)
+Check 'map card chat: closing the chat returns to the map' (Screen-Is 'map')
+Check 'map card chat: the same card is still open' ((Label-Of 'map.card.title') -eq 'General store') (Label-Of 'map.card.title')
+Check 'map card chat: and that chat now says Chatted' ((Label-Of 'map.card.chat.shopkeeper') -eq 'Chatted') (Label-Of 'map.card.chat.shopkeeper')
+Shot 'P7-09b-map-card-after-chat'
+[void](Tap-Id 'map.card.close' 600)
+Check 'map card chat: the card still closes with x' (-not (Has 'map.card.title'))
+
 # ---- Market stall (Saturday) ----
 Send-Debug 'screen farm' 1500
 Send-Debug 'date 6' 400

@@ -42,6 +42,8 @@ public sealed class VillageMapScreen : GameScreen
     private string _here = "farm";
     private bool _walking;
     private int _walkToken;
+    /// <summary>The card a Chat was opened from: closing the conversation brings the map back with this card open again.</summary>
+    private PlaceInfo? _chatFrom;
 
     public VillageMapScreen(ScreenHost host) : base("map", host, isPanel: false)
     {
@@ -132,6 +134,7 @@ public sealed class VillageMapScreen : GameScreen
         var date = session.State.Date;
         _title.Text = $"Village · {date.Weekday.ToString()[..3]}, Day {date.Day}";
         _card.IsVisible = false;
+        _chatFrom = null;
         // P20: a token walk that was still going when the map was closed must not finish later and move the token (or open a card) on this visit.
         _walkToken++;
         this.AbortAnimation("mapwalk");
@@ -140,6 +143,17 @@ public sealed class VillageMapScreen : GameScreen
         if (argument is { Length: > 0 }) _here = argument;
         MoveTokenTo(_here);
         RefreshTags();
+    }
+
+    /// <summary>
+    /// Back from a conversation opened with a card's Chat button: the same card opens again, rebuilt (that chat now says Chatted), so the
+    /// others there can be talked to without tapping the place each time. Back from anywhere else shows the map afresh, as before.
+    /// </summary>
+    public override void OnReturned()
+    {
+        var reopen = _chatFrom;
+        OnShown(null);
+        if (reopen is not null && reopen.Id == _here) ShowCard(reopen);
     }
 
     public override bool OnBack()
@@ -290,7 +304,7 @@ public sealed class VillageMapScreen : GameScreen
                 name.VerticalOptions = LayoutOptions.Center;
                 name.AutomationId = $"map.card.resident.{resident.Id}";
                 row.Add(name, 1);
-                var chat = Ui.Button($"map.card.chat.{resident.Id}", resident.ChattedToday ? "Chatted" : "Chat", () => Host.Go($"resident:{resident.Id}"), resident.ChattedToday ? ButtonKind.NotYet : ButtonKind.Option, fontSize: 12);
+                var chat = Ui.Button($"map.card.chat.{resident.Id}", resident.ChattedToday ? "Chatted" : "Chat", () => { _chatFrom = info; Host.Go($"resident:{resident.Id}"); }, resident.ChattedToday ? ButtonKind.NotYet : ButtonKind.Option, fontSize: 12);
                 chat.MinimumHeightRequest = 36;
                 row.Add(Ui.Flat(chat), 2);
                 list.Children.Add(row);
