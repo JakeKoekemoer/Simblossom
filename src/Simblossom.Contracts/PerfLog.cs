@@ -109,6 +109,61 @@ public sealed class PerfLog
         lock (_gate) return _samples.ToList();
     }
 
+    /// <summary>The same report as <see cref="ToHtml"/> for a script to read: areas, the worst moments and the memory samples.</summary>
+    public string ToJson(string device, IReadOnlyList<string> notes, double seconds)
+    {
+        using var stream = new MemoryStream();
+        using (var json = new System.Text.Json.Utf8JsonWriter(stream))
+        {
+            json.WriteStartObject();
+            json.WriteString("device", device);
+            json.WriteNumber("seconds", seconds);
+            json.WriteStartArray("notes");
+            foreach (var note in notes) json.WriteStringValue(note);
+            json.WriteEndArray();
+            json.WriteStartArray("areas");
+            foreach (var a in Areas())
+            {
+                json.WriteStartObject();
+                json.WriteString("name", a.Name);
+                json.WriteNumber("count", a.Count);
+                json.WriteNumber("totalMs", a.TotalMs);
+                json.WriteNumber("averageMs", a.AverageMs);
+                json.WriteNumber("p95Ms", a.P95Ms);
+                json.WriteNumber("worstMs", a.WorstMs);
+                json.WriteNumber("budgetMs", a.BudgetMs);
+                json.WriteNumber("overBudget", a.OverBudget);
+                json.WriteEndObject();
+            }
+            json.WriteEndArray();
+            json.WriteStartArray("worst");
+            foreach (var m in Worst())
+            {
+                json.WriteStartObject();
+                json.WriteString("area", m.Area);
+                json.WriteNumber("ms", m.Ms);
+                json.WriteNumber("atSeconds", m.AtSeconds);
+                json.WriteString("where", m.Where);
+                json.WriteEndObject();
+            }
+            json.WriteEndArray();
+            json.WriteStartArray("samples");
+            foreach (var m in Samples())
+            {
+                json.WriteStartObject();
+                json.WriteNumber("atSeconds", m.AtSeconds);
+                json.WriteString("where", m.Where);
+                json.WriteNumber("totalMb", m.TotalMb);
+                json.WriteNumber("managedMb", m.ManagedMb);
+                json.WriteNumber("collections", m.Collections);
+                json.WriteEndObject();
+            }
+            json.WriteEndArray();
+            json.WriteEndObject();
+        }
+        return Encoding.UTF8.GetString(stream.ToArray());
+    }
+
     /// <summary>A page that stands on its own: no scripts, nothing fetched.</summary>
     public string ToHtml(string device, IReadOnlyList<string> notes, double seconds)
     {

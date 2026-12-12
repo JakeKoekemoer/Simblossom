@@ -176,7 +176,7 @@ public sealed partial class FarmScreen : Grid
         if (_game.Layout.FindPlot(plotId) is { } spot) _effects.Add(kind, spot.X, spot.Y);
     }
 
-#if DEBUG
+#if SB_HOOKS
     /// <summary>After the Debug menu changed the farm: the HUD and the canvas show it.</summary>
     public void RefreshAfterDebug()
     {
@@ -195,7 +195,7 @@ public sealed partial class FarmScreen : Grid
                 while (Canvas.Camera.ZoomIndex < step - 1) Canvas.ZoomIn();
                 while (Canvas.Camera.ZoomIndex > step - 1) Canvas.ZoomOut();
                 break;
-#if DEBUG
+#if SB_HOOKS
             case "charm" when words.Length > 1 && int.TryParse(words[1], out int forcedCharm):
                 _session.DebugCharmScore = forcedCharm;
                 _session.Touch();

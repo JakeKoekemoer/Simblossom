@@ -1,4 +1,4 @@
-#if DEBUG
+#if SB_HOOKS
 using Simblossom.Contracts;
 using Simblossom.Domain.Calendar;
 using Simblossom.Domain.Construction;

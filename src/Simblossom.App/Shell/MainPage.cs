@@ -188,6 +188,21 @@ public sealed class MainPage : ContentPage
             case "back":
                 OnBackButtonPressed();
                 break;
+            case "state": // read-only: the whole game state as JSON, in numbered pieces (scripts/e2e/sbtest/state.py puts them back together)
+                if (_game.Session is { } reading)
+                {
+                    var pieces = Simblossom.Engine.TestStateBuilder.Chunks(Simblossom.Engine.TestStateBuilder.Build(reading));
+                    for (int i = 0; i < pieces.Count; i++) UiProbe.Note($"state.part {i + 1}/{pieces.Count} {pieces[i]}");
+                }
+                else UiProbe.Note("state.none");
+                break;
+            case "water": // the test suite may use this only after it has watered by hand (scripts/e2e/sbtest/guard.py)
+                if (_game.Session is { } watering)
+                {
+                    UiProbe.Note($"water {watering.DebugWaterAll(true)}");
+                    _host.FarmScreen.RefreshAfterDebug();
+                }
+                break;
             case "closepanels":
                 _host.CloseAllPanels();
                 _host.Report();
@@ -206,7 +221,7 @@ public sealed class MainPage : ContentPage
             case "gallery" when words.Length > 1 && int.TryParse(words[1], out int row):
                 ShowGallery().ShowRow(row);
                 break;
-#if DEBUG
+#if SB_HOOKS
             case "perfreport":
                 Perf.Write();
                 break;
@@ -226,6 +241,8 @@ public sealed class MainPage : ContentPage
                 UiProbe.Note(FormattableString.Invariant(
                     $"memory cacheMB={_cache.Bytes / 1048576.0:0.0} cacheCount={_cache.Count} evictions={_cache.Evictions} managedMB={GC.GetTotalMemory(false) / 1048576.0:0.0}"));
                 break;
+#endif
+#if DEBUG
             case "crash":
                 // SB-35 (Debug only): "crash" throws on the UI thread outside this handler's catch, so the app really dies and leaves a
                 // report; "crash overflow" recurses until the stack overflows (leaves only Android's exit record); "crash java" throws a Java exception.

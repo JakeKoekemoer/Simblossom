@@ -1,4 +1,4 @@
-#if DEBUG
+#if SB_HOOKS
 using Android.App;
 using Android.Content;
 using Simblossom.App.Debugging;

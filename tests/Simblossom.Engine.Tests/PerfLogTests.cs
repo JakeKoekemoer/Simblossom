@@ -116,4 +116,30 @@ public class PerfLogTests
 
     [Fact]
     public void AnEmptyLog_StillMakesAReport() => Assert.Contains("Nothing was recorded", Log().ToHtml("d", [], 0));
+    [Fact]
+    public void TheJsonReport_CarriesAreasWorstMomentsAndMemoryForAScript()
+    {
+        var log = Log();
+        log.Budget("farm: draw a frame", 16.6);
+        foreach (double ms in new[] { 10.0, 20.0 }) log.Record("farm: draw a frame", ms, atSeconds: 2, where: "farm");
+        log.Sample(5, "farm", totalMb: 210.5, managedMb: 30.25, collections: 7);
+
+        using var doc = System.Text.Json.JsonDocument.Parse(log.ToJson("Pixel \"X\" (emulator)", ["a note"], seconds: 90));
+        var root = doc.RootElement;
+
+        Assert.Equal("Pixel \"X\" (emulator)", root.GetProperty("device").GetString());
+        Assert.Equal(90, root.GetProperty("seconds").GetDouble());
+        Assert.Equal("a note", root.GetProperty("notes")[0].GetString());
+        var area = root.GetProperty("areas")[0];
+        Assert.Equal("farm: draw a frame", area.GetProperty("name").GetString());
+        Assert.Equal(2, area.GetProperty("count").GetInt32());
+        Assert.Equal(15.0, area.GetProperty("averageMs").GetDouble());
+        Assert.Equal(20.0, area.GetProperty("worstMs").GetDouble());
+        Assert.Equal(16.6, area.GetProperty("budgetMs").GetDouble());
+        Assert.Equal(1, area.GetProperty("overBudget").GetInt32());
+        Assert.Equal("farm", root.GetProperty("worst")[0].GetProperty("where").GetString());
+        var sample = root.GetProperty("samples")[0];
+        Assert.Equal(210.5, sample.GetProperty("totalMb").GetDouble());
+        Assert.Equal(7, sample.GetProperty("collections").GetInt32());
+    }
 }

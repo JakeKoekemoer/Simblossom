@@ -18,16 +18,16 @@ public static class Perf
     public static long Start() => Stopwatch.GetTimestamp();
 
     /// <summary>The work since <paramref name="started"/> belongs to <paramref name="area"/>.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Add(string area, long started)
     {
-#if DEBUG
+#if SB_HOOKS
         Log.Record(area, Stopwatch.GetElapsedTime(started).TotalMilliseconds, Elapsed, _where);
 #endif
     }
 
     /// <summary>As <see cref="Add"/>, then starts timing the next stretch.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Lap(string area, ref long started)
     {
         Add(area, started);
@@ -35,19 +35,19 @@ public static class Perf
     }
 
     /// <summary>Which screen is showing, so slow moments can say where they happened.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Where(string screen)
     {
-#if DEBUG
+#if SB_HOOKS
         _where = screen;
 #endif
     }
 
     /// <summary>Starts watching for late frames and sampling memory. Call once, on the UI thread.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Watch()
     {
-#if DEBUG
+#if SB_HOOKS
         if (_watching is not null) return;
         _watching = new FrameWatch();
         Android.Views.Choreographer.Instance!.PostFrameCallback(_watching);
@@ -58,25 +58,35 @@ public static class Perf
     }
 
     /// <summary>The game went to the background or came back: the gap is not a stall.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Away()
     {
-#if DEBUG
+#if SB_HOOKS
         _watching?.Forget();
 #endif
     }
 
     /// <summary>Writes the report and says where it is.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Write()
     {
-#if DEBUG
+#if SB_HOOKS
         try
         {
             string folder = Path.Combine(FileSystem.AppDataDirectory, "perf");
             Directory.CreateDirectory(folder);
             string path = Path.Combine(folder, "report.html");
             File.WriteAllText(path, Log.ToHtml(Device(), Notes(), Elapsed));
+
+            // The same numbers as JSON, in the app's external files folder: adb can pull it from a Profile build without run-as
+            // (/sdcard/Android/data/<package>/files/perf/report.json). scripts/e2e reads it.
+            string? external = Android.App.Application.Context.GetExternalFilesDir(null)?.AbsolutePath;
+            if (external is not null)
+            {
+                string jsonFolder = Path.Combine(external, "perf");
+                Directory.CreateDirectory(jsonFolder);
+                File.WriteAllText(Path.Combine(jsonFolder, "report.json"), Log.ToJson(Device(), Notes(), Elapsed));
+            }
             UiProbe.Note($"perfreport written areas={Log.Areas().Count} path={path}");
         }
         catch (Exception e)
@@ -86,7 +96,7 @@ public static class Perf
 #endif
     }
 
-#if DEBUG
+#if SB_HOOKS
     private static readonly long Began = Stopwatch.GetTimestamp();
     private static readonly PerfLog Log = NewLog();
     private static volatile string _where = "starting";
@@ -114,12 +124,16 @@ public static class Perf
 
     private static List<string> Notes() =>
     [
-#if NO_INTERPRETER
+#if !DEBUG
+        "Profile build: Release speed (compiled ahead of time) with the test hooks switched on.",
+#elif NO_INTERPRETER
         "Debug build without the interpreter: closer to a release build, still not one.",
 #else
-        "Debug build WITH the interpreter: everything is several times slower than in a release build. Use scripts/perf/Start-Profiling.ps1.",
+        "Debug build WITH the interpreter: everything is several times slower than in a release build. Use a Profile build for timings.",
 #endif
+#if DEBUG
         "Start-up, and anything done for the first time, is much slower here than in a release build, which is compiled ahead of time.",
+#endif
         $"The speaker ran dry {_underruns} time(s).",
         "\"ui: late frame\" counts any frame more than 33 ms late, whatever held up the screen's thread.",
     ];

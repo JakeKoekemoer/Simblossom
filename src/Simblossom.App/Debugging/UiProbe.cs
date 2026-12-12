@@ -12,12 +12,12 @@ public static class UiProbe
     public const string Tag = "SBUI";
 
     /// <summary>The screen that is showing, with any open panels on top.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Screen(string screenId, params string[] panels) =>
         Android.Util.Log.Info(Tag, panels.Length == 0 ? $"screen={screenId}" : $"screen={screenId} panels={string.Join(',', panels)}");
 
     /// <summary>One control or world target, in device pixels.</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Control(string id, double x, double y, double width, double height, bool enabled, string label)
     {
         string clean = label.Replace('"', '\'').Replace('\n', ' ');
@@ -25,18 +25,18 @@ public static class UiProbe
             $"ctrl id={id} x={(int)Math.Round(x)} y={(int)Math.Round(y)} w={(int)Math.Round(width)} h={(int)Math.Round(height)} enabled={(enabled ? "true" : "false")} label=\"{clean}\""));
     }
 
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Toast(string text) => Android.Util.Log.Info(Tag, $"toast=\"{text.Replace('"', '\'')}\"");
 
     /// <summary>A free-form line for checks that are neither a screen nor a toast (timings, counts).</summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Note(string text) => Android.Util.Log.Info(Tag, $"note {text}");
 
     /// <summary>
     /// Reports every visible control under <paramref name="root"/> that has an AutomationId, with its real
     /// on-screen rectangle (read from the Android view, so scaling and translation are already included).
     /// </summary>
-    [Conditional("DEBUG")]
+    [Conditional("SB_HOOKS")]
     public static void Controls(Element root)
     {
         var location = new int[2];

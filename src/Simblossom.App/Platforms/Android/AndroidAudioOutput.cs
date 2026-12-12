@@ -220,7 +220,7 @@ public sealed class AndroidAudioOutput : IAudioOutput
         direct.Order(Java.Nio.ByteOrder.NativeOrder());
         IntPtr directAddress = Android.Runtime.JNIEnv.GetDirectBufferAddress(direct.Handle);
         int failures = 0;
-#if DEBUG
+#if SB_HOOKS
         var probe = new RenderProbe();
 #endif
 
@@ -234,12 +234,12 @@ public sealed class AndroidAudioOutput : IAudioOutput
                 var track = _track;
                 if (engine is null || track is null) break;
 
-#if DEBUG
+#if SB_HOOKS
                 probe.Start();
                 long block = Debugging.Perf.Start();
 #endif
                 engine.Render(buffer, 0, BlockFrames);
-#if DEBUG
+#if SB_HOOKS
                 Debugging.Perf.Add("audio: one block of sound", block);
                 Debugging.Perf.Underruns(track.UnderrunCount);
                 probe.Stop(engine, track);
@@ -275,7 +275,7 @@ public sealed class AndroidAudioOutput : IAudioOutput
         }
     }
 
-#if DEBUG
+#if SB_HOOKS
     /// <summary>
     /// Debug builds only: every ten seconds or so, how long a block takes to calculate against the time it lasts, and how often
     /// the speaker ran dry. Read by scripts/ui/checks/P27-music.ps1.

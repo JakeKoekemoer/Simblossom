@@ -118,7 +118,7 @@ public sealed partial class GameSession
         NoteCharmLabel();
     }
 
-#if DEBUG
+#if SB_HOOKS
     /// <summary>Debug builds only (the "charm &lt;n&gt;" command): shows this score instead of the real one.</summary>
     public int? DebugCharmScore { get; set; }
 #endif
@@ -134,7 +134,7 @@ public sealed partial class GameSession
             if (_charm is not null) return _charm;
             var input = CharmReader.Read(State, Content, World?.Layout);
             _charm = Domain.Charm.CharmService.Compute(input, Content.Charm);
-#if DEBUG
+#if SB_HOOKS
             // Debug only: "charm <n>" forces a score for screenshots by adding the difference to the Special line.
             if (DebugCharmScore is { } forced && forced != _charm.Score)
                 _charm = Domain.Charm.CharmService.Compute(input with { SpecialValue = input.SpecialValue + forced - _charm.Score }, Content.Charm);

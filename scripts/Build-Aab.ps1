@@ -346,6 +346,14 @@ if ($text -match 'android\.permission\.INTERNET') {
 }
 Write-Host 'PASS: no INTERNET permission.' -ForegroundColor Green
 
+# ---- No test hooks (a Play bundle must never carry the adb debug receiver) ------------------
+# The receiver (com.devcrafthouse.simblossom.DebugReceiver, action ...DEBUG) is compiled in only when SB_HOOKS is defined:
+# Debug builds, or -p:SimblossomTestHooks=true. A bundle with it lets any app on the phone send game commands.
+if ($text -match 'DebugReceiver' -or $text -match 'com\.devcrafthouse\.simblossom\.DEBUG') {
+    Fail 'The bundle contains the test hooks (the adb debug receiver). Build it in Release without -p:SimblossomTestHooks=true. Not copied.'
+}
+Write-Host 'PASS: no test hooks in the bundle.' -ForegroundColor Green
+
 # ---- The art and SoundFont must be in the asset pack Play downloads after install -----------
 Step 'Checking the asset pack'
 $zip = [IO.Compression.ZipFile]::OpenRead($found.FullName)

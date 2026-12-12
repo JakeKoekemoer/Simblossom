@@ -11,6 +11,14 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>
 
+  <!-- Test hooks (SB_HOOKS): the UI probe on logcat, the adb debug receiver and bus commands, the in-app timers and the engine's
+       QA calls. They are on in Debug builds, and in a "Profile" build, which is Release speed plus the hooks:
+           dotnet build -c Release -p:SimblossomTestHooks=true
+       Play bundles never set it; scripts/Build-Aab.ps1 refuses a bundle that carries the receiver. docs/testing/E2E.md. -->
+  <PropertyGroup Condition="'$(Configuration)' != 'Release' Or '$(SimblossomTestHooks)' == 'true'">
+    <DefineConstants>$(DefineConstants);SB_HOOKS</DefineConstants>
+  </PropertyGroup>
+
   <!-- The rule layers build with warnings as errors (SPEC §5 step 1.1). -->
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Simblossom.Domain' Or '$(MSBuildProjectName)' == 'Simblossom.Engine' Or '$(MSBuildProjectName)' == 'Simblossom.Contracts'">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
