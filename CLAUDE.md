@@ -14,7 +14,7 @@ You are building Simblossom, an Android farming game in C# / .NET 10 / .NET MAUI
 7. **Determinism:** no `DateTime.Now`, `Random.Shared` or real timers in Domain or Engine; integers for money.
 8. **Look and feel** comes from the approved design (`design/exports/`, `assets/`). Use the extracted art; don't redraw it. Colour is never the only cue; no clocks or countdowns.
 9. **Offline:** no network calls in the app, no INTERNET permission in Release, no analytics. The one download is Google Play's own: it fetches the asset pack (art and SoundFont) after install.
-10. **Test on the emulator** at the end of every phase with adb (`scripts/ui/`). Look at the screenshots.
+10. **Test on the emulator** at the end of every phase with the end-to-end suite: `python3 scripts/e2e/run_e2e.py` (see `docs/testing/E2E.md`). Look at the screenshots in its results folder.
 
 ## Where things are
 - Rules and numbers: `docs/spec/B-rules-and-balance.md` · Story: `C-story.md` · Screens and controls: `D-screens-and-controls.md` · Assets: `E-assets.md` · Precedence: `A-precedence.md`

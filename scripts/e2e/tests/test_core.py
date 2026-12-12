@@ -71,7 +71,7 @@ class StateTests(unittest.TestCase):
 
 
 def sample_state(**kw):
-    s = {"coins": 150, "chapter": 1, "date": {"season": "Summer", "dayIndex": 40}, "buildings": {"store": 1, "cottage": 1},
+    s = {"coins": 150, "chapter": 1, "date": {"season": "Summer", "dayIndex": 40, "day": 10}, "buildings": {"store": 1, "cottage": 1},
          "objectives": [{"id": "c1a", "done": False}], "plots": [], "seeds": [], "shelf": [], "satchel": [], "storage": [], "crops": []}
     s.update(kw)
     return state.GameState(s)
@@ -82,15 +82,18 @@ class SoftlockTests(unittest.TestCase):
         findings = softlock.check(sample_state())
         self.assertEqual([f.rule for f in findings], ["empty-seed-shelf"])
 
+    def test_a_seed_for_the_wrong_season_does_not_count(self):
+        self.assertEqual([f.rule for f in softlock.check(sample_state(seeds=[{"id": "turnip", "count": 2}]))], ["empty-seed-shelf"])
+
     def test_seed_in_hand_is_fine(self):
-        self.assertEqual(softlock.check(sample_state(seeds=[{"id": "turnip", "count": 2}])), [])
+        self.assertEqual(softlock.check(sample_state(seeds=[{"id": "tomato", "count": 2}])), [])
 
     def test_no_money_no_seed_nothing_to_sell(self):
-        s = sample_state(coins=3, shelf=[{"id": "turnip", "seed": True, "price": 8}])
+        s = sample_state(coins=3, date={"season": "Spring", "dayIndex": 3, "day": 3}, shelf=[{"id": "turnip", "seed": True, "price": 8}])
         self.assertEqual([f.rule for f in softlock.check(s)], ["no-money-no-seed"])
 
     def test_something_to_sell_is_a_way_out(self):
-        s = sample_state(coins=3, shelf=[{"id": "turnip", "seed": True, "price": 8}], satchel=[{"id": "lettuce", "count": 4, "value": 14, "kind": "Crop"}])
+        s = sample_state(coins=3, date={"season": "Spring", "dayIndex": 3, "day": 3}, shelf=[{"id": "turnip", "seed": True, "price": 8}], satchel=[{"id": "lettuce", "count": 4, "value": 14, "kind": "Crop"}])
         self.assertEqual(softlock.check(s), [])
 
     def test_stall_detector_needs_days_without_progress(self):

@@ -24,6 +24,15 @@ class Ctrl:
     label: str
 
     @property
+    def px(self) -> int:
+        return self.cx
+
+    @property
+    def py(self) -> int:
+        """Where to tap: the middle, except for buildings, whose hit area is the lower body (a tap in the roof does nothing)."""
+        return self.y + int(self.h * 0.70) if self.id.startswith("farm.world.building:") else self.cy
+
+    @property
     def cx(self) -> int:
         return self.x + self.w // 2
 
@@ -134,6 +143,10 @@ class Ui:
         return self.wait_for(lambda m: m.has(cid), timeout, what=f"control {cid}")
 
     # ---- acting ---------------------------------------------------------------------------
+    def on_screen(self, c: Ctrl) -> bool:
+        w, h = self.view
+        return 40 <= c.cx < w - 40 and 40 <= c.cy < h - 40
+
     def tap_xy(self, x: int, y: int) -> None:
         w, h = self.view
         self.adb.tap(min(w - 10, max(10, x)), min(h - 10, max(10, y)))
@@ -143,11 +156,11 @@ class Ui:
         """Taps a control by AutomationId (re-reading the map first unless given one). False when it is not there or disabled."""
         m = m or self.map()
         c = m.controls.get(cid)
-        if c is None or not c.enabled:
+        if c is None or not c.enabled or not self.on_screen(c):
             return False
         if self.on_tap:
             self.on_tap(cid, m)
-        self.tap_xy(c.cx, c.cy)
+        self.tap_xy(c.px, c.py)
         time.sleep(wait)
         return True
 
@@ -156,7 +169,7 @@ class Ui:
         """Taps a control; records CPU/frames/latency for the action. Latency = device time from the tap to the app's next layout report."""
         m = self.map()
         c = m.controls.get(cid)
-        if c is None or not c.enabled:
+        if c is None or not c.enabled or not self.on_screen(c):
             return False, None
         if self.on_tap:
             self.on_tap(cid, m)
@@ -164,7 +177,7 @@ class Ui:
 
         def act():
             w, h = self.view
-            t0 = self.adb.tap_timed(min(w - 10, max(10, c.cx)), min(h - 10, max(10, c.cy)))
+            t0 = self.adb.tap_timed(min(w - 10, max(10, c.px)), min(h - 10, max(10, c.py)))
             self.taps += 1
             end = time.time() + 1.6
             while time.time() < end and t0:

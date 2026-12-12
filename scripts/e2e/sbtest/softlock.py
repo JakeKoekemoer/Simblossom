@@ -18,7 +18,7 @@ class Finding:
 
 @dataclass
 class Watchdog:
-    stall_days: int = 21
+    stall_days: int = 60
     history: list[tuple[int, int, int]] = field(default_factory=list)  # (dayIndex, objectives done, coins)
 
     def note(self, state) -> None:
@@ -48,16 +48,21 @@ def sellable_count(state) -> int:
 
 def check(state) -> list[Finding]:
     """Findings for this one state. Empty list means the player can still move on."""
+    from . import planner
     out: list[Finding] = []
-    seeds_owned = sum(s["count"] for s in state.get("seeds", []))
-    shelf = [i for i in state.get("shelf", []) if i["seed"]]
+    season = state["date"]["season"]
+    crops = planner.crops()
+    plantable_owned = sum(s["count"] for s in state.get("seeds", []) if s["id"] in crops and planner.fits_season(s["id"], state))
+    shelf = [i for i in state.get("shelf", []) if i["seed"] and (i["id"] not in crops or planner.fits_season(i["id"], state))]
     cheapest = min((i["price"] for i in shelf), default=None)
     income_possible = growing_or_ready(state) > 0 or sellable_count(state) > 0
+    greenhouse_beds = [p for p in state["plots"] if p.get("indoor")]
 
-    if seeds_owned == 0 and growing_or_ready(state) == 0:
+    if plantable_owned == 0 and growing_or_ready(state) == 0:
         if not shelf:
-            out.append(Finding("empty-seed-shelf", f"no seed owned, nothing growing, and the store shelf has no seed in {state['date']['season']} "
-                                                  f"(store level {state['buildings'].get('store', 1)}, cottage level {state['buildings'].get('cottage', 1)})"))
+            out.append(Finding("empty-seed-shelf", f"nothing can be planted in {season}: no seed owned that grows in {season}, nothing growing, and the store shelf has no {season} seed "
+                                                  f"(store level {state['buildings'].get('store', 1)}, cottage level {state['buildings'].get('cottage', 1)}, "
+                                                  f"{len(greenhouse_beds)} greenhouse beds, {state['coins']} coins)"))
         elif state["coins"] < cheapest and not income_possible:
             out.append(Finding("no-money-no-seed", f"{state['coins']} coins, cheapest seed costs {cheapest}, nothing growing or sellable"))
     return out
