@@ -9,7 +9,7 @@ from __future__ import annotations
 import time
 
 from .. import planner, softlock
-from ..game import Game, card_action, upgrade
+from ..game import Game, card_action, upgrade, fetch_from_shed, market_run
 
 MECH = "playthrough"
 MAX_DAYS = 400
@@ -85,7 +85,26 @@ def run(ctx) -> None:
 
 
 # ---- the farm day --------------------------------------------------------------------------------
+LAST_TRY: dict[str, int] = {}
+
+
+def ensure_supply(ctx, g: Game, s) -> None:
+    """Upgrade what the economy needs, the way a player would: the store when an order asks for a crop its shelf cannot stock, or before a season with no seed."""
+    day = s["date"]["dayIndex"]
+    store = s["buildings"].get("store", 1)
+    crops = planner.crops()
+    need_level = max([crops[i]["storeLevel"] for i in planner.order_needs(s) if i in crops] + [1])
+    gap = not any(i["seed"] and planner.fits_season(i["id"], s) for i in s.get("shelf", [])) and not any(
+        planner.fits_season(x["id"], s) and x["count"] > 0 for x in s.get("seeds", []))
+    want = max(need_level, 2 if gap or s["coins"] > 1500 else 1)
+    if store < want and day - LAST_TRY.get("store", -99) >= 3 and s["coins"] > 300:
+        LAST_TRY["store"] = day
+        _upgrade_for(ctx, g, s, "store", store + 1, "stock the crops that orders and the seasons need")
+
+
 def farm_day(ctx, g: Game) -> None:
+    s = ctx.state()
+    ensure_supply(ctx, g, s)
     s = ctx.state()
     # harvest what is ready
     ready = [p["id"] for p in planner.ready_plots(s)]
@@ -97,6 +116,12 @@ def farm_day(ctx, g: Game) -> None:
         s = ctx.state()
         ctx.rec.log("harvest " + ", ".join(f"{c} {before[c]}->{held(s, c)}" for c in crops_ready) + f" from {len(ready)} plots")
     # sell on weekdays (the store buys Monday to Friday), and buy seed when there is something worth planting
+    if s["date"]["marketDay"] and planner.sellable(s):
+        if st_crops := s.get("crops"):
+            fetch_from_shed(g)
+        gained = market_run(g, planner.keep_for_orders(ctx.state()))
+        ctx.rec.log(f"market run took {gained} coins")
+        s = ctx.state()
     if s["date"]["storeBuying"] and planner.sellable(s):
         sell_at_store(ctx, g)
         s = ctx.state()
@@ -112,6 +137,14 @@ def farm_day(ctx, g: Game) -> None:
     if ordered:
         crop = ordered[0]
     free_ids = [p["id"] for p in planner.free_plots(s)]
+    if ordered and not free_ids:
+        # a regrowing crop (strawberry) holds its plots for ever; pull some up so the ordered crop has room
+        resting = [p["id"] for p in s["plots"] if p["status"] in ("Resting", "Ready") and p.get("crop") not in (ordered[0],) and not p.get("indoor")]
+        if resting:
+            g.work_plots("dig", resting[: ordered[1] + 1])
+            s = ctx.state()
+            free_ids = [p["id"] for p in planner.free_plots(s)]
+            ctx.rec.log(f"cleared {len(free_ids)} plot(s) for {ordered[0]}")
     if (crop is None or planner.seed_count(s, crop) < len(free_ids)) and free_ids:
         buy_seed(ctx, g, s, len(free_ids), prefer=ordered[0] if ordered else None)
         s = ctx.state()
@@ -131,12 +164,20 @@ def keep_now(ctx) -> dict[str, int]:
 
 
 def sell_at_store(ctx, g: Game) -> None:
+    st0 = ctx.state()
+    if st0.get("crops"):
+        moved = fetch_from_shed(g)
+        ctx.check("shed.storage", "shed", moved > 0, f"moved {moved} stack(s) from the crop store to the satchel")
     if not g.counter():
         ctx.check("economy.counter", "store", False, "could not reach the counter")
         return
-    gained = g.sell_everything(keep_now(ctx))
+    keep = keep_now(ctx)
+    st = ctx.state()
+    surplus = sum(max(0, x["count"] - keep.get(x["id"], 0)) for k in ("satchel",) for x in st.get(k, []) if x.get("kind") == "Produce")
+    gained = g.sell_everything(keep)
     ctx.rec.log(f"sold for {gained} coins")
-    ctx.check("economy.sell", "store", gained > 0, f"sold, +{gained} coins")
+    if surplus > 0:
+        ctx.check("economy.sell", "store", gained > 0, f"sold, +{gained} coins")
     g.to_farm()
 
 
@@ -237,9 +278,9 @@ def h_slip(ctx, g, s, o, pred):
         return  # the slip has not arrived yet
     if not all(line["have"] >= line["need"] for line in slip["lines"]):
         return  # the farm routine grows and keeps what it needs (planner.crop_for_orders, keep_for_orders)
-    if card_action(g, "orderbox", None) is None:
+    card_action(g, "orderbox", None, wait_card=2)  # the order box goes straight to the journal; there is no card
+    if g.ui.wait_for(lambda m: m.screen == "journal", 10) is None:
         return
-    g.ui.wait_for(lambda m: m.screen == "journal", 10)
     g.ui.tap("journal.tab.order_slips", 0.9)
     g.ui.tap(f"journal.slip.{want}", 1.2)
     m = None
@@ -259,7 +300,14 @@ def h_slip(ctx, g, s, o, pred):
     g.to_farm()
 
 
+def h_market(ctx, g, s, o, pred):
+    if s["date"]["marketDay"]:
+        gained = market_run(g, planner.keep_for_orders(s))
+        ctx.rec.log(f"market run took {gained} coins")
+
+
 HANDLERS = {
+    "MarketRun": h_market,
     "ArriveAt": h_arrive,
     "ClutterCleared": h_clutter,
     "OpenChat": h_chat,

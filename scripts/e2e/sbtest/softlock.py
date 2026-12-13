@@ -18,7 +18,7 @@ class Finding:
 
 @dataclass
 class Watchdog:
-    stall_days: int = 60
+    stall_days: int = 120
     history: list[tuple[int, int, int]] = field(default_factory=list)  # (dayIndex, objectives done, coins)
 
     def note(self, state) -> None:

@@ -143,9 +143,19 @@ class Ui:
         return self.wait_for(lambda m: m.has(cid), timeout, what=f"control {cid}")
 
     # ---- acting ---------------------------------------------------------------------------
-    def on_screen(self, c: Ctrl) -> bool:
+    def on_screen(self, c: Ctrl, m: "UiMap | None" = None) -> bool:
+        """Inside the view and not under a HUD control (date, charm chip, buttons, dock): a tap there would hit the HUD instead."""
         w, h = self.view
-        return 40 <= c.cx < w - 40 and 40 <= c.cy < h - 40
+        x, y = c.px, c.py
+        top = 130 if c.id.startswith('farm.world') else 40  # the date and task chips sit along the top of the farm
+        if not (40 <= x < w - 40 and top <= y < h - 40):
+            return False
+        m = m or self.last
+        if m is not None and c.id.startswith("farm.world"):
+            for o in m.controls.values():
+                if o.id.startswith(("farm.hud.", "farm.dock", "farm.action", "farm.moon")) and o.w > 0 and o.x - 12 <= x <= o.x + o.w + 12 and o.y - 12 <= y <= o.y + o.h + 12:
+                    return False
+        return True
 
     def tap_xy(self, x: int, y: int) -> None:
         w, h = self.view

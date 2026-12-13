@@ -50,7 +50,7 @@ def owned_plantable(state) -> list[str]:
 
 def best_owned(state) -> str | None:
     c = owned_plantable(state)
-    return max(c, key=value_per_day) if c else None
+    return max(c, key=lambda i: (not crops()[i]["regrowDays"], value_per_day(i))) if c else None
 
 
 def best_to_buy(state, budget: int, slots: int, prefer: str | None = None) -> tuple[str, int] | None:
@@ -58,7 +58,7 @@ def best_to_buy(state, budget: int, slots: int, prefer: str | None = None) -> tu
     shelf = [i for i in state.get("shelf", []) if i["seed"] and i["id"] in crops() and fits_season(i["id"], state) and i["price"] <= budget]
     if not shelf or slots <= 0:
         return None
-    pick = next((i for i in shelf if i["id"] == prefer), None) or max(shelf, key=lambda i: (value_per_day(i["id"]) * 1.0, -i["price"]))
+    pick = next((i for i in shelf if i["id"] == prefer), None) or max(shelf, key=lambda i: (not crops()[i["id"]]["regrowDays"], value_per_day(i["id"]), -i["price"]))
     return pick["id"], max(1, min(slots, budget // pick["price"]))
 
 
