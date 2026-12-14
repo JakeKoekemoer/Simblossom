@@ -74,4 +74,5 @@ def boot(p: Profile, log_path: Path, adb_path: str, port: int = 5554) -> tuple[s
     time.sleep(5)
     adb.shell("settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0")
     adb.shell("settings put global stay_on_while_plugged_in 3; input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard")
+    adb.shell("settings put secure immersive_mode_confirmations confirmed")  # Android 16 shows a "Viewing full screen" prompt on the first launch that swallows taps and typing
     return proc, adb
