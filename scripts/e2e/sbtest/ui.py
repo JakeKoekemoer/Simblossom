@@ -30,7 +30,11 @@ class Ctrl:
     @property
     def py(self) -> int:
         """Where to tap: the middle, except for buildings, whose hit area is the lower body (a tap in the roof does nothing)."""
-        return self.y + int(self.h * 0.70) if self.id.startswith("farm.world.building:") else self.cy
+        if self.id.startswith("farm.world.building:"):
+            return self.y + int(self.h * 0.70)
+        if self.id.startswith("deliver.pack."):  # the last crate's button sits against the Set off button, whose hit area reaches up into its middle
+            return self.y + int(self.h * 0.25)
+        return self.cy
 
     @property
     def cx(self) -> int:

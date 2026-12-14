@@ -23,6 +23,15 @@ public class TestStateBuilderTests
     }
 
     [Fact]
+    public void TheFinaleAndTheEnding_AreReportedAsNotYetReachedOnANewFarm()
+    {
+        var r = Report(new Farm());
+
+        Assert.Equal(0, r.GetProperty("ending").GetInt32());
+        Assert.False(r.GetProperty("finaleReady").GetBoolean());
+    }
+
+    [Fact]
     public void ThePlotsAndSeeds_AreListedWithTheirGrowth()
     {
         var farm = new Farm();

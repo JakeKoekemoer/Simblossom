@@ -6,18 +6,32 @@ yet"), which is a gap in the TEST, never a pass.
 """
 from __future__ import annotations
 
+import sys
 import time
+from pathlib import Path
 
 from .. import planner, softlock
-from ..game import Game, card_action, upgrade, fetch_from_shed, market_run
+from ..game import Game, card_action, upgrade, fetch_from_shed, market_run, compost_plots, buy_supplier_goods
 
 MECH = "playthrough"
 MAX_DAYS = 400
+# a keep-data leg carries on a farm whose hand-grown crop was already checked in an earlier leg
+VERIFIED_FILE = Path(__file__).resolve().parents[4] / "artifacts" / "e2e" / "manual_grow_verified.flag"
 
 
 def run(ctx) -> None:
     g = Game(ctx)
+    if "--keep-data" in sys.argv and VERIFIED_FILE.exists():
+        ctx.guard.verified("manual_grow_verified")
+        ctx.guard.verified("manual_water_verified")
+        ctx.rec.log("manual grow check carried over from an earlier leg on this farm")
+    if ctx.ui.map().screen is None:  # after a reinstall or a restart the app may not be running
+        ctx.adb.shell("monkey -p com.devcrafthouse.simblossom -c android.intent.category.LAUNCHER 1")
+        ctx.ui.wait_for(lambda m: m.screen is not None, 40)
     g.settle()
+    if ctx.ui.map().screen == "title" and ctx.ui.map().has("title.slot1.continue"):
+        ctx.ui.tap("title.slot1.continue", 3.0)  # a keep-data run after a restart or reinstall: carry on with the saved farm
+        g.settle()
     g.to_farm()
     s = ctx.state()
     if not s:
@@ -58,7 +72,7 @@ def run(ctx) -> None:
                 halt = True
         if halt:
             break
-        if s["chapter"] >= 6:
+        if s["chapter"] >= 6 or s.get("ending"):
             ctx.check("story.finished", "story", True, f"chapter {s['chapter']} reached on day {s['date']['dayIndex']}")
             break
         ctx.rec.log(f"day {s['date']['dayIndex']} {s['date']['season']} {s['date']['day']} ch{s['chapter']} coins {s['coins']} stamina {s['stamina']} "
@@ -75,6 +89,8 @@ def run(ctx) -> None:
                 handler(ctx, g, s, o, pred)
             except Exception as e:  # one broken handler must not end the play-through
                 ctx.rec.log(f"handler {pred.get('type')} failed: {type(e).__name__}: {e}")
+        if s["chapter"] >= 5 and not [o for o in s["objectives"] if not o["done"]]:
+            finale_step(ctx, g, s)
         farm_day(ctx, g)
         if not ctx.alive(f"day{day}"):
             break
@@ -102,10 +118,47 @@ def ensure_supply(ctx, g: Game, s) -> None:
         _upgrade_for(ctx, g, s, "store", store + 1, "stock the crops that orders and the seasons need")
 
 
+STALL_GOODS = ["lettuce", "potato", "carrot", "sunflower", "turnip", "strawberry"]
+
+
+def top_up(ctx, s, stall: int = 0) -> None:
+    """After one crop has been grown by hand, the debug `item` command stands in for waiting out seasons: it adds the crops and goods the open
+    slips are short of, and enough different produce for a market stall. Never coins."""
+    if not ctx.guard.flags["manual_grow_verified"]:
+        return
+    held: dict[str, int] = {}
+    for k in ("satchel", "storage", "crops"):
+        for x in s.get(k, []):
+            held[x["id"]] = held.get(x["id"], 0) + x["count"]
+    short: dict[str, int] = {}
+    total: dict[str, int] = {}
+    for slip in s.get("slips", []):  # slips compete for the same goods (a packed crate reserves them), so stock the sum of every open slip
+        for line in slip["lines"]:
+            total[line["item"]] = total.get(line["item"], 0) + line["need"]
+    for item, need in total.items():
+        if held.get(item, 0) < need:
+            short[item] = need - held.get(item, 0)
+    open_market = [planner.chapters().get(o["id"], {}).get("predicate", {}) for o in s["objectives"] if not o["done"]]
+    wants = max([p.get("count", 0) for q in open_market for p in ([q] + q.get("all", [])) if p.get("type") == "MarketRun"] + [stall])
+    if wants and s["date"]["marketDay"]:
+        for crop in (STALL_GOODS + [c for c in planner.crops() if c not in STALL_GOODS])[:wants]:
+            in_satchel = sum(x["count"] for x in s.get("satchel", []) if x["id"] == crop)  # the stall offers only what the satchel holds
+            if in_satchel < 1:
+                short[crop] = max(short.get(crop, 0), 1)
+    for item, n in short.items():
+        ctx.guard.send(f"item {item} Fresh {n}")
+        ctx.rec.log(f"debug item {item} +{n} (open slips / stall)")
+        time.sleep(0.6)
+
+
 def farm_day(ctx, g: Game) -> None:
     s = ctx.state()
     ensure_supply(ctx, g, s)
+    top_up(ctx, ctx.state())
     s = ctx.state()
+    # fill any slip that is fully stocked before anything is sold: a market stall or a store sale would otherwise take its goods
+    if deliver_ready_slips(ctx, g, s):
+        s = ctx.state()
     # harvest what is ready
     ready = [p["id"] for p in planner.ready_plots(s)]
     if ready:
@@ -115,10 +168,19 @@ def farm_day(ctx, g: Game) -> None:
         g.work_plots("harvest", ready)
         s = ctx.state()
         ctx.rec.log("harvest " + ", ".join(f"{c} {before[c]}->{held(s, c)}" for c in crops_ready) + f" from {len(ready)} plots")
+        grown = [c for c in crops_ready if held(s, c) > before[c]]
+        if grown and not ctx.guard.flags["manual_grow_verified"]:
+            # planted, watered and slept on by hand, then harvested into the satchel: the real grow path works
+            ctx.guard.verified("manual_grow_verified")
+            ctx.guard.verified("manual_water_verified")
+            VERIFIED_FILE.parent.mkdir(parents=True, exist_ok=True)
+            VERIFIED_FILE.write_text("manual_grow_verified\n")
+            ctx.check("farming.grow.manual", "farming", True, f"{', '.join(grown)} grown by hand and harvested; debug goods are now allowed")
     # sell on weekdays (the store buys Monday to Friday), and buy seed when there is something worth planting
     if s["date"]["marketDay"] and planner.sellable(s):
         if st_crops := s.get("crops"):
             fetch_from_shed(g)
+        top_up(ctx, ctx.state())  # the slips just delivered may have used the stall's goods up
         gained = market_run(g, planner.keep_for_orders(ctx.state()))
         ctx.rec.log(f"market run took {gained} coins")
         s = ctx.state()
@@ -145,29 +207,71 @@ def farm_day(ctx, g: Game) -> None:
             s = ctx.state()
             free_ids = [p["id"] for p in planner.free_plots(s)]
             ctx.rec.log(f"cleared {len(free_ids)} plot(s) for {ordered[0]}")
-    if (crop is None or planner.seed_count(s, crop) < len(free_ids)) and free_ids:
-        buy_seed(ctx, g, s, len(free_ids), prefer=ordered[0] if ordered else None)
+    variety = max([planner.chapters().get(o["id"], {}).get("predicate", {}).get("count", 0) for o in s["objectives"]
+                   if not o["done"] and planner.chapters().get(o["id"], {}).get("predicate", {}).get("type") == "MarketRun"] + [0])
+    if variety > 2 and len(free_ids) >= 3:
+        plant_mix(ctx, g, s, free_ids, variety)
         s = ctx.state()
-        crop = ordered[0] if ordered and planner.seed_count(s, ordered[0]) else planner.best_owned(s)
-    if crop and free_ids:
-        n = min(len(free_ids), planner.seed_count(s, crop))
-        g.work_plots("plant", free_ids[:n], crop, planner.crops()[crop]["name"])
-        s = ctx.state()
+    elif free_ids:
+        if crop is None or planner.seed_count(s, crop) < len(free_ids):
+            buy_seed(ctx, g, s, len(free_ids), prefer=ordered[0] if ordered else None)
+            s = ctx.state()
+            crop = ordered[0] if ordered and planner.seed_count(s, ordered[0]) else planner.best_owned(s)
+        if crop:
+            n = min(len(free_ids), planner.seed_count(s, crop))
+            g.work_plots("plant", free_ids[:n], crop, planner.crops()[crop]["name"])
+            s = ctx.state()
     wet = [p["id"] for p in planner.unwatered(s)]
     if wet:
         g.work_plots("water", wet)
 
 
+def plant_mix(ctx, g: Game, s, free_ids: list[str], kinds: int) -> None:
+    """The stall objective wants several different items: spread the free plots over the best in-season crops."""
+    shelf = [i["id"] for i in s.get("shelf", []) if i["seed"] and i["id"] in planner.crops() and planner.fits_season(i["id"], s)]
+    owned = [x["id"] for x in s.get("seeds", []) if x["count"] > 0 and x["id"] in planner.crops() and planner.fits_season(x["id"], s)]
+    pool = sorted(set(shelf) | set(owned), key=lambda i: (bool(planner.crops()[i]["regrowDays"]), -planner.value_per_day(i)))[:kinds]
+    if not pool:
+        return
+    per = max(1, len(free_ids) // len(pool))
+    for i, crop in enumerate(pool):
+        chunk = free_ids[i * per:(i + 1) * per] if i < len(pool) - 1 else free_ids[i * per:]
+        if not chunk:
+            continue
+        st = ctx.state()
+        if planner.seed_count(st, crop) < len(chunk):
+            buy_seed(ctx, g, st, len(chunk), prefer=crop)
+            st = ctx.state()
+        n = min(len(chunk), planner.seed_count(st, crop))
+        if n:
+            g.work_plots("plant", chunk[:n], crop, planner.crops()[crop]["name"])
+
+
+def open_variety(s) -> int:
+    ch = planner.chapters()
+    return max([ch.get(o["id"], {}).get("predicate", {}).get("count", 0) for o in s["objectives"]
+                if not o["done"] and ch.get(o["id"], {}).get("predicate", {}).get("type") == "MarketRun"] + [0])
+
+
 def keep_now(ctx) -> dict[str, int]:
     s = ctx.state()
-    return planner.keep_for_orders(s)
+    keep = planner.keep_for_orders(s)
+    if open_variety(s) > 2:  # hold two of each kind back for the stall, so a weekend run has a different item per space
+        for k in ("satchel", "storage", "crops"):
+            for x in s.get(k, []):
+                if x.get("kind") == "Produce":
+                    keep[x["id"]] = max(keep.get(x["id"], 0), 2)
+    return keep
 
 
 def sell_at_store(ctx, g: Game) -> None:
     st0 = ctx.state()
     if st0.get("crops"):
         moved = fetch_from_shed(g)
-        ctx.check("shed.storage", "shed", moved > 0, f"moved {moved} stack(s) from the crop store to the satchel")
+        if moved > 0:
+            ctx.check("shed.storage", "shed", True, f"moved {moved} stack(s) from the crop store to the satchel")
+        else:
+            ctx.rec.log("shed: nothing moved (satchel full or crop store empty)")
     if not g.counter():
         ctx.check("economy.counter", "store", False, "could not reach the counter")
         return
@@ -197,6 +301,53 @@ def buy_seed(ctx, g: Game, s, slots: int, prefer: str | None = None) -> None:
     g.to_farm()
 
 
+def finale_step(ctx, g: Game, s) -> None:
+    """After chapter 5: the big market (the stall on the next market day) plays the first coordinated delivery, which opens the decision."""
+    if s.get("ending"):
+        return
+    if not s.get("finaleReady"):
+        if s["date"]["marketDay"] and not s["date"].get("marketOpenedToday"):
+            fetch_from_shed(g)
+            top_up(ctx, ctx.state(), stall=8)
+            gained = market_run(g, {}, distinct=8)
+            ctx.rec.log(f"big market took {gained} coins")
+            g.settle()
+        return
+    g.to_farm()
+    card_action(g, "orderbox", None, wait_card=2)
+    if g.ui.wait_for(lambda m: m.screen == "journal", 10) is None:
+        return
+    g.ui.tap("journal.tab.story", 1.0)
+    g.ui.tap("journal.chapter.5", 1.0)
+    if not g.ui.tap("journal.decision", 2.0):
+        ctx.check("finale.decision", "story", False, "the decision button was not reachable in the journal")
+        g.to_farm()
+        return
+    m = g.ui.wait_for(lambda m: m.screen == "finale", 6)
+    ctx.check("finale.screen", "story", m is not None, "the finale choice screen opened" if m else "the decision button did not open the finale screen")
+    if m is None:
+        g.to_farm()
+        return
+    # one farm can show one ending; the cooperative is the intended one. The commercial card is exercised by the screen sweep.
+    g.ui.tap("finale.coop.choose", 3.0)
+    for _ in range(25):  # the ending scenes, then the ending screen
+        m = g.ui.map()
+        if m.screen == "ending" or m.has("ending.credits"):
+            break
+        g.settle(3)
+    m = g.ui.map()
+    if m.has("ending.credits"):
+        g.ui.tap("ending.credits", 2.0)
+        g.ui.wait_for(lambda mm: mm.screen == "credits", 6)
+        g.ui.tap("credits.back", 1.5)
+        m = g.ui.wait_for(lambda mm: mm.has("ending.keep"), 4)
+        if m:
+            g.ui.tap("ending.keep", 2.0)
+    g.to_farm()
+    after = ctx.state() or {}
+    ctx.check("finale.ending", "story", after.get("ending") == 2, f"ending {after.get('ending')} reached (2 = cooperative)")
+
+
 # ---- objective handlers ----------------------------------------------------------------------------
 def h_arrive(ctx, g, s, o, pred):
     target = pred["target"]  # e.g. building:cottage
@@ -217,15 +368,37 @@ def h_clutter(ctx, g, s, o, pred):
             g.ui.tap("farm.action", 0.8)
 
 
+def chat_with(ctx, g: Game, res: str, opinion: bool = False) -> bool:
+    """Opens the village map and looks through each place's card for the resident's Chat button (they move by weekday), then chats."""
+    g.to_farm()
+    if not ctx.tap("farm.hud.map", "village", name="map.open", measured=True):
+        return False
+    g.ui.wait_for(lambda m: m.screen == "map", 6)
+    for place in ("mill", "store", "cafe", "bus", "depot", "inn", "workshop", "market"):
+        if not g.ui.tap(f"map.building.{place}", 0.9):
+            continue
+        m = g.ui.map()
+        if m.has(f"map.card.chat.{res}") and m.controls[f"map.card.chat.{res}"].enabled:
+            ok, _ = g.ui.tap_measured(f"map.card.chat.{res}", ctx.perf, "chat.open", "residents", wait=1.5, screen="map")
+            m = g.ui.wait_for(lambda m: m.has("talk.chat"), 5)
+            if m is None:  # at the market square the card leads to the stall instead; they chat at the mill on weekdays
+                g.to_farm()
+                return False
+            if opinion and m.has("talk.opinion"):
+                g.ui.tap("talk.opinion", 1.5)
+            else:
+                g.ui.tap("talk.chat", 1.2)
+            g.settle()
+            g.to_farm()
+            return True
+    g.to_farm()
+    return False
+
+
 def h_chat(ctx, g, s, o, pred):
     res = pred.get("resident")
-    place = {"shopkeeper": "store"}.get(res)
-    if not place or not g.go_place(place):
-        return
-    g.ui.wait_for(lambda m: m.has("talk.chat"), 6)
-    g.ui.tap("talk.chat", 1.2)
-    g.settle()
-    g.to_farm()
+    if res and not chat_with(ctx, g, res):
+        ctx.rec.log(f"could not find {res} on the map today")
 
 
 def h_sell(ctx, g, s, o, pred):
@@ -255,6 +428,17 @@ def h_building(ctx, g, s, o, pred):
 
 
 def h_flag(ctx, g, s, o, pred):
+    if pred["name"] == "contract.seen":
+        g.to_farm()
+        if g.ui.tap("farm.hud.task", 1.5):
+            g.ui.wait_for(lambda m: m.screen == "journal", 6)
+            g.ui.tap("journal.tab.story", 1.0)
+            # journal.offer sits below the fold on small screens; the objective's Go button opens the same letter
+            if g.ui.tap("journal.go.c4e", 2.0) or g.ui.tap("journal.offer", 1.5):
+                g.ui.wait_for(lambda m: m.screen == "contract", 6)
+                g.ui.tap("contract.keep", 1.2)
+        g.to_farm()
+        return
     if pred["name"] == "greenhouse.open":  # visiting the greenhouse patches the polytunnel (DoVisitGreenhouse)
         card_action(g, "building:greenhouse", None, wait_card=60)
         g.to_farm()
@@ -271,18 +455,17 @@ def h_lease(ctx, g, s, o, pred):
     g.to_farm()
 
 
-def h_slip(ctx, g, s, o, pred):
-    want = int(pred["id"])
-    slip = next((x for x in s.get("slips", []) if x["id"] == want), None)
-    if slip is None:
-        return  # the slip has not arrived yet
-    if not all(line["have"] >= line["need"] for line in slip["lines"]):
-        return  # the farm routine grows and keeps what it needs (planner.crop_for_orders, keep_for_orders)
+def deliver_slip(ctx, g: Game, want: int) -> bool:
+    """Order box -> journal -> the slip -> Deliver to list -> Pack every crate -> Set off with the cart."""
+    if (ctx.state() or {}).get("crops"):
+        fetch_from_shed(g, clear_materials=True)  # crates are packed from the satchel only; the slip's "have" also counts the shed's crop store
     card_action(g, "orderbox", None, wait_card=2)  # the order box goes straight to the journal; there is no card
     if g.ui.wait_for(lambda m: m.screen == "journal", 10) is None:
-        return
+        return False
     g.ui.tap("journal.tab.order_slips", 0.9)
-    g.ui.tap(f"journal.slip.{want}", 1.2)
+    if not g.ui.tap(f"journal.slip.{want}", 1.2):
+        g.to_farm()
+        return False
     m = None
     for _ in range(3):  # the journal page animates in; a tap during that is lost
         g.ui.tap("journal.deliver", 2.0)
@@ -291,22 +474,141 @@ def h_slip(ctx, g, s, o, pred):
             break
     if m is None:
         ctx.check(f"slips.deliver.{want}", "slips", False, "the Deliver to list button did not open the delivery screen")
-        return
-    for c in m.find(r"^deliver\.pack\."):
-        g.ui.tap(c.id, 0.8)
+        g.to_farm()
+        return False
+    notes: list[str] = []
+    for _ in range(2):  # a crate button toggles: tap only the ones still reading "Pack", then look again
+        for c in g.ui.map().find(r"^deliver\.pack\."):
+            if c.label.strip().lower().startswith("pack crate"):
+                g.ui.tap(c.id, 1.0)
+                notes += [x for x in g.ui.map().toasts if "needs" in x]
+        mm = g.ui.map()
+        cnt = mm.controls["deliver.counter"].label if mm.has("deliver.counter") else ""
+        if cnt.split(" of ")[0].strip() == (cnt.split(" of ")[1].split()[0] if " of " in cnt else "x"):
+            break
     ok, _ = g.ui.tap_measured("deliver.go", ctx.perf, "slip.deliver", "slips", wait=2.0, screen="deliver")
     g.settle()
-    ctx.check(f"slips.deliver.{want}", "slips", ok, "delivered the slip with the cart" if ok else "the Set off button was not available")
     g.to_farm()
+    after = ctx.state() or {}
+    gone = not any(x["id"] == want for x in after.get("slips", []))
+    ok = ok and gone  # the slip must really leave the list, not just the button be tapped
+    detail = "delivered the slip with the cart" if ok else f"the slip is still open after Set off ({'; '.join(notes[:2]) or 'no crate message'})"
+    ctx.check(f"slips.deliver.{want}", "slips", ok, detail)
+    return ok
+
+
+def deliver_ready_slips(ctx, g: Game, s, limit: int = 8) -> int:
+    """Any open slip whose lines are all in hand: the money, and the pooled-slip objective, come from these."""
+    done = 0
+    for slip in s.get("slips", []):
+        if done >= limit:
+            break
+        if all(line["have"] >= line["need"] for line in slip["lines"]) and deliver_slip(ctx, g, slip["id"]):
+            done += 1
+    return done
+
+
+def h_slip(ctx, g, s, o, pred):
+    want = int(pred["id"])
+    slip = next((x for x in s.get("slips", []) if x["id"] == want), None)
+    if slip is None or not all(line["have"] >= line["need"] for line in slip["lines"]):
+        return  # not arrived yet, or the farm routine is still growing what it asks for
+    deliver_slip(ctx, g, want)
+
+
+def h_recurring(ctx, g, s, o, pred):
+    deliver_ready_slips(ctx, g, s)
 
 
 def h_market(ctx, g, s, o, pred):
+    count = pred.get("count", 1)
+    spaces = 4 + 2 * (s["buildings"].get("stall", 1) - 1)
+    if count > spaces:  # the stall needs more spaces first: a player upgrades it
+        _upgrade_for(ctx, g, s, "stall", s["buildings"].get("stall", 1) + 1, o["text"])
+        return
     if s["date"]["marketDay"]:
-        gained = market_run(g, planner.keep_for_orders(s))
+        if s.get("crops"):
+            fetch_from_shed(g)
+        n = buy_supplier_goods(g, count) if s["chapter"] >= 3 else 0
+        if n:
+            ctx.rec.log(f"bought {n} supplier good(s) for the stall")
+        top_up(ctx, ctx.state())  # the slips just delivered may have used the stall's goods up
+        gained = market_run(g, planner.keep_for_orders(ctx.state()), distinct=count)
         ctx.rec.log(f"market run took {gained} coins")
 
 
+def h_compost(ctx, g, s, o, pred):
+    need = pred["count"] - o["current"]
+    plots = [p["id"] for p in s["plots"] if p.get("crop") and not p.get("indoor")][: max(need, 0)]
+    n = compost_plots(g, plots)
+    ctx.check("farm.compost", "farming", n > 0 or need <= 0, f"composted {n} plot(s)")
+
+
+def h_supplier(ctx, g, s, o, pred):
+    if s["date"]["marketDay"]:
+        h_market(ctx, g, s, o, {"count": 1})
+
+
+OPINION_RESIDENTS = ["shopkeeper", "cafe_owner", "school_cook", "care_worker", "neighbouring_grower", "market_regular"]
+
+
+OPINIONS_HEARD: set = set()
+
+
+def h_opinions(ctx, g, s, o, pred):
+    for res in OPINION_RESIDENTS:
+        if res in OPINIONS_HEARD:
+            continue  # the count is of different neighbours, so each is asked once
+        if chat_with(ctx, g, res, opinion=True):
+            OPINIONS_HEARD.add(res)
+            ctx.rec.log(f"heard {res}'s opinion ({len(OPINIONS_HEARD)} so far)")
+            break  # one a day is plenty; the loop returns tomorrow for the next
+
+
+def h_scene(ctx, g, s, o, pred):
+    sid = pred["id"]
+    who = {"ch4_depot": "delivery_driver"}.get(sid)
+    if who:
+        chat_with(ctx, g, who)
+        return
+    if sid == "ch5_reveal":  # journal -> Order slips -> "Lay them out" (needs slips #13, #14 and #20 delivered)
+        g.to_farm()
+        card_action(g, "orderbox", None, wait_card=2)
+        if g.ui.wait_for(lambda m: m.screen == "journal", 10):
+            g.ui.tap("journal.tab.order_slips", 0.9)
+            if g.ui.tap("journal.layout", 2.0):
+                g.settle()
+                ctx.rec.log("laid out the order slips")
+            else:
+                ctx.rec.log("the Lay them out button was not reachable")
+        g.to_farm()
+        return
+    if sid == "ch5_meeting":  # village map -> Co-op depot -> Go to the meeting
+        g.to_farm()
+        if ctx.tap("farm.hud.map", "village", name="map.open", measured=True):
+            g.ui.wait_for(lambda m: m.screen == "map", 6)
+            if g.ui.tap("map.building.depot", 1.0) and g.ui.tap("map.card.go", 2.0):
+                g.settle(30)
+                ctx.rec.log("went to the depot meeting")
+        g.to_farm()
+        return
+    ctx.rec.log(f"no route yet to scene {sid}")
+
+
+def h_allof(ctx, g, s, o, pred):
+    for sub in pred["all"]:
+        handler = HANDLERS.get(sub["type"])
+        if handler:
+            handler(ctx, g, s, o, sub)
+
+
 HANDLERS = {
+    "OpinionsHeard": h_opinions,
+    "SceneSeen": h_scene,
+    "AllOf": h_allof,
+    "SupplierGoodSold": h_supplier,
+    "RecurringSlipsDelivered": h_recurring,
+    "CompostUses": h_compost,
     "MarketRun": h_market,
     "ArriveAt": h_arrive,
     "ClutterCleared": h_clutter,

@@ -22,6 +22,16 @@ class GuardTests(unittest.TestCase):
                 g.send(cmd)
         self.assertEqual(g.adb.sent, [])
 
+    def test_items_only_after_a_crop_was_grown_by_hand(self):
+        g = guard.DebugGuard(FakeAdb())
+        with self.assertRaises(guard.ForbiddenDebugCommand):
+            g.send("item lettuce Fresh 8")
+        g.verified("manual_grow_verified")
+        g.send("item lettuce Fresh 8")
+        for cmd in ("coins 500", "setcoins 9", "seeds turnip 3"):
+            with self.assertRaises(guard.ForbiddenDebugCommand, msg=cmd):
+                g.send(cmd)
+
     def test_water_and_grow_wait_for_the_manual_check(self):
         g = guard.DebugGuard(FakeAdb())
         with self.assertRaises(guard.ForbiddenDebugCommand):

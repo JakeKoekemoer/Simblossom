@@ -248,7 +248,7 @@ class Game:
         return self.ctx.state()["coins"] - before
 
 
-def fetch_from_shed(game: Game) -> int:
+def fetch_from_shed(game: Game, clear_materials: bool = False) -> int:
     """Opens the tool shed and moves every crop-store stack into the satchel (the counter only buys what the satchel holds). Returns stacks moved."""
     ui = game.ui
     game.to_farm()
@@ -264,6 +264,10 @@ def fetch_from_shed(game: Game) -> int:
     moved = 0
     if m.has("storage.satchel.crop_scrap.standard"):
         ui.tap("storage.satchel.crop_scrap.standard", 0.6, m)  # scrap fills the satchel; the shed keeps it
+    if clear_materials:  # a big order needs the satchel's room: a player puts the building materials back in the shed first
+        for mat in ("iron", "stone", "paint", "timber"):
+            if ui.map().has(f"storage.satchel.{mat}.standard"):
+                ui.tap(f"storage.satchel.{mat}.standard", 0.6)
     for _ in range(12):
         m = ui.map()
         rows = [c for c in m.find(r"^storage\.crops\.(?!count|words)") if c.enabled]
@@ -439,11 +443,14 @@ def re_match_reopen(c) -> bool:
     return c.id.endswith((".reopen", ".open")) or c.label.lower().startswith(("reopen", "open the", "restore the"))
 
 
-def market_run(game: Game, keep: dict[str, int] | None = None) -> int:
+def market_run(game: Game, keep: dict[str, int] | None = None, distinct: int = 1) -> int:
     """Saturday/Sunday: go to the market square, fill the stall with surplus produce, open it, watch (skip) the day, head home. Returns coins taken."""
     ctx, ui = game.ctx, game.ui
-    keep = dict(keep or {})
-    before = ctx.state()["coins"]
+    keep = dict(keep or {}) if distinct <= 2 else {}  # a variety run puts out one of everything; the farm regrows what a slip needed
+    st0 = ctx.state()
+    before = st0["coins"]
+    if st0["date"].get("marketOpenedToday") or not st0["date"].get("marketDay"):
+        return 0  # the stall opens once a day, on market days only
     if not game.go_place("market"):
         return 0
     m = ui.wait_for(lambda m: m.screen == "marketstall", 8)
@@ -451,15 +458,27 @@ def market_run(game: Game, keep: dict[str, int] | None = None) -> int:
         game.to_farm()
         return 0
     spaces = sorted(c.id for c in m.find(r"^stall\.space\d"))
+    placed: list[str] = []
     for sp in spaces:
+        for _ in range(3):  # the lists of spaces scrolls: bring a space that is below the screen edge into view
+            c = ui.map().controls.get(sp)
+            if c is None or ui.on_screen(c):
+                break
+            ui.adb.swipe(400, 560, 400, 240, 350)
+            time.sleep(0.5)
         ui.tap(sp, 0.9)
         m = ui.map()
         picks = [c for c in m.find(r"^stall\.pick\.")]
-        choice = next((c for c in picks if keep.get(c.id.split(".")[2], 0) <= 0), None)
+        used = {p.split(".")[2] for p in placed}
+        # prefer an item not yet on the stall, so the stall shows as many different items as it can
+        choice = next((c for c in picks if keep.get(c.id.split(".")[2], 0) <= 0 and c.id.split(".")[2] not in used), None) or \
+            next((c for c in picks if keep.get(c.id.split(".")[2], 0) <= 0), None)
         if choice is None:
             ui.tap("stall.picker.cancel", 0.6)
             continue
         ui.tap(choice.id, 0.9)
+        placed.append(choice.id)
+    ctx.rec.log(f"stall: {len(placed)} of {len(spaces)} spaces filled with {len({p.split('.')[2] for p in placed})} different items: {sorted({p.split('.')[2] for p in placed})}")
     m = ui.map()
     if not any(not c.label.lstrip().startswith("+") for c in m.find(r"^stall\.space\d")):
         ui.tap("stall.back", 1.0)  # nothing spare to put out
@@ -477,3 +496,45 @@ def market_run(game: Game, keep: dict[str, int] | None = None) -> int:
     game.settle()
     game.to_farm()
     return ctx.state()["coins"] - before
+
+
+def compost_plots(game: Game, plot_ids: list[str]) -> int:
+    """Plot card -> Details -> Compost, for each plot. Returns how many accepted it."""
+    ui = game.ui
+    done = 0
+    game.to_farm()
+    game.zoom_out()
+    for pid in plot_ids:
+        cid = f"farm.world.plot:{pid}"
+        if ui.last.controls.get(cid) is None or not ui.on_screen(ui.last.controls[cid], ui.last):
+            if game.reveal(cid) is None:
+                continue
+        if not ui.tap(cid, 1.0):
+            continue
+        if ui.wait_for(lambda m: m.has("farm.action.alt.farm.plotcard.details"), 8) is None:
+            continue
+        ui.tap("farm.action.alt.farm.plotcard.details", 0.8)
+        ui.tap("farm.action", 1.2)
+        m = ui.wait_for(lambda m: m.has("plotdetails.compost"), 6)
+        if m is not None and m.controls["plotdetails.compost"].enabled:
+            ok, _ = ui.tap_measured("plotdetails.compost", game.ctx.perf, "farm.compost", "farming", wait=1.0, screen="farm")
+            done += 1 if ok else 0
+        game.to_farm()
+    return done
+
+
+def buy_supplier_goods(game: Game, limit: int = 6) -> int:
+    """Chapter 3 supplier board at the counter: buy one of each neighbour's good (wholesale), to sell at the stall. Returns units bought."""
+    if not game.counter():
+        return 0
+    ui = game.ui
+    ui.tap("counter.tab.buy", 0.8)
+    bought = 0
+    m = ui.map()
+    for c in m.find(r"^counter\.supplier\.")[:limit]:
+        before = game.ctx.state()["coins"]
+        ui.tap(c.id, 0.8)
+        if game.ctx.state()["coins"] < before:
+            bought += 1
+    game.to_farm()
+    return bought

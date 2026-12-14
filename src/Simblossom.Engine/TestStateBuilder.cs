@@ -31,6 +31,8 @@ public static class TestStateBuilder
             j.WriteBoolean("sitting", state.Player.Sitting);
             j.WriteString("space", state.Player.Space ?? "farm");
             j.WriteString("pendingScene", s.PendingScene);
+            j.WriteNumber("ending", s.Ending); // 0 until the finale choice is made, then 1 (commercial) or 2 (cooperative)
+            j.WriteBoolean("finaleReady", s.FinaleReady);
 
             j.WriteStartObject("date");
             j.WriteNumber("year", state.Date.Year);

@@ -1,13 +1,14 @@
 """The debug-command gate. The suite may NOT cheat: no coins, items, seeds, story or building changes.
 
 Allowed always: commands that only read, or only plumb the test (probe, state, perfreport, memory, drawperf, orientation).
-Allowed after the manual action has passed in this run: `water` (needs the hand-watering check) and `grow` (needs the
-hand-growing check: a crop grown only by sleeping and watering by hand). Anything else raises ForbiddenDebugCommand.
+Allowed after the manual action has passed in this run: `water` (needs the hand-watering check) and `grow` and `item <id> <quality> <n>`
+(both need the hand-growing check: a crop grown only by sleeping and watering by hand; the owner allowed crops and goods once
+that has passed). Never coins. Anything else raises ForbiddenDebugCommand.
 """
 from __future__ import annotations
 
 ALWAYS = {"probe", "state", "perfreport", "memory", "drawperf", "orientation"}
-GATED = {"water": "manual_water_verified", "grow": "manual_grow_verified"}
+GATED = {"water": "manual_water_verified", "grow": "manual_grow_verified", "item": "manual_grow_verified"}
 
 
 class ForbiddenDebugCommand(Exception):

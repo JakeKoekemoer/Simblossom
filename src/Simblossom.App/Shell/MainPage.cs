@@ -203,6 +203,13 @@ public sealed class MainPage : ContentPage
                     _host.FarmScreen.RefreshAfterDebug();
                 }
                 break;
+            case "item" when words.Length > 3: // item <id> <quality> <count>: the suite may add crops and goods only after one crop was grown by hand (guard.py); never coins
+                if (_game.Session is { } giving && Enum.TryParse(words[2], true, out Simblossom.Domain.Content.Quality quality) && int.TryParse(words[3], out int count))
+                {
+                    UiProbe.Note($"item {giving.DebugItem(words[1], quality, count)}");
+                    _host.FarmScreen.RefreshAfterDebug();
+                }
+                break;
             case "closepanels":
                 _host.CloseAllPanels();
                 _host.Report();
