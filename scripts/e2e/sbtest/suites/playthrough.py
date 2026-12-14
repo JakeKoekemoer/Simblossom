@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from .. import planner, softlock
-from ..game import Game, card_action, upgrade, fetch_from_shed, market_run, compost_plots, buy_supplier_goods
+from ..game import Game, buy_items, card_action, upgrade, fetch_from_shed, market_run, compost_plots, buy_supplier_goods
 
 MECH = "playthrough"
 MAX_DAYS = 400
@@ -21,6 +21,8 @@ VERIFIED_FILE = Path(__file__).resolve().parents[4] / "artifacts" / "e2e" / "man
 
 def run(ctx) -> None:
     g = Game(ctx)
+    if "--keep-data" not in sys.argv:
+        VERIFIED_FILE.unlink(missing_ok=True)  # a fresh farm has to prove the hand-grown crop again
     if "--keep-data" in sys.argv and VERIFIED_FILE.exists():
         ctx.guard.verified("manual_grow_verified")
         ctx.guard.verified("manual_water_verified")
@@ -539,9 +541,17 @@ def h_market(ctx, g, s, o, pred):
 
 def h_compost(ctx, g, s, o, pred):
     need = pred["count"] - o["current"]
-    plots = [p["id"] for p in s["plots"] if p.get("crop") and not p.get("indoor")][: max(need, 0)]
-    n = compost_plots(g, plots)
-    ctx.check("farm.compost", "farming", n > 0 or need <= 0, f"composted {n} plot(s)")
+    shelf = {i["id"] for i in s.get("shelf", []) if not i["seed"]}
+    have = s.get("compost", 0)
+    if have < need and "compost" in shelf and s["coins"] > 40 * need:
+        buy_items(g, {"compost": need - have}, shelf)
+        s = ctx.state()
+    # plots that are already rich refuse more compost, so try a different set each time
+    plots = [p["id"] for p in s["plots"] if p.get("crop") and not p.get("indoor")]
+    before = o["current"]
+    n = compost_plots(g, plots[: max(need, 0) + 2])
+    after = next((x["current"] for x in ctx.state().get("objectives", []) if x["id"] == o["id"]), None)
+    ctx.check("farm.compost", "farming", need <= 0 or n > 0, f"tapped compost on {n} plot(s); counter {before} -> {after}; compost held {have}; on shelf {'compost' in shelf}")
 
 
 def h_supplier(ctx, g, s, o, pred):
