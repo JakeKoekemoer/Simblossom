@@ -137,10 +137,27 @@ def _advance(ctx, m, stuck: int, wait: str) -> bool:
     if wait == "bite":  # fishing: nothing to press, the float has to be watched
         time.sleep(2.5)
         return True
+    if wait in ("panel.kitchen", "panel.upgrades") and not m.controls.get("tutorial.ring"):
+        # the building card with its Kitchen button is not open (another card is): open the cottage's own card, panning it clear of the HUD chips first
+        btn = "farm.card.kitchen" if wait == "panel.kitchen" else "farm.card.upgrades"
+        if m.has(btn):
+            return ctx.tap(btn, MECH, name=f"tutorial {btn}", wait=1.2)
+        cot = m.controls.get("farm.world.building:cottage")
+        if cot is not None and ui.on_screen(cot, m):
+            return ctx.tap(cot.id, MECH, name="tutorial tap cottage", wait=1.2)
+        ui.adb.swipe(w // 2, h // 2, w // 2, min(h - 60, h // 2 + 420), 450)
+        time.sleep(0.9)
+        return True
     ring = m.controls.get("tutorial.ring")
     if ring:
         cands = [c for c in m.controls.values() if not c.id.startswith("tutorial.") and c.enabled and _inside(c, ring)]
         cands.sort(key=lambda c: (abs(c.cx - (ring.x + ring.w / 2)) + abs(c.cy - (ring.y + ring.h / 2))))
+        hidden = [c for c in cands if c.id.startswith("farm.world") and not ui.on_screen(c, m)]
+        if hidden and not any(ui.on_screen(c, m) for c in cands):
+            # a building near the top edge sits under the date/charm chips on a big screen: drag the farm down until it is clear of them
+            ui.adb.swipe(w // 2, h // 2, w // 2, min(h - 60, h // 2 + 420), 450)
+            time.sleep(0.9)
+            return True
         for c in cands[: 1 + stuck // 4]:
             if ctx.tap(c.id, MECH, name=f"tutorial tap {c.id.split(':')[0]}", wait=1.0):
                 if wait.startswith("arrived"):
