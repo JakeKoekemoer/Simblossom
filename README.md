@@ -26,23 +26,17 @@ through five chapters to one of two endings. No internet, no accounts, no ads, n
 ```
 Logs: `adb logcat -s Simblossom` (app) and `adb logcat -s SBUI` (UI probe, Debug builds only).
 
-## Checking the UI on the emulator
-Debug builds write every screen and control position to logcat (`SBUI`) and accept set-up commands through a
-debug-only broadcast. The scripts in `scripts/ui/` use those:
-
-| Script | What it does |
-|---|---|
-| `Get-UiMap.ps1` | The current screen, its controls (device pixels) and toasts |
-| `Tap.ps1 -Id farm.hud.map` | Taps a control by id |
-| `Send-Debug.ps1 "coins 500"` | Set-up commands: `newfarm`, `chapter`, `coins`, `item`, `seeds`, `date`, `day`, `flag`, `level`, `stall`, `storage`, `screen <id>`, `teleport`, `walk`, `zoom`, `setting <name> on/off`, `closepanels`, `deleteslots`, `probe` and more (see `MainPage.OnDebugCommand`) |
-| `Screenshot.ps1 -Name P5-farm` | Saves `docs/overnight/screens/P5-farm.png` |
-| `Invoke-UiSweep.ps1` | Runs every control in `tests/ui/controls.json` (156 rows) and writes `docs/overnight/ui-sweep-results.json` |
-| `checks/P13-tutorial.ps1` | Tip cards, How to play and the tips switch |
-| `checks/P14-walkthrough.ps1` | The practice farm and its walkthrough, from a brand-new farm through the real New farm screen, to the real farm |
-| `checks/P15-creator.ps1` | The character creator of the 12 Nov design: New farm and the Wardrobe |
-| `New-SweepReport.ps1` | Turns those results into the F6 table of the morning checklist |
-| `checks/P5-farm.ps1` ... `P12-system.ps1` | The per-phase emulator checks |
-| `Measure-Performance.ps1` | Frame times and memory at the five zoom steps |
+## Testing on a device
+The end-to-end suite plays the whole game on an emulator or a USB phone, taps every control it can reach, looks for
+soft-locks and measures CPU, frames and memory per action. It is Python 3 (standard library only):
+```bash
+python3 scripts/e2e/run_e2e.py --build debug --device low        # functional run, budget-phone emulator
+python3 scripts/e2e/run_e2e.py --build profile --device both     # performance run (Release speed + test hooks)
+```
+Or from PowerShell: `.\scripts\Invoke-Tests.ps1 -E2E`. Everything about it (builds, the debug guard, the play-through
+logic, the results format, what is and is not covered) is in [docs/testing/E2E.md](docs/testing/E2E.md).
+Debug builds write every screen and control to logcat (`SBUI`) and accept commands through a debug-only broadcast;
+`python3 scripts/e2e/explore.py map|tap <id>|state` pokes a running device by hand.
 
 ## Layout
 ```text
@@ -53,7 +47,7 @@ src/Simblossom.Rendering       SVG reader, draw lists, camera, bitmap cache
 src/Simblossom.Infrastructure  content loading, saves, backup
 src/Simblossom.Audio           procedural music, sound and character voices (synth core from PopBlocks)
 src/Simblossom.App             the MAUI app (screens, HUD, Android pieces)
-tests/                         xUnit projects per layer + tests/ui/controls.json
+tests/                         xUnit projects per layer (device tests: scripts/e2e)
 assets/  design/               the approved art, fonts and design exports
 docs/                          spec, reference, overnight run notes
 ```

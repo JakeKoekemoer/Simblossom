@@ -29,6 +29,9 @@ Every claim carries one of these tags:
 | 7 | Switched-off sound cost more than sound on | audio service 7 to 8% instead of 2% **[M]** | Fixed, `afb8bbe` |
 | 8 | The ground could stay half painted on an untouched farm | visible bug **[M]** | Fixed, `ba97652` |
 
+
+> **Dec 2026:** the `scripts/perf/Measure-*`, `New-MeasureFarm`, `Get-PerfReport` and `Start-Profiling` scripts below were replaced by the end-to-end suite (`python3 scripts/e2e/run_e2e.py --build profile`, see `docs/testing/E2E.md`). `Run-Benchmarks.ps1` stays. The latest device results are in `docs/performance/E2E-RESULTS-2026-12-15.md`.
+
 ## 2. Setup and method
 
 ### Test machine

@@ -18,3 +18,7 @@ Claude outputs/
 
 # built bundles and music previews (scripts/audio/render-previews.ps1)
 artifacts/
+
+# Python bytecode
+__pycache__/
+*.pyc

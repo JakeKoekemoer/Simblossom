@@ -102,7 +102,7 @@ silences it.
 (spectral energy); a brisk cook is quicker than the slow care worker and commas pause. The new ones are about being clean: every
 sounding moment of every voice is a clearly pitched tone (never noise), almost nothing sounds above 5.5 kHz (no hiss), no sample jumps
 out of line with its neighbours (no clicks), and every voice speaks at four to nine syllables a second (no gabble).
-`VoiceEngineTests` run the lines through the mixer. On the emulator `scripts/ui/checks/P16-voices.ps1` proves the voice engine is
+`VoiceEngineTests` run the lines through the mixer. On the emulator the old `P16-voices.ps1` check (removed Dec 2026, not yet replaced: see `docs/testing/E2E.md` §8) proved the voice engine is
 asked, plays and obeys in chats and scenes.
 
 I cannot listen to it. Those checks prove it is clean and calm; they cannot prove it is pleasant. Please listen and tell me which
