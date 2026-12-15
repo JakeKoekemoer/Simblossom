@@ -196,6 +196,7 @@ public sealed class MainPage : ContentPage
                 }
                 else UiProbe.Note("state.none");
                 break;
+#if SB_HOOKS // these call test hooks that exist only in Debug builds and Profile builds (-p:SimblossomTestHooks=true), never in a Play bundle
             case "water": // the test suite may use this only after it has watered by hand (scripts/e2e/sbtest/guard.py)
                 if (_game.Session is { } watering)
                 {
@@ -210,6 +211,7 @@ public sealed class MainPage : ContentPage
                     _host.FarmScreen.RefreshAfterDebug();
                 }
                 break;
+#endif
             case "closepanels":
                 _host.CloseAllPanels();
                 _host.Report();
