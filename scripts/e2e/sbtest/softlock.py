@@ -53,7 +53,9 @@ def check(state) -> list[Finding]:
     season = state["date"]["season"]
     crops = planner.crops()
     plantable_owned = sum(s["count"] for s in state.get("seeds", []) if s["id"] in crops and planner.fits_season(s["id"], state))
-    shelf = [i for i in state.get("shelf", []) if i["seed"] and (i["id"] not in crops or planner.fits_season(i["id"], state))]
+    # Any in-season seed on the shelf is a way on: crops never die, out of season they only rest (GrowthService), so "too late in the
+    # season to finish" is a planner preference, not a dead end.
+    shelf = [i for i in state.get("shelf", []) if i["seed"] and (i["id"] not in crops or season in crops[i["id"]]["seasons"])]
     cheapest = min((i["price"] for i in shelf), default=None)
     income_possible = growing_or_ready(state) > 0 or sellable_count(state) > 0
     greenhouse_beds = [p for p in state["plots"] if p.get("indoor")]

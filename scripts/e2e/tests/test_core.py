@@ -95,6 +95,13 @@ class SoftlockTests(unittest.TestCase):
     def test_a_seed_for_the_wrong_season_does_not_count(self):
         self.assertEqual([f.rule for f in softlock.check(sample_state(seeds=[{"id": "turnip", "count": 2}]))], ["empty-seed-shelf"])
 
+    def test_the_last_day_of_autumn_with_winter_seeds_on_the_shelf_is_not_a_soft_lock(self):
+        # 2026-12 false alarm: on Autumn 28 the rule said the shelf had no Autumn seed, but turnip and carrot grow on into Winter
+        # (and out-of-season crops only rest, they never die), so the shelf was never a dead end.
+        s = sample_state(coins=2261, date={"season": "Autumn", "dayIndex": 83, "day": 28}, buildings={"store": 2, "cottage": 2},
+                         shelf=[{"id": "turnip", "seed": True, "price": 8}, {"id": "carrot", "seed": True, "price": 12}])
+        self.assertEqual(softlock.check(s), [])
+
     def test_seed_in_hand_is_fine(self):
         self.assertEqual(softlock.check(sample_state(seeds=[{"id": "tomato", "count": 2}])), [])
 

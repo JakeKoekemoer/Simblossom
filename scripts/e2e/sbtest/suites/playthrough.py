@@ -478,6 +478,8 @@ def deliver_slip(ctx, g: Game, want: int) -> bool:
         ctx.check(f"slips.deliver.{want}", "slips", False, "the Deliver to list button did not open the delivery screen")
         g.to_farm()
         return False
+    if g.settle():  # the first visit to the delivery screen shows a tip card, which takes the first taps (slip #13 failed once on both devices)
+        ctx.rec.log("delivery screen: dismissed a card before packing")
     notes: list[str] = []
     for _ in range(2):  # a crate button toggles: tap only the ones still reading "Pack", then look again
         for c in g.ui.map().find(r"^deliver\.pack\."):

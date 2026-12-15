@@ -39,9 +39,27 @@ def days_left_in_season(state) -> int:
     return DAYS_PER_SEASON - state["date"]["day"]
 
 
-def fits_season(crop_id: str, state) -> bool:
+SEASON_ORDER = ["Spring", "Summer", "Autumn", "Winter"]
+
+
+def growing_days_ahead(crop_id: str, state) -> int:
+    """Days this crop can grow from today: the rest of this season plus every following season it also grows in, back to back
+    (an out-of-season crop rests rather than dies, but resting does not get it ready)."""
     c = crops()[crop_id]
-    return state["date"]["season"] in c["seasons"] and c["growthDays"] <= days_left_in_season(state) + 1
+    season = state["date"]["season"]
+    if season not in c["seasons"]:
+        return 0
+    days = days_left_in_season(state) + 1
+    i = SEASON_ORDER.index(season)
+    for step in range(1, 4):
+        if SEASON_ORDER[(i + step) % 4] not in c["seasons"]:
+            break
+        days += DAYS_PER_SEASON
+    return days
+
+
+def fits_season(crop_id: str, state) -> bool:
+    return crops()[crop_id]["growthDays"] <= growing_days_ahead(crop_id, state)
 
 
 def owned_plantable(state) -> list[str]:

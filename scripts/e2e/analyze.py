@@ -56,15 +56,23 @@ def main():
             g = lambda k: med(r["perf_by_mechanic"], m, "", k) if False else (r["perf_by_mechanic"][m].get(k) or {}).get("median")
             L.append(f"| {m} | {dev} | {n} | {f(g('latency_ms'))} | {f(g('cpu_pct_all'))} | {f(g('net_cpu_ms'), 0)} | {f(g('frame_p95_ms'))} | {f(g('gpu_p95_ms'))} | {f(g('pss_delta_mb'))} |")
     L += ["", "## By technical area (in-app counters, whole run)", "",
-          "| area | device | count | avg ms | p95 ms | worst ms | budget ms | over budget |", "|---|---|---|---|---|---|---|---|"]
+          "| area | device | count | avg ms | p95 ms | worst ms | budget ms | over budget | over per 1000 |", "|---|---|---|---|---|---|---|---|---|"]
     areas = {}
     for dev, rs in runs.items():
-        for r in rs[-1:]:  # the app's counters are cumulative for the app's life: the last run's file already holds the earlier legs
+        # The app's counters cover one app process. A run that started a fresh process has app seconds close to its own duration: add those.
+        # Runs that reused a running app (--device attached --keep-data) report the earlier legs too: take only the longest of that chain.
+        fresh = [r for r in rs if r["_perf"] and r["_perf"].get("seconds", 0) <= r["duration_s"] * 1.15]
+        chain = [r for r in rs if r["_perf"] and r not in fresh]
+        use = fresh + ([max(chain, key=lambda r: r["_perf"].get("seconds", 0))] if chain else [])
+        for r in use:
             for a in r["_perf"].get("areas", []):
                 d = areas.setdefault((a["name"], dev), {"count": 0, "total": 0.0, "p95": 0, "worst": 0, "budget": a["budgetMs"], "over": 0})
                 d["count"] += a["count"]; d["total"] += a["totalMs"]; d["p95"] = max(d["p95"], a["p95Ms"]); d["worst"] = max(d["worst"], a["worstMs"]); d["over"] += a["overBudget"]
+        L.append(f"- {dev}: app counters from {', '.join(r['meta']['run_id'] for r in use)} (p95 shown is the highest of those runs)")
+    L.append("")
     for (name, dev), d in sorted(areas.items(), key=lambda kv: (-kv[1]["total"], kv[0])):
-        L.append(f"| {name} | {dev} | {d['count']} | {f(d['total'] / max(d['count'], 1), 2)} | {f(d['p95'], 2)} | {f(d['worst'], 1)} | {f(d['budget'])} | {d['over']} |")
+        rate = f"{1000 * d['over'] / d['count']:.0f}" if d["count"] and d["budget"] else "–"
+        L.append(f"| {name} | {dev} | {d['count']} | {f(d['total'] / max(d['count'], 1), 2)} | {f(d['p95'], 2)} | {f(d['worst'], 1)} | {f(d['budget'])} | {d['over']} | {rate} |")
     L += ["", "## Start-up (cold start ms)", ""]
     for dev, rs in runs.items():
         v = [m["latency_ms"] for r in rs for m in r["measurements"] if m.get("area") == "startup" and "latency_ms" in m]
