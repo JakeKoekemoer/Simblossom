@@ -175,9 +175,9 @@ no `memory clean` from the test, so this is what a player gets):
 | Title screen | 41.5 | 41.5 | 41.5 |
 | After character creation | 81.8 | 90.4 | **46.3** |
 | After the tutorial | 71.3 | 61.1 | **47.6** |
+| After the sweep (every screen and panel; separate legs) | 95.6 | 113.2 | **49.9** |
 
-The run passed every check up to the tutorial (89 passed, none failed). Its sweep was still running when this report was written; its
-result goes in `artifacts/e2e/heap-after3-sweep`.
+The run passed all 91 checks (0 fail, 8 skipped). After the sweep no screen besides the farm was built (112 dropped).
 Character creation no longer crashes, and the garbage it used to leave behind (about 45 MB) is gone. The heap now stays within
 about 6 MB of what the app really uses. A full play-through with these fixes is the next step (§6, item 1).
 
