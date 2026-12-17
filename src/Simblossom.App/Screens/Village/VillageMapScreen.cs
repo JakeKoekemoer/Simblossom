@@ -250,7 +250,7 @@ public sealed class VillageMapScreen : GameScreen
         if (session is null) return;
 
         bool closed = info.Building is not null && session.State.Level(info.Building) < 2;
-        _cardBody.Children.Clear();
+        _cardBody.ClearAndRelease();
 
         var header = new Grid { ColumnSpacing = 8 };
         header.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));

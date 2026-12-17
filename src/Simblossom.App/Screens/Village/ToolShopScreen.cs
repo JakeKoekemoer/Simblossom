@@ -32,7 +32,7 @@ public sealed class ToolShopScreen : GameScreen
         var session = Game.Session;
         if (session is null) return;
         _coins.Text = session.State.Wallet.Coins.ToString("N0");
-        _rows.Children.Clear();
+        _rows.ClearAndRelease();
         _rows.Children.Add(Ui.Text("Axe for the trees, pickaxe for the rock. Each is bought once and kept.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));
         foreach (var row in session.ToolShopRows())
         {

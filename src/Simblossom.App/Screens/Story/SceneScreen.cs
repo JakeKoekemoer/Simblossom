@@ -103,7 +103,7 @@ public sealed class SceneScreen : GameScreen
         _body.ColumnSpacing = _portrait.IsVisible ? 14 : 0;
 
         // Choices of the line itself (not of a reply that is being read).
-        _choices.Children.Clear();
+        _choices.ClearAndRelease();
         bool lastLine = _reply is null && _line >= _scene.Lines.Count - 1;
         if (_reply is null && line.Choices is { Count: > 0 })
         {

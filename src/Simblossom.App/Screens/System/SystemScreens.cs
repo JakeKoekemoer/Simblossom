@@ -212,7 +212,7 @@ public sealed class SettingsScreen : GameScreen
         bool farmOpen = session is not null;
         _tab = SettingsPresenter.Normalise(_tab);
 
-        _tabs.Children.Clear();
+        _tabs.ClearAndRelease();
         foreach (var tab in SettingsPresenter.Tabs)
         {
             var captured = tab;
@@ -230,7 +230,7 @@ public sealed class SettingsScreen : GameScreen
             _tabs.Children.Add(button);
         }
 
-        _rows.Children.Clear();
+        _rows.ClearAndRelease();
         _resetDetail = null;
         if (_tab == SettingsPresenter.TuningTab)
             foreach (var dial in Game.Tuner.Dials) _rows.Children.Add(DialRow(dial));

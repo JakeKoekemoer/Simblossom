@@ -114,7 +114,7 @@ public sealed class MarketStallScreen : GameScreen
         _upgradeNote.Text = stall.UpgradeNote;
         foreach (var (setting, button) in _priceButtons) button.Kind = setting == stall.Price ? ButtonKind.Suggested : ButtonKind.Option;
 
-        _spaces.Children.Clear();
+        _spaces.ClearAndRelease();
         for (int i = 0; i < stall.Spaces; i++)
         {
             int fishIndex = i - stall.Stacks.Count;
@@ -181,7 +181,7 @@ public sealed class MarketStallScreen : GameScreen
         var session = Game.Session;
         if (session is null) return;
 
-        _pickerGrid.Children.Clear();
+        _pickerGrid.ClearAndRelease();
         var inv = session.Snapshot.Inventory;
         var stacks = inv.Satchel.Concat(inv.Storage).Concat(inv.CropStacks)
             .Where(s => s.Kind is "Produce" or "Gathered" or "Crafted")
@@ -289,8 +289,8 @@ public sealed class MarketSceneScreen : GameScreen
     {
         var report = Game.LastMarket;
         int run = ++_run;
-        _stage.Children.Clear();
-        _counters.Children.Clear();
+        _stage.ClearAndRelease();
+        _counters.ClearAndRelease();
         _counts.Clear();
         _earned = 0;
         _tally.Text = "0";
@@ -455,7 +455,7 @@ public sealed class MarketResultsScreen : GameScreen
         string busy = report.Visitors >= 24 ? "a busy square" : report.Visitors >= 14 ? "a steady square" : "a quiet square";
         _subtitle.Text = $"{session.State.Date.Weekday} · {session.State.Forecast.Today.ToWords().ToLowerInvariant()} · {busy}";
 
-        _rows.Children.Clear();
+        _rows.ClearAndRelease();
         for (int i = 0; i < report.Rows.Count; i++)
         {
             var r = report.Rows[i];

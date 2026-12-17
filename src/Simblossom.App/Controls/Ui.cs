@@ -267,7 +267,7 @@ public static class Ui
             if (fillView.WidthRequest != w) fillView.WidthRequest = w;
             return;
         }
-        host.Children.Clear();
+        host.ClearAndRelease();
         host.Children.Add(Bar(fraction, fill, width, height));
     }
 

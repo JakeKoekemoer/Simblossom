@@ -98,8 +98,8 @@ public sealed class StoreCounterScreen : GameScreen
         _buyTab.Kind = _selling ? ButtonKind.Option : ButtonKind.Suggested;
         _sellTab.Kind = _selling ? ButtonKind.Suggested : ButtonKind.Option;
         _coins.Text = $"{session.State.Wallet.Coins:N0}";
-        _shelf.Children.Clear();
-        _basketLines.Children.Clear();
+        _shelf.ClearAndRelease();
+        _basketLines.ClearAndRelease();
 
         if (_selling) RefreshSell(session);
         else RefreshBuy(session);

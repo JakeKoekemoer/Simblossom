@@ -167,7 +167,7 @@ public sealed class TuningScreen : GameScreen
     private void RefreshGroups()
     {
         var tuner = Game.Tuner;
-        _groups.Children.Clear();
+        _groups.ClearAndRelease();
         foreach (string group in tuner.Groups)
         {
             string captured = group;
@@ -195,7 +195,7 @@ public sealed class TuningScreen : GameScreen
         _title.Text = searching ? $"{found.Count} found" : _group;
         _resetGroup.IsVisible = !searching;
 
-        _rows.Children.Clear();
+        _rows.ClearAndRelease();
         _refreshers.Clear();
         foreach (var number in found.Take(_shown)) _rows.Children.Add(Row(number));
         if (found.Count > _shown)

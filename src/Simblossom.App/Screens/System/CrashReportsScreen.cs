@@ -34,7 +34,7 @@ public sealed class CrashReportsPanel : GameScreen
 
     private void Refresh()
     {
-        _body.Children.Clear();
+        _body.ClearAndRelease();
         if (_open is { } file) ShowReport(file);
         else ShowList();
     }

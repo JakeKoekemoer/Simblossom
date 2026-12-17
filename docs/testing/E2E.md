@@ -344,7 +344,10 @@ python3 scripts/e2e/run_e2e.py --build profile --apk <the Signed.apk from bin/Re
 | `types` | Every type: its exact bytes and count. |
 | `owners` | Each object charged to the nearest game, MeltySynth, MAUI or Android object on its path from the roots (the path PerfView uses), so a string inside the art catalog counts as the art catalog. |
 | `game_owners` | The same, but only game and MeltySynth objects count as owners, so MAUI views are charged to the game object that built them. |
-| `screen_owners` | The same, charged to the screen, panel, page or overlay that holds it. This is the per-screen cost. |
+| `screen_owners` | The same, charged to the screen, panel, page or overlay that holds it. For MAUI views the shortest path to a root usually runs through Android's peer tables, not the screen, so this under-counts screens; use `screen_reach`. |
+| `screen_reach` | What each built screen or panel holds **on its own**: every object reached from it by following references (never into another screen, the screen host or the main page). An object reached from two screens counts as `[shared by several screens]`. `instances` is how many copies of that screen are built. |
+| `reachable_from_app_bytes` | Everything reached from the app's `App` and `MainPage` objects. |
+| `detached_bytes`, `detached` | MAUI, Android and app objects that are live but **no longer reachable from the app**: views that were taken off the screen while their handlers stayed connected, kept alive only by their Java side until Android's collector frees it. This is garbage the app should have let go of. |
 
 **Output:** `<results>/heap/NN-<label>.gcdump`, `NN-<label>.json` (the reader's output), and `heap.json`. For each snapshot, `heap.json` holds:
 - the total;
@@ -353,6 +356,20 @@ python3 scripts/e2e/run_e2e.py --build profile --apk <the Signed.apk from bin/Re
 - the top 40 types.
 
 `results.json` carries a short copy under `extra.heap`. Open a `.gcdump` in PerfView or Visual Studio to follow any object's path to its root.
+
+**After changing the reader**, delete `~/.cache/sb-tooling/heapparts` (it is built once and then reused) and read the saved snapshots again:
+```bash
+cd scripts/e2e && python3 -m sbtest.heapdump reread ../../artifacts/e2e/<run>/<build>-<device>/heap
+```
+Never rebuild it while an emulator is running.
+
+**Before/after report:** `heap_report.py` writes the tables for one or more runs. Folders with the same name are legs of one side:
+```bash
+python3 scripts/e2e/heap_report.py out.md before=artifacts/e2e/heap-before/profile-low before=artifacts/e2e/heap-before-sweep/profile-low after=artifacts/e2e/heap-after/profile-low
+```
+It lists every snapshot (total, reachable from the app, detached), the same snapshots side by side, the parts at the biggest and the last snapshot, the top types, the detached types, what each screen holds, and the `dumpsys meminfo` samples.
+
+**The `heapstats` probe line** (any hooks build): `liveMB`, the GC's heap, fragmented and committed bytes, `pssMB`, `nativeMB`, the picture cache, the art catalog's draw lists and SVG documents, `screens` (built screens and panels besides the farm) with their `ids`, `released` (screens and panels dropped so far) and `viewsReleased` (views let go by `ClearAndRelease`). The sweep checks `memory.screens_released.after-sweep`: with only the farm showing, no other screen or panel may still be built.
 
 ---
 
@@ -462,6 +479,7 @@ To close a gap, add a handler or a small suite (§9) and move its row up.
 | `sbtest/guard.py` | The debug guard. |
 | `sbtest/speed.py` | The walk check and the fast-mode switches. |
 | `sbtest/heapdump.py` | Heap snapshots through dsrouter and gcdump, grouped into parts (§7.1). |
+| `heap_report.py` | Before/after tables from one or more heap-snapshot runs (§7.1). |
 | `tools/HeapParts/` | The `.gcdump` reader: exact bytes per type and per owner (§7.1). |
 | `sbtest/planner.py` | The economy: what to keep, sell and buy. |
 | `sbtest/softlock.py` | The soft-lock rules. |

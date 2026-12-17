@@ -57,7 +57,7 @@ public sealed class DeliverScreen : GameScreen
         _go.Text = slip.ByWagon ? "Send the flour wagon" : "Set off with the cart";
         _go.Kind = slip.CanSend ? ButtonKind.Main : ButtonKind.NotYet;
 
-        _crates.Children.Clear();
+        _crates.ClearAndRelease();
         foreach (var address in slip.Addresses)
         {
             var captured = address;

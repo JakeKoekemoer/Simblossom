@@ -30,7 +30,7 @@ public sealed class BackupPanel : GameScreen
 
     private void Refresh()
     {
-        _slots.Children.Clear();
+        _slots.ClearAndRelease();
         _note.Text = "";
         for (int slot = 1; slot <= SaveRepository.SlotCount; slot++)
         {
@@ -102,7 +102,7 @@ public sealed class RestorePanel : GameScreen
 
     private void Refresh()
     {
-        _body.Children.Clear();
+        _body.ClearAndRelease();
         if (_json is null)
         {
             _body.Children.Add(Ui.Text("Pick a SimBlossom backup file from your phone. Nothing changes until you choose a slot.", 13, Fonts.NunitoSemiBold));

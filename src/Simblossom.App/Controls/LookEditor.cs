@@ -180,7 +180,7 @@ public sealed class LookEditor : Grid
 
     private void RefreshTabs()
     {
-        _tabRow.Children.Clear();
+        _tabRow.ClearAndRelease();
         for (int i = 0; i < Tabs.Length; i++)
         {
             int index = i;
@@ -217,7 +217,7 @@ public sealed class LookEditor : Grid
 
     private void RefreshSwatches()
     {
-        _swatches.Children.Clear();
+        _swatches.ClearAndRelease();
         string tab = Tabs[_tab].Name;
         _swatches.IsVisible = tab == "Hair" || PieceHasColours(tab);
         if (!_swatches.IsVisible) return;
@@ -359,7 +359,7 @@ public sealed class LookEditor : Grid
 
     private void RefreshTiles()
     {
-        _tiles.Children.Clear();
+        _tiles.ClearAndRelease();
         SetTileLayout(Tabs[_tab].Name switch
         {
             "Skin" => DollLayers.SkinNames.Length,
@@ -471,7 +471,7 @@ public sealed class LookEditor : Grid
 
     private void RefreshBar()
     {
-        _bar.Children.Clear();
+        _bar.ClearAndRelease();
         _bar.ColumnDefinitions.Clear();
         _bar.RowDefinitions.Clear();
         bool first = _tab == 0, last = _tab == Tabs.Length - 1;

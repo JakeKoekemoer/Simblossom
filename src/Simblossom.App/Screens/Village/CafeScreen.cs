@@ -62,7 +62,7 @@ public sealed class CafeScreen : GameScreen
         _story.Text = cafe.Story;
         _picture.Key = Art(cafe.Open);
 
-        _bars.Children.Clear();
+        _bars.ClearAndRelease();
         foreach (var bar in cafe.Bars)
         {
             string item = bar.Item;

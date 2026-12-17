@@ -68,7 +68,7 @@ public sealed class InnBoardScreen : GameScreen
         _empty.IsVisible = card is null;
         _slipPanel.IsVisible = _payPanel.IsVisible = card is not null;
 
-        _list.Children.Clear();
+        _list.ClearAndRelease();
         foreach (var row in board.Cards) _list.Children.Add(ListRow(row, row.Id == _selected));
         if (card is not null) ShowCard(card);
     }
@@ -110,7 +110,7 @@ public sealed class InnBoardScreen : GameScreen
 
     private void ShowCard(InnCard card)
     {
-        _slip.Children.Clear();
+        _slip.ClearAndRelease();
         var title = Ui.Heading(card.Title, 18);
         title.AutomationId = "inn.card.title";
         _slip.Children.Add(title);
@@ -144,7 +144,7 @@ public sealed class InnBoardScreen : GameScreen
         state.AutomationId = "inn.state";
         _slip.Children.Add(state);
 
-        _pay.Children.Clear();
+        _pay.ClearAndRelease();
         var chef = Ui.Text("Chef", 13, Fonts.NunitoExtraBold, Palette.MutedText);
         chef.VerticalOptions = LayoutOptions.End;
         _pay.Children.Add(Row(8, new AssetIcon("portraits/chef", 80), chef));

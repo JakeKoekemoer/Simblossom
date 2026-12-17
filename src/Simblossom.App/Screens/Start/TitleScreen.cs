@@ -57,7 +57,7 @@ public sealed class TitleScreen : GameScreen
 
     public override void OnShown(string? argument)
     {
-        _slots.Children.Clear();
+        _slots.ClearAndRelease();
         for (int slot = 1; slot <= SaveRepository.SlotCount; slot++) _slots.Children.Add(BuildSlot(slot));
     }
 

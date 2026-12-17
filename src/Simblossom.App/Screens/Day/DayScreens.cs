@@ -96,7 +96,7 @@ public sealed class MorningSummaryScreen : GameScreen
         _date.Text = $"{date.Weekday} · {date.Season}, Day {date.Day} · {summary.WeatherWords.ToLowerInvariant()}";
         _footer.Text = session.EarnedYesterday > 0 ? $"Saved · yesterday you earned {session.EarnedYesterday} coins" : "Saved";
 
-        _rows.Children.Clear();
+        _rows.ClearAndRelease();
         for (int i = 0; i < summary.Rows.Count; i++)
         {
             var row = summary.Rows[i];
@@ -193,7 +193,7 @@ public sealed class CalendarPanel : GameScreen
     private void Refresh()
     {
         if (_calendar is null) return;
-        _days.Children.Clear();
+        _days.ClearAndRelease();
         for (int i = 0; i < _calendar.Days.Count; i++)
         {
             int index = i;

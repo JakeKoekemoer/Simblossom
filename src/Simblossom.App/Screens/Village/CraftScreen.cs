@@ -80,7 +80,7 @@ public sealed class CraftScreen : GameScreen
         _coins.Text = $"{snap.Coins:N0}";
         foreach (var (name, button) in _tabButtons) button.Kind = name == _tab ? ButtonKind.Suggested : ButtonKind.Option;
 
-        _list.Children.Clear();
+        _list.ClearAndRelease();
         foreach (var job in snap.Jobs)
             _list.Children.Add(Ui.Flat(Ui.Pill($"{_place}.job.{job.RecipeId}", Row(6, new AssetIcon("ui/icons/storage", 18), Ui.Text($"{job.Name} · {job.Status}", 12.5, Fonts.NunitoBold)), height: 32)));
 

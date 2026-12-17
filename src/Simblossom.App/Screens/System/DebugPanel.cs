@@ -94,7 +94,7 @@ public sealed class DebugPanel : GameScreen
     private void Show(Section section)
     {
         _current = section;
-        _rail.Children.Clear();
+        _rail.ClearAndRelease();
         foreach (var s in _sections)
         {
             bool on = s == section;
@@ -107,7 +107,7 @@ public sealed class DebugPanel : GameScreen
             _rail.Children.Add(tab);
         }
 
-        _body.Children.Clear();
+        _body.ClearAndRelease();
         _boxes.Clear();
         _body.Children.Add(Ui.Heading(section.Name, 16));
         if (section.NeedsFarm && Session is null) _body.Children.Add(Ui.Text("Open a farm first: these change the farm that is open.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));

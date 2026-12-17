@@ -100,7 +100,12 @@ def summarise(reader_json: dict) -> dict:
             "by_owner": parts(reader_json["owners"], total), "by_type": parts(reader_json["types"], total),
             "top_types": rows(reader_json["types"]),
             "top_owners": rows(reader_json["owners"]), "by_game_owner": rows(reader_json.get("game_owners", [])),
-            "by_screen": rows(reader_json.get("screen_owners", []))}
+            "by_screen": rows(reader_json.get("screen_owners", [])),
+            "screen_reach": [dict(r, mb=round(r["bytes"] / 1048576, 2)) for r in reader_json.get("screen_reach", [])[:40]],
+            "from_app_mb": round(reader_json.get("reachable_from_app_bytes", 0) / 1048576, 1),
+            "detached_mb": round(reader_json.get("detached_bytes", 0) / 1048576, 1),
+            "detached": rows(reader_json.get("detached", []), 25),
+            "unreached_by_root": rows(reader_json.get("unreached_by_root", []), 25)}
 
 
 def rows(items: list[dict], n: int = 40) -> list[dict]:
@@ -137,8 +142,11 @@ def tool(name: str) -> str | None:
 class HeapDumper:
     """Starts dsrouter, points the app at it, and takes snapshots on demand or every `every_min` minutes (tick)."""
 
-    def __init__(self, adb, folder: Path, log=print, every_min: float = 30):
+    def __init__(self, adb, folder: Path, log=print, every_min: float = 30, clean=None):
+        """`clean`, when given, is called after each snapshot (it sends `memory clean`: both collectors plus pending finalizers),
+        and a second snapshot `<label>-clean` follows: the gap is what is only waiting for finalizers and Android's collector."""
         self.adb, self.folder, self.log, self.every = adb, folder / "heap", log, every_min * 60
+        self.clean = clean
         self.folder.mkdir(parents=True, exist_ok=True)
         self.index: list[dict] = []
         self.router: subprocess.Popen | None = None
@@ -169,6 +177,14 @@ class HeapDumper:
             self.snapshot(label)
 
     def snapshot(self, label: str) -> dict | None:
+        entry = self._snapshot(label)
+        if entry is not None and self.clean is not None:
+            self.clean()
+            time.sleep(10)  # the app runs both collectors and the finalizers
+            self._snapshot(f"{label}-clean")
+        return entry
+
+    def _snapshot(self, label: str) -> dict | None:
         if self.router is None:
             return None
         self.n += 1
@@ -230,3 +246,39 @@ def check_screens_released(ctx, game, where: str) -> bool:
     ids = stats.get("ids", [])
     return ctx.check(f"memory.screens_released.{where}", "memory", not ids,
                      f"built besides the farm: {ids or 'none'}; released so far {stats.get('released')}; live .NET heap {stats.get('liveMB')} MB")
+
+
+def reread(folder: Path, env: dict) -> int:
+    """Reads every saved .gcdump in a heap folder again with the current reader and rewrites heap.json (labels and times kept).
+
+    After changing tools/HeapParts, delete ~/.cache/sb-tooling/heapparts first so the reader is built again:
+      python3 -m sbtest.heapdump reread artifacts/e2e/<run>/<build>-<device>/heap
+    """
+    old = {e["n"]: e for e in json.loads((folder / "heap.json").read_text())} if (folder / "heap.json").exists() else {}
+    dll = reader(env)
+    if dll is None:
+        print("the reader could not be built")
+        return 1
+    index = []
+    for dump in sorted(folder.glob("*.gcdump")):
+        n = int(dump.name.split("-", 1)[0])
+        out = subprocess.run(["dotnet", str(dll), str(dump)], capture_output=True, text=True, env=env, timeout=900)
+        if out.returncode != 0:
+            print(f"{dump.name}: {out.stderr.strip()[-300:]}")
+            continue
+        dump.with_suffix(".json").write_text(out.stdout, encoding="utf-8")
+        prev = old.get(n, {})
+        index.append({"n": n, "label": prev.get("label", dump.stem.split("-", 1)[1]), "at": prev.get("at", ""),
+                      "took_s": prev.get("took_s", 0), **summarise(json.loads(out.stdout))})
+        print(f"{dump.name}: {index[-1]['total_mb']} MB")
+    (folder / "heap.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    if len(sys.argv) == 3 and sys.argv[1] == "reread":
+        sys.exit(reread(Path(sys.argv[2]), dict(os.environ)))
+    print("usage: python3 -m sbtest.heapdump reread <heap folder>")
+    sys.exit(2)

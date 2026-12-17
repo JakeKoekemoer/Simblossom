@@ -63,7 +63,7 @@ public sealed class UpgradesScreen : GameScreen
         var snapshot = session.BuildUpgrades();
         _coins.Text = $"{snapshot.Coins:N0}";
 
-        _list.Children.Clear();
+        _list.ClearAndRelease();
         foreach (string group in new[] { "farm", "village" })
         {
             _list.Children.Add(Ui.Text(group == "farm" ? "YOUR FARM" : "VILLAGE", 11, Fonts.NunitoExtraBold, Palette.MutedText));
@@ -97,7 +97,7 @@ public sealed class UpgradesScreen : GameScreen
         int previewLevel = _preview == 0 ? Math.Min(nextLevel, current.MaxLevel) : _preview;
         var shown = def.Level(previewLevel);
 
-        _detail.Children.Clear();
+        _detail.ClearAndRelease();
         if (current.Id == "kitchen")
             _detail.Children.Add(Ui.Button("upgrades.kitchen.back", "‹ Farmhouse", () => { Select("cottage"); }, ButtonKind.Option));
         var title = Ui.Heading($"Lv {previewLevel} {shown.Name}", 20);

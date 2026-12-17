@@ -134,7 +134,7 @@ public sealed class PlotDetailsPanel : GameScreen
     {
         var session = Game.Session;
         var plot = session?.Snapshot.Plot(_plotId);
-        _body.Children.Clear();
+        _body.ClearAndRelease();
         if (session is null || plot is null) return;
 
         string title = plot.CropName ?? (plot.Status == PlotStatus.Overgrown ? "Overgrown" : "Empty soil");
@@ -300,8 +300,8 @@ public sealed class SatchelPanel : GameScreen
         _spaces.Text = $"{inv.SatchelUsed} / {inv.SatchelCapacity} spaces";
         foreach (var (tab, button) in _tabs) button.Kind = tab == _tab ? ButtonKind.Suggested : ButtonKind.Option;
 
-        _grid.Children.Clear();
-        _actions.Children.Clear();
+        _grid.ClearAndRelease();
+        _actions.ClearAndRelease();
         _selectedTitle.Text = "Tap an item";
         _selectedDetail.Text = "";
 
@@ -578,13 +578,13 @@ public sealed class StoragePanel : GameScreen
 
     private static void SetBar(Grid host, double fraction)
     {
-        host.Children.Clear();
+        host.ClearAndRelease();
         host.Children.Add(Ui.Bar(fraction, Palette.Sage, 120, 8));
     }
 
     private void Fill(FlexLayout layout, IReadOnlyList<StackSnapshot> stacks, bool fromSatchel, string? side = null)
     {
-        layout.Children.Clear();
+        layout.ClearAndRelease();
         foreach (var stack in stacks)
         {
             var captured = stack;

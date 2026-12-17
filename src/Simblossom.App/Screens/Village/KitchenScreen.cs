@@ -95,7 +95,7 @@ public sealed class KitchenScreen : GameScreen
         var dish = kitchen.Dishes.FirstOrDefault(d => d.Id == _selected) ?? kitchen.Dishes[0];
         _selected = dish.Id;
 
-        _list.Children.Clear();
+        _list.ClearAndRelease();
         foreach (var row in kitchen.Dishes) _list.Children.Add(ListRow(row, row.Id == _selected));
         ShowDetail(kitchen, dish);
     }
@@ -139,7 +139,7 @@ public sealed class KitchenScreen : GameScreen
 
     private void ShowDetail(KitchenSnapshot kitchen, DishRow dish)
     {
-        _detail.Children.Clear();
+        _detail.ClearAndRelease();
         var name = Ui.Heading(dish.Name, 22);
         name.AutomationId = "kitchen.dish";
         var sub = Ui.Text(dish.State == DishState.Locked ? "Not learned yet" : $"Sells for {dish.Wholesale} · {dish.Market} at market · you have {dish.Have}",
@@ -215,7 +215,7 @@ public sealed class KitchenScreen : GameScreen
 
     private void ShowBoard(RequestsSnapshot requests)
     {
-        _board.Children.Clear();
+        _board.ClearAndRelease();
         if (requests.Waiting.Count == 0)
         {
             var empty = Ui.Text("Nothing pinned up. Neighbours leave a request here overnight.", 14, Fonts.NunitoBold, Palette.MutedText);

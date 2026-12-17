@@ -35,7 +35,7 @@ public sealed class CropOverviewScreen : GameScreen
         int waterFull = Game.Content.Farming.Water.Full;
         var plots = session.Snapshot.Plots;
 
-        _list.Children.Clear();
+        _list.ClearAndRelease();
         int crops = 0, ready = 0, thirsty = 0;
         var groups = new List<(string Name, IEnumerable<PlotSnapshot> Plots)>();
         foreach (var field in session.Snapshot.Fields)

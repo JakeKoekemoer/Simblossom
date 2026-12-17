@@ -126,8 +126,8 @@ public sealed class JournalScreen : GameScreen
         if (session is null) return;
         foreach (var (name, button) in _tabButtons()) button.Kind = name == _tab ? ButtonKind.Suggested : ButtonKind.Option;
 
-        _left.Children.Clear();
-        _page.Children.Clear();
+        _left.ClearAndRelease();
+        _page.ClearAndRelease();
         _leftView.IsVisible = _pageView.IsVisible = _tab is not ("Cookbook" or "Records");
         _recordsView.IsVisible = _tab == "Records";
         _bookView.IsVisible = _tab == "Cookbook";
@@ -484,7 +484,7 @@ public sealed class JournalScreen : GameScreen
     {
         var book = session.BuildCookbook();
         _bookCount.Text = $"Cooked {book.Cooked} of {book.Total} · cook all {book.Total} for {book.Reward:N0} coins";
-        _book.Children.Clear();
+        _book.ClearAndRelease();
         for (int i = 0; i < book.Rows.Count; i++)
         {
             var row = book.Rows[i];

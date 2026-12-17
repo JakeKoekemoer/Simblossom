@@ -59,7 +59,8 @@ def run_one(args, build: str, device_key: str, run_id: str) -> dict:
                       fast=args.fast if args.fast is not None else build == "debug")
         if args.heapdumps:
             from sbtest.heapdump import HeapDumper
-            ctx.heap = HeapDumper(adb, folder, rec.log, every_min=args.heap_every)
+            ctx.heap = HeapDumper(adb, folder, rec.log, every_min=args.heap_every,
+                                  clean=(lambda: ctx.guard.send("memory clean")) if args.heap_clean else None)
             if not ctx.heap.start():
                 ctx.heap = None
         rec.extra["calibration"] = ctx.perf.calibrate()
@@ -107,6 +108,8 @@ def main() -> int:
     ap.add_argument("--no-fast", dest="fast", action="store_false", help="real walking and animations (default for profile runs)")
     ap.add_argument("--heapdumps", action="store_true",
                     help="take .NET heap snapshots after each suite and every --heap-every minutes (needs the heap-snapshot build, E2E.md §7.1)")
+    ap.add_argument("--heap-clean", action="store_true",
+                    help="after each heap snapshot, run both collectors and the finalizers (`memory clean`) and take a second one")
     ap.add_argument("--heap-every", type=float, default=30, help="minutes between heap snapshots during a suite (default 30)")
     ap.add_argument("--budget-hours", type=float, default=0)
     ap.add_argument("--run-id", default=time.strftime("%Y%m%d-%H%M%S"))

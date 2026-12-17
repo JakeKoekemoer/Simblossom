@@ -54,11 +54,27 @@ def part_mb(entry: dict, part: str, key: str = "by_owner") -> float:
 def write(out: Path, sides: dict[str, dict]) -> None:
     L: list[str] = ["# .NET heap: before and after", ""]
     for name, d in sides.items():
-        L += [f"## {name}: every snapshot", "", "| Leg | Snapshot | Minute | Live .NET heap MB | Biggest parts (MB) |", "|---|---|---|---|---|"]
+        L += [f"## {name}: every snapshot", "", "| Leg | Snapshot | Minute | Live .NET heap MB | Reachable from the app MB | Detached views and peers MB | Biggest parts (MB) |",
+              "|---|---|---|---|---|---|---|"]
         for h in d["heap"]:
             parts = ", ".join(f"{p['part']} {p['bytes'] / MB:.1f}" for p in h["by_owner"][:4])
-            L.append(f"| {h['leg']} | {h['label']} | {h['minute']} | {h['total_mb']} | {parts} |")
+            L.append(f"| {h['leg']} | {h['label']} | {h['minute']} | {h['total_mb']} | {h.get('from_app_mb', '-')} | {h.get('detached_mb', '-')} | {parts} |")
         L.append("")
+    # the same snapshot label on every side (after-sweep, day7, day15, ...): total and the parts that move
+    if len(sides) > 1:
+        labels = [h["label"] for h in next(iter(sides.values()))["heap"]]
+        common = [lb for lb in labels if all(any(h["label"] == lb for h in d["heap"]) for d in sides.values())]
+        if common:
+            moving = ["MAUI: views, handlers and layout", "Android: Java bindings and peers", "App: screens and panels",
+                      "Audio: synth, music and voices", "Audio: SoundFont (MeltySynth)"]
+            L += ["## Same point in the run, side by side (live .NET heap, MB)", "",
+                  "| Snapshot | " + " | ".join(f"{n} total" for n in sides) + " | " + " | ".join(f"{n}: {m.split(':')[0]} {m.split(': ')[1].split(',')[0]}" for m in moving[:2] for n in sides) + " |",
+                  "|---|" + "---|" * (len(sides) * 3)]
+            for lb in common:
+                hs = {n: next(h for h in d["heap"] if h["label"] == lb) for n, d in sides.items()}
+                L.append(f"| {lb} | " + " | ".join(f"{hs[n]['total_mb']}" for n in sides) + " | " +
+                         " | ".join(f"{part_mb(hs[n], m):.1f}" for m in moving[:2] for n in sides) + " |")
+            L.append("")
     # parts side by side at the biggest snapshot and at the last
     names = list(sides)
     pick = {n: {"peak": max(d["heap"], key=lambda h: h["total_mb"]) if d["heap"] else None,
@@ -81,8 +97,17 @@ def write(out: Path, sides: dict[str, dict]) -> None:
             continue
         L += [f"## {n}: top types at the biggest snapshot ({e['label']})", "", "| MB | Count | Type |", "|---|---|---|"]
         L += [f"| {t['bytes'] / MB:.2f} | {t['count']} | `{t['type'][:110]}` |" for t in e["top_types"][:25]]
-        L += ["", f"## {n}: screens and panels holding most ({e['label']})", "", "| MB | Objects | Screen |", "|---|---|---|"]
-        L += [f"| {t['bytes'] / MB:.2f} | {t['count']} | `{t['type']}` |" for t in e.get("by_screen", [])[:15]]
+        if e.get("detached"):
+            L += ["", f"## {n}: detached objects, no longer reachable from the app ({e['label']}: {e.get('detached_mb')} MB)", "",
+                  "| MB | Count | Type |", "|---|---|---|"]
+            L += [f"| {t['bytes'] / MB:.2f} | {t['count']} | `{t['type'][:110]}` |" for t in e["detached"][:15]]
+        if e.get("screen_reach"):
+            L += ["", f"## {n}: what each built screen or panel holds on its own ({e['label']})", "",
+                  "| MB | Objects | Built copies | Screen |", "|---|---|---|---|"]
+            L += [f"| {t['bytes'] / MB:.2f} | {t['count']} | {t.get('instances', '')} | `{t['type']}` |" for t in e["screen_reach"][:20]]
+        else:
+            L += ["", f"## {n}: screens and panels holding most, by shortest path ({e['label']})", "", "| MB | Objects | Screen |", "|---|---|---|"]
+            L += [f"| {t['bytes'] / MB:.2f} | {t['count']} | `{t['type']}` |" for t in e.get("by_screen", [])[:15]]
         L.append("")
     L += ["## The app's memory at night (dumpsys meminfo, MB)", "", "| Side | Samples | PSS start | PSS max | PSS end | .NET heap (Private Other) max | Native max |", "|---|---|---|---|---|---|---|"]
     for n, d in sides.items():

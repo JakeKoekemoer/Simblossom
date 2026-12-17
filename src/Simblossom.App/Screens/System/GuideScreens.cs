@@ -262,7 +262,7 @@ public sealed class GuideScreen : GameScreen
 
     private void RefreshToc()
     {
-        _toc.Children.Clear();
+        _toc.ClearAndRelease();
         _currentRow = null;
         string query = _search.Text?.Trim() ?? "";
         if (query.Length > 0)
@@ -413,7 +413,7 @@ public sealed class GuideScreen : GameScreen
         var section = _book.SectionOf(entry);
         _crumb.Text = (section?.Title ?? "").ToUpperInvariant() + (entry.Group.Length > 0 ? " · " + entry.Group.ToUpperInvariant() : "");
 
-        _page.Children.Clear();
+        _page.ClearAndRelease();
         var title = Ui.Heading(entry.Title, 21);
         title.AutomationId = "guide.title";
         title.VerticalOptions = LayoutOptions.Center;

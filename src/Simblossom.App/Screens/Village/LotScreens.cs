@@ -47,7 +47,7 @@ public sealed class BuildPanel : GameScreen
         _sub.Text = lot.Built is null
             ? "One building per lot. Clear a lot later for half your coins back."
             : $"{lot.BuiltName} stands here.";
-        _list.Children.Clear();
+        _list.ClearAndRelease();
 
         if (lot.Built is not null)
         {
@@ -145,7 +145,7 @@ public sealed class StandPanel : GameScreen
         var stand = AnimalService.Stand(session.State);
         _count.Text = $"{stand.Sum(s => s.Quantity)} of {session.Content.Rules.Animals.StandCapacity} items · sells {session.Content.Rules.Animals.StandSellsPerNight} a night";
 
-        _onStand.Children.Clear();
+        _onStand.ClearAndRelease();
         foreach (var s in stand)
         {
             var item = session.Content.Item(s.ItemId);
@@ -154,7 +154,7 @@ public sealed class StandPanel : GameScreen
         }
         if (stand.Count == 0) _onStand.Children.Add(Ui.Text("Nothing yet.", 12.5, Fonts.NunitoSemiBold, Palette.MutedText));
 
-        _carried.Children.Clear();
+        _carried.ClearAndRelease();
         var inv = session.Snapshot.Inventory;
         var stacks = inv.Satchel.Concat(inv.Storage).Concat(inv.CropStacks).Where(s => s.SellValue > 0)
             .GroupBy(s => (s.ItemId, s.Quality)).Select(g => g.First() with { Quantity = g.Sum(x => x.Quantity) }).ToList();
@@ -226,7 +226,7 @@ public sealed class GreenhousePanel : GameScreen
         var beds = session.Snapshot.Plots.Where(p => p.Indoor).ToList();
         _sub.Text = $"{beds.Count} beds · they grow any crop in any season and the rain never reaches them";
 
-        _beds.Children.Clear();
+        _beds.ClearAndRelease();
         foreach (var bed in beds)
         {
             string id = bed.Id;

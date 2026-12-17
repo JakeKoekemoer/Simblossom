@@ -133,7 +133,7 @@ public sealed class ConversationScreen : GameScreen
         _hearts.Text = info is null ? "" : info.HeartWords;
         _where.Text = def.About;
 
-        _heartRow.Children.Clear();
+        _heartRow.ClearAndRelease();
         int hearts = info?.Hearts ?? 0;
         for (int i = 0; i < 5; i++)
         {
@@ -145,7 +145,7 @@ public sealed class ConversationScreen : GameScreen
             });
         }
 
-        _choices.Children.Clear();
+        _choices.ClearAndRelease();
         bool chatted = info?.ChattedToday ?? false;
         _choices.Children.Add(Ui.Button("talk.chat", chatted ? "Chatted today" : "Chat", Chat, chatted ? ButtonKind.NotYet : ButtonKind.Suggested));
 
@@ -206,7 +206,7 @@ public sealed class ConversationScreen : GameScreen
         if (session is null) return;
         var def = session.Content.Resident(_residentId);
 
-        _giftGrid.Children.Clear();
+        _giftGrid.ClearAndRelease();
         var stacks = session.Snapshot.Inventory.Satchel.Concat(session.Snapshot.Inventory.Storage).Concat(session.Snapshot.Inventory.CropStacks)
             .Where(s => s.Kind is "Produce" or "Gathered" or "Crafted" or "Goods")
             .GroupBy(s => (s.ItemId, s.Quality))

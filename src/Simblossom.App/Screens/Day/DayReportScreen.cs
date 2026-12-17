@@ -52,7 +52,7 @@ public sealed class DayReportScreen : GameScreen
         _title.Text = report.Title;
         _subtitle.Text = report.Subtitle;
 
-        _money.Children.Clear();
+        _money.ClearAndRelease();
         _money.Children.Add(Ui.Text("MONEY", 11, Fonts.NunitoExtraBold, Palette.MutedText));
         if (!report.HasRecord)
         {
@@ -73,7 +73,7 @@ public sealed class DayReportScreen : GameScreen
                 _money.Children.Add(Line($"dayreport.crop.{c.CropId}", c.Name, $"picked {c.Harvested} · sold {c.Sold}"));
         }
 
-        _crops.Children.Clear();
+        _crops.ClearAndRelease();
         int ready = 0, thirsty = 0;
         var rows = new List<(PlotSnapshot Plot, CropStatus Status)>();
         foreach (var plot in report.Growing)

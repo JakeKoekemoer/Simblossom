@@ -107,7 +107,7 @@ public sealed class BuildingScreen : GameScreen
         }
         var placed = TagLayout.Resolve(wanted, [], new TagRect(0, 0, PicW, PicH));
 
-        _markerLayer.Children.Clear();
+        _markerLayer.ClearAndRelease();
         for (int i = 0; i < _markers.Count; i++)
         {
             var marker = _markers[i];
@@ -143,7 +143,7 @@ public sealed class BuildingScreen : GameScreen
 
     private void ShowCard(BuildingMarker marker)
     {
-        _cardBody.Children.Clear();
+        _cardBody.ClearAndRelease();
         switch (marker.Kind)
         {
             case MarkerKind.FieldSign: FieldCard(marker.Target.Key); break;
