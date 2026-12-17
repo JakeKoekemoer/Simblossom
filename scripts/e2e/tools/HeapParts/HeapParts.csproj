@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A host-side reader for .gcdump files (scripts/e2e/sbtest/heapdump.py). Not part of Simblossom.sln and never shipped.
+       It references the DLLs that come with the dotnet-gcdump global tool (no NuGet package); GCDUMP_DIR points at them. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <GcdumpDir Condition="'$(GCDUMP_DIR)' != ''">$(GCDUMP_DIR)</GcdumpDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="dotnet-gcdump"><HintPath>$(GcdumpDir)/dotnet-gcdump.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Diagnostics.FastSerialization"><HintPath>$(GcdumpDir)/Microsoft.Diagnostics.FastSerialization.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Diagnostics.Tracing.TraceEvent"><HintPath>$(GcdumpDir)/Microsoft.Diagnostics.Tracing.TraceEvent.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

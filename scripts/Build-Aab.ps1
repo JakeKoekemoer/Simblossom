@@ -359,6 +359,10 @@ Step 'Checking the asset pack'
 $zip = [IO.Compression.ZipFile]::OpenRead($found.FullName)
 try { $names = @($zip.Entries | ForEach-Object { $_.FullName }) }
 finally { $zip.Dispose() }
+# A heap-snapshot build (-p:AndroidEnableProfiler=true) carries Mono's diagnostics library; it must never reach Play.
+if ($names | Where-Object { $_ -match 'libmono-component-diagnostics_tracing' }) {
+    Fail 'The bundle carries the .NET diagnostics library (built with AndroidEnableProfiler). Build it without that property. Not copied.'
+}
 foreach ($file in 'assets/asset-manifest.json', 'audio/GeneralUser-GS.sf2') {
     if ($names -notcontains "gameassets/assets/$file") { Fail "$file is missing from the gameassets pack. Not copied." }
     if ($names -contains "base/assets/$file") { Fail "$file is in the base app as well as the pack. Not copied." }

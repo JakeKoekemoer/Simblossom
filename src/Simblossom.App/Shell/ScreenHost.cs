@@ -527,6 +527,9 @@ public sealed class ScreenHost : Grid
 
     public IReadOnlyList<GameScreen> Panels => _panels;
 
+    /// <summary>The screens and panels that are built and held in memory right now (the farm is always built and not listed).</summary>
+    public IReadOnlyCollection<string> BuiltScreens => _instances.Keys;
+
     public void Register(string id, Func<GameScreen> factory) => _factories[id] = factory;
 
     public bool Knows(string id) => id == Farm || _factories.ContainsKey(id);

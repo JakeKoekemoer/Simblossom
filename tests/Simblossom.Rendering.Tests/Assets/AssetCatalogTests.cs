@@ -115,6 +115,27 @@ public class AssetCatalogTests
     }
 
     [Fact]
+    public void ItCountsWhatItKeepsInMemory()
+    {
+        var source = new MemorySource(new()
+        {
+            ["assets/asset-manifest.json"] = Manifest(("props/bush", "assets/props/bush.svg"), ("props/tree", "assets/props/tree.svg")),
+            ["assets/props/bush.svg"] = Circle,
+            ["assets/props/tree.svg"] = Circle,
+        });
+        var catalog = AssetCatalog.Load(source);
+        Assert.Equal((0, 0), (catalog.CachedDrawLists, catalog.CachedDocuments));
+
+        catalog.GetDrawList("props/bush");
+        catalog.GetDrawList("props/tree");
+        catalog.GetDrawList("props/bush");
+        catalog.GetDocument("props/tree");
+
+        Assert.Equal(2, catalog.CachedDrawLists);
+        Assert.Equal(1, catalog.CachedDocuments);
+    }
+
+    [Fact]
     public void MissingFile_GivesFallbackArt_AndReportsOnce()
     {
         var source = new MemorySource(new()

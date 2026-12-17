@@ -50,9 +50,10 @@ adb is found through `SB_ADB`, then `ANDROID_HOME`, then `~/Android/Sdk`, then `
 | `--build debug\|profile\|both` | Which app to build and install (see §2). |
 | `--device low\|high\|both\|attached` | Which emulator profile to boot (§3). `attached` uses `SB_SERIAL` and boots nothing. |
 | `--suites a,b,c` | The suites to run, in order. Default: `boot,newfarm,tutorial,playthrough,sweep`. |
-| `--apk FILE` / `--aab FILE` | Use an existing Debug apk or Profile bundle instead of building one. |
+| `--apk FILE` / `--aab FILE` | Use an existing apk (Debug, or a Profile apk such as the heap-snapshot build) or Profile bundle instead of building one. |
 | `--keep-data` | Don't reinstall: keep the app and its save and carry on. This is how a long story is played in several legs. |
 | `--budget-hours N` | Stop cleanly after N hours. Unfinished suites are recorded as `not_reached`. |
+| `--heapdumps`, `--heap-every M` | Take .NET heap snapshots after each suite and every M minutes (default 30). Needs the heap-snapshot build (§7.1). |
 | `--fast` / `--no-fast` | Switch on the app's **Instant move** and **Animations off** once a real walk has been checked (§4.1). Default: on for `--build debug`, off for `--build profile`, so performance numbers always come from real walking and animations. |
 | `--run-id ID` | The results folder name. Default: a timestamp. |
 
@@ -311,6 +312,48 @@ The file covers **one app process**:
 - `latency_ms` includes about 250–350 ms of harness overhead (the logcat round trip). Compare actions with each other, not against a "100 ms feels instant" target.
 - `debug only: describing the screen for UI checks` is the probe itself (about 3–4 ms each). It doesn't exist in Play builds; leave it out of comparisons.
 
+### 7.1 What is in the .NET heap: heap snapshots (`sbtest/heapdump.py`)
+`dumpsys meminfo` says how big the .NET heap is ("Private Other"). A **heap snapshot** says what is in it: every live object, its exact size, its type and which object keeps it alive.
+
+**One-time setup on the PC** (developer tools, never part of the app):
+```bash
+dotnet tool install -g dotnet-gcdump
+dotnet tool install -g dotnet-dsrouter
+```
+On a PC that only has OpenSSL 4, set `DOTNET_OPENSSL_VERSION_OVERRIDE=4` for every `dotnet` command.
+
+**The heap-snapshot build** is the Profile build plus Mono's diagnostics library:
+```bash
+dotnet build src/Simblossom.App/Simblossom.App.csproj -c Release -p:SimblossomTestHooks=true -p:AndroidEnableProfiler=true
+```
+- `AndroidEnableProfiler` defines `SB_DIAGNOSTICS` (`Directory.Build.props`), which also gives the app the INTERNET permission (`Platforms/Android/DiagnosticsPermission.cs`): the app connects out to `dotnet-dsrouter` on the PC.
+- It can never reach Play: `Build-Aab.ps1` refuses a bundle that requests INTERNET or carries `libmono-component-diagnostics_tracing.so`.
+
+**Run it:**
+```bash
+python3 scripts/e2e/run_e2e.py --build profile --apk <the Signed.apk from bin/Release> --heapdumps --heap-every 15 --suites boot,newfarm,tutorial,sweep,playthrough
+```
+- `--heapdumps` starts `dotnet-dsrouter android-emu` and sets `debug.mono.profile` to `10.0.2.2:9000,nosuspend,connect` before the app starts.
+- A snapshot is taken after every suite, and every `--heap-every` minutes inside the sweep and the play-through.
+- Each snapshot runs a full collection first, so it lists **live objects only**. On the low emulator it pauses the app for a few seconds; don't use the timing numbers from a snapshot run.
+
+**How it is read: `tools/HeapParts`.** `dotnet-gcdump report` cannot be used for sizes: for most types it prints one object's size, not the total (17,597 strings shown as 24 bytes). `tools/HeapParts` is a small reader, outside `Simblossom.sln`, built against the DLLs that come with the `dotnet-gcdump` tool (no NuGet package). `heapdump.py` builds it on first use into `~/.cache/sb-tooling/heapparts`. It writes:
+
+| Field | Meaning |
+|---|---|
+| `types` | Every type: its exact bytes and count. |
+| `owners` | Each object charged to the nearest game, MeltySynth, MAUI or Android object on its path from the roots (the path PerfView uses), so a string inside the art catalog counts as the art catalog. |
+| `game_owners` | The same, but only game and MeltySynth objects count as owners, so MAUI views are charged to the game object that built them. |
+| `screen_owners` | The same, charged to the screen, panel, page or overlay that holds it. This is the per-screen cost. |
+
+**Output:** `<results>/heap/NN-<label>.gcdump`, `NN-<label>.json` (the reader's output), and `heap.json`. For each snapshot, `heap.json` holds:
+- the total;
+- `by_owner` and `by_type`: tables of parts (SoundFont, synth, art, farm view, screens and panels, game state, MAUI, Android, strings, runtime);
+- `by_game_owner` and `by_screen`;
+- the top 40 types.
+
+`results.json` carries a short copy under `extra.heap`. Open a `.gcdump` in PerfView or Visual Studio to follow any object's path to its root.
+
 ---
 
 ## 8. What is covered, and what isn't
@@ -418,6 +461,8 @@ To close a gap, add a handler or a small suite (§9) and move its row up.
 | `sbtest/state.py` | Reads the `state` command. |
 | `sbtest/guard.py` | The debug guard. |
 | `sbtest/speed.py` | The walk check and the fast-mode switches. |
+| `sbtest/heapdump.py` | Heap snapshots through dsrouter and gcdump, grouped into parts (§7.1). |
+| `tools/HeapParts/` | The `.gcdump` reader: exact bytes per type and per owner (§7.1). |
 | `sbtest/planner.py` | The economy: what to keep, sell and buy. |
 | `sbtest/softlock.py` | The soft-lock rules. |
 | `sbtest/perf.py` | Measurement. |

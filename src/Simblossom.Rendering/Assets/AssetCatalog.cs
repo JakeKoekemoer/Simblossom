@@ -39,6 +39,18 @@ public sealed class AssetCatalog
 
     public IReadOnlyList<AssetEntry> Entries { get; }
 
+    /// <summary>How many compiled draw lists are kept in memory (plain, recoloured and shadow art). They are never let go.</summary>
+    public int CachedDrawLists
+    {
+        get { lock (_gate) return _drawLists.Count; }
+    }
+
+    /// <summary>How many parsed SVG documents are kept in memory (for recolouring). They are never let go.</summary>
+    public int CachedDocuments
+    {
+        get { lock (_gate) return _documents.Count; }
+    }
+
     /// <summary>Raised the first time a key cannot be loaded: (key, reason).</summary>
     public event Action<string, string>? AssetFailed;
 

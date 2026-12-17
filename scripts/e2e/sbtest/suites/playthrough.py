@@ -51,6 +51,7 @@ def run(ctx) -> None:
     for day in range(MAX_DAYS):
         if ctx.out_of_time():
             break
+        ctx.heap_tick(f"day{day + 1}")
         s = ctx.state()
         if s is None:
             ctx.check("playthrough.state", MECH, False, "state unreadable")

@@ -24,6 +24,7 @@ class Context:
     ncores: int
     ledger: Ledger
     deadline: float = 0.0  # epoch seconds after which suites should stop cleanly (0 = none)
+    heap: object = None  # a sbtest.heapdump.HeapDumper when the run takes heap snapshots (--heapdumps), else None
     fast: bool = False  # switch on the app's Instant move and Animations off once a real walk has been checked (sbtest/speed.py)
     guard: DebugGuard = field(init=False)
     ui: Ui = field(init=False)
@@ -89,3 +90,8 @@ class Context:
         t = self.adb.start_timed()
         m = self.ui.wait_for(lambda m: bool(m.screen), timeout=timeout)
         return t if m else -1
+
+    def heap_tick(self, label: str) -> None:
+        """A heap snapshot when --heapdumps is on and the interval has passed since the last one."""
+        if self.heap is not None:
+            self.heap.tick(label)

@@ -19,6 +19,13 @@
     <DefineConstants>$(DefineConstants);SB_HOOKS</DefineConstants>
   </PropertyGroup>
 
+  <!-- Heap snapshots (SB_DIAGNOSTICS): a Profile build made with -p:AndroidEnableProfiler=true carries Mono's diagnostics component, and
+       the app asks for INTERNET so it can open the socket that dotnet-dsrouter / dotnet-gcdump talk to (scripts/e2e/sbtest/heapdump.py).
+       Never for Play: scripts/Build-Aab.ps1 refuses a bundle that requests INTERNET or carries the diagnostics library. -->
+  <PropertyGroup Condition="'$(AndroidEnableProfiler)' == 'true'">
+    <DefineConstants>$(DefineConstants);SB_DIAGNOSTICS</DefineConstants>
+  </PropertyGroup>
+
   <!-- The rule layers build with warnings as errors (SPEC §5 step 1.1). -->
   <PropertyGroup Condition="'$(MSBuildProjectName)' == 'Simblossom.Domain' Or '$(MSBuildProjectName)' == 'Simblossom.Engine' Or '$(MSBuildProjectName)' == 'Simblossom.Contracts'">
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

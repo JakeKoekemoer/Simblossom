@@ -120,6 +120,7 @@ class Sweep:
                 break
             self.explore(todo[0])
             self.done.add(todo[0])
+            self.ctx.heap_tick(f"sweep-{self.taps}taps")
 
 
 def run(ctx) -> None:

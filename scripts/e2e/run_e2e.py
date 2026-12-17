@@ -46,7 +46,7 @@ def run_one(args, build: str, device_key: str, run_id: str) -> dict:
                                 "started": time.strftime("%Y-%m-%d %H:%M:%S"), "suites": args.suites})
         if args.keep_data:
             pass
-        elif build == "debug":
+        elif build == "debug" or args.apk:  # --apk also installs a ready Profile apk (the heap-snapshot build, E2E.md §7.1)
             apk = Path(args.apk) if args.apk else builder.build_debug_apk(REPO, work / "build-debug.log")
             adb.uninstall()
             adb.install_apk(str(apk))
@@ -57,6 +57,11 @@ def run_one(args, build: str, device_key: str, run_id: str) -> dict:
         ctx = Context(adb=adb, rec=rec, repo=REPO, build=build, device=device_key, ncores=ncores, ledger=Ledger(REPO),
                       deadline=time.time() + args.budget_hours * 3600 if args.budget_hours else 0,
                       fast=args.fast if args.fast is not None else build == "debug")
+        if args.heapdumps:
+            from sbtest.heapdump import HeapDumper
+            ctx.heap = HeapDumper(adb, folder, rec.log, every_min=args.heap_every)
+            if not ctx.heap.start():
+                ctx.heap = None
         rec.extra["calibration"] = ctx.perf.calibrate()
         rec.log(f"calibration: {rec.extra['calibration']}")
         adb.logcat_clear()
@@ -70,11 +75,16 @@ def run_one(args, build: str, device_key: str, run_id: str) -> dict:
             except Exception as e:  # a suite bug must not lose the other suites' results
                 ctx.check(f"suite.{name}.error", "run", False, f"{type(e).__name__}: {e}")
                 rec.event("traceback", suite=name, text=traceback.format_exc())
+            if ctx.heap is not None:
+                ctx.heap.snapshot(f"after-{name}")
         # pull the app's own timing report
         ctx.guard.send("perfreport")
         time.sleep(1.5)
         if build == "profile" or True:
             adb.pull(f"/sdcard/Android/data/{__import__('sbtest.adb', fromlist=['PACKAGE']).PACKAGE}/files/perf/report.json", folder / "perf-app.json")
+        if ctx.heap is not None:
+            rec.extra["heap"] = [{k: v for k, v in e.items() if k in ("n", "label", "total_mb", "by_owner")} for e in ctx.heap.index]
+            ctx.heap.stop()
         rec.coverage = ctx.ledger.report()
         rec.extra["debug_commands_used"] = sorted(set(ctx.guard.used))
         (folder / "logcat-app.txt").write_text("\n".join(l.msg for l in adb.logcat("Simblossom", "SBUI", "mono-rt", "DOTNET"))[:5_000_000], encoding="utf-8")
@@ -95,6 +105,9 @@ def main() -> int:
     ap.add_argument("--fast", dest="fast", action="store_true", default=None,
                     help="switch on the app's Instant move and Animations off after the walk check (default for debug runs)")
     ap.add_argument("--no-fast", dest="fast", action="store_false", help="real walking and animations (default for profile runs)")
+    ap.add_argument("--heapdumps", action="store_true",
+                    help="take .NET heap snapshots after each suite and every --heap-every minutes (needs the heap-snapshot build, E2E.md §7.1)")
+    ap.add_argument("--heap-every", type=float, default=30, help="minutes between heap snapshots during a suite (default 30)")
     ap.add_argument("--budget-hours", type=float, default=0)
     ap.add_argument("--run-id", default=time.strftime("%Y%m%d-%H%M%S"))
     args = ap.parse_args()

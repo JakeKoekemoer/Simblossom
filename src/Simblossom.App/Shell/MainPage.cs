@@ -258,7 +258,20 @@ public sealed class MainPage : ContentPage
                     Java.Lang.JavaSystem.RunFinalization();
                 }
                 UiProbe.Note(FormattableString.Invariant(
-                    $"memory cacheMB={_cache.Bytes / 1048576.0:0.0} cacheCount={_cache.Count} evictions={_cache.Evictions} managedMB={GC.GetTotalMemory(false) / 1048576.0:0.0}"));
+                    $"memory cacheMB={_cache.Bytes / 1048576.0:0.0} cacheCount={_cache.Count} evictions={_cache.Evictions} managedMB={GC.GetTotalMemory(false) / 1048576.0:0.0} screens={_host.BuiltScreens.Count}"));
+                break;
+            case "heapstats":
+                // One line of what holds memory, for scripts/e2e/sbtest/heapdump.py: the .NET heap after a full collection, how the
+                // collector sees it, and the app's own long-lived holders. Exact per-type sizes come from a gcdump (docs/testing/E2E.md).
+                long live = GC.GetTotalMemory(forceFullCollection: true);
+                var gc = GC.GetGCMemoryInfo();
+                UiProbe.Note(FormattableString.Invariant(
+                    $"heapstats liveMB={live / 1048576.0:0.0} heapMB={gc.HeapSizeBytes / 1048576.0:0.0} fragmentedMB={gc.FragmentedBytes / 1048576.0:0.0} committedMB={gc.TotalCommittedBytes / 1048576.0:0.0} ") +
+                    FormattableString.Invariant(
+                    $"gen0={GC.CollectionCount(0)} gen1={GC.CollectionCount(1)} gen2={GC.CollectionCount(2)} pssMB={Android.OS.Debug.Pss / 1024.0:0.0} nativeMB={Android.OS.Debug.NativeHeapAllocatedSize / 1048576.0:0.0} ") +
+                    FormattableString.Invariant(
+                    $"cacheMB={_cache.Bytes / 1048576.0:0.0} cacheCount={_cache.Count} drawLists={_catalog.CachedDrawLists} svgDocs={_catalog.CachedDocuments} ") +
+                    $"screens={_host.BuiltScreens.Count} ids={string.Join(',', _host.BuiltScreens)}");
                 break;
 #endif
 #if DEBUG
