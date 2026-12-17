@@ -22,7 +22,12 @@ public sealed class KitchenScreen : GameScreen
     private readonly Grid _board = new() { ColumnSpacing = 10, RowSpacing = 10 };
     private readonly UiButton _recipesTab;
     private readonly UiButton _requestsTab;
-    private string _selected = "";
+    // Remembered by the host, not the screen: screens are dropped when left and built again next time (ScreenHost.Memory).
+    private string _selected
+    {
+        get => Remembered("selected") ?? "";
+        set => Remember("selected", value);
+    }
     private string? _choice;
     private bool _requests;
 

@@ -152,6 +152,12 @@ public abstract class GameScreen : Grid
     /// underneath (the greenhouse beds after planting from their details panel).
     /// </summary>
     /// <summary>The screen was replaced by another full screen (P30.23). Let go of anything heavy; it is shown again with <see cref="OnShown"/>.</summary>
+    /// <summary>What this screen remembered last time it was open (its tab, its pick). Screens are dropped when left; see <see cref="ScreenHost.Memory"/>.</summary>
+    protected string? Remembered(string key) => Host.Memory.Get(ScreenId, key);
+
+    /// <summary>Remembers a small choice (a tab, a pick) so it is still there when the screen is built again.</summary>
+    protected void Remember(string key, string? value) => Host.Memory.Set(ScreenId, key, value);
+
     public virtual void OnHidden() { }
 
     public virtual void OnRevealed()
@@ -225,8 +231,15 @@ public sealed class ScreenHost : Grid
     private readonly List<GameScreen> _panels = [];
     private readonly Stack<string> _history = new();
 
-    /// <summary>P30.23: the two most recently used full screens stay built besides the one open and the back stack.</summary>
-    private readonly Simblossom.Contracts.ScreenKeeper _keeper = new(keep: 2);
+    /// <summary>
+    /// Only the screen that is open, the panels on top of it and the screens on the back stack stay built (the farm always does); every
+    /// other screen and panel is dropped as soon as it is left and built again next time, to keep memory down on 2 GB phones (Dec 2026:
+    /// kept screens and panels were the .NET heap's main growth). What a screen should still show next time lives in <see cref="Memory"/>.
+    /// </summary>
+    private readonly Simblossom.Contracts.ScreenKeeper _keeper = new(keep: 0);
+
+    /// <summary>The small choices screens remember while they are not built (their tab, their pick). Emptied for a new or loaded game.</summary>
+    public Simblossom.Contracts.UiMemory Memory { get; } = new();
 
     private readonly CoachOverlay _coach;
     private readonly Border _toast;
@@ -302,6 +315,7 @@ public sealed class ScreenHost : Grid
         if (_hooked is not null) _hooked.EventRaised -= OnGameEvent;
         _hooked = Game.Session;
         if (_hooked is not null) _hooked.EventRaised += OnGameEvent;
+        Memory.Clear(); // a new or loaded game: nothing carries over from the last one
         Simblossom.App.Debugging.DebugSwitches.ApplyTo(_hooked);
         Dispatcher.Dispatch(RefreshCoach);
     }
@@ -610,9 +624,9 @@ public sealed class ScreenHost : Grid
         }
         long opening = Debugging.Perf.Start();
         CloseAllPanels();
+        if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen leaving) leaving.OnHidden(); // before the clear, or it never runs
         _screenLayer.Children.Clear();
         _history.Clear();
-        if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen leaving) leaving.OnHidden();
         FarmScreen.IsVisible = true;
         CurrentScreen = Farm;
         _instances.Remove(Title);   // the title screen is not wanted again until the player quits to it
@@ -663,6 +677,7 @@ public sealed class ScreenHost : Grid
         else Audio?.Play(Simblossom.Audio.Sound.PanelClose);
         _panels.RemoveAt(_panels.Count - 1);
         _panelLayer.Children.Remove(top);
+        Release(top);
         if (CurrentScreen == Farm) { FarmScreen.Canvas.Wake(); FarmScreen.OnPanelClosed(); }
         // Whatever is in front now may have changed underneath it: a panel below, else the full screen.
         if (_panels.Count > 0) _panels[^1].OnRevealed();
@@ -673,8 +688,10 @@ public sealed class ScreenHost : Grid
     public void CloseAllPanels()
     {
         if (_panels.Count > 0) Audio?.StopSpeaking();
+        var closing = _panels.ToArray();
         _panels.Clear();
         _panelLayer.Children.Clear();
+        foreach (var panel in closing) Release(panel);
     }
 
     /// <summary>
@@ -702,10 +719,13 @@ public sealed class ScreenHost : Grid
         if (previous == Farm) ShowFarm();
         else
         {
+            if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen leaving) leaving.OnHidden();
             var screen = Instance(previous);
             _screenLayer.Children.Clear();
             _screenLayer.Children.Add(screen);
             CurrentScreen = previous;
+            _keeper.Used(previous);
+            TrimScreens(); // the screen just left is no longer wanted
             screen.OnReturned();
             Report();
         }
@@ -729,6 +749,36 @@ public sealed class ScreenHost : Grid
         _keeper.Clear();
     }
 
+    /// <summary>How many screens and panels have been dropped since the app started (the <c>heapstats</c> probe line).</summary>
+    public int ReleasedScreens { get; private set; }
+
+    /// <summary>
+    /// Drops a screen or panel that has just been closed or left: it stops listening, its Android views are let go, and it is built
+    /// again (fresh) the next time it opens. A panel that is still open, or a screen still showing or on the back stack, is never dropped.
+    /// </summary>
+    private void Release(GameScreen gone)
+    {
+        if (_panels.Contains(gone) || (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] == gone)) return;
+        string? id = null;
+        foreach (var (key, built) in _instances)
+        {
+            if (built == gone) { id = key; break; }
+        }
+        if (id is null || id == CurrentScreen || _history.Contains(id)) return;
+        _instances.Remove(id);
+        _keeper.Forget(id);
+        gone.OnHidden();
+        try
+        {
+            gone.DisconnectHandlers();
+        }
+        catch (Exception e)
+        {
+            Diagnostics.Warn($"Releasing screen '{id}': {e.Message}");
+        }
+        ReleasedScreens++;
+    }
+
     /// <summary>A short message in a dark pill: at the bottom, or (the character creator, as designed) near the top so it never covers the buttons along the bottom.</summary>
     public void Toast(string text) => Toast(text, atTop: false);
 
@@ -746,12 +796,12 @@ public sealed class ScreenHost : Grid
         });
     }
 
-    /// <summary>Drops the built screens the keeper no longer wants. Only full screens are tracked; panels are small and stay.</summary>
+    /// <summary>Drops the built screens the keeper no longer wants (every screen that is not open or on the back stack). Panels go when they close.</summary>
     private void TrimScreens()
     {
         foreach (string id in _keeper.Evictable(CurrentScreen, _history))
         {
-            if (_instances.Remove(id, out var gone)) gone.OnHidden();
+            if (_instances.TryGetValue(id, out var gone)) Release(gone);
             _keeper.Forget(id);
         }
     }

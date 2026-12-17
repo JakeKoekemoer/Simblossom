@@ -18,7 +18,12 @@ public sealed class CraftScreen : GameScreen
     private readonly VerticalStackLayout _list = new() { Spacing = 8 };
     private readonly HorizontalStackLayout _tabs = new() { Spacing = 6 };
     private readonly Dictionary<string, UiButton> _tabButtons = [];
-    private string _tab = "Tools";
+    // Remembered by the host, not the screen: screens are dropped when left and built again next time (ScreenHost.Memory).
+    private string _tab
+    {
+        get => Remembered("tab") ?? "Tools";
+        set => Remember("tab", value);
+    }
 
     public CraftScreen(ScreenHost host, string place) : base(place, host, isPanel: false)
     {

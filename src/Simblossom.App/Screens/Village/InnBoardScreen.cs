@@ -17,7 +17,12 @@ public sealed class InnBoardScreen : GameScreen
     private readonly VerticalStackLayout _pay = new() { Spacing = 7 };
     private readonly Label _level, _stars, _coins, _empty;
     private readonly View _slipPanel, _payPanel;
-    private string _selected = "";
+    // Remembered by the host, not the screen: screens are dropped when left and built again next time (ScreenHost.Memory).
+    private string _selected
+    {
+        get => Remembered("selected") ?? "";
+        set => Remember("selected", value);
+    }
 
     public InnBoardScreen(ScreenHost host) : base("inn", host, isPanel: false)
     {

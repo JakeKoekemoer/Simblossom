@@ -52,4 +52,15 @@ public class ScreenKeeperTests
         keeper.Forget("a");
         Assert.Empty(keeper.Evictable("b", []));
     }
+
+    [Fact]
+    public void WithKeepZero_OnlyTheCurrentScreenAndTheBackStackStayBuilt()
+    {
+        var keeper = new ScreenKeeper(keep: 0);
+        foreach (var id in new[] { "store", "counter", "map", "kitchen" }) keeper.Used(id);
+        Assert.Equal(["store", "counter"], keeper.Evictable("kitchen", ["map"]));
+        keeper.Forget("store");
+        keeper.Forget("counter");
+        Assert.Equal(["kitchen"], keeper.Evictable("map", []));   // back to the map: the kitchen goes as soon as it is left
+    }
 }

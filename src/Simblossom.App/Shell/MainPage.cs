@@ -271,7 +271,7 @@ public sealed class MainPage : ContentPage
                     $"gen0={GC.CollectionCount(0)} gen1={GC.CollectionCount(1)} gen2={GC.CollectionCount(2)} pssMB={Android.OS.Debug.Pss / 1024.0:0.0} nativeMB={Android.OS.Debug.NativeHeapAllocatedSize / 1048576.0:0.0} ") +
                     FormattableString.Invariant(
                     $"cacheMB={_cache.Bytes / 1048576.0:0.0} cacheCount={_cache.Count} drawLists={_catalog.CachedDrawLists} svgDocs={_catalog.CachedDocuments} ") +
-                    $"screens={_host.BuiltScreens.Count} ids={string.Join(',', _host.BuiltScreens)}");
+                    $"screens={_host.BuiltScreens.Count} released={_host.ReleasedScreens} ids={string.Join(',', _host.BuiltScreens)}");
                 break;
 #endif
 #if DEBUG

@@ -232,7 +232,12 @@ public sealed class SatchelPanel : GameScreen
     private readonly FlexLayout _grid = new() { Wrap = Microsoft.Maui.Layouts.FlexWrap.Wrap, AlignItems = Microsoft.Maui.Layouts.FlexAlignItems.Start };
     private readonly HorizontalStackLayout _actions = new() { Spacing = 8 };
     private readonly Dictionary<string, UiButton> _tabs = [];
-    private string _tab = "Produce";
+    // Remembered by the host, not the screen: screens are dropped when left and built again next time (ScreenHost.Memory).
+    private string _tab
+    {
+        get => Remembered("tab") ?? "Produce";
+        set => Remember("tab", value);
+    }
     private string? _selected;
 
     public SatchelPanel(ScreenHost host) : base("satchel", host, isPanel: true)

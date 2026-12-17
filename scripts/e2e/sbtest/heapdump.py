@@ -176,8 +176,12 @@ class HeapDumper:
         stem = f"{self.n:02d}-{re.sub(r'[^A-Za-z0-9_.-]+', '-', label)}"
         dump = self.folder / f"{stem}.gcdump"
         started = time.time()
-        collect = subprocess.run([tool("dotnet-gcdump"), "collect", "-p", str(self.router.pid), "-o", str(dump)], capture_output=True, text=True,
-                                 env=self.env, timeout=600)
+        for attempt in range(2):  # a restarted app takes a few seconds to connect to dsrouter again
+            collect = subprocess.run([tool("dotnet-gcdump"), "collect", "-p", str(self.router.pid), "-o", str(dump), "-t", "120"],
+                                     capture_output=True, text=True, env=self.env, timeout=600)
+            if dump.exists():
+                break
+            time.sleep(15)
         if not dump.exists():
             self.log(f"heapdump {label}: failed: {(collect.stdout + collect.stderr).strip()[-300:]}")
             return None
@@ -193,3 +197,36 @@ class HeapDumper:
         (self.folder / "heap.json").write_text(json.dumps(self.index, indent=1), encoding="utf-8")
         self.log(f"heapdump {label}: {entry['total_mb']} MB live; " + ", ".join(f"{p['part']} {p['bytes'] / 1048576:.1f}" for p in entry["by_owner"][:4]))
         return entry
+
+
+HEAPSTATS = re.compile(r"(\w+)=([^ ]*)")
+
+
+def heapstats(ctx) -> dict | None:
+    """The app's `heapstats` probe line as a dict (numbers as floats, `ids` as a list)."""
+    from .speed import read_note
+    note = read_note(ctx.adb, ctx.guard, "heapstats", "heapstats ", timeout=20)
+    if note is None:
+        return None
+    out: dict = {}
+    for k, v in HEAPSTATS.findall(note):
+        if k == "ids":
+            out[k] = [i for i in v.split(",") if i]
+        else:
+            try:
+                out[k] = float(v)
+            except ValueError:
+                out[k] = v
+    return out
+
+
+def check_screens_released(ctx, game, where: str) -> bool:
+    """With only the farm showing, no other screen or panel may still be built (they are dropped when left)."""
+    game.to_farm()
+    stats = heapstats(ctx)
+    if stats is None:
+        return ctx.check(f"memory.screens_released.{where}", "memory", False, "no heapstats line from the app")
+    ctx.rec.event("heapstats", where=where, **{k: v for k, v in stats.items()})
+    ids = stats.get("ids", [])
+    return ctx.check(f"memory.screens_released.{where}", "memory", not ids,
+                     f"built besides the farm: {ids or 'none'}; released so far {stats.get('released')}; live .NET heap {stats.get('liveMB')} MB")

@@ -15,7 +15,12 @@ public sealed class UpgradesScreen : GameScreen
     private readonly VerticalStackLayout _list = new() { Spacing = 5 };
     private readonly VerticalStackLayout _detail = new() { Spacing = 8 };
     private readonly Label _coins;
-    private string _selected = "cottage";
+    // Remembered by the host, not the screen: screens are dropped when left and built again next time (ScreenHost.Memory).
+    private string _selected
+    {
+        get => Remembered("selected") ?? "cottage";
+        set => Remember("selected", value);
+    }
     private int _preview;
 
     public UpgradesScreen(ScreenHost host) : base("upgrades", host, isPanel: false)

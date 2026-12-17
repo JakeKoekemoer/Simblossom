@@ -42,11 +42,13 @@ def verify_walk(ctx, game, target: str = "building:cottage") -> bool:
         ctx.check("movement.walk", "farming", False, f"could not start the walk check (target on screen: {before is not None})")
         return False
     ctx.ui.tap(f"farm.world.{target}", 0.8)
-    card = ctx.ui.wait_for(lambda m: any(p.startswith("farm.card") for p in m.panels), 30, poll=1.0)
+    # arriving opens the target's card; on the first visit a story scene may open on top of it ("You think...")
+    card = ctx.ui.wait_for(lambda m: any(p.startswith("farm.card") or p == "scene" for p in m.panels) or m.screen == "scene", 30, poll=1.0)
     after = farmer_at(ctx.adb, ctx.guard)
     moved = math.dist(before, after) if after else 0.0
     ok = card is not None and moved > 20
-    ctx.check("movement.walk", "farming", ok, f"tapped {target}: the farmer walked {moved:.0f} units and its card {'opened' if card else 'did not open'}")
+    what = "nothing opened" if card is None else f"{', '.join(card.panels) or card.screen} opened"
+    ctx.check("movement.walk", "farming", ok, f"tapped {target}: the farmer walked {moved:.0f} units and {what}")
     game.to_farm()
     if ok:
         ctx.guard.verified("manual_walk_verified")

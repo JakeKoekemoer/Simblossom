@@ -10,6 +10,7 @@ import time
 
 from ..game import Game
 from ..speed import go_fast
+from ..heapdump import check_screens_released
 
 MECH = "sweep"
 DENY = re.compile(r"(delete|erase|wipe|restore\.(confirm|apply|go)|quit\.quit|reset|farm\.hud\.debug|^debug\.|slot\d\.new|crash|newfarm\.next|tutorial\.skip|"
@@ -121,6 +122,7 @@ class Sweep:
             self.explore(todo[0])
             self.done.add(todo[0])
             self.ctx.heap_tick(f"sweep-{self.taps}taps")
+        check_screens_released(self.ctx, self.g, "after-sweep")
 
 
 def run(ctx) -> None:

@@ -16,7 +16,12 @@ public sealed class JournalScreen : GameScreen
     private readonly VerticalStackLayout _left = new() { Spacing = 6 };
     private readonly VerticalStackLayout _page = new() { Spacing = 8 };
     private readonly Dictionary<string, UiButton> _tabs = [];
-    private string _tab = "Story";
+    // Remembered by the host, not the screen: screens are dropped when left and built again next time (ScreenHost.Memory).
+    private string _tab
+    {
+        get => Remembered("tab") ?? "Story";
+        set => Remember("tab", value);
+    }
     private int _chapter = -1;
     private int _slip = -1;
     private readonly Grid _book = new() { ColumnSpacing = 4, RowSpacing = 4 };
