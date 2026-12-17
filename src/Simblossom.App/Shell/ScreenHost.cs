@@ -636,6 +636,7 @@ public sealed class ScreenHost : Grid
         _farmerLeft = false;
         FarmScreen.Canvas.Wake();
         Report();
+        MemoryRelief.AfterScreensReleased(ReleasedScreens);
         PlaceOpened(Farm, "");
         Debugging.Perf.Add("open screen: farm", opening);
     }
@@ -679,6 +680,7 @@ public sealed class ScreenHost : Grid
         _panelLayer.Children.Remove(top);
         Release(top);
         if (CurrentScreen == Farm) { FarmScreen.Canvas.Wake(); FarmScreen.OnPanelClosed(); }
+        if (CurrentScreen == Farm && _panels.Count == 0) MemoryRelief.AfterScreensReleased(ReleasedScreens);
         // Whatever is in front now may have changed underneath it: a panel below, else the full screen.
         if (_panels.Count > 0) _panels[^1].OnRevealed();
         else if (_screenLayer.Children.Count > 0 && _screenLayer.Children[0] is GameScreen screen) screen.OnRevealed();

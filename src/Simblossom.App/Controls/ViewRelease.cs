@@ -16,7 +16,7 @@ public static class ViewRelease
     {
         if (layout.Children.Count == 0) return;
         var gone = layout.Children.ToArray();
-        layout.ClearAndRelease();
+        layout.Children.Clear(); // the real clear (not this method again)
         layout.Dispatcher.Dispatch(() =>
         {
             foreach (var view in gone)
