@@ -36,6 +36,13 @@ public sealed class FishingSession(FishRules rules, Action<IGameEvent> raise)
 
     public FishingPhase Phase { get; private set; } = FishingPhase.Idle;
 
+#if SB_HOOKS
+    /// <summary>Test builds only (the Debug "Animations off" switch): the cast and the wait take no time. The bite window is unchanged.</summary>
+    public bool NoWaits { get; set; }
+#else
+    private static bool NoWaits => false;
+#endif
+
     public bool Active => Phase != FishingPhase.Idle;
 
     /// <summary>The fish rolled at the bite (null before the bite and after the catch). The reel never changes it.</summary>
@@ -64,6 +71,7 @@ public sealed class FishingSession(FishRules rules, Action<IGameEvent> raise)
         _holding = false;
         Phase = FishingPhase.Casting;
         _timerMs = _m.CastMs;
+        if (NoWaits) _timerMs = _waitMs = 0;
         raise(new CastStarted());
     }
 

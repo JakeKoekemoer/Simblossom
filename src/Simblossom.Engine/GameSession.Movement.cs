@@ -141,8 +141,9 @@ public sealed partial class GameSession
         _walkTarget = target;
         _onArrival = then;
         Raise(new WalkStarted(target));
-        if (path.Count < 2 || Pathfinder.Length(path) < 0.5f)
+        if (path.Count < 2 || Pathfinder.Length(path) < 0.5f || InstantMove)
         {
+            if (path.Count >= 2) Face(path[^1].X - Position.X);
             // Nowhere to walk: the farmer is already at the end of the path (or stands in a spot that has since been blocked, so the
             // path starts at the nearest free cell). Stand on that end point rather than arriving somewhere else.
             State.Player.X = path[^1].X;
@@ -151,6 +152,13 @@ public sealed partial class GameSession
         }
         return CommandResult.Done;
     }
+
+    /// <summary>The Debug "Instant move" switch (test builds only): every walk lands at once.</summary>
+#if SB_HOOKS
+    private bool InstantMove => DebugInstantMove;
+#else
+    private static bool InstantMove => false;
+#endif
 
     private CommandResult DoWalkTo(TargetId target) => StartWalk(target, null);
 

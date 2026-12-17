@@ -9,6 +9,7 @@ import re
 import time
 
 from ..game import Game
+from ..speed import go_fast
 
 MECH = "sweep"
 DENY = re.compile(r"(delete|erase|wipe|restore\.(confirm|apply|go)|quit\.quit|reset|farm\.hud\.debug|^debug\.|slot\d\.new|crash|newfarm\.next|tutorial\.skip|"
@@ -109,6 +110,7 @@ class Sweep:
     def run(self) -> None:
         self.done: set[str] = set()
         self.g.to_farm()
+        go_fast(self.ctx, self.g)  # fast mode only, after a real walk has been checked
         first = self.where(self.ui.map())
         self.paths[first] = []
         self.seed_routes()

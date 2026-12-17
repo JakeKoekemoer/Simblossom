@@ -256,7 +256,7 @@ public sealed class CoachOverlay : Grid
         SemanticProperties.SetDescription(_expand, _away
             ? $"Go back to the tutorial. Step {step.Number} of {step.Total}: {step.Title}."
             : $"Open the tutorial. Step {step.Number} of {step.Total}: {step.Title}.");
-        if (!changed || !Minimised || _host.Settings.ReducedEffects) return;
+        if (!changed || !Minimised || _host.Calm) return;
         this.AbortAnimation("coach-nudge");
         var nudge = new Animation();
         nudge.Add(0, 0.5, new Animation(v => _expand.Scale = v, 1.0, 1.14, Easing.SinOut));
@@ -508,7 +508,7 @@ public sealed class CoachOverlay : Grid
 
     private void StartPulse()
     {
-        if (_pulsing || _host.Settings.ReducedEffects) return;
+        if (_pulsing || _host.Calm) return;
         _pulsing = true;
         var pulse = new Animation();
         pulse.Add(0, 0.5, new Animation(v => SetRingScale(v), 1.0, 1.07, Easing.SinInOut));
@@ -531,7 +531,7 @@ public sealed class CoachOverlay : Grid
 
     private void StartDot()
     {
-        if (_dotMoving || _host.Settings.ReducedEffects) return;
+        if (_dotMoving || _host.Calm) return;
         _dotMoving = true;
         var slide = new Animation();
         slide.Add(0, 0.5, new Animation(v => _dot.TranslationX = v, -22, 22, Easing.SinInOut));

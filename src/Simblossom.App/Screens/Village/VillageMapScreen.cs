@@ -190,7 +190,7 @@ public sealed class VillageMapScreen : GameScreen
         if (_walking) return;
         _card.IsVisible = false;
         var route = VillagePaths.Route(_here, info.Id);
-        if (route.Count < 2 || Host.Settings.ReducedEffects)
+        if (route.Count < 2 || Host.Calm)
         {
             _here = info.Id;
             MoveTokenTo(_here);

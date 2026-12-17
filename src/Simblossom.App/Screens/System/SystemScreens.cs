@@ -439,7 +439,8 @@ public static class SettingsApplier
         bool rebuild = Ui.TextScale != (settings.LargeText ? 1.25 : 1.0) || Ui.StrongOutlines != settings.StrongOutlines;
         Ui.TextScale = settings.LargeText ? 1.25 : 1.0;
         Ui.StrongOutlines = settings.StrongOutlines;
-        host.FarmScreen.ApplySettings(settings.ReducedEffects, settings.StrongOutlines, settings.LeftHanded, rebuild);
+        host.FarmScreen.ApplySettings(host.Calm, settings.StrongOutlines, settings.LeftHanded, rebuild);
+        host.FarmScreen.EffectsOff = Debugging.DebugSwitches.NoAnimations;
         host.FarmScreen.Canvas.Scene.ShowCropBars = settings.CropBars;
         if (rebuild) host.RebuildScreens();
     }

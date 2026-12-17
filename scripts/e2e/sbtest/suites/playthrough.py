@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 from .. import planner, softlock
+from ..speed import go_fast
 from ..game import Game, buy_items, card_action, upgrade, fetch_from_shed, market_run, compost_plots, buy_supplier_goods
 
 MECH = "playthrough"
@@ -35,6 +36,7 @@ def run(ctx) -> None:
         ctx.ui.tap("title.slot1.continue", 3.0)  # a keep-data run after a restart or reinstall: carry on with the saved farm
         g.settle()
     g.to_farm()
+    go_fast(ctx, g)  # fast mode only, and only after a real walk has been checked
     s = ctx.state()
     if not s:
         ctx.check("playthrough.start", MECH, False, "no game state: is a farm open?")

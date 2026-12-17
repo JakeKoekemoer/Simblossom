@@ -32,6 +32,12 @@ public sealed partial class FarmScreen
     private bool _hudBuiltOnce, _leftHanded;
     private GraphicsView? _overviewMap;
 
+    /// <summary>The Debug "Animations off" switch: no puffs, sparkles or plops.</summary>
+    public bool EffectsOff
+    {
+        set => _effects.Off = value;
+    }
+
     /// <summary>Settings changed: effects, outlines and the handed layout apply at once; text size rebuilds the HUD.</summary>
     public void ApplySettings(bool reducedEffects, bool strongOutlines, bool leftHanded, bool rebuild)
     {

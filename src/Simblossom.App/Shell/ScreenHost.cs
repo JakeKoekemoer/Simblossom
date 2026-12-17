@@ -279,7 +279,20 @@ public sealed class ScreenHost : Grid
             farm.ApplyTuning();
         };
         settings.Changed += () => Dispatcher.Dispatch(RefreshCoach); // Tips switched on or off: the walkthrough shows or hides
+#if SB_HOOKS
+        Simblossom.App.Debugging.DebugSwitches.Changed += () =>
+        {
+            Simblossom.App.Debugging.DebugSwitches.ApplyTo(Game.Session);
+            Simblossom.App.Screens.System.SettingsApplier.Apply(Settings, this);
+        };
+#endif
     }
+
+    /// <summary>True when motion should be kept to a minimum: the player's Reduced effects setting, or the Debug "Animations off" switch.</summary>
+    public bool Calm => Settings.ReducedEffects || Simblossom.App.Debugging.DebugSwitches.NoAnimations;
+
+    /// <summary>How long to pause before a scene: none while the Debug "Animations off" switch is on.</summary>
+    private static TimeSpan Pause(int ms) => TimeSpan.FromMilliseconds(Simblossom.App.Debugging.DebugSwitches.NoAnimations ? 0 : ms);
 
     private Simblossom.Engine.GameSession? _hooked;
 
@@ -289,12 +302,13 @@ public sealed class ScreenHost : Grid
         if (_hooked is not null) _hooked.EventRaised -= OnGameEvent;
         _hooked = Game.Session;
         if (_hooked is not null) _hooked.EventRaised += OnGameEvent;
+        Simblossom.App.Debugging.DebugSwitches.ApplyTo(_hooked);
         Dispatcher.Dispatch(RefreshCoach);
     }
 
     private void OnGameEvent(Simblossom.Contracts.IGameEvent e)
     {
-        if (e is Simblossom.Contracts.ScenePending) Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(400), ShowPendingScene);
+        if (e is Simblossom.Contracts.ScenePending) Dispatcher.DispatchDelayed(Pause(400), ShowPendingScene);
         if (e is Simblossom.Contracts.TutorialChanged changed) Dispatcher.Dispatch(() => OnTutorialChanged(changed.Step));
         PlaySoundFor(e);
     }
@@ -391,7 +405,7 @@ public sealed class ScreenHost : Grid
         if (sound is { } s) Audio.Play(s);
     }
 
-    public void SceneFinished() => Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(300), () =>
+    public void SceneFinished() => Dispatcher.DispatchDelayed(Pause(300), () =>
     {
         ShowPendingScene();
         MaybeShowTip(CurrentScreen); // the first farm tip waits for the arrival letter to be read
@@ -751,7 +765,7 @@ public sealed class ScreenHost : Grid
 
     private void FadeIn(View view)
     {
-        if (Settings.ReducedEffects) return;
+        if (Calm) return;
         view.Opacity = 0;
         _ = view.FadeToAsync(1, 150);
     }

@@ -124,6 +124,7 @@ public sealed partial class FarmScreen : Grid
         switch (e)
         {
             case Arrived arrived:
+                if (Debugging.DebugSwitches.InstantMove && _session is { } moved) Canvas.JumpTo(new Vector2(moved.Farmer.X, moved.Farmer.Y)); // the camera never saw a walk to follow
                 OnArrived(arrived.Target);
                 break;
             case ToastEvent toast:

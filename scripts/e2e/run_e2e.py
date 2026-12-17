@@ -55,7 +55,8 @@ def run_one(args, build: str, device_key: str, run_id: str) -> dict:
             adb.uninstall()
             builder.install_bundle(adb, aab, work, REPO)
         ctx = Context(adb=adb, rec=rec, repo=REPO, build=build, device=device_key, ncores=ncores, ledger=Ledger(REPO),
-                      deadline=time.time() + args.budget_hours * 3600 if args.budget_hours else 0)
+                      deadline=time.time() + args.budget_hours * 3600 if args.budget_hours else 0,
+                      fast=args.fast if args.fast is not None else build == "debug")
         rec.extra["calibration"] = ctx.perf.calibrate()
         rec.log(f"calibration: {rec.extra['calibration']}")
         adb.logcat_clear()
@@ -91,6 +92,9 @@ def main() -> int:
     ap.add_argument("--apk", help="use this debug apk instead of building")
     ap.add_argument("--aab", help="use this profile bundle instead of building")
     ap.add_argument("--keep-data", action="store_true", help="do not reinstall: keep the app and its saves as they are (developing a suite)")
+    ap.add_argument("--fast", dest="fast", action="store_true", default=None,
+                    help="switch on the app's Instant move and Animations off after the walk check (default for debug runs)")
+    ap.add_argument("--no-fast", dest="fast", action="store_false", help="real walking and animations (default for profile runs)")
     ap.add_argument("--budget-hours", type=float, default=0)
     ap.add_argument("--run-id", default=time.strftime("%Y%m%d-%H%M%S"))
     args = ap.parse_args()

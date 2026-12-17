@@ -489,6 +489,27 @@ public sealed class DebugPanel : GameScreen
         }).ToList();
         body.Children.Add(Line("Tool", Pick("player.tool", choices, 250), Box("player.toollevel", "2", 56),
             Act("player.settool", "Set level", s => Number("player.toollevel") is { } n ? s.DebugToolLevel(Picked("player.tool"), n) : null)));
+
+        body.Children.Add(Sub("Speed-ups for testing"));
+        Segmented? move = null;
+        move = new Segmented("debug.player.instantmove", [new("debug.player.instantmove.off", "Off", null, "Instant move off"), new("debug.player.instantmove.on", "On", null, "Instant move on")], 130, 28, i =>
+        {
+            DebugSwitches.Set(instantMove: i == 1);
+            move!.Select(i);
+            Report(i == 1 ? "Instant move is on: the farmer lands where you tap." : "Instant move is off: the farmer walks.");
+        }, fontSize: 12);
+        move.Select(DebugSwitches.InstantMove ? 1 : 0);
+        body.Children.Add(Line("Instant move", move, Note("lands where you tap; until the app restarts")));
+
+        Segmented? motion = null;
+        motion = new Segmented("debug.player.animations", [new("debug.player.animations.on", "On", null, "Animations on"), new("debug.player.animations.off", "Off", null, "Animations off")], 130, 28, i =>
+        {
+            DebugSwitches.Set(noAnimations: i == 1);
+            motion!.Select(i);
+            Report(i == 1 ? "Animations are off: no effects, fades or crowd scenes, and fish bite at once." : "Animations are on.");
+        }, fontSize: 12);
+        motion.Select(DebugSwitches.NoAnimations ? 1 : 0);
+        body.Children.Add(Line("Animations", motion, Note("off skips effects, fades, scenes and fishing waits")));
     }
 
     private void BuildScreens(VerticalStackLayout body)

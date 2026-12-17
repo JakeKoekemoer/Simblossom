@@ -24,6 +24,7 @@ class Context:
     ncores: int
     ledger: Ledger
     deadline: float = 0.0  # epoch seconds after which suites should stop cleanly (0 = none)
+    fast: bool = False  # switch on the app's Instant move and Animations off once a real walk has been checked (sbtest/speed.py)
     guard: DebugGuard = field(init=False)
     ui: Ui = field(init=False)
     perf: Perf = field(init=False)

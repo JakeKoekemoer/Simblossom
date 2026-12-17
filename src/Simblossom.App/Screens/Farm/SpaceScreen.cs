@@ -104,6 +104,7 @@ public sealed class SpaceScreen : GameScreen
         _canvas = new FarmCanvasView(catalog, cache, space.Layout, space) { AutomationId = "space.canvas" };
         _canvas.Camera.SetZoomIndex(space.StartZoom);
         _canvas.Scene.Effects = _effects;
+        _effects.Off = DebugSwitches.NoAnimations;
         _canvas.Scene.ShowCropBars = false;
         _canvas.WorldTapped += OnWorldTapped;
         _canvas.AnimateEffects = dt =>
@@ -207,6 +208,9 @@ public sealed class SpaceScreen : GameScreen
             case Footstep:
                 _canvas?.Wake();
                 return;
+            case Arrived when DebugSwitches.InstantMove && _session is { } moved:
+                _canvas?.JumpTo(new Vector2(moved.Farmer.X, moved.Farmer.Y)); // the camera never saw a walk to follow
+                break;
             case NodeGathered gathered:
                 if (_session?.CurrentSpace?.Node(gathered.NodeId) is { } node) _effects.Add(EffectKind.DirtPuff, node.X, node.Y - 10);
                 if (gathered.Note.Length > 0) Host.Toast(gathered.Note);

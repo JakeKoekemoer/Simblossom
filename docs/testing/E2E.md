@@ -53,6 +53,7 @@ adb is found through `SB_ADB`, then `ANDROID_HOME`, then `~/Android/Sdk`, then `
 | `--apk FILE` / `--aab FILE` | Use an existing Debug apk or Profile bundle instead of building one. |
 | `--keep-data` | Don't reinstall: keep the app and its save and carry on. This is how a long story is played in several legs. |
 | `--budget-hours N` | Stop cleanly after N hours. Unfinished suites are recorded as `not_reached`. |
+| `--fast` / `--no-fast` | Switch on the app's **Instant move** and **Animations off** once a real walk has been checked (§4.1). Default: on for `--build debug`, off for `--build profile`, so performance numbers always come from real walking and animations. |
 | `--run-id ID` | The results folder name. Default: a timestamp. |
 
 ### How long it takes
@@ -121,13 +122,27 @@ Every debug broadcast goes through `DebugGuard.send`. The suite may not cheat.
 
 | Command | When it is allowed |
 |---|---|
-| `probe`, `state`, `perfreport`, `memory`, `drawperf`, `orientation` | Always. They only read, or plumb the test. |
+| `probe`, `state`, `where`, `perfreport`, `memory`, `heapstats`, `drawperf`, `orientation` | Always. They only read, or plumb the test. |
+| `instantmove off`, `animations on` | Always: they switch a speed-up back off. |
+| `instantmove on`, `animations off` | Only after `manual_walk_verified`, which is set when a tap on a world target really walked the farmer there (§4.1). |
 | `water` | Only after `manual_water_verified`, which is set when a crop has been watered by hand with the can. |
 | `grow` | Only after `manual_grow_verified`, which is set when a crop has been planted, watered by hand, grown by sleeping and harvested. |
 | `item <id> <quality> <n>` | Only after `manual_grow_verified`. The owner allowed crops and goods once one crop has been grown by hand. |
 | anything else, including **coins**, seeds, chapter, day, stamina, buildings, story and the debug menu | **Never.** Raises `ForbiddenDebugCommand`; this is unit-tested. |
 
 Money is only ever made by playing: selling at the counter and the market, and delivering order slips.
+
+### 4.1 Speed-ups: Instant move and Animations off
+Test builds (Debug, Profile) have two switches, in the Debug menu (Player & tools → Speed-ups for testing) and as adb commands:
+
+| Switch | What it does | What it does not change |
+|---|---|---|
+| `instantmove on` | Every walk lands at once (farm, forest, quarry, mine) and the job it was for runs in the same step; the camera jumps to the farmer. | Paths are still found, so an unreachable spot is still refused. Stamina and rules are unchanged. |
+| `animations off` | No effects (puffs, sparkles, plops), no fades, no village token walk, no coach pulses, no pause before scenes, the market crowd scene goes straight to the results, and the fishing cast and wait take no time. | Toasts still show, so the probe still sees them. The bite window, the reel and every rule are unchanged. |
+
+Neither is saved: both last until the app restarts, and every new or loaded game takes them over.
+
+In a fast run (`--fast`, the default for Debug runs) the play-through and the sweep call `speed.go_fast` at the start. It first checks a real walk (`movement.walk`: tap the cottage, the farmer must move more than 20 units and its card must open), and only then switches both on (`debug.fastmode`). The tutorial always plays with real walking.
 
 **Carrying the flags across legs.** When the first hand-grown crop is harvested, the play-through writes `artifacts/e2e/manual_grow_verified.flag`. A `--keep-data` leg on the same farm reads it, so it doesn't have to grow another crop by hand. A run without `--keep-data` deletes the flag first.
 
@@ -402,6 +417,7 @@ To close a gap, add a handler or a small suite (§9) and move its row up.
 | `sbtest/game.py` | Walking helpers: farm, shed, counter, market, upgrades, delivery. |
 | `sbtest/state.py` | Reads the `state` command. |
 | `sbtest/guard.py` | The debug guard. |
+| `sbtest/speed.py` | The walk check and the fast-mode switches. |
 | `sbtest/planner.py` | The economy: what to keep, sell and buy. |
 | `sbtest/softlock.py` | The soft-lock rules. |
 | `sbtest/perf.py` | Measurement. |

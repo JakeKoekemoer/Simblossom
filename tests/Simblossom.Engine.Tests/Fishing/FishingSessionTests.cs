@@ -410,4 +410,30 @@ public class FishingSessionTests
     {
         Assert.Equal(FishingSnapshot.Idle, new Rig().Session.Snapshot);
     }
+
+#if SB_HOOKS
+    [Fact]
+    public void With_no_waits_the_bite_comes_two_ticks_after_the_cast()
+    {
+        var rig = new Rig();
+        rig.Session.NoWaits = true;
+        rig.Session.Cast(Rig.Context(1));
+
+        rig.Session.Tick(0.01f);
+        Assert.Equal(FishingPhase.Waiting, rig.Session.Phase);
+        rig.Session.Tick(0.01f);
+        Assert.Equal(FishingPhase.Bite, rig.Session.Phase);
+    }
+
+    [Fact]
+    public void With_no_waits_the_bite_window_is_unchanged()
+    {
+        var rig = new Rig();
+        rig.Session.NoWaits = true;
+        rig.Session.Cast(Rig.Context(1));
+        rig.Until(FishingPhase.Bite);
+
+        Assert.Equal(M.BiteWindowClassicMs + (Rules.Rod(1)?.BiteWindowBonusMs ?? 0), rig.Session.Snapshot.BiteRemainingMs);
+    }
+#endif
 }

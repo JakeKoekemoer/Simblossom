@@ -295,6 +295,16 @@ public sealed partial class GameSession
     /// <summary>Debug builds only: while on, every plot is watered before each night runs and again in the morning. Not saved.</summary>
     public bool DebugKeepWatered { get; set; }
 
+    /// <summary>Test builds only: while on, a walk puts the farmer at the destination at once and the job it was for runs straight away. Not saved.</summary>
+    public bool DebugInstantMove { get; set; }
+
+    /// <summary>Test builds only: while on, the fishing line skips the cast and the wait, so the bite comes two ticks after a cast. Not saved.</summary>
+    public bool DebugNoWaits
+    {
+        get => Fishing.NoWaits;
+        set => Fishing.NoWaits = value;
+    }
+
     private void WaterEveryPlot(int water)
     {
         foreach (var plot in EveryPlot()) plot.Water = water;

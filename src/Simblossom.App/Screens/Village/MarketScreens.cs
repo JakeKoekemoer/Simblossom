@@ -310,12 +310,13 @@ public sealed class MarketSceneScreen : GameScreen
             _counters.Children.Add(Row(4, new AssetIcon(ItemArt.Icon(row.ItemId), 26), count));
         }
 
-        if (Host.Settings.ReducedEffects || report.Sales.Count == 0)
+        if (Host.Calm || report.Sales.Count == 0)
         {
             // Reduced effects: a quiet summary instead of the walking crowd.
             _tally.Text = $"{report.Takings}";
             _caption.Text = $"{report.Visitors} visitors came by · {report.Sales.Count} sales";
-            Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(report.Sales.Count == 0 ? 1500 : 3000), () =>
+            int linger = Debugging.DebugSwitches.NoAnimations ? 0 : report.Sales.Count == 0 ? 1500 : 3000;
+            Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(linger), () =>
             {
                 if (run == _run) Finish();
             });

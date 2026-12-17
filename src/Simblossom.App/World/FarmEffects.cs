@@ -44,6 +44,9 @@ public sealed class FarmEffects
 
     public bool Reduced { get; set; }
 
+    /// <summary>The Debug "Animations off" switch: no effects at all.</summary>
+    public bool Off { get; set; }
+
     public bool Any
     {
         get
@@ -56,6 +59,7 @@ public sealed class FarmEffects
 
     public void Add(EffectKind kind, float worldX, float worldY)
     {
+        if (Off) return;
         for (int i = 0; i < Max; i++)
         {
             if (_effects[i].Alive) continue;
@@ -65,7 +69,10 @@ public sealed class FarmEffects
     }
 
     /// <summary>A crop has just appeared on a plot: it scales in with a soft overshoot.</summary>
-    public void Plop(string plotId) => _plops[plotId] = 0f;
+    public void Plop(string plotId)
+    {
+        if (!Off) _plops[plotId] = 0f;
+    }
 
     /// <summary>The scale to draw a plot's crop at right now (1 when it is not plopping).</summary>
     public float PlopScale(string plotId)

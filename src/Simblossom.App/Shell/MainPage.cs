@@ -196,6 +196,16 @@ public sealed class MainPage : ContentPage
                 }
                 else UiProbe.Note("state.none");
                 break;
+#if SB_HOOKS
+            case "instantmove" when words.Length > 1:
+                DebugSwitches.Set(instantMove: words[1] == "on");
+                UiProbe.Note($"instantmove {(DebugSwitches.InstantMove ? "on" : "off")}");
+                break;
+            case "animations" when words.Length > 1:
+                DebugSwitches.Set(noAnimations: words[1] == "off");
+                UiProbe.Note($"animations {(DebugSwitches.NoAnimations ? "off" : "on")}");
+                break;
+#endif
 #if SB_HOOKS // these call test hooks that exist only in Debug builds and Profile builds (-p:SimblossomTestHooks=true), never in a Play bundle
             case "water": // the test suite may use this only after it has watered by hand (scripts/e2e/sbtest/guard.py)
                 if (_game.Session is { } watering)

@@ -32,6 +32,27 @@ class GuardTests(unittest.TestCase):
             with self.assertRaises(guard.ForbiddenDebugCommand, msg=cmd):
                 g.send(cmd)
 
+    def test_the_speed_ups_wait_for_a_real_walk(self):
+        g = guard.DebugGuard(FakeAdb())
+        with self.assertRaises(guard.ForbiddenDebugCommand):
+            g.send("instantmove on")
+        with self.assertRaises(guard.ForbiddenDebugCommand):
+            g.send("animations off")
+        g.send("instantmove off")  # switching back off is always fine
+        g.send("animations on")
+        g.send("where")
+        g.verified("manual_walk_verified")
+        g.send("instantmove on")
+        g.send("animations off")
+        self.assertEqual(g.adb.sent, ["instantmove off", "animations on", "where", "instantmove on", "animations off"])
+
+    def test_the_speed_ups_never_open_the_other_gates(self):
+        g = guard.DebugGuard(FakeAdb())
+        g.verified("manual_walk_verified")
+        for cmd in ("water", "grow", "item lettuce Fine 3", "coins 500"):
+            with self.assertRaises(guard.ForbiddenDebugCommand):
+                g.send(cmd)
+
     def test_water_and_grow_wait_for_the_manual_check(self):
         g = guard.DebugGuard(FakeAdb())
         with self.assertRaises(guard.ForbiddenDebugCommand):
